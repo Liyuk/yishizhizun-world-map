@@ -64,7 +64,7 @@
     adj.get(rt.to).push({ to: rt.from, rt });
   });
 
-  const ASSET_VER = "782";
+  const ASSET_VER = "791";
   const VOL_STORAGE_KEY = "yszz_vol";
   const SEAL_STORAGE_KEY = "yszz_seals_v1";
   const FEATURES = window.YSZZ_FEATURES || { loreQuotes: {}, samsaraMissions: [], karmaWeave: {} };
@@ -74,6 +74,8 @@
   let sealFilter = "all";
   let currentMission = null;
   let missionForceUnseal = false;
+  let samsaraView = "lobby"; // "lobby" | "browse" | "card"
+  let samsaraBrowseQuery = "";
 
   function loadSeals() {
     try {
@@ -2132,25 +2134,132 @@
     lines.forEach((ln, i) => ctx.fillText(ln, x, y + i * lineH));
     return y + lines.length * lineH;
   }
-  function pickRandomMission() {
+  const REALM_BUCKETS = [
+    { key: "蓄气开窍", label: "蓄气 / 开窍", minVol: 1 },
+    { key: "外景", label: "外景", minVol: 2 },
+    { key: "法身", label: "法身", minVol: 5 },
+    { key: "传说彼岸", label: "传说 / 造化 / 彼岸", minVol: 6 },
+  ];
+  function getUnlockedMissions() {
+    return SAMSARA_MISSIONS.filter((m) => m.vol <= activeVolume);
+  }
+  function syncSamsaraRealmSelect() {
+    const sel = document.getElementById("samsaraRealmFilter");
+    if (!sel) return;
+    const prev = sel.value || "all";
+    const unlocked = getUnlockedMissions();
+    const opts = [{ key: "all", label: `全部已解锁 (${unlocked.length})`, count: unlocked.length, minVol: 1 }];
+    REALM_BUCKETS.forEach((b) => {
+      const cnt = unlocked.filter((m) => m.realmTag === b.key).length;
+      opts.push({
+        key: b.key,
+        label: cnt > 0 ? `${b.label} (${cnt})` : `${b.label} (0 · 卷${b.minVol}解锁)`,
+        count: cnt,
+        minVol: b.minVol,
+      });
+    });
+    sel.innerHTML = opts.map((o) =>
+      `<option value="${escapeHtml(o.key)}"${o.key !== "all" && o.count === 0 ? " disabled" : ""}>${escapeHtml(o.label)}</option>`
+    ).join("");
+    const keepValid = opts.some((o) => o.key === prev && (o.key === "all" || o.count > 0));
+    sel.value = keepValid ? prev : "all";
+  }
+  function getFilteredMissions() {
     const rf = document.getElementById("samsaraRealmFilter")?.value || "all";
-    let pool = SAMSARA_MISSIONS.filter((m) => m.vol <= activeVolume);
-    if (rf !== "all") {
-      const sub = pool.filter((m) => m.realmTag === rf);
-      if (sub.length) pool = sub;
+    const unlocked = getUnlockedMissions();
+    return rf === "all" ? unlocked : unlocked.filter((m) => m.realmTag === rf);
+  }
+  function renderSamsaraFooter(show) {
+    const footer = document.getElementById("samsaraFooter");
+    if (footer) footer.classList.toggle("hidden", !show);
+  }
+  function renderSamsaraLobby() {
+    samsaraView = "lobby";
+    syncSamsaraRealmSelect();
+    renderSamsaraFooter(false);
+    const area = document.getElementById("samsaraCardArea");
+    if (!area) return;
+    const unlocked = getUnlockedMissions();
+    const pool = getFilteredMissions();
+    const rf = document.getElementById("samsaraRealmFilter")?.value || "all";
+    const rfText = rf === "all" ? "全部境界" : rf;
+    area.innerHTML = `
+      <div class="samsara-lobby">
+        <div class="sl-wheel">轮回</div>
+        <h3 class="sl-title">六道轮回空间 · 殿前抽签</h3>
+        <p class="sl-voice">「白光将散，任务将启。你可按当前阅读进度随机抽取一纸轮回任务令，或浏览已解锁任务库自行择选。」</p>
+        <div class="sl-pool-bar">
+          当前进度：<strong>${VOLUME_NAMES[activeVolume]}</strong> ｜ 已解锁 <strong>${unlocked.length}</strong> / ${SAMSARA_MISSIONS.length} 项 ｜ 当前池（${escapeHtml(rfText)}）：<strong>${pool.length}</strong> 项
+        </div>
+        <div class="sl-actions">
+          <button id="btnLobbyDraw" class="p-btn" type="button"${pool.length ? "" : " disabled"}>✦ 殿前抽签 · 抽取任务</button>
+          <button id="btnLobbyBrowse" class="p-btn dark" type="button"${unlocked.length ? "" : " disabled"}>浏览已解锁任务库 (${unlocked.length})</button>
+        </div>
+      </div>`;
+    const bd = document.getElementById("btnLobbyDraw");
+    if (bd) bd.onclick = pickRandomMission;
+    const bb = document.getElementById("btnLobbyBrowse");
+    if (bb) bb.onclick = renderSamsaraBrowse;
+  }
+  function renderSamsaraBrowse() {
+    samsaraView = "browse";
+    syncSamsaraRealmSelect();
+    renderSamsaraFooter(false);
+    const area = document.getElementById("samsaraCardArea");
+    if (!area) return;
+    const pool = getFilteredMissions();
+    const q = samsaraBrowseQuery.trim().toLowerCase();
+    const list = q
+      ? pool.filter((m) => `${m.title} ${m.worldName} ${m.objective} ${m.difficulty}`.toLowerCase().includes(q))
+      : pool;
+    area.innerHTML = `
+      <div class="samsara-browse-bar">
+        <button id="btnBrowseBack" class="p-btn dark" type="button">← 返回抽签广场</button>
+        <input id="samsaraBrowseSearch" class="samsara-browse-search" type="search" placeholder="筛选任务名 / 小世界 / 难度…" value="${escapeHtml(samsaraBrowseQuery)}" />
+        <small style="color:var(--ivory-muted);">共 ${list.length} 项</small>
+      </div>
+      <div class="samsara-browse-list">
+        ${list.length ? list.map((m) => `
+          <button class="sb-item" data-pick-mission="${escapeHtml(m.id)}" type="button">
+            <div>
+              <div class="sb-title">${escapeHtml(m.title)}</div>
+              <div class="sb-meta">${escapeHtml(m.worldName)} ｜ 卷${m.vol} ｜ ${escapeHtml(m.realmTag)}</div>
+            </div>
+            <span class="sb-diff st-diff d-${escapeHtml(m.difficulty)}" style="transform:none;">${escapeHtml(m.difficulty)}</span>
+          </button>`).join("") : `<div class="st-locked"><p>暂无符合条件的已解锁任务。</p></div>`}
+      </div>`;
+    const back = document.getElementById("btnBrowseBack");
+    if (back) back.onclick = renderSamsaraLobby;
+    const inp = document.getElementById("samsaraBrowseSearch");
+    if (inp) {
+      inp.oninput = () => { samsaraBrowseQuery = inp.value; renderSamsaraBrowse(); };
+      if (samsaraBrowseQuery) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
     }
-    if (!pool.length) pool = SAMSARA_MISSIONS.slice(0, 1);
+    area.querySelectorAll("[data-pick-mission]").forEach((b) => {
+      b.onclick = () => {
+        const hit = SAMSARA_MISSIONS.find((m) => m.id === b.dataset.pickMission);
+        if (hit) { currentMission = hit; missionForceUnseal = false; renderSamsaraCard(); }
+      };
+    });
+  }
+  function pickRandomMission() {
+    syncSamsaraRealmSelect();
+    const pool = getFilteredMissions();
+    if (!pool.length) { showSealToast("当前境界暂无已解锁任务"); renderSamsaraLobby(); return; }
     const candidates = pool.length > 1 && currentMission ? pool.filter((m) => m.id !== currentMission.id) : pool;
     currentMission = candidates[Math.floor(Math.random() * candidates.length)];
     missionForceUnseal = false;
     renderSamsaraCard();
   }
   function renderSamsaraCard() {
+    samsaraView = "card";
+    syncSamsaraRealmSelect();
     const area = document.getElementById("samsaraCardArea");
     const btnGoto = document.getElementById("btnMissionGoto");
     const btnCopy = document.getElementById("btnMissionCopyLink");
     const btnPng = document.getElementById("btnExportMissionPng");
-    if (!area || !currentMission) return;
+    if (!area || !currentMission) { renderSamsaraLobby(); return; }
+    renderSamsaraFooter(true);
     const m = currentMission;
     const locked = m.vol > activeVolume && !missionForceUnseal;
     if (btnGoto) btnGoto.disabled = locked;
@@ -2167,7 +2276,7 @@
       return;
     }
     const mates = (m.teammates || []).map((t) =>
-      `<a class="figure-chip" href="${wikiHref(`#/char/${encodeURIComponent(t.name)}`)}" title="查看 ${escapeHtml(t.name)} 人物档案">${escapeHtml(t.name)} <small>(${escapeHtml(t.realm)})</small></a>`
+      `<a class="figure-chip" href="${wikiHref(`#/char/${encodeURIComponent(t.name)}`)}" target="_blank" rel="noopener" title="新窗口查看 ${escapeHtml(t.name)} 人物档案">${escapeHtml(t.name)} <small>(${escapeHtml(t.realm)})</small></a>`
     ).join("");
     area.innerHTML = `
       <div class="samsara-tablet">
@@ -2181,7 +2290,7 @@
         </div>
         <div class="st-row"><h4>主线目标</h4><p>${escapeHtml(m.objective)}</p></div>
         <div class="st-row is-danger"><h4>轮回禁制</h4><p>${escapeHtml(m.taboo)}</p></div>
-        <div class="st-row"><h4>推荐小队</h4><div class="figure-chip-row">${mates}</div></div>
+        <div class="st-row"><h4>推荐小队（新标签打开档案）</h4><div class="figure-chip-row">${mates}</div></div>
         <div class="st-split">
           <div class="st-row"><h4>善功奖励</h4><p>${escapeHtml(m.reward)}</p></div>
           <div class="st-row is-danger"><h4>失败代价</h4><p>${escapeHtml(m.penalty)}</p></div>
@@ -2196,8 +2305,7 @@
       const hit = SAMSARA_MISSIONS.find((m) => m.id === missionId);
       if (hit) { currentMission = hit; missionForceUnseal = false; renderSamsaraCard(); return; }
     }
-    if (!currentMission || currentMission.vol > activeVolume) pickRandomMission();
-    else renderSamsaraCard();
+    renderSamsaraLobby();
   }
   function exportMissionPng() {
     if (!currentMission) return;
@@ -2267,6 +2375,15 @@
   if (btnSamsara) btnSamsara.onclick = () => openSamsaraModal();
   const btnCloseSamsara = document.getElementById("btnCloseSamsara");
   if (btnCloseSamsara) btnCloseSamsara.onclick = () => document.getElementById("samsaraModal").classList.add("hidden");
+  const btnSamsaraBrowse = document.getElementById("btnSamsaraBrowse");
+  if (btnSamsaraBrowse) btnSamsaraBrowse.onclick = renderSamsaraBrowse;
+  const btnSamsaraBack = document.getElementById("btnSamsaraBack");
+  if (btnSamsaraBack) btnSamsaraBack.onclick = renderSamsaraLobby;
+  const samsaraRealmFilter = document.getElementById("samsaraRealmFilter");
+  if (samsaraRealmFilter) samsaraRealmFilter.onchange = () => {
+    if (samsaraView === "browse") renderSamsaraBrowse();
+    else if (samsaraView === "lobby") renderSamsaraLobby();
+  };
   const btnDrawMission = document.getElementById("btnDrawMission");
   if (btnDrawMission) btnDrawMission.onclick = pickRandomMission;
   const btnMissionGoto = document.getElementById("btnMissionGoto");
