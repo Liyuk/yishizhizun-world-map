@@ -23,7 +23,7 @@
   <meta name="twitter:description" content="35 域界 · 180 地标 · 19 精绘城池宗门内图 · 18 诸天小世界 · 272 角色图谱。" />
   <meta name="twitter:image" content="https://liyuk.github.io/yishizhizun-world-map/assets/og_cover.jpg" />
   <link rel="stylesheet" href="vendor/leaflet.css" />
-  <link rel="stylesheet" href="style.css?v=781" />
+  <link rel="stylesheet" href="style.css?v=790" />
 </head>
 <body>
   <div id="gameViewport">
@@ -77,6 +77,8 @@
         </div>
         <button id="btnRoute" class="hud-btn accent" type="button">寻路</button>
         <button id="btnJourney" class="hud-btn" type="button" title="自动回放主角孟奇在真实界的主要足迹（遵循当前卷次防剧透）">足迹</button>
+        <button id="btnSealBook" class="hud-btn" type="button" title="城池与小世界印玺收集册（自动盖印，支持导出游历印谱 PNG）">印谱 <em id="sealCountBadge" class="seal-cnt-badge">0</em></button>
+        <button id="btnSamsara" class="hud-btn" type="button" title="六道轮回空间单人任务卡抽取（支持深链分享与导出 PNG）">轮回</button>
         <button id="btnFactions" class="hud-btn" type="button" title="按势力高亮世界地图据点">势力</button>
         <button id="btnLayers" class="hud-btn" type="button">图层</button>
         <button id="btnReset" class="hud-btn" type="button">归位</button>
@@ -84,13 +86,14 @@
         <div class="wiki-menu-wrap" id="wikiMenuWrap">
           <button class="hud-btn wiki-trigger" id="btnWikiMenu" type="button" aria-haspopup="menu" aria-expanded="false" title="打开典籍百科（人物 · 图谱 · 神兵 · 榜单 · 势力 · 纪元 · 大纲）">典籍百科 ▾</button>
           <div class="wiki-dropdown" role="menu">
-            <a class="wd-item" href="wiki.html?v=781#/wiki" data-wiki-link="1" role="menuitem"><span>人物志</span><small>人物库</small></a>
-            <a class="wd-item" href="wiki.html?v=781#/graph" data-wiki-link="1" role="menuitem"><span>关系图谱</span><small>力导向</small></a>
-            <a class="wd-item" href="wiki.html?v=781#/arsenal" data-wiki-link="1" role="menuitem"><span>神兵绝学</span><small>图鉴</small></a>
-            <a class="wd-item" href="wiki.html?v=781#/rankings" data-wiki-link="1" role="menuitem"><span>江湖榜单</span><small>天/人榜</small></a>
-            <a class="wd-item" href="wiki.html?v=781#/factions" data-wiki-link="1" role="menuitem"><span>势力版图</span><small>宗门世家</small></a>
-            <a class="wd-item" href="wiki.html?v=781#/chronicle" data-wiki-link="1" role="menuitem"><span>纪元彼岸</span><small>大事记</small></a>
-            <a class="wd-item" href="wiki.html?v=781#/outline" data-wiki-link="1" role="menuitem"><span>全书大纲</span><small>分卷索引</small></a>
+            <a class="wd-item" href="wiki.html?v=790#/wiki" data-wiki-link="1" role="menuitem"><span>人物志</span><small>人物库</small></a>
+            <a class="wd-item" href="wiki.html?v=790#/graph" data-wiki-link="1" role="menuitem"><span>关系图谱</span><small>力导向</small></a>
+            <a class="wd-item" href="wiki.html?v=790#/karma" data-wiki-link="1" role="menuitem"><span>因果织网</span><small>三身线</small></a>
+            <a class="wd-item" href="wiki.html?v=790#/arsenal" data-wiki-link="1" role="menuitem"><span>神兵绝学</span><small>图鉴</small></a>
+            <a class="wd-item" href="wiki.html?v=790#/rankings" data-wiki-link="1" role="menuitem"><span>江湖榜单</span><small>天/人榜</small></a>
+            <a class="wd-item" href="wiki.html?v=790#/factions" data-wiki-link="1" role="menuitem"><span>势力版图</span><small>宗门世家</small></a>
+            <a class="wd-item" href="wiki.html?v=790#/chronicle" data-wiki-link="1" role="menuitem"><span>纪元彼岸</span><small>大事记</small></a>
+            <a class="wd-item" href="wiki.html?v=790#/outline" data-wiki-link="1" role="menuitem"><span>全书大纲</span><small>分卷索引</small></a>
             <div class="wd-sep" role="separator"></div>
             <button id="btnOverview" class="wd-item" type="button" role="menuitem"><span>舆图总纲</span><small>侧栏</small></button>
           </div>
@@ -161,6 +164,64 @@
       <span id="mapLoaderText">展卷中…</span>
     </div>
 
+    <!-- Seal Earned Toast -->
+    <div id="sealToast" class="seal-toast hidden" aria-live="polite">
+      <span class="st-stamp">印</span>
+      <span id="sealToastText">印玺入册</span>
+    </div>
+
+    <!-- Seal Book Collection Modal -->
+    <div id="sealBookModal" class="feature-modal hidden" role="dialog" aria-modal="true" aria-labelledby="sealBookTitle">
+      <div class="fm-card fm-wide">
+        <div class="fm-head">
+          <div>
+            <div id="sealBookTitle" class="fm-title">诸天游历 · 印玺收集册</div>
+            <div id="sealBookMeta" class="fm-sub">游历任意城池、宗门、内图或小世界，自动钤印入册</div>
+          </div>
+          <button id="btnCloseSealBook" class="lb-close" type="button" aria-label="关闭印谱">×</button>
+        </div>
+        <div id="sealBookBody" class="fm-body"></div>
+        <div class="fm-foot">
+          <button id="btnResetSeals" class="p-btn dark" type="button">清空印谱</button>
+          <div class="fm-foot-right">
+            <button id="btnExportSealPng" class="p-btn jade" type="button">导出「游历印谱」PNG</button>
+            <button id="btnCloseSealBook2" class="p-btn dark" type="button">关闭</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Samsara Mission Card Modal -->
+    <div id="samsaraModal" class="feature-modal hidden" role="dialog" aria-modal="true" aria-labelledby="samsaraTitle">
+      <div class="fm-card fm-mission">
+        <div class="fm-head">
+          <div>
+            <div id="samsaraTitle" class="fm-title">六道轮回空间 · 任务令</div>
+            <div id="samsaraMeta" class="fm-sub">遵循当前阅读卷次防剧透，可分享深链或导出暗金任务卡 PNG</div>
+          </div>
+          <button id="btnCloseSamsara" class="lb-close" type="button" aria-label="关闭轮回任务卡">×</button>
+        </div>
+        <div class="samsara-controls">
+          <select id="samsaraRealmFilter" class="fm-select" aria-label="筛选境界层级">
+            <option value="all">全部已解锁境界</option>
+            <option value="蓄气开窍">蓄气 / 开窍</option>
+            <option value="外景">外景</option>
+            <option value="法身">法身</option>
+            <option value="传说彼岸">传说 / 造化 / 彼岸</option>
+          </select>
+          <button id="btnDrawMission" class="p-btn" type="button">✦ 抽取轮回任务</button>
+        </div>
+        <div id="samsaraCardArea" class="fm-body"></div>
+        <div class="fm-foot">
+          <button id="btnMissionGoto" class="p-btn jade" type="button">前往任务地点</button>
+          <div class="fm-foot-right">
+            <button id="btnMissionCopyLink" class="p-btn dark" type="button">复制任务深链</button>
+            <button id="btnExportMissionPng" class="p-btn" type="button">导出任务卡 PNG</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- Asset Library Lightbox Preview Modal -->
     <div id="assetLightbox" class="asset-lightbox hidden" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
       <div class="lb-card">
@@ -202,8 +263,9 @@
   </div>
 
   <script src="vendor/leaflet.js"></script>
-  <script src="data.js?v=781"></script>
-  <script src="codex_data.js?v=781"></script>
-  <script src="app.js?v=781"></script>
+  <script src="data.js?v=790"></script>
+  <script src="codex_data.js?v=790"></script>
+  <script src="features_data.js?v=790"></script>
+  <script src="app.js?v=790"></script>
 </body>
 </html>

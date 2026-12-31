@@ -58,7 +58,7 @@
   const volSel = document.getElementById("wikiVolSelect");
   const btnBackToMap = document.getElementById("btnBackToMap");
   function syncBackLink() {
-    if (btnBackToMap) btnBackToMap.setAttribute("href", `index.html?v=781&vol=${wikiVolume}`);
+    if (btnBackToMap) btnBackToMap.setAttribute("href", `index.html?v=790&vol=${wikiVolume}`);
   }
   if (volSel) {
     volSel.value = String(wikiVolume);
@@ -73,6 +73,7 @@
       else if (activeView === "rankings") renderRankings();
       else if (activeView === "outline") renderOutline(outlineVol);
       else if (activeView === "chronicle") renderChronicle();
+      else if (activeView === "karma") renderKarma();
     };
   }
   syncBackLink();
@@ -98,12 +99,15 @@
     document.getElementById("viewRankings").classList.toggle("active", v === "rankings");
     document.getElementById("viewChronicle").classList.toggle("active", v === "chronicle");
     document.getElementById("viewFactions").classList.toggle("active", v === "factions");
+    const vk = document.getElementById("viewKarma");
+    if (vk) vk.classList.toggle("active", v === "karma");
     if (v === "graph") initGraphOnce();
     if (v === "outline") renderOutline(outlineVol);
     if (v === "arsenal") renderArsenal();
     if (v === "rankings") renderRankings();
     if (v === "chronicle") renderChronicle();
     if (v === "factions") renderFactions();
+    if (v === "karma") renderKarma();
     if (pushHash) {
       if (v === "wiki" && activeCharId) {
         const c = charById.get(activeCharId);
@@ -138,6 +142,8 @@
       setView("rankings", false);
     } else if (h.startsWith("#/chronicle")) {
       setView("chronicle", false);
+    } else if (h.startsWith("#/karma")) {
+      setView("karma", false);
     } else if (h.startsWith("#/factions")) {
       setView("factions", false);
     } else if (h.startsWith("#/char/")) {
@@ -284,7 +290,7 @@
     const volRange = c.volumes.length ? `第 ${c.volumes.join("、")} 卷` : "暂未分卷";
 
     const locCards = (c.locations || []).map((l) => `
-      <a class="loc-card" href="index.html?v=781&vol=${wikiVolume}#/poi/${encodeURIComponent(l.poi_id)}" title="在世界地图上定位">
+      <a class="loc-card" href="index.html?v=790&vol=${wikiVolume}#/poi/${encodeURIComponent(l.poi_id)}" title="在世界地图上定位">
         <strong>${l.poi_name}</strong>
         <small>首现第 ${l.first_vol} 卷 · 共 ${l.hits} 处交集 → 定位地图</small>
       </a>
@@ -301,7 +307,7 @@
     const visTimeline = (c.timeline || []).filter((t) => wikiVolume >= 8 || !t.volume || t.volume <= wikiVolume);
     const tlItems = visTimeline.map((t) => {
       const locBadge = t.poi_id
-        ? `<a class="tl-loc-link" href="index.html?v=781&vol=${wikiVolume}#/poi/${encodeURIComponent(t.poi_id)}">⌖ ${t.poi_name}</a>`
+        ? `<a class="tl-loc-link" href="index.html?v=790&vol=${wikiVolume}#/poi/${encodeURIComponent(t.poi_id)}">⌖ ${t.poi_name}</a>`
         : "";
       const compBadges = (t.companions || []).map((nm) => {
         const tc = lookupMap.get(nm);
@@ -345,7 +351,7 @@
               </div>
               <p class="stage-narr">${st.narrative}</p>
               <div class="tl-tags">
-                ${(st.locations || []).map((l) => `<a class="tl-loc-link" href="index.html?v=781&vol=${wikiVolume}#/poi/${encodeURIComponent(l.poi_id)}">⌖ ${l.poi_name}</a>`).join("")}
+                ${(st.locations || []).map((l) => `<a class="tl-loc-link" href="index.html?v=790&vol=${wikiVolume}#/poi/${encodeURIComponent(l.poi_id)}">⌖ ${l.poi_name}</a>`).join("")}
                 ${(st.companions || []).map((nm) => { const tc = lookupMap.get(nm); return tc ? `<span class="tl-comp-link" data-cid="${tc.id}">${nm}</span>` : ""; }).join("")}
               </div>
             </div>
@@ -716,13 +722,13 @@
     const o = DATA.outline.find((x) => x.volume === vol) || DATA.outline[0];
     const body = document.getElementById("outlineBody");
     const cChips = o.top_characters.map((c) => `<a class="o-chip" href="#/char/${encodeURIComponent(c.name)}">${c.name}（${c.mentions}）</a>`).join("");
-    const lChips = o.top_locations.map((l) => `<a class="o-chip loc" href="index.html?v=781&vol=${wikiVolume}#/poi/${encodeURIComponent(l.poi_id)}">⌖ ${l.poi_name}（${l.hits}）</a>`).join("");
+    const lChips = o.top_locations.map((l) => `<a class="o-chip loc" href="index.html?v=790&vol=${wikiVolume}#/poi/${encodeURIComponent(l.poi_id)}">⌖ ${l.poi_name}（${l.hits}）</a>`).join("");
     const chapCards = o.key_chapters.map((kc) => `
       <div class="chap-card">
         <h4>${kc.chapter}</h4>
         <div class="outline-chip-grid">
           ${kc.characters.map((c) => `<a class="o-chip" href="#/char/${encodeURIComponent(c.name)}">${c.name}</a>`).join("")}
-          ${kc.locations.map((l) => `<a class="o-chip loc" href="index.html?v=781&vol=${wikiVolume}#/poi/${encodeURIComponent(l.poi_id)}">⌖ ${l.poi_name}</a>`).join("")}
+          ${kc.locations.map((l) => `<a class="o-chip loc" href="index.html?v=790&vol=${wikiVolume}#/poi/${encodeURIComponent(l.poi_id)}">⌖ ${l.poi_name}</a>`).join("")}
         </div>
       </div>
     `).join("");
@@ -749,7 +755,7 @@
       : `<span class="codex-link">${name}</span>`;
   }
   function locChip(pid, pname) {
-    return pid ? `<a class="codex-link loc" href="index.html?v=781&vol=${wikiVolume}#/poi/${encodeURIComponent(pid)}">⌖ ${escapeHtml(pname || pid)}</a>` : "";
+    return pid ? `<a class="codex-link loc" href="index.html?v=790&vol=${wikiVolume}#/poi/${encodeURIComponent(pid)}">⌖ ${escapeHtml(pname || pid)}</a>` : "";
   }
 
   function parseWikiVol(str) {
@@ -940,12 +946,217 @@
             <p class="codex-desc">${f.desc}</p>
             <div class="codex-links">${f.members.map(charChip).join("")}</div>
             <div class="codex-links">${f.pois.map((p) => locChip(p.id, p.name)).join("")}</div>
-            <a class="fac-hl-btn" href="index.html?v=781&vol=${wikiVolume}#/faction/${encodeURIComponent(f.id)}">⌖ 在世界地图高亮据点（${f.pois.length}）</a>
+            <a class="fac-hl-btn" href="index.html?v=790&vol=${wikiVolume}#/faction/${encodeURIComponent(f.id)}">⌖ 在世界地图高亮据点（${f.pois.length}）</a>
           </div>`).join("")}
       </div>
     `;
     box.querySelectorAll("[data-fc]").forEach((b) => {
       b.onclick = () => { factionCamp = b.dataset.fc; renderFactions(); };
+    });
+  }
+
+  // ---------- Feature 3: Karma Weave (Past / Present / Future / Multiverse) ----------
+  const KARMA = (window.YSZZ_FEATURES && window.YSZZ_FEATURES.karmaWeave) || null;
+  let karmaChain = "all";
+  let karmaSelectedId = "kw_su_transmigrate";
+
+  function renderKarma() {
+    const box = document.getElementById("karmaBody");
+    if (!box) return;
+    if (!KARMA || !(KARMA.nodes || []).length) {
+      box.innerHTML = `<div class="codex-head"><h1>因果织网暂未加载</h1></div>`;
+      return;
+    }
+    const lanes = KARMA.lanes || [];
+    const chains = KARMA.chains || [];
+    const edgeTypes = KARMA.edgeTypes || {};
+    const nodes = KARMA.nodes || [];
+    const edges = KARMA.edges || [];
+
+    const SVG_W = 1480, SVG_H = 560;
+    const LEFT_PAD = 152, RIGHT_PAD = 36, TOP_PAD = 52, BOT_PAD = 28;
+    const colW = (SVG_W - LEFT_PAD - RIGHT_PAD) / 8;
+    const laneH = (SVG_H - TOP_PAD - BOT_PAD) / lanes.length;
+    const laneIdx = new Map(lanes.map((l, i) => [l.id, i]));
+    const pos = new Map();
+
+    // Compute clean non-overlapping coordinates per (vol, lane)
+    const buckets = new Map();
+    nodes.forEach((n) => {
+      const key = `${n.vol}:${n.lane}`;
+      if (!buckets.has(key)) buckets.set(key, []);
+      buckets.get(key).push(n);
+    });
+    nodes.forEach((n) => {
+      const b = buckets.get(`${n.vol}:${n.lane}`) || [n];
+      const bi = b.indexOf(n);
+      const li = laneIdx.get(n.lane) ?? 0;
+      const x = LEFT_PAD + (n.vol - 1) * colW + colW * 0.5;
+      const spread = b.length === 1 ? 0 : (bi - (b.length - 1) / 2) * 44;
+      const y = TOP_PAD + li * laneH + laneH * 0.5 + spread;
+      pos.set(n.id, { x, y });
+    });
+
+    const nodeMap = new Map(nodes.map((n) => [n.id, n]));
+    const chainMatch = (n) => karmaChain === "all" || (n.chains || []).includes(karmaChain);
+    const isUnlocked = (n) => n.vol <= wikiVolume;
+
+    // Ensure selected node stays valid and unlocked
+    const curSelNode = nodeMap.get(karmaSelectedId);
+    const activeSel = curSelNode && isUnlocked(curSelNode) && chainMatch(curSelNode) ? curSelNode : null;
+
+    // Neighbor set for active selection
+    const connectedNodes = new Set();
+    const connectedEdges = new Set();
+    if (activeSel) {
+      connectedNodes.add(activeSel.id);
+      edges.forEach((e, idx) => {
+        if (e.from === activeSel.id || e.to === activeSel.id) {
+          connectedEdges.add(idx);
+          connectedNodes.add(e.from);
+          connectedNodes.add(e.to);
+        }
+      });
+    }
+
+    const volLabels = ["卷一", "卷二", "卷三", "卷四", "卷五", "卷六", "卷七", "卷八"];
+    let svg = `<svg class="karma-svg" viewBox="0 0 ${SVG_W} ${SVG_H}" width="${SVG_W}" height="${SVG_H}" role="img" aria-label="因果线与过去未来身时间织网">`;
+    svg += `<defs>`;
+    Object.entries(edgeTypes).forEach(([k, et]) => {
+      svg += `<marker id="km-arrow-${k}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="${et.color}"/></marker>`;
+    });
+    svg += `<marker id="km-arrow-locked" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#5e5140"/></marker>`;
+    svg += `</defs>`;
+
+    // Column bands & volume headers
+    for (let v = 1; v <= 8; v++) {
+      const cx = LEFT_PAD + (v - 1) * colW;
+      const lockedCol = v > wikiVolume;
+      svg += `<rect x="${cx}" y="${TOP_PAD}" width="${colW}" height="${SVG_H - TOP_PAD - BOT_PAD}" fill="${lockedCol ? "rgba(0,0,0,0.22)" : (v % 2 === 0 ? "rgba(255,240,200,0.025)" : "transparent")}" stroke="rgba(212,175,95,0.12)" stroke-width="1"/>`;
+      svg += `<text x="${cx + colW / 2}" y="30" text-anchor="middle" class="km-vol-lbl${lockedCol ? " is-locked" : ""}">${volLabels[v - 1]}${lockedCol ? " · 未启" : ""}</text>`;
+    }
+
+    // Horizontal swimlanes & left labels
+    lanes.forEach((l, i) => {
+      const ly = TOP_PAD + i * laneH;
+      svg += `<line x1="0" y1="${ly}" x2="${SVG_W - RIGHT_PAD}" y2="${ly}" stroke="rgba(212,175,95,0.22)" stroke-width="1"/>`;
+      svg += `<rect x="10" y="${ly + laneH / 2 - 16}" width="128" height="32" rx="6" fill="rgba(255,245,220,0.04)" stroke="${l.color}" stroke-opacity="0.55" stroke-width="1"/>`;
+      svg += `<text x="74" y="${ly + laneH / 2 + 5}" text-anchor="middle" fill="${l.color}" class="km-lane-lbl">${escapeHtml(l.label)}</text>`;
+    });
+    svg += `<line x1="0" y1="${SVG_H - BOT_PAD}" x2="${SVG_W - RIGHT_PAD}" y2="${SVG_H - BOT_PAD}" stroke="rgba(212,175,95,0.22)" stroke-width="1"/>`;
+
+    // Directed cubic Bezier edges
+    edges.forEach((e, idx) => {
+      const nf = nodeMap.get(e.from), nt = nodeMap.get(e.to);
+      if (!nf || !nt) return;
+      const p1 = pos.get(e.from), p2 = pos.get(e.to);
+      const lockedEdge = !isUnlocked(nf) || !isUnlocked(nt);
+      const inChain = chainMatch(nf) && chainMatch(nt);
+      const dimmed = !inChain || (activeSel && !connectedEdges.has(idx));
+      const et = edgeTypes[e.type] || { color: "#d6b064", dash: "" };
+      const dx = p2.x - p1.x;
+      const curve = Math.abs(dx) < 30 ? (p1.y < p2.y ? 72 : -72) : Math.max(46, Math.abs(dx) * 0.42);
+      const c1x = p1.x + (dx < 0 ? -curve : curve);
+      const c2x = p2.x - (dx < 0 ? -curve : curve);
+      const d = `M ${p1.x} ${p1.y} C ${c1x} ${p1.y}, ${c2x} ${p2.y}, ${p2.x} ${p2.y}`;
+      const op = lockedEdge ? 0.22 : (dimmed ? 0.14 : (connectedEdges.has(idx) ? 0.96 : 0.62));
+      const sw = connectedEdges.has(idx) ? 2.6 : 1.7;
+      const dash = lockedEdge ? "4,5" : (et.dash || "");
+      const marker = lockedEdge ? "url(#km-arrow-locked)" : `url(#km-arrow-${e.type})`;
+      svg += `<path d="${d}" fill="none" stroke="${lockedEdge ? "#6e6150" : et.color}" stroke-width="${sw}" stroke-opacity="${op}" ${dash ? `stroke-dasharray="${dash}"` : ""} marker-end="${marker}"/>`;
+    });
+
+    // Interactive nodes
+    nodes.forEach((n) => {
+      const p = pos.get(n.id);
+      const unlocked = isUnlocked(n);
+      const inChain = chainMatch(n);
+      const isSel = activeSel && activeSel.id === n.id;
+      const isConn = activeSel && connectedNodes.has(n.id);
+      const laneObj = lanes.find((l) => l.id === n.lane);
+      const stroke = unlocked ? (laneObj ? laneObj.color : "#e6c36a") : "#5e5140";
+      const dim = !inChain || (activeSel && !isConn);
+      const w = 112, h = 32;
+      const lbl = unlocked ? n.short : `天机未显 · 卷${n.vol}`;
+      svg += `<g class="km-node${unlocked ? " is-open" : " is-locked"}${isSel ? " is-selected" : ""}${dim ? " is-dim" : ""}" data-km-id="${escapeHtml(n.id)}" transform="translate(${p.x}, ${p.y})" tabindex="${unlocked ? "0" : "-1"}" role="button" aria-label="${escapeHtml(unlocked ? n.title : `第${n.vol}卷未解锁节点`)}">
+        <rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="7" fill="${isSel ? "#6e1f18" : (unlocked ? "#231910" : "#18130e")}" stroke="${isSel ? "#ffd866" : stroke}" stroke-width="${isSel ? 2.4 : 1.4}" ${unlocked ? "" : 'stroke-dasharray="4,3"'}/>
+        <text x="0" y="4" text-anchor="middle" fill="${isSel ? "#fff6dc" : (unlocked ? "#f5e9cf" : "#80725f")}" class="km-node-lbl">${escapeHtml(lbl)}</text>
+      </g>`;
+    });
+    svg += `</svg>`;
+
+    const unlockedCount = nodes.filter(isUnlocked).length;
+    let inspHtml = "";
+    if (activeSel) {
+      const incoming = edges.filter((e) => e.to === activeSel.id).map((e) => {
+        const src = nodeMap.get(e.from);
+        if (!src) return "";
+        return isUnlocked(src)
+          ? `<button class="km-rel-chip" data-km-jump="${escapeHtml(src.id)}" type="button">← ${escapeHtml(src.short)} <small>(${escapeHtml(e.label)})</small></button>`
+          : `<span class="km-rel-chip is-locked">← 天机未显（卷${src.vol}）</span>`;
+      }).join("");
+      const outgoing = edges.filter((e) => e.from === activeSel.id).map((e) => {
+        const dst = nodeMap.get(e.to);
+        if (!dst) return "";
+        return isUnlocked(dst)
+          ? `<button class="km-rel-chip" data-km-jump="${escapeHtml(dst.id)}" type="button">${escapeHtml(dst.short)} <small>(${escapeHtml(e.label)})</small> →</button>`
+          : `<span class="km-rel-chip is-locked">天机未显（卷${dst.vol}） →</span>`;
+      }).join("");
+      const cChips = (activeSel.chars || []).map((cn) => charChip(cn)).join("");
+      const mapBtn = activeSel.mapTarget
+        ? `<a class="codex-link loc" href="index.html?v=790&vol=${wikiVolume}#/${activeSel.mapTarget.type}/${encodeURIComponent(activeSel.mapTarget.id)}">⌖ 定位地图：${escapeHtml(activeSel.mapTarget.label)}</a>`
+        : "";
+      inspHtml = `
+        <div class="km-inspector">
+          <div class="km-insp-head">
+            <div>
+              <span class="codex-badge">卷${activeSel.vol}</span>
+              <h3>${escapeHtml(activeSel.title)}</h3>
+            </div>
+            ${mapBtn}
+          </div>
+          <div class="km-insp-grid">
+            <div class="km-insp-box"><h4>何为因</h4><p>${escapeHtml(activeSel.cause)}</p></div>
+            <div class="km-insp-box"><h4>何为果</h4><p>${escapeHtml(activeSel.effect)}</p></div>
+            <div class="km-insp-box is-rewrite"><h4>因果改写</h4><p>${escapeHtml(activeSel.rewrite)}</p></div>
+          </div>
+          <div class="km-insp-links">
+            <div><strong>关联人物：</strong>${cChips || "—"}</div>
+            ${incoming ? `<div><strong>上游之因：</strong>${incoming}</div>` : ""}
+            ${outgoing ? `<div><strong>下游之果：</strong>${outgoing}</div>` : ""}
+          </div>
+        </div>`;
+    } else {
+      inspHtml = `<div class="km-inspector km-insp-empty">点击任意已解锁节点，查看「何为因 / 何为果 / 因果改写」并高亮上下游因果连线（当前卷次已解锁 ${unlockedCount} / ${nodes.length} 个节点）。</div>`;
+    }
+
+    box.innerHTML = `
+      <div class="codex-head">
+        <h1>因果线 · 过去 / 现世 / 未来时间织网</h1>
+        <p class="codex-sub">横轴为卷一至卷八阅读进度，纵轴为「太古过去身 · 现世孟奇主线 · 未来彼岸投影 · 诸天轮回支线」。右上角切换卷次可自动将后续因果节点化作「天机未显」迷雾，零剧透梳理全书三身改写脉络。</p>
+      </div>
+      <div class="km-toolbar">
+        <div class="codex-filter-bar" style="margin:0;">
+          ${chains.map((c) => `<button class="codex-pill ${karmaChain === c.id ? "active" : ""}" data-km-chain="${escapeHtml(c.id)}" type="button">${escapeHtml(c.label)}</button>`).join("")}
+        </div>
+        <div class="km-legend">
+          ${Object.entries(edgeTypes).map(([, et]) => `<span><i style="background:${et.color};"></i>${escapeHtml(et.label)}</span>`).join("")}
+        </div>
+      </div>
+      <div class="km-canvas-wrap">${svg}</div>
+      ${inspHtml}
+    `;
+
+    box.querySelectorAll("[data-km-chain]").forEach((b) => {
+      b.onclick = () => { karmaChain = b.dataset.kmChain; renderKarma(); };
+    });
+    box.querySelectorAll(".km-node.is-open").forEach((g) => {
+      const pick = () => { karmaSelectedId = g.dataset.kmId; renderKarma(); };
+      g.onclick = pick;
+      g.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } };
+    });
+    box.querySelectorAll("[data-km-jump]").forEach((b) => {
+      b.onclick = () => { karmaSelectedId = b.dataset.kmJump; renderKarma(); };
     });
   }
 

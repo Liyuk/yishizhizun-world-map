@@ -22,6 +22,7 @@ WEB_FILES = [
     "data.js",
     "codex_data.js",
     "wiki_data.js",
+    "features_data.js",
 ]
 TEXT_EXTS = {".html", ".js", ".css"}
 REF_PATTERN = re.compile(r"\.\./assets/[A-Za-z0-9_./\-]+")

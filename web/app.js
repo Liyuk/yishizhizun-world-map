@@ -64,8 +64,60 @@
     adj.get(rt.to).push({ to: rt.from, rt });
   });
 
-  const ASSET_VER = "781";
+  const ASSET_VER = "790";
   const VOL_STORAGE_KEY = "yszz_vol";
+  const SEAL_STORAGE_KEY = "yszz_seals_v1";
+  const FEATURES = window.YSZZ_FEATURES || { loreQuotes: {}, samsaraMissions: [], karmaWeave: {} };
+  const LORE_QUOTES = FEATURES.loreQuotes || {};
+  const SAMSARA_MISSIONS = FEATURES.samsaraMissions || [];
+  let sealTimer = null;
+  let sealFilter = "all";
+  let currentMission = null;
+  let missionForceUnseal = false;
+
+  function loadSeals() {
+    try {
+      const raw = localStorage.getItem(SEAL_STORAGE_KEY);
+      const parsed = raw ? JSON.parse(raw) : {};
+      return parsed && typeof parsed === "object" ? parsed : {};
+    } catch (_) { return {}; }
+  }
+  function saveSeals(seals) {
+    try { localStorage.setItem(SEAL_STORAGE_KEY, JSON.stringify(seals)); } catch (_) {}
+  }
+  function updateSealBadge() {
+    const badge = document.getElementById("sealCountBadge");
+    if (!badge) return;
+    badge.textContent = String(Object.keys(loadSeals()).length);
+  }
+  function showSealToast(msg) {
+    const el = document.getElementById("sealToast");
+    const txt = document.getElementById("sealToastText");
+    if (!el || !txt) return;
+    txt.textContent = msg;
+    el.classList.remove("hidden");
+    clearTimeout(sealTimer);
+    sealTimer = setTimeout(() => el.classList.add("hidden"), 2600);
+  }
+  function recordSeal(id, name, type = "poi") {
+    if (!id || !name) return;
+    const seals = loadSeals();
+    if (seals[id]) return;
+    seals[id] = { ts: Date.now(), name, type };
+    saveSeals(seals);
+    updateSealBadge();
+    showSealToast(`印玺入册：${name} · 已集 ${Object.keys(seals).length} 枚`);
+  }
+  function getLoreQuoteHtml(id, asTooltip = false) {
+    const q = LORE_QUOTES[id];
+    if (!q || !q.text) return "";
+    const locked = activeVolume < (q.minVol || 1);
+    const body = locked ? "此地风物，尚未入卷" : q.text;
+    if (asTooltip) {
+      return `<span class="tooltip-lore${locked ? " is-locked" : ""}">「${escapeHtml(body)}」</span>`;
+    }
+    return `<div class="poi-lore-quote${locked ? " is-locked" : ""}">「${escapeHtml(body)}」${locked ? ` <small>（卷${q.minVol}启封）</small>` : ""}</div>`;
+  }
   function escapeHtml(s) {
     return String(s ?? "")
       .replace(/&/g, "&amp;")
@@ -536,7 +588,7 @@
       zIndexOffset: (p.tier === 1 ? 400 : 250) + (p.has_interior ? 120 : 0) + (p.sprite_key === highlightSpriteKey ? 600 : 0),
     });
     const tipMeta = [LAYER_LABELS[p.building_layer] || "地标", p.first_chapter || ""].filter(Boolean).join(" · ");
-    m.bindTooltip(`<strong>${escapeHtml(pLabel)}</strong>${stTag}<br/><span style="color:#c8b694;font-size:10px;">${escapeHtml(tipMeta)}${p.has_interior ? " · 双击入内图" : ""}</span>`, {
+    m.bindTooltip(`<strong>${escapeHtml(pLabel)}</strong>${stTag}<br/><span style="color:#c8b694;font-size:10px;">${escapeHtml(tipMeta)}${p.has_interior ? " · 双击入内图" : ""}</span>${getLoreQuoteHtml(p.id, true)}`, {
       direction: "top", offset: [0, -Math.round(sz * 0.45)], className: "atlas-tooltip",
     });
     m.on("click", (e) => { L.DomEvent.stopPropagation(e); customOnClick ? customOnClick() : showPoiDetail(p.id); });
@@ -757,6 +809,7 @@
     }
     updateHud(); updateScale();
     if (!skipPanel) showRegionDetail(rid);
+    if (isCosmosRegionVisible(r)) recordSeal(r.id, r.name, "sw");
   }
 
   function enterL2(poiId, skipHash = false) {
@@ -764,6 +817,7 @@
     if (!im) return;
     const owner = poiMap.get(poiId);
     if (owner && owner.plane) currentPlane = owner.plane;
+    if (owner && isPoiVisible(owner)) recordSeal(owner.id, displayPoiName(owner), "poi");
     viewMode = "L2"; activeInteriorId = poiId; activePlaneBgKey = null;
     if (!skipHash) syncHash(`#/l2/${poiId}`);
     setSelectedNode(null);
@@ -1054,6 +1108,7 @@
     }
     openPanel("detail");
     setSelectedNode(pid);
+    recordSeal(p.id, displayPoiName(p), "poi");
     if (!skipHash) syncHash(`#/poi/${pid}`);
     if (viewMode === "SW" && p.region_id === activeSwId) {
       focusOnPoint((p.local_x || 0.5) * curSwW, (p.local_y || 0.5) * curSwH, forceFly, 2.5);
@@ -1131,6 +1186,7 @@
         <div class="dossier-stamp">档 · ${escapeHtml(pLabel)}</div>
         <div class="sprite-pedestal"><img src="${escapeHtml(url)}" onerror="this.onerror=null;this.src='${fallbackSrc}'" alt="${escapeHtml(pLabel)}"/><div><h2 class="d-title">${escapeHtml(pLabel)}</h2><div style="font-size:11px;color:#5a4128;">${LAYER_LABELS[p.building_layer] || "地标"} · ${escapeHtml(p.first_chapter || "")}${mentionsHtml}${state !== "normal" ? ` · 当前态：${state}` : ""}</div></div></div>
         <div class="d-badges"><span class="badge cinnabar">${p.recommended_realm}</span><span class="badge gold">${p.zone_safety}</span>${(p.services || []).map((s) => `<span class="badge jade">${s}</span>`).join("")}</div>
+        ${getLoreQuoteHtml(p.id, false)}
         <p class="dossier-dropcap">${p.canon_note || ""}</p>
         <div class="dossier-meta-grid">
           <strong>所属域界</strong><span>${reg ? reg.name : PLANE_LABELS[p.plane] || ""}</span>
@@ -1182,7 +1238,7 @@
     const rFiguresHtml = (r.key_figures && r.key_figures.length)
       ? `<div class="d-section"><h3>原著关联人物（${r.key_figures.length}）</h3><div class="figure-chip-row">${(activeVolume < 8 ? r.key_figures.slice(0, 6) : r.key_figures).map((fn) => `<a class="figure-chip" href="${wikiHref(`#/char/${encodeURIComponent(fn)}`)}" title="查看「${escapeHtml(fn)}」人物Wiki与足迹">${escapeHtml(fn)}</a>`).join("")}</div></div>`
       : "";
-    panelBody.innerHTML = `<h2 class="d-title">${escapeHtml(r.name)}</h2><div class="d-sub">${escapeHtml(r.subtitle || "")}</div><p>${escapeHtml(r.summary)}</p>${rFiguresHtml}<div class="d-section"><h3>域内据点（${rPois.length}）</h3><div class="card-list">${rPois.map((p) => `<div class="mini-card" data-p="${escapeHtml(p.id)}"><img class="thumb" src="${escapeHtml(p.sprite)}"/><div><div class="mc-title">${escapeHtml(displayPoiName(p))}</div><div class="mc-desc">${escapeHtml(p.first_chapter)}</div></div></div>`).join("")}</div></div>`;
+    panelBody.innerHTML = `<h2 class="d-title">${escapeHtml(r.name)}</h2><div class="d-sub">${escapeHtml(r.subtitle || "")}</div>${getLoreQuoteHtml(r.id, false)}<p>${escapeHtml(r.summary)}</p>${rFiguresHtml}<div class="d-section"><h3>域内据点（${rPois.length}）</h3><div class="card-list">${rPois.map((p) => `<div class="mini-card" data-p="${escapeHtml(p.id)}"><img class="thumb" src="${escapeHtml(p.sprite)}"/><div><div class="mc-title">${escapeHtml(displayPoiName(p))}</div><div class="mc-desc">${escapeHtml(p.first_chapter)}</div></div></div>`).join("")}</div></div>`;
     panelBody.querySelectorAll("[data-p]").forEach((el) => { el.onclick = () => showPoiDetail(el.dataset.p); });
   }
 
@@ -1816,6 +1872,10 @@
   document.addEventListener("keydown", (e) => {
     if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
     if (e.key === "Escape") {
+      const sbm = document.getElementById("sealBookModal");
+      if (sbm && !sbm.classList.contains("hidden")) { sbm.classList.add("hidden"); return; }
+      const sm = document.getElementById("samsaraModal");
+      if (sm && !sm.classList.contains("hidden")) { sm.classList.add("hidden"); return; }
       const lb = document.getElementById("assetLightbox");
       if (lb && !lb.classList.contains("hidden")) { closeAssetLightbox(); return; }
       closePanel();
@@ -1824,8 +1884,335 @@
     if (e.key === "m" || e.key === "M") document.getElementById("btnReset").click();
   });
 
+  // ── Feature 1: Seal Book Collection Modal + PNG Export ──
+  function sealShortChars(name) {
+    const clean = String(name || "").replace(/[·（）()【】\s—-]/g, "");
+    return clean.slice(0, 4) || "印";
+  }
+  function getUnlockedSealItems() {
+    const items = [];
+    DATA.regions.forEach((r) => {
+      if (r.layer === "small_world") {
+        if (isCosmosRegionVisible(r)) {
+          items.push({ id: r.id, name: r.name, type: "sw", regionId: r.id, regionName: "诸天小世界（18 界）" });
+        }
+        return;
+      }
+      DATA.pois.filter((p) => p.region_id === r.id && isPoiVisible(p)).forEach((p) => {
+        items.push({ id: p.id, name: displayPoiName(p), type: "poi", regionId: r.id, regionName: r.name });
+      });
+    });
+    return items;
+  }
+  function renderSealBook() {
+    const body = document.getElementById("sealBookBody");
+    const meta = document.getElementById("sealBookMeta");
+    if (!body) return;
+    const seals = loadSeals();
+    const allItems = getUnlockedSealItems();
+    const earnedCount = allItems.filter((it) => !!seals[it.id]).length;
+    const totalCount = allItems.length || 1;
+    const pct = Math.round((earnedCount / totalCount) * 100);
+    if (meta) meta.textContent = `当前进度：${VOLUME_NAMES[activeVolume]} · 已钤印 ${earnedCount} / ${totalCount} 枚（${pct}%）`;
+
+    const filtered = allItems.filter((it) => {
+      if (sealFilter === "earned") return !!seals[it.id];
+      if (sealFilter === "missing") return !seals[it.id];
+      return true;
+    });
+    const groups = new Map();
+    filtered.forEach((it) => {
+      if (!groups.has(it.regionName)) groups.set(it.regionName, []);
+      groups.get(it.regionName).push(it);
+    });
+    let html = `
+      <div class="seal-progress-wrap">
+        <div class="seal-progress-top">
+          <span><strong>游历进度：</strong>${earnedCount} / ${totalCount} 枚</span>
+          <span>${pct}%</span>
+        </div>
+        <div class="seal-bar-track"><div class="seal-bar-fill" style="width:${pct}%"></div></div>
+      </div>
+      <div class="seal-filter-row">
+        <button class="seal-filter-btn ${sealFilter === "all" ? "active" : ""}" data-sf="all" type="button">全部 (${allItems.length})</button>
+        <button class="seal-filter-btn ${sealFilter === "earned" ? "active" : ""}" data-sf="earned" type="button">已集 (${earnedCount})</button>
+        <button class="seal-filter-btn ${sealFilter === "missing" ? "active" : ""}" data-sf="missing" type="button">未集 (${allItems.length - earnedCount})</button>
+      </div>
+    `;
+    if (!groups.size) {
+      html += `<div class="st-locked"><p>当前筛选条件下暂无印玺。去地图上多逛几座城池或小世界吧！</p></div>`;
+    } else {
+      groups.forEach((list, rName) => {
+        const gEarned = list.filter((it) => !!seals[it.id]).length;
+        html += `<div class="seal-region-sec"><div class="seal-region-head"><span>${escapeHtml(rName)}</span><small>${gEarned} / ${list.length}</small></div><div class="seal-grid">`;
+        list.forEach((it) => {
+          const earned = !!seals[it.id];
+          const sc = sealShortChars(it.name);
+          html += `<button class="seal-tile${earned ? " is-earned" : ""}" data-seal-id="${escapeHtml(it.id)}" data-seal-type="${it.type}" type="button" title="${escapeHtml(it.name)}（${earned ? "已钤印，点击前往" : "未游历，点击前往"}）">
+            <span class="seal-square">${escapeHtml(sc.slice(0, 2))}<br/>${escapeHtml(sc.slice(2, 4) || "印")}</span>
+            <span class="seal-tile-name">${escapeHtml(it.name)}</span>
+          </button>`;
+        });
+        html += `</div></div>`;
+      });
+    }
+    body.innerHTML = html;
+    body.querySelectorAll("[data-sf]").forEach((b) => {
+      b.onclick = () => { sealFilter = b.dataset.sf; renderSealBook(); };
+    });
+    body.querySelectorAll("[data-seal-id]").forEach((b) => {
+      b.onclick = () => {
+        document.getElementById("sealBookModal").classList.add("hidden");
+        const id = b.dataset.sealId;
+        if (b.dataset.sealType === "sw") {
+          enterSmallWorld(id);
+        } else {
+          const p = poiMap.get(id);
+          if (p) {
+            if (p.plane === "cosmos") enterSmallWorld(p.region_id);
+            else switchPlane(p.plane);
+            showPoiDetail(p.id, false, true);
+          }
+        }
+      };
+    });
+  }
+  function exportSealBookPng() {
+    const seals = loadSeals();
+    const allItems = getUnlockedSealItems();
+    const earned = allItems.filter((it) => !!seals[it.id]);
+    const canvas = document.createElement("canvas");
+    canvas.width = 1200; canvas.height = 800;
+    const ctx = canvas.getContext("2d");
+    const grad = ctx.createRadialGradient(600, 380, 60, 600, 400, 760);
+    grad.addColorStop(0, "#f2e5c6"); grad.addColorStop(1, "#cbb184");
+    ctx.fillStyle = grad; ctx.fillRect(0, 0, 1200, 800);
+    ctx.strokeStyle = "#8f2319"; ctx.lineWidth = 4; ctx.strokeRect(24, 24, 1152, 752);
+    ctx.strokeStyle = "#a67d37"; ctx.lineWidth = 1.5; ctx.strokeRect(34, 34, 1132, 732);
+    ctx.fillStyle = "#2b1d12"; ctx.font = "bold 40px 'Songti SC', serif"; ctx.textAlign = "center";
+    ctx.fillText("《一世之尊》诸天游历印谱", 600, 96);
+    ctx.fillStyle = "#6e4e2e"; ctx.font = "20px 'Songti SC', serif";
+    ctx.fillText(`阅读进度：${VOLUME_NAMES[activeVolume]} ｜ 已集 ${earned.length} / ${allItems.length} 枚`, 600, 134);
+    const cols = 10, startX = 95, startY = 186, gapX = 104, gapY = 112;
+    const shown = earned.slice(0, 40);
+    if (!shown.length) {
+      ctx.fillStyle = "#7a5c3c"; ctx.font = "24px 'Songti SC', serif";
+      ctx.fillText("尚未钤印任何城池，快去探索真实界与诸天小世界吧", 600, 410);
+    } else {
+      shown.forEach((it, i) => {
+        const cx = startX + (i % cols) * gapX;
+        const cy = startY + Math.floor(i / cols) * gapY;
+        ctx.fillStyle = "#9e2920"; ctx.fillRect(cx, cy, 68, 68);
+        ctx.strokeStyle = "#f2d68a"; ctx.lineWidth = 2; ctx.strokeRect(cx + 3, cy + 3, 62, 62);
+        const sc = sealShortChars(it.name);
+        ctx.fillStyle = "#fff4d6"; ctx.font = "bold 18px 'Songti SC', serif";
+        ctx.fillText(sc.slice(0, 2), cx + 34, cy + 30);
+        ctx.fillText(sc.slice(2, 4) || "印", cx + 34, cy + 54);
+        ctx.fillStyle = "#3a2717"; ctx.font = "12px 'Songti SC', serif";
+        ctx.fillText(it.name.slice(0, 6), cx + 34, cy + 88);
+      });
+      if (earned.length > shown.length) {
+        ctx.fillStyle = "#6e4e2e"; ctx.font = "16px 'Songti SC', serif";
+        ctx.fillText(`……另已收录 ${earned.length - shown.length} 枚印玺`, 600, 668);
+      }
+    }
+    ctx.fillStyle = "#6e4e2e"; ctx.font = "15px serif";
+    ctx.fillText("liyuk.github.io/yishizhizun-world-map", 600, 742);
+    const a = document.createElement("a");
+    a.download = "yszz-seal-book.png";
+    a.href = canvas.toDataURL("image/png");
+    a.click();
+    showSealToast("已导出「游历印谱」PNG");
+  }
+
+  // ── Feature 2: Samsara Mission Card Modal + Deep Link + PNG Export ──
+  function drawCjkWrapped(ctx, text, x, y, maxW, lineH, maxLines = 4) {
+    const chars = Array.from(String(text || ""));
+    let line = "", lines = [];
+    for (const ch of chars) {
+      const test = line + ch;
+      if (ctx.measureText(test).width > maxW && line) {
+        lines.push(line); line = ch;
+        if (lines.length >= maxLines) break;
+      } else line = test;
+    }
+    if (line && lines.length < maxLines) lines.push(line);
+    lines.forEach((ln, i) => ctx.fillText(ln, x, y + i * lineH));
+    return y + lines.length * lineH;
+  }
+  function pickRandomMission() {
+    const rf = document.getElementById("samsaraRealmFilter")?.value || "all";
+    let pool = SAMSARA_MISSIONS.filter((m) => m.vol <= activeVolume);
+    if (rf !== "all") {
+      const sub = pool.filter((m) => m.realmTag === rf);
+      if (sub.length) pool = sub;
+    }
+    if (!pool.length) pool = SAMSARA_MISSIONS.slice(0, 1);
+    const candidates = pool.length > 1 && currentMission ? pool.filter((m) => m.id !== currentMission.id) : pool;
+    currentMission = candidates[Math.floor(Math.random() * candidates.length)];
+    missionForceUnseal = false;
+    renderSamsaraCard();
+  }
+  function renderSamsaraCard() {
+    const area = document.getElementById("samsaraCardArea");
+    const btnGoto = document.getElementById("btnMissionGoto");
+    const btnCopy = document.getElementById("btnMissionCopyLink");
+    const btnPng = document.getElementById("btnExportMissionPng");
+    if (!area || !currentMission) return;
+    const m = currentMission;
+    const locked = m.vol > activeVolume && !missionForceUnseal;
+    if (btnGoto) btnGoto.disabled = locked;
+    if (btnCopy) btnCopy.disabled = locked;
+    if (btnPng) btnPng.disabled = locked;
+    if (locked) {
+      area.innerHTML = `<div class="samsara-tablet st-locked">
+        <h3>⚠ 天机封存 · 第 ${m.vol} 卷任务</h3>
+        <p>该任务涉及第 ${m.vol} 卷剧情，当前进度（${VOLUME_NAMES[activeVolume]}）已自动防剧透遮蔽。</p>
+        <button id="btnUnsealMission" class="p-btn" type="button">提前启封此任务</button>
+      </div>`;
+      const ub = document.getElementById("btnUnsealMission");
+      if (ub) ub.onclick = () => { missionForceUnseal = true; renderSamsaraCard(); };
+      return;
+    }
+    const mates = (m.teammates || []).map((t) =>
+      `<a class="figure-chip" href="${wikiHref(`#/char/${encodeURIComponent(t.name)}`)}" title="查看 ${escapeHtml(t.name)} 人物档案">${escapeHtml(t.name)} <small>(${escapeHtml(t.realm)})</small></a>`
+    ).join("");
+    area.innerHTML = `
+      <div class="samsara-tablet">
+        <div class="st-top">
+          <div>
+            <div class="st-voice">${escapeHtml(m.voiceLine || "")}</div>
+            <h3 class="st-title">${escapeHtml(m.title)}</h3>
+            <div class="st-meta">世界：${escapeHtml(m.worldName)} ｜ 卷${m.vol} ｜ 境界：${escapeHtml(m.realmTag)}</div>
+          </div>
+          <span class="st-diff d-${escapeHtml(m.difficulty)}">${escapeHtml(m.difficulty)}</span>
+        </div>
+        <div class="st-row"><h4>主线目标</h4><p>${escapeHtml(m.objective)}</p></div>
+        <div class="st-row is-danger"><h4>轮回禁制</h4><p>${escapeHtml(m.taboo)}</p></div>
+        <div class="st-row"><h4>推荐小队</h4><div class="figure-chip-row">${mates}</div></div>
+        <div class="st-split">
+          <div class="st-row"><h4>善功奖励</h4><p>${escapeHtml(m.reward)}</p></div>
+          <div class="st-row is-danger"><h4>失败代价</h4><p>${escapeHtml(m.penalty)}</p></div>
+        </div>
+      </div>`;
+  }
+  function openSamsaraModal(missionId = null) {
+    const modal = document.getElementById("samsaraModal");
+    if (!modal) return;
+    modal.classList.remove("hidden");
+    if (missionId) {
+      const hit = SAMSARA_MISSIONS.find((m) => m.id === missionId);
+      if (hit) { currentMission = hit; missionForceUnseal = false; renderSamsaraCard(); return; }
+    }
+    if (!currentMission || currentMission.vol > activeVolume) pickRandomMission();
+    else renderSamsaraCard();
+  }
+  function exportMissionPng() {
+    if (!currentMission) return;
+    const m = currentMission;
+    const c = document.createElement("canvas");
+    c.width = 900; c.height = 1120;
+    const ctx = c.getContext("2d");
+    ctx.fillStyle = "#120c08"; ctx.fillRect(0, 0, 900, 1120);
+    // Decorative Samsara ring
+    ctx.strokeStyle = "rgba(201,163,90,0.16)"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(450, 220, 160, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(450, 220, 132, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = "#c9a35a"; ctx.lineWidth = 3; ctx.strokeRect(28, 28, 844, 1064);
+    ctx.strokeStyle = "rgba(240,215,156,0.35)"; ctx.lineWidth = 1; ctx.strokeRect(42, 42, 816, 1036);
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#c9a35a"; ctx.font = "22px 'Songti SC', serif";
+    ctx.fillText("六道轮回空间 · 任务令", 450, 102);
+    ctx.fillStyle = "#f4d892"; ctx.font = "italic 20px 'Songti SC', serif";
+    ctx.fillText(m.voiceLine || "", 450, 148);
+    ctx.fillStyle = "#fbf0d8"; ctx.font = "bold 46px 'Songti SC', serif";
+    ctx.fillText(m.title, 450, 228);
+    ctx.fillStyle = "#c8b694"; ctx.font = "20px 'Songti SC', serif";
+    ctx.fillText(`${m.worldName}  ｜  卷${m.vol}  ｜  ${m.difficulty}级  ｜  ${m.realmTag}`, 450, 272);
+    ctx.textAlign = "left";
+    let y = 340;
+    const drawBox = (label, body, danger = false) => {
+      ctx.fillStyle = danger ? "rgba(168,46,36,0.18)" : "rgba(255,245,220,0.06)";
+      ctx.fillRect(72, y, 756, 136);
+      ctx.strokeStyle = danger ? "rgba(214,91,79,0.55)" : "rgba(201,163,90,0.35)";
+      ctx.lineWidth = 1.5; ctx.strokeRect(72, y, 756, 136);
+      ctx.fillStyle = danger ? "#ffaaa0" : "#f0d79c"; ctx.font = "bold 18px 'Songti SC', serif";
+      ctx.fillText(label, 96, y + 32);
+      ctx.fillStyle = "#f5e9cf"; ctx.font = "21px 'Songti SC', serif";
+      drawCjkWrapped(ctx, body, 96, y + 66, 708, 30, 2);
+      y += 156;
+    };
+    drawBox("主线目标", m.objective);
+    drawBox("轮回禁制", m.taboo, true);
+    drawBox("推荐小队", (m.teammates || []).map((t) => `${t.name}(${t.realm})`).join("  ·  "));
+    drawBox("善功奖励", m.reward);
+    drawBox("失败代价", m.penalty, true);
+    ctx.textAlign = "center"; ctx.fillStyle = "#9e865c"; ctx.font = "16px serif";
+    ctx.fillText("liyuk.github.io/yishizhizun-world-map", 450, 1054);
+    const a = document.createElement("a");
+    a.download = `yszz-mission-${m.id}.png`;
+    a.href = c.toDataURL("image/png");
+    a.click();
+    showSealToast("已导出轮回任务卡 PNG");
+  }
+
+  // Bind Feature 1 & 2 buttons
+  const btnSealBook = document.getElementById("btnSealBook");
+  if (btnSealBook) btnSealBook.onclick = () => { renderSealBook(); document.getElementById("sealBookModal").classList.remove("hidden"); };
+  ["btnCloseSealBook", "btnCloseSealBook2"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.onclick = () => document.getElementById("sealBookModal").classList.add("hidden");
+  });
+  const btnResetSeals = document.getElementById("btnResetSeals");
+  if (btnResetSeals) btnResetSeals.onclick = () => {
+    if (!confirm("确定清空全部已收集的印玺记录吗？")) return;
+    saveSeals({}); updateSealBadge(); renderSealBook();
+  };
+  const btnExportSealPng = document.getElementById("btnExportSealPng");
+  if (btnExportSealPng) btnExportSealPng.onclick = exportSealBookPng;
+
+  const btnSamsara = document.getElementById("btnSamsara");
+  if (btnSamsara) btnSamsara.onclick = () => openSamsaraModal();
+  const btnCloseSamsara = document.getElementById("btnCloseSamsara");
+  if (btnCloseSamsara) btnCloseSamsara.onclick = () => document.getElementById("samsaraModal").classList.add("hidden");
+  const btnDrawMission = document.getElementById("btnDrawMission");
+  if (btnDrawMission) btnDrawMission.onclick = pickRandomMission;
+  const btnMissionGoto = document.getElementById("btnMissionGoto");
+  if (btnMissionGoto) btnMissionGoto.onclick = () => {
+    if (!currentMission) return;
+    document.getElementById("samsaraModal").classList.add("hidden");
+    if (currentMission.targetType === "sw") {
+      enterSmallWorld(currentMission.targetId);
+    } else {
+      const p = poiMap.get(currentMission.targetId);
+      if (p) {
+        if (p.plane === "cosmos") enterSmallWorld(p.region_id);
+        else switchPlane(p.plane);
+        showPoiDetail(p.id, false, true);
+      }
+    }
+  };
+  const btnMissionCopyLink = document.getElementById("btnMissionCopyLink");
+  if (btnMissionCopyLink) btnMissionCopyLink.onclick = () => {
+    if (!currentMission) return;
+    const url = `${location.origin}${location.pathname}?mission=${encodeURIComponent(currentMission.id)}&vol=${activeVolume}`;
+    navigator.clipboard?.writeText(url).catch(() => {});
+    showSealToast("已复制任务深链");
+  };
+  const btnExportMissionPng = document.getElementById("btnExportMissionPng");
+  if (btnExportMissionPng) btnExportMissionPng.onclick = exportMissionPng;
+  ["sealBookModal", "samsaraModal"].forEach((mid) => {
+    const mEl = document.getElementById(mid);
+    if (mEl) mEl.addEventListener("click", (e) => { if (e.target === mEl) mEl.classList.add("hidden"); });
+  });
+
   // Boot! Antique silk-mounted scroll + WebP tile pyramid + Unified 8-Volume Bar + Hash deep link
+  updateSealBadge();
   map.fitBounds(straddleBounds, { padding: [22, 22], animate: false });
   setVolume(activeVolume, true);
   if (!applyHash()) renderPlane();
+  try {
+    const qMission = new URLSearchParams(location.search).get("mission");
+    if (qMission) openSamsaraModal(qMission);
+  } catch (_) {}
 })();
