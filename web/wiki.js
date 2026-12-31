@@ -343,8 +343,17 @@
       </div>`;
     }).join("") || `<p style="font-size:12.5px;color:#5c4228;">暂无时间线里程碑。</p>`;
 
-    const portraitHtml = c.portrait
-      ? `<img class="profile-portrait" src="${escapeHtml(c.portrait)}?v=793" alt="${escapeHtml(c.name)}" loading="lazy" decoding="async" />`
+    const stages = Array.isArray(c.portrait_stages) ? c.portrait_stages : [];
+    const unlockedStages = stages.filter((s) => s.min_vol <= wikiVolume);
+    const activeStage = unlockedStages.find((s) => wikiVolume >= s.min_vol && wikiVolume <= s.max_vol)
+      || unlockedStages[unlockedStages.length - 1]
+      || stages[0];
+    const heroPortraitUrl = activeStage ? activeStage.url : c.portrait;
+    const stagePillsHtml = unlockedStages.length >= 2
+      ? `<div class="portrait-stage-pills">${unlockedStages.map((s) => `<button type="button" class="ps-pill${activeStage && s.url === activeStage.url ? " active" : ""}" data-pstage="${escapeHtml(s.url)}">${escapeHtml(s.label)}</button>`).join("")}</div>`
+      : "";
+    const portraitHtml = heroPortraitUrl
+      ? `<div class="profile-portrait-col"><img id="profilePortraitImg" class="profile-portrait" src="${escapeHtml(heroPortraitUrl)}?v=793" alt="${escapeHtml(c.name)}" loading="lazy" decoding="async" />${stagePillsHtml}</div>`
       : "";
     el.innerHTML = `
       <div class="profile-card">
@@ -406,6 +415,13 @@
       </div>
     `;
 
+    el.querySelectorAll(".ps-pill").forEach((btn) => {
+      btn.onclick = () => {
+        const img = el.querySelector("#profilePortraitImg");
+        if (img) img.src = `${btn.dataset.pstage}?v=793`;
+        el.querySelectorAll(".ps-pill").forEach((x) => x.classList.toggle("active", x === btn));
+      };
+    });
     el.querySelectorAll("[data-cid]").forEach((node) => {
       node.onclick = () => openChar(node.dataset.cid);
     });

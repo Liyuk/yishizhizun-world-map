@@ -173,6 +173,22 @@
     return { atk: base.atk, def: base.def, heal: base.heal, ult };
   }
 
+  function getCharPortraitHtml(ch, flip = false, arenaMode = "fair") {
+    let url = ch && ch.portrait;
+    if (ch && Array.isArray(ch.portrait_stages) && ch.portrait_stages.length) {
+      if (arenaMode === "peak") {
+        url = ch.portrait_stages[ch.portrait_stages.length - 1].url;
+      } else {
+        const mid = ch.portrait_stages.find((s) => s.min_vol <= 4 && s.max_vol >= 2) || ch.portrait_stages[0];
+        url = mid.url;
+      }
+    }
+    if (url) {
+      return `<img class="ar-portrait-img${flip ? " is-flip" : ""}" src="${esc(url)}?v=793" alt="${esc(ch.name)}" loading="lazy" decoding="async" />`;
+    }
+    return getCharPortraitSvg(ch, flip);
+  }
+
   function getCharPortraitSvg(ch, flip = false) {
     const theme = CAMP_THEME[ch.camp] || CAMP_THEME["世家江湖"];
     const h = hashStr(ch.name || "侠");
@@ -695,7 +711,7 @@
             <div class="ar-stage-inner">
               <div class="ar-hud">
                 <div class="ar-fighter-hud side-a">
-                  <div class="ar-portrait-frame">${getCharPortraitSvg(stateA.char, false)}<span class="ar-realm-pill">${esc(stateA.realmName)}</span></div>
+                  <div class="ar-portrait-frame">${getCharPortraitHtml(stateA.char, false, mode)}<span class="ar-realm-pill">${esc(stateA.realmName)}</span></div>
                   <div class="ar-bars">
                     <div class="ar-f-title"><strong>${esc(stateA.name)}</strong><small>${esc(stateA.weaponName)} · ${esc(stateA.camp)}</small></div>
                     <div class="ar-bar hp"><i id="arHpA"></i><span>气血 <em id="arHpTxtA"></em></span></div>
@@ -713,7 +729,7 @@
                     <div class="ar-bar po"><i id="arPoB"></i><span>架势 <em id="arPoTxtB"></em></span></div>
                     <div id="arBuffB" class="ar-buffs"></div>
                   </div>
-                  <div class="ar-portrait-frame">${getCharPortraitSvg(stateB.char, true)}<span class="ar-realm-pill">${esc(stateB.realmName)}</span></div>
+                  <div class="ar-portrait-frame">${getCharPortraitHtml(stateB.char, true, mode)}<span class="ar-realm-pill">${esc(stateB.realmName)}</span></div>
                 </div>
               </div>
 

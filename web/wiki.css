@@ -569,12 +569,20 @@ html, body {
 .ar-portrait-svg { width: 100%; height: 100%; display: block; }
 .ar-portrait-svg.is-flip, .ar-portrait-img.is-flip { transform: scaleX(-1); }
 .ar-portrait-img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+.profile-portrait-col { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-right: 14px; flex-shrink: 0; }
 .profile-portrait {
   width: 96px; height: 96px; border-radius: 10px; flex-shrink: 0;
   object-fit: cover; object-position: center top;
   border: 2px solid #c9a35a; box-shadow: 0 4px 16px rgba(0,0,0,0.45);
-  margin-right: 14px;
 }
+.portrait-stage-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; max-width: 112px; }
+.ps-pill {
+  padding: 2px 6px; border-radius: 10px; font-size: 9.5px; cursor: pointer;
+  background: rgba(255,245,220,0.08); border: 1px solid rgba(201,163,90,0.4);
+  color: #5c4228; font-family: inherit; line-height: 1.3;
+}
+.ps-pill:hover { border-color: #8f2319; color: #8f2319; }
+.ps-pill.active { background: #8f2319; border-color: #c9a35a; color: #fff6dc; font-weight: 700; }
 .char-list-avatar {
   width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0;
   object-fit: cover; object-position: center top;

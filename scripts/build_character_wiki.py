@@ -1174,6 +1174,22 @@ def main():
                 "narrative": narr,
             })
 
+        portrait_dir = ROOT / "assets" / "v6_bespoke" / "portraits"
+        portrait_file = portrait_dir / f"{cid}.webp"
+        portrait_url = f"../assets/v6_bespoke/portraits/{cid}.webp" if portrait_file.is_file() else ""
+        STAGE_DEFS = {
+            "char_001": [(1, 1, "真定·少林僧", "char_001_v1"), (2, 6, "狂刀苏孟", "char_001"), (7, 8, "玉虚元始", "char_001_v7")],
+            "char_002": [(1, 6, "罗教圣女", "char_002"), (7, 8, "真空白莲", "char_002_v7")],
+            "char_003": [(1, 6, "洗剑天骄", "char_003"), (7, 8, "剑道彼岸", "char_003_v7")],
+            "char_004": [(1, 4, "浣花剑客", "char_004"), (5, 8, "魔君血穹苍", "char_004_v5")],
+            "char_005": [(1, 6, "琅琊才女", "char_005"), (7, 8, "广寒仙子", "char_005_v7")],
+            "char_041": [(1, 5, "北周将军", "char_041_v3"), (6, 8, "大周人皇", "char_041")],
+        }
+        portrait_stages = [
+            {"min_vol": lo, "max_vol": hi, "label": lbl, "url": f"../assets/v6_bespoke/portraits/{stem}.webp"}
+            for lo, hi, lbl, stem in STAGE_DEFS.get(cid, [])
+            if (portrait_dir / f"{stem}.webp").is_file()
+        ]
         characters_out.append({
             "id": cid,
             "name": c["name"],
@@ -1182,6 +1198,8 @@ def main():
             "faction": c["faction"],
             "realm": realm_val,
             "tier": c["tier"],
+            "portrait": portrait_url,
+            "portrait_stages": portrait_stages,
             "bio": bio,
             "signatures": sigs,
             "career_summary": career_summary,
