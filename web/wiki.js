@@ -266,9 +266,12 @@
     const listEl = document.getElementById("charList");
     listEl.innerHTML = filtered.map((c) => `
       <div class="char-item${c.id === activeCharId ? " active" : ""}" data-cid="${c.id}">
-        <div>
-          <div class="ci-name">${c.name}</div>
-          <div class="ci-sub">${c.camp} · ${c.faction}</div>
+        <div style="display:flex;align-items:center;min-width:0;flex:1;">
+          ${c.portrait ? `<img class="char-list-avatar" src="${escapeHtml(c.portrait)}?v=793" alt="" loading="lazy" decoding="async" />` : ""}
+          <div style="min-width:0;">
+            <div class="ci-name">${c.name}</div>
+            <div class="ci-sub">${c.camp} · ${c.faction}</div>
+          </div>
         </div>
         <div class="ci-hits">${c.mentions} 次</div>
       </div>
@@ -340,10 +343,14 @@
       </div>`;
     }).join("") || `<p style="font-size:12.5px;color:#5c4228;">暂无时间线里程碑。</p>`;
 
+    const portraitHtml = c.portrait
+      ? `<img class="profile-portrait" src="${escapeHtml(c.portrait)}?v=793" alt="${escapeHtml(c.name)}" loading="lazy" decoding="async" />`
+      : "";
     el.innerHTML = `
       <div class="profile-card">
         <div class="profile-head">
-          <div>
+          ${portraitHtml}
+          <div style="flex:1;min-width:0;">
             <h1 class="profile-name">${c.name}</h1>
             ${c.aliases && c.aliases.length ? `<div class="profile-aliases">别号 / 化身：${c.aliases.join(" · ")}</div>` : ""}
             <div class="profile-badges">
