@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>一世之尊 · 诸天万界舆图志</title>
+  <meta name="description" content="《一世之尊》诸天万界交互式舆图志：覆盖真实界、九重天、九幽地府与诸天星海（35 域界 · 180 地标 · 19 精绘城池宗门内图 · 18 诸天小世界），联动 272 位角色 Wiki 与全书逆向大纲。" />
+  <meta name="keywords" content="一世之尊,交互式地图,舆图志,世界观,角色Wiki,关系图谱,Leaflet,诸天万界" />
+  <meta name="author" content="Liyuk" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="theme-color" content="#17110b" />
+  <link rel="canonical" href="https://liyuk.github.io/yishizhizun-world-map/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%238f2319' stroke='%23e8c97a' stroke-width='4'/%3E%3Ctext x='32' y='28' font-size='20' font-family='serif' font-weight='bold' fill='%23fff2cf' text-anchor='middle' dominant-baseline='middle'%3E%E5%85%83%3C/text%3E%3Ctext x='32' y='48' font-size='20' font-family='serif' font-weight='bold' fill='%23fff2cf' text-anchor='middle' dominant-baseline='middle'%3E%E5%A7%8B%3C/text%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:site_name" content="一世之尊 · 诸天万界舆图志" />
+  <meta property="og:title" content="一世之尊 · 诸天万界交互式舆图志" />
+  <meta property="og:description" content="35 域界 · 180 地标 · 19 精绘城池宗门内图 · 18 诸天小世界 · 联动 272 角色 Wiki 与关系图谱。" />
+  <meta property="og:url" content="https://liyuk.github.io/yishizhizun-world-map/" />
+  <meta property="og:image" content="https://liyuk.github.io/yishizhizun-world-map/assets/og_cover.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="一世之尊 · 诸天万界交互式舆图志" />
+  <meta name="twitter:description" content="35 域界 · 180 地标 · 19 精绘城池宗门内图 · 18 诸天小世界 · 272 角色图谱。" />
+  <meta name="twitter:image" content="https://liyuk.github.io/yishizhizun-world-map/assets/og_cover.jpg" />
+  <link rel="stylesheet" href="vendor/leaflet.css" />
+  <link rel="stylesheet" href="style.css?v=780" />
+</head>
+<body>
+  <div id="gameViewport">
+    <div id="map"></div>
+
+    <!-- Subtle Antique Corner Frame -->
+    <div class="hud-frame">
+      <i class="corner tl"></i><i class="corner tr"></i>
+      <i class="corner bl"></i><i class="corner br"></i>
+    </div>
+
+    <!-- Minimalist Dark-Gold Top Header -->
+    <header class="atlas-topbar">
+      <div class="topbar-left">
+        <span class="seal">元始</span>
+        <div class="brand-meta">
+          <div class="brand-title">
+            一世之尊 · 舆图志
+            <span id="lodBadge" class="lod-badge">总图</span>
+            <span id="planeBadge" class="plane-badge">真实界</span>
+          </div>
+        </div>
+        <button id="btnStepBack" class="hud-mini-btn hidden" type="button">← 返回</button>
+        <button id="btnHome" class="hud-mini-btn ghost hidden" type="button">全图</button>
+        <button id="btnL2Mode" class="hud-mini-btn hidden" type="button" title="切换 L2 内图与小世界标注样式（全显徽章 / 精简印点）">标注：全显</button>
+      </div>
+
+      <!-- Unified 8-Volume Reading & Era Progress Bar (replaces duplicate Era bar!) -->
+      <div class="topbar-center">
+        <div id="volumeBar" class="volume-bar" role="radiogroup" aria-label="阅读卷进度与时代状态">
+          <span class="vol-label">卷次</span>
+          <div class="vol-track">
+            <button class="vol-node" data-vol="1" type="button" title="卷一 · 晋周并立">I</button>
+            <button class="vol-node" data-vol="2" type="button" title="卷二 · 晋周并立">II</button>
+            <button class="vol-node" data-vol="3" type="button" title="卷三 · 晋周并立">III</button>
+            <button class="vol-node" data-vol="4" type="button" title="卷四 · 正邪大战">IV</button>
+            <button class="vol-node" data-vol="5" type="button" title="卷五 · 大周一统">V</button>
+            <button class="vol-node" data-vol="6" type="button" title="卷六 · 大周一统">VI</button>
+            <button class="vol-node" data-vol="7" type="button" title="卷七 · 末劫九幽">VII</button>
+            <button class="vol-node active" data-vol="8" type="button" title="卷八 · 玉虚新纪（全图全开）">VIII</button>
+          </div>
+          <span id="eraTag" class="era-tag">玉虚新纪</span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="search-wrap">
+          <span class="search-ico">⌖</span>
+          <input id="searchInput" type="search" placeholder="寻城池、城内建筑、功法、小世界…" autocomplete="off" />
+          <div id="searchResults" class="search-results hidden"></div>
+        </div>
+        <button id="btnRoute" class="hud-btn accent" type="button">寻路</button>
+        <button id="btnJourney" class="hud-btn" type="button" title="自动回放主角孟奇在真实界的主要足迹（遵循当前卷次防剧透）">足迹</button>
+        <button id="btnFactions" class="hud-btn" type="button" title="按势力高亮世界地图据点">势力</button>
+        <button id="btnLayers" class="hud-btn" type="button">图层</button>
+        <button id="btnReset" class="hud-btn" type="button">归位</button>
+        <span class="topbar-sep" aria-hidden="true"></span>
+        <div class="wiki-menu-wrap" id="wikiMenuWrap">
+          <button class="hud-btn wiki-trigger" id="btnWikiMenu" type="button" aria-haspopup="menu" aria-expanded="false" title="打开典籍百科（人物 · 图谱 · 神兵 · 榜单 · 势力 · 纪元 · 大纲）">典籍百科 ▾</button>
+          <div class="wiki-dropdown" role="menu">
+            <a class="wd-item" href="wiki.html?v=780#/wiki" data-wiki-link="1" role="menuitem"><span>人物志</span><small>人物库</small></a>
+            <a class="wd-item" href="wiki.html?v=780#/graph" data-wiki-link="1" role="menuitem"><span>关系图谱</span><small>力导向</small></a>
+            <a class="wd-item" href="wiki.html?v=780#/arsenal" data-wiki-link="1" role="menuitem"><span>神兵绝学</span><small>图鉴</small></a>
+            <a class="wd-item" href="wiki.html?v=780#/rankings" data-wiki-link="1" role="menuitem"><span>江湖榜单</span><small>天/人榜</small></a>
+            <a class="wd-item" href="wiki.html?v=780#/factions" data-wiki-link="1" role="menuitem"><span>势力版图</span><small>宗门世家</small></a>
+            <a class="wd-item" href="wiki.html?v=780#/chronicle" data-wiki-link="1" role="menuitem"><span>纪元彼岸</span><small>大事记</small></a>
+            <a class="wd-item" href="wiki.html?v=780#/outline" data-wiki-link="1" role="menuitem"><span>全书大纲</span><small>分卷索引</small></a>
+            <div class="wd-sep" role="separator"></div>
+            <button id="btnOverview" class="wd-item" type="button" role="menuitem"><span>舆图总纲</span><small>侧栏</small></button>
+          </div>
+        </div>
+        <button id="btnAssets" class="hud-btn dev-only" type="button" title="开发工具：查看并预览全部原画资产">资产库</button>
+        <button id="btnEditor" class="hud-btn dev-only" type="button" title="开发工具：切换拖拽编辑模式">编辑</button>
+      </div>
+    </header>
+
+    <!-- Slim Sub-HUD Breadcrumb & Cursor Coordinates -->
+    <div class="atlas-subhud">
+      <div id="breadcrumbText" class="brand-crumb">真实界 · 卷八 · 玉虚新纪（全书全开）</div>
+      <div id="cursorReadout" class="cursor-readout">坐标 — ｜ 距神都 — 里</div>
+    </div>
+
+    <!-- Layer Popover -->
+    <div id="layerPopover" class="layer-popover hidden">
+      <div class="popover-title"><span>图层控制 · 独立建模</span><button id="btnClosePopover" type="button">×</button></div>
+      <div class="popover-sub">建筑与微件图层</div>
+      <label class="layer-item"><input type="checkbox" id="chkLayerCity" checked /> <span>城池关隘 <em id="cntCity"></em></span></label>
+      <label class="layer-item"><input type="checkbox" id="chkLayerSect" checked /> <span>宗门圣地 <em id="cntSect"></em></span></label>
+      <label class="layer-item"><input type="checkbox" id="chkLayerClan" checked /> <span>世家府邸 <em id="cntClan"></em></span></label>
+      <label class="layer-item"><input type="checkbox" id="chkLayerRuin" checked /> <span>秘境遗迹 <em id="cntRuin"></em></span></label>
+      <label class="layer-item"><input type="checkbox" id="chkLayerProps" checked /> <span>环境微件 <em id="cntProps"></em></span></label>
+      <div class="popover-sub" style="margin-top:8px;">辅助地理图层</div>
+      <label class="layer-item"><input type="checkbox" id="chkLayerLabels" checked /> <span>常驻铭牌（缩放自动降噪）</span></label>
+      <label class="layer-item"><input type="checkbox" id="chkLayerRoutes" checked /> <span>官道 / 水路 / 海路</span></label>
+      <label class="layer-item"><input type="checkbox" id="chkLayerPortals" checked /> <span>界门虚线</span></label>
+      <label class="layer-item"><input type="checkbox" id="chkLayerZones" checked /> <span>宋刻域界题字</span></label>
+    </div>
+
+    <!-- Floating Banners -->
+    <div id="statusBanner" class="status-banner hidden">
+      <span id="statusBannerText"></span>
+      <button id="btnClearStatus" type="button">关闭 ×</button>
+    </div>
+
+    <!-- Meng Qi Journey Playback Toast -->
+    <div id="journeyToast" class="journey-toast hidden" aria-live="polite">
+      <span class="jt-seal">行</span>
+      <div class="jt-body">
+        <div id="journeyStageTitle" class="jt-title">孟奇足迹漫游</div>
+        <div id="journeyStageSub" class="jt-sub">准备启程…</div>
+      </div>
+      <button id="btnStopJourney" class="jt-stop" type="button">停止</button>
+    </div>
+
+    <!-- Right Floating Archive Scroll Panel -->
+    <aside id="scrollPanel" class="scroll-panel collapsed">
+      <div class="panel-tabs">
+        <button class="ptab active" data-tab="detail" type="button">详志</button>
+        <button class="ptab" data-tab="route" type="button">寻路</button>
+        <button class="ptab" data-tab="worlds" type="button">小世界</button>
+        <button class="ptab" data-tab="assets" type="button">资产库</button>
+        <button id="btnClosePanel" class="panel-close" type="button">×</button>
+      </div>
+      <div id="panelBody" class="panel-body"></div>
+    </aside>
+
+    <!-- Floating Scroll Loader Pill (fades cleanly when overlays finish loading) -->
+    <div id="mapLoader" class="map-loader hidden" aria-live="polite">
+      <span class="ml-seal">卷</span>
+      <span id="mapLoaderText">展卷中…</span>
+    </div>
+
+    <!-- Asset Library Lightbox Preview Modal -->
+    <div id="assetLightbox" class="asset-lightbox hidden" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+      <div class="lb-card">
+        <div class="lb-head">
+          <div>
+            <div id="lbTitle" class="lb-title"></div>
+            <div id="lbMeta" class="lb-meta"></div>
+          </div>
+          <button id="btnCloseLightbox" class="lb-close" type="button" aria-label="关闭预览">×</button>
+        </div>
+        <div class="lb-stage">
+          <img id="lbImg" alt="资产大图预览" />
+        </div>
+        <div class="lb-foot">
+          <code id="lbPath" class="lb-path"></code>
+          <div class="lb-actions">
+            <button id="lbHighlightBtn" class="p-btn hidden" type="button">在全图高亮引用据点</button>
+            <button id="lbCloseBtn" class="p-btn dark" type="button">关闭</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom-Left Scale Bar -->
+    <div class="hud-bl">
+      <div class="scale-bar">
+        <div class="scale-line"><span id="scaleLabel">2000 里</span></div>
+        <div class="scale-note">全屏 6144×3456 WebP 瓦片 · 东西约 12,900 里</div>
+      </div>
+    </div>
+
+    <!-- Bottom-Right Key Hints -->
+    <div class="hud-br">
+      <span><kbd>双击</kbd> 入内图</span>
+      <span><kbd>右键</kbd> 返回</span>
+      <span><kbd>M</kbd> 归位</span>
+      <span><kbd>ESC</kbd> 收起</span>
+    </div>
+  </div>
+
+  <script src="vendor/leaflet.js"></script>
+  <script src="data.js?v=780"></script>
+  <script src="codex_data.js?v=780"></script>
+  <script src="app.js?v=780"></script>
+</body>
+</html>

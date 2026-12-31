@@ -1,0 +1,929 @@
+#!/usr/bin/env python3
+"""Build 《一世之尊》 v4.8 (M1-M3 Complete: 3-Plane Coaxial World + WoW Star Sea + 5-Era State Machine + 8 L2 Interiors + 100+ Props + Game DB).
+
+Reuses the validated v3.3 canon POIs & routes, remaps:
+- Real-world POIs onto FULL-BLEED 6144x3456 (`plane: "real"`)
+- Upper-realm POIs onto FULL-BLEED 6144x3456 (`plane: "heaven"`)
+- Lower-realm POIs onto FULL-BLEED 6144x3456 (`plane: "underworld"`)
+- All 16 small worlds + 4 hubs onto FULL-BLEED 6144x3456 (`plane: "cosmos"`)
+- Adds 40 unique master sprites bindings, 100+ environmental props, 5-era overrides, 8 flagship L2 interiors,
+  and integrates `data/game_db/factions.json` + `data/game_db/loot_and_manuals.json`.
+"""
+import json
+import math
+from pathlib import Path
+from v5_masterplans import (
+    biome_sprite_override,
+    build_sw_props,
+    build_v5_plane_props,
+    enrich_all_l2_masterplans,
+    sp as v5_sp,
+)
+
+ROOT = Path(__file__).resolve().parent.parent
+V3_INDEX = ROOT / "data" / "v3_source_index.json"
+V3_GRAPH = ROOT / "data" / "v3_source_graph.json"
+FACTIONS_PATH = ROOT / "data" / "game_db" / "factions.json"
+LOOT_PATH = ROOT / "data" / "game_db" / "loot_and_manuals.json"
+OUT_INDEX = ROOT / "data" / "world_index.json"
+OUT_GRAPH = ROOT / "data" / "game_world_graph.json"
+OUT_WEB_DATA = ROOT / "web" / "data.js"
+OUT_NAV = ROOT / "data" / "game_nav_export.json"
+
+W = 6144
+H = 3456
+OLD_CX0, OLD_CY0, OLD_CW, OLD_CH = 992, 960, 4160, 2340
+LI_PER_PX = 2.1
+
+ERAS = [
+    {"id": "era_1", "name": "晋周并立", "label": "初期 · 晋周并立", "desc": "大晋与北周南北对峙，少林居武道盟主，玉虚宫隐没。"},
+    {"id": "era_2", "name": "正邪大战", "label": "中期 · 正邪大战", "desc": "草原南侵、藏剑楼毁、空闻涅槃、鱼海争夺如来神掌总纲。"},
+    {"id": "era_3", "name": "大周一统", "label": "后期 · 大周一统", "desc": "大晋并入北周，孟奇重立昆仑玉虚宫，甘州北化渊海，封天台兴。"},
+    {"id": "era_4", "name": "末劫九幽", "label": "末劫 · 佛国九幽", "desc": "大周迁都长门岛，三霄布诛仙剑阵，东海极南喷涌九幽魔气。"},
+    {"id": "era_5", "name": "玉虚新纪", "label": "新纪元 · 玉虚诸天", "desc": "末日之舟启航开辟新纪元，玉虚宫统摄诸天，阴世地藏净土镇幽冥。"},
+]
+
+# Bind signature v4 master sprites onto iconic POIs!
+SIGNATURE_SPRITES = {
+    "poi_changle": "bldg_fengtiantai",
+    "poi_shaolin": "bldg_liuli_pagoda",
+    "poi_jingangsi": "bldg_zangshen_buddha",
+    "poi_langya": "bldg_langya_lake",
+    "poi_sanxiaodao": "bldg_sanxiao_array",
+    "poi_h_jianmu": "bldg_jianmu_pillar",
+    "poi_sw_fengshen_xiyou_qishan": "bldg_qishan_altar",
+    "poi_haiyan": "bldg_fusang_tree",
+    "poi_motu": "prop_jiuyou_rift",
+    "poi_ganzhou": "prop_jiuyou_rift",
+    "poi_jin_aodao": "prop_jiuyou_rift",
+}
+
+# Dynamic 5-era state overrides (normal / damaged / sealed)
+ERA_OVERRIDES = {
+    "poi_cangjian": {"era_2": "damaged", "era_3": "damaged", "era_4": "damaged", "era_5": "sealed"},
+    "poi_ganzhou": {"era_1": "normal", "era_2": "normal", "era_3": "normal", "era_4": "damaged", "era_5": "sealed"},
+    "poi_yuxugong": {"era_1": "sealed", "era_2": "sealed", "era_3": "sealed", "era_4": "normal", "era_5": "normal"},
+    "poi_xijiange": {"era_4": "sealed", "era_5": "normal"},
+    "poi_guangling": {"era_3": "normal", "era_4": "damaged", "era_5": "normal"},
+    "poi_jin_aodao": {"era_1": "sealed", "era_2": "sealed", "era_3": "sealed", "era_4": "damaged", "era_5": "sealed"},
+    "poi_changmendao": {"era_1": "sealed", "era_2": "sealed", "era_3": "sealed", "era_4": "sealed", "era_5": "normal"},
+    "poi_changle": {"era_4": "damaged", "era_5": "normal"},
+}
+
+# Star Sea (plane: cosmos) — 3 WoW-style orbital rings holding all 16 small worlds + 4 hubs
+COSMOS_POS = {
+    # Ring 1 (Left): 六道任务星域 — spaciously staggered!
+    "sw_yinhuangbao": (0.12, 0.22),
+    "sw_shaohuashan": (0.09, 0.45),
+    "sw_shier_xiangshen": (0.14, 0.68),
+    "sw_shenghuoshan": (0.24, 0.83),
+    "sw_jianhuang": (0.24, 0.29),
+    "sw_xiyou_lingshan": (0.25, 0.56),
+    "sw_zhenwu_tomb": (0.37, 0.78),
+    # Ring 2 (Center): 轮回枢纽 & 大千历史星域 — zero overlap with title pill!
+    "multiverse_samsara": (0.50, 0.48),
+    "multiverse_earth": (0.39, 0.23),
+    "multiverse_dungeons": (0.61, 0.23),
+    "sw_fengshen_xiyou": (0.50, 0.80),
+    "sw_xiyou_tianting": (0.38, 0.52),
+    "sw_shenmo_nujiang": (0.62, 0.52),
+    "sw_lanruo_heishan": (0.50, 0.26),
+    # Ring 3 (Right): 彼岸道场与高阶秘境星域
+    "multiverse_worlds": (0.83, 0.50),
+    "sw_biyougong": (0.73, 0.26),
+    "sw_jiuyou_mochao": (0.74, 0.72),
+    "sw_zhixu_qingwei": (0.86, 0.26),
+    "sw_zhenkong": (0.88, 0.74),
+    "sw_wanxiang_longtai": (0.63, 0.83),
+    "sw_sunv_xianjie": (0.73, 0.49),
+    "sw_fusang_yaojie": (0.92, 0.50),
+}
+
+HEAVEN_POS = {
+    "poi_h_nantianmen": (0.20, 0.62),
+    "poi_h_pantao": (0.24, 0.28),
+    "poi_h_sansheng": (0.37, 0.40),
+    "poi_h_tianlao": (0.68, 0.32),
+    "poi_h_jianmu": (0.82, 0.58),
+}
+
+UNDERWORLD_POS = {
+    "poi_u_huangquan": (0.18, 0.42),
+    "poi_u_luofeng": (0.50, 0.18),
+    "poi_u_redmt": (0.45, 0.82),
+    "poi_u_origin": (0.76, 0.24),
+    "poi_u_dizang": (0.84, 0.68),
+}
+
+# Pixel-snapped (local_x, local_y) anchors for all 16 Small Worlds (single source of truth)
+SW_LOCAL_OVERRIDES = {
+    # sw_yinhuangbao (4:3 full-bleed)
+    "poi_sw_yinhuangbao_tunnel": (0.09, 0.78),
+    "poi_sw_yinhuangbao_fork": (0.32, 0.56),
+    "poi_sw_yinhuangbao_hut": (0.80, 0.72),
+    "poi_sw_yinhuangbao_palace": (0.66, 0.25),
+    # sw_shaohuashan (4:3 full-bleed)
+    "poi_sw_shaohuashan_tea": (0.16, 0.80),
+    "poi_sw_shaohuashan_guanhe": (0.16, 0.44),
+    "poi_sw_shaohuashan_inn": (0.52, 0.76),
+    "poi_sw_shaohuashan_hall": (0.62, 0.34),
+    "poi_sw_shaohuashan_cave": (0.88, 0.72),
+    "poi_sw_shaohuashan_tower": (0.86, 0.22),
+    # sw_shier_xiangshen (4:3 full-bleed)
+    "poi_sw_shier_xiangshen_boat": (0.18, 0.81),
+    "poi_sw_shier_xiangshen_tianding": (0.40, 0.44),
+    "poi_sw_shier_xiangshen_qiuchan": (0.56, 0.75),
+    "poi_sw_shier_xiangshen_ningcheng": (0.82, 0.62),
+    "poi_sw_shier_xiangshen_changhua": (0.79, 0.24),
+    # sw_shenghuoshan (4:3 full-bleed)
+    "poi_sw_shenghuoshan_fengyun": (0.19, 0.75),
+    "poi_sw_shenghuoshan_desert_temple": (0.22, 0.39),
+    "poi_sw_shenghuoshan_black_sand": (0.51, 0.76),
+    "poi_sw_shenghuoshan_black_peak": (0.84, 0.49),
+    "poi_sw_shenghuoshan_gold_palace": (0.69, 0.18),
+    "poi_sw_shenghuoshan_volcano": (0.84, 0.78),
+    # sw_jianhuang (4:3 full-bleed)
+    "poi_sw_jianhuang_yuexi": (0.14, 0.78),
+    "poi_sw_jianhuang_peishui": (0.29, 0.42),
+    "poi_sw_jianhuang_capital": (0.52, 0.79),
+    "poi_sw_jianhuang_palace": (0.68, 0.44),
+    "poi_sw_jianhuang_zijige": (0.82, 0.20),
+    # sw_xiyou_lingshan (4:3 full-bleed)
+    "poi_sw_xiyou_lingshan_old_temple": (0.20, 0.76),
+    "poi_sw_xiyou_lingshan_sw_forest": (0.21, 0.36),
+    "poi_sw_xiyou_lingshan_lingyundu": (0.38, 0.60),
+    "poi_sw_xiyou_lingshan_golden_staff": (0.80, 0.74),
+    "poi_sw_xiyou_lingshan_daxiong": (0.66, 0.35),
+    "poi_sw_xiyou_lingshan_summit": (0.77, 0.16),
+    # sw_zhenwu_tomb (4:3 full-bleed)
+    "poi_sw_zhenwu_tomb_valley": (0.20, 0.80),
+    "poi_sw_zhenwu_tomb_bridge": (0.22, 0.38),
+    "poi_sw_zhenwu_tomb_chambers": (0.52, 0.44),
+    "poi_sw_zhenwu_tomb_dragon_altar": (0.77, 0.72),
+    "poi_sw_zhenwu_tomb_coffin": (0.80, 0.22),
+    # sw_fengshen_xiyou (4:3 full-bleed)
+    "poi_sw_fengshen_xiyou_luoyi": (0.16, 0.72),
+    "poi_sw_fengshen_xiyou_chen_qi": (0.30, 0.43),
+    "poi_sw_fengshen_xiyou_qishan": (0.67, 0.72),
+    "poi_sw_fengshen_xiyou_yuxu_fs": (0.76, 0.34),
+    "poi_sw_fengshen_xiyou_stars": (0.84, 0.14),
+    # sw_shenmo_nujiang (4:3 full-bleed)
+    "poi_sw_shenmo_nujiang_wudi": (0.17, 0.74),
+    "poi_sw_shenmo_nujiang_south_army": (0.53, 0.81),
+    "poi_sw_shenmo_nujiang_north_army": (0.56, 0.22),
+    "poi_sw_shenmo_nujiang_west_hill": (0.22, 0.45),
+    "poi_sw_shenmo_nujiang_river": (0.66, 0.56),
+    # sw_lanruo_heishan (4:3 full-bleed)
+    "poi_sw_lanruo_heishan_cangtian": (0.22, 0.71),
+    "poi_sw_lanruo_heishan_lanruo": (0.40, 0.56),
+    "poi_sw_lanruo_heishan_zhaosheng": (0.65, 0.25),
+    "poi_sw_lanruo_heishan_blood_eye": (0.70, 0.79),
+    "poi_sw_lanruo_heishan_modern": (0.89, 0.40),
+    # sw_biyougong (4:3 full-bleed)
+    "poi_sw_biyougong_plaza": (0.22, 0.72),
+    "poi_sw_biyougong_biyou": (0.38, 0.28),
+    "poi_sw_biyougong_xianjianchou": (0.54, 0.58),
+    "poi_sw_biyougong_qiaoxia": (0.84, 0.65),
+    # sw_xiyou_tianting (4:3 full-bleed)
+    "poi_sw_xiyou_tianting_five_finger": (0.21, 0.78),
+    "poi_sw_xiyou_tianting_south_gate": (0.24, 0.36),
+    "poi_sw_xiyou_tianting_tianhe": (0.59, 0.49),
+    "poi_sw_xiyou_tianting_stone_maze": (0.80, 0.73),
+    "poi_sw_xiyou_tianting_gaolao": (0.82, 0.25),
+    # sw_jiuyou_mochao (4:3 full-bleed)
+    "poi_sw_jiuyou_mochao_pingle": (0.17, 0.76),
+    "poi_sw_jiuyou_mochao_changning": (0.48, 0.54),
+    "poi_sw_jiuyou_mochao_black_peak": (0.79, 0.24),
+    # sw_zhixu_qingwei (4:3 full-bleed)
+    "poi_sw_zhixu_qingwei_truth": (0.21, 0.75),
+    "poi_sw_zhixu_qingwei_ice_wall": (0.22, 0.38),
+    "poi_sw_zhixu_qingwei_zu_ruin": (0.62, 0.72),
+    "poi_sw_zhixu_qingwei_qingwei": (0.76, 0.28),
+    # sw_zhenkong (4:3 full-bleed)
+    "poi_sw_zhenkong_border": (0.24, 0.72),
+    "poi_sw_zhenkong_white_lotus": (0.42, 0.29),
+    "poi_sw_zhenkong_hell_merge": (0.76, 0.78),
+    "poi_sw_zhenkong_liuhun": (0.84, 0.25),
+    # sw_wanxiang_longtai (4:3 full-bleed)
+    "poi_sw_wanxiang_longtai_wanxiang": (0.24, 0.28),
+    "poi_sw_wanxiang_longtai_yongsheng": (0.82, 0.31),
+    "poi_sw_wanxiang_longtai_ice_lake": (0.21, 0.76),
+    "poi_sw_wanxiang_longtai_longtai_tomb": (0.76, 0.75),
+    # sw_sunv_xianjie (4:3 full-bleed)
+    "poi_sw_sunv_gate": (0.21, 0.72),
+    "poi_sw_sunv_palace": (0.55, 0.42),
+    "poi_sw_sunv_pool": (0.84, 0.68),
+    "poi_sw_sunv_peak": (0.75, 0.22),
+    # sw_fusang_yaojie (4:3 full-bleed)
+    "poi_sw_fusang_root": (0.25, 0.74),
+    "poi_sw_fusang_tree": (0.50, 0.56),
+    "poi_sw_fusang_canopy": (0.59, 0.30),
+    "poi_sw_fusang_islands": (0.80, 0.75),
+}
+
+
+def build_props():
+    """Generate 104 curated environmental micro-props across real/heaven/underworld planes."""
+    props = []
+    idx = 0
+
+    def add_p(plane, sk, u, v, scale=0.62, label=""):
+        nonlocal idx
+        idx += 1
+        props.append({
+            "id": f"pr_{idx:03d}",
+            "plane": plane,
+            "sprite_key": sk,
+            "sprite": f"../assets/v3/sprites/{sk}.png",
+            "x": round(W * u),
+            "y": round(H * v),
+            "scale": scale,
+            "label": label,
+        })
+
+    # Real-world pine & cypress groves along mountains
+    for u, v, sc in [
+        (0.32, 0.20, 0.55), (0.38, 0.16, 0.50), (0.47, 0.24, 0.58), (0.58, 0.20, 0.52),
+        (0.64, 0.24, 0.54), (0.40, 0.45, 0.52), (0.46, 0.42, 0.48), (0.50, 0.52, 0.52),
+        (0.33, 0.65, 0.56), (0.38, 0.75, 0.58), (0.44, 0.79, 0.54), (0.52, 0.76, 0.56),
+        (0.60, 0.78, 0.58), (0.41, 0.85, 0.60), (0.48, 0.88, 0.56), (0.54, 0.86, 0.58),
+        (0.24, 0.22, 0.56), (0.19, 0.30, 0.54), (0.12, 0.34, 0.52), (0.62, 0.34, 0.50),
+    ]:
+        add_p("real", "prop_pine_grove", u, v, sc, "山岭古松")
+
+    # Jiangdong bamboo groves & southern flora
+    for u, v, sc in [
+        (0.66, 0.46, 0.52), (0.71, 0.48, 0.50), (0.65, 0.57, 0.54), (0.70, 0.59, 0.52),
+        (0.76, 0.50, 0.48), (0.75, 0.62, 0.54), (0.59, 0.67, 0.52), (0.63, 0.71, 0.50),
+        (0.46, 0.66, 0.48), (0.34, 0.82, 0.56), (0.58, 0.83, 0.54), (0.66, 0.85, 0.56),
+    ]:
+        add_p("real", "prop_bamboo_grove", u, v, sc, "翠竹林")
+
+    # Western desert oasis palms
+    for u, v, sc in [
+        (0.11, 0.43, 0.58), (0.16, 0.49, 0.54), (0.21, 0.52, 0.56), (0.12, 0.59, 0.52),
+        (0.18, 0.64, 0.55), (0.26, 0.53, 0.50), (0.06, 0.54, 0.54), (0.09, 0.66, 0.52),
+        (0.24, 0.42, 0.48), (0.14, 0.76, 0.56),
+    ]:
+        add_p("real", "prop_oasis_palms", u, v, sc, "西域绿洲")
+
+    # Great River 3-deck pleasure boats
+    for u, v, sc in [
+        (0.44, 0.43, 0.54), (0.54, 0.49, 0.56), (0.61, 0.51, 0.58), (0.68, 0.52, 0.55),
+        (0.74, 0.46, 0.52), (0.59, 0.59, 0.54), (0.48, 0.61, 0.50), (0.36, 0.42, 0.50),
+        (0.66, 0.64, 0.52),
+    ]:
+        add_p("real", "prop_river_boat", u, v, sc, "大江楼船")
+
+    # Eastern Sea ancient war junks
+    for u, v, sc in [
+        (0.84, 0.34, 0.62), (0.89, 0.38, 0.64), (0.93, 0.45, 0.60), (0.86, 0.54, 0.62),
+        (0.95, 0.60, 0.58), (0.83, 0.68, 0.60), (0.90, 0.79, 0.62), (0.84, 0.85, 0.58),
+        (0.82, 0.25, 0.56),
+    ]:
+        add_p("real", "prop_sea_junk", u, v, sc, "东海战船")
+
+    # Frontier beacon watchtowers
+    for u, v, sc in [
+        (0.37, 0.23, 0.50), (0.49, 0.21, 0.50), (0.61, 0.22, 0.50), (0.29, 0.31, 0.52),
+        (0.24, 0.38, 0.50), (0.32, 0.56, 0.48), (0.44, 0.78, 0.48), (0.57, 0.77, 0.48),
+    ]:
+        add_p("real", "prop_beacon_tower", u, v, sc, "边关烽燧")
+
+    # Stone arch river bridges & roadside teahouse post stations
+    for u, v in [(0.49, 0.49), (0.58, 0.47), (0.64, 0.49), (0.42, 0.68), (0.53, 0.63)]:
+        add_p("real", "prop_stone_bridge", u, v, 0.50, "江河石拱桥")
+    for u, v in [(0.48, 0.36), (0.56, 0.41), (0.38, 0.35), (0.27, 0.47), (0.61, 0.45), (0.48, 0.58), (0.42, 0.73), (0.72, 0.42)]:
+        add_p("real", "prop_road_teahouse", u, v, 0.48, "官道茶铺驿站")
+
+    # Cloud swirls (real mountains + Heaven plane)
+    for u, v in [(0.11, 0.11), (0.18, 0.18), (0.07, 0.24), (0.08, 0.85), (0.19, 0.82), (0.93, 0.26), (0.94, 0.74)]:
+        add_p("real", "prop_cloud_mist", u, v, 0.76, "仙山云海")
+    for u, v in [(0.12, 0.28), (0.28, 0.22), (0.44, 0.58), (0.62, 0.20), (0.78, 0.42), (0.88, 0.70), (0.26, 0.74), (0.66, 0.72)]:
+        add_p("heaven", "prop_cloud_mist", u, v, 0.86, "天庭祥云")
+
+    # Underworld abyssal rifts & dark ridges
+    for u, v in [(0.14, 0.36), (0.26, 0.68), (0.44, 0.42), (0.58, 0.66), (0.75, 0.24), (0.88, 0.42), (0.46, 0.76), (0.64, 0.72)]:
+        add_p("underworld", "prop_jiuyou_rift", u, v, 0.72, "九幽裂隙")
+    for u, v in [(0.22, 0.44), (0.48, 0.30), (0.72, 0.62)]:
+        add_p("underworld", "prop_cloud_mist", u, v, 0.72, "幽冥雾霭")
+
+    # Also Fusang tree iconic prop on far East Sea horizon
+    add_p("real", "bldg_fusang_tree", 0.96, 0.22, 0.82, "扶桑古树界域")
+    return props
+
+
+def build_extra_l2_interiors(existing_interiors: dict) -> dict:
+    """Add 4 more flagship L2 interiors and pixel-snap all v3/v4 L2 building coordinates."""
+    import copy
+    out = copy.deepcopy(dict(existing_interiors))
+
+    # Pixel-snap the 4 original v3 L2 maps against their 1152x864 painted foundations
+    v3_snaps = {
+        "poi_shaolin": (None, {
+            "sl_gate": (0.22, 0.82), "sl_zayi": (0.33, 0.71), "sl_wuseng": (0.43, 0.62),
+            "sl_daxiong": (0.56, 0.48), "sl_cangjing": (0.33, 0.31), "sl_puti": (0.54, 0.36),
+            "sl_pagoda": (0.61, 0.20), "sl_cave": (0.43, 0.22),
+        }),
+        "poi_shendu": (None, {
+            "sd_gate": (0.50, 0.82), "sd_palace": (0.50, 0.52), "sd_taijidian": (0.50, 0.39),
+            "sd_yulin": (0.41, 0.28), "sd_guangling_hou": (0.64, 0.35), "sd_jinshui": (0.78, 0.36),
+            "sd_zhuyilou": (0.21, 0.54), "sd_zhengshitang": (0.79, 0.54), "sd_6sm": (0.20, 0.36),
+            "sd_antai": (0.31, 0.61), "sd_langya_hou": (0.69, 0.61), "sd_jinwang": (0.83, 0.68),
+            "sd_sufuji": (0.19, 0.72), "sd_sufu": (0.35, 0.74), "sd_tianxiang": (0.64, 0.76),
+            "sd_prince": (0.76, 0.76),
+        }),
+        "poi_xijiange": (None, {
+            "xj_gate": (0.18, 0.80), "xj_pool": (0.64, 0.78), "xj_court": (0.34, 0.56),
+            "xj_main": (0.57, 0.40), "xj_stele": (0.20, 0.44), "xj_hall": (0.32, 0.25),
+            "xj_peak": (0.61, 0.12),
+        }),
+        "poi_yuxugong": ([0.30, 0.74], {
+            "yx_gate": (0.30, 0.74), "yx_wells": (0.44, 0.69), "yx_yuqing": (0.42, 0.43),
+            "yx_sixiang": (0.70, 0.42), "yx_lake": (0.52, 0.62), "yx_sutra": (0.42, 0.31),
+            "yx_ark": (0.66, 0.26),
+        }),
+    }
+    for pid, (sp, coords) in v3_snaps.items():
+        if pid in out:
+            if sp is not None:
+                out[pid]["spawn_point"] = sp
+            for b in out[pid]["buildings"]:
+                if b["id"] in coords:
+                    b["u"], b["v"] = coords[b["id"]]
+
+    # Append canon buildings extracted from full local novel scan (deduped by id)
+    extra_canon_bldgs = {
+        "poi_shendu": [
+            {"id": "sd_antai", "name": "安泰楼", "layer": "city", "sprite": "../assets/v3/sprites/l2_sutra_pavilion.png", "scale": 0.88, "u": 0.31, "v": 0.61, "first_chapter": "第3卷第1章", "desc": "神都名楼，达官显贵与江湖俊杰宴饮议事之所。"},
+            {"id": "sd_langya_hou", "name": "琅琊侯府", "layer": "clan", "sprite": "../assets/v3/sprites/bldg_clan_manor.png", "scale": 0.88, "u": 0.69, "v": 0.61, "first_chapter": "第3卷第19章", "desc": "蓬州琅琊阮氏驻神都侯府。"},
+            {"id": "sd_guangling_hou", "name": "广陵侯府", "layer": "clan", "sprite": "../assets/v3/sprites/bldg_clan_manor.png", "scale": 0.88, "u": 0.64, "v": 0.35, "first_chapter": "第3卷第19章", "desc": "江东王氏驻神都侯府，牵连朝堂与江湖格局。"},
+            {"id": "sd_taijidian", "name": "太极殿", "layer": "city", "sprite": "../assets/v3/sprites/l2_main_hall.png", "scale": 1.00, "u": 0.50, "v": 0.39, "first_chapter": "第3卷第12章", "desc": "大晋皇宫朝会中枢，天子与重臣议定天下军政之正殿。"},
+            {"id": "sd_6sm", "name": "神都六扇门总衙", "layer": "city", "sprite": "../assets/v3/sprites/l2_imperial_yamen.png", "scale": 0.92, "u": 0.20, "v": 0.36, "first_chapter": "第3卷第2章", "desc": "大晋六扇门中枢总衙，统辖天下捕快与人榜悬赏。"},
+            {"id": "sd_jinwang", "name": "晋王府", "layer": "clan", "sprite": "../assets/v3/sprites/bldg_clan_manor.png", "scale": 0.92, "u": 0.83, "v": 0.68, "first_chapter": "第3卷第22章", "desc": "赵恒在神都的王府邸宅。"},
+            {"id": "sd_sufu", "name": "苏府（苏孟宅邸）", "layer": "clan", "sprite": "../assets/v3/sprites/l2_courtyard_quarters.png", "scale": 0.90, "u": 0.35, "v": 0.74, "first_chapter": "第3卷第5章", "desc": "苏孟在神都落脚聚会之宅邸。"},
+            {"id": "sd_tianxiang", "name": "天香楼", "layer": "city", "sprite": "../assets/v3/sprites/l2_sutra_pavilion.png", "scale": 0.88, "u": 0.64, "v": 0.76, "first_chapter": "第3卷第8章", "desc": "神都繁华酒楼，江湖秘闻与朝堂动向交汇处。"},
+        ],
+        "poi_shaolin": [
+            {"id": "sl_jielv", "name": "戒律院", "layer": "sect", "sprite": "../assets/v3/sprites/l2_dharma_hall.png", "scale": 0.90, "u": 0.60, "v": 0.62, "first_chapter": "第1卷第15章", "desc": "少林执掌门规戒律与问责审讯之重院。"},
+            {"id": "sl_fangzhang", "name": "方丈院", "layer": "sect", "sprite": "../assets/v3/sprites/l2_main_hall.png", "scale": 0.92, "u": 0.65, "v": 0.45, "first_chapter": "第1卷第18章", "desc": "方丈空闻静修与主持少林大局之院落。"},
+            {"id": "sl_luohan", "name": "罗汉堂", "layer": "sect", "sprite": "../assets/v3/sprites/l2_dharma_hall.png", "scale": 0.90, "u": 0.36, "v": 0.54, "first_chapter": "第1卷第10章", "desc": "少林拳法与外门武学传承堂口。"},
+            {"id": "sl_yaowang", "name": "药王院", "layer": "sect", "sprite": "../assets/v3/sprites/l2_courtyard_quarters.png", "scale": 0.88, "u": 0.74, "v": 0.35, "first_chapter": "第1卷第12章", "desc": "少林炼制百草丹药与救治伤员之院落。"},
+            {"id": "sl_bore", "name": "般若堂", "layer": "sect", "sprite": "../assets/v3/sprites/l2_dharma_hall.png", "scale": 0.88, "u": 0.26, "v": 0.41, "first_chapter": "第1卷第20章", "desc": "参研七十二绝技与禅理之堂口。"},
+            {"id": "sl_burenlou", "name": "山下不仁楼", "layer": "city", "sprite": "../assets/v3/sprites/l2_sutra_pavilion.png", "scale": 0.88, "u": 0.11, "v": 0.54, "first_chapter": "第1卷第36章", "desc": "少林山下江湖杀手与情报交易据点。"},
+        ],
+        "poi_yuxugong": [
+            {"id": "yx_daoyi", "name": "道一殿", "layer": "sect", "sprite": "../assets/v3/sprites/l2_main_hall.png", "scale": 0.94, "u": 0.81, "v": 0.54, "first_chapter": "第7卷第20章", "desc": "玉虚宫论道与元始传法核心殿宇。"},
+            {"id": "yx_sanqing", "name": "三清祖师殿", "layer": "sect", "sprite": "../assets/v3/sprites/bldg_daoist_palace.png", "scale": 1.00, "u": 0.54, "v": 0.37, "first_chapter": "第6卷第15章", "desc": "供奉三清圣尊之玉虚古殿。"},
+            {"id": "yx_yanwu", "name": "玉虚演武坪", "layer": "sect", "sprite": "../assets/v3/sprites/l2_dharma_hall.png", "scale": 0.90, "u": 0.28, "v": 0.51, "first_chapter": "第6卷第22章", "desc": "门下弟子演练道法剑阵之仙坪。"},
+        ],
+        "poi_xijiange": [
+            {"id": "xj_cangjian", "name": "藏剑楼", "layer": "sect", "sprite": "../assets/v3/sprites/l2_sutra_pavilion.png", "scale": 0.92, "u": 0.84, "v": 0.39, "first_chapter": "第2卷第36章", "desc": "洗剑阁收藏历代剑谱与名剑之高楼。"},
+            {"id": "xj_houshan", "name": "后山悟剑崖", "layer": "ruin", "sprite": "../assets/v3/sprites/l2_secret_cave.png", "scale": 0.90, "u": 0.74, "v": 0.29, "first_chapter": "第3卷第40章", "desc": "历代剑修面壁参悟截天剑意之悬崖。"},
+        ],
+    }
+    for pid, adds in extra_canon_bldgs.items():
+        if pid in out:
+            existing_ids = {b["id"] for b in out[pid]["buildings"]}
+            for b in adds:
+                if b["id"] not in existing_ids:
+                    out[pid]["buildings"].append(b)
+
+    out["poi_changle"] = {
+        "id": "city_changle", "poi_id": "poi_changle", "region_id": "zone_beizhou",
+        "title": "北周·长乐皇城与封天台全图",
+        "subtitle": "大周人皇高览都城，东临飞雁湖，中轴巍立九层封天台。",
+        "image": "../assets/v4/terrain/l2_changle_ground.jpg",
+        "scale_note": "内城东西约 22 里 · 第7卷封神礼核心舞台",
+        "spawn_point": [0.34, 0.80], "exit_building_id": "cl_gate", "return_poi_id": "poi_changle",
+        "buildings": [
+            {"id": "cl_gate", "name": "长乐南门", "layer": "city", "sprite": "../assets/v3/sprites/l2_mountain_gate.png", "scale": 0.95, "u": 0.61, "v": 0.78, "first_chapter": "第5卷第5章", "desc": "大周皇都正门。"},
+            {"id": "cl_palace", "name": "长乐皇宫正殿", "layer": "city", "sprite": "../assets/v3/sprites/l2_main_hall.png", "scale": 1.18, "u": 0.31, "v": 0.44, "first_chapter": "第6卷第53章", "desc": "高览坐镇处理南北一统朝政中枢。"},
+            {"id": "cl_fengtian", "name": "九层封天台", "layer": "sect", "sprite": "../assets/v3/sprites/bldg_fengtiantai.png", "scale": 1.24, "u": 0.65, "v": 0.39, "first_chapter": "第7卷第8章", "desc": "九层百丈人道祭坛，环五方五帝祭台。"},
+            {"id": "cl_wufang", "name": "五方五帝祭台", "layer": "sect", "sprite": "../assets/v3/sprites/bldg_qishan_altar.png", "scale": 0.94, "u": 0.76, "v": 0.44, "first_chapter": "第7卷第10章", "desc": "环绕封天台分镇五方之祭坛，大周封神大典护法之所。"},
+            {"id": "cl_jinwang", "name": "晋王府（赵恒）", "layer": "clan", "sprite": "../assets/v3/sprites/l2_imperial_yamen.png", "scale": 0.92, "u": 0.18, "v": 0.56, "first_chapter": "第7卷第38章", "desc": "赵恒于此证天子法身并密接封神榜。"},
+            {"id": "cl_feiyan", "name": "飞雁湖水榭", "layer": "sect", "sprite": "../assets/v3/sprites/bldg_langya_lake.png", "scale": 0.98, "u": 0.89, "v": 0.54, "first_chapter": "第4卷第397章", "desc": "高览与孟奇四月初六会面借今生镜之处。"},
+            {"id": "cl_jinxiu", "name": "锦绣山行宫", "layer": "sect", "sprite": "../assets/v3/sprites/l2_dharma_hall.png", "scale": 0.90, "u": 0.87, "v": 0.29, "first_chapter": "第6卷第60章", "desc": "长乐近郊名山胜景与皇室观景行宫。"},
+            {"id": "cl_gaoshi", "name": "高氏宗庙", "layer": "clan", "sprite": "../assets/v3/sprites/bldg_clan_manor.png", "scale": 0.90, "u": 0.26, "v": 0.30, "first_chapter": "第1卷第9章", "desc": "北周皇室长乐高氏祖庙。"},
+            {"id": "cl_yushufang", "name": "长乐宫御书房", "layer": "city", "sprite": "../assets/v3/sprites/l2_imperial_yamen.png", "scale": 0.88, "u": 0.44, "v": 0.51, "first_chapter": "第6卷第55章", "desc": "人皇高览批阅奏章与密议朝政之处。"},
+            {"id": "cl_taimiao", "name": "大周太庙", "layer": "clan", "sprite": "../assets/v3/sprites/l2_main_hall.png", "scale": 0.92, "u": 0.16, "v": 0.22, "first_chapter": "第7卷第12章", "desc": "供奉北周历代先皇牌位之太庙。"},
+            {"id": "cl_beacon", "name": "皇城烽火楼", "layer": "city", "sprite": "../assets/v3/sprites/prop_beacon_tower.png", "scale": 0.85, "u": 0.60, "v": 0.27, "first_chapter": "第7卷第16章", "desc": "警戒草原与南境军情之高台。"},
+        ],
+        "paths": [[[0.34, 0.80], [0.33, 0.55], [0.55, 0.43]], [[0.33, 0.55], [0.19, 0.44]], [[0.55, 0.43], [0.74, 0.62]]],
+    }
+    out["poi_langya"] = {
+        "id": "city_langya", "poi_id": "poi_langya", "region_id": "zone_jiangdong",
+        "title": "蓬州·琅琊余湖楼阁全图",
+        "subtitle": "天下第一大港与十四世家阮氏祖宅。",
+        "image": "../assets/v4/terrain/l2_langya_ground.jpg",
+        "scale_note": "紧邻东海海岸 · 度人琴破空归来之地",
+        "spawn_point": [0.26, 0.80], "exit_building_id": "ly_gate", "return_poi_id": "poi_langya",
+        "buildings": [
+            {"id": "ly_gate", "name": "琅琊港牌坊", "layer": "city", "sprite": "../assets/v3/sprites/l2_mountain_gate.png", "scale": 0.92, "u": 0.14, "v": 0.79, "first_chapter": "第4卷第134章", "desc": "东海渡海登岸天下第一大港入口。"},
+            {"id": "ly_manor", "name": "阮氏余湖祖宅", "layer": "clan", "sprite": "../assets/v3/sprites/bldg_langya_lake.png", "scale": 1.18, "u": 0.66, "v": 0.27, "first_chapter": "第3卷第17章", "desc": "阮玉书家族本宅，坐拥烟波余湖。"},
+            {"id": "ly_pavilion", "name": "琅嬛琴阁", "layer": "sect", "sprite": "../assets/v3/sprites/l2_sutra_pavilion.png", "scale": 0.96, "u": 0.55, "v": 0.37, "first_chapter": "第4卷第144章", "desc": "供奉绝世神兵度人琴之地。"},
+            {"id": "ly_qinqi", "name": "琴棋坊", "layer": "city", "sprite": "../assets/v3/sprites/l2_courtyard_quarters.png", "scale": 0.90, "u": 0.32, "v": 0.51, "first_chapter": "第4卷第135章", "desc": "琅琊城内雅士与世家子弟切磋琴棋之名坊。"},
+            {"id": "ly_niaoming", "name": "鸟鸣山", "layer": "sect", "sprite": "../assets/v3/sprites/l2_secret_cave.png", "scale": 0.88, "u": 0.16, "v": 0.28, "first_chapter": "第4卷第140章", "desc": "阮家周边清幽名山，林壑鸟鸣如箫。"},
+            {"id": "ly_bridge", "name": "余湖拱桥", "layer": "city", "sprite": "../assets/v3/sprites/prop_stone_bridge.png", "scale": 0.82, "u": 0.43, "v": 0.33, "first_chapter": "第4卷第400章", "desc": "通往湖心水榭的月牙石桥。"},
+            {"id": "ly_sanqing", "name": "西山三清观", "layer": "sect", "sprite": "../assets/v3/sprites/l2_dharma_hall.png", "scale": 0.90, "u": 0.11, "v": 0.22, "first_chapter": "第4卷第136章", "desc": "琅琊西山清修之地。"},
+            {"id": "ly_houfu", "name": "琅琊侯府", "layer": "clan", "sprite": "../assets/v3/sprites/bldg_clan_manor.png", "scale": 0.94, "u": 0.45, "v": 0.22, "first_chapter": "第4卷第138章", "desc": "蓬州世家阮氏爵位府邸。"},
+            {"id": "ly_boat", "name": "海港楼船码头", "layer": "city", "sprite": "../assets/v3/sprites/prop_river_boat.png", "scale": 0.88, "u": 0.74, "v": 0.72, "first_chapter": "第4卷第134章", "desc": "直通东海剑庄与长门岛之巨港。"},
+        ],
+        "paths": [[[0.26, 0.80], [0.36, 0.62], [0.66, 0.34], [0.80, 0.20]], [[0.66, 0.34], [0.76, 0.72]]],
+    }
+    out["poi_jingangsi"] = {
+        "id": "city_jingangsi", "poi_id": "poi_jingangsi", "region_id": "zone_hanhai",
+        "title": "西域·葬神山金刚寺全图",
+        "subtitle": "大漠绝壁上的西域佛门四大寺。",
+        "image": "../assets/v4/terrain/l2_jingangsi_ground.jpg",
+        "scale_note": "坐落西域葬神山 · 供奉《如来神掌》第五式",
+        "spawn_point": [0.47, 0.76], "exit_building_id": "jg_gate", "return_poi_id": "poi_jingangsi",
+        "buildings": [
+            {"id": "jg_gate", "name": "金刚寺山门", "layer": "city", "sprite": "../assets/v3/sprites/l2_mountain_gate.png", "scale": 0.90, "u": 0.63, "v": 0.81, "first_chapter": "第1卷第3章", "desc": "西域沙石山阶入口。"},
+            {"id": "jg_oasis", "name": "寺前绿洲泉", "layer": "city", "sprite": "../assets/v3/sprites/prop_oasis_palms.png", "scale": 0.84, "u": 0.32, "v": 0.83, "first_chapter": "第2卷第2章", "desc": "大漠朝圣商旅补给清泉。"},
+            {"id": "jg_main", "name": "金顶法王殿", "layer": "sect", "sprite": "../assets/v3/sprites/bldg_vajra_temple.png", "scale": 1.12, "u": 0.56, "v": 0.38, "first_chapter": "第2卷第57章", "desc": "轮空法王主持密宗佛法之主殿。"},
+            {"id": "jg_buddha", "name": "葬神山金顶大佛", "layer": "sect", "sprite": "../assets/v3/sprites/bldg_zangshen_buddha.png", "scale": 1.20, "u": 0.64, "v": 0.21, "first_chapter": "第1卷第3章", "desc": "血刀头陀开宗传法圣地，镌刻如来神掌第五式。"},
+            {"id": "jg_pagoda", "name": "密宗白塔林", "layer": "ruin", "sprite": "../assets/v3/sprites/l2_pagoda_forest.png", "scale": 0.90, "u": 0.75, "v": 0.28, "first_chapter": "第2卷第57章", "desc": "葬神山历代法王舍利塔。"},
+            {"id": "jg_daxiong", "name": "金刚大雄宝殿", "layer": "sect", "sprite": "../assets/v3/sprites/bldg_vajra_temple.png", "scale": 0.98, "u": 0.47, "v": 0.47, "first_chapter": "第2卷第58章", "desc": "金刚寺僧众早晚功课与法会大殿。"},
+            {"id": "jg_cangjing", "name": "金刚藏经阁", "layer": "sect", "sprite": "../assets/v3/sprites/l2_sutra_pavilion.png", "scale": 0.90, "u": 0.74, "v": 0.45, "first_chapter": "第4卷第60章", "desc": "收藏西域密宗经卷与武学典籍之宝阁。"},
+            {"id": "jg_sheli", "name": "舍利塔", "layer": "ruin", "sprite": "../assets/v3/sprites/bldg_liuli_pagoda.png", "scale": 0.90, "u": 0.47, "v": 0.28, "first_chapter": "第2卷第59章", "desc": "供奉历代高僧舍利之庄严佛塔。"},
+            {"id": "jg_cave", "name": "伏魔密窟", "layer": "ruin", "sprite": "../assets/v3/sprites/l2_secret_cave.png", "scale": 0.88, "u": 0.75, "v": 0.37, "first_chapter": "第4卷第63章", "desc": "金刚寺秘藏经卷与闭关石室。"},
+        ],
+        "paths": [[[0.47, 0.76], [0.57, 0.48], [0.57, 0.24]], [[0.47, 0.76], [0.63, 0.81]], [[0.57, 0.48], [0.36, 0.37]], [[0.57, 0.24], [0.34, 0.17]]],
+    }
+    out["poi_sw_xiyou_lingshan_daxiong"] = {
+        "id": "city_daleiyin", "poi_id": "poi_sw_xiyou_lingshan_daxiong", "region_id": "sw_xiyou_lingshan",
+        "title": "西游·大雷音寺灵山净土全图",
+        "subtitle": "第一次死亡任务终局之地。",
+        "image": "../assets/v4/terrain/l2_daleiyin_ground.jpg",
+        "scale_note": "过凌云渡褪去凡胎 · 灵山峰顶镇压万佛大阵",
+        "spawn_point": [0.53, 0.74], "exit_building_id": "dl_lingyun", "return_poi_id": "poi_sw_xiyou_lingshan_daxiong",
+        "buildings": [
+            {"id": "dl_lingyun", "name": "凌云渡口", "layer": "city", "sprite": "../assets/v3/sprites/prop_stone_bridge.png", "scale": 0.90, "u": 0.38, "v": 0.84, "first_chapter": "第3卷第102章", "desc": "凭匾额渡河褪去肉体凡胎。"},
+            {"id": "dl_gate", "name": "破碎灵山石门", "layer": "ruin", "sprite": "../assets/v3/sprites/l2_mountain_gate.png", "scale": 0.94, "u": 0.46, "v": 0.57, "first_chapter": "第3卷第104章", "desc": "灵山外围山道入口，曾见金箍棒遗迹。"},
+            {"id": "dl_daxiong", "name": "半塌大雄宝殿", "layer": "sect", "sprite": "../assets/v3/sprites/bldg_vajra_temple.png", "scale": 1.15, "u": 0.35, "v": 0.32, "first_chapter": "第3卷第107章", "desc": "送罗汉僵尸圆寂、获“佛前青灯”之地。"},
+            {"id": "dl_buddha", "name": "万佛大阵金顶", "layer": "ruin", "sprite": "../assets/v3/sprites/bldg_zangshen_buddha.png", "scale": 1.12, "u": 0.68, "v": 0.14, "first_chapter": "第5卷第21章", "desc": "魔佛阿难与五指山镇压大圣妖神之终局峰顶。"},
+            {"id": "dl_pagoda", "name": "迦叶遗蜕塔林", "layer": "ruin", "sprite": "../assets/v3/sprites/bldg_liuli_pagoda.png", "scale": 0.92, "u": 0.72, "v": 0.46, "first_chapter": "第5卷第18章", "desc": "大阿罗汉迦叶遗蜕坐镇之佛刹。"},
+            {"id": "dl_gongdechi", "name": "八宝功德池", "layer": "sect", "sprite": "../assets/v3/sprites/bldg_langya_lake.png", "scale": 0.94, "u": 0.63, "v": 0.56, "first_chapter": "第3卷第105章", "desc": "灵山净土圣池，传说金莲与佛光常驻。"},
+            {"id": "dl_cangjing", "name": "灵山藏经阁", "layer": "sect", "sprite": "../assets/v3/sprites/l2_sutra_pavilion.png", "scale": 0.90, "u": 0.52, "v": 0.34, "first_chapter": "第3卷第108章", "desc": "残存佛门无上典籍与因果经卷之高阁。"},
+            {"id": "dl_cave", "name": "五指山裂缝深道", "layer": "ruin", "sprite": "../assets/v3/sprites/l2_secret_cave.png", "scale": 0.88, "u": 0.67, "v": 0.72, "first_chapter": "第3卷第106章", "desc": "灵山外围裂缝与白毛僵尸险地。"},
+        ],
+        "paths": [[[0.53, 0.74], [0.41, 0.56], [0.47, 0.41], [0.52, 0.31], [0.64, 0.17]], [[0.47, 0.41], [0.82, 0.55]]],
+    }
+    return out
+
+
+def main():
+    v3_idx = json.loads(V3_INDEX.read_text(encoding="utf-8"))
+    v3_g = json.loads(V3_GRAPH.read_text(encoding="utf-8"))
+    factions = json.loads(FACTIONS_PATH.read_text(encoding="utf-8"))["factions"]
+    loot = json.loads(LOOT_PATH.read_text(encoding="utf-8"))["entries"]
+
+    # Map loot items by poi_id
+    loot_by_poi = {}
+    for item in loot:
+        loot_by_poi.setdefault(item["poi_id"], []).append(item)
+
+    # Remap regions onto their planes (real / heaven / underworld / cosmos)
+    regions = []
+    reg_plane = {}
+    for r in v3_idx["regions"]:
+        rid = r["id"]
+        layer = r["layer"]
+        nr = dict(r)
+        if layer == "real_world":
+            nr["plane"] = "real"
+            reg_plane[rid] = "real"
+        elif layer == "upper_realm":
+            nr["plane"] = "heaven"
+            reg_plane[rid] = "heaven"
+            nr["image_file_override"] = "../assets/v4/planes/plane_heaven.jpg"
+        elif layer == "lower_realm":
+            nr["plane"] = "underworld"
+            reg_plane[rid] = "underworld"
+            nr["image_file_override"] = "../assets/v4/planes/plane_underworld.jpg"
+        else:
+            nr["plane"] = "cosmos"
+            reg_plane[rid] = "cosmos"
+            u, v = COSMOS_POS.get(rid, (0.5, 0.5))
+            bw, bh = 540, 480
+            nr["box"] = [round(W * u - bw / 2), round(H * v - bh / 2), bw, bh]
+            nr["cosmos_uv"] = [u, v]
+            if rid == "sw_xiyou_tianting":
+                nr["image_file_override"] = "sw_xiyou_tianting.jpg"
+            elif rid == "sw_wanxiang_longtai":
+                nr["image_file_override"] = "sw_wanxiang_longtai.jpg"
+            elif rid == "sw_jiuyou_mochao":
+                nr["image_file_override"] = "sw_jiuyou_mochao.jpg"
+        regions.append(nr)
+
+    # Remap POIs onto 6144x3456 full-bleed planes
+    def remap_pt(p):
+        rid = p["region_id"]
+        pl = reg_plane[rid]
+        if pl == "real":
+            u = (p["x"] - OLD_CX0) / float(OLD_CW)
+            v = (p["y"] - OLD_CY0) / float(OLD_CH)
+            u = max(0.04, min(0.96, u))
+            v = max(0.06, min(0.94, v))
+            return round(W * u), round(H * v), pl
+        if pl == "heaven":
+            u, v = HEAVEN_POS.get(p["id"], (0.5, 0.5))
+            return round(W * u), round(H * v), pl
+        if pl == "underworld":
+            u, v = UNDERWORLD_POS.get(p["id"], (0.5, 0.5))
+            return round(W * u), round(H * v), pl
+        # Cosmos: place inside its small-world medallion box
+        r_obj = next(x for x in regions if x["id"] == rid)
+        bx, by, bw, bh = r_obj["box"]
+        lu, lv = p.get("local_x", 0.5), p.get("local_y", 0.5)
+        return round(bx + bw * lu), round(by + bh * lv), pl
+
+    interiors = enrich_all_l2_masterplans(build_extra_l2_interiors(v3_g["interior_maps"]))
+    interior_ids = set(interiors.keys())
+
+    pois = []
+    pmap = {}
+    for p in v3_g["pois"]:
+        np_obj = dict(p)
+        if p["id"] in SW_LOCAL_OVERRIDES:
+            lu, lv = SW_LOCAL_OVERRIDES[p["id"]]
+            np_obj["local_x"] = lu
+            np_obj["local_y"] = lv
+        nx, ny, pl = remap_pt(np_obj)
+        np_obj["x"] = nx
+        np_obj["y"] = ny
+        np_obj["plane"] = pl
+        bespoke_p = ROOT / "assets" / "v6_bespoke" / "sprites" / f"bespoke_{p['id']}.png"
+        if bespoke_p.exists():
+            np_obj["sprite_key"] = f"bespoke_{p['id']}"
+            np_obj["sprite"] = f"../assets/v6_bespoke/sprites/bespoke_{p['id']}.png"
+            np_obj["sprite_scale"] = max(np_obj.get("sprite_scale", 1.0), 1.12)
+        elif p["id"] in SIGNATURE_SPRITES:
+            sk = SIGNATURE_SPRITES[p["id"]]
+            np_obj["sprite_key"] = sk
+            np_obj["sprite"] = f"../assets/v3/sprites/{sk}.png"
+            np_obj["sprite_scale"] = max(np_obj.get("sprite_scale", 1.0), 1.12)
+        else:
+            b_sk = biome_sprite_override(np_obj, SIGNATURE_SPRITES)
+            if b_sk:
+                np_obj["sprite_key"] = b_sk
+                np_obj["sprite"] = v5_sp(b_sk)
+        np_obj["has_interior"] = p["id"] in interior_ids
+        if p["id"] in ERA_OVERRIDES:
+            np_obj["era_overrides"] = ERA_OVERRIDES[p["id"]]
+        np_obj["loot"] = loot_by_poi.get(p["id"], [])
+        pois.append(np_obj)
+        pmap[p["id"]] = np_obj
+
+    # Recompute clean curved routes for full-bleed plane coordinates
+    routes = []
+    for rt in v3_g["routes"]:
+        pa, pb = pmap.get(rt["from"]), pmap.get(rt["to"])
+        if not pa or not pb:
+            continue
+        x1, y1 = pa["x"], pa["y"]
+        x2, y2 = pb["x"], pb["y"]
+        mx, my = (x1 + x2) / 2.0, (y1 + y2) / 2.0
+        dx, dy = x2 - x1, y2 - y1
+        d = max(1.0, math.hypot(dx, dy))
+        bend = min(90.0, d * 0.12) * (1 if (sum(ord(c) for c in rt["id"]) % 2 == 0) else -1)
+        cx, cy = mx - dy / d * bend, my + dx / d * bend
+        wps = []
+        for s in range(13):
+            t = s / 12.0
+            px_v = (1 - t) ** 2 * x1 + 2 * (1 - t) * t * cx + t ** 2 * x2
+            py_v = (1 - t) ** 2 * y1 + 2 * (1 - t) * t * cy + t ** 2 * y2
+            wps.append([round(px_v), round(py_v)])
+        dist_li = round(d * LI_PER_PX) if pa["plane"] == "real" and pb["plane"] == "real" else 0
+        nrt = dict(rt)
+        nrt["from_plane"] = pa["plane"]
+        nrt["to_plane"] = pb["plane"]
+        nrt["waypoints"] = wps
+        nrt["distance_li"] = dist_li
+        if dist_li > 0:
+            spd = {"imperial_road": 260, "mountain_trail": 120, "river_waterway": 340, "sea_route": 420}.get(rt["type"], 200)
+            nrt["travel_days"] = round(dist_li / spd, 1)
+        routes.append(nrt)
+
+    # Terrain-alignment pass: reclassify non-river mountain crossings & snap key water/sea curves to painted channels
+    poi_by_id = {p["id"]: p for p in pois}
+
+    def _interp_chain(pts, total=13):
+        if len(pts) < 2:
+            return pts
+        segs = []
+        acc = 0.0
+        for i in range(len(pts) - 1):
+            dl = math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1])
+            segs.append((acc, dl, pts[i], pts[i + 1]))
+            acc += dl
+        if acc < 1e-6:
+            return [pts[0], pts[-1]]
+        out = []
+        for s in range(total):
+            target = (s / (total - 1)) * acc
+            for a0, dl, p0, p1 in segs:
+                if target <= a0 + dl + 1e-6 or dl == segs[-1][1]:
+                    tt = 0.0 if dl < 1e-6 else max(0.0, min(1.0, (target - a0) / dl))
+                    out.append([round(p0[0] + (p1[0] - p0[0]) * tt), round(p0[1] + (p1[1] - p0[1]) * tt)])
+                    break
+        return out
+
+    reclass_map = {
+        frozenset(("poi_qinshan", "poi_wuliang")): ("mountain_trail", "西凉翻山古道"),
+    }
+    # Drop diagonal Wuliang <-> Yuhuang route that visually cuts directly under Shaolin
+    routes = [r for r in routes if frozenset((r["from"], r["to"])) != frozenset(("poi_yuhuang", "poi_wuliang"))]
+
+    # Add 16 missing adjacent real-world corridors (eliminating 3x-8x detours & dead ends)
+    existing_pairs = {frozenset((r["from"], r["to"])) for r in routes}
+    extra_real_routes = [
+        # 中州—桓州交界
+        ("poi_shaolin", "poi_yuhuang", "imperial_road", "少林玉皇官道"),
+        ("poi_longyan", "poi_qinshan", "mountain_trail", "秦州翻山古道"),
+        ("poi_longyan", "poi_yedu", "imperial_road", "秦桓官道"),
+        ("poi_yinghua", "poi_shaolin", "mountain_trail", "影华庵禅道"),
+        # 江东水乡
+        ("poi_guangling", "poi_wenan", "river_waterway", "广陵文安水路"),
+        ("poi_hechuan", "poi_wenan", "river_waterway", "合川文安运河"),
+        ("poi_guangling", "poi_changchuan", "imperial_road", "广陵长川官道"),
+        # 北周—草原边缘
+        ("poi_motu", "poi_shijiabao", "mountain_trail", "北荒魔土古径"),
+        ("poi_motu", "poi_yuyuan_snow", "mountain_trail", "魔土雪山险道"),
+        ("poi_cangjian", "poi_lulong", "imperial_road", "北周藏剑官道"),
+        ("poi_chunyang", "poi_cangjian", "mountain_trail", "纯阳藏剑山道"),
+        ("poi_huamei", "poi_juyuan", "imperial_road", "巨原画眉官道"),
+        ("poi_peijing", "poi_licheng", "imperial_road", "陪京黎城官道"),
+        # 西域—南荒边缘
+        ("poi_yongshenggu", "poi_luyang", "mountain_trail", "南荒永生古道"),
+        ("poi_yuhai", "poi_luorihai", "mountain_trail", "瀚海落日沙道"),
+        ("poi_yumenguan", "poi_ganzhou", "imperial_road", "玉门甘州官道"),
+    ]
+    added_cnt = 0
+    for idx, (u_id, v_id, rtype, rlabel) in enumerate(extra_real_routes):
+        key = frozenset((u_id, v_id))
+        if key in existing_pairs or u_id not in poi_by_id or v_id not in poi_by_id:
+            continue
+        pa, pb = poi_by_id[u_id], poi_by_id[v_id]
+        x1, y1, x2, y2 = pa["x"], pa["y"], pb["x"], pb["y"]
+        mx, my = (x1 + x2) / 2.0, (y1 + y2) / 2.0
+        dx, dy = x2 - x1, y2 - y1
+        d = max(1.0, math.hypot(dx, dy))
+        rid = f"rt_fix_{idx + 1:02d}"
+        bend = min(75.0, d * 0.10) * (1 if (sum(ord(c) for c in rid) % 2 == 0) else -1)
+        cx, cy = mx - dy / d * bend, my + dx / d * bend
+        wps = []
+        for s in range(13):
+            t = s / 12.0
+            wps.append([
+                round((1 - t) ** 2 * x1 + 2 * (1 - t) * t * cx + t ** 2 * x2),
+                round((1 - t) ** 2 * y1 + 2 * (1 - t) * t * cy + t ** 2 * y2),
+            ])
+        dist_li = round(d * LI_PER_PX)
+        spd = {"imperial_road": 260, "mountain_trail": 120, "river_waterway": 340, "sea_route": 420}.get(rtype, 200)
+        routes.append({
+            "id": rid,
+            "from": u_id,
+            "to": v_id,
+            "from_plane": pa["plane"],
+            "to_plane": pb["plane"],
+            "type": rtype,
+            "label": rlabel,
+            "waypoints": wps,
+            "distance_li": dist_li,
+            "travel_days": round(dist_li / spd, 1),
+        })
+        existing_pairs.add(key)
+        added_cnt += 1
+    print(f"Route fix: dropped Wuliang<->Yuhuang cut-through, added {added_cnt}/{len(extra_real_routes)} adjacent corridors")
+    snap_controls = {
+        frozenset(("poi_wuliang", "poi_shaolin")): [(2460, 1460)],
+        frozenset(("poi_shendu", "poi_maoling")): [(3540, 1650)],
+        frozenset(("poi_hechuan", "poi_nanzhou")): [(3680, 2320), (3360, 2560)],
+        frozenset(("poi_linhai", "poi_langya")): [(4960, 1745)],
+        frozenset(("poi_jingbo", "poi_changmendao")): [(5080, 1210)],
+    }
+    for nrt in routes:
+        key = frozenset((nrt["from"], nrt["to"]))
+        if key in reclass_map:
+            ntype, nlabel = reclass_map[key]
+            nrt["type"] = ntype
+            nrt["label"] = nlabel
+            if nrt["distance_li"] > 0:
+                spd = {"imperial_road": 260, "mountain_trail": 120, "river_waterway": 340, "sea_route": 420}.get(ntype, 200)
+                nrt["travel_days"] = round(nrt["distance_li"] / spd, 1)
+        if key in snap_controls and nrt["from"] in poi_by_id and nrt["to"] in poi_by_id:
+            pa, pb = poi_by_id[nrt["from"]], poi_by_id[nrt["to"]]
+            mids = snap_controls[key]
+            chain = [(pa["x"], pa["y"])] + mids + [(pb["x"], pb["y"])]
+            # Preserve orientation if from/to is reversed relative to our control ordering
+            if nrt["from"] in ("poi_nanzhou", "poi_langya", "poi_changmendao", "poi_maoling", "poi_shaolin"):
+                chain = [(pa["x"], pa["y"])] + list(reversed(mids)) + [(pb["x"], pb["y"])]
+            nrt["waypoints"] = _interp_chain(chain, 13)
+
+    # Inject 2 additional canon Small Worlds: 素女仙界 & 扶桑古树界 (16 -> 18)
+    extra_sw_regions = [
+        {
+            "id": "sw_sunv_xianjie",
+            "name": "素女仙界",
+            "short_name": "素女仙界",
+            "subtitle": "冰雪仙宫 · 广寒仙池 · 玄女冰峰",
+            "entry_type": "东海离华岛界门",
+            "layer": "small_world",
+            "plane": "cosmos",
+            "image_file_override": "sw_sunv_xianjie.jpg",
+            "summary": "素女道与玄女传承所系之冰雪仙界，经东海离华岛界门出入，含素女冰雪仙宫、广寒仙池与玄女冰峰。",
+            "cosmos_uv": list(COSMOS_POS["sw_sunv_xianjie"]),
+            "box": [round(W * COSMOS_POS["sw_sunv_xianjie"][0] - 270), round(H * COSMOS_POS["sw_sunv_xianjie"][1] - 240), 540, 480],
+        },
+        {
+            "id": "sw_fusang_yaojie",
+            "name": "扶桑古树界",
+            "short_name": "扶桑古树界",
+            "subtitle": "妖族星域 · 树冠妖殿 · 金乌神火",
+            "entry_type": "彼岸妖族星域门户",
+            "layer": "small_world",
+            "plane": "cosmos",
+            "image_file_override": "sw_fusang_yaojie.jpg",
+            "summary": "妖族彼岸星域核心，巨型扶桑古树贯通云海，树冠筑妖圣宫殿，周围悬浮仙岛神山与金乌神火。",
+            "cosmos_uv": list(COSMOS_POS["sw_fusang_yaojie"]),
+            "box": [round(W * COSMOS_POS["sw_fusang_yaojie"][0] - 270), round(H * COSMOS_POS["sw_fusang_yaojie"][1] - 240), 540, 480],
+        },
+    ]
+    extra_sw_pois = [
+        ("poi_sw_sunv_gate", "离华仙界门户", "sw_sunv_xianjie", "pass", "sect", "l2_mountain_gate", "第4卷第200章", "连接东海离华岛与素女仙界的白玉界门。", "外景—法身", "素女道"),
+        ("poi_sw_sunv_palace", "素女冰雪仙宫", "sw_sunv_xianjie", "sect", "sect", "bldg_daoist_palace", "第4卷第205章", "素女道主与玄女一脉坐镇的核心冰玉仙宫。", "法身—传说", "素女道"),
+        ("poi_sw_sunv_pool", "广寒仙池与水榭", "sw_sunv_xianjie", "city", "sect", "bldg_water_city", "第5卷第60章", "月华凝结之仙池莲苑，玄女静修感悟之所。", "法身—传说", "素女道"),
+        ("poi_sw_sunv_peak", "玄女冰峰", "sw_sunv_xianjie", "dungeon", "ruin", "bldg_ancient_ruin", "第6卷第10章", "终年积雪的晶玉神峰，封存上古太阴玄女秘印。", "传说—造化", "素女道"),
+        ("poi_sw_fusang_root", "扶桑神根界门", "sw_fusang_yaojie", "pass", "ruin", "l2_mountain_gate", "第6卷第15章", "由古树盘根交织而成的妖界入口。", "法身—传说", "妖族"),
+        ("poi_sw_fusang_tree", "扶桑古树本体", "sw_fusang_yaojie", "sect", "sect", "bldg_jianmu_pillar", "第6卷第20章", "撑起妖族星域的金色神树主干，萦绕金乌神火。", "传说—彼岸", "妖族"),
+        ("poi_sw_fusang_canopy", "树冠妖圣宫殿", "sw_fusang_yaojie", "imperial_city", "sect", "bldg_daoist_palace", "第6卷第40章", "群妖大圣与妖皇殿旧部议事的云端金殿。", "传说—造化", "妖族"),
+        ("poi_sw_fusang_islands", "妖族仙岛神山", "sw_fusang_yaojie", "dungeon", "ruin", "bldg_sea_island", "第7卷第20章", "环绕古树云海运转的众多妖族浮岛洞天。", "法身—传说", "妖族"),
+    ]
+    existing_rids = {r["id"] for r in regions}
+    for er in extra_sw_regions:
+        if er["id"] not in existing_rids:
+            regions.append(er)
+            reg_plane[er["id"]] = "cosmos"
+    reg_by_id = {r["id"]: r for r in regions}
+    for pid, pname, rid, cat, layer, sk, ch, note, rtier, fac in extra_sw_pois:
+        if pid in poi_by_id:
+            continue
+        lu, lv = SW_LOCAL_OVERRIDES[pid]
+        bx, by, bw, bh = reg_by_id[rid]["box"]
+        sp_path = f"../assets/v3/sprites/{sk}.png"
+        if not (ROOT / "assets" / "v3" / "sprites" / f"{sk}.png").exists():
+            sp_path = v5_sp(sk)
+        np_obj = {
+            "id": pid,
+            "name": pname,
+            "region_id": rid,
+            "plane": "cosmos",
+            "category": cat,
+            "building_layer": layer,
+            "sprite_key": sk,
+            "sprite": sp_path,
+            "sprite_scale": 0.92,
+            "local_x": lu,
+            "local_y": lv,
+            "x": round(bx + bw * lu),
+            "y": round(by + bh * lv),
+            "first_chapter": ch,
+            "canon_note": note,
+            "realm_tier": rtier,
+            "faction": fac,
+            "tier": 2,
+            "has_interior": False,
+        }
+        pois.append(np_obj)
+        poi_by_id[pid] = np_obj
+        pmap[pid] = np_obj
+
+    extra_sw_links = [
+        ("poi_sw_sunv_gate", "poi_sw_sunv_palace", "mountain_trail", "仙阶云路"),
+        ("poi_sw_sunv_palace", "poi_sw_sunv_pool", "mountain_trail", "莲池曲径"),
+        ("poi_sw_sunv_palace", "poi_sw_sunv_peak", "mountain_trail", "冰峰天梯"),
+        ("poi_sw_fusang_root", "poi_sw_fusang_tree", "mountain_trail", "神根古道"),
+        ("poi_sw_fusang_tree", "poi_sw_fusang_canopy", "mountain_trail", "金枝天阶"),
+        ("poi_sw_fusang_tree", "poi_sw_fusang_islands", "mountain_trail", "云海浮桥"),
+        ("poi_mw_hub", "poi_sw_sunv_gate", "dimensional_portal", "素女仙界门户"),
+        ("poi_mw_hub", "poi_sw_fusang_root", "dimensional_portal", "扶桑星域界门"),
+    ]
+    if "poi_east_lihua" in poi_by_id:
+        extra_sw_links.append(("poi_east_lihua", "poi_sw_sunv_gate", "dimensional_portal", "离华岛素女界门"))
+    for idx, (u_id, v_id, rtype, rlabel) in enumerate(extra_sw_links):
+        key = frozenset((u_id, v_id))
+        if key in existing_pairs or u_id not in poi_by_id or v_id not in poi_by_id:
+            continue
+        pa, pb = poi_by_id[u_id], poi_by_id[v_id]
+        routes.append({
+            "id": f"rt_sw_extra_{idx + 1:02d}",
+            "from": u_id,
+            "to": v_id,
+            "from_plane": pa["plane"],
+            "to_plane": pb["plane"],
+            "type": rtype,
+            "label": rlabel,
+            "waypoints": [[pa["x"], pa["y"]], [pb["x"], pb["y"]]],
+            "distance_li": 0,
+            "travel_days": 0.0,
+        })
+        existing_pairs.add(key)
+
+    # Merge non-verbatim canon metadata enrichment (if generated)
+    enrich_path = ROOT / "data" / "canon_enrichment.json"
+    if enrich_path.exists():
+        enrich = json.loads(enrich_path.read_text(encoding="utf-8"))
+        for r in regions:
+            e = enrich.get(r["id"])
+            if e:
+                r["mentions"] = e.get("mentions", 0)
+                r["volumes"] = e.get("volumes", [])
+                r["key_figures"] = e.get("key_figures", [])
+                r["chapter_events"] = e.get("chapter_events", [])
+        for p in pois:
+            e = enrich.get(p["id"])
+            if e:
+                p["mentions"] = e.get("mentions", 0)
+                p["volumes"] = e.get("volumes", [])
+                p["key_figures"] = e.get("key_figures", [])
+                p["chapter_events"] = e.get("chapter_events", [])
+        for pid, im in interiors.items():
+            for b in im.get("buildings", []):
+                e = enrich.get(b["id"])
+                if e:
+                    b["mentions"] = e.get("mentions", 0)
+                    b["volumes"] = e.get("volumes", [])
+                    b["key_figures"] = e.get("key_figures", [])
+                    b["chapter_events"] = e.get("chapter_events", [])
+
+    props = build_v5_plane_props()
+    sw_props = build_sw_props(regions)
+
+    OUT_INDEX.write_text(json.dumps({
+        "version": "5.0",
+        "title": "一世之尊 · v5.0 五倍资产扩产 · 三层真实界与诸天星海",
+        "scale_note": "真实界全屏画幅 6144×3456（东西约 12,900 里，2.1 里/像素）",
+        "regions": regions,
+    }, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    graph = {
+        "version": "5.0",
+        "canvas_width": W,
+        "canvas_height": H,
+        "li_per_px": LI_PER_PX,
+        "continent_box": [0, 0, W, H],
+        "eras": ERAS,
+        "pois": pois,
+        "routes": routes,
+        "props": props,
+        "sw_props": sw_props,
+        "interior_maps": interiors,
+        "factions": factions,
+        "loot_and_manuals": loot,
+    }
+    OUT_GRAPH.write_text(json.dumps(graph, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    payload = {
+        "meta": {
+            "version": "5.0",
+            "title": "一世之尊 · 舆图志",
+            "subtitle": f"200 套 RGBA 资产 · {len(interiors)} 座 L2 规划内图 · {len(props)} 环境微件 · 16 小世界全填充",
+            "scale_note": "真实界全屏画幅 6144×3456（东西约 12,900 里 · 2.1 里/像素）",
+            "canvas_width": W,
+            "canvas_height": H,
+            "li_per_px": LI_PER_PX,
+            "continent_box": [0, 0, W, H],
+            "tile_size": 256,
+            "max_zoom": 5,
+            "pyramid_span": 8192,
+        },
+        "eras": ERAS,
+        "regions": regions,
+        "pois": pois,
+        "routes": routes,
+        "props": props,
+        "sw_props": sw_props,
+        "interior_maps": interiors,
+        "factions": factions,
+        "loot_and_manuals": loot,
+        "layer_counts": {
+            "city": sum(1 for p in pois if p["building_layer"] == "city"),
+            "sect": sum(1 for p in pois if p["building_layer"] == "sect"),
+            "clan": sum(1 for p in pois if p["building_layer"] == "clan"),
+            "ruin": sum(1 for p in pois if p["building_layer"] == "ruin"),
+            "props": len(props),
+            "interiors": len(interiors),
+        },
+    }
+    OUT_WEB_DATA.write_text(
+        "// Auto-generated by scripts/build_v4_world.py\n"
+        f"window.WORLD_DATA = {json.dumps(payload, ensure_ascii=False)};\n",
+        encoding="utf-8",
+    )
+    print(f"v5.0 BUILD OK: {len(regions)} zones | {len(pois)} POIs | {len(routes)} routes | {len(props)} plane props | {sum(len(v) for v in sw_props.values())} SW props | {len(interiors)} L2 interiors ({sum(len(v['buildings']) for v in interiors.values())} bldgs, {sum(len(v.get('props', [])) for v in interiors.values())} L2 props)")
+
+
+if __name__ == "__main__":
+    main()

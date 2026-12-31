@@ -1,0 +1,96 @@
+{
+  "schema_version": "4.0",
+  "factions": [
+    {
+      "id": "fac_dajin", "name": "大晋皇朝（神都赵氏）", "tier": "帝国", "alignment": "正道/人道",
+      "hq_poi": "poi_shendu", "regions": ["zone_zhongzhou", "zone_jiangdong", "zone_huanzhou_longxi"],
+      "era_status": {"era_1": "鼎盛", "era_2": "内耗", "era_3": "并入大周", "era_4": "沦陷佛国", "era_5": "归入新纪元"},
+      "signature_arts": ["《惊世书》", "天子剑", "九龙玺"],
+      "rep_rewards": ["六扇门青/银/紫绶捕头印", "天地人三榜查阅权", "神都传送优惠"]
+    },
+    {
+      "id": "fac_beizhou", "name": "北周/大周皇朝（长乐高氏）", "tier": "帝国", "alignment": "人道",
+      "hq_poi": "poi_changle", "regions": ["zone_beizhou", "zone_gezhou_hexi", "zone_east_sea"],
+      "era_status": {"era_1": "北峙", "era_2": "御虏", "era_3": "一统南北", "era_4": "迁都长门岛", "era_5": "统御三界大周"},
+      "signature_arts": ["《心寂物外篇》", "人皇剑", "封天台/锦绣山河图"],
+      "rep_rewards": ["大周爵位与封神敕箓", "官道驿站免银", "长门岛海航许可"]
+    },
+    {
+      "id": "fac_shaolin", "name": "莲台山·少林寺", "tier": "佛门四寺", "alignment": "正道佛门",
+      "hq_poi": "poi_shaolin", "regions": ["zone_zhongzhou"],
+      "era_status": {"era_1": "武道盟主", "era_2": "空闻涅槃", "era_3": "势微守成", "era_4": "并入净土", "era_5": "地藏净土传承"},
+      "signature_arts": ["《易筋经》", "《如来神掌》第三式", "金钟罩", "阿难破戒刀法"],
+      "rep_rewards": ["藏经阁外院阅览权", "舍利塔淬体", "达摩院论武"]
+    },
+    {
+      "id": "fac_jingangsi", "name": "葬神山·金刚寺", "tier": "佛门四寺", "alignment": "西域佛门",
+      "hq_poi": "poi_jingangsi", "regions": ["zone_hanhai"],
+      "era_status": {"era_1": "西域巨擘", "era_2": "服软少林", "era_3": "西域争雄", "era_4": "并入地上佛国", "era_5": "融入新纪元佛门"},
+      "signature_arts": ["《如来神掌》第五式", "大日金身"],
+      "rep_rewards": ["西域大漠商路庇护", "密宗淬体丹方"]
+    },
+    {
+      "id": "fac_xijiange", "name": "华洲北·洗剑阁", "tier": "持剑六派之首", "alignment": "正道剑宗",
+      "hq_poi": "poi_xijiange", "regions": ["zone_huanzhou_longxi", "zone_east_sea"],
+      "era_status": {"era_1": "鼎盛", "era_2": "鼎盛", "era_3": "南北剑宗", "era_4": "迁东海界域", "era_5": "白虹仙宫"},
+      "signature_arts": ["《太上剑经》", "斩我剑", "剑出无我"],
+      "rep_rewards": ["洗剑寒潭淬锋", "品剑轩分舵传送"]
+    },
+    {
+      "id": "fac_zhenwu", "name": "华洲南·真武派", "tier": "道门三宗", "alignment": "正道道门",
+      "hq_poi": "poi_zhenwu", "regions": ["zone_huanzhou_longxi"],
+      "era_status": {"era_1": "鼎盛", "era_2": "内争", "era_3": "退出顶尖", "era_4": "真武陨落", "era_5": "传承留存"},
+      "signature_arts": ["《真武七截经》", "《太极神功》", "玄武/螣蛇双剑"],
+      "rep_rewards": ["真武山讲道", "太极心法残卷"]
+    },
+    {
+      "id": "fac_yuxugong", "name": "昆仑·玉虚宫", "tier": "至高仙门", "alignment": "元始道统",
+      "hq_poi": "poi_yuxugong", "regions": ["zone_kunlun_snow"],
+      "era_status": {"era_1": "隐没", "era_2": "隐没", "era_3": "重立昆仑", "era_4": "遭毁复原", "era_5": "新纪元中枢"},
+      "signature_arts": ["《八九玄功》", "《元始金章》", "诛仙剑阵", "盘古幡/绝刀"],
+      "rep_rewards": ["玉虚三十六古井通行", "万界通识符特权", "末日之舟船票"]
+    },
+    {
+      "id": "fac_wangshi", "name": "江东王氏", "tier": "十四世家", "alignment": "世家",
+      "hq_poi": "poi_guangling", "regions": ["zone_jiangdong"],
+      "era_status": {"era_1": "强盛", "era_2": "强盛", "era_3": "坟山剧变失洛书", "era_4": "退守洞天", "era_5": "留存"},
+      "signature_arts": ["洛书推演", "江东文脉"],
+      "rep_rewards": ["广陵商行折扣", "江州水运免税"]
+    },
+    {
+      "id": "fac_ruanshi", "name": "琅琊阮氏", "tier": "十四世家", "alignment": "世家",
+      "hq_poi": "poi_langya", "regions": ["zone_jiangdong"],
+      "era_status": {"era_1": "强盛", "era_2": "护琴大劫", "era_3": "稳固", "era_4": "并入大周", "era_5": "广寒月宫支脉"},
+      "signature_arts": ["《琅嬛十二神音》", "度人琴"],
+      "rep_rewards": ["琅琊第一大港海航优先", "琴音清心增益"]
+    },
+    {
+      "id": "fac_luojiao", "name": "罗教（真空家乡）", "tier": "邪魔双擘", "alignment": "神道/邪魔",
+      "hq_poi": "poi_sw_zhenkong_white_lotus", "regions": ["zone_south_wildlands", "sw_zhenkong"],
+      "era_status": {"era_1": "暗伏", "era_2": "活跃", "era_3": "真空家乡现", "era_4": "吞阴曹地府", "era_5": "并入末日之舟"},
+      "signature_arts": ["《无生老母降世经》", "无生指", "六魂幡"],
+      "rep_rewards": ["真空白莲信物", "罗教隐秘界门"]
+    },
+    {
+      "id": "fac_momen", "name": "魔门（灭天门/血衣教/修罗寺）", "tier": "邪魔双擘", "alignment": "魔道",
+      "hq_poi": "poi_xueyijiao", "regions": ["zone_south_wildlands", "zone_lingshan", "underworld_jiuyou"],
+      "era_status": {"era_1": "分散", "era_2": "韩广蛰伏", "era_3": "魔门一统", "era_4": "退入九幽/渊海", "era_5": "齐正言教化"},
+      "signature_arts": ["魔皇爪", "《血海魔功》", "《霸王绝刀》残式"],
+      "rep_rewards": ["黑榜悬赏免除", "九幽裂隙通行令"]
+    },
+    {
+      "id": "fac_steppe", "name": "草原金帐与长生教", "tier": "北疆王庭", "alignment": "草原",
+      "hq_poi": "poi_jinzhang", "regions": ["zone_steppe"],
+      "era_status": {"era_1": "虎视", "era_2": "正邪大战溃败", "era_3": "归附大周", "era_4": "魔气侵蚀", "era_5": "新纪元"},
+      "signature_arts": ["天诛斧", "长生教秘法"],
+      "rep_rewards": ["草原牧道驰行", "冰原向导"]
+    },
+    {
+      "id": "fac_xianji", "name": "仙迹（碧游天）", "tier": "隐秘联盟", "alignment": "正道/中立",
+      "hq_poi": "poi_sw_biyougong_biyou", "regions": ["sw_biyougong"],
+      "era_status": {"era_1": "隐秘", "era_2": "扩张", "era_3": "鼎盛", "era_4": "并入玉虚", "era_5": "新纪元仙盟"},
+      "signature_arts": ["仙游符", "诛仙剑阵残图"],
+      "rep_rewards": ["仙迹坊交易权限", "跨州秘门传送"]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+# Copyrighted local novel source — NEVER commit!
+data/novel/
+
+# Local virtualenvs, caches & OS files
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Build & scratch outputs
+dist/
+scratch/
+
+# Unused legacy tile & oversized raw asset directories
+web/tiles/
+web/tiles_real/
+assets/stitched/
+assets/v5/
+assets/v3/sprites_raw/
+assets/cities/
+assets/v6_bespoke/raw/
+assets/v4/variants/normal/
+assets/v4/variants/lod/

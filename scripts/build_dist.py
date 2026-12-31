@@ -1,0 +1,149 @@
+#!/usr/bin/env python3
+"""Build a lean, GitHub-Pages-safe dist/ directory using Python stdlib only."""
+from __future__ import annotations
+
+import pathlib
+import re
+import shutil
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+WEB_DIR = ROOT / "web"
+ASSETS_DIR = ROOT / "assets"
+DIST_DIR = ROOT / "dist"
+
+WEB_FILES = [
+    "index.html",
+    "wiki.html",
+    "app.js",
+    "wiki.js",
+    "style.css",
+    "wiki.css",
+    "data.js",
+    "codex_data.js",
+    "wiki_data.js",
+]
+TEXT_EXTS = {".html", ".js", ".css"}
+REF_PATTERN = re.compile(r"\.\./assets/[A-Za-z0-9_./\-]+")
+
+
+def copy_file(src: pathlib.Path, dst: pathlib.Path) -> int:
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(src, dst)
+    return dst.stat().st_size
+
+
+def copy_tree(src_dir: pathlib.Path, dst_dir: pathlib.Path) -> tuple[int, int]:
+    count = 0
+    total = 0
+    if not src_dir.exists():
+        return count, total
+    for f in src_dir.rglob("*"):
+        if f.is_file():
+            rel = f.relative_to(src_dir)
+            total += copy_file(f, dst_dir / rel)
+            count += 1
+    return count, total
+
+
+def main() -> int:
+    if DIST_DIR.exists():
+        shutil.rmtree(DIST_DIR)
+    DIST_DIR.mkdir(parents=True, exist_ok=True)
+
+    file_count = 0
+    total_bytes = 0
+
+    # 1. Copy runtime web/ files into dist/
+    for name in WEB_FILES:
+        src = WEB_DIR / name
+        if not src.is_file():
+            print(f"[ERROR] Missing required web file: {src}", file=sys.stderr)
+            return 1
+        total_bytes += copy_file(src, DIST_DIR / name)
+        file_count += 1
+
+    # Copy vendor/
+    c, b = copy_tree(WEB_DIR / "vendor", DIST_DIR / "vendor")
+    file_count += c
+    total_bytes += b
+
+    # 2. Collect all ../assets/... references from runtime web files
+    direct_refs: set[str] = set()
+    for name in WEB_FILES:
+        txt = (WEB_DIR / name).read_text(encoding="utf-8", errors="ignore")
+        for m in REF_PATTERN.findall(txt):
+            # Strip trailing slash directory prefixes
+            if not m.endswith("/"):
+                direct_refs.add(m[len("../assets/"):])
+
+    copied_rel: set[str] = set()
+    missing: list[str] = []
+    assets_root = ASSETS_DIR.resolve()
+
+    for rel in sorted(direct_refs):
+        src = (ASSETS_DIR / rel).resolve()
+        if not src.is_relative_to(assets_root):
+            print(f"[ERROR] Asset reference escapes assets/: {rel}", file=sys.stderr)
+            return 1
+        if src.is_file():
+            total_bytes += copy_file(src, DIST_DIR / "assets" / rel)
+            copied_rel.add(rel)
+            file_count += 1
+        elif not src.exists():
+            missing.append(rel)
+
+    # 3. Copy dynamic asset trees (Small World backgrounds, WebP tiles, era variants, OG cover)
+    extra_dirs = [
+        "regions",
+        "tiles_webp/real",
+        "v4/variants/damaged",
+        "v4/variants/sealed",
+    ]
+    for sub in extra_dirs:
+        src_dir = ASSETS_DIR / sub
+        if not src_dir.exists():
+            continue
+        for f in src_dir.rglob("*"):
+            if f.is_file():
+                rel = str(f.relative_to(ASSETS_DIR)).replace("\\", "/")
+                if rel not in copied_rel:
+                    total_bytes += copy_file(f, DIST_DIR / "assets" / rel)
+                    copied_rel.add(rel)
+                    file_count += 1
+
+    og_cover = ASSETS_DIR / "og_cover.jpg"
+    if og_cover.is_file() and "og_cover.jpg" not in copied_rel:
+        total_bytes += copy_file(og_cover, DIST_DIR / "assets" / "og_cover.jpg")
+        copied_rel.add("og_cover.jpg")
+        file_count += 1
+
+    # 4. Rewrite ../assets/ -> ./assets/ in all dist text files
+    leftover = []
+    for f in DIST_DIR.iterdir():
+        if f.is_file() and f.suffix.lower() in TEXT_EXTS:
+            txt = f.read_text(encoding="utf-8")
+            updated = txt.replace("../assets/", "./assets/")
+            if updated != txt:
+                f.write_text(updated, encoding="utf-8")
+            if "../assets/" in updated:
+                leftover.append(f.name)
+
+    # 5. Disable Jekyll on GitHub Pages
+    (DIST_DIR / ".nojekyll").write_text("", encoding="utf-8")
+    file_count += 1
+
+    print(f"dist/ build OK: {file_count} files | {total_bytes / (1024 * 1024):.2f} MB")
+    print(f"Copied assets: {len(copied_rel)} files | Missing direct refs: {len(missing)}")
+    if missing:
+        print(f"[ERROR] Missing {len(missing)} direct asset ref(s): {missing[:10]}", file=sys.stderr)
+        return 1
+    if leftover:
+        print(f"[ERROR] Leftover ../assets/ in: {leftover}", file=sys.stderr)
+        return 1
+    print("Path check OK: 0 leftover ../assets/ references")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

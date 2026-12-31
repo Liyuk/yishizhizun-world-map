@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>一世之尊 · 典籍百科（人物 · 图谱 · 神兵 · 榜单 · 势力 · 纪元 · 大纲）</title>
+  <meta name="description" content="《一世之尊》角色 Wiki：272 位原著人物传记档案、力导向关系图谱与 1,325 章全书逆向大纲，与诸天万界交互式舆图志双向联动。" />
+  <meta name="keywords" content="一世之尊,角色Wiki,人物关系图谱,全书大纲,孟奇,顾小桑" />
+  <meta name="author" content="Liyuk" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="theme-color" content="#17110b" />
+  <link rel="canonical" href="https://liyuk.github.io/yishizhizun-world-map/wiki.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%238f2319' stroke='%23e8c97a' stroke-width='4'/%3E%3Ctext x='32' y='28' font-size='20' font-family='serif' font-weight='bold' fill='%23fff2cf' text-anchor='middle' dominant-baseline='middle'%3E%E5%85%83%3C/text%3E%3Ctext x='32' y='48' font-size='20' font-family='serif' font-weight='bold' fill='%23fff2cf' text-anchor='middle' dominant-baseline='middle'%3E%E5%A7%8B%3C/text%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:site_name" content="一世之尊 · 角色 Wiki" />
+  <meta property="og:title" content="一世之尊 · 角色 Wiki、关系图谱与全书大纲" />
+  <meta property="og:description" content="272 位人物传记、交互式力导向关系图谱与全书分卷逆向大纲（零原文段落）。" />
+  <meta property="og:url" content="https://liyuk.github.io/yishizhizun-world-map/wiki.html" />
+  <meta property="og:image" content="https://liyuk.github.io/yishizhizun-world-map/assets/og_cover.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="一世之尊 · 角色 Wiki 与关系图谱" />
+  <meta name="twitter:description" content="272 位人物传记、交互式关系图谱与全书逆向大纲。" />
+  <meta name="twitter:image" content="https://liyuk.github.io/yishizhizun-world-map/assets/og_cover.jpg" />
+  <link rel="stylesheet" href="wiki.css?v=780" />
+</head>
+<body>
+  <header class="wiki-topbar">
+    <div class="wt-left">
+      <span class="seal">元始</span>
+      <div class="wt-title">
+        <strong>一世之尊 · 典籍百科</strong>
+        <span id="wikiMetaBadge" class="wt-badge">1,325 章 · 全书典籍索引</span>
+      </div>
+    </div>
+    <nav class="wt-tabs" role="tablist" aria-label="视图切换">
+      <button class="wt-tab active" data-view="wiki" type="button" title="人物传记与分卷履历">人物</button>
+      <button class="wt-tab" data-view="graph" type="button" title="人物力导向关系图谱">图谱</button>
+      <button class="wt-tab" data-view="arsenal" type="button" title="神兵绝学与秘籍图鉴">神兵</button>
+      <button class="wt-tab" data-view="rankings" type="button" title="天榜、人榜与江湖名录">榜单</button>
+      <button class="wt-tab" data-view="factions" type="button" title="宗门世家与势力版图">势力</button>
+      <button class="wt-tab" data-view="chronicle" type="button" title="纪元大事与彼岸棋局">纪元</button>
+      <button class="wt-tab" data-view="outline" type="button" title="全书分卷逆向大纲">大纲</button>
+    </nav>
+    <div class="wt-right">
+      <select id="wikiVolSelect" class="wt-vol-select" aria-label="防剧透阅读卷次">
+        <option value="1">卷一</option>
+        <option value="2">卷二</option>
+        <option value="3">卷三</option>
+        <option value="4">卷四</option>
+        <option value="5">卷五</option>
+        <option value="6">卷六</option>
+        <option value="7">卷七</option>
+        <option value="8" selected>卷八（全书）</option>
+      </select>
+      <div class="wt-search-wrap">
+        <input id="globalWikiSearch" type="search" placeholder="搜索人物 / 别号 / 势力…" autocomplete="off" />
+        <div id="globalWikiResults" class="wt-search-results hidden"></div>
+      </div>
+      <a class="wt-back-btn" id="btnBackToMap" href="index.html?v=780">← 返回舆图</a>
+    </div>
+  </header>
+
+  <main class="wiki-main">
+    <!-- 1. Individual Character Wiki View -->
+    <section id="viewWiki" class="view-pane active">
+      <aside class="wiki-sidebar">
+        <div class="side-controls">
+          <input id="sideSearch" type="search" placeholder="筛选名单…" autocomplete="off" />
+          <div id="campChips" class="chip-row"></div>
+          <div class="tier-row">
+            <button class="tier-btn active" data-tier="all" type="button">全部</button>
+            <button class="tier-btn" data-tier="core" type="button">核心</button>
+            <button class="tier-btn" data-tier="major" type="button">重要</button>
+            <button class="tier-btn" data-tier="supporting" type="button">配角</button>
+            <button class="tier-btn" data-tier="minor" type="button">收录</button>
+          </div>
+          <div id="sideCount" class="side-count"></div>
+        </div>
+        <div id="charList" class="char-list"></div>
+      </aside>
+      <article id="charProfile" class="char-profile"></article>
+    </section>
+
+    <!-- 2. Interactive Relationship Graph View -->
+    <section id="viewGraph" class="view-pane">
+      <div class="graph-toolbar">
+        <div class="gt-group">
+          <label>阵营：</label>
+          <select id="graphCampFilter"><option value="all">全部阵营</option></select>
+        </div>
+        <div class="gt-group">
+          <label>层级：</label>
+          <select id="graphTierFilter">
+            <option value="all">全部节点</option>
+            <option value="core">核心人物</option>
+            <option value="major">核心 + 重要</option>
+          </select>
+        </div>
+        <div class="gt-group">
+          <input id="graphFocusInput" type="search" placeholder="聚焦某人关系网（如：孟奇）…" autocomplete="off" />
+          <button id="btnGraphClearFocus" class="gt-btn" type="button">全网</button>
+          <button id="btnGraphReset" class="gt-btn" type="button">重置视图</button>
+        </div>
+        <div id="graphStats" class="gt-stats"></div>
+      </div>
+      <div class="graph-stage">
+        <canvas id="relCanvas"></canvas>
+        <div id="graphTooltip" class="graph-tooltip hidden"></div>
+        <div id="graphCard" class="graph-card hidden"></div>
+        <div id="graphLegend" class="graph-legend"></div>
+      </div>
+    </section>
+
+    <!-- 3. Reverse-Engineered Full-Book Outline View -->
+    <section id="viewOutline" class="view-pane">
+      <div class="outline-wrap">
+        <div class="outline-head">
+          <h1>《一世之尊》全书逆向大纲</h1>
+          <p class="outline-sub">基于本地 1,325 章原著索引统计（仅含原创梗概、人物与地点足迹，零原文段落）。点击任意人物或地点即可跳转 Wiki 或世界地图。</p>
+          <div id="outlineVolBar" class="vol-pill-bar"></div>
+        </div>
+        <div id="outlineBody" class="outline-body"></div>
+      </div>
+    </section>
+
+    <!-- 4. Arsenal: Weapons & Manuals -->
+    <section id="viewArsenal" class="view-pane">
+      <div class="codex-wrap" id="arsenalBody"></div>
+    </section>
+
+    <!-- 5. Jianghu Rankings -->
+    <section id="viewRankings" class="view-pane">
+      <div class="codex-wrap" id="rankingsBody"></div>
+    </section>
+
+    <!-- 6. Chronicle, Outer-Shore Chessboard & Other-Selves -->
+    <section id="viewChronicle" class="view-pane">
+      <div class="codex-wrap" id="chronicleBody"></div>
+    </section>
+
+    <!-- 7. Factions & Territory Highlighting -->
+    <section id="viewFactions" class="view-pane">
+      <div class="codex-wrap" id="factionsBody"></div>
+    </section>
+  </main>
+
+  <script src="wiki_data.js?v=780"></script>
+  <script src="codex_data.js?v=780"></script>
+  <script src="wiki.js?v=780"></script>
+</body>
+</html>

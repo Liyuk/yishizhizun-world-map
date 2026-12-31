@@ -1,0 +1,954 @@
+(() => {
+  const DATA = window.WIKI_DATA;
+  if (!DATA) return;
+
+  const CAMP_COLORS = {
+    "玉虚主角团": "#f0c869",
+    "佛门圣地": "#e69a4a",
+    "道门昆仑": "#6fb8e8",
+    "大晋大周": "#d86b5c",
+    "世家江湖": "#6ab598",
+    "魔门九幽": "#b85c7e",
+    "太古彼岸": "#b29cf5",
+    "诸天小世界": "#8ec570",
+  };
+
+  const charById = new Map();
+  const lookupMap = new Map();
+  DATA.characters.forEach((c) => {
+    charById.set(c.id, c);
+    lookupMap.set(c.id, c);
+    lookupMap.set(c.name, c);
+    (c.aliases || []).forEach((al) => {
+      if (!lookupMap.has(al)) lookupMap.set(al, c);
+    });
+  });
+
+  let activeView = "wiki";
+  let activeCharId = DATA.characters[0]?.id || "";
+  let sideCamp = "all";
+  let sideTier = "all";
+  let sideQuery = "";
+  const VOL_STORAGE_KEY = "yszz_vol";
+  function escapeHtml(s) {
+    return String(s ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+  function getInitialVol() {
+    try {
+      const qv = new URLSearchParams(location.search).get("vol");
+      if (qv) {
+        const n = parseInt(qv, 10);
+        if (Number.isFinite(n) && n >= 1 && n <= 8) return n;
+      }
+      const sv = localStorage.getItem(VOL_STORAGE_KEY);
+      if (sv) {
+        const n = parseInt(sv, 10);
+        if (Number.isFinite(n) && n >= 1 && n <= 8) return n;
+      }
+    } catch (_) {}
+    return 8;
+  }
+  let wikiVolume = getInitialVol();
+  let outlineVol = Math.min(9, wikiVolume);
+  const volSel = document.getElementById("wikiVolSelect");
+  const btnBackToMap = document.getElementById("btnBackToMap");
+  function syncBackLink() {
+    if (btnBackToMap) btnBackToMap.setAttribute("href", `index.html?v=780&vol=${wikiVolume}`);
+  }
+  if (volSel) {
+    volSel.value = String(wikiVolume);
+    volSel.onchange = () => {
+      wikiVolume = Math.max(1, Math.min(8, parseInt(volSel.value, 10) || 8));
+      try { localStorage.setItem(VOL_STORAGE_KEY, String(wikiVolume)); } catch (_) {}
+      outlineVol = Math.min(outlineVol, wikiVolume);
+      rankingVol = Math.min(rankingVol, wikiVolume);
+      syncBackLink();
+      if (activeView === "wiki" && activeCharId) renderProfile(activeCharId);
+      else if (activeView === "arsenal") renderArsenal();
+      else if (activeView === "rankings") renderRankings();
+      else if (activeView === "outline") renderOutline(outlineVol);
+      else if (activeView === "chronicle") renderChronicle();
+    };
+  }
+  syncBackLink();
+
+  document.getElementById("wikiMetaBadge").textContent =
+    `${DATA.meta.total_characters} 位原著人物 · ${DATA.meta.total_chapters} 章 · 9 卷逆向大纲`;
+
+  // ---------- Navigation & Hash Routing ----------
+  const CODEX = window.CODEX_DATA || {};
+  let arsenalMode = "all";
+  let arsenalQuery = "";
+  let rankingVol = wikiVolume;
+  let rankingBoard = "all";
+  let factionCamp = "all";
+
+  function setView(v, pushHash = true) {
+    activeView = v;
+    document.querySelectorAll(".wt-tab").forEach((b) => b.classList.toggle("active", b.dataset.view === v));
+    document.getElementById("viewWiki").classList.toggle("active", v === "wiki");
+    document.getElementById("viewGraph").classList.toggle("active", v === "graph");
+    document.getElementById("viewOutline").classList.toggle("active", v === "outline");
+    document.getElementById("viewArsenal").classList.toggle("active", v === "arsenal");
+    document.getElementById("viewRankings").classList.toggle("active", v === "rankings");
+    document.getElementById("viewChronicle").classList.toggle("active", v === "chronicle");
+    document.getElementById("viewFactions").classList.toggle("active", v === "factions");
+    if (v === "graph") initGraphOnce();
+    if (v === "outline") renderOutline(outlineVol);
+    if (v === "arsenal") renderArsenal();
+    if (v === "rankings") renderRankings();
+    if (v === "chronicle") renderChronicle();
+    if (v === "factions") renderFactions();
+    if (pushHash) {
+      if (v === "wiki" && activeCharId) {
+        const c = charById.get(activeCharId);
+        location.hash = `#/char/${encodeURIComponent(c ? c.name : activeCharId)}`;
+      } else {
+        location.hash = `#/${v}`;
+      }
+    }
+  }
+
+  document.querySelectorAll(".wt-tab").forEach((b) => {
+    b.onclick = () => setView(b.dataset.view);
+  });
+
+  function resolveHash() {
+    let h = "";
+    try { h = decodeURIComponent(location.hash || ""); } catch (_) { h = ""; }
+    if (h.startsWith("#/graph")) {
+      setView("graph", false);
+    } else if (h.startsWith("#/outline")) {
+      const m = h.match(/^#\/outline\/(\d+)/);
+      if (m) outlineVol = Math.max(1, Math.min(9, parseInt(m[1], 10)));
+      setView("outline", false);
+    } else if (h.startsWith("#/arsenal")) {
+      const m = h.match(/^#\/arsenal\/(.+)/);
+      arsenalQuery = m ? m[1].trim() : "";
+      arsenalMode = "all";
+      setView("arsenal", false);
+    } else if (h.startsWith("#/rankings")) {
+      const m = h.match(/^#\/rankings\/(\d+)/);
+      if (m) rankingVol = Math.max(1, Math.min(8, parseInt(m[1], 10)));
+      setView("rankings", false);
+    } else if (h.startsWith("#/chronicle")) {
+      setView("chronicle", false);
+    } else if (h.startsWith("#/factions")) {
+      setView("factions", false);
+    } else if (h.startsWith("#/char/")) {
+      const key = h.slice(7).trim();
+      const hit = lookupMap.get(key)
+        || DATA.characters.find((c) => c.name === key || (c.aliases || []).includes(key))
+        || DATA.characters.find((c) => c.name.includes(key) || (c.aliases || []).some((a) => a.includes(key)));
+      activeCharId = hit ? hit.id : "";
+      setView("wiki", false);
+      renderSidebarList();
+      if (hit) renderProfile(hit.id);
+      else {
+        const box = document.getElementById("charProfile");
+        box.textContent = "";
+        const card = document.createElement("div");
+        card.className = "profile-card";
+        card.textContent = `未找到与「${key}」匹配的人物档案，请从左侧名单选择。`;
+        box.appendChild(card);
+      }
+    } else {
+      const mq = lookupMap.get("孟奇") || DATA.characters[0];
+      if (mq) activeCharId = mq.id;
+      setView("wiki", false);
+      renderSidebarList();
+      renderProfile(activeCharId);
+    }
+  }
+  window.addEventListener("hashchange", resolveHash);
+
+  // ---------- Global Topbar Search ----------
+  const gSearch = document.getElementById("globalWikiSearch");
+  const gRes = document.getElementById("globalWikiResults");
+  gSearch.oninput = () => {
+    const q = gSearch.value.trim().toLowerCase();
+    if (!q) { gRes.classList.add("hidden"); return; }
+    const hits = DATA.characters.filter((c) =>
+      c.name.toLowerCase().includes(q) ||
+      (c.aliases || []).some((a) => a.toLowerCase().includes(q)) ||
+      (c.faction || "").toLowerCase().includes(q)
+    ).slice(0, 18);
+    gRes.innerHTML = hits.length
+      ? hits.map((c) => `<div class="wt-sr-item" data-cid="${c.id}"><span>${c.name}</span><small>${c.camp} · ${c.mentions}次</small></div>`).join("")
+      : `<div class="wt-sr-item">无匹配人物</div>`;
+    gRes.classList.remove("hidden");
+    gRes.querySelectorAll("[data-cid]").forEach((el) => {
+      el.onclick = () => {
+        gRes.classList.add("hidden");
+        gSearch.value = "";
+        openChar(el.dataset.cid);
+      };
+    });
+  };
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".wt-search-wrap")) gRes.classList.add("hidden");
+  });
+
+  function openChar(cid) {
+    activeCharId = cid;
+    setView("wiki", true);
+    renderSidebarList();
+    renderProfile(cid);
+  }
+
+  // ---------- 1. Character Wiki Sidebar & Profile ----------
+  const campChipsEl = document.getElementById("campChips");
+  campChipsEl.innerHTML = [`<button class="camp-chip active" data-camp="all" type="button">全部</button>`]
+    .concat(DATA.meta.camps.map((cm) => `<button class="camp-chip" data-camp="${cm}" type="button">${cm}</button>`))
+    .join("");
+  campChipsEl.querySelectorAll("[data-camp]").forEach((b) => {
+    b.onclick = () => {
+      sideCamp = b.dataset.camp;
+      campChipsEl.querySelectorAll(".camp-chip").forEach((x) => x.classList.toggle("active", x === b));
+      renderSidebarList();
+    };
+  });
+  document.querySelectorAll(".tier-btn").forEach((b) => {
+    b.onclick = () => {
+      sideTier = b.dataset.tier;
+      document.querySelectorAll(".tier-btn").forEach((x) => x.classList.toggle("active", x === b));
+      renderSidebarList();
+    };
+  });
+  document.getElementById("sideSearch").oninput = (e) => {
+    sideQuery = e.target.value.trim().toLowerCase();
+    renderSidebarList();
+  };
+
+  function renderSidebarList() {
+    const filtered = DATA.characters.filter((c) => {
+      if (sideCamp !== "all" && c.camp !== sideCamp) return false;
+      if (sideTier !== "all" && c.tier !== sideTier) return false;
+      if (sideQuery) {
+        const hay = `${c.name} ${(c.aliases || []).join(" ")} ${c.faction} ${c.camp}`.toLowerCase();
+        if (!hay.includes(sideQuery)) return false;
+      }
+      return true;
+    });
+    document.getElementById("sideCount").textContent = `当前显示 ${filtered.length} / ${DATA.characters.length} 位`;
+    const listEl = document.getElementById("charList");
+    listEl.innerHTML = filtered.map((c) => `
+      <div class="char-item${c.id === activeCharId ? " active" : ""}" data-cid="${c.id}">
+        <div>
+          <div class="ci-name">${c.name}</div>
+          <div class="ci-sub">${c.camp} · ${c.faction}</div>
+        </div>
+        <div class="ci-hits">${c.mentions} 次</div>
+      </div>
+    `).join("");
+    listEl.querySelectorAll("[data-cid]").forEach((el) => {
+      el.onclick = () => openChar(el.dataset.cid);
+    });
+  }
+
+  function buildEgoSvg(c) {
+    const W = 320, H = 280, cx = W / 2, cy = H / 2, r = 98;
+    const rels = (c.relations || []).slice(0, 10);
+    const centerColor = CAMP_COLORS[c.camp] || "#f0c869";
+    let lines = "";
+    let nodes = "";
+    rels.forEach((rel, idx) => {
+      const ang = (idx / Math.max(1, rels.length)) * Math.PI * 2 - Math.PI / 2;
+      const nx = cx + Math.cos(ang) * r;
+      const ny = cy + Math.sin(ang) * r;
+      const tc = charById.get(rel.target_id);
+      const col = tc ? (CAMP_COLORS[tc.camp] || "#d6b064") : "#d6b064";
+      lines += `<line x1="${cx}" y1="${cy}" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" stroke="${rel.curated ? "#f0c869" : "rgba(214,176,100,0.45)"}" stroke-width="${rel.curated ? 2 : 1.1}" stroke-dasharray="${rel.curated ? "" : "4 3"}"/>`;
+      nodes += `<g class="ego-node" data-cid="${rel.target_id}" style="cursor:pointer;">
+        <circle cx="${nx.toFixed(1)}" cy="${ny.toFixed(1)}" r="17" fill="${col}" stroke="#fff4d6" stroke-width="1.3"/>
+        <text x="${nx.toFixed(1)}" y="${(ny + 4).toFixed(1)}" text-anchor="middle" fill="#1b120a" font-size="10.5" font-weight="700">${rel.target_name.slice(0, 4)}</text>
+      </g>`;
+    });
+    return `<svg class="ego-svg" viewBox="0 0 ${W} ${H}">${lines}
+      <circle cx="${cx}" cy="${cy}" r="24" fill="${centerColor}" stroke="#fff4d6" stroke-width="2.2"/>
+      <text x="${cx}" y="${cy + 5}" text-anchor="middle" fill="#1b120a" font-size="12.5" font-weight="800">${c.name.slice(0, 4)}</text>
+      ${nodes}</svg>`;
+  }
+
+  function renderProfile(cid) {
+    const c = charById.get(cid);
+    const el = document.getElementById("charProfile");
+    if (!c) { el.innerHTML = `<div class="profile-card">未找到该人物档案。</div>`; return; }
+
+    const tierLabel = { core: "核心人物", major: "重要人物", supporting: "原著配角", minor: "全书收录" }[c.tier] || "人物";
+    const volRange = c.volumes.length ? `第 ${c.volumes.join("、")} 卷` : "暂未分卷";
+
+    const locCards = (c.locations || []).map((l) => `
+      <a class="loc-card" href="index.html?v=780&vol=${wikiVolume}#/poi/${encodeURIComponent(l.poi_id)}" title="在世界地图上定位">
+        <strong>${l.poi_name}</strong>
+        <small>首现第 ${l.first_vol} 卷 · 共 ${l.hits} 处交集 → 定位地图</small>
+      </a>
+    `).join("") || `<p style="font-size:12.5px;color:#5c4228;">暂无显式地图坐标关联。</p>`;
+
+    const relCards = (c.relations || []).map((r) => `
+      <div class="rel-card" data-cid="${r.target_id}">
+        <strong>${r.target_name}</strong>
+        <span>${r.type}</span>
+        <small>${r.curated ? "原著设定关系" : "同章频次"} · 权重 ${r.weight}</small>
+      </div>
+    `).join("");
+
+    const visTimeline = (c.timeline || []).filter((t) => wikiVolume >= 8 || !t.volume || t.volume <= wikiVolume);
+    const tlItems = visTimeline.map((t) => {
+      const locBadge = t.poi_id
+        ? `<a class="tl-loc-link" href="index.html?v=780&vol=${wikiVolume}#/poi/${encodeURIComponent(t.poi_id)}">⌖ ${t.poi_name}</a>`
+        : "";
+      const compBadges = (t.companions || []).map((nm) => {
+        const tc = lookupMap.get(nm);
+        return tc ? `<span class="tl-comp-link" data-cid="${tc.id}">${nm}</span>` : "";
+      }).join("");
+      return `<div class="tl-item">
+        <div class="tl-head"><span class="tl-vol">${t.volume === 9 ? "番外" : `第${t.volume}卷`}</span><span class="tl-chap">${t.chapter}</span></div>
+        <div class="tl-tags">${locBadge}${compBadges}</div>
+      </div>`;
+    }).join("") || `<p style="font-size:12.5px;color:#5c4228;">暂无时间线里程碑。</p>`;
+
+    el.innerHTML = `
+      <div class="profile-card">
+        <div class="profile-head">
+          <div>
+            <h1 class="profile-name">${c.name}</h1>
+            ${c.aliases && c.aliases.length ? `<div class="profile-aliases">别号 / 化身：${c.aliases.join(" · ")}</div>` : ""}
+            <div class="profile-badges">
+              <span class="p-badge camp">${c.camp} · ${c.faction}</span>
+              <span class="p-badge realm">${c.realm}</span>
+              <span class="p-badge stat">全书 ${c.mentions} 次提及 · ${c.chapter_count} 章登场</span>
+            </div>
+          </div>
+          <div class="profile-seal">${tierLabel}</div>
+        </div>
+        <p class="profile-bio">${c.bio}</p>
+        <div class="profile-meta-line">活跃卷次：${volRange} ｜ 首见：${c.first_chapter || "—"} ｜ 末见：${c.last_chapter || "—"}</div>
+      </div>
+
+      <div class="section-card">
+        <h2>生平履历（详细 · 分卷阶段档案）</h2>
+        <p style="font-size:13.8px;line-height:1.8;margin:0 0 12px;color:#3a2212;">${c.career_summary || c.bio}</p>
+        ${(c.signatures && c.signatures.length) ? `<div class="sig-row"><strong style="font-size:12px;color:#5a3c20;">代表功法 / 神兵：</strong>${c.signatures.map((sg) => `<span class="sig-chip">${sg}</span>`).join("")}</div>` : ""}
+        <div class="stage-grid">
+          ${(c.career_stages || []).filter((st) => wikiVolume >= 8 || !st.volume || st.volume <= wikiVolume).map((st) => `
+            <div class="stage-card">
+              <div class="stage-head">
+                <span class="tl-vol">${st.volume === 9 ? "番外" : `第${st.volume}卷`}</span>
+                <strong>${st.vol_title}</strong>
+                <small>${st.chap_count} 章 · ${st.mentions} 次</small>
+              </div>
+              <p class="stage-narr">${st.narrative}</p>
+              <div class="tl-tags">
+                ${(st.locations || []).map((l) => `<a class="tl-loc-link" href="index.html?v=780&vol=${wikiVolume}#/poi/${encodeURIComponent(l.poi_id)}">⌖ ${l.poi_name}</a>`).join("")}
+                ${(st.companions || []).map((nm) => { const tc = lookupMap.get(nm); return tc ? `<span class="tl-comp-link" data-cid="${tc.id}">${nm}</span>` : ""; }).join("")}
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h2>常驻与到访地点（点击直达地图）</h2>
+        <div class="loc-grid">${locCards}</div>
+      </div>
+
+      <div class="section-card">
+        <h2>人物关系网络（${(c.relations || []).length}）</h2>
+        <div class="ego-wrap">
+          ${buildEgoSvg(c)}
+          <div class="rel-grid">${relCards}</div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h2>时空足迹时间线（${visTimeline.length}/${(c.timeline || []).length} 个关键章节${wikiVolume < 8 ? ` · 已按卷${wikiVolume}防剧透隐藏后续` : ""}）</h2>
+        <div class="timeline-list">${tlItems}</div>
+      </div>
+    `;
+
+    el.querySelectorAll("[data-cid]").forEach((node) => {
+      node.onclick = () => openChar(node.dataset.cid);
+    });
+  }
+
+  // ---------- 2. Interactive Canvas Force-Directed Graph (dirty-flag, zero idle CPU) ----------
+  let graphInitialized = false;
+  let gNodes = [], gEdges = [];
+  let gScale = 1, gPanX = 0, gPanY = 0;
+  let gCamp = "all", gTier = "all", gFocusId = null;
+  let gHover = null, gSelected = null, gDragging = null, gPanning = false, lastPt = { x: 0, y: 0 };
+  let simTicks = 0;
+  let cachedVis = new Set();
+  let rafScheduled = false;
+  let needsDraw = false;
+  let requestDrawFn = () => {};
+
+  function initGraphOnce() {
+    if (graphInitialized) {
+      requestDrawFn();
+      return;
+    }
+    graphInitialized = true;
+
+    const canvas = document.getElementById("relCanvas");
+    const rect0 = canvas.parentElement.getBoundingClientRect();
+    const cw = Math.max(800, rect0.width), ch = Math.max(500, rect0.height);
+    const campIdx = new Map(DATA.meta.camps.map((c, i) => [c, i]));
+
+    gNodes = DATA.graph.nodes.map((n, i) => {
+      const ci = campIdx.get(n.camp) || 0;
+      const ca = (ci / DATA.meta.camps.length) * Math.PI * 2;
+      const jitter = 80 + (i % 9) * 32;
+      const ia = i * 2.39996;
+      return {
+        ...n,
+        x: cw / 2 + Math.cos(ca) * 280 + Math.cos(ia) * jitter,
+        y: ch / 2 + Math.sin(ca) * 220 + Math.sin(ia) * jitter,
+        vx: 0, vy: 0,
+        r: n.tier === "core" ? 19 : n.tier === "major" ? 13.5 : 9.5,
+      };
+    });
+    const nodeMap = new Map(gNodes.map((n) => [n.id, n]));
+    gEdges = DATA.graph.edges.filter((e) => nodeMap.has(e.source) && nodeMap.has(e.target)).map((e) => ({
+      ...e, a: nodeMap.get(e.source), b: nodeMap.get(e.target),
+    }));
+
+    function recomputeVisible() {
+      const vis = new Set();
+      let egoNeighbors = null;
+      if (gFocusId && nodeMap.has(gFocusId)) {
+        egoNeighbors = new Set([gFocusId]);
+        gEdges.forEach((e) => {
+          if (e.source === gFocusId) egoNeighbors.add(e.target);
+          if (e.target === gFocusId) egoNeighbors.add(e.source);
+        });
+      }
+      gNodes.forEach((n) => {
+        if (egoNeighbors && !egoNeighbors.has(n.id)) return;
+        if (gCamp !== "all" && n.camp !== gCamp) return;
+        if (gTier === "core" && n.tier !== "core") return;
+        if (gTier === "major" && n.tier !== "core" && n.tier !== "major") return;
+        vis.add(n.id);
+      });
+      cachedVis = vis;
+      const ec = gEdges.filter((e) => vis.has(e.source) && vis.has(e.target)).length;
+      document.getElementById("graphStats").textContent = `节点 ${vis.size} / 连线 ${ec}`;
+    }
+
+    function physicsStep(width, height) {
+      const vis = cachedVis;
+      const cx = width / 2, cy = height / 2;
+      for (let i = 0; i < gNodes.length; i++) {
+        const ni = gNodes[i];
+        if (!vis.has(ni.id)) continue;
+        for (let j = i + 1; j < gNodes.length; j++) {
+          const nj = gNodes[j];
+          if (!vis.has(nj.id)) continue;
+          let dx = nj.x - ni.x, dy = nj.y - ni.y;
+          let d2 = dx * dx + dy * dy;
+          if (d2 < 1) { dx = 0.7; dy = 0.7; d2 = 1; }
+          const d = Math.sqrt(d2);
+          // Strong repulsion to prevent central hub bunching
+          const f = 4600 / (d2 + 80);
+          let fx = (dx / d) * f, fy = (dy / d) * f;
+          // Explicit collision push-apart so labels never pile up
+          const minDist = ni.r + nj.r + 24;
+          if (d < minDist) {
+            const push = (minDist - d) * 0.24;
+            fx += (dx / d) * push;
+            fy += (dy / d) * push;
+          }
+          ni.vx -= fx; ni.vy -= fy;
+          nj.vx += fx; nj.vy += fy;
+        }
+      }
+      gEdges.forEach((e) => {
+        if (!vis.has(e.source) || !vis.has(e.target)) return;
+        const dx = e.b.x - e.a.x, dy = e.b.y - e.a.y;
+        const d = Math.max(1, Math.hypot(dx, dy));
+        const rest = e.curated ? 145 : 195;
+        const k = e.curated ? 0.026 : 0.008;
+        const f = (d - rest) * k;
+        const fx = (dx / d) * f, fy = (dy / d) * f;
+        e.a.vx += fx; e.a.vy += fy;
+        e.b.vx -= fx; e.b.vy -= fy;
+      });
+      gNodes.forEach((n) => {
+        if (!vis.has(n.id) || n === gDragging) return;
+        n.vx += (cx - n.x) * 0.0028;
+        n.vy += (cy - n.y) * 0.0028;
+        n.vx *= 0.80; n.vy *= 0.80;
+        const spd = Math.hypot(n.vx, n.vy);
+        if (spd > 18) { n.vx = (n.vx / spd) * 18; n.vy = (n.vy / spd) * 18; }
+        n.x += n.vx; n.y += n.vy;
+      });
+    }
+
+    function drawGraph() {
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+      if (canvas.width !== Math.round(rect.width * dpr) || canvas.height !== Math.round(rect.height * dpr)) {
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(rect.height * dpr);
+      }
+      const ctx = canvas.getContext("2d");
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, rect.width, rect.height);
+
+      const vis = cachedVis;
+      ctx.save();
+      ctx.translate(gPanX, gPanY);
+      ctx.scale(gScale, gScale);
+
+      // Edges
+      gEdges.forEach((e) => {
+        if (!vis.has(e.source) || !vis.has(e.target)) return;
+        const hl = (gHover && (e.source === gHover.id || e.target === gHover.id)) || (gSelected && (e.source === gSelected.id || e.target === gSelected.id));
+        ctx.beginPath();
+        ctx.moveTo(e.a.x, e.a.y);
+        ctx.lineTo(e.b.x, e.b.y);
+        ctx.strokeStyle = hl ? "rgba(244,216,146,0.95)" : e.curated ? "rgba(214,176,100,0.40)" : "rgba(188,174,146,0.14)";
+        ctx.lineWidth = hl ? 2.2 : e.curated ? 1.25 : 0.7;
+        ctx.stroke();
+      });
+
+      // Nodes + high-contrast stroked labels
+      gNodes.forEach((n) => {
+        if (!vis.has(n.id)) return;
+        const isHl = (gHover && gHover.id === n.id) || (gSelected && gSelected.id === n.id) || (gFocusId === n.id);
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+        ctx.fillStyle = CAMP_COLORS[n.camp] || "#d6b064";
+        ctx.fill();
+        ctx.lineWidth = isHl ? 3 : 1.2;
+        ctx.strokeStyle = isHl ? "#fff6d6" : "rgba(20,14,10,0.85)";
+        ctx.stroke();
+
+        ctx.font = `${n.tier === "core" ? "700 11.5px" : "600 10.5px"} "Songti SC", serif`;
+        ctx.textAlign = "center";
+        ctx.lineWidth = 3.2;
+        ctx.strokeStyle = "rgba(15, 10, 6, 0.88)";
+        ctx.strokeText(n.name, n.x, n.y + n.r + 12);
+        ctx.fillStyle = "#f9f0d8";
+        ctx.fillText(n.name, n.x, n.y + n.r + 12);
+      });
+
+      ctx.restore();
+    }
+
+    function tick() {
+      rafScheduled = false;
+      if (activeView !== "graph") return;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      if (simTicks > 0) {
+        simTicks--;
+        physicsStep(rect.width || cw, rect.height || ch);
+        needsDraw = true;
+      }
+      if (needsDraw) {
+        needsDraw = false;
+        drawGraph();
+      }
+      if (simTicks > 0 || needsDraw) {
+        rafScheduled = true;
+        requestAnimationFrame(tick);
+      }
+    }
+
+    requestDrawFn = () => {
+      needsDraw = true;
+      if (!rafScheduled && activeView === "graph") {
+        rafScheduled = true;
+        requestAnimationFrame(tick);
+      }
+    };
+
+    function prewarmAndSettle() {
+      recomputeVisible();
+      for (let t = 0; t < 140; t++) physicsStep(cw, ch);
+      simTicks = 30;
+      requestDrawFn();
+    }
+
+    const campSel = document.getElementById("graphCampFilter");
+    campSel.innerHTML = `<option value="all">全部阵营</option>` + DATA.meta.camps.map((c) => `<option value="${c}">${c}</option>`).join("");
+    campSel.onchange = () => { gCamp = campSel.value; prewarmAndSettle(); };
+    document.getElementById("graphTierFilter").onchange = (e) => { gTier = e.target.value; prewarmAndSettle(); };
+
+    const focusInp = document.getElementById("graphFocusInput");
+    focusInp.oninput = () => {
+      const q = focusInp.value.trim();
+      const hit = lookupMap.get(q) || DATA.characters.find((c) => c.name === q);
+      gFocusId = hit ? hit.id : null;
+      if (hit) showGraphCard(hit.id);
+      prewarmAndSettle();
+    };
+    document.getElementById("btnGraphClearFocus").onclick = () => {
+      gFocusId = null; focusInp.value = "";
+      document.getElementById("graphCard").classList.add("hidden");
+      prewarmAndSettle();
+    };
+    document.getElementById("btnGraphReset").onclick = () => {
+      gScale = 0.88; gPanX = cw * 0.06; gPanY = ch * 0.06;
+      prewarmAndSettle();
+    };
+
+    document.getElementById("graphLegend").innerHTML = DATA.meta.camps.map((cm) =>
+      `<span><i class="leg-dot" style="background:${CAMP_COLORS[cm]}"></i>${cm}</span>`
+    ).join("");
+
+    function showGraphCard(cid) {
+      const c = charById.get(cid);
+      if (!c) return;
+      const card = document.getElementById("graphCard");
+      card.innerHTML = `<h3>${c.name}</h3>
+        <div style="font-size:11px;color:#d6b064;">${c.camp} · ${c.faction} · ${c.mentions} 次</div>
+        <p>${c.bio}</p>
+        <a class="gc-btn" href="#/char/${encodeURIComponent(c.name)}">打开完整 Wiki 档案 →</a>`;
+      card.classList.remove("hidden");
+    }
+
+    function screenToWorld(sx, sy) {
+      return { x: (sx - gPanX) / gScale, y: (sy - gPanY) / gScale };
+    }
+    function pickNode(wx, wy) {
+      for (let i = gNodes.length - 1; i >= 0; i--) {
+        const n = gNodes[i];
+        if (!cachedVis.has(n.id)) continue;
+        if (Math.hypot(n.x - wx, n.y - wy) <= n.r + 5) return n;
+      }
+      return null;
+    }
+
+    canvas.addEventListener("mousedown", (e) => {
+      const r = canvas.getBoundingClientRect();
+      const pt = screenToWorld(e.clientX - r.left, e.clientY - r.top);
+      lastPt = { x: e.clientX, y: e.clientY };
+      const hit = pickNode(pt.x, pt.y);
+      if (hit) {
+        gDragging = hit;
+        gSelected = hit;
+        showGraphCard(hit.id);
+        simTicks = Math.max(simTicks, 50);
+        requestDrawFn();
+      } else {
+        gPanning = true;
+      }
+    });
+    window.addEventListener("mousemove", (e) => {
+      if (activeView !== "graph") return;
+      const r = canvas.getBoundingClientRect();
+      if (gDragging) {
+        const pt = screenToWorld(e.clientX - r.left, e.clientY - r.top);
+        gDragging.x = pt.x; gDragging.y = pt.y;
+        gDragging.vx = 0; gDragging.vy = 0;
+        simTicks = Math.max(simTicks, 50);
+        requestDrawFn();
+        return;
+      }
+      if (gPanning) {
+        gPanX += e.clientX - lastPt.x;
+        gPanY += e.clientY - lastPt.y;
+        lastPt = { x: e.clientX, y: e.clientY };
+        requestDrawFn();
+        return;
+      }
+      const pt = screenToWorld(e.clientX - r.left, e.clientY - r.top);
+      const nextHover = pickNode(pt.x, pt.y);
+      const tip = document.getElementById("graphTooltip");
+      if (nextHover) {
+        tip.textContent = `${nextHover.name}（${nextHover.camp} · ${nextHover.mentions}次）`;
+        tip.style.left = `${e.clientX - r.left + 14}px`;
+        tip.style.top = `${e.clientY - r.top - 10}px`;
+        tip.classList.remove("hidden");
+        canvas.style.cursor = "pointer";
+      } else {
+        tip.classList.add("hidden");
+        canvas.style.cursor = "grab";
+      }
+      if (nextHover !== gHover) {
+        gHover = nextHover;
+        requestDrawFn();
+      }
+    });
+    window.addEventListener("mouseup", () => { gDragging = null; gPanning = false; });
+    window.addEventListener("resize", () => { if (activeView === "graph") requestDrawFn(); });
+    canvas.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      const r = canvas.getBoundingClientRect();
+      const mx = e.clientX - r.left, my = e.clientY - r.top;
+      const factor = e.deltaY < 0 ? 1.12 : 0.89;
+      const next = Math.max(0.35, Math.min(3.5, gScale * factor));
+      gPanX = mx - (mx - gPanX) * (next / gScale);
+      gPanY = my - (my - gPanY) * (next / gScale);
+      gScale = next;
+      requestDrawFn();
+    }, { passive: false });
+
+    gScale = 0.86;
+    gPanX = cw * 0.07;
+    gPanY = ch * 0.07;
+    prewarmAndSettle();
+  }
+
+  // ---------- 3. Reverse-Engineered Full-Book Outline ----------
+  function renderOutline(vol) {
+    outlineVol = vol;
+    const bar = document.getElementById("outlineVolBar");
+    bar.innerHTML = DATA.outline.map((o) =>
+      `<button class="vol-pill${o.volume === vol ? " active" : ""}" data-ov="${o.volume}" type="button">${o.volume === 9 ? "番外" : `第${o.volume}卷`}</button>`
+    ).join("");
+    bar.querySelectorAll("[data-ov]").forEach((b) => {
+      b.onclick = () => {
+        const v = parseInt(b.dataset.ov, 10);
+        location.hash = `#/outline/${v}`;
+        renderOutline(v);
+      };
+    });
+
+    const o = DATA.outline.find((x) => x.volume === vol) || DATA.outline[0];
+    const body = document.getElementById("outlineBody");
+    const cChips = o.top_characters.map((c) => `<a class="o-chip" href="#/char/${encodeURIComponent(c.name)}">${c.name}（${c.mentions}）</a>`).join("");
+    const lChips = o.top_locations.map((l) => `<a class="o-chip loc" href="index.html?v=780&vol=${wikiVolume}#/poi/${encodeURIComponent(l.poi_id)}">⌖ ${l.poi_name}（${l.hits}）</a>`).join("");
+    const chapCards = o.key_chapters.map((kc) => `
+      <div class="chap-card">
+        <h4>${kc.chapter}</h4>
+        <div class="outline-chip-grid">
+          ${kc.characters.map((c) => `<a class="o-chip" href="#/char/${encodeURIComponent(c.name)}">${c.name}</a>`).join("")}
+          ${kc.locations.map((l) => `<a class="o-chip loc" href="index.html?v=780&vol=${wikiVolume}#/poi/${encodeURIComponent(l.poi_id)}">⌖ ${l.poi_name}</a>`).join("")}
+        </div>
+      </div>
+    `).join("");
+
+    body.innerHTML = `
+      <div class="outline-arc-card">
+        <h2>${o.title}</h2>
+        <div class="outline-arc-meta">时代：${o.era} ｜ 本卷收录 ${o.chapter_count} 章</div>
+        <p>${o.arc_summary}</p>
+        <div style="margin-top:12px;font-size:12px;font-weight:700;color:#4a2914;">本卷核心人物</div>
+        <div class="outline-chip-grid">${cChips}</div>
+        <div style="margin-top:12px;font-size:12px;font-weight:700;color:#4a2914;">本卷主舞台地点</div>
+        <div class="outline-chip-grid">${lChips}</div>
+      </div>
+      <div class="chap-grid">${chapCards}</div>
+    `;
+  }
+
+  // ---------- Modules 2-5: Arsenal, Rankings, Chronicle, Factions ----------
+  function charChip(name) {
+    const clean = name.split("（")[0].trim();
+    return lookupMap.has(clean)
+      ? `<a class="codex-link" href="#/char/${encodeURIComponent(clean)}">${name}</a>`
+      : `<span class="codex-link">${name}</span>`;
+  }
+  function locChip(pid, pname) {
+    return pid ? `<a class="codex-link loc" href="index.html?v=780&vol=${wikiVolume}#/poi/${encodeURIComponent(pid)}">⌖ ${escapeHtml(pname || pid)}</a>` : "";
+  }
+
+  function parseWikiVol(str) {
+    const m = /第(\d+)卷/.exec(String(str || ""));
+    return m ? Math.min(8, Math.max(1, parseInt(m[1], 10))) : 8;
+  }
+
+  function renderArsenal() {
+    const box = document.getElementById("arsenalBody");
+    const A = CODEX.arsenal || { weapons: [], manuals: [] };
+    const q = arsenalQuery.trim().toLowerCase();
+    const wList = (arsenalMode === "all" || arsenalMode === "weapons")
+      ? A.weapons.filter((w) => (wikiVolume >= 8 || parseWikiVol(w.first_chapter) <= wikiVolume) && (!q || (w.name + w.title + w.traits + w.owners.join(" ")).toLowerCase().includes(q)))
+      : [];
+    const mList = (arsenalMode === "all" || arsenalMode === "manuals")
+      ? A.manuals.filter((m) => (!q || (m.name + m.school + m.desc + m.practitioners.join(" ")).toLowerCase().includes(q)))
+      : [];
+    const spoilerNote = wikiVolume < 8 ? ` ｜ 已按「卷${wikiVolume}」防剧透筛选，切换右上角至卷八查看全书` : "";
+    box.innerHTML = `
+      <div class="codex-head">
+        <h1>神兵绝学图鉴</h1>
+        <p class="codex-sub">收录 ${A.weapons.length} 件绝世神兵/彼岸奇物与 ${A.manuals.length} 门核心绝学功法。点击持有者/修炼者直达角色 Wiki，点击地标直达世界地图。${escapeHtml(spoilerNote)}${A.excluded_note ? `<br/>考据说明：${escapeHtml(A.excluded_note)}` : ""}</p>
+      </div>
+      <div class="codex-filter-bar">
+        <button class="codex-pill ${arsenalMode === "all" ? "active" : ""}" data-am="all" type="button">全部</button>
+        <button class="codex-pill ${arsenalMode === "weapons" ? "active" : ""}" data-am="weapons" type="button">神兵奇物 (${wList.length})</button>
+        <button class="codex-pill ${arsenalMode === "manuals" ? "active" : ""}" data-am="manuals" type="button">绝学功法 (${mList.length})</button>
+        <input id="arsenalSearch" class="codex-search" type="search" placeholder="搜索神兵 / 功法 / 持有者…" value="${escapeHtml(arsenalQuery)}" />
+      </div>
+      ${wList.length ? `<h2 class="codex-sec-title">绝世神兵与彼岸奇物（${wList.length}）</h2><div class="codex-grid">${wList.map((w) => `
+        <div class="codex-card">
+          <div class="codex-card-head"><h3>${w.name}</h3><span class="codex-badge ${w.tier === "彼岸奇物" ? "gold" : ""}">${w.tier}</span></div>
+          <div class="codex-meta">${w.title} ｜ ${w.first_chapter}${w.mentions ? ` ｜ 原著提及 ${w.mentions} 次` : ""}</div>
+          <p class="codex-desc">${w.traits}</p>
+          <div class="codex-links">${w.owners.map(charChip).join("")}${locChip(w.poi_id, w.poi_name)}</div>
+        </div>`).join("")}</div>` : ""}
+      ${mList.length ? `<h2 class="codex-sec-title">绝学功法与传承总纲（${mList.length}）</h2><div class="codex-grid">${mList.map((m) => `
+        <div class="codex-card">
+          <div class="codex-card-head"><h3>${m.name}</h3><span class="codex-badge jade">${m.school}</span></div>
+          <div class="codex-meta">${m.tier}${m.mentions ? ` ｜ 原著提及 ${m.mentions} 次` : ""}</div>
+          <p class="codex-desc">${m.desc}</p>
+          <div class="codex-links">${m.practitioners.map(charChip).join("")}${locChip(m.poi_id, m.poi_name)}</div>
+        </div>`).join("")}</div>` : ""}
+    `;
+    box.querySelectorAll("[data-am]").forEach((b) => { b.onclick = () => { arsenalMode = b.dataset.am; renderArsenal(); }; });
+    const inp = document.getElementById("arsenalSearch");
+    if (inp) {
+      inp.oninput = () => { arsenalQuery = inp.value; renderArsenal(); };
+      if (document.activeElement !== inp && arsenalQuery) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+    }
+  }
+
+  function renderRankings() {
+    const box = document.getElementById("rankingsBody");
+    const vols = Array.isArray(CODEX.rankings) ? CODEX.rankings : [];
+    if (!vols.length) return;
+    const cur = vols.find((v) => v.volume === rankingVol) || vols[0];
+    const cnNums = ["", "一", "二", "三", "四", "五", "六", "七", "八"];
+    const hasBian = Boolean(cur.boards && cur.boards.bian);
+    if (rankingBoard === "bian" && !hasBian) rankingBoard = "all";
+    const validTags = new Set(["rise", "fall", "promote", "new", "hold"]);
+    const tagCls = (t) => validTags.has(t) ? t : "hold";
+    const allKeys = hasBian ? ["tian", "di", "ren", "bian"] : ["tian", "di", "ren"];
+    const bKeys = rankingBoard === "all" ? allKeys : [rankingBoard];
+    box.innerHTML = `
+      <div class="codex-head">
+        <h1>江湖榜单分卷演化（卷一～卷八 × 天地人三榜${hasBian ? " + 彼岸格局" : ""}）</h1>
+        <p class="codex-sub">严格依六扇门榜单规则：天榜仅列法身（约十席），地榜列外景前两百，人榜列开窍前五十；彼岸与传说大能另设「彼岸格局」专板。点击人名直达 Wiki，点击据点直达世界地图。</p>
+      </div>
+      <div class="codex-filter-bar">
+        ${vols.map((v) => `<button class="codex-pill ${cur.volume === v.volume ? "active" : ""}" data-rv="${v.volume}" type="button">卷${cnNums[v.volume]}</button>`).join("")}
+      </div>
+      <div class="rank-vol-card">
+        <h2>${cur.title}</h2>
+        <p>${cur.era_summary}</p>
+      </div>
+      <div class="codex-filter-bar" style="margin-top:12px;">
+        <button class="codex-pill ${rankingBoard === "all" ? "active" : ""}" data-rb="all" type="button">全部榜单</button>
+        <button class="codex-pill ${rankingBoard === "tian" ? "active" : ""}" data-rb="tian" type="button">天榜</button>
+        <button class="codex-pill ${rankingBoard === "di" ? "active" : ""}" data-rb="di" type="button">地榜</button>
+        <button class="codex-pill ${rankingBoard === "ren" ? "active" : ""}" data-rb="ren" type="button">人榜</button>
+        ${hasBian ? `<button class="codex-pill ${rankingBoard === "bian" ? "active" : ""}" data-rb="bian" type="button">彼岸格局</button>` : ""}
+      </div>
+      ${bKeys.map((bk) => {
+        const bd = cur.boards[bk];
+        if (!bd) return "";
+        return `<div class="rank-board-block">
+          <div class="rank-board-head"><h3>${bd.label}</h3><span>共 ${bd.entries.length} 位代表强者</span></div>
+          <div class="rank-list">
+            ${bd.entries.map((e) => `
+              <div class="rank-row">
+                <div class="rank-num">${e.rank}</div>
+                <div class="rank-name">${charChip(e.name)} <span class="rank-change-tag ${tagCls(e.change_tag)}">${e.delta || e.change_tag}</span><div class="rank-epithet">${e.epithet} · ${e.stage}</div></div>
+                <div class="rank-mid"><strong>${e.faction}</strong> — ${e.highlight}</div>
+                <div>${locChip(e.poi_id, e.poi_name)}</div>
+              </div>`).join("")}
+          </div>
+        </div>`;
+      }).join("")}
+    `;
+    box.querySelectorAll("[data-rv]").forEach((b) => {
+      b.onclick = () => {
+        rankingVol = parseInt(b.dataset.rv, 10);
+        location.hash = `#/rankings/${rankingVol}`;
+      };
+    });
+    box.querySelectorAll("[data-rb]").forEach((b) => {
+      b.onclick = () => { rankingBoard = b.dataset.rb; renderRankings(); };
+    });
+  }
+
+  function renderChronicle() {
+    const box = document.getElementById("chronicleBody");
+    const C = CODEX.chronicle || {};
+    box.innerHTML = `
+      <div class="codex-head">
+        <h1>纪元编年史与彼岸棋局</h1>
+        <p class="codex-sub">串起太古→上古→中古→近古→当世→终局末劫六大纪元，一图理清「他我 / 做减求空 / 十五位彼岸棋手」核心暗线。</p>
+      </div>
+      <h2 class="codex-sec-title">六大纪元时间轴</h2>
+      <div class="epoch-timeline">
+        ${(C.epochs || []).map((ep) => `
+          <div class="epoch-item">
+            <h3>第 ${ep.sequence} 纪 · ${ep.name}</h3>
+            <p class="codex-desc">${ep.period_summary}</p>
+            <ul>${(ep.key_events || []).map((ev) => `<li>${ev}</li>`).join("")}</ul>
+            <div class="codex-links">${(ep.key_figures || []).map(charChip).join("")}</div>
+          </div>`).join("")}
+      </div>
+      <h2 class="codex-sec-title">他我与因果同源脉络</h2>
+      <div class="codex-grid">
+        ${(C.other_selves || []).map((os) => `
+          <div class="codex-card">
+            <div class="codex-card-head"><h3>${os.title}</h3><span class="codex-badge gold">${os.theme}</span></div>
+            <div class="os-chain">${os.chain.map((n, i) => `${i ? `<span class="os-arrow">→</span>` : ""}<span class="os-node">${n}</span>`).join("")}</div>
+            <p class="codex-desc">${os.summary}</p>
+          </div>`).join("")}
+      </div>
+      <h2 class="codex-sec-title">十五位彼岸棋手</h2>
+      <div class="codex-grid">
+        ${(C.outer_shore || []).map((p) => `
+          <div class="codex-card">
+            <div class="codex-card-head"><h3>${p.name}</h3><span class="codex-badge ink">${p.faction}</span></div>
+            <div class="codex-meta">${p.alias} ｜ ${p.realm}</div>
+            <p class="codex-desc"><strong>谋划：</strong>${p.strategic_goal}<br/><strong>特征：</strong>${p.domain_or_symbol}</p>
+            <div class="codex-links">${charChip(p.name)}</div>
+          </div>`).join("")}
+      </div>
+      <h2 class="codex-sec-title">八大修炼境界与世界法则</h2>
+      <div class="codex-grid">
+        ${(C.realms || []).map((r) => `
+          <div class="codex-card">
+            <div class="codex-card-head"><h3>${r.order}. ${r.name}</h3><span class="codex-badge jade">${r.tier_category}</span></div>
+            <div class="codex-meta">${r.alias}</div>
+            <p class="codex-desc">${r.core_features}</p>
+          </div>`).join("")}
+        ${(C.world_laws || []).map((l) => `
+          <div class="codex-card">
+            <div class="codex-card-head"><h3>${l.name}</h3><span class="codex-badge">世界法则</span></div>
+            <p class="codex-desc">${l.summary}</p>
+          </div>`).join("")}
+      </div>
+    `;
+  }
+
+  function renderFactions() {
+    const box = document.getElementById("factionsBody");
+    const F = CODEX.factions || [];
+    const camps = Array.from(new Set(F.map((f) => f.camp)));
+    const shown = factionCamp === "all" ? F : F.filter((f) => f.camp === factionCamp);
+    box.innerHTML = `
+      <div class="codex-head">
+        <h1>势力版图图鉴（${F.length} 大原著势力）</h1>
+        <p class="codex-sub">依原著「佛门四寺、道门三宗、持剑诸派、邪魔九道、顶级世家、六扇门、六道轮回」体系重构。点击任意势力卡片上的「在世界地图高亮据点」，将跳转至主舆图并一键聚焦高亮该势力的全部城池、宗门与界域据点。</p>
+      </div>
+      <div class="codex-filter-bar">
+        <button class="codex-pill ${factionCamp === "all" ? "active" : ""}" data-fc="all" type="button">全部 (${F.length})</button>
+        ${camps.map((cp) => `<button class="codex-pill ${factionCamp === cp ? "active" : ""}" data-fc="${cp}" type="button">${cp} (${F.filter((f) => f.camp === cp).length})</button>`).join("")}
+      </div>
+      <div class="codex-grid">
+        ${shown.map((f) => `
+          <div class="codex-card">
+            <div class="codex-card-head">
+              <h3><span class="fac-dot" style="background:${f.color};"></span>${f.name}</h3>
+              <span class="codex-badge ink">${f.camp}</span>
+            </div>
+            <div class="codex-meta">领袖/代表：${f.leader} ｜ ${f.era_arc}</div>
+            <p class="codex-desc">${f.desc}</p>
+            <div class="codex-links">${f.members.map(charChip).join("")}</div>
+            <div class="codex-links">${f.pois.map((p) => locChip(p.id, p.name)).join("")}</div>
+            <a class="fac-hl-btn" href="index.html?v=780&vol=${wikiVolume}#/faction/${encodeURIComponent(f.id)}">⌖ 在世界地图高亮据点（${f.pois.length}）</a>
+          </div>`).join("")}
+      </div>
+    `;
+    box.querySelectorAll("[data-fc]").forEach((b) => {
+      b.onclick = () => { factionCamp = b.dataset.fc; renderFactions(); };
+    });
+  }
+
+  // Boot
+  resolveHash();
+})();

@@ -1,0 +1,25 @@
+{
+  "schema_version": "4.0",
+  "entries": [
+    {"id": "art_rulai_3", "name": "《如来神掌》第三式·佛动山河", "kind": "绝世神功", "poi_id": "poi_shaolin", "era_min": "era_1", "realm": "蓄气-法身", "source": "第1卷/藏经阁"},
+    {"id": "art_yijinjing", "name": "《易筋经》", "kind": "无上内功", "poi_id": "poi_shaolin", "era_min": "era_1", "realm": "开窍-外景", "source": "第1卷第55章"},
+    {"id": "art_anan_blade", "name": "阿难破戒刀法", "kind": "魔佛绝学", "poi_id": "poi_sw_shaohuashan_cave", "era_min": "era_1", "realm": "蓄气-外景", "source": "第1卷第38章"},
+    {"id": "art_rulai_5", "name": "《如来神掌》第五式·佛光初现/金顶", "kind": "绝世神功", "poi_id": "poi_jingangsi", "era_min": "era_1", "realm": "外景-法身", "source": "第1卷第3章"},
+    {"id": "art_rulai_master", "name": "《如来神掌》总纲（枯荣菩提）", "kind": "绝世总纲", "poi_id": "poi_yuhai", "era_min": "era_2", "realm": "外景-传说", "source": "第4卷第65章"},
+    {"id": "art_bawang_blade", "name": "霸王绝刀（残式/真身）", "kind": "绝世神兵/刀法", "poi_id": "poi_lihuadao", "era_min": "era_2", "realm": "外景-造化", "source": "第4卷第124章"},
+    {"id": "art_renhuang_sword", "name": "人皇剑", "kind": "绝世神兵", "poi_id": "poi_changle", "era_min": "era_1", "realm": "法身-造化", "source": "第4/6/7卷"},
+    {"id": "art_guangyin_blade", "name": "光阴刀", "kind": "绝世神兵", "poi_id": "poi_yuhuang", "era_min": "era_1", "realm": "法身-传说", "source": "第1卷第19章"},
+    {"id": "art_duren_qin", "name": "度人琴", "kind": "绝世神兵", "poi_id": "poi_langya", "era_min": "era_1", "realm": "外景-传说", "source": "第4卷第144章"},
+    {"id": "art_zhanwo_sword", "name": "斩我剑 & 《太上剑经》", "kind": "绝世神兵/剑法", "poi_id": "poi_xijiange", "era_min": "era_1", "realm": "开窍-传说", "source": "第1卷第9章"},
+    {"id": "art_bajiu", "name": "《八九玄功》", "kind": "肉身无上法", "poi_id": "poi_yuxugong", "era_min": "era_3", "realm": "外景-彼岸", "source": "第7卷第111章"},
+    {"id": "art_yuanshi_9seals", "name": "元始九印", "kind": "绝世印法", "poi_id": "poi_sw_fengshen_xiyou_yuxu_fs", "era_min": "era_2", "realm": "外景-造化", "source": "第4卷第254/389章"},
+    {"id": "art_mohuang_claw", "name": "魔皇爪", "kind": "绝世神兵", "poi_id": "poi_sw_jiuyou_mochao_black_peak", "era_min": "era_2", "realm": "外景-造化", "source": "第4卷第382章"},
+    {"id": "art_qisha_stele", "name": "七杀碑", "kind": "绝世异宝", "poi_id": "poi_sw_lanruo_heishan_blood_eye", "era_min": "era_2", "realm": "外景-造化", "source": "第4卷第335章"},
+    {"id": "art_zhuxian_array", "name": "诛仙四剑与阵图", "kind": "太古第一杀阵", "poi_id": "poi_sanxiaodao", "era_min": "era_4", "realm": "造化-彼岸", "source": "第8卷第34章"},
+    {"id": "art_jinsheng_mirror", "name": "今生镜 & 《三生玉碟》", "kind": "上古天庭重宝", "poi_id": "poi_h_sansheng", "era_min": "era_2", "realm": "外景-传说", "source": "第4卷第192章"},
+    {"id": "art_donghua", "name": "《东华青书》", "kind": "外景典籍", "poi_id": "poi_maoling", "era_min": "era_1", "realm": "开窍-外景", "source": "第3卷第159章"},
+    {"id": "art_tiandi_steles", "name": "天庭界碑", "kind": "秘境钥匙", "poi_id": "poi_sw_shenghuoshan_gold_palace", "era_min": "era_1", "realm": "开窍-外景", "source": "第2卷第25章"},
+    {"id": "art_fengshen_list", "name": "封神榜", "kind": "诸天至宝", "poi_id": "poi_sw_fengshen_xiyou_qishan", "era_min": "era_3", "realm": "传说-彼岸", "source": "第7/8卷"},
+    {"id": "art_jietian_7", "name": "《截天七剑》总纲", "kind": "至高剑道", "poi_id": "poi_sw_zhenwu_tomb_coffin", "era_min": "era_2", "realm": "外景-彼岸", "source": "第4卷第147/396章"}
+  ]
+}

@@ -1,0 +1,2016 @@
+{
+  "schema": "5.0",
+  "counts": {
+    "total": 200,
+    "master": 40,
+    "biome": 80,
+    "compound": 50,
+    "stamp": 30,
+    "terrains_v5": 6,
+    "variants_v5": 600,
+    "lods_v5": 600,
+    "atlas_pages": 3
+  },
+  "sprites": [
+    {
+      "id": "bldg_ancient_ruin",
+      "name": "上古遗迹废墟",
+      "category": "master",
+      "path": "../assets/v3/sprites/bldg_ancient_ruin.png",
+      "width": 384,
+      "height": 288,
+      "bytes": 189495,
+      "transparent_ratio": 0.467
+    },
+    {
+      "id": "bldg_clan_manor",
+      "name": "高墙世家府邸",
+      "category": "master",
+      "path": "../assets/v3/sprites/bldg_clan_manor.png",
+      "width": 384,
+      "height": 219,
+      "bytes": 164381,
+      "transparent_ratio": 0.37
+    },
+    {
+      "id": "bldg_daoist_palace",
+      "name": "仙山道观玉阙",
+      "category": "master",
+      "path": "../assets/v3/sprites/bldg_daoist_palace.png",
+      "width": 384,
+      "height": 294,
+      "bytes": 201246,
+      "transparent_ratio": 0.402
+    },
+    {
+      "id": "bldg_demon_citadel",
+      "name": "九幽魔城圣殿",
+      "category": "master",
+      "path": "../assets/v3/sprites/bldg_demon_citadel.png",
+      "width": 384,
+      "height": 302,
+      "bytes": 186816,
+      "transparent_ratio": 0.427
+    },
+    {
+      "id": "bldg_desert_town",
+      "name": "西域绿洲集镇",
+      "category": "master",
+      "path": "../assets/v3/sprites/bldg_desert_town.png",
+      "width": 384,
+      "height": 240,
+      "bytes": 148881,
+      "transparent_ratio": 0.433
+    },
+    {
+      "id": "bldg_fengtiantai",
+      "name": "地标·九层封天台",
+      "category": "master",
+      "path": "../assets/v3/sprites/bldg_fengtiantai.png",
+      "width": 384,
+      "height": 283,
+      "bytes": 174157,
+      "transparent_ratio": 0.482
+    },
+    {
+      "id": "bldg_frontier_pass",
+      "name": "边关雄关/驿堡",
+      "category": "master",
+      "path": "../assets/v3/sprites/bldg_frontier_pass.png",
+      "width": 384,
+      "height": 293,
+      "bytes": 210730,
+      "transparent_ratio": 0.367
+    },
+    {
+      "id": "bldg_fusang_tree",
+      "name": "地标·东海扶桑古树",
+      "category": "master",
+      "path": "../assets/v3/sprites/bldg_fusang_tree.png",
+      "width": 369,
+      "height": 384,
+      "bytes": 252325,
+      "transparent_ratio": 0.493
+    },
+    {
+      "id": "bldg_imperial_capital",
+      "name": "皇城宫殿（神都/长乐/京师）",
+      "category": "master",
+      "path": "../assets/v3/sprites/bldg_imperial_capital.png",
+      "width": 384,
+      "height": 261,
+      "bytes": 148085,
+      "transparent_ratio": 0.495
+    },
+    {
+      "id": "bldg_jianmu_pillar",
+      "name": "地标·九重天建木",
+      "category": "master",
+      "path": "../assets/v3/sprites/bldg_jianmu_pillar.png",
+      "width": 284,
+      "height": 384,
+      "bytes": 150469,
+      "transparent_ratio": 0.607
+    },
+    {
+      "id": "bldg_langya_lake",
+      "name": "地标·琅琊余湖楼阁",
+      "category": "master",
+      "path": "../assets/v3/sprites/bldg_langya_lake.png",
+      "width": 384,
+      "height": 245,
+      "bytes": 189105,
+      "transparent_ratio": 0.336
+    },
+    {
+      "id": "bldg_liuli_pagoda",
+      "name": "地标·七层琉璃舍利塔",
+      "category": "master",
+      "path": "../assets/v3/sprites/bldg_liuli_pagoda.png",
+      "width": 162,
+      "height": 384,
+      "bytes": 113089,
+      "transparent_ratio": 0.416
+    },
+    {
+      "id": "bldg_prefecture_city",
+      "name": "州府名城",
+      "category": "master",
+      "path": "../assets/v3/sprites/bldg_prefecture_city.png",
+      "width": 384,
+      "height": 274,
+      "bytes": 159631,
+      "transparent_ratio": 0.5
+    },
+    {
+      "id": "bldg_qishan_altar",
+      "name": "地标·岐山封神台",
+      "category": "master",
+      "path": "../assets/v3/sprites/bldg_qishan_altar.png",
+      "width": 384,
+      "height": 287,
+      "bytes": 199837,
+      "transparent_ratio": 0.424
+    },
+    {
+      "id": "bldg_sanxiao_array",
+      "name": "地标·三霄诛仙剑阵",
+      "category": "master",
+      "path": "../assets/v3/sprites/bldg_sanxiao_array.png",
+      "width": 384,
+      "height": 360,
+      "bytes": 216047,
+      "transparent_ratio": 0.545
+    },
+    {
+      "id": "bldg_sea_island",
+      "name": "东海仙岛宗门",
+      "category": "master",
+      "path": "../assets/v3/sprites/bldg_sea_island.png",
+      "width": 384,
+      "height": 316,
+      "bytes": 230560,
+      "transparent_ratio": 0.385
+    },
+    {
+      "id": "bldg_shaolin_temple",
+      "name": "汉地古刹佛寺",
+      "category": "master",
+      "path": "../assets/v3/sprites/bldg_shaolin_temple.png",
+      "width": 384,
+      "height": 256,
+      "bytes": 176868,
+      "transparent_ratio": 0.425
+    },
+    {
+      "id": "bldg_steppe_ordu",
+      "name": "草原大汗金帐王庭",
+      "category": "master",
+      "path": "../assets/v3/sprites/bldg_steppe_ordu.png",
+      "width": 384,
+      "height": 262,
+      "bytes": 179685,
+      "transparent_ratio": 0.39
+    },
+    {
+      "id": "bldg_sword_pavilion",
+      "name": "悬崖剑阁宗门",
+      "category": "master",
+      "path": "../assets/v3/sprites/bldg_sword_pavilion.png",
+      "width": 370,
+      "height": 384,
+      "bytes": 245215,
+      "transparent_ratio": 0.452
+    },
+    {
+      "id": "bldg_vajra_temple",
+      "name": "西域金顶佛刹",
+      "category": "master",
+      "path": "../assets/v3/sprites/bldg_vajra_temple.png",
+      "width": 384,
+      "height": 275,
+      "bytes": 181802,
+      "transparent_ratio": 0.438
+    },
+    {
+      "id": "bldg_water_city",
+      "name": "江东水乡名城",
+      "category": "master",
+      "path": "../assets/v3/sprites/bldg_water_city.png",
+      "width": 384,
+      "height": 271,
+      "bytes": 177689,
+      "transparent_ratio": 0.419
+    },
+    {
+      "id": "bldg_zangshen_buddha",
+      "name": "地标·葬神山金顶大佛",
+      "category": "master",
+      "path": "../assets/v3/sprites/bldg_zangshen_buddha.png",
+      "width": 363,
+      "height": 384,
+      "bytes": 274260,
+      "transparent_ratio": 0.322
+    },
+    {
+      "id": "l2_courtyard_quarters",
+      "name": "L2 杂役院/演武院落",
+      "category": "master",
+      "path": "../assets/v3/sprites/l2_courtyard_quarters.png",
+      "width": 384,
+      "height": 256,
+      "bytes": 157364,
+      "transparent_ratio": 0.429
+    },
+    {
+      "id": "l2_dharma_hall",
+      "name": "L2 达摩院/讲武堂",
+      "category": "master",
+      "path": "../assets/v3/sprites/l2_dharma_hall.png",
+      "width": 384,
+      "height": 273,
+      "bytes": 172444,
+      "transparent_ratio": 0.451
+    },
+    {
+      "id": "l2_imperial_yamen",
+      "name": "L2 六扇门总衙/偏殿",
+      "category": "master",
+      "path": "../assets/v3/sprites/l2_imperial_yamen.png",
+      "width": 384,
+      "height": 240,
+      "bytes": 166814,
+      "transparent_ratio": 0.393
+    },
+    {
+      "id": "l2_main_hall",
+      "name": "L2 大雄宝殿/主殿",
+      "category": "master",
+      "path": "../assets/v3/sprites/l2_main_hall.png",
+      "width": 384,
+      "height": 344,
+      "bytes": 246507,
+      "transparent_ratio": 0.378
+    },
+    {
+      "id": "l2_mountain_gate",
+      "name": "L2 山门牌坊",
+      "category": "master",
+      "path": "../assets/v3/sprites/l2_mountain_gate.png",
+      "width": 384,
+      "height": 330,
+      "bytes": 209068,
+      "transparent_ratio": 0.424
+    },
+    {
+      "id": "l2_pagoda_forest",
+      "name": "L2 舍利塔林/剑碑林",
+      "category": "master",
+      "path": "../assets/v3/sprites/l2_pagoda_forest.png",
+      "width": 384,
+      "height": 325,
+      "bytes": 209866,
+      "transparent_ratio": 0.503
+    },
+    {
+      "id": "l2_secret_cave",
+      "name": "L2 后山禁地/密道石窟",
+      "category": "master",
+      "path": "../assets/v3/sprites/l2_secret_cave.png",
+      "width": 384,
+      "height": 335,
+      "bytes": 280859,
+      "transparent_ratio": 0.29
+    },
+    {
+      "id": "l2_sutra_pavilion",
+      "name": "L2 藏经阁/多层高阁",
+      "category": "master",
+      "path": "../assets/v3/sprites/l2_sutra_pavilion.png",
+      "width": 255,
+      "height": 384,
+      "bytes": 179557,
+      "transparent_ratio": 0.365
+    },
+    {
+      "id": "prop_bamboo_grove",
+      "name": "微件·江东翠竹林",
+      "category": "master",
+      "path": "../assets/v3/sprites/prop_bamboo_grove.png",
+      "width": 352,
+      "height": 384,
+      "bytes": 182840,
+      "transparent_ratio": 0.645
+    },
+    {
+      "id": "prop_beacon_tower",
+      "name": "微件·边关烽燧",
+      "category": "master",
+      "path": "../assets/v3/sprites/prop_beacon_tower.png",
+      "width": 308,
+      "height": 384,
+      "bytes": 212200,
+      "transparent_ratio": 0.362
+    },
+    {
+      "id": "prop_cloud_mist",
+      "name": "微件·仙山云海祥云",
+      "category": "master",
+      "path": "../assets/v3/sprites/prop_cloud_mist.png",
+      "width": 384,
+      "height": 156,
+      "bytes": 87121,
+      "transparent_ratio": 0.541
+    },
+    {
+      "id": "prop_jiuyou_rift",
+      "name": "微件·九幽暗红裂隙",
+      "category": "master",
+      "path": "../assets/v3/sprites/prop_jiuyou_rift.png",
+      "width": 384,
+      "height": 261,
+      "bytes": 177145,
+      "transparent_ratio": 0.384
+    },
+    {
+      "id": "prop_oasis_palms",
+      "name": "微件·西域绿洲棕榈",
+      "category": "master",
+      "path": "../assets/v3/sprites/prop_oasis_palms.png",
+      "width": 374,
+      "height": 384,
+      "bytes": 235467,
+      "transparent_ratio": 0.484
+    },
+    {
+      "id": "prop_pine_grove",
+      "name": "微件·墨松古柏群",
+      "category": "master",
+      "path": "../assets/v3/sprites/prop_pine_grove.png",
+      "width": 380,
+      "height": 384,
+      "bytes": 259017,
+      "transparent_ratio": 0.483
+    },
+    {
+      "id": "prop_river_boat",
+      "name": "微件·大江三层楼船",
+      "category": "master",
+      "path": "../assets/v3/sprites/prop_river_boat.png",
+      "width": 384,
+      "height": 368,
+      "bytes": 228490,
+      "transparent_ratio": 0.471
+    },
+    {
+      "id": "prop_road_teahouse",
+      "name": "微件·官道茶铺驿站",
+      "category": "master",
+      "path": "../assets/v3/sprites/prop_road_teahouse.png",
+      "width": 384,
+      "height": 311,
+      "bytes": 216562,
+      "transparent_ratio": 0.408
+    },
+    {
+      "id": "prop_sea_junk",
+      "name": "微件·东海古帆战船",
+      "category": "master",
+      "path": "../assets/v3/sprites/prop_sea_junk.png",
+      "width": 384,
+      "height": 359,
+      "bytes": 230259,
+      "transparent_ratio": 0.412
+    },
+    {
+      "id": "prop_stone_bridge",
+      "name": "微件·江河石拱桥",
+      "category": "master",
+      "path": "../assets/v3/sprites/prop_stone_bridge.png",
+      "width": 384,
+      "height": 241,
+      "bytes": 130942,
+      "transparent_ratio": 0.558
+    },
+    {
+      "id": "snow_imperial_capital",
+      "name": "北雪·皇城",
+      "category": "biome",
+      "path": "../assets/v5/sprites/snow_imperial_capital.png",
+      "width": 384,
+      "height": 261,
+      "bytes": 148169,
+      "transparent_ratio": 0.495
+    },
+    {
+      "id": "snow_prefecture_city",
+      "name": "北雪·州城",
+      "category": "biome",
+      "path": "../assets/v5/sprites/snow_prefecture_city.png",
+      "width": 384,
+      "height": 274,
+      "bytes": 160375,
+      "transparent_ratio": 0.5
+    },
+    {
+      "id": "snow_frontier_pass",
+      "name": "北雪·关隘",
+      "category": "biome",
+      "path": "../assets/v5/sprites/snow_frontier_pass.png",
+      "width": 384,
+      "height": 293,
+      "bytes": 211003,
+      "transparent_ratio": 0.367
+    },
+    {
+      "id": "snow_clan_manor",
+      "name": "北雪·世家宅",
+      "category": "biome",
+      "path": "../assets/v5/sprites/snow_clan_manor.png",
+      "width": 384,
+      "height": 219,
+      "bytes": 162789,
+      "transparent_ratio": 0.37
+    },
+    {
+      "id": "snow_daoist_palace",
+      "name": "北雪·道宫",
+      "category": "biome",
+      "path": "../assets/v5/sprites/snow_daoist_palace.png",
+      "width": 384,
+      "height": 294,
+      "bytes": 197809,
+      "transparent_ratio": 0.402
+    },
+    {
+      "id": "snow_sword_pavilion",
+      "name": "北雪·剑阁",
+      "category": "biome",
+      "path": "../assets/v5/sprites/snow_sword_pavilion.png",
+      "width": 370,
+      "height": 384,
+      "bytes": 244862,
+      "transparent_ratio": 0.452
+    },
+    {
+      "id": "snow_shaolin_temple",
+      "name": "北雪·佛寺",
+      "category": "biome",
+      "path": "../assets/v5/sprites/snow_shaolin_temple.png",
+      "width": 384,
+      "height": 256,
+      "bytes": 177610,
+      "transparent_ratio": 0.425
+    },
+    {
+      "id": "snow_mountain_gate",
+      "name": "北雪·山门",
+      "category": "biome",
+      "path": "../assets/v5/sprites/snow_mountain_gate.png",
+      "width": 384,
+      "height": 330,
+      "bytes": 208302,
+      "transparent_ratio": 0.424
+    },
+    {
+      "id": "snow_main_hall",
+      "name": "北雪·主殿",
+      "category": "biome",
+      "path": "../assets/v5/sprites/snow_main_hall.png",
+      "width": 384,
+      "height": 344,
+      "bytes": 247901,
+      "transparent_ratio": 0.378
+    },
+    {
+      "id": "snow_sutra_pavilion",
+      "name": "北雪·高阁",
+      "category": "biome",
+      "path": "../assets/v5/sprites/snow_sutra_pavilion.png",
+      "width": 255,
+      "height": 384,
+      "bytes": 179081,
+      "transparent_ratio": 0.365
+    },
+    {
+      "id": "snow_dharma_hall",
+      "name": "北雪·讲堂",
+      "category": "biome",
+      "path": "../assets/v5/sprites/snow_dharma_hall.png",
+      "width": 384,
+      "height": 273,
+      "bytes": 173564,
+      "transparent_ratio": 0.451
+    },
+    {
+      "id": "snow_courtyard_quarters",
+      "name": "北雪·院落",
+      "category": "biome",
+      "path": "../assets/v5/sprites/snow_courtyard_quarters.png",
+      "width": 384,
+      "height": 256,
+      "bytes": 154769,
+      "transparent_ratio": 0.429
+    },
+    {
+      "id": "snow_imperial_yamen",
+      "name": "北雪·官衙",
+      "category": "biome",
+      "path": "../assets/v5/sprites/snow_imperial_yamen.png",
+      "width": 384,
+      "height": 240,
+      "bytes": 166346,
+      "transparent_ratio": 0.393
+    },
+    {
+      "id": "snow_stone_bridge",
+      "name": "北雪·石桥",
+      "category": "biome",
+      "path": "../assets/v5/sprites/snow_stone_bridge.png",
+      "width": 384,
+      "height": 241,
+      "bytes": 130165,
+      "transparent_ratio": 0.558
+    },
+    {
+      "id": "snow_beacon_tower",
+      "name": "北雪·烽燧",
+      "category": "biome",
+      "path": "../assets/v5/sprites/snow_beacon_tower.png",
+      "width": 308,
+      "height": 384,
+      "bytes": 210836,
+      "transparent_ratio": 0.362
+    },
+    {
+      "id": "snow_pine_grove",
+      "name": "北雪·古树林",
+      "category": "biome",
+      "path": "../assets/v5/sprites/snow_pine_grove.png",
+      "width": 380,
+      "height": 384,
+      "bytes": 255751,
+      "transparent_ratio": 0.483
+    },
+    {
+      "id": "desert_imperial_capital",
+      "name": "瀚海·皇城",
+      "category": "biome",
+      "path": "../assets/v5/sprites/desert_imperial_capital.png",
+      "width": 384,
+      "height": 261,
+      "bytes": 147328,
+      "transparent_ratio": 0.495
+    },
+    {
+      "id": "desert_prefecture_city",
+      "name": "瀚海·州城",
+      "category": "biome",
+      "path": "../assets/v5/sprites/desert_prefecture_city.png",
+      "width": 384,
+      "height": 274,
+      "bytes": 158961,
+      "transparent_ratio": 0.5
+    },
+    {
+      "id": "desert_frontier_pass",
+      "name": "瀚海·关隘",
+      "category": "biome",
+      "path": "../assets/v5/sprites/desert_frontier_pass.png",
+      "width": 384,
+      "height": 293,
+      "bytes": 212006,
+      "transparent_ratio": 0.367
+    },
+    {
+      "id": "desert_clan_manor",
+      "name": "瀚海·世家宅",
+      "category": "biome",
+      "path": "../assets/v5/sprites/desert_clan_manor.png",
+      "width": 384,
+      "height": 219,
+      "bytes": 161321,
+      "transparent_ratio": 0.37
+    },
+    {
+      "id": "desert_daoist_palace",
+      "name": "瀚海·道宫",
+      "category": "biome",
+      "path": "../assets/v5/sprites/desert_daoist_palace.png",
+      "width": 384,
+      "height": 294,
+      "bytes": 195351,
+      "transparent_ratio": 0.402
+    },
+    {
+      "id": "desert_sword_pavilion",
+      "name": "瀚海·剑阁",
+      "category": "biome",
+      "path": "../assets/v5/sprites/desert_sword_pavilion.png",
+      "width": 370,
+      "height": 384,
+      "bytes": 243863,
+      "transparent_ratio": 0.452
+    },
+    {
+      "id": "desert_shaolin_temple",
+      "name": "瀚海·佛寺",
+      "category": "biome",
+      "path": "../assets/v5/sprites/desert_shaolin_temple.png",
+      "width": 384,
+      "height": 256,
+      "bytes": 175439,
+      "transparent_ratio": 0.425
+    },
+    {
+      "id": "desert_mountain_gate",
+      "name": "瀚海·山门",
+      "category": "biome",
+      "path": "../assets/v5/sprites/desert_mountain_gate.png",
+      "width": 384,
+      "height": 330,
+      "bytes": 209166,
+      "transparent_ratio": 0.424
+    },
+    {
+      "id": "desert_main_hall",
+      "name": "瀚海·主殿",
+      "category": "biome",
+      "path": "../assets/v5/sprites/desert_main_hall.png",
+      "width": 384,
+      "height": 344,
+      "bytes": 245040,
+      "transparent_ratio": 0.378
+    },
+    {
+      "id": "desert_sutra_pavilion",
+      "name": "瀚海·高阁",
+      "category": "biome",
+      "path": "../assets/v5/sprites/desert_sutra_pavilion.png",
+      "width": 255,
+      "height": 384,
+      "bytes": 181106,
+      "transparent_ratio": 0.365
+    },
+    {
+      "id": "desert_dharma_hall",
+      "name": "瀚海·讲堂",
+      "category": "biome",
+      "path": "../assets/v5/sprites/desert_dharma_hall.png",
+      "width": 384,
+      "height": 273,
+      "bytes": 172747,
+      "transparent_ratio": 0.451
+    },
+    {
+      "id": "desert_courtyard_quarters",
+      "name": "瀚海·院落",
+      "category": "biome",
+      "path": "../assets/v5/sprites/desert_courtyard_quarters.png",
+      "width": 384,
+      "height": 256,
+      "bytes": 153624,
+      "transparent_ratio": 0.429
+    },
+    {
+      "id": "desert_imperial_yamen",
+      "name": "瀚海·官衙",
+      "category": "biome",
+      "path": "../assets/v5/sprites/desert_imperial_yamen.png",
+      "width": 384,
+      "height": 240,
+      "bytes": 165100,
+      "transparent_ratio": 0.393
+    },
+    {
+      "id": "desert_stone_bridge",
+      "name": "瀚海·石桥",
+      "category": "biome",
+      "path": "../assets/v5/sprites/desert_stone_bridge.png",
+      "width": 384,
+      "height": 241,
+      "bytes": 128287,
+      "transparent_ratio": 0.558
+    },
+    {
+      "id": "desert_beacon_tower",
+      "name": "瀚海·烽燧",
+      "category": "biome",
+      "path": "../assets/v5/sprites/desert_beacon_tower.png",
+      "width": 308,
+      "height": 384,
+      "bytes": 206912,
+      "transparent_ratio": 0.362
+    },
+    {
+      "id": "desert_pine_grove",
+      "name": "瀚海·古树林",
+      "category": "biome",
+      "path": "../assets/v5/sprites/desert_pine_grove.png",
+      "width": 380,
+      "height": 384,
+      "bytes": 251584,
+      "transparent_ratio": 0.483
+    },
+    {
+      "id": "jiangnan_imperial_capital",
+      "name": "江东·皇城",
+      "category": "biome",
+      "path": "../assets/v5/sprites/jiangnan_imperial_capital.png",
+      "width": 384,
+      "height": 261,
+      "bytes": 149185,
+      "transparent_ratio": 0.495
+    },
+    {
+      "id": "jiangnan_prefecture_city",
+      "name": "江东·州城",
+      "category": "biome",
+      "path": "../assets/v5/sprites/jiangnan_prefecture_city.png",
+      "width": 384,
+      "height": 274,
+      "bytes": 160423,
+      "transparent_ratio": 0.5
+    },
+    {
+      "id": "jiangnan_frontier_pass",
+      "name": "江东·关隘",
+      "category": "biome",
+      "path": "../assets/v5/sprites/jiangnan_frontier_pass.png",
+      "width": 384,
+      "height": 293,
+      "bytes": 212378,
+      "transparent_ratio": 0.367
+    },
+    {
+      "id": "jiangnan_clan_manor",
+      "name": "江东·世家宅",
+      "category": "biome",
+      "path": "../assets/v5/sprites/jiangnan_clan_manor.png",
+      "width": 384,
+      "height": 219,
+      "bytes": 164719,
+      "transparent_ratio": 0.37
+    },
+    {
+      "id": "jiangnan_daoist_palace",
+      "name": "江东·道宫",
+      "category": "biome",
+      "path": "../assets/v5/sprites/jiangnan_daoist_palace.png",
+      "width": 384,
+      "height": 294,
+      "bytes": 201238,
+      "transparent_ratio": 0.402
+    },
+    {
+      "id": "jiangnan_sword_pavilion",
+      "name": "江东·剑阁",
+      "category": "biome",
+      "path": "../assets/v5/sprites/jiangnan_sword_pavilion.png",
+      "width": 370,
+      "height": 384,
+      "bytes": 246756,
+      "transparent_ratio": 0.452
+    },
+    {
+      "id": "jiangnan_shaolin_temple",
+      "name": "江东·佛寺",
+      "category": "biome",
+      "path": "../assets/v5/sprites/jiangnan_shaolin_temple.png",
+      "width": 384,
+      "height": 256,
+      "bytes": 177663,
+      "transparent_ratio": 0.425
+    },
+    {
+      "id": "jiangnan_mountain_gate",
+      "name": "江东·山门",
+      "category": "biome",
+      "path": "../assets/v5/sprites/jiangnan_mountain_gate.png",
+      "width": 384,
+      "height": 330,
+      "bytes": 210379,
+      "transparent_ratio": 0.424
+    },
+    {
+      "id": "jiangnan_main_hall",
+      "name": "江东·主殿",
+      "category": "biome",
+      "path": "../assets/v5/sprites/jiangnan_main_hall.png",
+      "width": 384,
+      "height": 344,
+      "bytes": 247954,
+      "transparent_ratio": 0.378
+    },
+    {
+      "id": "jiangnan_sutra_pavilion",
+      "name": "江东·高阁",
+      "category": "biome",
+      "path": "../assets/v5/sprites/jiangnan_sutra_pavilion.png",
+      "width": 255,
+      "height": 384,
+      "bytes": 181089,
+      "transparent_ratio": 0.365
+    },
+    {
+      "id": "jiangnan_dharma_hall",
+      "name": "江东·讲堂",
+      "category": "biome",
+      "path": "../assets/v5/sprites/jiangnan_dharma_hall.png",
+      "width": 384,
+      "height": 273,
+      "bytes": 173829,
+      "transparent_ratio": 0.451
+    },
+    {
+      "id": "jiangnan_courtyard_quarters",
+      "name": "江东·院落",
+      "category": "biome",
+      "path": "../assets/v5/sprites/jiangnan_courtyard_quarters.png",
+      "width": 384,
+      "height": 256,
+      "bytes": 157551,
+      "transparent_ratio": 0.429
+    },
+    {
+      "id": "jiangnan_imperial_yamen",
+      "name": "江东·官衙",
+      "category": "biome",
+      "path": "../assets/v5/sprites/jiangnan_imperial_yamen.png",
+      "width": 384,
+      "height": 240,
+      "bytes": 167388,
+      "transparent_ratio": 0.393
+    },
+    {
+      "id": "jiangnan_stone_bridge",
+      "name": "江东·石桥",
+      "category": "biome",
+      "path": "../assets/v5/sprites/jiangnan_stone_bridge.png",
+      "width": 384,
+      "height": 241,
+      "bytes": 131251,
+      "transparent_ratio": 0.558
+    },
+    {
+      "id": "jiangnan_beacon_tower",
+      "name": "江东·烽燧",
+      "category": "biome",
+      "path": "../assets/v5/sprites/jiangnan_beacon_tower.png",
+      "width": 308,
+      "height": 384,
+      "bytes": 214247,
+      "transparent_ratio": 0.362
+    },
+    {
+      "id": "jiangnan_pine_grove",
+      "name": "江东·古树林",
+      "category": "biome",
+      "path": "../assets/v5/sprites/jiangnan_pine_grove.png",
+      "width": 380,
+      "height": 384,
+      "bytes": 258450,
+      "transparent_ratio": 0.483
+    },
+    {
+      "id": "celestial_imperial_capital",
+      "name": "天界·皇城",
+      "category": "biome",
+      "path": "../assets/v5/sprites/celestial_imperial_capital.png",
+      "width": 384,
+      "height": 261,
+      "bytes": 148812,
+      "transparent_ratio": 0.495
+    },
+    {
+      "id": "celestial_prefecture_city",
+      "name": "天界·州城",
+      "category": "biome",
+      "path": "../assets/v5/sprites/celestial_prefecture_city.png",
+      "width": 384,
+      "height": 274,
+      "bytes": 160749,
+      "transparent_ratio": 0.5
+    },
+    {
+      "id": "celestial_frontier_pass",
+      "name": "天界·关隘",
+      "category": "biome",
+      "path": "../assets/v5/sprites/celestial_frontier_pass.png",
+      "width": 384,
+      "height": 293,
+      "bytes": 214686,
+      "transparent_ratio": 0.367
+    },
+    {
+      "id": "celestial_clan_manor",
+      "name": "天界·世家宅",
+      "category": "biome",
+      "path": "../assets/v5/sprites/celestial_clan_manor.png",
+      "width": 384,
+      "height": 219,
+      "bytes": 161121,
+      "transparent_ratio": 0.37
+    },
+    {
+      "id": "celestial_daoist_palace",
+      "name": "天界·道宫",
+      "category": "biome",
+      "path": "../assets/v5/sprites/celestial_daoist_palace.png",
+      "width": 384,
+      "height": 294,
+      "bytes": 193155,
+      "transparent_ratio": 0.402
+    },
+    {
+      "id": "celestial_sword_pavilion",
+      "name": "天界·剑阁",
+      "category": "biome",
+      "path": "../assets/v5/sprites/celestial_sword_pavilion.png",
+      "width": 370,
+      "height": 384,
+      "bytes": 244907,
+      "transparent_ratio": 0.452
+    },
+    {
+      "id": "celestial_shaolin_temple",
+      "name": "天界·佛寺",
+      "category": "biome",
+      "path": "../assets/v5/sprites/celestial_shaolin_temple.png",
+      "width": 384,
+      "height": 256,
+      "bytes": 176940,
+      "transparent_ratio": 0.425
+    },
+    {
+      "id": "celestial_mountain_gate",
+      "name": "天界·山门",
+      "category": "biome",
+      "path": "../assets/v5/sprites/celestial_mountain_gate.png",
+      "width": 384,
+      "height": 330,
+      "bytes": 211621,
+      "transparent_ratio": 0.424
+    },
+    {
+      "id": "celestial_main_hall",
+      "name": "天界·主殿",
+      "category": "biome",
+      "path": "../assets/v5/sprites/celestial_main_hall.png",
+      "width": 384,
+      "height": 344,
+      "bytes": 248205,
+      "transparent_ratio": 0.378
+    },
+    {
+      "id": "celestial_sutra_pavilion",
+      "name": "天界·高阁",
+      "category": "biome",
+      "path": "../assets/v5/sprites/celestial_sutra_pavilion.png",
+      "width": 255,
+      "height": 384,
+      "bytes": 183423,
+      "transparent_ratio": 0.365
+    },
+    {
+      "id": "celestial_dharma_hall",
+      "name": "天界·讲堂",
+      "category": "biome",
+      "path": "../assets/v5/sprites/celestial_dharma_hall.png",
+      "width": 384,
+      "height": 273,
+      "bytes": 174427,
+      "transparent_ratio": 0.451
+    },
+    {
+      "id": "celestial_courtyard_quarters",
+      "name": "天界·院落",
+      "category": "biome",
+      "path": "../assets/v5/sprites/celestial_courtyard_quarters.png",
+      "width": 384,
+      "height": 256,
+      "bytes": 151285,
+      "transparent_ratio": 0.429
+    },
+    {
+      "id": "celestial_imperial_yamen",
+      "name": "天界·官衙",
+      "category": "biome",
+      "path": "../assets/v5/sprites/celestial_imperial_yamen.png",
+      "width": 384,
+      "height": 240,
+      "bytes": 166182,
+      "transparent_ratio": 0.393
+    },
+    {
+      "id": "celestial_stone_bridge",
+      "name": "天界·石桥",
+      "category": "biome",
+      "path": "../assets/v5/sprites/celestial_stone_bridge.png",
+      "width": 384,
+      "height": 241,
+      "bytes": 127545,
+      "transparent_ratio": 0.558
+    },
+    {
+      "id": "celestial_beacon_tower",
+      "name": "天界·烽燧",
+      "category": "biome",
+      "path": "../assets/v5/sprites/celestial_beacon_tower.png",
+      "width": 308,
+      "height": 384,
+      "bytes": 210738,
+      "transparent_ratio": 0.362
+    },
+    {
+      "id": "celestial_pine_grove",
+      "name": "天界·古树林",
+      "category": "biome",
+      "path": "../assets/v5/sprites/celestial_pine_grove.png",
+      "width": 380,
+      "height": 384,
+      "bytes": 252423,
+      "transparent_ratio": 0.483
+    },
+    {
+      "id": "abyssal_imperial_capital",
+      "name": "九幽·皇城",
+      "category": "biome",
+      "path": "../assets/v5/sprites/abyssal_imperial_capital.png",
+      "width": 384,
+      "height": 261,
+      "bytes": 144022,
+      "transparent_ratio": 0.495
+    },
+    {
+      "id": "abyssal_prefecture_city",
+      "name": "九幽·州城",
+      "category": "biome",
+      "path": "../assets/v5/sprites/abyssal_prefecture_city.png",
+      "width": 384,
+      "height": 274,
+      "bytes": 155336,
+      "transparent_ratio": 0.5
+    },
+    {
+      "id": "abyssal_frontier_pass",
+      "name": "九幽·关隘",
+      "category": "biome",
+      "path": "../assets/v5/sprites/abyssal_frontier_pass.png",
+      "width": 384,
+      "height": 293,
+      "bytes": 204664,
+      "transparent_ratio": 0.367
+    },
+    {
+      "id": "abyssal_clan_manor",
+      "name": "九幽·世家宅",
+      "category": "biome",
+      "path": "../assets/v5/sprites/abyssal_clan_manor.png",
+      "width": 384,
+      "height": 219,
+      "bytes": 160385,
+      "transparent_ratio": 0.37
+    },
+    {
+      "id": "abyssal_daoist_palace",
+      "name": "九幽·道宫",
+      "category": "biome",
+      "path": "../assets/v5/sprites/abyssal_daoist_palace.png",
+      "width": 384,
+      "height": 294,
+      "bytes": 196002,
+      "transparent_ratio": 0.402
+    },
+    {
+      "id": "abyssal_sword_pavilion",
+      "name": "九幽·剑阁",
+      "category": "biome",
+      "path": "../assets/v5/sprites/abyssal_sword_pavilion.png",
+      "width": 370,
+      "height": 384,
+      "bytes": 239962,
+      "transparent_ratio": 0.452
+    },
+    {
+      "id": "abyssal_shaolin_temple",
+      "name": "九幽·佛寺",
+      "category": "biome",
+      "path": "../assets/v5/sprites/abyssal_shaolin_temple.png",
+      "width": 384,
+      "height": 256,
+      "bytes": 172790,
+      "transparent_ratio": 0.425
+    },
+    {
+      "id": "abyssal_mountain_gate",
+      "name": "九幽·山门",
+      "category": "biome",
+      "path": "../assets/v5/sprites/abyssal_mountain_gate.png",
+      "width": 384,
+      "height": 330,
+      "bytes": 203042,
+      "transparent_ratio": 0.424
+    },
+    {
+      "id": "abyssal_main_hall",
+      "name": "九幽·主殿",
+      "category": "biome",
+      "path": "../assets/v5/sprites/abyssal_main_hall.png",
+      "width": 384,
+      "height": 344,
+      "bytes": 240288,
+      "transparent_ratio": 0.378
+    },
+    {
+      "id": "abyssal_sutra_pavilion",
+      "name": "九幽·高阁",
+      "category": "biome",
+      "path": "../assets/v5/sprites/abyssal_sutra_pavilion.png",
+      "width": 255,
+      "height": 384,
+      "bytes": 174904,
+      "transparent_ratio": 0.365
+    },
+    {
+      "id": "abyssal_dharma_hall",
+      "name": "九幽·讲堂",
+      "category": "biome",
+      "path": "../assets/v5/sprites/abyssal_dharma_hall.png",
+      "width": 384,
+      "height": 273,
+      "bytes": 168043,
+      "transparent_ratio": 0.451
+    },
+    {
+      "id": "abyssal_courtyard_quarters",
+      "name": "九幽·院落",
+      "category": "biome",
+      "path": "../assets/v5/sprites/abyssal_courtyard_quarters.png",
+      "width": 384,
+      "height": 256,
+      "bytes": 152841,
+      "transparent_ratio": 0.429
+    },
+    {
+      "id": "abyssal_imperial_yamen",
+      "name": "九幽·官衙",
+      "category": "biome",
+      "path": "../assets/v5/sprites/abyssal_imperial_yamen.png",
+      "width": 384,
+      "height": 240,
+      "bytes": 162257,
+      "transparent_ratio": 0.393
+    },
+    {
+      "id": "abyssal_stone_bridge",
+      "name": "九幽·石桥",
+      "category": "biome",
+      "path": "../assets/v5/sprites/abyssal_stone_bridge.png",
+      "width": 384,
+      "height": 241,
+      "bytes": 128380,
+      "transparent_ratio": 0.558
+    },
+    {
+      "id": "abyssal_beacon_tower",
+      "name": "九幽·烽燧",
+      "category": "biome",
+      "path": "../assets/v5/sprites/abyssal_beacon_tower.png",
+      "width": 308,
+      "height": 384,
+      "bytes": 205946,
+      "transparent_ratio": 0.362
+    },
+    {
+      "id": "abyssal_pine_grove",
+      "name": "九幽·古树林",
+      "category": "biome",
+      "path": "../assets/v5/sprites/abyssal_pine_grove.png",
+      "width": 380,
+      "height": 384,
+      "bytes": 254329,
+      "transparent_ratio": 0.483
+    },
+    {
+      "id": "comp_east_market",
+      "name": "东市商坊街区",
+      "category": "compound",
+      "path": "../assets/v5/sprites/comp_east_market.png",
+      "width": 384,
+      "height": 384,
+      "bytes": 76164,
+      "transparent_ratio": 0.842
+    },
+    {
+      "id": "comp_west_tavern",
+      "name": "西市酒楼坊",
+      "category": "compound",
+      "path": "../assets/v5/sprites/comp_west_tavern.png",
+      "width": 384,
+      "height": 384,
+      "bytes": 90726,
+      "transparent_ratio": 0.819
+    },
+    {
+      "id": "comp_imperial_palace_block",
+      "name": "皇城宫阙组群",
+      "category": "compound",
+      "path": "../assets/v5/sprites/comp_imperial_palace_block.png",
+      "width": 384,
+      "height": 384,
+      "bytes": 90254,
+      "transparent_ratio": 0.804
+    },
+    {
+      "id": "comp_clan_courtyard",
+      "name": "世家深院大宅",
+      "category": "compound",
+      "path": "../assets/v5/sprites/comp_clan_courtyard.png",
+      "width": 384,
+      "height": 384,
+      "bytes": 94073,
+      "transparent_ratio": 0.82
+    },
+    {
+      "id": "comp_canal_wharf",
+      "name": "运河画舫码头",
+      "category": "compound",
+      "path": "../assets/v5/sprites/comp_canal_wharf.png",
+      "width": 384,
+      "height": 384,
+      "bytes": 79738,
+      "transparent_ratio": 0.835
+    },
+    {
+      "id": "comp_sea_harbor",
+      "name": "东海巨港泊位",
+      "category": "compound",
+      "path": "../assets/v5/sprites/comp_sea_harbor.png",
+      "width": 384,
+      "height": 384,
+      "bytes": 110331,
+      "transparent_ratio": 0.765
+    },
+    {
+      "id": "comp_military_garrison",
+      "name": "禁军校场营盘",
+      "category": "compound",
+      "path": "../assets/v5/sprites/comp_military_garrison.png",
+      "width": 384,
+      "height": 384,
+      "bytes": 93817,
+      "transparent_ratio": 0.796
+    },
+    {
+      "id": "comp_academy_garden",
+      "name": "江东书院水榭",
+      "category": "compound",
+      "path": "../assets/v5/sprites/comp_academy_garden.png",
+      "width": 384,
+      "height": 384,
+      "bytes": 87225,
+      "transparent_ratio": 0.827
+    },
+    {
+      "id": "comp_monastery_terrace",
+      "name": "古刹禅院台地",
+      "category": "compound",
+      "path": "../assets/v5/sprites/comp_monastery_terrace.png",
+      "width": 384,
+      "height": 384,
+      "bytes": 102532,
+      "transparent_ratio": 0.805
+    },
+    {
+      "id": "comp_desert_caravanserai",
+      "name": "西域驼队商栈",
+      "category": "compound",
+      "path": "../assets/v5/sprites/comp_desert_caravanserai.png",
+      "width": 384,
+      "height": 384,
+      "bytes": 94173,
+      "transparent_ratio": 0.81
+    },
+    {
+      "id": "comp_immortal_summit",
+      "name": "仙峰玉阙道场",
+      "category": "compound",
+      "path": "../assets/v5/sprites/comp_immortal_summit.png",
+      "width": 384,
+      "height": 384,
+      "bytes": 90374,
+      "transparent_ratio": 0.817
+    },
+    {
+      "id": "comp_abyss_citadel",
+      "name": "九幽魔域要塞",
+      "category": "compound",
+      "path": "../assets/v5/sprites/comp_abyss_citadel.png",
+      "width": 384,
+      "height": 384,
+      "bytes": 97381,
+      "transparent_ratio": 0.788
+    },
+    {
+      "id": "comp_sword_terrace",
+      "name": "剑阁试剑崖",
+      "category": "compound",
+      "path": "../assets/v5/sprites/comp_sword_terrace.png",
+      "width": 384,
+      "height": 384,
+      "bytes": 107840,
+      "transparent_ratio": 0.791
+    },
+    {
+      "id": "comp_buddha_precinct",
+      "name": "金顶佛刹圣境",
+      "category": "compound",
+      "path": "../assets/v5/sprites/comp_buddha_precinct.png",
+      "width": 384,
+      "height": 384,
+      "bytes": 87509,
+      "transparent_ratio": 0.825
+    },
+    {
+      "id": "comp_ruin_sanctum",
+      "name": "上古残殿禁地",
+      "category": "compound",
+      "path": "../assets/v5/sprites/comp_ruin_sanctum.png",
+      "width": 384,
+      "height": 384,
+      "bytes": 89571,
+      "transparent_ratio": 0.823
+    },
+    {
+      "id": "comp_steppe_camp",
+      "name": "金帐王庭大营",
+      "category": "compound",
+      "path": "../assets/v5/sprites/comp_steppe_camp.png",
+      "width": 384,
+      "height": 384,
+      "bytes": 89582,
+      "transparent_ratio": 0.808
+    },
+    {
+      "id": "comp_fengtian_plaza",
+      "name": "封天祭坛广场",
+      "category": "compound",
+      "path": "../assets/v5/sprites/comp_fengtian_plaza.png",
+      "width": 384,
+      "height": 384,
+      "bytes": 93389,
+      "transparent_ratio": 0.803
+    },
+    {
+      "id": "comp_water_lane",
+      "name": "水乡长街石桥",
+      "category": "compound",
+      "path": "../assets/v5/sprites/comp_water_lane.png",
+      "width": 384,
+      "height": 384,
+      "bytes": 88846,
+      "transparent_ratio": 0.811
+    },
+    {
+      "id": "comp_city_gate_plaza",
+      "name": "城门瓮城广场",
+      "category": "compound",
+      "path": "../assets/v5/sprites/comp_city_gate_plaza.png",
+      "width": 384,
+      "height": 384,
+      "bytes": 96338,
+      "transparent_ratio": 0.791
+    },
+    {
+      "id": "comp_sutra_garden",
+      "name": "藏经林园精舍",
+      "category": "compound",
+      "path": "../assets/v5/sprites/comp_sutra_garden.png",
+      "width": 384,
+      "height": 384,
+      "bytes": 102534,
+      "transparent_ratio": 0.806
+    },
+    {
+      "id": "comp_dharma_court",
+      "name": "讲武演法校院",
+      "category": "compound",
+      "path": "../assets/v5/sprites/comp_dharma_court.png",
+      "width": 384,
+      "height": 384,
+      "bytes": 93100,
+      "transparent_ratio": 0.818
+    },
+    {
+      "id": "comp_yamen_complex",
+      "name": "府衙六扇门院",
+      "category": "compound",
+      "path": "../assets/v5/sprites/comp_yamen_complex.png",
+      "width": 384,
+      "height": 384,
+      "bytes": 83545,
+      "transparent_ratio": 0.817
+    },
+    {
+      "id": "comp_pagoda_grove",
+      "name": "塔林松柏圣地",
+      "category": "compound",
+      "path": "../assets/v5/sprites/comp_pagoda_grove.png",
+      "width": 384,
+      "height": 384,
+      "bytes": 91418,
+      "transparent_ratio": 0.832
+    },
+    {
+      "id": "comp_secret_shrine",
+      "name": "禁地石窟秘殿",
+      "category": "compound",
+      "path": "../assets/v5/sprites/comp_secret_shrine.png",
+      "width": 384,
+      "height": 384,
+      "bytes": 106905,
+      "transparent_ratio": 0.79
+    },
+    {
+      "id": "comp_oasis_fort",
+      "name": "大漠绿洲驿堡",
+      "category": "compound",
+      "path": "../assets/v5/sprites/comp_oasis_fort.png",
+      "width": 384,
+      "height": 384,
+      "bytes": 102185,
+      "transparent_ratio": 0.794
+    },
+    {
+      "id": "comp_island_array",
+      "name": "仙岛剑阵道台",
+      "category": "compound",
+      "path": "../assets/v5/sprites/comp_island_array.png",
+      "width": 384,
+      "height": 384,
+      "bytes": 94348,
+      "transparent_ratio": 0.821
+    },
+    {
+      "id": "comp_fusang_coast",
+      "name": "扶桑东海仙岸",
+      "category": "compound",
+      "path": "../assets/v5/sprites/comp_fusang_coast.png",
+      "width": 384,
+      "height": 384,
+      "bytes": 110877,
+      "transparent_ratio": 0.785
+    },
+    {
+      "id": "comp_qishan_court",
+      "name": "岐山封神祭场",
+      "category": "compound",
+      "path": "../assets/v5/sprites/comp_qishan_court.png",
+      "width": 384,
+      "height": 384,
+      "bytes": 98236,
+      "transparent_ratio": 0.816
+    },
+    {
+      "id": "comp_jianmu_shrine",
+      "name": "建木登天圣台",
+      "category": "compound",
+      "path": "../assets/v5/sprites/comp_jianmu_shrine.png",
+      "width": 384,
+      "height": 384,
+      "bytes": 84267,
+      "transparent_ratio": 0.843
+    },
+    {
+      "id": "comp_zangshen_cliff",
+      "name": "葬神大佛崖壁",
+      "category": "compound",
+      "path": "../assets/v5/sprites/comp_zangshen_cliff.png",
+      "width": 384,
+      "height": 384,
+      "bytes": 119942,
+      "transparent_ratio": 0.744
+    },
+    {
+      "id": "comp_snow_town_block",
+      "name": "北雪坊市院落",
+      "category": "compound",
+      "path": "../assets/v5/sprites/comp_snow_town_block.png",
+      "width": 384,
+      "height": 384,
+      "bytes": 98004,
+      "transparent_ratio": 0.809
+    },
+    {
+      "id": "comp_snow_palace_ward",
+      "name": "北雪皇城内廷",
+      "category": "compound",
+      "path": "../assets/v5/sprites/comp_snow_palace_ward.png",
+      "width": 384,
+      "height": 384,
+      "bytes": 89638,
+      "transparent_ratio": 0.807
+    },
+    {
+      "id": "comp_snow_sect_peak",
+      "name": "北雪剑宗峰顶",
+      "category": "compound",
+      "path": "../assets/v5/sprites/comp_snow_sect_peak.png",
+      "width": 384,
+      "height": 384,
+      "bytes": 106323,
+      "transparent_ratio": 0.796
+    },
+    {
+      "id": "comp_snow_pass_fort",
+      "name": "北雪长城烽关",
+      "category": "compound",
+      "path": "../assets/v5/sprites/comp_snow_pass_fort.png",
+      "width": 384,
+      "height": 384,
+      "bytes": 91789,
+      "transparent_ratio": 0.802
+    },
+    {
+      "id": "comp_desert_market",
+      "name": "西域胡商集市",
+      "category": "compound",
+      "path": "../assets/v5/sprites/comp_desert_market.png",
+      "width": 384,
+      "height": 384,
+      "bytes": 89308,
+      "transparent_ratio": 0.819
+    },
+    {
+      "id": "comp_desert_temple",
+      "name": "西域密宗僧院",
+      "category": "compound",
+      "path": "../assets/v5/sprites/comp_desert_temple.png",
+      "width": 384,
+      "height": 384,
+      "bytes": 80744,
+      "transparent_ratio": 0.833
+    },
+    {
+      "id": "comp_desert_pass",
+      "name": "西域大漠关堡",
+      "category": "compound",
+      "path": "../assets/v5/sprites/comp_desert_pass.png",
+      "width": 384,
+      "height": 384,
+      "bytes": 96511,
+      "transparent_ratio": 0.797
+    },
+    {
+      "id": "comp_desert_manor",
+      "name": "西域豪族坞堡",
+      "category": "compound",
+      "path": "../assets/v5/sprites/comp_desert_manor.png",
+      "width": 384,
+      "height": 384,
+      "bytes": 86147,
+      "transparent_ratio": 0.819
+    },
+    {
+      "id": "comp_jiangnan_water_ward",
+      "name": "江东水巷街坊",
+      "category": "compound",
+      "path": "../assets/v5/sprites/comp_jiangnan_water_ward.png",
+      "width": 384,
+      "height": 384,
+      "bytes": 88042,
+      "transparent_ratio": 0.819
+    },
+    {
+      "id": "comp_jiangnan_clan_estate",
+      "name": "江东望族园林",
+      "category": "compound",
+      "path": "../assets/v5/sprites/comp_jiangnan_clan_estate.png",
+      "width": 384,
+      "height": 384,
+      "bytes": 88159,
+      "transparent_ratio": 0.834
+    },
+    {
+      "id": "comp_jiangnan_pavilion",
+      "name": "江东水榭琴阁",
+      "category": "compound",
+      "path": "../assets/v5/sprites/comp_jiangnan_pavilion.png",
+      "width": 384,
+      "height": 384,
+      "bytes": 92853,
+      "transparent_ratio": 0.816
+    },
+    {
+      "id": "comp_jiangnan_temple",
+      "name": "江东烟雨古刹",
+      "category": "compound",
+      "path": "../assets/v5/sprites/comp_jiangnan_temple.png",
+      "width": 384,
+      "height": 384,
+      "bytes": 96510,
+      "transparent_ratio": 0.81
+    },
+    {
+      "id": "comp_celestial_palace_ward",
+      "name": "天界玉宇仙宫",
+      "category": "compound",
+      "path": "../assets/v5/sprites/comp_celestial_palace_ward.png",
+      "width": 384,
+      "height": 384,
+      "bytes": 87508,
+      "transparent_ratio": 0.823
+    },
+    {
+      "id": "comp_celestial_gate",
+      "name": "天界南天牌阙",
+      "category": "compound",
+      "path": "../assets/v5/sprites/comp_celestial_gate.png",
+      "width": 384,
+      "height": 384,
+      "bytes": 85734,
+      "transparent_ratio": 0.827
+    },
+    {
+      "id": "comp_celestial_hall",
+      "name": "天界紫微仙殿",
+      "category": "compound",
+      "path": "../assets/v5/sprites/comp_celestial_hall.png",
+      "width": 384,
+      "height": 384,
+      "bytes": 100088,
+      "transparent_ratio": 0.785
+    },
+    {
+      "id": "comp_celestial_garden",
+      "name": "天界蟠桃仙苑",
+      "category": "compound",
+      "path": "../assets/v5/sprites/comp_celestial_garden.png",
+      "width": 384,
+      "height": 384,
+      "bytes": 98345,
+      "transparent_ratio": 0.806
+    },
+    {
+      "id": "comp_abyssal_keep",
+      "name": "九幽幽冥王堡",
+      "category": "compound",
+      "path": "../assets/v5/sprites/comp_abyssal_keep.png",
+      "width": 384,
+      "height": 384,
+      "bytes": 90857,
+      "transparent_ratio": 0.804
+    },
+    {
+      "id": "comp_abyssal_gate",
+      "name": "九幽鬼门雄关",
+      "category": "compound",
+      "path": "../assets/v5/sprites/comp_abyssal_gate.png",
+      "width": 384,
+      "height": 384,
+      "bytes": 95015,
+      "transparent_ratio": 0.797
+    },
+    {
+      "id": "comp_abyssal_hall",
+      "name": "九幽森罗魔殿",
+      "category": "compound",
+      "path": "../assets/v5/sprites/comp_abyssal_hall.png",
+      "width": 384,
+      "height": 384,
+      "bytes": 98095,
+      "transparent_ratio": 0.785
+    },
+    {
+      "id": "comp_abyssal_shrine",
+      "name": "九幽地藏古刹",
+      "category": "compound",
+      "path": "../assets/v5/sprites/comp_abyssal_shrine.png",
+      "width": 384,
+      "height": 384,
+      "bytes": 87889,
+      "transparent_ratio": 0.829
+    },
+    {
+      "id": "stamp_gate_north",
+      "name": "北城门楼印记",
+      "category": "stamp",
+      "path": "../assets/v5/sprites/stamp_gate_north.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 6494,
+      "transparent_ratio": 0.733
+    },
+    {
+      "id": "stamp_gate_south",
+      "name": "南城门楼印记",
+      "category": "stamp",
+      "path": "../assets/v5/sprites/stamp_gate_south.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 6308,
+      "transparent_ratio": 0.733
+    },
+    {
+      "id": "stamp_watchtower_corner",
+      "name": "城垣角楼",
+      "category": "stamp",
+      "path": "../assets/v5/sprites/stamp_watchtower_corner.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 7604,
+      "transparent_ratio": 0.671
+    },
+    {
+      "id": "stamp_bell_tower",
+      "name": "古刹钟楼",
+      "category": "stamp",
+      "path": "../assets/v5/sprites/stamp_bell_tower.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 6076,
+      "transparent_ratio": 0.733
+    },
+    {
+      "id": "stamp_drum_tower",
+      "name": "古刹鼓楼",
+      "category": "stamp",
+      "path": "../assets/v5/sprites/stamp_drum_tower.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 5987,
+      "transparent_ratio": 0.733
+    },
+    {
+      "id": "stamp_paifang",
+      "name": "坊市牌坊",
+      "category": "stamp",
+      "path": "../assets/v5/sprites/stamp_paifang.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 4481,
+      "transparent_ratio": 0.815
+    },
+    {
+      "id": "stamp_market_stalls",
+      "name": "街市货摊群",
+      "category": "stamp",
+      "path": "../assets/v5/sprites/stamp_market_stalls.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 3918,
+      "transparent_ratio": 0.813
+    },
+    {
+      "id": "stamp_lantern_row",
+      "name": "朱红宫灯排",
+      "category": "stamp",
+      "path": "../assets/v5/sprites/stamp_lantern_row.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 3063,
+      "transparent_ratio": 0.941
+    },
+    {
+      "id": "stamp_courtyard_well",
+      "name": "庭院古井",
+      "category": "stamp",
+      "path": "../assets/v5/sprites/stamp_courtyard_well.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 13004,
+      "transparent_ratio": 0.827
+    },
+    {
+      "id": "stamp_lotus_pond",
+      "name": "翡翠荷花池",
+      "category": "stamp",
+      "path": "../assets/v5/sprites/stamp_lotus_pond.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 20326,
+      "transparent_ratio": 0.803
+    },
+    {
+      "id": "stamp_rockery_garden",
+      "name": "园林假山石",
+      "category": "stamp",
+      "path": "../assets/v5/sprites/stamp_rockery_garden.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 8197,
+      "transparent_ratio": 0.819
+    },
+    {
+      "id": "stamp_wooden_pier",
+      "name": "临江木栈码头",
+      "category": "stamp",
+      "path": "../assets/v5/sprites/stamp_wooden_pier.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 3801,
+      "transparent_ratio": 0.866
+    },
+    {
+      "id": "stamp_ferry_raft",
+      "name": "渡口小舟",
+      "category": "stamp",
+      "path": "../assets/v5/sprites/stamp_ferry_raft.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 5660,
+      "transparent_ratio": 0.86
+    },
+    {
+      "id": "stamp_stone_lion",
+      "name": "守门石狮",
+      "category": "stamp",
+      "path": "../assets/v5/sprites/stamp_stone_lion.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 8553,
+      "transparent_ratio": 0.866
+    },
+    {
+      "id": "stamp_bamboo_fence",
+      "name": "竹篱庭院墙",
+      "category": "stamp",
+      "path": "../assets/v5/sprites/stamp_bamboo_fence.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 2250,
+      "transparent_ratio": 0.838
+    },
+    {
+      "id": "stamp_incense_burner",
+      "name": "青铜大香炉",
+      "category": "stamp",
+      "path": "../assets/v5/sprites/stamp_incense_burner.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 9114,
+      "transparent_ratio": 0.896
+    },
+    {
+      "id": "stamp_stele_monument",
+      "name": "古碑石刻",
+      "category": "stamp",
+      "path": "../assets/v5/sprites/stamp_stele_monument.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 3473,
+      "transparent_ratio": 0.826
+    },
+    {
+      "id": "stamp_sword_rack",
+      "name": "宗门剑架",
+      "category": "stamp",
+      "path": "../assets/v5/sprites/stamp_sword_rack.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 3279,
+      "transparent_ratio": 0.898
+    },
+    {
+      "id": "stamp_flag_jin",
+      "name": "大晋龙旗",
+      "category": "stamp",
+      "path": "../assets/v5/sprites/stamp_flag_jin.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 7378,
+      "transparent_ratio": 0.866
+    },
+    {
+      "id": "stamp_flag_zhou",
+      "name": "北周玄旗",
+      "category": "stamp",
+      "path": "../assets/v5/sprites/stamp_flag_zhou.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 7429,
+      "transparent_ratio": 0.866
+    },
+    {
+      "id": "stamp_flag_shaolin",
+      "name": "少林禅旗",
+      "category": "stamp",
+      "path": "../assets/v5/sprites/stamp_flag_shaolin.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 7194,
+      "transparent_ratio": 0.866
+    },
+    {
+      "id": "stamp_flag_yuxu",
+      "name": "玉虚仙旗",
+      "category": "stamp",
+      "path": "../assets/v5/sprites/stamp_flag_yuxu.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 7820,
+      "transparent_ratio": 0.866
+    },
+    {
+      "id": "stamp_flag_jiuyou",
+      "name": "九幽魔旗",
+      "category": "stamp",
+      "path": "../assets/v5/sprites/stamp_flag_jiuyou.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 7467,
+      "transparent_ratio": 0.866
+    },
+    {
+      "id": "stamp_desert_camp",
+      "name": "商队行营帐篷",
+      "category": "stamp",
+      "path": "../assets/v5/sprites/stamp_desert_camp.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 3165,
+      "transparent_ratio": 0.906
+    },
+    {
+      "id": "stamp_snow_pine",
+      "name": "覆雪寒松",
+      "category": "stamp",
+      "path": "../assets/v5/sprites/stamp_snow_pine.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 5974,
+      "transparent_ratio": 0.877
+    },
+    {
+      "id": "stamp_cloud_bridge",
+      "name": "天界云桥",
+      "category": "stamp",
+      "path": "../assets/v5/sprites/stamp_cloud_bridge.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 9056,
+      "transparent_ratio": 0.923
+    },
+    {
+      "id": "stamp_spirit_array",
+      "name": "护山灵阵印",
+      "category": "stamp",
+      "path": "../assets/v5/sprites/stamp_spirit_array.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 31260,
+      "transparent_ratio": 0.871
+    },
+    {
+      "id": "stamp_buddha_lamp",
+      "name": "佛前青灯",
+      "category": "stamp",
+      "path": "../assets/v5/sprites/stamp_buddha_lamp.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 6959,
+      "transparent_ratio": 0.915
+    },
+    {
+      "id": "stamp_ghost_lantern",
+      "name": "九幽魂灯",
+      "category": "stamp",
+      "path": "../assets/v5/sprites/stamp_ghost_lantern.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 9030,
+      "transparent_ratio": 0.909
+    },
+    {
+      "id": "stamp_portal_vortex",
+      "name": "界门星涡",
+      "category": "stamp",
+      "path": "../assets/v5/sprites/stamp_portal_vortex.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 16508,
+      "transparent_ratio": 0.624
+    }
+  ]
+}

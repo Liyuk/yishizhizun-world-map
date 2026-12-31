@@ -1,0 +1,1130 @@
+{
+  "version": "3.0",
+  "canvas_width": 6144,
+  "canvas_height": 4608,
+  "tile_size": 256,
+  "max_zoom": 5,
+  "pyramid_span": 8192,
+  "li_per_px": 3.0,
+  "unified_continent_box": [
+    992,
+    960,
+    4160,
+    2340
+  ],
+  "overview_image": "../assets/stitched/world_map_overview.jpg",
+  "regions": [
+    {
+      "id": "zone_steppe",
+      "name": "草原与极北·金帐王庭",
+      "short_name": "草原极北",
+      "layer": "real_world",
+      "image_file": "../assets/v3/terrain/real_world_terrain_v3.jpg",
+      "px": [
+        1990,
+        1030,
+        2039,
+        421
+      ],
+      "center_px": [
+        3009,
+        1240
+      ],
+      "polygon_px": [
+        [
+          1990,
+          1030
+        ],
+        [
+          4029,
+          1030
+        ],
+        [
+          3946,
+          1451
+        ],
+        [
+          2115,
+          1451
+        ]
+      ],
+      "norm": [
+        0.32389,
+        0.22352,
+        0.33187,
+        0.09136
+      ],
+      "center_norm": [
+        0.48983,
+        0.26921
+      ]
+    },
+    {
+      "id": "zone_beizhou",
+      "name": "北周·长乐与四大世家",
+      "short_name": "北周长乐",
+      "layer": "real_world",
+      "image_file": "../assets/v3/terrain/real_world_terrain_v3.jpg",
+      "px": [
+        2490,
+        1451,
+        1331,
+        422
+      ],
+      "center_px": [
+        3155,
+        1662
+      ],
+      "polygon_px": [
+        [
+          2490,
+          1451
+        ],
+        [
+          3821,
+          1451
+        ],
+        [
+          3779,
+          1873
+        ],
+        [
+          2614,
+          1873
+        ]
+      ],
+      "norm": [
+        0.40527,
+        0.31489,
+        0.21663,
+        0.09158
+      ],
+      "center_norm": [
+        0.51359,
+        0.36068
+      ]
+    },
+    {
+      "id": "zone_gezhou_hexi",
+      "name": "北周西陲·葛州与西凉",
+      "short_name": "葛州西凉",
+      "layer": "real_world",
+      "image_file": "../assets/v3/terrain/real_world_terrain_v3.jpg",
+      "px": [
+        1949,
+        1451,
+        665,
+        539
+      ],
+      "center_px": [
+        2281,
+        1720
+      ],
+      "polygon_px": [
+        [
+          1990,
+          1451
+        ],
+        [
+          2490,
+          1451
+        ],
+        [
+          2614,
+          1990
+        ],
+        [
+          1949,
+          1990
+        ]
+      ],
+      "norm": [
+        0.31722,
+        0.31489,
+        0.10824,
+        0.11697
+      ],
+      "center_norm": [
+        0.37134,
+        0.37337
+      ]
+    },
+    {
+      "id": "zone_zhongzhou",
+      "name": "中州·神都与莲台少林",
+      "short_name": "中州神都",
+      "layer": "real_world",
+      "image_file": "../assets/v3/terrain/real_world_terrain_v3.jpg",
+      "px": [
+        2614,
+        1873,
+        1040,
+        468
+      ],
+      "center_px": [
+        3134,
+        2107
+      ],
+      "polygon_px": [
+        [
+          2614,
+          1873
+        ],
+        [
+          3654,
+          1873
+        ],
+        [
+          3571,
+          2341
+        ],
+        [
+          2614,
+          2341
+        ]
+      ],
+      "norm": [
+        0.42546,
+        0.40647,
+        0.16927,
+        0.10156
+      ],
+      "center_norm": [
+        0.51009,
+        0.45725
+      ]
+    },
+    {
+      "id": "zone_jiangdong",
+      "name": "江东·江州与蓬州",
+      "short_name": "江东水乡",
+      "layer": "real_world",
+      "image_file": "../assets/v3/terrain/real_world_terrain_v3.jpg",
+      "px": [
+        3488,
+        1873,
+        915,
+        655
+      ],
+      "center_px": [
+        3945,
+        2200
+      ],
+      "polygon_px": [
+        [
+          3571,
+          1873
+        ],
+        [
+          4362,
+          1873
+        ],
+        [
+          4403,
+          2528
+        ],
+        [
+          3488,
+          2528
+        ]
+      ],
+      "norm": [
+        0.56771,
+        0.40647,
+        0.14893,
+        0.14214
+      ],
+      "center_norm": [
+        0.64217,
+        0.47754
+      ]
+    },
+    {
+      "id": "zone_huanzhou_longxi",
+      "name": "华洲与桓州·双剑与真武",
+      "short_name": "华桓二州",
+      "layer": "real_world",
+      "image_file": "../assets/v3/terrain/real_world_terrain_v3.jpg",
+      "px": [
+        2240,
+        2341,
+        1248,
+        421
+      ],
+      "center_px": [
+        2864,
+        2551
+      ],
+      "polygon_px": [
+        [
+          2282,
+          2341
+        ],
+        [
+          3488,
+          2341
+        ],
+        [
+          3405,
+          2762
+        ],
+        [
+          2240,
+          2762
+        ]
+      ],
+      "norm": [
+        0.36458,
+        0.50803,
+        0.20312,
+        0.09136
+      ],
+      "center_norm": [
+        0.46615,
+        0.55371
+      ]
+    },
+    {
+      "id": "zone_hanhai",
+      "name": "西域·死亡瀚海与绿洲诸国",
+      "short_name": "死亡瀚海",
+      "layer": "real_world",
+      "image_file": "../assets/v3/terrain/real_world_terrain_v3.jpg",
+      "px": [
+        1158,
+        1802,
+        1124,
+        726
+      ],
+      "center_px": [
+        1720,
+        2165
+      ],
+      "polygon_px": [
+        [
+          1158,
+          1802
+        ],
+        [
+          2282,
+          1802
+        ],
+        [
+          2282,
+          2528
+        ],
+        [
+          1158,
+          2528
+        ]
+      ],
+      "norm": [
+        0.18848,
+        0.39106,
+        0.18294,
+        0.15755
+      ],
+      "center_norm": [
+        0.27995,
+        0.46984
+      ]
+    },
+    {
+      "id": "zone_kunlun_snow",
+      "name": "昆仑玉虚与大雪山",
+      "short_name": "昆仑雪山",
+      "layer": "real_world",
+      "image_file": "../assets/v3/terrain/real_world_terrain_v3.jpg",
+      "px": [
+        1117,
+        1077,
+        1040,
+        725
+      ],
+      "center_px": [
+        1637,
+        1439
+      ],
+      "polygon_px": [
+        [
+          1117,
+          1077
+        ],
+        [
+          2157,
+          1077
+        ],
+        [
+          1990,
+          1802
+        ],
+        [
+          1117,
+          1802
+        ]
+      ],
+      "norm": [
+        0.1818,
+        0.23372,
+        0.16927,
+        0.15734
+      ],
+      "center_norm": [
+        0.26644,
+        0.31239
+      ]
+    },
+    {
+      "id": "zone_lingshan",
+      "name": "西极·灵山荒漠与无尽渊海",
+      "short_name": "西极渊海",
+      "layer": "real_world",
+      "image_file": "../assets/v3/terrain/real_world_terrain_v3.jpg",
+      "px": [
+        1117,
+        2528,
+        873,
+        678
+      ],
+      "center_px": [
+        1553,
+        2867
+      ],
+      "polygon_px": [
+        [
+          1117,
+          2528
+        ],
+        [
+          1990,
+          2528
+        ],
+        [
+          1990,
+          3206
+        ],
+        [
+          1117,
+          3206
+        ]
+      ],
+      "norm": [
+        0.1818,
+        0.54861,
+        0.14209,
+        0.14714
+      ],
+      "center_norm": [
+        0.25285,
+        0.62218
+      ]
+    },
+    {
+      "id": "zone_south_wildlands",
+      "name": "南荒·十万大山与南州",
+      "short_name": "南荒南州",
+      "layer": "real_world",
+      "image_file": "../assets/v3/terrain/real_world_terrain_v3.jpg",
+      "px": [
+        1990,
+        2762,
+        1706,
+        468
+      ],
+      "center_px": [
+        2843,
+        2996
+      ],
+      "polygon_px": [
+        [
+          1990,
+          2762
+        ],
+        [
+          3696,
+          2762
+        ],
+        [
+          3696,
+          3230
+        ],
+        [
+          1990,
+          3230
+        ]
+      ],
+      "norm": [
+        0.32389,
+        0.59939,
+        0.27767,
+        0.10156
+      ],
+      "center_norm": [
+        0.46273,
+        0.65017
+      ]
+    },
+    {
+      "id": "zone_east_sea",
+      "name": "东海·诸岛与海眼妖殿",
+      "short_name": "东海诸岛",
+      "layer": "real_world",
+      "image_file": "../assets/v3/terrain/real_world_terrain_v3.jpg",
+      "px": [
+        4154,
+        1451,
+        956,
+        1755
+      ],
+      "center_px": [
+        4632,
+        2328
+      ],
+      "polygon_px": [
+        [
+          4362,
+          1451
+        ],
+        [
+          5110,
+          1451
+        ],
+        [
+          5110,
+          3206
+        ],
+        [
+          4154,
+          3206
+        ]
+      ],
+      "norm": [
+        0.67611,
+        0.31489,
+        0.1556,
+        0.38086
+      ],
+      "center_norm": [
+        0.75391,
+        0.50532
+      ]
+    },
+    {
+      "id": "heaven_nine_layers",
+      "name": "九重天·天庭残骸与建木",
+      "short_name": "九重天",
+      "layer": "upper_realm",
+      "image_file": "../assets/regions/heaven_nine_layers.jpg",
+      "px": [
+        2160,
+        130,
+        1824,
+        560
+      ],
+      "center_px": [
+        3072,
+        410
+      ],
+      "polygon_px": null,
+      "norm": [
+        0.35156,
+        0.02821,
+        0.29688,
+        0.12153
+      ],
+      "center_norm": [
+        0.5,
+        0.08898
+      ]
+    },
+    {
+      "id": "underworld_jiuyou",
+      "name": "九幽魔域·黄泉与阴世地府",
+      "short_name": "九幽地府",
+      "layer": "lower_realm",
+      "image_file": "../assets/regions/underworld_jiuyou.jpg",
+      "px": [
+        2160,
+        3830,
+        1824,
+        560
+      ],
+      "center_px": [
+        3072,
+        4110
+      ],
+      "polygon_px": null,
+      "norm": [
+        0.35156,
+        0.83116,
+        0.29688,
+        0.12153
+      ],
+      "center_norm": [
+        0.5,
+        0.89193
+      ]
+    },
+    {
+      "id": "multiverse_samsara",
+      "name": "六道轮回空间",
+      "short_name": "轮回空间",
+      "layer": "multiverse",
+      "image_file": "../assets/regions/multiverse_samsara.jpg",
+      "px": [
+        1050,
+        180,
+        560,
+        500
+      ],
+      "center_px": [
+        1330,
+        430
+      ],
+      "polygon_px": null,
+      "norm": [
+        0.1709,
+        0.03906,
+        0.09115,
+        0.10851
+      ],
+      "center_norm": [
+        0.21647,
+        0.09332
+      ]
+    },
+    {
+      "id": "multiverse_earth",
+      "name": "地球现代·道尊渡世宝筏",
+      "short_name": "现代地球",
+      "layer": "multiverse",
+      "image_file": "../assets/regions/multiverse_earth.jpg",
+      "px": [
+        4534,
+        180,
+        560,
+        500
+      ],
+      "center_px": [
+        4814,
+        430
+      ],
+      "polygon_px": null,
+      "norm": [
+        0.73796,
+        0.03906,
+        0.09115,
+        0.10851
+      ],
+      "center_norm": [
+        0.78353,
+        0.09332
+      ]
+    },
+    {
+      "id": "multiverse_dungeons",
+      "name": "诸天任务小世界总枢",
+      "short_name": "任务总枢",
+      "layer": "multiverse",
+      "image_file": "../assets/regions/multiverse_dungeons.jpg",
+      "px": [
+        1050,
+        3850,
+        560,
+        500
+      ],
+      "center_px": [
+        1330,
+        4100
+      ],
+      "polygon_px": null,
+      "norm": [
+        0.1709,
+        0.8355,
+        0.09115,
+        0.10851
+      ],
+      "center_norm": [
+        0.21647,
+        0.88976
+      ]
+    },
+    {
+      "id": "multiverse_worlds",
+      "name": "彼岸道场与妖族星域",
+      "short_name": "彼岸星域",
+      "layer": "multiverse",
+      "image_file": "../assets/regions/multiverse_worlds.jpg",
+      "px": [
+        4534,
+        3850,
+        560,
+        500
+      ],
+      "center_px": [
+        4814,
+        4100
+      ],
+      "polygon_px": null,
+      "norm": [
+        0.73796,
+        0.8355,
+        0.09115,
+        0.10851
+      ],
+      "center_norm": [
+        0.78353,
+        0.88976
+      ]
+    },
+    {
+      "id": "sw_yinhuangbao",
+      "name": "隐皇堡世界",
+      "short_name": "隐皇堡",
+      "layer": "small_world",
+      "image_file": "../assets/regions/sw_yinhuangbao.jpg",
+      "px": [
+        120,
+        120,
+        560,
+        495
+      ],
+      "center_px": [
+        400,
+        367
+      ],
+      "polygon_px": null,
+      "norm": [
+        0.01953,
+        0.02604,
+        0.09115,
+        0.10742
+      ],
+      "center_norm": [
+        0.0651,
+        0.07975
+      ]
+    },
+    {
+      "id": "sw_shaohuashan",
+      "name": "少华山少林世界",
+      "short_name": "少华山",
+      "layer": "small_world",
+      "image_file": "../assets/regions/sw_shaohuashan.jpg",
+      "px": [
+        120,
+        675,
+        560,
+        495
+      ],
+      "center_px": [
+        400,
+        922
+      ],
+      "polygon_px": null,
+      "norm": [
+        0.01953,
+        0.14648,
+        0.09115,
+        0.10742
+      ],
+      "center_norm": [
+        0.0651,
+        0.2002
+      ]
+    },
+    {
+      "id": "sw_shier_xiangshen",
+      "name": "天定城·十二相神世界",
+      "short_name": "天定城",
+      "layer": "small_world",
+      "image_file": "../assets/regions/sw_shier_xiangshen.jpg",
+      "px": [
+        120,
+        1230,
+        560,
+        495
+      ],
+      "center_px": [
+        400,
+        1477
+      ],
+      "polygon_px": null,
+      "norm": [
+        0.01953,
+        0.26693,
+        0.09115,
+        0.10742
+      ],
+      "center_norm": [
+        0.0651,
+        0.32064
+      ]
+    },
+    {
+      "id": "sw_shenghuoshan",
+      "name": "圣火山·魔坟世界",
+      "short_name": "魔坟世界",
+      "layer": "small_world",
+      "image_file": "../assets/regions/sw_shenghuoshan.jpg",
+      "px": [
+        120,
+        1785,
+        560,
+        495
+      ],
+      "center_px": [
+        400,
+        2032
+      ],
+      "polygon_px": null,
+      "norm": [
+        0.01953,
+        0.38737,
+        0.09115,
+        0.10742
+      ],
+      "center_norm": [
+        0.0651,
+        0.44108
+      ]
+    },
+    {
+      "id": "sw_jianhuang",
+      "name": "大安朝·剑皇魔后世界",
+      "short_name": "大安朝",
+      "layer": "small_world",
+      "image_file": "../assets/regions/sw_jianhuang.jpg",
+      "px": [
+        120,
+        2340,
+        560,
+        495
+      ],
+      "center_px": [
+        400,
+        2587
+      ],
+      "polygon_px": null,
+      "norm": [
+        0.01953,
+        0.50781,
+        0.09115,
+        0.10742
+      ],
+      "center_norm": [
+        0.0651,
+        0.56152
+      ]
+    },
+    {
+      "id": "sw_xiyou_lingshan",
+      "name": "西游·灵山净土死亡任务",
+      "short_name": "灵山死亡",
+      "layer": "small_world",
+      "image_file": "../assets/regions/sw_xiyou_lingshan.jpg",
+      "px": [
+        120,
+        2895,
+        560,
+        495
+      ],
+      "center_px": [
+        400,
+        3142
+      ],
+      "polygon_px": null,
+      "norm": [
+        0.01953,
+        0.62826,
+        0.09115,
+        0.10742
+      ],
+      "center_norm": [
+        0.0651,
+        0.68197
+      ]
+    },
+    {
+      "id": "sw_zhenwu_tomb",
+      "name": "九乡世界·真武疑冢",
+      "short_name": "真武疑冢",
+      "layer": "small_world",
+      "image_file": "../assets/regions/sw_zhenwu_tomb.jpg",
+      "px": [
+        120,
+        3450,
+        560,
+        495
+      ],
+      "center_px": [
+        400,
+        3697
+      ],
+      "polygon_px": null,
+      "norm": [
+        0.01953,
+        0.7487,
+        0.09115,
+        0.10742
+      ],
+      "center_norm": [
+        0.0651,
+        0.80241
+      ]
+    },
+    {
+      "id": "sw_fengshen_xiyou",
+      "name": "封神世界",
+      "short_name": "封神世界",
+      "layer": "small_world",
+      "image_file": "../assets/regions/sw_fengshen_xiyou.jpg",
+      "px": [
+        120,
+        4005,
+        560,
+        495
+      ],
+      "center_px": [
+        400,
+        4252
+      ],
+      "polygon_px": null,
+      "norm": [
+        0.01953,
+        0.86914,
+        0.09115,
+        0.10742
+      ],
+      "center_norm": [
+        0.0651,
+        0.92285
+      ]
+    },
+    {
+      "id": "sw_shenmo_nujiang",
+      "name": "神魔世界·怒江两岸",
+      "short_name": "怒江神魔",
+      "layer": "small_world",
+      "image_file": "../assets/regions/sw_shenmo_nujiang.jpg",
+      "px": [
+        5464,
+        120,
+        560,
+        495
+      ],
+      "center_px": [
+        5744,
+        367
+      ],
+      "polygon_px": null,
+      "norm": [
+        0.88932,
+        0.02604,
+        0.09115,
+        0.10742
+      ],
+      "center_norm": [
+        0.9349,
+        0.07975
+      ]
+    },
+    {
+      "id": "sw_lanruo_heishan",
+      "name": "兰若寺·黑山老妖世界",
+      "short_name": "兰若黑山",
+      "layer": "small_world",
+      "image_file": "../assets/regions/sw_lanruo_heishan.jpg",
+      "px": [
+        5464,
+        675,
+        560,
+        495
+      ],
+      "center_px": [
+        5744,
+        922
+      ],
+      "polygon_px": null,
+      "norm": [
+        0.88932,
+        0.14648,
+        0.09115,
+        0.10742
+      ],
+      "center_norm": [
+        0.9349,
+        0.2002
+      ]
+    },
+    {
+      "id": "sw_biyougong",
+      "name": "碧游天·仙迹坊与侨夏州",
+      "short_name": "碧游仙迹",
+      "layer": "small_world",
+      "image_file": "../assets/regions/sw_biyougong.jpg",
+      "px": [
+        5464,
+        1230,
+        560,
+        495
+      ],
+      "center_px": [
+        5744,
+        1477
+      ],
+      "polygon_px": null,
+      "norm": [
+        0.88932,
+        0.26693,
+        0.09115,
+        0.10742
+      ],
+      "center_norm": [
+        0.9349,
+        0.32064
+      ]
+    },
+    {
+      "id": "sw_xiyou_tianting",
+      "name": "西游·五指山天庭碎片",
+      "short_name": "五指山界",
+      "layer": "small_world",
+      "image_file": "../assets/regions/sw_juedao_ruins.jpg",
+      "px": [
+        5464,
+        1785,
+        560,
+        495
+      ],
+      "center_px": [
+        5744,
+        2032
+      ],
+      "polygon_px": null,
+      "norm": [
+        0.88932,
+        0.38737,
+        0.09115,
+        0.10742
+      ],
+      "center_norm": [
+        0.9349,
+        0.44108
+      ]
+    },
+    {
+      "id": "sw_jiuyou_mochao",
+      "name": "九幽魔潮侵蚀世界",
+      "short_name": "魔潮世界",
+      "layer": "small_world",
+      "image_file": "../assets/regions/sw_asura_demon.jpg",
+      "px": [
+        5464,
+        2340,
+        560,
+        495
+      ],
+      "center_px": [
+        5744,
+        2587
+      ],
+      "polygon_px": null,
+      "norm": [
+        0.88932,
+        0.50781,
+        0.09115,
+        0.10742
+      ],
+      "center_norm": [
+        0.9349,
+        0.56152
+      ]
+    },
+    {
+      "id": "sw_zhixu_qingwei",
+      "name": "止虚山与清微界",
+      "short_name": "止虚清微",
+      "layer": "small_world",
+      "image_file": "../assets/regions/sw_zhixu_qingwei.jpg",
+      "px": [
+        5464,
+        2895,
+        560,
+        495
+      ],
+      "center_px": [
+        5744,
+        3142
+      ],
+      "polygon_px": null,
+      "norm": [
+        0.88932,
+        0.62826,
+        0.09115,
+        0.10742
+      ],
+      "center_norm": [
+        0.9349,
+        0.68197
+      ]
+    },
+    {
+      "id": "sw_zhenkong",
+      "name": "真空家乡（并阴曹地府）",
+      "short_name": "真空家乡",
+      "layer": "small_world",
+      "image_file": "../assets/regions/sw_zhenkong.jpg",
+      "px": [
+        5464,
+        3450,
+        560,
+        495
+      ],
+      "center_px": [
+        5744,
+        3697
+      ],
+      "polygon_px": null,
+      "norm": [
+        0.88932,
+        0.7487,
+        0.09115,
+        0.10742
+      ],
+      "center_norm": [
+        0.9349,
+        0.80241
+      ]
+    },
+    {
+      "id": "sw_wanxiang_longtai",
+      "name": "万象洞天与龙台古墓界",
+      "short_name": "洞天古墓",
+      "layer": "small_world",
+      "image_file": "../assets/regions/sw_yaojie.jpg",
+      "px": [
+        5464,
+        4005,
+        560,
+        495
+      ],
+      "center_px": [
+        5744,
+        4252
+      ],
+      "polygon_px": null,
+      "norm": [
+        0.88932,
+        0.86914,
+        0.09115,
+        0.10742
+      ],
+      "center_norm": [
+        0.9349,
+        0.92285
+      ]
+    }
+  ],
+  "missing_images": []
+}

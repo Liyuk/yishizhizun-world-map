@@ -1,0 +1,2713 @@
+{
+  "version": "5.0",
+  "title": "一世之尊 · v5.0 五倍资产扩产 · 三层真实界与诸天星海",
+  "scale_note": "真实界全屏画幅 6144×3456（东西约 12,900 里，2.1 里/像素）",
+  "regions": [
+    {
+      "id": "zone_steppe",
+      "name": "草原与极北·金帐王庭",
+      "short_name": "草原极北",
+      "layer": "real_world",
+      "image_file_override": "../assets/v3/terrain/real_world_terrain_v3.jpg",
+      "summary": "真实界极北与北疆草原。古纳河入海口立大汗金帐王庭，巴彦谷毗邻多伦苏海，金帐下方旧阵暗通魔土九幽裂隙；更北为极北冰原、冰雪仙宫与魔君冰湖秘境。",
+      "subtitle": "古纳河金帐 · 巴彦谷 · 魔土 · 极北冰原",
+      "entry_type": "边关/草原",
+      "first_chapter": "第4卷第264章",
+      "zone_polygon": [
+        [
+          0.24,
+          0.03
+        ],
+        [
+          0.73,
+          0.03
+        ],
+        [
+          0.71,
+          0.21
+        ],
+        [
+          0.27,
+          0.21
+        ]
+      ],
+      "meta": {
+        "factions": [
+          "草原金帐",
+          "长生教（长圣山）",
+          "冰原部族"
+        ],
+        "lore": "原著无“突厥”称呼，核心王庭在古纳河入海口。"
+      },
+      "plane": "real",
+      "mentions": 337,
+      "volumes": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "key_figures": [
+        "孟奇",
+        "苏孟",
+        "高览",
+        "韩广",
+        "陆大先生",
+        "冲和",
+        "苏无名",
+        "江芷微",
+        "顾小桑",
+        "空闻",
+        "叶玉琦",
+        "阿难"
+      ],
+      "chapter_events": [
+        {
+          "volume": 3,
+          "chapter": "第三百一十三章 老乌恩",
+          "hits": 17
+        },
+        {
+          "volume": 3,
+          "chapter": "第三百一十五章 杀狼会的情报",
+          "hits": 13
+        },
+        {
+          "volume": 3,
+          "chapter": "第三百一十四章 萨满",
+          "hits": 9
+        },
+        {
+          "volume": 4,
+          "chapter": "第一百五十七章 谋划人心",
+          "hits": 8
+        },
+        {
+          "volume": 4,
+          "chapter": "第三百章 路遇",
+          "hits": 28
+        },
+        {
+          "volume": 6,
+          "chapter": "第十五章 玩味",
+          "hits": 9
+        }
+      ]
+    },
+    {
+      "id": "zone_beizhou",
+      "name": "北周·长乐与四大世家",
+      "short_name": "北周长乐",
+      "layer": "real_world",
+      "image_file_override": "../assets/v3/terrain/real_world_terrain_v3.jpg",
+      "summary": "与大晋并立的人族帝国。都城长乐（含封天台、飞雁湖、皇宫），另有陪京（曹氏）、卢龙（夏侯氏）、巨原（上官氏）、黎城及北周三大宗门纯阳宗、画眉山庄、藏剑楼、水月庵、影华庵。",
+      "subtitle": "长乐封天台 · 陪京 · 纯阳宗 · 画眉山庄",
+      "entry_type": "官道/雄关",
+      "first_chapter": "第1卷第3章",
+      "zone_polygon": [
+        [
+          0.36,
+          0.21
+        ],
+        [
+          0.68,
+          0.21
+        ],
+        [
+          0.67,
+          0.39
+        ],
+        [
+          0.39,
+          0.39
+        ]
+      ],
+      "meta": {
+        "factions": [
+          "长乐高氏",
+          "纯阳宗",
+          "画眉山庄",
+          "藏剑楼",
+          "水月庵",
+          "影华庵"
+        ],
+        "lore": "第7卷高览于长乐筑封天台行封神礼。"
+      },
+      "plane": "real",
+      "mentions": 548,
+      "volumes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "key_figures": [
+        "孟奇",
+        "高览",
+        "苏孟",
+        "韩广",
+        "顾小桑",
+        "元始天尊",
+        "天帝",
+        "青帝",
+        "弥勒",
+        "赵恒",
+        "苏无名",
+        "陆大先生"
+      ],
+      "chapter_events": [
+        {
+          "volume": 3,
+          "chapter": "第三百章 江湖多苦",
+          "hits": 15
+        },
+        {
+          "volume": 7,
+          "chapter": "第一百二十六章 天意在我",
+          "hits": 11
+        },
+        {
+          "volume": 7,
+          "chapter": "第三十一章 人力有时而穷",
+          "hits": 15
+        },
+        {
+          "volume": 7,
+          "chapter": "第三十章 余氛终消",
+          "hits": 11
+        },
+        {
+          "volume": 7,
+          "chapter": "第五十七章 太昊",
+          "hits": 14
+        },
+        {
+          "volume": 7,
+          "chapter": "第十六章 四剑并立",
+          "hits": 15
+        }
+      ]
+    },
+    {
+      "id": "zone_gezhou_hexi",
+      "name": "北周西陲·葛州与西凉",
+      "short_name": "葛州西凉",
+      "layer": "real_world",
+      "image_file_override": "../assets/v3/terrain/real_world_terrain_v3.jpg",
+      "summary": "大晋西州与北周葛州交界地带，东承中州与桓州，西出玉门关直入西域死亡瀚海。葛州崔氏在北（接壤西域），西凉司马氏在南，兼扼武凉码头水陆要冲。",
+      "subtitle": "葛州崔氏 · 西凉城 · 武凉码头 · 玉门关",
+      "entry_type": "雄关/商道",
+      "first_chapter": "第2卷第1章",
+      "zone_polygon": [
+        [
+          0.24,
+          0.21
+        ],
+        [
+          0.36,
+          0.21
+        ],
+        [
+          0.39,
+          0.44
+        ],
+        [
+          0.23,
+          0.44
+        ]
+      ],
+      "meta": {
+        "factions": [
+          "葛州崔氏",
+          "西凉司马氏",
+          "西州水帮"
+        ],
+        "lore": "第2卷第64章孟奇被逐出少林后经玉门关至武凉码头。"
+      },
+      "plane": "real",
+      "mentions": 31,
+      "volumes": [
+        3,
+        4
+      ],
+      "key_figures": [
+        "孟奇",
+        "顾小桑",
+        "周郡",
+        "苏孟",
+        "苏无名",
+        "陆大先生",
+        "韩广",
+        "空闻",
+        "高览",
+        "齐正言",
+        "天帝",
+        "叶玉琦"
+      ],
+      "chapter_events": [
+        {
+          "volume": 3,
+          "chapter": "第七十九章 邺都第一战",
+          "hits": 1
+        },
+        {
+          "volume": 3,
+          "chapter": "第七十章 周郡人杰谱",
+          "hits": 2
+        },
+        {
+          "volume": 3,
+          "chapter": "第二章 天外奇石",
+          "hits": 7
+        },
+        {
+          "volume": 3,
+          "chapter": "第四十八章 君子之风",
+          "hits": 2
+        },
+        {
+          "volume": 4,
+          "chapter": "第二百八十二章 正道的布置",
+          "hits": 6
+        },
+        {
+          "volume": 4,
+          "chapter": "第二百八十五章 百万军中取上将首级",
+          "hits": 2
+        }
+      ]
+    },
+    {
+      "id": "zone_zhongzhou",
+      "name": "中州·神都与莲台少林",
+      "short_name": "中州神都",
+      "layer": "real_world",
+      "image_file_override": "../assets/v3/terrain/real_world_terrain_v3.jpg",
+      "summary": "大晋皇朝中枢所在。国都神都（皇城、朱衣楼六扇门总衙、苏府、玉林苑、金水河底通九重天碎片）；江北莲台山（古名少华山）坐落佛门大宗少林寺；玉皇山玄天宗镇守光阴刀与凌霄遗迹。",
+      "subtitle": "神都皇城 · 莲台山少林 · 玉皇山玄天宗",
+      "entry_type": "官道/水路",
+      "first_chapter": "第1卷第1章",
+      "zone_polygon": [
+        [
+          0.39,
+          0.39
+        ],
+        [
+          0.64,
+          0.39
+        ],
+        [
+          0.62,
+          0.59
+        ],
+        [
+          0.39,
+          0.59
+        ]
+      ],
+      "meta": {
+        "factions": [
+          "神都赵氏",
+          "少林寺",
+          "玄天宗",
+          "平津崔氏",
+          "六扇门"
+        ],
+        "lore": "原著少林真山名为莲台山（古名少华山），无“少室山”。"
+      },
+      "plane": "real",
+      "mentions": 1401,
+      "volumes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "key_figures": [
+        "孟奇",
+        "江芷微",
+        "苏孟",
+        "顾小桑",
+        "齐正言",
+        "阿难",
+        "六道轮回之主",
+        "真定",
+        "苏无名",
+        "阿弥陀佛",
+        "天帝",
+        "阮玉书"
+      ],
+      "chapter_events": [
+        {
+          "volume": 1,
+          "chapter": "第三十七章 义薄云天属小孟",
+          "hits": 16
+        },
+        {
+          "volume": 3,
+          "chapter": "第一百一十三章 神都苏氏",
+          "hits": 22
+        },
+        {
+          "volume": 3,
+          "chapter": "第三百五十一章 满堂花醉三千客",
+          "hits": 19
+        },
+        {
+          "volume": 4,
+          "chapter": "第五十七章 早一步",
+          "hits": 20
+        },
+        {
+          "volume": 4,
+          "chapter": "第五十六章 蛛丝马迹串成线",
+          "hits": 17
+        },
+        {
+          "volume": 7,
+          "chapter": "第三十六章 故国不堪回首",
+          "hits": 15
+        }
+      ]
+    },
+    {
+      "id": "zone_jiangdong",
+      "name": "江东·江州与蓬州",
+      "short_name": "江东水乡",
+      "layer": "real_world",
+      "image_file_override": "../assets/v3/terrain/real_world_terrain_v3.jpg",
+      "summary": "原著明确定义江东即江州与蓬州合称（又称江左）。江州含广陵（江东王氏祖宅）、茂陵、大兴、合川（大江帮总坛）、郢城、岁鬼山、临海、龙台古墓界；蓬州含琅琊（余湖阮氏）与静波城。",
+      "subtitle": "广陵 · 茂陵 · 合川 · 琅琊 · 龙台",
+      "entry_type": "水路/海港",
+      "first_chapter": "第1卷第8章",
+      "zone_polygon": [
+        [
+          0.62,
+          0.39
+        ],
+        [
+          0.81,
+          0.39
+        ],
+        [
+          0.82,
+          0.67
+        ],
+        [
+          0.6,
+          0.67
+        ]
+      ],
+      "meta": {
+        "factions": [
+          "江东王氏",
+          "琅琊阮氏",
+          "大江帮",
+          "东海剑庄（临海）",
+          "海潮门"
+        ],
+        "lore": "第3卷第124章详述江州与蓬州格局。"
+      },
+      "plane": "real",
+      "mentions": 727,
+      "volumes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "key_figures": [
+        "江东王氏",
+        "孟奇",
+        "苏孟",
+        "王思远",
+        "江芷微",
+        "阮玉书",
+        "齐正言",
+        "顾小桑",
+        "六道轮回之主",
+        "阿难",
+        "何九",
+        "陆大先生"
+      ],
+      "chapter_events": [
+        {
+          "volume": 3,
+          "chapter": "第一百三十三章 分头行动",
+          "hits": 11
+        },
+        {
+          "volume": 3,
+          "chapter": "第一百三十九章 真武疑冢",
+          "hits": 12
+        },
+        {
+          "volume": 3,
+          "chapter": "第一百二十四章 江东",
+          "hits": 28
+        },
+        {
+          "volume": 3,
+          "chapter": "第一百五十一章 狼王下落的线索",
+          "hits": 18
+        },
+        {
+          "volume": 4,
+          "chapter": "第七十七章 说书人",
+          "hits": 14
+        },
+        {
+          "volume": 4,
+          "chapter": "第四百章 话不说尽",
+          "hits": 18
+        }
+      ]
+    },
+    {
+      "id": "zone_huanzhou_longxi",
+      "name": "华洲与桓州·双剑与真武",
+      "short_name": "华桓二州",
+      "layer": "real_world",
+      "image_file_override": "../assets/v3/terrain/real_world_terrain_v3.jpg",
+      "summary": "按原著正文彻底校正：华洲（非环州）北有洗剑阁、南有真武派（宣武城/铜龙镇），阳夏扼四州之冲；桓州山多水恶，州府兼周郡郡城为邺都，辖邑城与四秀山（浣花剑派），与陇南接三山四水（秦山城/增贤门）。",
+      "subtitle": "洗剑阁 · 真武山 · 邺都 · 邑城 · 四秀山",
+      "entry_type": "山径/水路",
+      "first_chapter": "第1卷第6章",
+      "zone_polygon": [
+        [
+          0.31,
+          0.59
+        ],
+        [
+          0.6,
+          0.59
+        ],
+        [
+          0.58,
+          0.77
+        ],
+        [
+          0.3,
+          0.77
+        ]
+      ],
+      "meta": {
+        "factions": [
+          "洗剑阁",
+          "真武派",
+          "浣花剑派",
+          "周郡王氏",
+          "增贤门"
+        ],
+        "lore": "第2卷第64章明确洗剑阁在华洲北、真武派在华洲南。"
+      },
+      "plane": "real",
+      "mentions": 469,
+      "volumes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "key_figures": [
+        "周郡",
+        "孟奇",
+        "齐正言",
+        "王载",
+        "苏孟",
+        "顾小桑",
+        "江芷微",
+        "阿难",
+        "六道轮回之主",
+        "阮玉书",
+        "张远山",
+        "真定"
+      ],
+      "chapter_events": [
+        {
+          "volume": 3,
+          "chapter": "第一百七十七章 过明路",
+          "hits": 16
+        },
+        {
+          "volume": 3,
+          "chapter": "第七十八章 焕然一新的孟奇",
+          "hits": 14
+        },
+        {
+          "volume": 3,
+          "chapter": "第五十一章 以彼之道",
+          "hits": 19
+        },
+        {
+          "volume": 3,
+          "chapter": "第五十三章 唐明月",
+          "hits": 15
+        },
+        {
+          "volume": 3,
+          "chapter": "第六十二章 匕现",
+          "hits": 15
+        },
+        {
+          "volume": 3,
+          "chapter": "第六十八章 事了",
+          "hits": 16
+        }
+      ]
+    },
+    {
+      "id": "zone_hanhai",
+      "name": "西域·死亡瀚海与绿洲诸国",
+      "short_name": "死亡瀚海",
+      "layer": "real_world",
+      "image_file_override": "../assets/v3/terrain/real_world_terrain_v3.jpg",
+      "summary": "出玉门关即入纵横万里的西域大漠。东缘堪离城、流沙集，深入经第一绿洲、车裂峡、播密（无忧谷）至车犁、关越、勃达、白山、鱼海（小江东）、贪汗（天海源）与邪岭（库尔扎山）；北有金裟绿洲顾家堡，西有哈勒、葬神沙漠、葬神山（金刚寺）与修罗寺。",
+      "subtitle": "流沙集 · 播密 · 鱼海 · 贪汗 · 金刚寺",
+      "entry_type": "大漠商道",
+      "first_chapter": "第2卷第1章",
+      "zone_polygon": [
+        [
+          0.04,
+          0.36
+        ],
+        [
+          0.31,
+          0.36
+        ],
+        [
+          0.31,
+          0.67
+        ],
+        [
+          0.04,
+          0.67
+        ]
+      ],
+      "meta": {
+        "factions": [
+          "金刚寺",
+          "修罗寺",
+          "欢喜庙",
+          "顾家堡",
+          "瀚海马匪"
+        ],
+        "lore": "原著无“流沙河”，西行东缘为流沙集。"
+      },
+      "plane": "real",
+      "mentions": 656,
+      "volumes": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8
+      ],
+      "key_figures": [
+        "孟奇",
+        "江芷微",
+        "真慧",
+        "玄悲",
+        "顾长青",
+        "灵宝天尊",
+        "真定",
+        "陆大先生",
+        "阿难",
+        "苏孟",
+        "天帝",
+        "阿弥陀佛"
+      ],
+      "chapter_events": [
+        {
+          "volume": 2,
+          "chapter": "第四十一章 年少豪气",
+          "hits": 27
+        },
+        {
+          "volume": 2,
+          "chapter": "第四十八章 元孟支的打算",
+          "hits": 29
+        },
+        {
+          "volume": 4,
+          "chapter": "第七章 看门人",
+          "hits": 19
+        },
+        {
+          "volume": 4,
+          "chapter": "第三十五章 纷乱鱼海",
+          "hits": 16
+        },
+        {
+          "volume": 4,
+          "chapter": "第六章 瀚海险地",
+          "hits": 18
+        },
+        {
+          "volume": 4,
+          "chapter": "第四十章 刁难还是觊觎",
+          "hits": 23
+        }
+      ]
+    },
+    {
+      "id": "zone_kunlun_snow",
+      "name": "昆仑玉虚与大雪山",
+      "short_name": "昆仑雪山",
+      "layer": "real_world",
+      "image_file_override": "../assets/v3/terrain/real_world_terrain_v3.jpg",
+      "summary": "西域北缘大雪山自无尽渊海延绵至玉门关，深处雪山派镇守九座太古仙尊古墓；昆仑山巅为上古元始天尊道场玉虚宫（含三十六古井与玉清殿），山脚城池设巍山派。",
+      "subtitle": "大雪山 · 九古墓 · 昆仑玉虚宫 · 巍山派",
+      "entry_type": "雪山天阶",
+      "first_chapter": "第1卷/第7卷",
+      "zone_polygon": [
+        [
+          0.03,
+          0.05
+        ],
+        [
+          0.28,
+          0.05
+        ],
+        [
+          0.24,
+          0.36
+        ],
+        [
+          0.03,
+          0.36
+        ]
+      ],
+      "meta": {
+        "factions": [
+          "昆仑玉虚宫",
+          "雪山派",
+          "巍山派"
+        ],
+        "lore": "第7卷孟奇重立玉虚宫，第8卷成为末日之舟起点。"
+      },
+      "plane": "real",
+      "mentions": 1135,
+      "volumes": [
+        2,
+        3,
+        4,
+        6,
+        7,
+        8
+      ],
+      "key_figures": [
+        "元始天尊",
+        "孟奇",
+        "苏孟",
+        "魔佛",
+        "顾小桑",
+        "天帝",
+        "青帝",
+        "高览",
+        "韩广",
+        "无生老母",
+        "阿弥陀佛",
+        "灵宝天尊"
+      ],
+      "chapter_events": [
+        {
+          "volume": 4,
+          "chapter": "第一百章 诛不义",
+          "hits": 38
+        },
+        {
+          "volume": 4,
+          "chapter": "第二百五十五章 失望与希望",
+          "hits": 21
+        },
+        {
+          "volume": 4,
+          "chapter": "第二百五十四章 玉虚宫前",
+          "hits": 16
+        },
+        {
+          "volume": 6,
+          "chapter": "第一百五十八章 三十六口古井",
+          "hits": 16
+        },
+        {
+          "volume": 7,
+          "chapter": "第一百章 六种感觉",
+          "hits": 32
+        },
+        {
+          "volume": 7,
+          "chapter": "第十四章 敌人由来",
+          "hits": 22
+        }
+      ]
+    },
+    {
+      "id": "zone_lingshan",
+      "name": "西极·灵山荒漠与无尽渊海",
+      "short_name": "西极渊海",
+      "layer": "real_world",
+      "image_file_override": "../assets/v3/terrain/real_world_terrain_v3.jpg",
+      "summary": "西域最西极之地，葬神沙漠与西极荒漠尽头直抵无尽渊海；修罗寺扼渊海东南，更西传有上古佛门灵山坠落遗迹感应之地（须与死亡任务中的大雷音寺灵山净土小世界区分）。",
+      "subtitle": "西极荒漠 · 无尽渊海 · 灵山遗迹感应",
+      "entry_type": "绝境/界门",
+      "first_chapter": "第2卷第1章",
+      "zone_polygon": [
+        [
+          0.03,
+          0.67
+        ],
+        [
+          0.24,
+          0.67
+        ],
+        [
+          0.24,
+          0.96
+        ],
+        [
+          0.03,
+          0.96
+        ]
+      ],
+      "meta": {
+        "factions": [
+          "修罗寺",
+          "西域诸国"
+        ],
+        "lore": "与第3/5卷死亡任务之灵山净土分列互参。"
+      },
+      "plane": "real",
+      "mentions": 72,
+      "volumes": [
+        2,
+        4,
+        6,
+        7
+      ],
+      "key_figures": [
+        "孟奇",
+        "高览",
+        "苏无名",
+        "魔主",
+        "阿弥陀佛",
+        "齐正言",
+        "苏孟",
+        "陆大先生",
+        "顾小桑",
+        "韩广",
+        "江芷微",
+        "无生老母"
+      ],
+      "chapter_events": [
+        {
+          "volume": 2,
+          "chapter": "第一章 瀚海边缘",
+          "hits": 4
+        },
+        {
+          "volume": 2,
+          "chapter": "第十六章 简单粗暴",
+          "hits": 3
+        },
+        {
+          "volume": 4,
+          "chapter": "第三百七十三章 邪魔八道",
+          "hits": 3
+        },
+        {
+          "volume": 6,
+          "chapter": "第一百七十五章 元始天魔再现",
+          "hits": 8
+        },
+        {
+          "volume": 6,
+          "chapter": "第一百七十六章 紫红之眼",
+          "hits": 11
+        },
+        {
+          "volume": 6,
+          "chapter": "第一百七十四章 无尽渊海",
+          "hits": 9
+        }
+      ]
+    },
+    {
+      "id": "zone_south_wildlands",
+      "name": "南荒·十万大山与南州",
+      "short_name": "南荒南州",
+      "layer": "real_world",
+      "image_file_override": "../assets/v3/terrain/real_world_terrain_v3.jpg",
+      "summary": "大晋以南苍莽蛮荒，多瘴气毒蛊与上古部族。北缘南州扼边（宁武、九罗、庐阳）；深入有元央部族、长蛇山永生谷（昊天镜残魄梦幻宫殿）、荒荡山、血衣教及兰柯寺显化秘径。",
+      "subtitle": "南州 · 长蛇山永生谷 · 荒荡山 · 血衣教",
+      "entry_type": "蛮荒山径",
+      "first_chapter": "第1卷第3章",
+      "zone_polygon": [
+        [
+          0.24,
+          0.77
+        ],
+        [
+          0.65,
+          0.77
+        ],
+        [
+          0.65,
+          0.97
+        ],
+        [
+          0.24,
+          0.97
+        ]
+      ],
+      "meta": {
+        "factions": [
+          "血衣教",
+          "元央部族",
+          "南州世家"
+        ],
+        "lore": "第4卷下孟奇探永生谷遇血海罗刹并遁入兰柯寺。"
+      },
+      "plane": "real",
+      "mentions": 26,
+      "volumes": [
+        3,
+        4,
+        6,
+        7,
+        8
+      ],
+      "key_figures": [
+        "宁武",
+        "孟奇",
+        "苏孟",
+        "弥勒",
+        "顾小桑",
+        "赵恒",
+        "江芷微",
+        "江东王氏",
+        "高览",
+        "苏无名",
+        "妖圣",
+        "牛魔王"
+      ],
+      "chapter_events": [
+        {
+          "volume": 3,
+          "chapter": "第三百三十七章 混战",
+          "hits": 1
+        },
+        {
+          "volume": 3,
+          "chapter": "第三百四十一章 崔清羽",
+          "hits": 2
+        },
+        {
+          "volume": 3,
+          "chapter": "第三百四十章 “放弃前嫌”",
+          "hits": 2
+        },
+        {
+          "volume": 7,
+          "chapter": "第一百二十三章 有的事永远不会有结局",
+          "hits": 2
+        },
+        {
+          "volume": 7,
+          "chapter": "第二十一章 各有后手",
+          "hits": 2
+        },
+        {
+          "volume": 7,
+          "chapter": "第十九章 这样也行",
+          "hits": 2
+        }
+      ]
+    },
+    {
+      "id": "zone_east_sea",
+      "name": "东海·诸岛与海眼妖殿",
+      "short_name": "东海诸岛",
+      "layer": "real_world",
+      "image_file_override": "../assets/v3/terrain/real_world_terrain_v3.jpg",
+      "summary": "大晋江东以东无垠大海。近海望潮石；外海有潜离岛、离华岛（素女仙界入口）、三仙岛、东海剑庄（何家）、铁衣楼总楼；后期大周再立长门岛（凝碧峰），并含三霄岛、炎陵岛、东桑大岛、金鳌岛旧址与海眼妖皇殿；极南直通九幽归墟口。",
+      "subtitle": "望潮石 · 离华岛 · 长门岛 · 海眼 · 三霄岛",
+      "entry_type": "海路/界门",
+      "first_chapter": "第3卷第111章",
+      "zone_polygon": [
+        [
+          0.81,
+          0.21
+        ],
+        [
+          0.99,
+          0.21
+        ],
+        [
+          0.99,
+          0.96
+        ],
+        [
+          0.76,
+          0.96
+        ]
+      ],
+      "meta": {
+        "factions": [
+          "东海剑庄",
+          "铁衣楼总楼",
+          "大周长门岛",
+          "妖皇殿"
+        ],
+        "lore": "第7-8卷东海成为对抗三霄诛仙阵与九幽极南口主战场。"
+      },
+      "plane": "real",
+      "mentions": 7,
+      "volumes": [
+        4,
+        6,
+        8
+      ],
+      "key_figures": [
+        "三霄",
+        "孟奇",
+        "苏孟",
+        "阿弥陀佛",
+        "顾小桑",
+        "魔佛",
+        "道德天尊",
+        "元始天尊",
+        "真定",
+        "江芷微",
+        "阿难",
+        "东皇太一"
+      ],
+      "chapter_events": [
+        {
+          "volume": 4,
+          "chapter": "第三百六十二章 中隐隐于市",
+          "hits": 1
+        },
+        {
+          "volume": 4,
+          "chapter": "第二十六章 上古练气士",
+          "hits": 1
+        },
+        {
+          "volume": 6,
+          "chapter": "第二百二十八章 故事里的事",
+          "hits": 1
+        },
+        {
+          "volume": 8,
+          "chapter": "第一章 相见欢",
+          "hits": 1
+        },
+        {
+          "volume": 8,
+          "chapter": "第二十六章 睚眦必报",
+          "hits": 1
+        },
+        {
+          "volume": 8,
+          "chapter": "第四十八章 天地崩",
+          "hits": 1
+        }
+      ]
+    },
+    {
+      "id": "heaven_nine_layers",
+      "name": "九重天·天庭残骸与建木",
+      "short_name": "九重天",
+      "layer": "upper_realm",
+      "image_file_override": "../assets/v4/planes/plane_heaven.jpg",
+      "summary": "上古天庭崩落后的九重天残骸，神都金水河底可潜入。含南天门残骸、蟠桃园（索命园）、天罚门（剐龙台/斩妖台）、三生殿（过去/今生/来世）、仙界天牢与最上层建木；三十三天外另存兜率宫与紫霄宫。",
+      "subtitle": "南天门 · 蟠桃园 · 三生殿 · 天牢 · 建木",
+      "entry_type": "界门/秘径",
+      "first_chapter": "第4卷第185章",
+      "zone_polygon": null,
+      "meta": {
+        "factions": [
+          "上古天庭遗脉",
+          "神话",
+          "兜率宫"
+        ],
+        "lore": "第4卷第185-201章及第7卷第127-145章核心舞台。"
+      },
+      "box": [
+        2160,
+        130,
+        1824,
+        560
+      ],
+      "plane": "heaven",
+      "mentions": 954,
+      "volumes": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "key_figures": [
+        "孟奇",
+        "天帝",
+        "顾小桑",
+        "苏孟",
+        "元始天尊",
+        "韩广",
+        "魔佛",
+        "阿难",
+        "高览",
+        "青帝",
+        "江芷微",
+        "霸王"
+      ],
+      "chapter_events": [
+        {
+          "volume": 4,
+          "chapter": "第一百五十章 上古秘闻",
+          "hits": 19
+        },
+        {
+          "volume": 4,
+          "chapter": "第一百六十六章 南天门",
+          "hits": 14
+        },
+        {
+          "volume": 4,
+          "chapter": "第二百章 来自万古前的攻击",
+          "hits": 14
+        },
+        {
+          "volume": 6,
+          "chapter": "第一百九十三章 古今多少事",
+          "hits": 17
+        },
+        {
+          "volume": 6,
+          "chapter": "第九十三章 玉皇山访客",
+          "hits": 15
+        },
+        {
+          "volume": 7,
+          "chapter": "第一百四十三章 麻烦得好",
+          "hits": 14
+        }
+      ]
+    },
+    {
+      "id": "underworld_jiuyou",
+      "name": "九幽魔域·黄泉与阴世地府",
+      "short_name": "九幽地府",
+      "layer": "lower_realm",
+      "image_file_override": "../assets/v4/planes/plane_underworld.jpg",
+      "summary": "诸天万界之下的毁灭魔域与阴曹冥府。含九幽黄泉、罗酆山黑狱、赤色山脉（齐正言与赵恒驻地）、他化自在天、生死原点（真武枯坐处）、冥海遗迹，以及阴世地藏净土与酆都鬼城。",
+      "subtitle": "黄泉 · 罗酆黑狱 · 赤色山脉 · 生死原点",
+      "entry_type": "界门/裂隙",
+      "first_chapter": "第4卷第302章",
+      "zone_polygon": null,
+      "meta": {
+        "factions": [
+          "九幽魔界",
+          "地藏净土",
+          "酆都鬼城",
+          "魔君"
+        ],
+        "lore": "第7-8卷及番外九详细展现九幽九层与新纪元阴世地府。"
+      },
+      "box": [
+        2160,
+        3830,
+        1824,
+        560
+      ],
+      "plane": "underworld",
+      "mentions": 705,
+      "volumes": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "key_figures": [
+        "齐正言",
+        "赵恒",
+        "孟奇",
+        "元始天尊",
+        "苏孟",
+        "青帝",
+        "顾小桑",
+        "魔佛",
+        "真武大帝",
+        "阿难",
+        "天帝",
+        "酆都大帝"
+      ],
+      "chapter_events": [
+        {
+          "volume": 4,
+          "chapter": "第三百七十二章 “归来”",
+          "hits": 19
+        },
+        {
+          "volume": 7,
+          "chapter": "第七十一章 彼岸之秘",
+          "hits": 25
+        },
+        {
+          "volume": 7,
+          "chapter": "第七十二章 兴高采烈跳陷阱",
+          "hits": 22
+        },
+        {
+          "volume": 7,
+          "chapter": "第九十六章 世间安得双全法",
+          "hits": 24
+        },
+        {
+          "volume": 7,
+          "chapter": "第五章 驾临地府",
+          "hits": 22
+        },
+        {
+          "volume": 7,
+          "chapter": "第六十八章 古老石庙",
+          "hits": 21
+        }
+      ]
+    },
+    {
+      "id": "multiverse_samsara",
+      "name": "六道轮回空间",
+      "short_name": "轮回空间",
+      "layer": "multiverse",
+      "image_file_override": "multiverse_samsara.jpg",
+      "summary": "连接诸天万界任务的白玉广场与中央光柱，内设兑换体系、跨界传送与善功榜，实由魔佛阿难、陆压、魔君、七杀道人等大能联手构建。",
+      "subtitle": "白玉广场 · 中央光柱 · 诸界传送门",
+      "entry_type": "轮回传送",
+      "first_chapter": "第1卷第8章",
+      "zone_polygon": null,
+      "meta": {},
+      "box": [
+        2802,
+        1419,
+        540,
+        480
+      ],
+      "plane": "cosmos",
+      "cosmos_uv": [
+        0.5,
+        0.48
+      ],
+      "mentions": 5,
+      "volumes": [
+        7
+      ],
+      "key_figures": [
+        "魔佛",
+        "阿难",
+        "陆压",
+        "元始天尊",
+        "天帝",
+        "韩广",
+        "六道轮回之主",
+        "酆都大帝"
+      ],
+      "chapter_events": [
+        {
+          "volume": 7,
+          "chapter": "第四十三章 大周防卫手册",
+          "hits": 5
+        }
+      ]
+    },
+    {
+      "id": "multiverse_earth",
+      "name": "地球现代·道尊渡世宝筏",
+      "short_name": "现代地球",
+      "layer": "multiverse",
+      "image_file_override": "multiverse_earth.jpg",
+      "summary": "孟奇穿越前所在现代世界，第8卷揭晓实为上古道尊留下的“渡世宝筏”，其三十三天外高悬紫霄宫。",
+      "subtitle": "现代都市 · 道尊宝筏 · 紫霄宫",
+      "entry_type": "因果/穿越",
+      "first_chapter": "第1卷第1章",
+      "zone_polygon": null,
+      "meta": {},
+      "box": [
+        2126,
+        555,
+        540,
+        480
+      ],
+      "plane": "cosmos",
+      "cosmos_uv": [
+        0.39,
+        0.23
+      ],
+      "mentions": 3,
+      "volumes": [
+        4,
+        8
+      ],
+      "key_figures": [
+        "孟奇",
+        "无生老母",
+        "顾小桑",
+        "杨戬",
+        "天帝",
+        "阿难",
+        "魔佛",
+        "青帝",
+        "阿弥陀佛",
+        "六道轮回之主",
+        "韩广",
+        "苏孟"
+      ],
+      "chapter_events": [
+        {
+          "volume": 4,
+          "chapter": "第二百章 来自万古前的攻击",
+          "hits": 1
+        },
+        {
+          "volume": 8,
+          "chapter": "第二十九章 平静背后的暗流",
+          "hits": 1
+        },
+        {
+          "volume": 8,
+          "chapter": "第二十六章 睚眦必报",
+          "hits": 1
+        }
+      ]
+    },
+    {
+      "id": "multiverse_dungeons",
+      "name": "诸天任务小世界总枢",
+      "short_name": "任务总枢",
+      "layer": "multiverse",
+      "image_file_override": "multiverse_dungeons.jpg",
+      "summary": "汇总六道轮回已建模的全部16个重点小世界与秘境，并索引风云、笑傲、天龙、三国等仅作世界观提及的碎片世界。",
+      "subtitle": "16个精建模小世界 · 诸天碎片索引",
+      "entry_type": "界门索引",
+      "first_chapter": "第1卷第9章",
+      "zone_polygon": null,
+      "meta": {},
+      "box": [
+        3478,
+        555,
+        540,
+        480
+      ],
+      "plane": "cosmos",
+      "cosmos_uv": [
+        0.61,
+        0.23
+      ],
+      "mentions": 0,
+      "volumes": [],
+      "key_figures": [
+        "孟奇",
+        "江芷微",
+        "齐正言",
+        "阮玉书",
+        "赵恒"
+      ],
+      "chapter_events": []
+    },
+    {
+      "id": "multiverse_worlds",
+      "name": "彼岸道场与妖族星域",
+      "short_name": "彼岸星域",
+      "layer": "multiverse",
+      "image_file_override": "multiverse_worlds.jpg",
+      "summary": "汇集西方极乐世界（八宝功德池）、东方琉璃净土、菩提灵台方寸山、扶桑古树界域、妖族星域（九头大圣遗府）、大赤天兜率宫等至高道场。",
+      "subtitle": "极乐世界 · 扶桑古树 · 妖族星域 · 兜率宫",
+      "entry_type": "彼岸道场",
+      "first_chapter": "第7卷/第8卷",
+      "zone_polygon": null,
+      "meta": {},
+      "box": [
+        4830,
+        1488,
+        540,
+        480
+      ],
+      "plane": "cosmos",
+      "cosmos_uv": [
+        0.83,
+        0.5
+      ],
+      "mentions": 19,
+      "volumes": [
+        7,
+        8
+      ],
+      "key_figures": [
+        "何暮",
+        "孟奇",
+        "苏孟",
+        "元始天尊",
+        "大青根",
+        "天帝",
+        "道德天尊",
+        "魔佛",
+        "阿弥陀佛",
+        "菩提古佛",
+        "齐天大圣",
+        "青帝"
+      ],
+      "chapter_events": [
+        {
+          "volume": 7,
+          "chapter": "第一百一十一章 谁是李聃",
+          "hits": 2
+        },
+        {
+          "volume": 7,
+          "chapter": "第一百一十三章 九头大圣",
+          "hits": 1
+        },
+        {
+          "volume": 7,
+          "chapter": "第一百一十二章 天之骄子们",
+          "hits": 3
+        },
+        {
+          "volume": 7,
+          "chapter": "第一百一十六章 错综复杂",
+          "hits": 1
+        },
+        {
+          "volume": 8,
+          "chapter": "第十七章 余波袅袅",
+          "hits": 2
+        },
+        {
+          "volume": 8,
+          "chapter": "第十八章 “包办”婚姻",
+          "hits": 5
+        }
+      ]
+    },
+    {
+      "id": "sw_yinhuangbao",
+      "name": "隐皇堡世界",
+      "short_name": "隐皇堡",
+      "layer": "small_world",
+      "image_file_override": "sw_yinhuangbao.jpg",
+      "summary": "首次团队轮回任务世界。地下洞穴暗藏机关毒雾，分东西石室救人与中央仿皇宫大殿决战隐皇堡堡主。",
+      "subtitle": "首次团队任务 · 地下甬道 → 中央皇宫",
+      "entry_type": "轮回任务",
+      "first_chapter": "第1卷第9章",
+      "zone_polygon": null,
+      "meta": {},
+      "box": [
+        467,
+        520,
+        540,
+        480
+      ],
+      "plane": "cosmos",
+      "cosmos_uv": [
+        0.12,
+        0.22
+      ],
+      "mentions": 43,
+      "volumes": [
+        1,
+        2
+      ],
+      "key_figures": [
+        "隐皇",
+        "孟奇",
+        "江芷微",
+        "张远山",
+        "六道轮回之主",
+        "戚夏",
+        "齐正言",
+        "清景",
+        "玄心",
+        "言无疆",
+        "真定",
+        "天帝"
+      ],
+      "chapter_events": [
+        {
+          "volume": 1,
+          "chapter": "第九章 隐皇堡",
+          "hits": 6
+        },
+        {
+          "volume": 1,
+          "chapter": "第十一章 刀",
+          "hits": 2
+        },
+        {
+          "volume": 1,
+          "chapter": "第十三章 援手",
+          "hits": 5
+        },
+        {
+          "volume": 1,
+          "chapter": "第十五章 堡主",
+          "hits": 15
+        },
+        {
+          "volume": 1,
+          "chapter": "第十六章 孟奇的“理想”",
+          "hits": 5
+        },
+        {
+          "volume": 1,
+          "chapter": "第十章 第一个",
+          "hits": 4
+        }
+      ]
+    },
+    {
+      "id": "sw_shaohuashan",
+      "name": "少华山少林世界",
+      "short_name": "少华山",
+      "layer": "small_world",
+      "image_file_override": "sw_shaohuashan.jpg",
+      "summary": "第二次团队轮回任务世界（北蛮朵儿察攻打少华山少林）。含官道茶铺、关河镇口、山脚客栈、大雄宝殿、后山赤色巨石密道与七层琉璃舍利塔。",
+      "subtitle": "第二次任务 · 关河镇 → 密道 → 舍利塔",
+      "entry_type": "轮回任务",
+      "first_chapter": "第1卷第28章",
+      "zone_polygon": null,
+      "meta": {},
+      "box": [
+        283,
+        1315,
+        540,
+        480
+      ],
+      "plane": "cosmos",
+      "cosmos_uv": [
+        0.09,
+        0.45
+      ],
+      "mentions": 14,
+      "volumes": [
+        1,
+        4
+      ],
+      "key_figures": [
+        "孟奇",
+        "江芷微",
+        "阿弥陀佛",
+        "阿难",
+        "妖圣",
+        "魔佛",
+        "真定",
+        "齐正言",
+        "韩广",
+        "空闻",
+        "张远山",
+        "顾小桑"
+      ],
+      "chapter_events": [
+        {
+          "volume": 1,
+          "chapter": "第三十七章 义薄云天属小孟",
+          "hits": 1
+        },
+        {
+          "volume": 1,
+          "chapter": "第三十二章 重逢",
+          "hits": 1
+        },
+        {
+          "volume": 1,
+          "chapter": "第三十章 “化缘”",
+          "hits": 1
+        },
+        {
+          "volume": 4,
+          "chapter": "第三十章 上古之闻",
+          "hits": 5
+        },
+        {
+          "volume": 4,
+          "chapter": "第五十七章 早一步",
+          "hits": 2
+        },
+        {
+          "volume": 4,
+          "chapter": "第四十九章 情义善仁，莫入此门",
+          "hits": 2
+        }
+      ]
+    },
+    {
+      "id": "sw_shier_xiangshen",
+      "name": "天定城·十二相神世界",
+      "short_name": "天定城",
+      "layer": "small_world",
+      "image_file_override": "sw_shier_xiangshen.jpg",
+      "summary": "第三次单人任务世界（后以轮回符重返）。横跨大江楼船、天定城（城主府/秋蝉堂/大悲寺/地牢冰窖），东行水路达宁城与长华寺。",
+      "subtitle": "雪神宫与十二相神 · 宁城长华寺",
+      "entry_type": "轮回任务",
+      "first_chapter": "第1卷第57章",
+      "zone_polygon": null,
+      "meta": {},
+      "box": [
+        590,
+        2110,
+        540,
+        480
+      ],
+      "plane": "cosmos",
+      "cosmos_uv": [
+        0.14,
+        0.68
+      ],
+      "mentions": 62,
+      "volumes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "key_figures": [
+        "孟奇",
+        "真定",
+        "崔栩",
+        "阿弥陀佛",
+        "江芷微",
+        "六道轮回之主",
+        "阿难",
+        "顾小桑",
+        "剑皇",
+        "玄悲",
+        "真慧",
+        "魔佛"
+      ],
+      "chapter_events": [
+        {
+          "volume": 1,
+          "chapter": "第七十二章 围观的力量",
+          "hits": 6
+        },
+        {
+          "volume": 1,
+          "chapter": "第五十九章 报酬",
+          "hits": 5
+        },
+        {
+          "volume": 1,
+          "chapter": "第五十八章 十二相神",
+          "hits": 5
+        },
+        {
+          "volume": 1,
+          "chapter": "第六十九章 江湖纷争",
+          "hits": 7
+        },
+        {
+          "volume": 1,
+          "chapter": "第六十二章 坏名声与金字招牌",
+          "hits": 6
+        },
+        {
+          "volume": 2,
+          "chapter": "第三十一章 雪神掌",
+          "hits": 5
+        }
+      ]
+    },
+    {
+      "id": "sw_shenghuoshan",
+      "name": "圣火山·魔坟世界",
+      "short_name": "魔坟世界",
+      "layer": "small_world",
+      "image_file_override": "sw_shenghuoshan.jpg",
+      "summary": "正邪阵营对抗任务世界。由风云庄出发经大漠边缘破庙与魔主神庙遗迹，踏入自成一界的魔坟（黑沙血月荒漠→黑峰→重叠石门→金色宫殿）与圣火山外围。",
+      "subtitle": "风云庄 → 魔主神庙 → 魔坟核心",
+      "entry_type": "阵营任务",
+      "first_chapter": "第2卷第11章",
+      "zone_polygon": null,
+      "meta": {},
+      "box": [
+        1205,
+        2628,
+        540,
+        480
+      ],
+      "plane": "cosmos",
+      "cosmos_uv": [
+        0.24,
+        0.83
+      ],
+      "mentions": 102,
+      "volumes": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "key_figures": [
+        "魔主",
+        "孟奇",
+        "江芷微",
+        "顾小桑",
+        "齐正言",
+        "张远山",
+        "六道轮回之主",
+        "符真真",
+        "阿难",
+        "真定",
+        "阿弥陀佛",
+        "无生老母"
+      ],
+      "chapter_events": [
+        {
+          "volume": 2,
+          "chapter": "第二十三章 有缘之人",
+          "hits": 21
+        },
+        {
+          "volume": 2,
+          "chapter": "第二十二章 魔主之像",
+          "hits": 4
+        },
+        {
+          "volume": 2,
+          "chapter": "第二十八章 评价",
+          "hits": 13
+        },
+        {
+          "volume": 2,
+          "chapter": "第二十四章 顾小桑的目的",
+          "hits": 16
+        },
+        {
+          "volume": 2,
+          "chapter": "第十四章 通幽",
+          "hits": 6
+        },
+        {
+          "volume": 3,
+          "chapter": "第九章 压制",
+          "hits": 6
+        }
+      ]
+    },
+    {
+      "id": "sw_jianhuang",
+      "name": "大安朝·剑皇魔后世界",
+      "short_name": "大安朝",
+      "layer": "small_world",
+      "image_file_override": "sw_jianhuang.jpg",
+      "summary": "协作任务世界（护送前元帅陆观入京）。含越西、江南官道、山神庙、裴水渡口、大安京师王侯坊及皇城勤政殿、太极殿、紫极阁。",
+      "subtitle": "越西 → 裴水 → 大安京师紫极阁",
+      "entry_type": "协作任务",
+      "first_chapter": "第3卷第16章",
+      "zone_polygon": null,
+      "meta": {},
+      "box": [
+        1205,
+        762,
+        540,
+        480
+      ],
+      "plane": "cosmos",
+      "cosmos_uv": [
+        0.24,
+        0.29
+      ],
+      "mentions": 6,
+      "volumes": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "key_figures": [
+        "剑皇",
+        "孟奇",
+        "霸王",
+        "陆大先生",
+        "顾小桑",
+        "苏孟",
+        "阿难",
+        "阮玉书",
+        "空闻",
+        "苏无名",
+        "王思远",
+        "道德天尊"
+      ],
+      "chapter_events": [
+        {
+          "volume": 3,
+          "chapter": "第三百四十二章 琼华宴",
+          "hits": 1
+        },
+        {
+          "volume": 4,
+          "chapter": "第一百三十一章 抵天之树",
+          "hits": 1
+        },
+        {
+          "volume": 4,
+          "chapter": "第四百章 话不说尽",
+          "hits": 1
+        },
+        {
+          "volume": 5,
+          "chapter": "第十四章 阿难已死",
+          "hits": 1
+        },
+        {
+          "volume": 6,
+          "chapter": "第一百一十五章 奇男子",
+          "hits": 1
+        },
+        {
+          "volume": 6,
+          "chapter": "第七十五章 中古时代",
+          "hits": 1
+        }
+      ]
+    },
+    {
+      "id": "sw_xiyou_lingshan",
+      "name": "西游·灵山净土死亡任务",
+      "short_name": "灵山死亡",
+      "layer": "small_world",
+      "image_file_override": "sw_xiyou_lingshan.jpg",
+      "summary": "原著第一次死亡任务（西游八百年后）。绝非虚构流沙河，真实推进为：西牛贺洲残破大雷音寺古寺 → 西南山林突围 → 凌云渡褪凡胎 → 破碎石门与金箍棒 → 半塌大雄宝殿 → 灵山峰顶万佛大阵。",
+      "subtitle": "古寺 → 凌云渡 → 金箍棒 → 大雄宝殿",
+      "entry_type": "死亡任务",
+      "first_chapter": "第3卷第91章",
+      "zone_polygon": null,
+      "meta": {},
+      "box": [
+        1266,
+        1695,
+        540,
+        480
+      ],
+      "plane": "cosmos",
+      "cosmos_uv": [
+        0.25,
+        0.56
+      ],
+      "mentions": 584,
+      "volumes": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "key_figures": [
+        "孟奇",
+        "阿难",
+        "妖圣",
+        "魔佛",
+        "齐天大圣",
+        "江芷微",
+        "元始天尊",
+        "苏孟",
+        "天帝",
+        "阿弥陀佛",
+        "顾小桑",
+        "阮玉书"
+      ],
+      "chapter_events": [
+        {
+          "volume": 3,
+          "chapter": "第一百章 胜人易胜己难",
+          "hits": 70
+        },
+        {
+          "volume": 3,
+          "chapter": "第九十二章 大凶",
+          "hits": 18
+        },
+        {
+          "volume": 5,
+          "chapter": "第十八章 神话再现",
+          "hits": 16
+        },
+        {
+          "volume": 6,
+          "chapter": "第一百四十三章 不死未活",
+          "hits": 30
+        },
+        {
+          "volume": 6,
+          "chapter": "第二百一十四章 青丘的小手段",
+          "hits": 18
+        },
+        {
+          "volume": 6,
+          "chapter": "第二百章 妖族的计划",
+          "hits": 17
+        }
+      ]
+    },
+    {
+      "id": "sw_zhenwu_tomb",
+      "name": "九乡世界·真武疑冢",
+      "short_name": "真武疑冢",
+      "layer": "small_world",
+      "image_file_override": "sw_zhenwu_tomb.jpg",
+      "summary": "真武连环任务第一步（轮回符主动开启）。沿九乡红河谷经生死铁索桥入壁画甬道、双墓室、镇龙台（真武九憾石刻）至九龙铜棺主墓室。",
+      "subtitle": "铁索桥 → 双墓室 → 镇龙台 → 铜棺",
+      "entry_type": "连环任务",
+      "first_chapter": "第3卷第139章",
+      "zone_polygon": null,
+      "meta": {},
+      "box": [
+        2003,
+        2456,
+        540,
+        480
+      ],
+      "plane": "cosmos",
+      "cosmos_uv": [
+        0.37,
+        0.78
+      ],
+      "mentions": 271,
+      "volumes": [
+        1,
+        3,
+        4,
+        6,
+        7,
+        8
+      ],
+      "key_figures": [
+        "孟奇",
+        "真武大帝",
+        "六道轮回之主",
+        "江芷微",
+        "阮玉书",
+        "齐正言",
+        "阿难",
+        "青帝",
+        "魔佛",
+        "顾小桑",
+        "天帝",
+        "元始天尊"
+      ],
+      "chapter_events": [
+        {
+          "volume": 3,
+          "chapter": "第一百四十五章 第二步",
+          "hits": 15
+        },
+        {
+          "volume": 3,
+          "chapter": "第十六章 协作任务",
+          "hits": 9
+        },
+        {
+          "volume": 4,
+          "chapter": "第一百五十二章 歪打正着",
+          "hits": 11
+        },
+        {
+          "volume": 4,
+          "chapter": "第一百五十章 上古秘闻",
+          "hits": 12
+        },
+        {
+          "volume": 7,
+          "chapter": "第七十四章 真武一剑",
+          "hits": 10
+        },
+        {
+          "volume": 7,
+          "chapter": "第九十三章 没有巧合",
+          "hits": 14
+        }
+      ]
+    },
+    {
+      "id": "sw_fengshen_xiyou",
+      "name": "封神世界",
+      "short_name": "封神世界",
+      "layer": "small_world",
+      "image_file_override": "sw_fengshen_xiyou.jpg",
+      "summary": "贯穿全书的顶级大千世界。含周地洛邑守藏室、蔡国、汉国博乐城、陈国上营城、齐国临淄、岐山封神台、封神昆仑玉虚宫与无垠星空（太阴/乌巢）。",
+      "subtitle": "洛邑 → 陈齐列国 → 岐山 → 封神玉虚",
+      "entry_type": "大千世界",
+      "first_chapter": "第4卷第86章",
+      "zone_polygon": null,
+      "meta": {},
+      "box": [
+        2802,
+        2525,
+        540,
+        480
+      ],
+      "plane": "cosmos",
+      "cosmos_uv": [
+        0.5,
+        0.8
+      ],
+      "mentions": 625,
+      "volumes": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "key_figures": [
+        "孟奇",
+        "元始天尊",
+        "天帝",
+        "魔佛",
+        "灵宝天尊",
+        "青帝",
+        "苏孟",
+        "顾小桑",
+        "韩广",
+        "高览",
+        "道德天尊",
+        "阿弥陀佛"
+      ],
+      "chapter_events": [
+        {
+          "volume": 4,
+          "chapter": "第一百章 诛不义",
+          "hits": 12
+        },
+        {
+          "volume": 6,
+          "chapter": "第一百二十一章 再见陆压",
+          "hits": 20
+        },
+        {
+          "volume": 6,
+          "chapter": "第六十四章 殷商再临",
+          "hits": 12
+        },
+        {
+          "volume": 7,
+          "chapter": "第一百章 六种感觉",
+          "hits": 28
+        },
+        {
+          "volume": 8,
+          "chapter": "第二十七章 不信邪",
+          "hits": 21
+        },
+        {
+          "volume": 8,
+          "chapter": "第二十九章 平静背后的暗流",
+          "hits": 22
+        }
+      ]
+    },
+    {
+      "id": "sw_shenmo_nujiang",
+      "name": "神魔世界·怒江两岸",
+      "short_name": "怒江神魔",
+      "layer": "small_world",
+      "image_file_override": "sw_shenmo_nujiang.jpg",
+      "summary": "第二次死亡任务世界（红衣军杜怀伤率十八路义军与朝廷对峙怒江）。含武帝城客栈、南岸义军大营、北岸朝廷邪魔大营、怒江西丘与决战江面。",
+      "subtitle": "武帝城 → 怒江两岸 → 决战江面",
+      "entry_type": "死亡任务",
+      "first_chapter": "第4卷第216章",
+      "zone_polygon": null,
+      "meta": {},
+      "box": [
+        3539,
+        1557,
+        540,
+        480
+      ],
+      "plane": "cosmos",
+      "cosmos_uv": [
+        0.62,
+        0.52
+      ],
+      "mentions": 36,
+      "volumes": [
+        4
+      ],
+      "key_figures": [
+        "杜怀伤",
+        "孟奇",
+        "齐正言",
+        "江芷微",
+        "阮玉书",
+        "赵恒",
+        "六道轮回之主",
+        "陆大先生",
+        "顾小桑",
+        "苏无名",
+        "魔主",
+        "灵宝天尊"
+      ],
+      "chapter_events": [
+        {
+          "volume": 4,
+          "chapter": "第二百一十九章 顽石真人的请托",
+          "hits": 3
+        },
+        {
+          "volume": 4,
+          "chapter": "第二百一十八章 外有敌，内不安",
+          "hits": 3
+        },
+        {
+          "volume": 4,
+          "chapter": "第二百三十一章 磨刀不误砍柴工",
+          "hits": 3
+        },
+        {
+          "volume": 4,
+          "chapter": "第二百三十五章 别离",
+          "hits": 4
+        },
+        {
+          "volume": 4,
+          "chapter": "第二百三十四章 那一剑的风情",
+          "hits": 3
+        },
+        {
+          "volume": 4,
+          "chapter": "第二百二十三章 天下一品",
+          "hits": 6
+        }
+      ]
+    },
+    {
+      "id": "sw_lanruo_heishan",
+      "name": "兰若寺·黑山老妖世界",
+      "short_name": "兰若黑山",
+      "layer": "small_world",
+      "image_file_override": "sw_lanruo_heishan.jpg",
+      "summary": "单人专属任务世界（寻回七杀碑）。内嵌真实古界与现代科技平行界双层结构：苍天宗 → 兰若寺与乱葬岗 → 昭圣山天师府 → 鬼村巨尸血海眼 → 现代苍穹游戏公司/安南监狱。",
+      "subtitle": "兰若寺 → 昭圣山 → 血海眼 → 现代界",
+      "entry_type": "专属任务",
+      "first_chapter": "第4卷第318章",
+      "zone_polygon": null,
+      "meta": {},
+      "box": [
+        2802,
+        659,
+        540,
+        480
+      ],
+      "plane": "cosmos",
+      "cosmos_uv": [
+        0.5,
+        0.26
+      ],
+      "mentions": 246,
+      "volumes": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "key_figures": [
+        "黑山老妖",
+        "孟奇",
+        "燕赤霞",
+        "宁采臣",
+        "姥姥",
+        "聂小倩",
+        "阿弥陀佛",
+        "六道轮回之主",
+        "江芷微",
+        "冲和",
+        "天帝",
+        "赵恒"
+      ],
+      "chapter_events": [
+        {
+          "volume": 4,
+          "chapter": "第三百一十九章 兰若寺",
+          "hits": 12
+        },
+        {
+          "volume": 4,
+          "chapter": "第三百三十一章 姥姥",
+          "hits": 13
+        },
+        {
+          "volume": 4,
+          "chapter": "第三百三十九章 七杀碑",
+          "hits": 17
+        },
+        {
+          "volume": 4,
+          "chapter": "第三百二十一章 主动逼迫",
+          "hits": 13
+        },
+        {
+          "volume": 4,
+          "chapter": "第三百四十一章 回归",
+          "hits": 13
+        },
+        {
+          "volume": 4,
+          "chapter": "第三百四十章 黄天已立",
+          "hits": 21
+        }
+      ]
+    },
+    {
+      "id": "sw_biyougong",
+      "name": "碧游天·仙迹坊与侨夏州",
+      "short_name": "碧游仙迹",
+      "layer": "small_world",
+      "image_file_override": "sw_biyougong.jpg",
+      "summary": "隐秘组织“仙迹”总坛所在（多处真实界秘门联通），含仙迹坊中央玉柱与碧游宫；深处第十入口经仙见愁航道通往海外侨夏州新海城与九重封印山谷。",
+      "subtitle": "仙迹坊 → 碧游宫 → 仙见愁 → 侨夏州",
+      "entry_type": "仙迹枢纽",
+      "first_chapter": "第4卷第3/70章",
+      "zone_polygon": null,
+      "meta": {},
+      "box": [
+        4215,
+        659,
+        540,
+        480
+      ],
+      "plane": "cosmos",
+      "cosmos_uv": [
+        0.73,
+        0.26
+      ],
+      "mentions": 203,
+      "volumes": [
+        3,
+        4,
+        6,
+        7,
+        8
+      ],
+      "key_figures": [
+        "孟奇",
+        "元始天尊",
+        "灵宝天尊",
+        "陆大先生",
+        "苏孟",
+        "六道轮回之主",
+        "冲和",
+        "苏无名",
+        "高览",
+        "江芷微",
+        "天帝",
+        "韩广"
+      ],
+      "chapter_events": [
+        {
+          "volume": 4,
+          "chapter": "第七十一章 扁舟拦路",
+          "hits": 14
+        },
+        {
+          "volume": 4,
+          "chapter": "第三百九十六章 生死原点",
+          "hits": 7
+        },
+        {
+          "volume": 6,
+          "chapter": "第七十三章 一双脚",
+          "hits": 13
+        },
+        {
+          "volume": 6,
+          "chapter": "第七十四章 大能余波",
+          "hits": 10
+        },
+        {
+          "volume": 6,
+          "chapter": "第八十六章 截教",
+          "hits": 12
+        },
+        {
+          "volume": 8,
+          "chapter": "第四十一章 越近道果越难言",
+          "hits": 7
+        }
+      ]
+    },
+    {
+      "id": "sw_xiyou_tianting",
+      "name": "西游·五指山天庭碎片",
+      "short_name": "五指山界",
+      "layer": "small_world",
+      "image_file_override": "sw_xiyou_tianting.jpg",
+      "summary": "六道主线任务世界（五指山侧峰潜入天庭碎片）。依次推进：南天门残骸 → 天河白云长桥 → 天蓬浮岛兵营/水师铜门 → 巨树石阵 → 星空跃迁高老庄藏书阁。",
+      "subtitle": "五指山 → 南天门 → 天河 → 高老庄",
+      "entry_type": "主线任务",
+      "first_chapter": "第4卷第165章",
+      "zone_polygon": null,
+      "meta": {},
+      "box": [
+        2065,
+        1557,
+        540,
+        480
+      ],
+      "plane": "cosmos",
+      "cosmos_uv": [
+        0.38,
+        0.52
+      ],
+      "mentions": 561,
+      "volumes": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "key_figures": [
+        "孟奇",
+        "天帝",
+        "顾小桑",
+        "元始天尊",
+        "苏孟",
+        "韩广",
+        "魔佛",
+        "阿难",
+        "江芷微",
+        "齐正言",
+        "魔主",
+        "青帝"
+      ],
+      "chapter_events": [
+        {
+          "volume": 4,
+          "chapter": "第一百七十章 天河？银河？",
+          "hits": 9
+        },
+        {
+          "volume": 4,
+          "chapter": "第一百五十章 上古秘闻",
+          "hits": 16
+        },
+        {
+          "volume": 4,
+          "chapter": "第一百六十七章 老祖宗",
+          "hits": 13
+        },
+        {
+          "volume": 4,
+          "chapter": "第一百六十六章 南天门",
+          "hits": 24
+        },
+        {
+          "volume": 6,
+          "chapter": "第一百九十三章 古今多少事",
+          "hits": 15
+        },
+        {
+          "volume": 6,
+          "chapter": "第九十三章 玉皇山访客",
+          "hits": 15
+        }
+      ]
+    },
+    {
+      "id": "sw_jiuyou_mochao",
+      "name": "九幽魔潮侵蚀世界",
+      "short_name": "魔潮世界",
+      "layer": "small_world",
+      "image_file_override": "sw_jiuyou_mochao.jpg",
+      "summary": "传说小队主线任务世界（封印七条九幽缝隙）。含平乐城外第一缝隙、长宁城中心战区及颠倒悬空的黑峰魔皇爪秘境。",
+      "subtitle": "平乐城缝隙 → 长宁城 → 颠倒黑峰",
+      "entry_type": "传说任务",
+      "first_chapter": "第4卷第374章",
+      "zone_polygon": null,
+      "meta": {},
+      "box": [
+        4277,
+        2248,
+        540,
+        480
+      ],
+      "plane": "cosmos",
+      "cosmos_uv": [
+        0.74,
+        0.72
+      ],
+      "mentions": 985,
+      "volumes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "key_figures": [
+        "孟奇",
+        "天帝",
+        "苏孟",
+        "魔佛",
+        "元始天尊",
+        "青帝",
+        "顾小桑",
+        "江芷微",
+        "阿难",
+        "阿弥陀佛",
+        "无生老母",
+        "霸王"
+      ],
+      "chapter_events": [
+        {
+          "volume": 4,
+          "chapter": "第三百七十八章 退避三舍",
+          "hits": 28
+        },
+        {
+          "volume": 4,
+          "chapter": "第三百七十六章 万世法",
+          "hits": 19
+        },
+        {
+          "volume": 7,
+          "chapter": "第一百二十七章 九天再现",
+          "hits": 21
+        },
+        {
+          "volume": 7,
+          "chapter": "第一百六十四章 笙歌会停",
+          "hits": 20
+        },
+        {
+          "volume": 7,
+          "chapter": "第一百章 六种感觉",
+          "hits": 61
+        },
+        {
+          "volume": 8,
+          "chapter": "第三十五章 老奸巨猾",
+          "hits": 26
+        }
+      ]
+    },
+    {
+      "id": "sw_zhixu_qingwei",
+      "name": "止虚山与清微界",
+      "short_name": "止虚清微",
+      "layer": "small_world",
+      "image_file_override": "sw_zhixu_qingwei.jpg",
+      "summary": "高阶秘境双界。止虚山（外道六师秘境：真理之门→先天术数门→冰晶止步墙→宿命之河→祖师废墟）；清微界（破碎清微天：仙见愁→九碑通道→彼岸交战核心）。",
+      "subtitle": "真理门 → 宿命河 → 仙见愁 → 彼岸战场",
+      "entry_type": "至高秘境",
+      "first_chapter": "第7卷第32/47章",
+      "zone_polygon": null,
+      "meta": {},
+      "box": [
+        5014,
+        659,
+        540,
+        480
+      ],
+      "plane": "cosmos",
+      "cosmos_uv": [
+        0.86,
+        0.26
+      ],
+      "mentions": 118,
+      "volumes": [
+        3,
+        7,
+        8
+      ],
+      "key_figures": [
+        "孟奇",
+        "苏孟",
+        "元始天尊",
+        "灵宝天尊",
+        "青帝",
+        "顾小桑",
+        "杨戬",
+        "天帝",
+        "魔佛",
+        "燃灯古佛",
+        "高览",
+        "王思远"
+      ],
+      "chapter_events": [
+        {
+          "volume": 7,
+          "chapter": "第五十一章 宿命之河",
+          "hits": 10
+        },
+        {
+          "volume": 7,
+          "chapter": "第五十三章 门后",
+          "hits": 9
+        },
+        {
+          "volume": 7,
+          "chapter": "第五十四章 魂灯",
+          "hits": 11
+        },
+        {
+          "volume": 7,
+          "chapter": "第四十七章 止虚山",
+          "hits": 14
+        },
+        {
+          "volume": 7,
+          "chapter": "第四十九章 止步之墙",
+          "hits": 7
+        },
+        {
+          "volume": 7,
+          "chapter": "第四十八章 第一重考验",
+          "hits": 13
+        }
+      ]
+    },
+    {
+      "id": "sw_zhenkong",
+      "name": "真空家乡（并阴曹地府）",
+      "short_name": "真空家乡",
+      "layer": "small_world",
+      "image_file_override": "sw_zhenkong.jpg",
+      "summary": "无生老母（金皇）开辟之彼岸神道净土，后期撤出真实界并融合封神榜镇压之阴曹地府托入混沌。含境界白莲圣殿、混沌阴曹融合域与六魂幡台。",
+      "subtitle": "白莲圣殿 → 混沌阴曹 → 六魂幡台",
+      "entry_type": "彼岸神土",
+      "first_chapter": "第4卷/第8卷",
+      "zone_polygon": null,
+      "meta": {},
+      "box": [
+        5137,
+        2317,
+        540,
+        480
+      ],
+      "plane": "cosmos",
+      "cosmos_uv": [
+        0.88,
+        0.74
+      ],
+      "mentions": 938,
+      "volumes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "key_figures": [
+        "无生老母",
+        "孟奇",
+        "顾小桑",
+        "苏孟",
+        "魔佛",
+        "高览",
+        "天帝",
+        "元始天尊",
+        "阿弥陀佛",
+        "韩广",
+        "弥勒",
+        "青帝"
+      ],
+      "chapter_events": [
+        {
+          "volume": 1,
+          "chapter": "第四十二章 无生指",
+          "hits": 14
+        },
+        {
+          "volume": 3,
+          "chapter": "第九章 压制",
+          "hits": 17
+        },
+        {
+          "volume": 3,
+          "chapter": "第六章 病急乱投医",
+          "hits": 19
+        },
+        {
+          "volume": 4,
+          "chapter": "第四百章 话不说尽",
+          "hits": 13
+        },
+        {
+          "volume": 6,
+          "chapter": "第一百七十章 罗教之事",
+          "hits": 12
+        },
+        {
+          "volume": 8,
+          "chapter": "第十二章 各有谋划不落人",
+          "hits": 20
+        }
+      ]
+    },
+    {
+      "id": "sw_wanxiang_longtai",
+      "name": "万象洞天与龙台古墓界",
+      "short_name": "洞天古墓",
+      "layer": "small_world",
+      "image_file_override": "sw_wanxiang_longtai.jpg",
+      "summary": "汇总真实界内嵌的四大秘境洞天：鱼海森罗万象洞天（永周城/墨宫/万象殿）、江东龙台生死无常宗古墓界、南荒永生谷梦幻宫殿与极北冰湖魔君秘境。",
+      "subtitle": "万象殿 · 龙台古墓 · 永生谷 · 冰湖",
+      "entry_type": "内嵌洞天",
+      "first_chapter": "第4卷第23/367章",
+      "zone_polygon": null,
+      "meta": {},
+      "box": [
+        3601,
+        2628,
+        540,
+        480
+      ],
+      "plane": "cosmos",
+      "cosmos_uv": [
+        0.63,
+        0.83
+      ],
+      "mentions": 125,
+      "volumes": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "key_figures": [
+        "孟奇",
+        "韩广",
+        "高览",
+        "江芷微",
+        "魔佛",
+        "苏孟",
+        "陆大先生",
+        "阿难",
+        "天帝",
+        "苏无名",
+        "顾小桑",
+        "霸王"
+      ],
+      "chapter_events": [
+        {
+          "volume": 3,
+          "chapter": "第一百四十二章 镇龙台",
+          "hits": 4
+        },
+        {
+          "volume": 3,
+          "chapter": "第二百七十五章 意外之财",
+          "hits": 5
+        },
+        {
+          "volume": 3,
+          "chapter": "第二百七十四章 古道",
+          "hits": 19
+        },
+        {
+          "volume": 4,
+          "chapter": "第一百九十二章 杀开道路",
+          "hits": 4
+        },
+        {
+          "volume": 4,
+          "chapter": "第一百九十章 心思难测",
+          "hits": 5
+        },
+        {
+          "volume": 4,
+          "chapter": "第三百七十二章 “归来”",
+          "hits": 5
+        }
+      ]
+    },
+    {
+      "id": "sw_sunv_xianjie",
+      "name": "素女仙界",
+      "short_name": "素女仙界",
+      "subtitle": "冰雪仙宫 · 广寒仙池 · 玄女冰峰",
+      "entry_type": "东海离华岛界门",
+      "layer": "small_world",
+      "plane": "cosmos",
+      "image_file_override": "sw_sunv_xianjie.jpg",
+      "summary": "素女道与玄女传承所系之冰雪仙界，经东海离华岛界门出入，含素女冰雪仙宫、广寒仙池与玄女冰峰。",
+      "cosmos_uv": [
+        0.73,
+        0.49
+      ],
+      "box": [
+        4215,
+        1453,
+        540,
+        480
+      ]
+    },
+    {
+      "id": "sw_fusang_yaojie",
+      "name": "扶桑古树界",
+      "short_name": "扶桑古树界",
+      "subtitle": "妖族星域 · 树冠妖殿 · 金乌神火",
+      "entry_type": "彼岸妖族星域门户",
+      "layer": "small_world",
+      "plane": "cosmos",
+      "image_file_override": "sw_fusang_yaojie.jpg",
+      "summary": "妖族彼岸星域核心，巨型扶桑古树贯通云海，树冠筑妖圣宫殿，周围悬浮仙岛神山与金乌神火。",
+      "cosmos_uv": [
+        0.92,
+        0.5
+      ],
+      "box": [
+        5382,
+        1488,
+        540,
+        480
+      ]
+    }
+  ]
+}

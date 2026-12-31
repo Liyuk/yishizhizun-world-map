@@ -1,0 +1,1608 @@
+/* 《一世之尊》诸天万界交互式舆图志
+ * - 三重垂直位面（九重天 / 真实界 WebP 瓦片 / 九幽地府）+ 诸天星海（18 个 4:3 满幅小世界）
+ * - 8 卷防剧透进度条（同步裁剪地标、路线、星海与编年史）
+ * - 19 座精绘 L2 城池/宗门内图（宋刻徽章钉 + 全显/精简印点切换）
+ * - 陆/水/海/界门 Dijkstra 寻路、势力高亮、典籍百科联动与开发态编辑器
+ */
+(function () {
+  "use strict";
+
+  const DATA = window.WORLD_DATA;
+  const W = DATA.meta.canvas_width;   // 6144
+  const H = DATA.meta.canvas_height;  // 3456
+  const SUB_W = 4608;                 // Unified 4:3 virtual width for SW & L2
+  const SUB_H = 3456;                 // Matches H so default zoom matches planes
+  const MAX_ZOOM = DATA.meta.max_zoom;
+  const LI_PER_PX = DATA.meta.li_per_px;
+  const SCALE_FACTOR = 1 / Math.pow(2, MAX_ZOOM);
+  const pxToLL = (x, y) => L.latLng(-y * SCALE_FACTOR, x * SCALE_FACTOR);
+  const llToPx = (ll) => ({ x: ll.lng / SCALE_FACTOR, y: -ll.lat / SCALE_FACTOR });
+
+  const LAYER_LABELS = { city: "城池关隘", sect: "宗门圣地", clan: "世家府邸", ruin: "秘境遗迹" };
+  const PLANE_LABELS = { real: "真实界", heaven: "九重天", underworld: "九幽地府", cosmos: "诸天星海" };
+  const ROUTE_COLORS = {
+    imperial_road: { color: "#5e3819", weight: 3.0, opacity: 0.85, dash: null },
+    mountain_trail: { color: "#8c6239", weight: 2.0, opacity: 0.78, dash: "6,6" },
+    river_waterway: { color: "#2f6c78", weight: 3.0, opacity: 0.82, dash: null },
+    sea_route: { color: "#2a5270", weight: 2.4, opacity: 0.80, dash: "8,7" },
+    dimensional_portal: { color: "#a82e24", weight: 1.8, opacity: 0.56, dash: "5,8" },
+  };
+  const ROUTE_NAMES = {
+    imperial_road: "官道驿路", mountain_trail: "山径/界内", river_waterway: "江河水路",
+    sea_route: "东海航线", dimensional_portal: "界门传送",
+  };
+  const REALM_RANK = { "全境界": 0, "蓄气": 1, "开窍": 2, "外景": 3, "法身": 4, "传说": 5, "造化": 6, "彼岸": 7 };
+
+  const regionMap = new Map(DATA.regions.map((r) => [r.id, r]));
+  const poiMap = new Map(DATA.pois.map((p) => [p.id, p]));
+  const swDimMap = new Map();
+  ((DATA.assets && DATA.assets.small_world_bgs) || []).forEach((b) => {
+    const dim = { width: b.width, height: b.height };
+    if (b.id) swDimMap.set(b.id, dim);
+    if (b.path) {
+      const fstem = b.path.split("/").pop().replace(/\.[^.]+$/, "");
+      swDimMap.set(fstem, dim);
+    }
+  });
+  const shendu = poiMap.get("poi_shendu");
+  const fullBounds = L.latLngBounds(pxToLL(0, H), pxToLL(W, 0));
+  const straddleBounds = L.latLngBounds(pxToLL(-340, H + 340), pxToLL(W + 340, -280));
+
+  const REALM_PORTAL_META = {
+    heaven: { name: "九重天", sub: "天界 · 凌霄玉虚", img: "../assets/v4/planes/plane_heaven.jpg", cls: "orb-heaven", lineColor: "#e6c36a" },
+    real: { name: "真实界", sub: "主大陆 · 归返", img: "../assets/v3/terrain/real_world_terrain_v3.jpg", cls: "orb-real", lineColor: "#c9a35a" },
+    cosmos: { name: "诸天星海", sub: "十八小世界", img: "../assets/v4/planes/plane_multiverse_cosmos.jpg", cls: "orb-cosmos", lineColor: "#7ab4f5" },
+    underworld: { name: "九幽地府", sub: "幽冥 · 生死轮回", img: "../assets/v4/planes/plane_underworld.jpg", cls: "orb-underworld", lineColor: "#d65b4f" },
+  };
+
+  // Bidirectional adjacency for Dijkstra
+  const adj = new Map();
+  DATA.pois.forEach((p) => adj.set(p.id, []));
+  DATA.routes.forEach((rt) => {
+    if (!adj.has(rt.from) || !adj.has(rt.to)) return;
+    adj.get(rt.from).push({ to: rt.to, rt });
+    adj.get(rt.to).push({ to: rt.from, rt });
+  });
+
+  const ASSET_VER = "780";
+  const VOL_STORAGE_KEY = "yszz_vol";
+  function escapeHtml(s) {
+    return String(s ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+  function getInitialVolume() {
+    try {
+      const qv = new URLSearchParams(location.search).get("vol");
+      if (qv) {
+        const n = parseInt(qv, 10);
+        if (Number.isFinite(n) && n >= 1 && n <= 8) return n;
+      }
+      const sv = localStorage.getItem(VOL_STORAGE_KEY);
+      if (sv) {
+        const n = parseInt(sv, 10);
+        if (Number.isFinite(n) && n >= 1 && n <= 8) return n;
+      }
+    } catch (_) {}
+    return 8;
+  }
+  function wikiHref(hash = "") {
+    return `wiki.html?v=${ASSET_VER}&vol=${activeVolume}${hash}`;
+  }
+  function refreshWikiLinks() {
+    document.querySelectorAll('[data-wiki-link="1"]').forEach((a) => {
+      const raw = a.getAttribute("href") || "";
+      const hashIdx = raw.indexOf("#");
+      const h = hashIdx >= 0 ? raw.slice(hashIdx) : "";
+      a.setAttribute("href", wikiHref(h));
+    });
+  }
+  function displayPoiName(p) {
+    if (!p) return "";
+    if (p.id === "poi_changle" && activeVolume < 7) return "长乐（北周皇都）";
+    return p.name || "";
+  }
+
+  // State
+  const VOLUME_TO_ERA = { 1: "era_1", 2: "era_1", 3: "era_1", 4: "era_2", 5: "era_3", 6: "era_3", 7: "era_4", 8: "era_5" };
+  const VOLUME_NAMES = ["", "卷一", "卷二", "卷三", "卷四", "卷五", "卷六", "卷七", "卷八"];
+  let currentPlane = "real"; // real | heaven | underworld | cosmos
+  let activePlaneBgKey = null;
+  let activeVolume = getInitialVolume();
+  let currentEra = VOLUME_TO_ERA[activeVolume];
+  let viewMode = "PLANE"; // PLANE | SW | L2
+  let activeSwId = null;
+  let curSwW = SUB_W;
+  let curSwH = SUB_H;
+  let activeInteriorId = null;
+  let highlightSpriteKey = null;
+  let editorMode = false;
+  const DEFAULT_STOPS = ["poi_shaolin", "poi_liushaji", "poi_jingangsi"];
+  let routeStops = DEFAULT_STOPS.slice();
+  let routeStrategy = "fastest";
+  let playerRealm = "外景";
+  let travelerTimer = null;
+  let journeyActive = false;
+  let journeyStopTimer = null;
+
+  function parsePoiVolume(str) {
+    const txt = String(str || "");
+    if (!txt.trim()) return 8;
+    if (/番外/.test(txt)) return 8;
+    const m = /第(\d+)卷/.exec(txt);
+    if (!m) return 8;
+    const v = parseInt(m[1], 10);
+    return Number.isFinite(v) && v >= 1 ? Math.min(8, v) : 8;
+  }
+
+  function isPoiVisible(p) {
+    if (!p) return false;
+    return parsePoiVolume(p.first_chapter) <= activeVolume;
+  }
+
+  function syncHash(hash) {
+    try {
+      if (window.location.hash !== hash) window.history.replaceState(null, "", hash);
+    } catch (_) {}
+  }
+
+  function updateLayerCounts() {
+    const counts = { city: 0, sect: 0, clan: 0, ruin: 0 };
+    DATA.pois.forEach((p) => {
+      if (!isPoiVisible(p)) return;
+      if (counts[p.building_layer] !== undefined) counts[p.building_layer] += 1;
+    });
+    document.getElementById("cntCity").textContent = `(${counts.city})`;
+    document.getElementById("cntSect").textContent = `(${counts.sect})`;
+    document.getElementById("cntClan").textContent = `(${counts.clan})`;
+    document.getElementById("cntRuin").textContent = `(${counts.ruin})`;
+    document.getElementById("cntProps").textContent = `(${DATA.layer_counts.props})`;
+  }
+
+  function setVolume(vol, silent = false) {
+    activeVolume = Math.max(1, Math.min(8, Number(vol) || 8));
+    currentEra = VOLUME_TO_ERA[activeVolume] || "era_5";
+    try { localStorage.setItem(VOL_STORAGE_KEY, String(activeVolume)); } catch (_) {}
+    const era = DATA.eras.find((e) => e.id === currentEra);
+    document.querySelectorAll("#volumeBar .vol-node").forEach((btn) => {
+      const bv = Number(btn.dataset.vol);
+      btn.classList.toggle("active", bv === activeVolume);
+      btn.classList.toggle("reached", bv < activeVolume);
+    });
+    const eraTag = document.getElementById("eraTag");
+    if (eraTag) eraTag.textContent = era ? era.label : "";
+    refreshWikiLinks();
+    updateLayerCounts();
+    if (!silent && era) showStatus(`${VOLUME_NAMES[activeVolume]} · ${era.label}：${era.desc}`);
+    if (viewMode === "PLANE") {
+      renderPlane();
+      if (activeFactionId) applyFactionVisuals(activeFactionId, false);
+    } else if (viewMode === "SW" && activeSwId) {
+      enterSmallWorld(activeSwId);
+    } else if (viewMode === "L2" && activeInteriorId) {
+      enterL2(activeInteriorId);
+    }
+  }
+
+  const map = L.map("map", {
+    crs: L.CRS.Simple, minZoom: 0, maxZoom: 4.6,
+    zoomSnap: 0.05, zoomDelta: 0.35, attributionControl: false, doubleClickZoom: false,
+  });
+
+  const planeOverlay = L.layerGroup().addTo(map);
+  const layerRealmPortals = L.layerGroup().addTo(map);
+  const layerL2Plan = L.layerGroup().addTo(map);
+  const layerZones = L.layerGroup().addTo(map);
+  const layerRoutes = L.layerGroup().addTo(map);
+  const layerPortals = L.layerGroup().addTo(map);
+  const layerProps = L.layerGroup().addTo(map);
+  const layerCities = L.layerGroup().addTo(map);
+  const layerSects = L.layerGroup().addTo(map);
+  const layerClans = L.layerGroup().addTo(map);
+  const layerRuins = L.layerGroup().addTo(map);
+  const layerNavPath = L.layerGroup().addTo(map);
+  const layerSelection = L.layerGroup().addTo(map);
+  const layerTraveler = L.layerGroup().addTo(map);
+  const B_GROUPS = { city: layerCities, sect: layerSects, clan: layerClans, ruin: layerRuins };
+
+  document.getElementById("cntCity").textContent = `(${DATA.layer_counts.city})`;
+  document.getElementById("cntSect").textContent = `(${DATA.layer_counts.sect})`;
+  document.getElementById("cntClan").textContent = `(${DATA.layer_counts.clan})`;
+  document.getElementById("cntRuin").textContent = `(${DATA.layer_counts.ruin})`;
+  document.getElementById("cntProps").textContent = `(${DATA.layer_counts.props})`;
+
+  const scrollPanel = document.getElementById("scrollPanel");
+  const panelBody = document.getElementById("panelBody");
+  function openPanel(tab) {
+    scrollPanel.classList.remove("collapsed");
+    document.querySelectorAll(".ptab").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
+  }
+  let selectedNodeId = null;
+  let l2PinMode = "full";
+  let l2BaseZoom = 3.5;
+  let loaderTimer = null;
+  const prefetchSet = new Set();
+  function showMapLoader(msg = "展卷中…") {
+    const el = document.getElementById("mapLoader");
+    const txt = document.getElementById("mapLoaderText");
+    if (txt) txt.textContent = msg;
+    if (el) el.classList.remove("hidden");
+    clearTimeout(loaderTimer);
+    loaderTimer = setTimeout(hideMapLoader, 3500);
+  }
+  function hideMapLoader() {
+    clearTimeout(loaderTimer);
+    const el = document.getElementById("mapLoader");
+    if (el) el.classList.add("hidden");
+  }
+  function prefetchImg(url) {
+    if (!url || prefetchSet.has(url)) return;
+    prefetchSet.add(url);
+    const i = new Image();
+    i.decoding = "async";
+    i.src = url;
+  }
+  function attachFadeOverlay(overlay, onDone) {
+    overlay.once("add", () => {
+      const el = overlay.getElement();
+      if (el && !el.complete) el.classList.add("img-loading");
+    });
+    const finish = () => {
+      const el = overlay.getElement();
+      if (el) el.classList.remove("img-loading");
+      hideMapLoader();
+      if (onDone) onDone();
+    };
+    overlay.once("load", finish);
+    overlay.once("error", finish);
+  }
+  const IS_DEV_MODE = new URLSearchParams(location.search).get("dev") === "1" || location.hostname === "localhost" || location.hostname === "127.0.0.1";
+  if (!IS_DEV_MODE) {
+    ["btnEditor", "btnAssets"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.style.display = "none";
+    });
+    const assetsTab = document.querySelector('.ptab[data-tab="assets"]');
+    if (assetsTab) assetsTab.style.display = "none";
+  }
+
+  function openAssetLightbox({ src, title, meta = "", path = "", spriteId = "" }) {
+    const modal = document.getElementById("assetLightbox");
+    const img = document.getElementById("lbImg");
+    const titleEl = document.getElementById("lbTitle");
+    const metaEl = document.getElementById("lbMeta");
+    const pathEl = document.getElementById("lbPath");
+    const hlBtn = document.getElementById("lbHighlightBtn");
+    if (!modal || !img) return;
+    titleEl.textContent = title || "资产预览";
+    metaEl.textContent = meta;
+    pathEl.textContent = path || src;
+    img.onload = () => {
+      if (img.naturalWidth && !meta.includes("×")) {
+        metaEl.textContent = meta ? `${meta} · ${img.naturalWidth}×${img.naturalHeight}` : `${img.naturalWidth}×${img.naturalHeight}`;
+      }
+    };
+    img.src = src;
+    if (hlBtn) {
+      hlBtn.classList.toggle("hidden", !spriteId);
+      hlBtn.onclick = spriteId ? () => {
+        highlightSpriteKey = spriteId;
+        showStatus(`已在全图高亮使用模型「${spriteId}」的据点`);
+        renderPlane();
+        closeAssetLightbox();
+      } : null;
+    }
+    modal.classList.remove("hidden");
+  }
+  function closeAssetLightbox() {
+    const modal = document.getElementById("assetLightbox");
+    if (modal) modal.classList.add("hidden");
+  }
+  const lbModal = document.getElementById("assetLightbox");
+  if (lbModal) {
+    lbModal.addEventListener("click", (e) => { if (e.target === lbModal) closeAssetLightbox(); });
+    document.getElementById("btnCloseLightbox")?.addEventListener("click", closeAssetLightbox);
+    document.getElementById("lbCloseBtn")?.addEventListener("click", closeAssetLightbox);
+  }
+  function setSelectedNode(id) {
+    selectedNodeId = id || null;
+    document.querySelectorAll(".bldg-node.is-selected, .l2-pin.is-selected").forEach((el) => el.classList.remove("is-selected"));
+    if (!id) return;
+    const esc = (window.CSS && CSS.escape) ? CSS.escape(id) : id;
+    const el = document.querySelector(`.bldg-node[data-poi-id="${esc}"]`) || document.querySelector(`.l2-pin[data-node-id="${esc}"]`);
+    if (el) el.classList.add("is-selected");
+  }
+  function closePanel() { scrollPanel.classList.add("collapsed"); layerSelection.clearLayers(); setSelectedNode(null); }
+
+  function focusOnPoint(x, y, forceFly = false, zoomFloor = 3.2) {
+    layerSelection.clearLayers();
+    L.marker(pxToLL(x, y), {
+      interactive: false,
+      icon: L.divIcon({
+        className: "jump-icon-wrap",
+        html: `<div class="selected-beacon"><span class="beacon-ring"></span><span class="beacon-ring r2"></span><span class="beacon-core"></span></div>`,
+        iconSize: null,
+      }),
+      zIndexOffset: 200,
+    }).addTo(layerSelection);
+
+    const ll = pxToLL(x, y);
+    const drawerW = scrollPanel.classList.contains("collapsed") ? 0 : 368;
+    const sz = map.getSize();
+    const pt = map.latLngToContainerPoint(ll);
+    const inSafeBox = pt.x >= 44 && pt.x <= sz.x - drawerW - 36 && pt.y >= 44 && pt.y <= sz.y - 68;
+
+    // Never jump or zoom into empty space when the clicked POI is already comfortably visible!
+    if (!forceFly && inSafeBox) return;
+
+    const targetZ = forceFly ? Math.max(map.getZoom(), zoomFloor) : map.getZoom();
+    const pxPerScreen = Math.pow(2, MAX_ZOOM - targetZ);
+    const offsetX = drawerW ? 184 * pxPerScreen : 0;
+    const dest = pxToLL(x + offsetX, y);
+    if (forceFly) map.flyTo(dest, targetZ, { duration: 0.45 });
+    else map.panTo(dest, { animate: true, duration: 0.35 });
+  }
+
+  function spriteUrlForEra(p) {
+    const st = (p.era_overrides && p.era_overrides[currentEra]) || "normal";
+    // Bespoke v6 sprites don't have separate v4/variants PNGs; rely on CSS tinting (.state-damaged / .state-sealed) so zero 404s occur!
+    if (st === "normal" || (p.sprite_key || "").startsWith("bespoke_")) return { url: p.sprite, state: st };
+    return { url: `../assets/v4/variants/${st}/${p.sprite_key}.png`, state: st };
+  }
+
+  function clearLayers(keepSelection = false) {
+    Object.values(B_GROUPS).forEach((g) => g.clearLayers());
+    layerRealmPortals.clearLayers();
+    layerL2Plan.clearLayers();
+    layerProps.clearLayers();
+    layerZones.clearLayers();
+    layerRoutes.clearLayers();
+    layerPortals.clearLayers();
+    if (!keepSelection) layerSelection.clearLayers();
+  }
+
+  function renderRealmPortals() {
+    layerRealmPortals.clearLayers();
+    // Double antique gilded scroll-mounting border around active plane canvas
+    L.rectangle(fullBounds, { color: "#4a331d", weight: 5, opacity: 0.72, fill: false, interactive: false }).addTo(layerRealmPortals);
+    L.rectangle(fullBounds, { color: "#d6b064", weight: 1.6, opacity: 0.90, fill: false, interactive: false }).addTo(layerRealmPortals);
+
+    // WoW Argus-Invasion style corner-breaching celestial rifts
+    const SLOTS = {
+      heaven: [-60, -20],             // 左上角侵蚀切入：九重天
+      cosmos: [W + 60, -20],          // 右上角侵蚀切入：诸天星海
+      underworld: [W * 0.50, H + 40], // 正下方裂隙涌入：九幽地府
+    };
+    const items = currentPlane === "real"
+      ? [{ plane: "heaven", pos: SLOTS.heaven }, { plane: "cosmos", pos: SLOTS.cosmos }, { plane: "underworld", pos: SLOTS.underworld }]
+      : Object.keys(SLOTS).map((pk) => ({ plane: pk === currentPlane ? "real" : pk, pos: SLOTS[pk] }));
+    const orbSz = Math.round(Math.max(96, Math.min(168, 126 * Math.pow(1.14, map.getZoom() - 2.1))));
+    const astroSvg = (stroke) => `<svg class="portal-astrolabe" viewBox="0 0 200 200" aria-hidden="true">
+      <g class="astro-outer" fill="none" stroke="${stroke}">
+        <circle cx="100" cy="100" r="92" stroke-width="1.4" stroke-dasharray="10 6 3 6" opacity="0.88"/>
+        <circle cx="100" cy="100" r="85" stroke-width="0.9" opacity="0.55"/>
+        <polygon points="100,4 104,15 96,15" fill="${stroke}" opacity="0.92"/>
+        <polygon points="100,196 104,185 96,185" fill="${stroke}" opacity="0.92"/>
+        <polygon points="4,100 15,104 15,96" fill="${stroke}" opacity="0.92"/>
+        <polygon points="196,100 185,104 185,96" fill="${stroke}" opacity="0.92"/>
+      </g>
+      <g class="astro-inner" fill="none" stroke="${stroke}">
+        <circle cx="100" cy="100" r="76" stroke-width="1.2" stroke-dasharray="4 7" opacity="0.78"/>
+        <rect x="48" y="48" width="104" height="104" transform="rotate(45 100 100)" stroke-width="0.8" opacity="0.34"/>
+      </g>
+    </svg>`;
+    items.forEach(({ plane: pk, pos: [ox, oy] }) => {
+      const meta = REALM_PORTAL_META[pk];
+      const stroke = pk === "cosmos" ? "#8ac4ff" : pk === "underworld" ? "#e85c4a" : "#f0cb78";
+      const m = L.marker(pxToLL(ox, oy), {
+        icon: L.divIcon({
+          className: "zone-title-wrap",
+          html: `<div class="wow-portal ${meta.cls}" style="width:${orbSz + 36}px;height:${orbSz + 36}px;">
+            <span class="portal-rift-breach"></span>
+            <span class="portal-vortex"></span>
+            ${astroSvg(stroke)}
+            <div class="portal-frame" style="width:${orbSz}px;height:${orbSz}px;">
+              <img src="${meta.img}" alt="${meta.name}" draggable="false"/>
+            </div>
+            <div class="portal-ribbon"><strong>${meta.name}</strong><small>${meta.sub}</small></div>
+          </div>`,
+          iconSize: null,
+        }),
+        zIndexOffset: 540,
+      }).addTo(layerRealmPortals);
+      m.on("click", (e) => { L.DomEvent.stopPropagation(e); switchPlane(pk); });
+    });
+  }
+
+  function spriteSize(scale, z) {
+    if (viewMode === "L2") return Math.round(Math.max(48, Math.min(128, 76 * (scale || 1) * Math.pow(1.18, z - 2))));
+    if (viewMode === "SW") return Math.round(Math.max(42, Math.min(116, 66 * (scale || 1) * Math.pow(1.18, z - 2))));
+    if (z <= 2.0) return Math.round(Math.max(26, 36 * (scale || 1)));
+    if (z <= 3.5) return Math.round(Math.max(38, 56 * (scale || 1)));
+    return Math.round(Math.max(50, 76 * (scale || 1)));
+  }
+
+  function isCosmosRegionVisible(r) {
+    if (!r || r.plane !== "cosmos") return true;
+    if (r.id === "multiverse_samsara" || r.id === "multiverse_dungeons") return true;
+    return DATA.pois.some((p) => p.region_id === r.id && isPoiVisible(p));
+  }
+
+  function updateHud() {
+    document.getElementById("planeBadge").textContent = PLANE_LABELS[currentPlane] || "真实界";
+    const isSubView = viewMode === "L2" || viewMode === "SW";
+    const l2Expanded = isSubView && (l2PinMode === "full" || map.getZoom() >= l2BaseZoom + 0.5);
+    document.body.className = `plane-${currentPlane}`
+      + (document.getElementById("chkLayerLabels").checked ? "" : " hide-labels")
+      + (isSubView ? (l2Expanded ? " l2-expanded" : " l2-compact") : "");
+    const l2ModeBtn = document.getElementById("btnL2Mode");
+    if (l2ModeBtn) {
+      l2ModeBtn.classList.toggle("hidden", !isSubView);
+      l2ModeBtn.textContent = l2PinMode === "compact" ? "标注：精简" : "标注：全显";
+      l2ModeBtn.classList.toggle("ghost", l2PinMode === "compact");
+    }
+    const z = map.getZoom();
+    document.getElementById("lodBadge").textContent =
+      viewMode === "L2" ? "L2 内图" : viewMode === "SW" ? "小世界" : z >= 4.5 ? "近景" : z > 2.0 ? "详图" : "总图";
+    const bt = document.getElementById("breadcrumbText");
+    const backBtn = document.getElementById("btnStepBack");
+    const homeBtn = document.getElementById("btnHome");
+    if (viewMode === "PLANE") {
+      if (currentPlane === "cosmos") {
+        const allSw = DATA.regions.filter((r) => r.layer === "small_world");
+        const visSw = allSw.filter((r) => isCosmosRegionVisible(r)).length;
+        bt.textContent = `诸天星海 · 已解锁 ${visSw}/${allSw.length} 小世界 · ${VOLUME_NAMES[activeVolume]}`;
+      } else {
+        bt.textContent = `${PLANE_LABELS[currentPlane]} · ${VOLUME_NAMES[activeVolume]} · ${DATA.eras.find((e) => e.id === currentEra)?.label || ""}`;
+      }
+      backBtn.classList.toggle("hidden", currentPlane === "real");
+      homeBtn.classList.add("hidden");
+    } else if (viewMode === "SW") {
+      bt.textContent = `诸天星海 › ${regionMap.get(activeSwId)?.name || activeSwId}`;
+      backBtn.classList.remove("hidden"); homeBtn.classList.remove("hidden");
+    } else {
+      bt.textContent = `${PLANE_LABELS[currentPlane]} › ${DATA.interior_maps[activeInteriorId]?.title || ""}`;
+      backBtn.classList.remove("hidden"); homeBtn.classList.remove("hidden");
+    }
+  }
+
+  function updateScale() {
+    const lbl = document.getElementById("scaleLabel");
+    if (currentPlane === "cosmos" || viewMode === "SW") { lbl.textContent = "独立界域"; return; }
+    if (viewMode === "L2") { lbl.textContent = "内图 · 约 200 丈"; return; }
+    const raw = Math.pow(2, MAX_ZOOM - map.getZoom()) * 100 * LI_PER_PX;
+    const steps = [50, 100, 200, 300, 500, 1000, 1500, 2000, 3000];
+    lbl.textContent = `${steps.find((s) => s >= raw * 0.65) || 3000} 里`;
+  }
+
+  function updateZoomStyles() {
+    const z = map.getZoom();
+    const isRealPlane = viewMode === "PLANE" && currentPlane === "real";
+    document.querySelectorAll(".bldg-node").forEach((node) => {
+      const sc = parseFloat(node.dataset.scale || "1") || 1;
+      const tier = Number(node.dataset.tier || 2);
+      const isHub = node.dataset.hub === "1";
+      const sz = spriteSize(sc, z);
+      const img = node.querySelector(".bldg-sprite");
+      if (img) { img.style.width = `${sz}px`; img.style.height = `${sz}px`; }
+      node.classList.toggle("lod-hidden", isRealPlane && z <= 2.0 && tier !== 1);
+      node.classList.toggle("label-hover-only", isRealPlane && z < 3.0 && !isHub && tier !== 1);
+    });
+  }
+
+  function addPoiSprite(group, p, szScale = 1.0, customOnClick = null) {
+    const { url: rawUrl, state } = spriteUrlForEra(p);
+    const url = rawUrl && !rawUrl.includes("?") ? `${rawUrl}?v=${ASSET_VER}` : rawUrl;
+    const pLabel = displayPoiName(p);
+    const hubBoost = p.has_interior ? 1.12 : 1.0;
+    const effScale = (p.sprite_scale || 1) * szScale * hubBoost;
+    const z = map.getZoom();
+    const sz = spriteSize(effScale, z);
+    const stCls = state !== "normal" ? ` state-${state}` : "";
+    const intCls = p.has_interior ? " has-interior is-l2-hub" : "";
+    const isRealPlane = viewMode === "PLANE" && currentPlane === "real";
+    const lodHiddenCls = (isRealPlane && z <= 2.0 && (p.tier || 2) !== 1) ? " lod-hidden" : "";
+    const hoverOnlyCls = (isRealPlane && z < 3.0 && !p.has_interior && (p.tier || 2) !== 1) ? " label-hover-only" : "";
+    const hlCls = highlightSpriteKey ? (p.sprite_key === highlightSpriteKey ? " asset-hl" : " asset-dim") : "";
+    const stTag = state === "damaged" ? " [毁]" : state === "sealed" ? " [封]" : "";
+    const hubLabel = (p.id === "poi_shendu" || p.id === "poi_changle") ? "皇都"
+      : (p.building_layer === "clan") ? "世家"
+      : (p.building_layer === "sect" || p.building_layer === "ruin") ? "宗门"
+      : "主城";
+    const hubBadge = p.has_interior ? `<em class="l2-tag">${hubLabel}</em>` : "";
+    const fallbackSrc = escapeHtml(p.sprite || "");
+    const m = L.marker(pxToLL(p.x, p.y), {
+      draggable: editorMode,
+      icon: L.divIcon({
+        className: "bldg-icon-wrap",
+        html: `<div class="bldg-node${stCls}${intCls}${lodHiddenCls}${hoverOnlyCls}${hlCls}" data-poi-id="${escapeHtml(p.id)}" data-scale="${effScale.toFixed(3)}" data-tier="${p.tier || 2}" data-hub="${p.has_interior ? 1 : 0}"><img class="bldg-sprite" loading="lazy" decoding="async" src="${escapeHtml(url)}" onerror="this.onerror=null;this.src='${fallbackSrc}'" style="width:${sz}px;height:${sz}px;" draggable="false"/><span class="bldg-label">${hubBadge}${escapeHtml(pLabel)}${stTag}</span></div>`,
+        iconSize: null,
+      }),
+      zIndexOffset: (p.tier === 1 ? 400 : 250) + (p.has_interior ? 120 : 0) + (p.sprite_key === highlightSpriteKey ? 600 : 0),
+    });
+    const tipMeta = [LAYER_LABELS[p.building_layer] || "地标", p.first_chapter || ""].filter(Boolean).join(" · ");
+    m.bindTooltip(`<strong>${escapeHtml(pLabel)}</strong>${stTag}<br/><span style="color:#c8b694;font-size:10px;">${escapeHtml(tipMeta)}${p.has_interior ? " · 双击入内图" : ""}</span>`, {
+      direction: "top", offset: [0, -Math.round(sz * 0.45)], className: "atlas-tooltip",
+    });
+    m.on("click", (e) => { L.DomEvent.stopPropagation(e); customOnClick ? customOnClick() : showPoiDetail(p.id); });
+    m.on("mouseover", () => { if (p.has_interior && DATA.interior_maps[p.id]) prefetchImg(`${DATA.interior_maps[p.id].image}?v=${ASSET_VER}`); });
+    m.on("dblclick", (e) => { L.DomEvent.stopPropagation(e); if (p.has_interior) enterL2(p.id); });
+    m.on("dragend", (e) => {
+      const np = llToPx(e.target.getLatLng());
+      p.x = Math.round(np.x); p.y = Math.round(np.y);
+      showStatus(`编辑器：已移动「${p.name}」至 (${p.x}, ${p.y})，可在总纲导出 JSON`);
+    });
+    m.addTo(group);
+  }
+
+  function renderPlane(isZoomOnly = false) {
+    clearLayers(isZoomOnly);
+    const z = map.getZoom();
+
+    if (!isZoomOnly || activePlaneBgKey !== currentPlane) {
+      planeOverlay.clearLayers();
+      if (currentPlane === "real") {
+        // Aligned 1:1 base image prevents blank flashes while 256px WebP tiles decode during zoom!
+        L.imageOverlay("../assets/v3/terrain/real_world_terrain_v3.jpg?v=703", fullBounds, { zIndex: 1 }).addTo(planeOverlay);
+        L.tileLayer("../assets/tiles_webp/real/{z}/{x}/{y}.webp?v=703", {
+          tileSize: 256, minZoom: 0, maxNativeZoom: MAX_ZOOM, maxZoom: 4.6,
+          noWrap: true, bounds: fullBounds, keepBuffer: 6, updateWhenZooming: false, zIndex: 2,
+        }).addTo(planeOverlay);
+      } else {
+        const bg = currentPlane === "heaven"
+          ? "../assets/v4/planes/plane_heaven.jpg"
+          : currentPlane === "underworld"
+            ? "../assets/v4/planes/plane_underworld.jpg"
+            : "../assets/v4/planes/plane_multiverse_cosmos.jpg";
+        showMapLoader("展卷中…");
+        const ov = L.imageOverlay(bg, fullBounds).addTo(planeOverlay);
+        attachFadeOverlay(ov);
+      }
+      activePlaneBgKey = currentPlane;
+    }
+
+    // Independent WoW Star Sea mode (volume-gated against spoilers)!
+    if (currentPlane === "cosmos") {
+      const cosmosRegs = DATA.regions.filter((r) => r.plane === "cosmos" && isCosmosRegionVisible(r));
+      // Orbital zone header labels (volume-gated against late-book spoilers)
+      [
+        ["第一星域 · 六道轮回任务群", 0.21, 0.11],
+        ["第二星域 · 轮回中枢与大千历史", 0.50, 0.08],
+        [activeVolume >= 6 ? "第三星域 · 彼岸道场与高阶秘境" : "第三星域 · 高阶秘境与古道场", 0.80, 0.11],
+      ].forEach(([txt, u, v]) => {
+        L.marker(pxToLL(W * u, H * v), {
+          icon: L.divIcon({ className: "zone-title-wrap", html: `<div class="zone-title-pill">${txt}</div>`, iconSize: null }),
+        }).addTo(layerZones);
+      });
+      // Star link lines from Samsara hub to each small world
+      const hub = regionMap.get("multiverse_samsara");
+      const hx = W * (hub?.cosmos_uv?.[0] || 0.5), hy = H * (hub?.cosmos_uv?.[1] || 0.48);
+      cosmosRegs.forEach((r) => {
+        const [u, v] = r.cosmos_uv || [0.5, 0.5];
+        const rx = W * u, ry = H * v;
+        if (r.id !== "multiverse_samsara") {
+          L.polyline([pxToLL(hx, hy), pxToLL(rx, ry)], { color: "#8cb4e6", weight: 1.5, opacity: 0.3, dashArray: "6,8" }).addTo(layerPortals);
+        }
+        const img = r.image_file_override.startsWith("../") ? r.image_file_override : `../assets/regions/${r.image_file_override}`;
+        const m = L.marker(pxToLL(rx, ry), {
+          icon: L.divIcon({
+            className: "zone-title-wrap",
+            html: `<div class="cosmos-star${r.layer === "small_world" ? " sw" : ""}"><img src="${img}" alt="${r.name}"/><span>${r.short_name || r.name}</span></div>`,
+            iconSize: null,
+          }),
+          zIndexOffset: 300,
+        }).addTo(layerZones);
+        m.on("mouseover", () => {
+          if (r.image_file_override) {
+            const u = r.image_file_override.startsWith("../") ? r.image_file_override : `../assets/regions/${r.image_file_override}`;
+            prefetchImg(`${u}${u.includes("?") ? "&" : "?"}v=771`);
+          }
+        });
+        m.on("click", () => enterSmallWorld(r.id));
+      });
+      renderRealmPortals();
+      updateHud(); updateScale();
+      return;
+    }
+
+    // Real-world zone calligraphy titles (soft borderless Song-dynasty cartography)
+    if (currentPlane === "real") {
+      DATA.regions.filter((r) => r.plane === "real" && r.zone_polygon).forEach((r) => {
+        const polyLL = r.zone_polygon.map(([u, v]) => pxToLL(W * u, H * v));
+        L.polygon(polyLL, { color: "#6b4d2e", weight: 1.1, opacity: 0.16, dashArray: "6,8", fillOpacity: 0.01, interactive: false }).addTo(layerZones);
+        const cx = polyLL.reduce((s, a) => s + a.lat, 0) / polyLL.length;
+        const cy = polyLL.reduce((s, a) => s + a.lng, 0) / polyLL.length;
+        L.marker(L.latLng(cx, cy), {
+          interactive: false,
+          icon: L.divIcon({ className: "zone-title-wrap", html: `<div class="zone-calligraphy">${r.short_name}</div>`, iconSize: null }),
+          zIndexOffset: -120,
+        }).addTo(layerZones);
+      });
+    }
+
+    // Environmental Props (289+ live LOD-tagged sprites!)
+    const pSzBase = z <= 2 ? 32 : z <= 3.5 ? 46 : 64;
+    DATA.props.filter((pr) => pr.plane === currentPlane && (z > 2.0 || (pr.lod || 0) === 0)).forEach((pr) => {
+      const sz = Math.round(pSzBase * (pr.scale || 0.6));
+      L.marker(pxToLL(pr.x, pr.y), {
+        interactive: false,
+        icon: L.divIcon({
+          className: "prop-icon-wrap",
+          html: `<img class="prop-sprite" src="${pr.sprite}" style="width:${sz}px;height:${sz}px;"/>`,
+          iconSize: null,
+        }),
+        zIndexOffset: -40,
+      }).addTo(layerProps);
+    });
+
+    // Routes on this plane (volume-aware: show only when both endpoints are revealed)
+    DATA.routes.forEach((rt) => {
+      if (rt.from_plane !== currentPlane || rt.to_plane !== currentPlane) return;
+      const fp = poiMap.get(rt.from), tp = poiMap.get(rt.to);
+      if (fp && tp && (!isPoiVisible(fp) || !isPoiVisible(tp))) return;
+      const st = ROUTE_COLORS[rt.type] || ROUTE_COLORS.imperial_road;
+      const grp = rt.type === "dimensional_portal" ? layerPortals : layerRoutes;
+      L.polyline(rt.waypoints.map(([x, y]) => pxToLL(x, y)), {
+        color: st.color, weight: st.weight, opacity: st.opacity, dashArray: st.dash,
+      }).bindTooltip(`${ROUTE_NAMES[rt.type]} · ${rt.label}${rt.distance_li ? `（${rt.distance_li}里）` : ""}`, { sticky: true, className: "atlas-tooltip" }).addTo(grp);
+    });
+
+    // POIs (render ALL visible POIs once; LOD visibility & label decluttering happen in-place in updateZoomStyles!)
+    DATA.pois.filter((p) => p.plane === currentPlane && isPoiVisible(p)).forEach((p) => {
+      addPoiSprite(B_GROUPS[p.building_layer] || layerCities, p);
+    });
+
+    renderRealmPortals();
+    updateHud(); updateScale();
+  }
+
+  function enterSmallWorld(rid, skipHash = false) {
+    const r = regionMap.get(rid);
+    if (!r) return;
+    viewMode = "SW"; activeSwId = rid; activePlaneBgKey = null;
+    if (!skipHash) syncHash(`#/sw/${rid}`);
+    setSelectedNode(null);
+    clearLayers(); planeOverlay.clearLayers(); layerNavPath.clearLayers();
+    const img = r.image_file_override.startsWith("../") ? r.image_file_override : `../assets/regions/${r.image_file_override}`;
+    const stem = img.split("/").pop().replace(/\.[^.]+$/, "");
+    const imgUrl = `${img}${img.includes("?") ? "&" : "?"}v=771`;
+    const dim = swDimMap.get(stem) || { width: 4, height: 3 };
+    const swH = SUB_H;
+    const swW = Math.round(swH * (dim.width / dim.height));
+    curSwW = swW; curSwH = swH;
+    const b = L.latLngBounds(pxToLL(0, swH), pxToLL(swW, 0));
+    showMapLoader("展卷中…");
+    const overlay = L.imageOverlay(imgUrl, b).addTo(planeOverlay);
+    attachFadeOverlay(overlay);
+    const allRPois = DATA.pois.filter((p) => p.region_id === rid);
+    const rPois = allRPois.filter((p) => isPoiVisible(p));
+    const pIds = new Set(rPois.map((p) => p.id));
+
+    const renderSwContents = (cw, ch) => {
+      Object.values(B_GROUPS).forEach((g) => g.clearLayers());
+      layerRealmPortals.clearLayers();
+      layerProps.clearLayers();
+      layerRoutes.clearLayers();
+      const cb = L.latLngBounds(pxToLL(0, ch), pxToLL(cw, 0));
+      L.rectangle(cb, { color: "#c9a35a", weight: 2, opacity: 0.75, fill: false, interactive: false }).addTo(layerRealmPortals);
+      ((DATA.sw_props && DATA.sw_props[rid]) || []).forEach((pr) => {
+        const sz = Math.round(62 * (pr.scale || 0.56));
+        L.marker(pxToLL(pr.u * cw, pr.v * ch), {
+          interactive: false,
+          icon: L.divIcon({ className: "prop-icon-wrap", html: `<img class="prop-sprite" src="${pr.sprite}" style="width:${sz}px;height:${sz}px;"/>`, iconSize: null }),
+          zIndexOffset: -30,
+        }).addTo(layerProps);
+      });
+      DATA.routes.filter((rt) => pIds.has(rt.from) && pIds.has(rt.to)).forEach((rt) => {
+        const a = poiMap.get(rt.from), b2 = poiMap.get(rt.to);
+        L.polyline([pxToLL((a.local_x || 0.5) * cw, (a.local_y || 0.5) * ch), pxToLL((b2.local_x || 0.5) * cw, (b2.local_y || 0.5) * ch)], {
+          color: "#f0d79c", weight: 2.5, dashArray: "6,6",
+        }).addTo(layerRoutes);
+      });
+      rPois.forEach((p, idx) => {
+        const safeId = p.id;
+        const isSel = selectedNodeId === safeId;
+        const layerCls = `layer-${p.building_layer || "city"}`;
+        const keyCls = idx < 2 ? " l2-key" : "";
+        const m = L.marker(pxToLL((p.local_x || 0.5) * cw, (p.local_y || 0.5) * ch), {
+          icon: L.divIcon({
+            className: "l2-pin-wrap",
+            html: `<div class="l2-pin ${layerCls}${keyCls}${isSel ? " is-selected" : ""}" data-node-id="${safeId}">
+              <div class="l2-pin-orb-wrap"><div class="l2-pin-orb"><img loading="lazy" decoding="async" src="${p.sprite}" alt="${p.name}" draggable="false"/></div></div>
+              <div class="l2-pin-label">${p.name}</div>
+            </div>`,
+            iconSize: null,
+          }),
+          zIndexOffset: isSel ? 900 : (idx < 2 ? 460 : 420),
+        }).addTo(B_GROUPS[p.building_layer] || layerCities);
+        m.on("click", (e) => { L.DomEvent.stopPropagation(e); showPoiDetail(p.id); });
+      });
+    };
+
+    renderSwContents(swW, swH);
+    map.fitBounds(b, { padding: [26, 26], animate: false });
+    l2BaseZoom = map.getZoom();
+    if (!swDimMap.has(stem)) {
+      const probe = new Image();
+      probe.onload = () => {
+        if (probe.naturalWidth > 0 && probe.naturalHeight > 0 && viewMode === "SW" && activeSwId === rid) {
+          const nw = Math.round(SUB_H * (probe.naturalWidth / probe.naturalHeight));
+          if (nw !== curSwW) {
+            curSwW = nw;
+            const nb = L.latLngBounds(pxToLL(0, SUB_H), pxToLL(nw, 0));
+            overlay.setBounds(nb);
+            renderSwContents(nw, SUB_H);
+            map.fitBounds(nb, { padding: [26, 26], animate: false });
+            l2BaseZoom = map.getZoom();
+            updateHud();
+          }
+        }
+      };
+      probe.src = imgUrl;
+    }
+    updateHud(); updateScale();
+    showRegionDetail(rid);
+  }
+
+  function enterL2(poiId, skipHash = false) {
+    const im = DATA.interior_maps[poiId];
+    if (!im) return;
+    const owner = poiMap.get(poiId);
+    if (owner && owner.plane) currentPlane = owner.plane;
+    viewMode = "L2"; activeInteriorId = poiId; activePlaneBgKey = null;
+    if (!skipHash) syncHash(`#/l2/${poiId}`);
+    setSelectedNode(null);
+    clearLayers(); planeOverlay.clearLayers(); layerNavPath.clearLayers();
+    const b = L.latLngBounds(pxToLL(0, SUB_H), pxToLL(SUB_W, 0));
+    showMapLoader("展卷中…");
+    const l2ImgUrl = `${im.image}${im.image.includes("?") ? "&" : "?"}v=${ASSET_VER}`;
+    const l2Ov = L.imageOverlay(l2ImgUrl, b).addTo(planeOverlay);
+    attachFadeOverlay(l2Ov);
+    map.fitBounds(b, { padding: [14, 14], animate: false });
+    l2BaseZoom = map.getZoom();
+    const visBuildings = im.buildings.filter((bd) => parsePoiVolume(bd.first_chapter) <= activeVolume);
+    visBuildings.forEach((bd, idx) => {
+      const safeId = bd.id;
+      const isSel = selectedNodeId === safeId;
+      const layerCls = `layer-${bd.layer || "city"}`;
+      const keyCls = idx < 2 ? " l2-key" : "";
+      const m = L.marker(pxToLL(bd.u * SUB_W, bd.v * SUB_H), {
+        icon: L.divIcon({
+          className: "l2-pin-wrap",
+          html: `<div class="l2-pin ${layerCls}${keyCls}${isSel ? " is-selected" : ""}" data-node-id="${escapeHtml(safeId)}">
+            <div class="l2-pin-orb-wrap"><div class="l2-pin-orb"><img loading="lazy" decoding="async" src="${escapeHtml(bd.sprite)}" alt="${escapeHtml(bd.name)}" draggable="false"/></div></div>
+            <div class="l2-pin-label">${escapeHtml(bd.name)}</div>
+          </div>`,
+          iconSize: null,
+        }),
+        zIndexOffset: isSel ? 900 : (idx < 2 ? 460 : 420),
+      }).addTo(B_GROUPS[bd.layer] || layerSects);
+      m.on("click", (e) => { L.DomEvent.stopPropagation(e); showInteriorBuildingDetail(im, bd); });
+    });
+    updateHud(); updateScale();
+    showInteriorOverview(im);
+  }
+
+  function switchPlane(plane, skipHash = false) {
+    stopTraveler();
+    stopJourney();
+    layerNavPath.clearLayers();
+    viewMode = "PLANE"; activeSwId = null; activeInteriorId = null;
+    currentPlane = plane;
+    if (!skipHash) syncHash(`#/plane/${plane}`);
+    map.fitBounds(straddleBounds, { padding: [22, 22], animate: false });
+    renderPlane();
+  }
+
+  // ---- Dijkstra Courier Routing + Playable Sandbox Traveler ----
+  function computeRoute(s, e, strat) {
+    if (!poiMap.has(s) || !poiMap.has(e) || s === e) return null;
+    const dist = new Map([[s, 0]]), prev = new Map(), vis = new Set(), pq = [{ id: s, w: 0 }];
+    while (pq.length) {
+      pq.sort((a, b) => a.w - b.w);
+      const { id: u, w } = pq.shift();
+      if (vis.has(u)) continue; vis.add(u);
+      if (u === e) break;
+      for (const ed of (adj.get(u) || [])) {
+        const t = ed.rt.type;
+        if (strat === "land_only" && t !== "imperial_road" && t !== "mountain_trail") continue;
+        if (strat === "fastest" && t === "dimensional_portal") continue;
+        if ((REALM_RANK[ed.rt.min_realm || "蓄气"] || 0) > (REALM_RANK[playerRealm] || 3)) continue;
+        const c = t === "dimensional_portal" ? 0.5 : Math.max(0.2, ed.rt.travel_days || 1);
+        if (w + c < (dist.get(ed.to) ?? Infinity)) { dist.set(ed.to, w + c); prev.set(ed.to, { from: u, rt: ed.rt }); pq.push({ id: ed.to, w: w + c }); }
+      }
+    }
+    if (!prev.has(e)) return null;
+    const hops = []; let cur = e;
+    while (cur !== s) { const st = prev.get(cur); hops.unshift({ from: st.from, to: cur, rt: st.rt }); cur = st.from; }
+    return hops;
+  }
+
+  function stopTraveler() {
+    if (travelerTimer) { clearInterval(travelerTimer); travelerTimer = null; }
+    layerTraveler.clearLayers();
+  }
+
+  function computeMultiRoute(stops, strat) {
+    if (!stops || stops.length < 2) return { hops: null, error: "至少需要设定起点与终点。" };
+    const allHops = [];
+    for (let i = 0; i < stops.length - 1; i++) {
+      const a = stops[i], b = stops[i + 1];
+      const aName = poiMap.get(a)?.name || a;
+      const bName = poiMap.get(b)?.name || b;
+      if (a === b) return { hops: null, error: `第 ${i + 1} 段起终点相同（${aName}），请调整途径点。` };
+      const leg = computeRoute(a, b, strat);
+      if (!leg) return { hops: null, error: `第 ${i + 1} 段（${aName} → ${bName}）当前策略/境界无法直达，请调整境界或策略。` };
+      allHops.push(...leg);
+    }
+    return { hops: allHops, error: null };
+  }
+
+  const WALKER_SVG = `<svg viewBox="0 0 36 36" width="32" height="32" xmlns="http://www.w3.org/2000/svg">
+    <path d="M9 12 L18 5 L27 12 Z" fill="#d9a441" stroke="#3a2310" stroke-width="1.6"/>
+    <circle cx="18" cy="14.5" r="3.4" fill="#f5e3c3" stroke="#3a2310" stroke-width="1.4"/>
+    <line x1="11" y1="13" x2="26" y2="27" stroke="#c9d6e2" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M13 18 L23 18 L25 27 L11 27 Z" fill="#a82e24" stroke="#f5d27a" stroke-width="1.3"/>
+    <line x1="15" y1="27" x2="12" y2="33" stroke="#2c1a0e" stroke-width="2.4" stroke-linecap="round"/>
+    <line x1="21" y1="27" x2="25" y2="32.5" stroke="#2c1a0e" stroke-width="2.4" stroke-linecap="round"/>
+  </svg>`;
+  const BOAT_SVG = `<svg viewBox="0 0 36 36" width="32" height="32" xmlns="http://www.w3.org/2000/svg">
+    <path d="M18 6 L18 22 L28 19 Z" fill="#f6ecd4" stroke="#5b3b1e" stroke-width="1.4"/>
+    <path d="M16 9 L16 22 L9 19 Z" fill="#e9d8b5" stroke="#5b3b1e" stroke-width="1.2"/>
+    <path d="M5 23 L31 23 L27 29 L9 29 Z" fill="#7d4a26" stroke="#2c1a0e" stroke-width="1.5"/>
+    <path d="M4 31 Q10 29 18 31 T32 31" fill="none" stroke="#8fd3e6" stroke-width="1.8" stroke-linecap="round"/>
+  </svg>`;
+
+  function animateTraveler(hops) {
+    stopTraveler();
+    const steps = [];
+    hops.forEach((h) => {
+      const a = poiMap.get(h.from), b = poiMap.get(h.to);
+      if (a.plane === "real" && b.plane === "real") {
+        const wps = h.rt.from === h.from ? h.rt.waypoints : [...h.rt.waypoints].reverse();
+        const isBoat = h.rt.type === "river_waterway" || h.rt.type === "sea_route";
+        for (let k = 0; k < wps.length - 1; k++) {
+          const [x0, y0] = wps[k], [x1, y1] = wps[k + 1];
+          for (let sub = 0; sub < 3; sub++) {
+            const t = sub / 3;
+            steps.push({ x: x0 + (x1 - x0) * t, y: y0 + (y1 - y0) * t, dx: x1 - x0, isBoat });
+          }
+        }
+        const last = wps[wps.length - 1];
+        steps.push({ x: last[0], y: last[1], dx: 1, isBoat });
+      }
+    });
+    if (!steps.length) { showStatus("当前路线无真实界地面路段可供游历演示。"); return; }
+    let i = 0;
+    let curBoat = null;
+    const renderTok = (st) => {
+      const facing = st.dx < -0.5 ? " facing-left" : "";
+      const boatCls = st.isBoat ? " is-boat" : "";
+      return `<div class="traveler-avatar${boatCls}${facing}">${st.isBoat ? BOAT_SVG : WALKER_SVG}</div>`;
+    };
+    const tok = L.marker(pxToLL(steps[0].x, steps[0].y), {
+      icon: L.divIcon({ className: "jump-icon-wrap", html: renderTok(steps[0]), iconSize: null }),
+      zIndexOffset: 999,
+    }).addTo(layerTraveler);
+    curBoat = steps[0].isBoat;
+    let curLeft = steps[0].dx < -0.5;
+    travelerTimer = setInterval(() => {
+      i++;
+      if (i >= steps.length) { clearInterval(travelerTimer); travelerTimer = null; showStatus("游历行者已沿全部途径点抵达终点！"); return; }
+      const st = steps[i];
+      tok.setLatLng(pxToLL(st.x, st.y));
+      const left = st.dx < -0.5;
+      if (st.isBoat !== curBoat || left !== curLeft) {
+        curBoat = st.isBoat;
+        curLeft = left;
+        tok.setIcon(L.divIcon({ className: "jump-icon-wrap", html: renderTok(st), iconSize: null }));
+      }
+    }, 45);
+  }
+
+  function renderNavPath(hops, stops) {
+    layerNavPath.clearLayers();
+    if (!hops) return;
+    if (currentPlane !== "real" || viewMode !== "PLANE") switchPlane("real");
+    const allLL = [];
+    hops.forEach((h) => {
+      const a = poiMap.get(h.from), b = poiMap.get(h.to);
+      if (a.plane !== "real" || b.plane !== "real") return;
+      const wps = (h.rt.from === h.from ? h.rt.waypoints : [...h.rt.waypoints].reverse()).map(([x, y]) => pxToLL(x, y));
+      allLL.push(...wps);
+      L.polyline(wps, { color: "#1a1109", weight: 7, opacity: 0.55 }).addTo(layerNavPath);
+      L.polyline(wps, { color: "#ffd24d", weight: 3.5, dashArray: "12,12", className: "nav-route-flow" }).addTo(layerNavPath);
+    });
+    // Distinct ordered stop badges: 起 / 经1 / 经2 ... / 终
+    (stops || []).forEach((sid, idx) => {
+      const p = poiMap.get(sid);
+      if (!p || p.plane !== "real") return;
+      const isStart = idx === 0;
+      const isEnd = idx === stops.length - 1;
+      const cls = isStart ? "start" : isEnd ? "end" : "via";
+      const lbl = isStart ? "起" : isEnd ? "终" : `经${idx}`;
+      L.marker(pxToLL(p.x, p.y), {
+        icon: L.divIcon({ className: "jump-icon-wrap", html: `<div class="nav-stop-badge ${cls}">${lbl}</div>`, iconSize: null }),
+        zIndexOffset: isStart || isEnd ? 920 : 905,
+      }).addTo(layerNavPath);
+    });
+    if (allLL.length) map.fitBounds(L.latLngBounds(allLL), { padding: [80, 80], maxZoom: 4 });
+  }
+
+  function showRoutePanel(auto = true) {
+    openPanel("route");
+    const sortedPois = DATA.pois.filter((p) => isPoiVisible(p)).slice().sort((a, b) => a.name.localeCompare(b.name, "zh-CN"));
+    const buildOpts = (selId) => sortedPois.map((p) => `<option value="${escapeHtml(p.id)}"${p.id === selId ? " selected" : ""}>${escapeHtml(displayPoiName(p))}（${PLANE_LABELS[p.plane]}）</option>`).join("");
+    const result = auto ? computeMultiRoute(routeStops, routeStrategy) : { hops: null, error: null };
+    const hops = result.hops;
+    if (auto) {
+      if (hops) renderNavPath(hops, routeStops);
+      else layerNavPath.clearLayers();
+    }
+    const totalLi = hops ? hops.reduce((s, h) => s + (h.rt.distance_li || 0), 0) : 0;
+    const totalDays = hops ? hops.reduce((s, h) => s + (h.rt.travel_days || 0), 0).toFixed(1) : 0;
+    const totalSilver = hops ? hops.reduce((s, h) => s + (h.rt.travel_cost_silver || 0), 0) : 0;
+
+    const stopRows = routeStops.map((sid, idx) => {
+      const isStart = idx === 0;
+      const isEnd = idx === routeStops.length - 1;
+      const tagCls = isStart ? "start" : isEnd ? "end" : "via";
+      const tagTxt = isStart ? "起" : isEnd ? "终" : `经${idx}`;
+      return `<div class="stop-row">
+        <span class="stop-tag ${tagCls}">${tagTxt}</span>
+        <select class="stop-sel" data-idx="${idx}">${buildOpts(sid)}</select>
+        <button class="stop-act" data-move="${idx}" data-dir="-1" title="上移"${idx === 0 ? " disabled" : ""}>↑</button>
+        <button class="stop-act" data-move="${idx}" data-dir="1" title="下移"${idx === routeStops.length - 1 ? " disabled" : ""}>↓</button>
+        <button class="stop-act del" data-del="${idx}" title="移除"${routeStops.length <= 2 ? " disabled" : ""}>×</button>
+      </div>`;
+    }).join("");
+
+    panelBody.innerHTML = `
+      <h2 class="d-title">车夫驿站 · 多站寻路</h2>
+      <div class="route-form">
+        <label>行程节点（支持添加多个途经点 / 目的地）</label>
+        <div class="stop-list">${stopRows}</div>
+        <div class="btn-row" style="margin:4px 0 2px;">
+          <button class="p-btn dark" id="btnAddStop">+ 添加途经点</button>
+          <button class="p-btn dark" id="btnResetRoute">重置路线</button>
+        </div>
+        <label>策略</label><select id="selStrat"><option value="fastest">综合最快（官道+水路+海路）</option><option value="land_only">纯陆路官道</option><option value="portal">含跨界传送（界门/轮回）</option></select>
+        <label>当前角色境界</label><select id="selRealm"><option value="蓄气">蓄气境</option><option value="开窍">开窍境</option><option value="外景">外景境</option><option value="法身">法身境</option><option value="传说">传说境</option></select>
+        <div class="btn-row"><button class="p-btn" id="btnGoRoute">规划并高亮</button><button class="p-btn jade" id="btnWalk">沙盒游历出发</button></div>
+      </div>
+      ${hops ? `<div class="route-summary"><div class="rs-box"><strong>${totalLi} 里</strong><span>里程</span></div><div class="rs-box"><strong>${totalDays} 日</strong><span>耗时</span></div><div class="rs-box"><strong>${totalSilver} 两</strong><span>路费</span></div></div><div class="card-list">${hops.map((h, i) => `<div class="hop-item"><span class="hop-idx">${i + 1}</span><div><strong>${poiMap.get(h.from).name} → ${poiMap.get(h.to).name}</strong><br/><span style="color:var(--ivory-muted);">${ROUTE_NAMES[h.rt.type]} · ${h.rt.distance_li}里 · ${h.rt.travel_cost_silver}两</span></div></div>`).join("")}</div>` : result.error ? `<div class="d-sub" style="color:#ff9e94;">${result.error}</div>` : `<div class="d-sub">已重置，点击「规划并高亮」重新计算多站路线。</div>`}
+    `;
+
+    document.getElementById("selStrat").value = routeStrategy;
+    document.getElementById("selRealm").value = playerRealm;
+
+    panelBody.querySelectorAll(".stop-sel").forEach((el) => {
+      el.onchange = () => { routeStops[Number(el.dataset.idx)] = el.value; };
+    });
+    panelBody.querySelectorAll("[data-move]").forEach((btn) => {
+      btn.onclick = () => {
+        const i = Number(btn.dataset.move), d = Number(btn.dataset.dir), j = i + d;
+        if (j < 0 || j >= routeStops.length) return;
+        const tmp = routeStops[i]; routeStops[i] = routeStops[j]; routeStops[j] = tmp;
+        showRoutePanel(true);
+      };
+    });
+    panelBody.querySelectorAll("[data-del]").forEach((btn) => {
+      btn.onclick = () => {
+        if (routeStops.length <= 2) return;
+        routeStops.splice(Number(btn.dataset.del), 1);
+        showRoutePanel(true);
+      };
+    });
+    document.getElementById("btnAddStop").onclick = () => {
+      const candidates = ["poi_yuhai", "poi_shendu", "poi_changle", "poi_langya", "poi_yumen"];
+      const next = candidates.find((id) => poiMap.has(id) && !routeStops.includes(id))
+        || DATA.pois.find((p) => p.plane === "real" && !routeStops.includes(p.id))?.id
+        || routeStops[routeStops.length - 1];
+      routeStops.splice(Math.max(1, routeStops.length - 1), 0, next);
+      showRoutePanel(false);
+    };
+    document.getElementById("btnResetRoute").onclick = () => {
+      stopTraveler();
+      layerNavPath.clearLayers();
+      routeStops = DEFAULT_STOPS.slice();
+      routeStrategy = "fastest";
+      playerRealm = "外景";
+      showStatus("已重置寻路路线与游历行者");
+      showRoutePanel(false);
+    };
+    document.getElementById("btnGoRoute").onclick = () => {
+      routeStrategy = document.getElementById("selStrat").value;
+      playerRealm = document.getElementById("selRealm").value;
+      showRoutePanel(true);
+    };
+    document.getElementById("btnWalk").onclick = () => {
+      routeStrategy = document.getElementById("selStrat").value;
+      playerRealm = document.getElementById("selRealm").value;
+      const res = computeMultiRoute(routeStops, routeStrategy);
+      if (res.hops) { renderNavPath(res.hops, routeStops); animateTraveler(res.hops); }
+      else showStatus(res.error || "请先规划有效路线");
+    };
+  }
+
+  function showPoiDetail(pid, skipHash = false, forceFly = false) {
+    const p = poiMap.get(pid); if (!p) return;
+    if (!isPoiVisible(p)) {
+      const needVol = parsePoiVolume(p.first_chapter);
+      showStatus(`「${p.name}」初见于第${needVol}卷，当前进度（${VOLUME_NAMES[activeVolume]}）已防剧透隐藏。`);
+      return;
+    }
+    if (viewMode === "PLANE" && p.plane && p.plane !== currentPlane) {
+      switchPlane(p.plane, true);
+    }
+    openPanel("detail");
+    setSelectedNode(pid);
+    if (!skipHash) syncHash(`#/poi/${pid}`);
+    if (viewMode === "SW" && p.region_id === activeSwId) {
+      focusOnPoint((p.local_x || 0.5) * curSwW, (p.local_y || 0.5) * curSwH, forceFly, 2.5);
+    } else if (viewMode === "PLANE" && p.plane === currentPlane) {
+      focusOnPoint(p.x, p.y, forceFly, 3.2);
+    }
+    const { url, state } = spriteUrlForEra(p);
+    const fallbackSrc = escapeHtml(p.sprite || "");
+    const pLabel = displayPoiName(p);
+    const reg = regionMap.get(p.region_id);
+    const distLi = (p.plane === "real" && shendu) ? Math.round(Math.hypot(p.x - shendu.x, p.y - shendu.y) * LI_PER_PX) : null;
+    const visLoot = (p.loot || []).filter((l) => parsePoiVolume(l.source) <= activeVolume);
+    const lootHtml = visLoot.map((l) => `<div class="mini-card"><div><div class="mc-title">${escapeHtml(l.name)}</div><div class="mc-desc">${escapeHtml(l.kind)} · ${escapeHtml(l.realm)} · ${escapeHtml(l.source)}</div></div></div>`).join("");
+
+    // Matching factions & sects from DATA.factions
+    const facHits = (DATA.factions || []).filter((f) => {
+      if ((f.hq_poi || f.hq_poi_id) === p.id) return true;
+      const fn = (f.name || "").replace(/[·（(].*$/, "");
+      return fn.length >= 2 && (`${p.name} ${p.faction || ""} ${p.canon_note || ""}`).includes(fn);
+    });
+    const facHtml = facHits.slice(0, 4).map((f) => `<div class="mini-card"><div><div class="mc-title">${escapeHtml(f.name)}</div><div class="mc-desc">${escapeHtml(f.alignment || f.camp || "势力")}${f.leader ? ` · 代表：${escapeHtml(f.leader)}` : ""}${f.summary ? ` · ${escapeHtml(f.summary)}` : ""}</div></div></div>`).join("");
+
+    // Direct connected routes / neighbors
+    const edges = (adj.get(p.id) || []).filter((e) => {
+      const np = poiMap.get(e.to);
+      return np && isPoiVisible(np);
+    });
+    const edgeHtml = edges.slice(0, 8).map((e) => {
+      const np = poiMap.get(e.to);
+      const rt = e.rt;
+      const meta = [ROUTE_NAMES[rt.type] || "路线", rt.distance_li ? `${rt.distance_li} 里` : "", rt.travel_days ? `${rt.travel_days} 日` : ""].filter(Boolean).join(" · ");
+      return `<div class="mini-card" data-jump-poi="${escapeHtml(np.id)}"><img class="thumb" src="${escapeHtml(np.sprite)}" onerror="this.style.display='none'"/><div><div class="mc-title">${escapeHtml(displayPoiName(np))}</div><div class="mc-desc">${escapeHtml(meta)}</div></div></div>`;
+    }).join("");
+
+    // Era state transitions (only up to current activeVolume)
+    const ERA_MAX_VOL = { era_1: 3, era_2: 4, era_3: 6, era_4: 7, era_5: 8 };
+    const eraMap = new Map(DATA.eras.map((e) => [e.id, e.label]));
+    const eraChips = Object.entries(p.era_overrides || {})
+      .filter(([eid, st]) => st !== "normal" && (ERA_MAX_VOL[eid] || 8) <= activeVolume)
+      .map(([eid, st]) => `<span class="era-state-chip ${st}">${escapeHtml(eraMap.get(eid) || eid)}：${st === "sealed" ? "封印/蛰伏" : "损毁/变迁"}</span>`)
+      .join("");
+
+    // Structured non-verbatim Chronicle built from metadata (zero raw novel text!)
+    const chron = [];
+    if (p.first_chapter) {
+      chron.push({ vol: p.first_chapter, text: `初见记载：${p.canon_note || pLabel}` });
+    }
+    (p.chapter_events || []).filter((ev) => ev.volume <= activeVolume).forEach((ev) => {
+      chron.push({ vol: `第${ev.volume}卷 · ${ev.chapter}`, text: `典籍频现（${ev.hits} 处记载）` });
+    });
+    visLoot.forEach((l) => {
+      chron.push({ vol: l.source || p.first_chapter || "典籍", text: `涉录「${l.name}」（${l.kind} · ${l.realm}）` });
+    });
+    if (p.has_interior && DATA.interior_maps[p.id]) {
+      const im = DATA.interior_maps[p.id];
+      im.buildings.filter((bd) => parsePoiVolume(bd.first_chapter) <= activeVolume).slice(0, 4).forEach((bd) => {
+        chron.push({ vol: bd.first_chapter || "内图", text: `${bd.name}：${bd.desc}` });
+      });
+    }
+    const chronHtml = chron.map((c) => `<div class="chronicle-item"><span class="chronicle-vol">${escapeHtml(c.vol)}</span><span class="chronicle-note">${escapeHtml(c.text)}</span></div>`).join("");
+    const mentionsHtml = p.mentions ? `<span class="mentions-badge">全书 ${p.mentions} 次提及</span>` : "";
+    const figuresHtml = (p.key_figures && p.key_figures.length)
+      ? `<div class="d-section"><h3>原著关联人物（${p.key_figures.length}）${activeVolume < 8 ? ` <small style="font-weight:400;color:#8a6a44;">（部分后期人物详见卷八）</small>` : ""}</h3><div class="figure-chip-row">${(activeVolume < 8 ? p.key_figures.slice(0, 6) : p.key_figures).map((fn) => `<a class="figure-chip" href="${wikiHref(`#/char/${encodeURIComponent(fn)}`)}" title="查看「${escapeHtml(fn)}」人物Wiki与足迹">${escapeHtml(fn)}</a>`).join("")}</div></div>`
+      : "";
+    const cxA = (window.CODEX_DATA && window.CODEX_DATA.arsenal) || { weapons: [], manuals: [] };
+    const cxWeapons = cxA.weapons.filter((w) => w.poi_id === pid && (activeVolume >= 8 || !w.vol || w.vol <= activeVolume));
+    const cxManuals = cxA.manuals.filter((m) => m.poi_id === pid && (activeVolume >= 8 || !m.vol || m.vol <= activeVolume));
+    const cxTotal = cxWeapons.length + cxManuals.length;
+    const codexArsenalHtml = cxTotal
+      ? `<div class="d-section"><h3>关联神兵与绝学（${cxTotal}）</h3><div class="figure-chip-row">${cxWeapons.map((w) => `<a class="figure-chip" href="${wikiHref(`#/arsenal/${encodeURIComponent(w.name)}`)}" title="${escapeHtml(w.tier)} · ${escapeHtml(w.title)}">${w.tier === "彼岸奇物" ? "✦" : "⚔"} ${escapeHtml(w.name)}</a>`).join("")}${cxManuals.map((m) => `<a class="figure-chip" href="${wikiHref(`#/arsenal/${encodeURIComponent(m.name)}`)}" title="${escapeHtml(m.school)} · ${escapeHtml(m.tier)}">📜 ${escapeHtml(m.name)}</a>`).join("")}</div></div>`
+      : "";
+
+    panelBody.innerHTML = `
+      <div class="dossier-card">
+        <div class="dossier-stamp">档 · ${escapeHtml(pLabel)}</div>
+        <div class="sprite-pedestal"><img src="${escapeHtml(url)}" onerror="this.onerror=null;this.src='${fallbackSrc}'" alt="${escapeHtml(pLabel)}"/><div><h2 class="d-title">${escapeHtml(pLabel)}</h2><div style="font-size:11px;color:#5a4128;">${LAYER_LABELS[p.building_layer] || "地标"} · ${escapeHtml(p.first_chapter || "")}${mentionsHtml}${state !== "normal" ? ` · 当前态：${state}` : ""}</div></div></div>
+        <div class="d-badges"><span class="badge cinnabar">${p.recommended_realm}</span><span class="badge gold">${p.zone_safety}</span>${(p.services || []).map((s) => `<span class="badge jade">${s}</span>`).join("")}</div>
+        <p class="dossier-dropcap">${p.canon_note || ""}</p>
+        <div class="dossier-meta-grid">
+          <strong>所属域界</strong><span>${reg ? reg.name : PLANE_LABELS[p.plane] || ""}</span>
+          ${distLi !== null ? `<strong>距神都</strong><span>${p.id === "poi_shendu" ? "天下中枢（0 里）" : `约 ${distLi} 里`} ｜ 坐标 (${Math.round(p.x)}, ${Math.round(p.y)})</span>` : `<strong>所在位面</strong><span>${PLANE_LABELS[p.plane] || "独立界域"}</span>`}
+          ${p.faction ? `<strong>归属势力</strong><span>${p.faction}</span>` : ""}
+        </div>
+        ${reg && reg.summary ? `<p class="dossier-reg-desc">${reg.summary}</p>` : ""}
+      </div>
+      <div class="btn-row"><button class="p-btn dark" id="btnF">设为起点</button><button class="p-btn dark" id="btnV">+ 途经点</button><button class="p-btn" id="btnT">设为终点</button></div>
+      <div class="btn-row">
+        ${p.has_interior ? `<button class="p-btn jade" id="btnL2">步入 L2 精细内图</button>` : ""}
+        <button class="p-btn dark" id="btnFlyTo">缩放聚焦</button>
+        <button class="p-btn dark" id="btnCopyLink">复制链接</button>
+      </div>
+      ${eraChips ? `<div class="d-section"><h3>世局变迁</h3><div class="era-chip-row">${eraChips}</div></div>` : ""}
+      ${figuresHtml}
+      ${codexArsenalHtml}
+      ${facHtml ? `<div class="d-section"><h3>关联势力与传承</h3><div class="card-list">${facHtml}</div></div>` : ""}
+      ${edgeHtml ? `<div class="d-section"><h3>四通八达 · 直连路线（${edges.length}）</h3><div class="card-list">${edgeHtml}</div></div>` : ""}
+      ${chronHtml ? `<div class="d-section"><h3>卷章编年史（至${VOLUME_NAMES[activeVolume]}）</h3><div class="chronicle-list">${chronHtml}</div></div>` : ""}
+      ${lootHtml ? `<div class="d-section"><h3>此处产出功法 / 神兵</h3><div class="card-list">${lootHtml}</div></div>` : ""}
+    `;
+    panelBody.querySelectorAll("[data-jump-poi]").forEach((el) => {
+      el.onclick = () => showPoiDetail(el.dataset.jumpPoi, false, false);
+    });
+    document.getElementById("btnF").onclick = () => { routeStops[0] = pid; showRoutePanel(false); };
+    document.getElementById("btnV").onclick = () => {
+      routeStops.splice(Math.max(1, routeStops.length - 1), 0, pid);
+      showRoutePanel(true);
+    };
+    document.getElementById("btnT").onclick = () => { routeStops[routeStops.length - 1] = pid; showRoutePanel(true); };
+    document.getElementById("btnFlyTo").onclick = () => {
+      if (viewMode === "SW" && p.region_id === activeSwId) focusOnPoint((p.local_x || 0.5) * curSwW, (p.local_y || 0.5) * curSwH, true, 2.8);
+      else focusOnPoint(p.x, p.y, true, 3.6);
+    };
+    document.getElementById("btnCopyLink").onclick = () => {
+      const link = `${location.origin}${location.pathname}#/poi/${pid}`;
+      navigator.clipboard?.writeText(link).catch(() => {});
+      showStatus(`已复制直达链接：#/poi/${pid}`);
+    };
+    const b2 = document.getElementById("btnL2");
+    if (b2) b2.onclick = () => enterL2(pid);
+  }
+
+  function showRegionDetail(rid) {
+    const r = regionMap.get(rid); if (!r) return;
+    openPanel("detail");
+    const rPois = DATA.pois.filter((p) => p.region_id === rid && isPoiVisible(p));
+    const rFiguresHtml = (r.key_figures && r.key_figures.length)
+      ? `<div class="d-section"><h3>原著关联人物（${r.key_figures.length}）</h3><div class="figure-chip-row">${(activeVolume < 8 ? r.key_figures.slice(0, 6) : r.key_figures).map((fn) => `<a class="figure-chip" href="${wikiHref(`#/char/${encodeURIComponent(fn)}`)}" title="查看「${escapeHtml(fn)}」人物Wiki与足迹">${escapeHtml(fn)}</a>`).join("")}</div></div>`
+      : "";
+    panelBody.innerHTML = `<h2 class="d-title">${escapeHtml(r.name)}</h2><div class="d-sub">${escapeHtml(r.subtitle || "")}</div><p>${escapeHtml(r.summary)}</p>${rFiguresHtml}<div class="d-section"><h3>域内据点（${rPois.length}）</h3><div class="card-list">${rPois.map((p) => `<div class="mini-card" data-p="${escapeHtml(p.id)}"><img class="thumb" src="${escapeHtml(p.sprite)}"/><div><div class="mc-title">${escapeHtml(displayPoiName(p))}</div><div class="mc-desc">${escapeHtml(p.first_chapter)}</div></div></div>`).join("")}</div></div>`;
+    panelBody.querySelectorAll("[data-p]").forEach((el) => { el.onclick = () => showPoiDetail(el.dataset.p); });
+  }
+
+  function showInteriorOverview(im) {
+    openPanel("detail");
+    const visBldgs = im.buildings.filter((bd) => parsePoiVolume(bd.first_chapter) <= activeVolume);
+    panelBody.innerHTML = `<h2 class="d-title">${escapeHtml(im.title)}</h2><div class="d-sub">${escapeHtml(im.subtitle)}</div><div class="d-section"><h3>独立建筑群（${visBldgs.length}/${im.buildings.length} 栋）</h3><div class="card-list">${visBldgs.map((bd) => `<div class="mini-card" data-bd="${escapeHtml(bd.id)}"><img class="thumb" src="${escapeHtml(bd.sprite)}"/><div><div class="mc-title">${escapeHtml(bd.name)}</div><div class="mc-desc">${escapeHtml(bd.first_chapter)}</div></div></div>`).join("")}</div></div>`;
+    panelBody.querySelectorAll("[data-bd]").forEach((el) => { el.onclick = () => { const bd = im.buildings.find((x) => x.id === el.dataset.bd); if (bd) showInteriorBuildingDetail(im, bd); }; });
+  }
+
+  function showInteriorBuildingDetail(im, bd, forceFly = false) {
+    openPanel("detail");
+    setSelectedNode(bd.id);
+    if (viewMode === "L2") focusOnPoint(bd.u * SUB_W, bd.v * SUB_H, forceFly, 2.8);
+    const mentionsHtml = bd.mentions ? `<span class="mentions-badge">全书 ${bd.mentions} 次提及</span>` : "";
+    const figuresHtml = (bd.key_figures && bd.key_figures.length)
+      ? `<div class="d-section"><h3>原著关联人物（${bd.key_figures.length}）</h3><div class="figure-chip-row">${(activeVolume < 8 ? bd.key_figures.slice(0, 6) : bd.key_figures).map((fn) => `<a class="figure-chip" href="${wikiHref(`#/char/${encodeURIComponent(fn)}`)}" title="查看「${escapeHtml(fn)}」人物Wiki与足迹">${escapeHtml(fn)}</a>`).join("")}</div></div>`
+      : "";
+    const evs = (bd.chapter_events || []).filter((ev) => ev.volume <= activeVolume);
+    const evHtml = evs.length
+      ? `<div class="d-section"><h3>相关卷章索引（至${VOLUME_NAMES[activeVolume]}）</h3><div class="chronicle-list">${evs.map((ev) => `<div class="chronicle-item"><span class="chronicle-vol">第${ev.volume}卷 · ${ev.chapter}</span><span class="chronicle-note">典籍频现（${ev.hits} 处）</span></div>`).join("")}</div></div>`
+      : "";
+    panelBody.innerHTML = `<div class="dossier-card"><div class="dossier-stamp">内图 · ${bd.name}</div><div class="sprite-pedestal"><img src="${bd.sprite}" alt="${bd.name}"/><div><h2 class="d-title">${bd.name}</h2><div style="font-size:11px;color:#5a4128;">${bd.first_chapter || ""}${mentionsHtml}</div></div></div><p class="dossier-dropcap">${bd.desc || ""}</p></div><div class="btn-row"><button class="p-btn dark" id="btnFlyL2">缩放聚焦</button><button class="p-btn dark" id="bBack">← 返回建筑群清单</button></div>${figuresHtml}${evHtml}`;
+    document.getElementById("btnFlyL2").onclick = () => focusOnPoint(bd.u * SUB_W, bd.v * SUB_H, true, 3.2);
+    document.getElementById("bBack").onclick = () => showInteriorOverview(im);
+  }
+
+  function showSmallWorldsPanel() {
+    openPanel("worlds");
+    const allSws = DATA.regions.filter((r) => r.layer === "small_world");
+    const sws = allSws.filter((r) => isCosmosRegionVisible(r));
+    panelBody.innerHTML = `<h2 class="d-title">原著小世界（已解锁 ${sws.length}/${allSws.length}）</h2><div class="btn-row"><button class="p-btn" id="btnGoCosmos">✦ 打开诸天星海总图</button></div><div class="card-list">${sws.map((sw) => `<div class="mini-card" data-sw="${sw.id}"><div><div class="mc-title">${sw.name}</div><div class="mc-desc">${sw.entry_type} · ${sw.subtitle}</div></div></div>`).join("")}</div>`;
+    document.getElementById("btnGoCosmos").onclick = () => switchPlane("cosmos");
+    panelBody.querySelectorAll("[data-sw]").forEach((el) => { el.onclick = () => enterSmallWorld(el.dataset.sw); });
+  }
+
+  function showAssetsPanel(filter = "sprite") {
+    openPanel("assets");
+    const A = DATA.assets; if (!A) return;
+    const S = A.summary;
+    const uBadge = (x) => (x.unused || x.used_count === 0) ? ` <span class="badge-unused">未使用</span>` : "";
+    const uCls = (x) => (x.unused || x.used_count === 0) ? " is-unused" : "";
+    const chipDefs = [
+      ["sprite", `手绘精灵 (${S.active_sprite_count ?? S.sprite_count}/${S.sprite_count})`],
+      ["terrain", `地形/位面 (${S.active_terrain_count ?? S.terrain_and_plane_count}/${S.terrain_and_plane_count})`],
+      ["sw", `小世界画卷 (${S.active_sw_count ?? S.small_world_bg_count}/${S.small_world_bg_count})`],
+      ["data", `数据库 (${S.data_bundle_count})`],
+    ];
+    if ((S.bespoke_queued || 0) > 0) chipDefs.splice(3, 0, ["queue", `待独绘 (${S.bespoke_queued})`]);
+    const chips = chipDefs.map(([k, l]) => `<button class="chip${filter === k ? " active" : ""}" data-af="${k}">${l}</button>`).join("");
+    let html = "";
+    if (filter === "sprite") {
+      html = `<div class="asset-grid">${A.sprites.map((sp) => `<div class="asset-card${uCls(sp)}" data-hl="${sp.unused ? "" : sp.id}" data-preview-src="${sp.path}" data-preview-title="${sp.name}${sp.unused ? "（未使用）" : ""}" data-preview-meta="${sp.scope} · ${sp.unused ? "未使用" : `引用 ${sp.used_count} 次`}" title="点击查看大图预览"><img src="${sp.path}" loading="lazy" decoding="async"/><div class="ac-name">${sp.name}${uBadge(sp)}</div><div class="ac-meta">${sp.scope} · ${sp.unused ? "未使用" : `引用 ${sp.used_count}`}</div></div>`).join("")}</div>`;
+    } else if (filter === "terrain") {
+      html = `<div class="card-list">${A.terrains.map((t) => `<div class="mini-card${uCls(t)}" data-preview-src="${t.path}" data-preview-title="${t.name}${t.unused ? "（未使用）" : ""}" data-preview-meta="${t.width}×${t.height} · ${t.scope}" title="点击查看大图预览"><img class="thumb" src="${t.path}" loading="lazy" decoding="async" style="width:54px;height:36px;object-fit:cover;"/><div><div class="mc-title">${t.name}${uBadge(t)}</div><div class="mc-desc">${t.width}×${t.height} · ${t.scope}</div></div></div>`).join("")}</div>`;
+    } else if (filter === "sw") {
+      html = `<div class="card-list">${(A.small_world_bgs || []).map((t) => `<div class="mini-card${uCls(t)}" data-preview-src="${t.path}" data-preview-title="${t.name}${t.unused ? "（未使用）" : ""}" data-preview-meta="${t.width}×${t.height} · ${t.scope}" title="点击查看大图预览"><img class="thumb" src="${t.path}" loading="lazy" decoding="async" style="width:54px;height:36px;object-fit:cover;"/><div><div class="mc-title">${t.name}${uBadge(t)}</div><div class="mc-desc">${t.width}×${t.height} · ${t.scope}</div></div></div>`).join("")}</div>`;
+    } else if (filter === "queue") {
+      const qList = (A.bespoke_queue || []).slice(0, 80);
+      html = `<div class="d-sub">已独绘 <strong>${S.bespoke_done || 0}</strong> 项，待独绘 <strong>${S.bespoke_queued || 0}</strong> 项（共 ${S.bespoke_total || 0} 项）。</div><div class="card-list">${qList.map((q) => `<div class="mini-card"><div><div class="mc-title">${q.name} ${q.status === "queued" ? "<span style='color:#d9a84c;'>[待独绘]</span>" : "<span style='color:#6ab598;'>[已独绘]</span>"}</div><div class="mc-desc">${q.region} · ${q.first_chapter || q.batch}</div></div></div>`).join("")}</div>`;
+    } else {
+      html = `<div class="card-list">${A.data_bundles.map((d) => `<div class="mini-card"><div><div class="mc-title">${d.name}</div><div class="mc-desc">${d.id}.${d.format.toLowerCase()} · ${Math.round(d.bytes / 1024)}KB</div></div></div>`).join("")}</div>`;
+    }
+    panelBody.innerHTML = `<h2 class="d-title">手绘原画资产库</h2><div class="d-sub">在用精灵 <strong>${S.active_sprite_count ?? S.sprite_count}</strong>/${S.sprite_count} · 在用底图 <strong>${S.active_terrain_count ?? S.terrain_and_plane_count}</strong>/${S.terrain_and_plane_count} · 在用画卷 <strong>${S.active_sw_count ?? S.small_world_bg_count}</strong>/${S.small_world_bg_count}（旧版资源已标记「未使用」并排至末尾，点击可放大预览）</div><div class="chip-row">${chips}</div>${html}`;
+    panelBody.querySelectorAll("[data-af]").forEach((b) => { b.onclick = () => showAssetsPanel(b.dataset.af); });
+    panelBody.querySelectorAll("[data-preview-src]").forEach((el) => {
+      el.onclick = () => openAssetLightbox({
+        src: el.dataset.previewSrc,
+        title: el.dataset.previewTitle,
+        meta: el.dataset.previewMeta,
+        path: el.dataset.previewSrc,
+        spriteId: el.dataset.hl || "",
+      });
+    });
+  }
+
+  function showCodexPanel() {
+    openPanel("detail");
+    const l2Arr = Object.values(DATA.interior_maps);
+    const capitals = l2Arr.filter((im) => {
+      const p = poiMap.get(im.poi_id);
+      return p && p.building_layer === "city";
+    });
+    const clans = l2Arr.filter((im) => {
+      const p = poiMap.get(im.poi_id);
+      return p && p.building_layer === "clan";
+    });
+    const sects = l2Arr.filter((im) => !capitals.includes(im) && !clans.includes(im));
+    const card = (im) => `<div class="mini-card" data-l2="${im.poi_id}"><img class="thumb" src="${im.buildings[0].sprite}"/><div><div class="mc-title">${im.title}</div><div class="mc-desc">${im.buildings.length} 栋独立建筑</div></div></div>`;
+    const S = DATA.assets?.summary || {};
+    const exportBtnHtml = IS_DEV_MODE ? `<div class="btn-row"><button class="p-btn dark" id="btnExportCoords">导出当前坐标 JSON</button></div>` : "";
+    panelBody.innerHTML = `<h2 class="d-title">舆图总纲 · 四级舆图体系</h2><div class="d-badges"><span class="badge cinnabar">${S.sprite_count || 143} 独绘精灵</span><span class="badge jade">${l2Arr.length} 座 L2 内图</span><span class="badge gold">18 处小世界</span></div>${exportBtnHtml}<div class="d-section"><h3>皇都与区域主城（${capitals.length}）</h3><div class="card-list">${capitals.map(card).join("")}</div></div><div class="d-section"><h3>顶尖世家与名港（${clans.length}）</h3><div class="card-list">${clans.map(card).join("")}</div></div><div class="d-section"><h3>核心宗门圣地（${sects.length}）</h3><div class="card-list">${sects.map(card).join("")}</div></div>`;
+    panelBody.querySelectorAll("[data-l2]").forEach((el) => { el.onclick = () => enterL2(el.dataset.l2); });
+    const expBtn = document.getElementById("btnExportCoords");
+    if (expBtn) expBtn.onclick = () => {
+      const blob = new Blob([JSON.stringify(DATA.pois.map((p) => ({ id: p.id, name: p.name, plane: p.plane, x: p.x, y: p.y })), null, 2)], { type: "application/json" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "yishizhizun_pois.json"; a.click();
+    };
+  }
+
+  function showStatus(txt) {
+    document.getElementById("statusBannerText").textContent = txt;
+    document.getElementById("statusBanner").classList.remove("hidden");
+  }
+
+  // Events: Unified 8-Volume Reading & Era Bar
+  document.querySelectorAll("#volumeBar .vol-node").forEach((b) => {
+    b.onclick = () => setVolume(Number(b.dataset.vol), false);
+  });
+  document.getElementById("btnRoute").onclick = () => showRoutePanel(true);
+  document.getElementById("btnAssets").onclick = () => showAssetsPanel("sprite");
+  document.getElementById("btnOverview").onclick = () => showCodexPanel();
+  document.getElementById("btnLayers").onclick = () => document.getElementById("layerPopover").classList.toggle("hidden");
+  document.getElementById("btnClosePopover").onclick = () => document.getElementById("layerPopover").classList.add("hidden");
+  document.getElementById("btnEditor").onclick = (e) => {
+    editorMode = !editorMode;
+    e.currentTarget.classList.toggle("active", editorMode);
+    showStatus(editorMode ? "编辑模式已开启：可拖拽任意建筑图标微调坐标" : "已退出编辑模式");
+    if (viewMode === "PLANE") renderPlane();
+  };
+  document.getElementById("btnReset").onclick = () => { stopTraveler(); stopJourney(); layerNavPath.clearLayers(); switchPlane("real"); };
+  document.getElementById("btnHome").onclick = () => { switchPlane("real"); };
+  const btnL2Mode = document.getElementById("btnL2Mode");
+  if (btnL2Mode) btnL2Mode.onclick = () => { l2PinMode = l2PinMode === "compact" ? "full" : "compact"; updateHud(); };
+
+  // Touch-friendly dropdown toggle for 典籍百科 ▾
+  const wikiMenuWrap = document.getElementById("wikiMenuWrap");
+  const btnWikiMenu = document.getElementById("btnWikiMenu");
+  if (wikiMenuWrap && btnWikiMenu) {
+    btnWikiMenu.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const open = wikiMenuWrap.classList.toggle("is-open");
+      btnWikiMenu.setAttribute("aria-expanded", String(open));
+    });
+    document.addEventListener("click", (e) => {
+      if (!wikiMenuWrap.contains(e.target)) {
+        wikiMenuWrap.classList.remove("is-open");
+        btnWikiMenu.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
+  // ---- 孟奇足迹漫游 (Chronological Playback, anti-spoiler aware!) ----
+  const MENGQI_JOURNEY = [
+    { id: "poi_shaolin", vol: 1, title: "卷一 · 少室拜师", sub: "莲台山少林寺剃度习武，初入江湖" },
+    { id: "poi_maoling", vol: 1, title: "卷一 · 茂陵历练", sub: "初入轮回空间，历练江东水乡" },
+    { id: "poi_xijiange", vol: 2, title: "卷二 · 华洲洗剑", sub: "结交江芷微、张远山等天骄" },
+    { id: "poi_shendu", vol: 3, title: "卷三 · 神都风云", sub: "入大晋皇城，卷入世家与魔教暗流" },
+    { id: "poi_guangling", vol: 4, title: "卷四 · 广陵风波", sub: "天下大势渐起，正邪大战将至" },
+    { id: "poi_langya", vol: 5, title: "卷五 · 琅琊阮氏", sub: "探访名门，修成外景强绝之身" },
+    { id: "poi_yuhai", vol: 5, title: "卷五 · 瀚海鱼海", sub: "西出玉门关，涉足西域瀚海" },
+    { id: "poi_changle", vol: 7, title: "卷七 · 北周长乐", sub: "大周一统，末劫暗涌，争锋封天台" },
+    { id: "poi_yuxugong", vol: 8, title: "卷八 · 昆仑玉虚", sub: "诸果之因，证道玉虚宫俯瞰诸天" },
+  ];
+  function stopJourney() {
+    journeyActive = false;
+    if (journeyStopTimer) { clearTimeout(journeyStopTimer); journeyStopTimer = null; }
+    const toast = document.getElementById("journeyToast");
+    if (toast) toast.classList.add("hidden");
+    const btn = document.getElementById("btnJourney");
+    if (btn) { btn.classList.remove("active"); btn.textContent = "足迹"; }
+  }
+  function startJourney() {
+    const stops = MENGQI_JOURNEY.filter((st) => st.vol <= activeVolume && poiMap.has(st.id));
+    if (stops.length < 2) {
+      showStatus("当前卷次可回放节点不足，请将卷次调至卷二及以上。");
+      return;
+    }
+    stopTraveler();
+    if (viewMode !== "PLANE" || currentPlane !== "real") switchPlane("real", true);
+    journeyActive = true;
+    const btn = document.getElementById("btnJourney");
+    if (btn) { btn.classList.add("active"); btn.textContent = "停止"; }
+    const toast = document.getElementById("journeyToast");
+    const tEl = document.getElementById("journeyStageTitle");
+    const sEl = document.getElementById("journeyStageSub");
+    if (toast) toast.classList.remove("hidden");
+
+    // Draw overview polyline connecting the unlocked journey stops
+    layerNavPath.clearLayers();
+    const pts = stops.map((st) => {
+      const p = poiMap.get(st.id);
+      return pxToLL(p.x, p.y);
+    });
+    L.polyline(pts, { color: "#1a1109", weight: 6, opacity: 0.45 }).addTo(layerNavPath);
+    L.polyline(pts, { color: "#ffd24d", weight: 3, dashArray: "10,10", className: "nav-route-flow" }).addTo(layerNavPath);
+
+    let idx = 0;
+    const step = () => {
+      if (!journeyActive) return;
+      if (idx >= stops.length) {
+        if (tEl) tEl.textContent = `已回放至${VOLUME_NAMES[activeVolume]}`;
+        if (sEl) sEl.textContent = "孟奇阶段足迹漫游完毕";
+        journeyStopTimer = setTimeout(stopJourney, 2400);
+        return;
+      }
+      const st = stops[idx];
+      const p = poiMap.get(st.id);
+      if (tEl) tEl.textContent = `${idx + 1}/${stops.length} · ${st.title}`;
+      if (sEl) sEl.textContent = st.sub;
+      setSelectedNode(p.id);
+      layerTraveler.clearLayers();
+      L.marker(pxToLL(p.x, p.y), {
+        icon: L.divIcon({ className: "jump-icon-wrap", html: `<div class="traveler-avatar">${WALKER_SVG}</div>`, iconSize: null }),
+        zIndexOffset: 999,
+      }).addTo(layerTraveler);
+      map.flyTo(pxToLL(p.x, p.y), Math.max(2.6, Math.min(3.3, map.getZoom())), { duration: 0.9 });
+      idx += 1;
+      journeyStopTimer = setTimeout(step, 2600);
+    };
+    step();
+  }
+  const btnJourney = document.getElementById("btnJourney");
+  if (btnJourney) btnJourney.onclick = () => { if (journeyActive) stopJourney(); else startJourney(); };
+  document.getElementById("btnStopJourney")?.addEventListener("click", () => stopJourney());
+  document.getElementById("btnStepBack").onclick = () => {
+    if (viewMode === "SW") switchPlane("cosmos");
+    else switchPlane(currentPlane === "cosmos" ? "real" : currentPlane);
+  };
+  document.getElementById("btnClosePanel").onclick = closePanel;
+  let activeFactionId = null;
+  function clearFactionHighlight() {
+    activeFactionId = null;
+    document.querySelectorAll(".bldg-node.faction-hl, .bldg-node.faction-dim").forEach((el) => {
+      el.classList.remove("faction-hl", "faction-dim");
+    });
+    layerSelection.clearLayers();
+  }
+  function showFactionsPanel() {
+    openPanel("detail");
+    const F = (window.CODEX_DATA && window.CODEX_DATA.factions) || [];
+    panelBody.innerHTML = `<h2 class="d-title">势力版图高亮（${F.length}）</h2>
+      <p style="font-size:12px;color:#5a4128;margin:4px 0 10px;">点击任意势力即可在世界地图上高亮其全部据点。</p>
+      <div class="btn-row"><button class="p-btn dark" id="btnClrFac">清除高亮</button><a class="p-btn" href="wiki.html?v=771#/factions" style="text-decoration:none;display:inline-flex;align-items:center;">打开势力图鉴 ↗</a></div>
+      <div class="card-list">${F.map((f) => `<div class="mini-card" data-fac="${f.id}"><div><div class="mc-title"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${f.color};margin-right:6px;"></span>${f.name}</div><div class="mc-desc">${f.camp} · ${f.pois.length} 处据点</div></div></div>`).join("")}</div>`;
+    document.getElementById("btnClrFac").onclick = () => clearFactionHighlight();
+    panelBody.querySelectorAll("[data-fac]").forEach((el) => {
+      el.onclick = () => highlightFaction(el.dataset.fac);
+    });
+  }
+  function applyFactionVisuals(fid, fitMap = true) {
+    const F = (window.CODEX_DATA && window.CODEX_DATA.factions) || [];
+    const fac = F.find((x) => x.id === fid);
+    if (!fac) return;
+    const idSet = new Set(fac.poi_ids || []);
+    layerSelection.clearLayers();
+    const fitPts = [];
+    document.querySelectorAll(".bldg-node[data-poi-id]").forEach((el) => {
+      const pid = el.dataset.poiId;
+      if (idSet.has(pid)) {
+        el.classList.add("faction-hl");
+        el.classList.remove("faction-dim");
+        const p = poiMap.get(pid);
+        if (p && p.plane === "real" && isPoiVisible(p)) {
+          fitPts.push(pxToLL(p.x, p.y));
+          L.marker(pxToLL(p.x, p.y), {
+            interactive: false,
+            icon: L.divIcon({
+              className: "jump-icon-wrap",
+              html: `<div class="selected-beacon"><span class="beacon-ring"></span><span class="beacon-core"></span></div>`,
+              iconSize: null,
+            }),
+            zIndexOffset: 200,
+          }).addTo(layerSelection);
+        }
+      } else {
+        el.classList.remove("faction-hl");
+        el.classList.add("faction-dim");
+      }
+    });
+    if (fitMap && fitPts.length) map.fitBounds(L.latLngBounds(fitPts), { padding: [90, 90], maxZoom: 3.4, animate: true });
+  }
+  function highlightFaction(fid, skipHash = false) {
+    const F = (window.CODEX_DATA && window.CODEX_DATA.factions) || [];
+    const fac = F.find((x) => x.id === fid);
+    if (!fac) return;
+    activeFactionId = fid;
+    if (!skipHash) syncHash(`#/faction/${fid}`);
+    if (viewMode !== "PLANE" || currentPlane !== "real") switchPlane("real", true);
+    applyFactionVisuals(fid, true);
+    openPanel("detail");
+    const membersHtml = (fac.members || []).map((n) => `<a class="figure-chip" href="${wikiHref(`#/char/${encodeURIComponent(n)}`)}">${escapeHtml(n)}</a>`).join("");
+    const poisHtml = (fac.pois || []).map((p) => `<div class="mini-card" data-fpoi="${escapeHtml(p.id)}"><div><div class="mc-title">⌖ ${escapeHtml(p.name)}</div><div class="mc-desc">${PLANE_LABELS[p.plane] || escapeHtml(p.plane)}</div></div></div>`).join("");
+    panelBody.innerHTML = `<div class="dossier-card"><div class="dossier-stamp">势力 · ${fac.camp}</div><h2 class="d-title"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${fac.color};margin-right:7px;"></span>${fac.name}</h2><div style="font-size:11.5px;color:#5a4128;margin-bottom:6px;">领袖/代表：${fac.leader} ｜ ${fac.era_arc}</div><p class="dossier-dropcap">${fac.desc}</p></div>
+      <div class="btn-row"><button class="p-btn dark" id="btnClrFac2">清除高亮</button><button class="p-btn dark" id="btnFacBack">← 全部势力</button></div>
+      <div class="d-section"><h3>核心人物</h3><div class="figure-chip-row">${membersHtml}</div></div>
+      <div class="d-section"><h3>下辖据点（${fac.pois.length}）</h3><div class="card-list">${poisHtml}</div></div>`;
+    document.getElementById("btnClrFac2").onclick = () => { clearFactionHighlight(); showFactionsPanel(); };
+    document.getElementById("btnFacBack").onclick = () => showFactionsPanel();
+    panelBody.querySelectorAll("[data-fpoi]").forEach((el) => {
+      el.onclick = () => {
+        const p = poiMap.get(el.dataset.fpoi);
+        if (!p) return;
+        if (p.plane === "cosmos") enterSmallWorld(p.region_id);
+        else switchPlane(p.plane);
+        showPoiDetail(p.id, false, true);
+      };
+    });
+  }
+
+  document.getElementById("btnClearStatus").onclick = () => { highlightSpriteKey = null; clearFactionHighlight(); document.getElementById("statusBanner").classList.add("hidden"); if (viewMode === "PLANE") renderPlane(); };
+  const btnFactions = document.getElementById("btnFactions");
+  if (btnFactions) btnFactions.onclick = () => showFactionsPanel();
+  document.querySelectorAll(".ptab").forEach((b) => {
+    b.onclick = () => {
+      if (b.dataset.tab === "route") showRoutePanel(false);
+      else if (b.dataset.tab === "worlds") showSmallWorldsPanel();
+      else if (b.dataset.tab === "assets") showAssetsPanel("sprite");
+      else openPanel("detail");
+    };
+  });
+
+  [["chkLayerCity", layerCities], ["chkLayerSect", layerSects], ["chkLayerClan", layerClans], ["chkLayerRuin", layerRuins], ["chkLayerProps", layerProps], ["chkLayerRoutes", layerRoutes], ["chkLayerPortals", layerPortals], ["chkLayerZones", layerZones]].forEach(([id, grp]) => {
+    document.getElementById(id).onchange = (e) => { if (e.target.checked) map.addLayer(grp); else map.removeLayer(grp); };
+  });
+  document.getElementById("chkLayerLabels").onchange = (e) => document.body.classList.toggle("hide-labels", !e.target.checked);
+
+  // Cross-level Search (cities, sects, L2 interior buildings, small worlds, manuals/weapons!)
+  const si = document.getElementById("searchInput"), sr = document.getElementById("searchResults");
+  si.addEventListener("input", () => {
+    const q = si.value.trim().toLowerCase(); if (!q) { sr.classList.add("hidden"); return; }
+    const hits = [];
+    DATA.pois.forEach((p) => {
+      if (!isPoiVisible(p)) return;
+      if (p.name.toLowerCase().includes(q) || (p.canon_note || "").toLowerCase().includes(q)) {
+        hits.push({ kind: "poi", id: p.id, title: p.name, tag: PLANE_LABELS[p.plane], sub: false });
+      }
+    });
+    Object.values(DATA.interior_maps).forEach((im) => {
+      const owner = poiMap.get(im.poi_id);
+      if (owner && !isPoiVisible(owner)) return;
+      const shortTitle = (im.title.split("·")[1] || im.title).replace(/全图$/, "");
+      im.buildings.forEach((bd) => {
+        if (parsePoiVolume(bd.first_chapter) > activeVolume) return;
+        if (bd.name.toLowerCase().includes(q) || (bd.desc || "").toLowerCase().includes(q)) {
+          hits.push({ kind: "l2b", id: im.poi_id, bid: bd.id, title: `↳ ${shortTitle} — ${bd.name}`, tag: "L2建筑", sub: true });
+        }
+      });
+    });
+    DATA.regions.forEach((r) => {
+      if (r.plane === "cosmos" && !isCosmosRegionVisible(r)) return;
+      if (r.name.toLowerCase().includes(q)) hits.push({ kind: "reg", id: r.id, title: r.name, tag: r.layer === "small_world" ? "小世界" : "域界", sub: false });
+    });
+    DATA.loot_and_manuals.forEach((l) => {
+      if (parsePoiVolume(l.source) > activeVolume) return;
+      if (l.name.toLowerCase().includes(q)) hits.push({ kind: "poi", id: l.poi_id, title: `${l.name}`, tag: l.kind, sub: false });
+    });
+    const cxS = (window.CODEX_DATA && window.CODEX_DATA.arsenal) || { weapons: [], manuals: [] };
+    cxS.weapons.forEach((w) => {
+      if (w.poi_id && w.name.toLowerCase().includes(q) && !hits.some((h) => h.title === w.name)) {
+        hits.push({ kind: "poi", id: w.poi_id, title: w.name, tag: w.tier, sub: false });
+      }
+    });
+    cxS.manuals.forEach((m) => {
+      if (m.poi_id && m.name.toLowerCase().includes(q) && !hits.some((h) => h.title === m.name)) {
+        hits.push({ kind: "poi", id: m.poi_id, title: m.name, tag: m.school, sub: false });
+      }
+    });
+    sr.innerHTML = hits.length
+      ? hits.slice(0, 20).map((h) => `<div class="sr-item${h.sub ? " sub" : ""}" data-k="${escapeHtml(h.kind)}" data-id="${escapeHtml(h.id)}"${h.bid ? ` data-bid="${escapeHtml(h.bid)}"` : ""}><span>${escapeHtml(h.title)}</span><span class="sr-tag">${escapeHtml(h.tag)}</span></div>`).join("")
+      : `<div class="sr-item">无匹配</div>`;
+    sr.querySelectorAll("[data-id]").forEach((el) => {
+      el.onclick = () => {
+        sr.classList.add("hidden"); si.value = "";
+        if (el.dataset.k === "reg") { const r = regionMap.get(el.dataset.id); r.plane === "cosmos" ? enterSmallWorld(r.id) : switchPlane(r.plane); }
+        else if (el.dataset.k === "l2b") {
+          const im = DATA.interior_maps[el.dataset.id];
+          if (im) {
+            enterL2(im.poi_id);
+            const bd = im.buildings.find((x) => x.id === el.dataset.bid);
+            if (bd) showInteriorBuildingDetail(im, bd);
+          }
+        } else {
+          const p = poiMap.get(el.dataset.id);
+          if (p) { p.plane === "cosmos" ? enterSmallWorld(p.region_id) : switchPlane(p.plane); showPoiDetail(p.id, false, true); }
+        }
+      };
+    });
+    sr.classList.remove("hidden");
+  });
+
+  function applyHash() {
+    let h = "";
+    try { h = decodeURIComponent(window.location.hash || ""); } catch (_) { return false; }
+    if (h.startsWith("#/l2/")) {
+      const pid = h.slice(5);
+      const owner = poiMap.get(pid);
+      if (DATA.interior_maps[pid] && (!owner || isPoiVisible(owner))) { enterL2(pid, true); return true; }
+    } else if (h.startsWith("#/sw/")) {
+      const rid = h.slice(5);
+      const r = regionMap.get(rid);
+      if (r && (r.plane !== "cosmos" || isCosmosRegionVisible(r))) { enterSmallWorld(rid, true); return true; }
+    } else if (h.startsWith("#/plane/")) {
+      const pk = h.slice(8);
+      if (PLANE_LABELS[pk]) { switchPlane(pk, true); return true; }
+    } else if (h.startsWith("#/faction/")) {
+      const fid = h.slice(10);
+      highlightFaction(fid, true);
+      return true;
+    } else if (h.startsWith("#/poi/")) {
+      const pid = h.slice(6);
+      const p = poiMap.get(pid);
+      if (p && isPoiVisible(p)) {
+        if (p.plane === "cosmos") enterSmallWorld(p.region_id, true);
+        else switchPlane(p.plane, true);
+        showPoiDetail(pid, true);
+        return true;
+      }
+    }
+    return false;
+  }
+  window.addEventListener("hashchange", () => applyHash());
+
+  map.on("mousemove", (e) => {
+    const px = llToPx(e.latlng);
+    document.getElementById("cursorReadout").textContent = currentPlane === "real" && viewMode === "PLANE"
+      ? `(${Math.round(px.x)}, ${Math.round(px.y)}) ｜ 距神都 ${Math.round(Math.hypot(px.x - shendu.x, px.y - shendu.y) * LI_PER_PX)} 里`
+      : `${PLANE_LABELS[currentPlane]} · 独立界域`;
+  });
+  map.on("contextmenu", (e) => { L.DomEvent.preventDefault(e); if (viewMode !== "PLANE" || currentPlane !== "real") document.getElementById("btnStepBack").click(); });
+  map.on("zoomend", () => { updateScale(); updateHud(); updateZoomStyles(); });
+  document.addEventListener("keydown", (e) => {
+    if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
+    if (e.key === "Escape") {
+      const lb = document.getElementById("assetLightbox");
+      if (lb && !lb.classList.contains("hidden")) { closeAssetLightbox(); return; }
+      closePanel();
+      document.getElementById("layerPopover").classList.add("hidden");
+    }
+    if (e.key === "m" || e.key === "M") document.getElementById("btnReset").click();
+  });
+
+  // Boot! Antique silk-mounted scroll + WebP tile pyramid + Unified 8-Volume Bar + Hash deep link
+  map.fitBounds(straddleBounds, { padding: [22, 22], animate: false });
+  setVolume(activeVolume, true);
+  if (!applyHash()) renderPlane();
+})();
