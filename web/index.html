@@ -23,7 +23,7 @@
   <meta name="twitter:description" content="35 域界 · 180 地标 · 19 精绘城池宗门内图 · 18 诸天小世界 · 272 角色图谱。" />
   <meta name="twitter:image" content="https://liyuk.github.io/yishizhizun-world-map/assets/og_cover.jpg" />
   <link rel="stylesheet" href="vendor/leaflet.css" />
-  <link rel="stylesheet" href="style.css?v=780" />
+  <link rel="stylesheet" href="style.css?v=781" />
 </head>
 <body>
   <div id="gameViewport">
@@ -84,13 +84,13 @@
         <div class="wiki-menu-wrap" id="wikiMenuWrap">
           <button class="hud-btn wiki-trigger" id="btnWikiMenu" type="button" aria-haspopup="menu" aria-expanded="false" title="打开典籍百科（人物 · 图谱 · 神兵 · 榜单 · 势力 · 纪元 · 大纲）">典籍百科 ▾</button>
           <div class="wiki-dropdown" role="menu">
-            <a class="wd-item" href="wiki.html?v=780#/wiki" data-wiki-link="1" role="menuitem"><span>人物志</span><small>人物库</small></a>
-            <a class="wd-item" href="wiki.html?v=780#/graph" data-wiki-link="1" role="menuitem"><span>关系图谱</span><small>力导向</small></a>
-            <a class="wd-item" href="wiki.html?v=780#/arsenal" data-wiki-link="1" role="menuitem"><span>神兵绝学</span><small>图鉴</small></a>
-            <a class="wd-item" href="wiki.html?v=780#/rankings" data-wiki-link="1" role="menuitem"><span>江湖榜单</span><small>天/人榜</small></a>
-            <a class="wd-item" href="wiki.html?v=780#/factions" data-wiki-link="1" role="menuitem"><span>势力版图</span><small>宗门世家</small></a>
-            <a class="wd-item" href="wiki.html?v=780#/chronicle" data-wiki-link="1" role="menuitem"><span>纪元彼岸</span><small>大事记</small></a>
-            <a class="wd-item" href="wiki.html?v=780#/outline" data-wiki-link="1" role="menuitem"><span>全书大纲</span><small>分卷索引</small></a>
+            <a class="wd-item" href="wiki.html?v=781#/wiki" data-wiki-link="1" role="menuitem"><span>人物志</span><small>人物库</small></a>
+            <a class="wd-item" href="wiki.html?v=781#/graph" data-wiki-link="1" role="menuitem"><span>关系图谱</span><small>力导向</small></a>
+            <a class="wd-item" href="wiki.html?v=781#/arsenal" data-wiki-link="1" role="menuitem"><span>神兵绝学</span><small>图鉴</small></a>
+            <a class="wd-item" href="wiki.html?v=781#/rankings" data-wiki-link="1" role="menuitem"><span>江湖榜单</span><small>天/人榜</small></a>
+            <a class="wd-item" href="wiki.html?v=781#/factions" data-wiki-link="1" role="menuitem"><span>势力版图</span><small>宗门世家</small></a>
+            <a class="wd-item" href="wiki.html?v=781#/chronicle" data-wiki-link="1" role="menuitem"><span>纪元彼岸</span><small>大事记</small></a>
+            <a class="wd-item" href="wiki.html?v=781#/outline" data-wiki-link="1" role="menuitem"><span>全书大纲</span><small>分卷索引</small></a>
             <div class="wd-sep" role="separator"></div>
             <button id="btnOverview" class="wd-item" type="button" role="menuitem"><span>舆图总纲</span><small>侧栏</small></button>
           </div>
@@ -135,7 +135,12 @@
         <div id="journeyStageTitle" class="jt-title">孟奇足迹漫游</div>
         <div id="journeyStageSub" class="jt-sub">准备启程…</div>
       </div>
-      <button id="btnStopJourney" class="jt-stop" type="button">停止</button>
+      <div class="jt-actions">
+        <button id="btnJourneyPrev" class="jt-ico" type="button" title="上一站">‹</button>
+        <button id="btnJourneyPause" class="jt-ico" type="button" title="暂停/继续">⏸</button>
+        <button id="btnJourneyNext" class="jt-ico" type="button" title="下一站">›</button>
+        <button id="btnStopJourney" class="jt-stop" type="button">停止</button>
+      </div>
     </div>
 
     <!-- Right Floating Archive Scroll Panel -->
@@ -197,8 +202,8 @@
   </div>
 
   <script src="vendor/leaflet.js"></script>
-  <script src="data.js?v=780"></script>
-  <script src="codex_data.js?v=780"></script>
-  <script src="app.js?v=780"></script>
+  <script src="data.js?v=781"></script>
+  <script src="codex_data.js?v=781"></script>
+  <script src="app.js?v=781"></script>
 </body>
 </html>

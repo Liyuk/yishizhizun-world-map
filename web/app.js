@@ -64,7 +64,7 @@
     adj.get(rt.to).push({ to: rt.from, rt });
   });
 
-  const ASSET_VER = "780";
+  const ASSET_VER = "781";
   const VOL_STORAGE_KEY = "yszz_vol";
   function escapeHtml(s) {
     return String(s ?? "")
@@ -126,6 +126,11 @@
   let playerRealm = "外景";
   let travelerTimer = null;
   let journeyActive = false;
+  let journeyPaused = false;
+  let journeyPanelOpen = false;
+  let journeyIdx = 0;
+  let journeyVolFilter = 0; // 0 = 全部已解锁
+  let journeySpeed = 1; // 1 | 1.5 | 0.7
   let journeyStopTimer = null;
 
   function parsePoiVolume(str) {
@@ -181,9 +186,16 @@
       renderPlane();
       if (activeFactionId) applyFactionVisuals(activeFactionId, false);
     } else if (viewMode === "SW" && activeSwId) {
-      enterSmallWorld(activeSwId);
+      enterSmallWorld(activeSwId, false, journeyPanelOpen);
     } else if (viewMode === "L2" && activeInteriorId) {
       enterL2(activeInteriorId);
+    }
+    if (journeyPanelOpen) {
+      if (journeyVolFilter > activeVolume) journeyVolFilter = 0;
+      const list = getJourneyStops();
+      if (journeyIdx >= list.length) journeyIdx = Math.max(0, list.length - 1);
+      showJourneyPanel();
+      if (viewMode === "PLANE" && currentPlane === "real") drawJourneyTrail(list, journeyIdx);
     }
   }
 
@@ -659,7 +671,7 @@
     updateHud(); updateScale();
   }
 
-  function enterSmallWorld(rid, skipHash = false) {
+  function enterSmallWorld(rid, skipHash = false, skipPanel = false) {
     const r = regionMap.get(rid);
     if (!r) return;
     viewMode = "SW"; activeSwId = rid; activePlaneBgKey = null;
@@ -744,7 +756,7 @@
       probe.src = imgUrl;
     }
     updateHud(); updateScale();
-    showRegionDetail(rid);
+    if (!skipPanel) showRegionDetail(rid);
   }
 
   function enterL2(poiId, skipHash = false) {
@@ -786,10 +798,12 @@
     showInteriorOverview(im);
   }
 
-  function switchPlane(plane, skipHash = false) {
+  function switchPlane(plane, skipHash = false, keepJourney = false) {
     stopTraveler();
-    stopJourney();
-    layerNavPath.clearLayers();
+    if (!keepJourney) {
+      stopJourney();
+      layerNavPath.clearLayers();
+    }
     viewMode = "PLANE"; activeSwId = null; activeInteriorId = null;
     currentPlane = plane;
     if (!skipHash) syncHash(`#/plane/${plane}`);
@@ -1311,20 +1325,256 @@
     });
   }
 
-  // ---- 孟奇足迹漫游 (Chronological Playback, anti-spoiler aware!) ----
+  // ---- 孟奇足迹漫游 (40-Stop Vol-by-Vol Multi-Plane Journey, anti-spoiler aware!) ----
   const MENGQI_JOURNEY = [
-    { id: "poi_shaolin", vol: 1, title: "卷一 · 少室拜师", sub: "莲台山少林寺剃度习武，初入江湖" },
-    { id: "poi_maoling", vol: 1, title: "卷一 · 茂陵历练", sub: "初入轮回空间，历练江东水乡" },
-    { id: "poi_xijiange", vol: 2, title: "卷二 · 华洲洗剑", sub: "结交江芷微、张远山等天骄" },
-    { id: "poi_shendu", vol: 3, title: "卷三 · 神都风云", sub: "入大晋皇城，卷入世家与魔教暗流" },
-    { id: "poi_guangling", vol: 4, title: "卷四 · 广陵风波", sub: "天下大势渐起，正邪大战将至" },
-    { id: "poi_langya", vol: 5, title: "卷五 · 琅琊阮氏", sub: "探访名门，修成外景强绝之身" },
-    { id: "poi_yuhai", vol: 5, title: "卷五 · 瀚海鱼海", sub: "西出玉门关，涉足西域瀚海" },
-    { id: "poi_changle", vol: 7, title: "卷七 · 北周长乐", sub: "大周一统，末劫暗涌，争锋封天台" },
-    { id: "poi_yuxugong", vol: 8, title: "卷八 · 昆仑玉虚", sub: "诸果之因，证道玉虚宫俯瞰诸天" },
+    // 卷一（5 站）
+    { id: "multiverse_earth", kind: "sw", vol: 1, realm: "凡人", title: "现代地球 · 穿越锚点", sub: "现代青年苏子远意外穿越至真实界" },
+    { id: "poi_shaolin", kind: "poi", vol: 1, realm: "蓄气", title: "莲台山 · 少林寺", sub: "剃度法号真定，于杂役院与武僧院百日筑基" },
+    { id: "sw_yinhuangbao", kind: "sw", vol: 1, realm: "蓄气", title: "初入六道 · 隐皇堡", sub: "初临轮回空间，与江芷微、张远山并肩首战" },
+    { id: "sw_shaohuashan", kind: "sw", vol: 1, realm: "开窍", title: "少华山少林世界", sub: "激战朵儿察，轮回小队初现默契" },
+    { id: "poi_maoling", kind: "poi", vol: 1, realm: "开窍", title: "茂陵 · 东阳别府", sub: "初下少室山历练江东水乡，崭露头角" },
+    // 卷二（6 站）
+    { id: "poi_yumenguan", kind: "poi", vol: 2, realm: "开窍", title: "西出玉门关", sub: "还俗易名苏孟，策马踏入西域茫茫瀚海" },
+    { id: "poi_liushaji", kind: "poi", vol: 2, realm: "开窍", title: "流沙集", sub: "狂刀苏孟初扬名，结交江湖豪杰" },
+    { id: "poi_bomi", kind: "poi", vol: 2, realm: "开窍", title: "播密 · 无忧谷", sub: "西域密宗与江湖暗流交汇之地" },
+    { id: "poi_yuhai", kind: "poi", vol: 2, realm: "半步外景", title: "瀚海鱼海（小江东）", sub: "大漠绿洲繁华重镇，卷入各方角逐" },
+    { id: "sw_shenghuoshan", kind: "sw", vol: 2, realm: "半步外景", title: "圣火山 · 魔坟世界", sub: "深入魔坟遗迹，直面安国邪与上古秘辛" },
+    { id: "poi_xieling", kind: "poi", vol: 2, realm: "外景", title: "邪岭（库尔扎山）", sub: "绝境破局，雷刀狂僧名震西域" },
+    // 卷三（6 站）
+    { id: "poi_xiliang", kind: "poi", vol: 3, realm: "外景", title: "西凉城（司马氏）", sub: "东归中原，周旋于西北世家格局" },
+    { id: "poi_yedu", kind: "poi", vol: 3, realm: "外景", title: "邺都（桓州府）", sub: "查探大晋北境风波，步入朝堂江湖漩涡" },
+    { id: "poi_xijiange", kind: "poi", vol: 3, realm: "外景", title: "华洲北 · 洗剑阁", sub: "赴约会友江芷微，论剑天下天骄" },
+    { id: "poi_langya", kind: "poi", vol: 3, realm: "外景", title: "琅琊（余湖阮氏）", sub: "探访顶尖世家，与阮玉书、王思远交锋博弈" },
+    { id: "poi_guangling", kind: "poi", vol: 3, realm: "外景", title: "广陵（江东王氏）", sub: "江东霸王世家重地，天下大势暗潮涌动" },
+    { id: "poi_shendu", kind: "poi", vol: 3, realm: "外景", title: "神都（大晋皇城）", sub: "入主中原中枢，与高览结义、直面魔教暗流" },
+    // 卷四（6 站）
+    { id: "poi_peijing", kind: "poi", vol: 4, realm: "外景", title: "陪京（曹氏祖宅）", sub: "北上斡旋南北局势，洞悉大晋北周暗战" },
+    { id: "poi_wangchaoshi", kind: "poi", vol: 4, realm: "外景", title: "东海望潮石", sub: "海外群雄拍卖盛会，机缘与杀机并存" },
+    { id: "poi_haiyan", kind: "poi", vol: 4, realm: "半步法身", title: "东海海眼 · 妖皇殿", sub: "探秘太古妖圣遗迹，见证上古因果" },
+    { id: "sw_lanruo_heishan", kind: "sw", vol: 4, realm: "半步法身", title: "兰若寺 · 黑山老妖世界", sub: "助燕赤霞破黑山老妖局，道心愈坚" },
+    { id: "poi_jinzhang", kind: "poi", vol: 4, realm: "半步法身", title: "古纳河金帐王庭", sub: "深入苍茫草原，直面金帐大汗古尔多" },
+    { id: "poi_h_nantianmen", kind: "poi", vol: 4, realm: "半步法身", title: "初登九重天 · 南天门残骸", sub: "踏足太古天庭遗址，窥见彼岸冰山一角" },
+    // 卷五（4 站）
+    { id: "poi_licheng", kind: "poi", vol: 5, realm: "法身", title: "黎城 · 孤岭破庙", sub: "先死后生破茧悟道，重塑自我踏入法身" },
+    { id: "poi_sixiushan", kind: "poi", vol: 5, realm: "法身", title: "四秀山 · 浣花剑派", sub: "再聚齐正言，布局正邪决战" },
+    { id: "sw_xiyou_lingshan", kind: "sw", vol: 5, realm: "法身", title: "西游 · 灵山净土死亡任务", sub: "破灵山绝境，洞悉魔佛阿难惊天算计" },
+    { id: "poi_lingshan_ruin", kind: "poi", vol: 5, realm: "法身", title: "西极灵山坠落遗迹", sub: "感应佛门古遗蜕，因果直指末劫" },
+    // 卷六（4 站）
+    { id: "sw_biyougong", kind: "sw", vol: 6, realm: "法身", title: "碧游天 · 仙迹坊", sub: "加入「仙迹」获代号「元皇」，纵横诸天大能圈" },
+    { id: "sw_fengshen_xiyou", kind: "sw", vol: 6, realm: "传说", title: "封神世界", sub: "执棋封神旧事，收束万界他我证道传说" },
+    { id: "poi_huamei", kind: "poi", vol: 6, realm: "传说", title: "北周 · 画眉山庄", sub: "大周一统前夜，暗中布子北境" },
+    { id: "poi_yuhuang", kind: "poi", vol: 6, realm: "传说", title: "玉皇山 · 玄天宗", sub: "宗门风波与人皇之争交汇" },
+    // 卷七（5 站）
+    { id: "poi_yuxugong", kind: "poi", vol: 7, realm: "传说/造化", title: "昆仑 · 玉虚宫", sub: "重立玉虚道统，成真实界与诸天中枢" },
+    { id: "poi_changle", kind: "poi", vol: 7, realm: "造化", title: "北周长乐 · 封天台", sub: "末劫暗涌，与诸方巨头争锋封天台" },
+    { id: "poi_u_huangquan", kind: "poi", vol: 7, realm: "造化", title: "九幽黄泉与石庙", sub: "下探九幽魔域，直面魔佛与黄泉暗局" },
+    { id: "poi_u_origin", kind: "poi", vol: 7, realm: "造化", title: "九幽 · 生死原点", sub: "破生死之秘，夺取末劫先机" },
+    { id: "poi_ganzhou", kind: "poi", vol: 7, realm: "造化", title: "甘州 · 渊海缺口", sub: "九幽魔潮倾泻，镇压末劫前线" },
+    // 卷八（4 站）
+    { id: "poi_h_jianmu", kind: "poi", vol: 8, realm: "造化圆满", title: "九重天 · 建木之巅", sub: "登临天庭至高处，与三清、天帝共弈末劫" },
+    { id: "poi_changmendao", kind: "poi", vol: 8, realm: "半步彼岸", title: "东海长门岛（大周新都）", sub: "见证人道皇朝迁都新局" },
+    { id: "sw_zhenkong", kind: "sw", vol: 8, realm: "彼岸", title: "真空家乡", sub: "与顾小桑、无生老母终极对弈并破局" },
+    { id: "poi_yuxugong", kind: "poi", vol: 8, realm: "元始道果", title: "昆仑玉虚 · 证道元始", sub: "逆斩魔佛、收束诸果之因，开辟新纪元（一世为尊）" },
   ];
+
+  function getJourneyStops() {
+    return MENGQI_JOURNEY.filter((st) => {
+      if (st.vol > activeVolume) return false;
+      if (journeyVolFilter > 0 && st.vol !== journeyVolFilter) return false;
+      return st.kind === "sw" ? regionMap.has(st.id) : poiMap.has(st.id);
+    });
+  }
+  function journeyPlaneTag(st) {
+    if (st.kind === "sw") return "小世界";
+    const p = poiMap.get(st.id);
+    return (p && PLANE_LABELS[p.plane]) || "真实界";
+  }
+  function drawJourneyTrail(stops, activeIdx) {
+    layerNavPath.clearLayers();
+    const realStops = stops
+      .map((st, idx) => ({ st, idx, p: st.kind === "poi" ? poiMap.get(st.id) : null }))
+      .filter((x) => x.p && x.p.plane === "real");
+    if (!realStops.length) return;
+    if (realStops.length >= 2) {
+      const allPts = realStops.map((x) => pxToLL(x.p.x, x.p.y));
+      L.polyline(allPts, { color: "#1a1109", weight: 5, opacity: 0.25 }).addTo(layerNavPath);
+      L.polyline(allPts, { color: "#c9a35a", weight: 2.2, opacity: 0.45, dashArray: "6,8" }).addTo(layerNavPath);
+    }
+    const passedPts = realStops.filter((x) => x.idx <= activeIdx).map((x) => pxToLL(x.p.x, x.p.y));
+    if (passedPts.length >= 2) {
+      L.polyline(passedPts, { color: "#1a1109", weight: 6, opacity: 0.48 }).addTo(layerNavPath);
+      L.polyline(passedPts, { color: "#ffd24d", weight: 3.2, dashArray: "10,10", className: "nav-route-flow" }).addTo(layerNavPath);
+    }
+    realStops.forEach(({ idx, p }) => {
+      const isCur = idx === activeIdx;
+      const isDone = idx < activeIdx;
+      L.marker(pxToLL(p.x, p.y), {
+        interactive: false,
+        icon: L.divIcon({
+          className: "jump-icon-wrap",
+          html: `<div class="journey-pin-num${isCur ? " is-cur" : isDone ? " is-done" : ""}">${idx + 1}</div>`,
+          iconSize: null,
+        }),
+        zIndexOffset: isCur ? 930 : 880,
+      }).addTo(layerNavPath);
+    });
+  }
+  function updateJourneyToast(stops, idx) {
+    const toast = document.getElementById("journeyToast");
+    if (!toast) return;
+    if (!stops.length) { toast.classList.add("hidden"); return; }
+    const st = stops[idx];
+    const tEl = document.getElementById("journeyStageTitle");
+    const sEl = document.getElementById("journeyStageSub");
+    const pBtn = document.getElementById("btnJourneyPause");
+    if (tEl) tEl.textContent = `${idx + 1}/${stops.length} · ${VOLUME_NAMES[st.vol]} · ${st.title}（${st.realm}）`;
+    if (sEl) sEl.textContent = `${journeyPlaneTag(st)} · ${st.sub}`;
+    if (pBtn) pBtn.textContent = journeyPaused ? "▶" : "⏸";
+    toast.classList.remove("hidden");
+  }
+  function highlightJourneyPanelItem(idx) {
+    panelBody.querySelectorAll(".journey-item").forEach((el) => {
+      const active = Number(el.dataset.jidx) === idx;
+      el.classList.toggle("is-active", active);
+      if (active) el.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    });
+    const jpPlay = document.getElementById("btnJpPlay");
+    if (jpPlay) jpPlay.textContent = journeyActive && !journeyPaused ? "⏸ 暂停" : "▶ 播放";
+  }
+  function scheduleNextJourneyStep() {
+    if (journeyStopTimer) { clearTimeout(journeyStopTimer); journeyStopTimer = null; }
+    if (!journeyActive || journeyPaused) return;
+    const ms = Math.round(2800 / journeySpeed);
+    journeyStopTimer = setTimeout(() => {
+      if (!journeyActive || journeyPaused) return;
+      const stops = getJourneyStops();
+      if (journeyIdx + 1 >= stops.length) {
+        journeyActive = false;
+        journeyPaused = true;
+        const pBtn = document.getElementById("btnJourneyPause");
+        if (pBtn) pBtn.textContent = "▶";
+        const jpPlay = document.getElementById("btnJpPlay");
+        if (jpPlay) jpPlay.textContent = "▶ 重播";
+        showStatus(`孟奇足迹漫游已播完（共 ${stops.length} 站）`);
+        return;
+      }
+      goToJourneyStep(journeyIdx + 1, true);
+    }, ms);
+  }
+  function goToJourneyStep(idx, autoAdvance = false) {
+    const stops = getJourneyStops();
+    if (!stops.length) return;
+    journeyIdx = ((idx % stops.length) + stops.length) % stops.length;
+    const st = stops[journeyIdx];
+    stopTraveler();
+    if (st.kind === "sw") {
+      enterSmallWorld(st.id, true, true);
+    } else {
+      const p = poiMap.get(st.id);
+      if (p) {
+        const targetPlane = p.plane || "real";
+        if (viewMode !== "PLANE" || currentPlane !== targetPlane) {
+          switchPlane(targetPlane, true, true);
+        }
+        if (targetPlane === "real") drawJourneyTrail(stops, journeyIdx);
+        else layerNavPath.clearLayers();
+        setSelectedNode(p.id);
+        L.marker(pxToLL(p.x, p.y), {
+          icon: L.divIcon({ className: "jump-icon-wrap", html: `<div class="traveler-avatar">${WALKER_SVG}</div>`, iconSize: null }),
+          zIndexOffset: 999,
+        }).addTo(layerTraveler);
+        map.flyTo(pxToLL(p.x, p.y), Math.max(2.6, Math.min(3.3, map.getZoom())), { duration: 0.75 });
+      }
+    }
+    updateJourneyToast(stops, journeyIdx);
+    if (journeyPanelOpen) highlightJourneyPanelItem(journeyIdx);
+    if (autoAdvance && journeyActive && !journeyPaused) scheduleNextJourneyStep();
+  }
+  function showJourneyPanel() {
+    journeyPanelOpen = true;
+    openPanel("detail");
+    const stops = getJourneyStops();
+    const volBtns = [`<button class="chip${journeyVolFilter === 0 ? " active" : ""}" data-jv="0" type="button">全部 (${MENGQI_JOURNEY.filter((s) => s.vol <= activeVolume).length})</button>`];
+    for (let v = 1; v <= activeVolume; v++) {
+      const cnt = MENGQI_JOURNEY.filter((s) => s.vol === v).length;
+      volBtns.push(`<button class="chip${journeyVolFilter === v ? " active" : ""}" data-jv="${v}" type="button">${VOLUME_NAMES[v]} (${cnt})</button>`);
+    }
+    const listHtml = stops.map((st, idx) => `
+      <div class="journey-item${idx === journeyIdx ? " is-active" : ""}" data-jidx="${idx}">
+        <span class="ji-num">${idx + 1}</span>
+        <div class="ji-body">
+          <div class="ji-title">${escapeHtml(st.title)}</div>
+          <div class="ji-meta"><span class="ji-tag">${VOLUME_NAMES[st.vol]}</span><span class="ji-tag realm">${escapeHtml(st.realm)}</span><span class="ji-tag plane">${journeyPlaneTag(st)}</span></div>
+          <div class="ji-sub">${escapeHtml(st.sub)}</div>
+        </div>
+      </div>`).join("");
+    panelBody.innerHTML = `
+      <div class="journey-panel">
+        <h2 class="d-title">孟奇全书足迹漫游</h2>
+        <div class="d-sub">已解锁至 <strong>${VOLUME_NAMES[activeVolume]}</strong> · 当前显示 <strong>${stops.length}</strong> 站（支持真实界 / 九重天 / 九幽 / 小世界跨界连播）</div>
+        <div class="journey-ctrl-bar">
+          <button class="p-btn dark" id="btnJpPrev" type="button" title="上一站">⏮</button>
+          <button class="p-btn" id="btnJpPlay" type="button">${journeyActive && !journeyPaused ? "⏸ 暂停" : "▶ 播放"}</button>
+          <button class="p-btn dark" id="btnJpNext" type="button" title="下一站">⏭</button>
+          <button class="p-btn dark" id="btnJpSpeed" type="button" title="切换倍速">${journeySpeed}x</button>
+          <button class="p-btn dark" id="btnJpStop" type="button" title="结束漫游">停止</button>
+        </div>
+        <div class="chip-row journey-vol-bar">${volBtns.join("")}</div>
+        <div class="journey-list">${listHtml}</div>
+      </div>`;
+    panelBody.querySelectorAll("[data-jv]").forEach((b) => {
+      b.onclick = () => {
+        journeyVolFilter = Number(b.dataset.jv);
+        journeyIdx = 0;
+        showJourneyPanel();
+        goToJourneyStep(0, journeyActive && !journeyPaused);
+      };
+    });
+    panelBody.querySelectorAll(".journey-item").forEach((el) => {
+      el.onclick = () => {
+        const idx = Number(el.dataset.jidx);
+        journeyActive = true;
+        journeyPaused = true;
+        goToJourneyStep(idx, false);
+        highlightJourneyPanelItem(idx);
+      };
+    });
+    document.getElementById("btnJpPrev").onclick = () => { journeyActive = true; goToJourneyStep(journeyIdx - 1, false); };
+    document.getElementById("btnJpNext").onclick = () => { journeyActive = true; goToJourneyStep(journeyIdx + 1, false); };
+    document.getElementById("btnJpPlay").onclick = () => toggleJourneyPause(true);
+    document.getElementById("btnJpSpeed").onclick = () => cycleJourneySpeed();
+    document.getElementById("btnJpStop").onclick = () => { stopJourney(); layerNavPath.clearLayers(); closePanel(); };
+  }
+  function toggleJourneyPause(fromPanel = false) {
+    const stops = getJourneyStops();
+    if (!stops.length) return;
+    if (!journeyActive) {
+      journeyActive = true;
+      journeyPaused = false;
+      if (journeyIdx >= stops.length - 1) journeyIdx = 0;
+      goToJourneyStep(journeyIdx, true);
+    } else {
+      journeyPaused = !journeyPaused;
+      if (journeyPaused) {
+        if (journeyStopTimer) { clearTimeout(journeyStopTimer); journeyStopTimer = null; }
+      } else {
+        scheduleNextJourneyStep();
+      }
+      updateJourneyToast(stops, journeyIdx);
+      if (journeyPanelOpen || fromPanel) highlightJourneyPanelItem(journeyIdx);
+    }
+    const btn = document.getElementById("btnJourney");
+    if (btn) { btn.classList.toggle("active", journeyActive); btn.textContent = journeyActive ? "漫游中" : "足迹"; }
+  }
+  function cycleJourneySpeed() {
+    journeySpeed = journeySpeed === 1 ? 1.5 : journeySpeed === 1.5 ? 0.7 : 1;
+    const spBtn = document.getElementById("btnJpSpeed");
+    if (spBtn) spBtn.textContent = `${journeySpeed}x`;
+    if (journeyActive && !journeyPaused) scheduleNextJourneyStep();
+  }
   function stopJourney() {
     journeyActive = false;
+    journeyPaused = false;
     if (journeyStopTimer) { clearTimeout(journeyStopTimer); journeyStopTimer = null; }
     const toast = document.getElementById("journeyToast");
     if (toast) toast.classList.add("hidden");
@@ -1332,58 +1582,31 @@
     if (btn) { btn.classList.remove("active"); btn.textContent = "足迹"; }
   }
   function startJourney() {
-    const stops = MENGQI_JOURNEY.filter((st) => st.vol <= activeVolume && poiMap.has(st.id));
-    if (stops.length < 2) {
-      showStatus("当前卷次可回放节点不足，请将卷次调至卷二及以上。");
-      return;
-    }
-    stopTraveler();
-    if (viewMode !== "PLANE" || currentPlane !== "real") switchPlane("real", true);
+    const stops = getJourneyStops();
+    if (!stops.length) { showStatus("当前卷次暂无可回放节点。"); return; }
     journeyActive = true;
+    journeyPaused = false;
+    journeyIdx = 0;
     const btn = document.getElementById("btnJourney");
-    if (btn) { btn.classList.add("active"); btn.textContent = "停止"; }
-    const toast = document.getElementById("journeyToast");
-    const tEl = document.getElementById("journeyStageTitle");
-    const sEl = document.getElementById("journeyStageSub");
-    if (toast) toast.classList.remove("hidden");
-
-    // Draw overview polyline connecting the unlocked journey stops
-    layerNavPath.clearLayers();
-    const pts = stops.map((st) => {
-      const p = poiMap.get(st.id);
-      return pxToLL(p.x, p.y);
-    });
-    L.polyline(pts, { color: "#1a1109", weight: 6, opacity: 0.45 }).addTo(layerNavPath);
-    L.polyline(pts, { color: "#ffd24d", weight: 3, dashArray: "10,10", className: "nav-route-flow" }).addTo(layerNavPath);
-
-    let idx = 0;
-    const step = () => {
-      if (!journeyActive) return;
-      if (idx >= stops.length) {
-        if (tEl) tEl.textContent = `已回放至${VOLUME_NAMES[activeVolume]}`;
-        if (sEl) sEl.textContent = "孟奇阶段足迹漫游完毕";
-        journeyStopTimer = setTimeout(stopJourney, 2400);
-        return;
-      }
-      const st = stops[idx];
-      const p = poiMap.get(st.id);
-      if (tEl) tEl.textContent = `${idx + 1}/${stops.length} · ${st.title}`;
-      if (sEl) sEl.textContent = st.sub;
-      setSelectedNode(p.id);
-      layerTraveler.clearLayers();
-      L.marker(pxToLL(p.x, p.y), {
-        icon: L.divIcon({ className: "jump-icon-wrap", html: `<div class="traveler-avatar">${WALKER_SVG}</div>`, iconSize: null }),
-        zIndexOffset: 999,
-      }).addTo(layerTraveler);
-      map.flyTo(pxToLL(p.x, p.y), Math.max(2.6, Math.min(3.3, map.getZoom())), { duration: 0.9 });
-      idx += 1;
-      journeyStopTimer = setTimeout(step, 2600);
-    };
-    step();
+    if (btn) { btn.classList.add("active"); btn.textContent = "漫游中"; }
+    showJourneyPanel();
+    goToJourneyStep(0, true);
   }
   const btnJourney = document.getElementById("btnJourney");
-  if (btnJourney) btnJourney.onclick = () => { if (journeyActive) stopJourney(); else startJourney(); };
-  document.getElementById("btnStopJourney")?.addEventListener("click", () => stopJourney());
+  if (btnJourney) btnJourney.onclick = () => {
+    if (journeyPanelOpen && !scrollPanel.classList.contains("collapsed")) {
+      stopJourney();
+      journeyPanelOpen = false;
+      layerNavPath.clearLayers();
+      closePanel();
+    } else {
+      startJourney();
+    }
+  };
+  document.getElementById("btnJourneyPrev")?.addEventListener("click", () => { journeyActive = true; goToJourneyStep(journeyIdx - 1, false); });
+  document.getElementById("btnJourneyPause")?.addEventListener("click", () => toggleJourneyPause(false));
+  document.getElementById("btnJourneyNext")?.addEventListener("click", () => { journeyActive = true; goToJourneyStep(journeyIdx + 1, false); });
+  document.getElementById("btnStopJourney")?.addEventListener("click", () => { stopJourney(); layerNavPath.clearLayers(); });
   document.getElementById("btnStepBack").onclick = () => {
     if (viewMode === "SW") switchPlane("cosmos");
     else switchPlane(currentPlane === "cosmos" ? "real" : currentPlane);

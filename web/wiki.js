@@ -58,7 +58,7 @@
   const volSel = document.getElementById("wikiVolSelect");
   const btnBackToMap = document.getElementById("btnBackToMap");
   function syncBackLink() {
-    if (btnBackToMap) btnBackToMap.setAttribute("href", `index.html?v=780&vol=${wikiVolume}`);
+    if (btnBackToMap) btnBackToMap.setAttribute("href", `index.html?v=781&vol=${wikiVolume}`);
   }
   if (volSel) {
     volSel.value = String(wikiVolume);
@@ -284,7 +284,7 @@
     const volRange = c.volumes.length ? `第 ${c.volumes.join("、")} 卷` : "暂未分卷";
 
     const locCards = (c.locations || []).map((l) => `
-      <a class="loc-card" href="index.html?v=780&vol=${wikiVolume}#/poi/${encodeURIComponent(l.poi_id)}" title="在世界地图上定位">
+      <a class="loc-card" href="index.html?v=781&vol=${wikiVolume}#/poi/${encodeURIComponent(l.poi_id)}" title="在世界地图上定位">
         <strong>${l.poi_name}</strong>
         <small>首现第 ${l.first_vol} 卷 · 共 ${l.hits} 处交集 → 定位地图</small>
       </a>
@@ -301,7 +301,7 @@
     const visTimeline = (c.timeline || []).filter((t) => wikiVolume >= 8 || !t.volume || t.volume <= wikiVolume);
     const tlItems = visTimeline.map((t) => {
       const locBadge = t.poi_id
-        ? `<a class="tl-loc-link" href="index.html?v=780&vol=${wikiVolume}#/poi/${encodeURIComponent(t.poi_id)}">⌖ ${t.poi_name}</a>`
+        ? `<a class="tl-loc-link" href="index.html?v=781&vol=${wikiVolume}#/poi/${encodeURIComponent(t.poi_id)}">⌖ ${t.poi_name}</a>`
         : "";
       const compBadges = (t.companions || []).map((nm) => {
         const tc = lookupMap.get(nm);
@@ -345,7 +345,7 @@
               </div>
               <p class="stage-narr">${st.narrative}</p>
               <div class="tl-tags">
-                ${(st.locations || []).map((l) => `<a class="tl-loc-link" href="index.html?v=780&vol=${wikiVolume}#/poi/${encodeURIComponent(l.poi_id)}">⌖ ${l.poi_name}</a>`).join("")}
+                ${(st.locations || []).map((l) => `<a class="tl-loc-link" href="index.html?v=781&vol=${wikiVolume}#/poi/${encodeURIComponent(l.poi_id)}">⌖ ${l.poi_name}</a>`).join("")}
                 ${(st.companions || []).map((nm) => { const tc = lookupMap.get(nm); return tc ? `<span class="tl-comp-link" data-cid="${tc.id}">${nm}</span>` : ""; }).join("")}
               </div>
             </div>
@@ -716,13 +716,13 @@
     const o = DATA.outline.find((x) => x.volume === vol) || DATA.outline[0];
     const body = document.getElementById("outlineBody");
     const cChips = o.top_characters.map((c) => `<a class="o-chip" href="#/char/${encodeURIComponent(c.name)}">${c.name}（${c.mentions}）</a>`).join("");
-    const lChips = o.top_locations.map((l) => `<a class="o-chip loc" href="index.html?v=780&vol=${wikiVolume}#/poi/${encodeURIComponent(l.poi_id)}">⌖ ${l.poi_name}（${l.hits}）</a>`).join("");
+    const lChips = o.top_locations.map((l) => `<a class="o-chip loc" href="index.html?v=781&vol=${wikiVolume}#/poi/${encodeURIComponent(l.poi_id)}">⌖ ${l.poi_name}（${l.hits}）</a>`).join("");
     const chapCards = o.key_chapters.map((kc) => `
       <div class="chap-card">
         <h4>${kc.chapter}</h4>
         <div class="outline-chip-grid">
           ${kc.characters.map((c) => `<a class="o-chip" href="#/char/${encodeURIComponent(c.name)}">${c.name}</a>`).join("")}
-          ${kc.locations.map((l) => `<a class="o-chip loc" href="index.html?v=780&vol=${wikiVolume}#/poi/${encodeURIComponent(l.poi_id)}">⌖ ${l.poi_name}</a>`).join("")}
+          ${kc.locations.map((l) => `<a class="o-chip loc" href="index.html?v=781&vol=${wikiVolume}#/poi/${encodeURIComponent(l.poi_id)}">⌖ ${l.poi_name}</a>`).join("")}
         </div>
       </div>
     `).join("");
@@ -749,7 +749,7 @@
       : `<span class="codex-link">${name}</span>`;
   }
   function locChip(pid, pname) {
-    return pid ? `<a class="codex-link loc" href="index.html?v=780&vol=${wikiVolume}#/poi/${encodeURIComponent(pid)}">⌖ ${escapeHtml(pname || pid)}</a>` : "";
+    return pid ? `<a class="codex-link loc" href="index.html?v=781&vol=${wikiVolume}#/poi/${encodeURIComponent(pid)}">⌖ ${escapeHtml(pname || pid)}</a>` : "";
   }
 
   function parseWikiVol(str) {
@@ -940,7 +940,7 @@
             <p class="codex-desc">${f.desc}</p>
             <div class="codex-links">${f.members.map(charChip).join("")}</div>
             <div class="codex-links">${f.pois.map((p) => locChip(p.id, p.name)).join("")}</div>
-            <a class="fac-hl-btn" href="index.html?v=780&vol=${wikiVolume}#/faction/${encodeURIComponent(f.id)}">⌖ 在世界地图高亮据点（${f.pois.length}）</a>
+            <a class="fac-hl-btn" href="index.html?v=781&vol=${wikiVolume}#/faction/${encodeURIComponent(f.id)}">⌖ 在世界地图高亮据点（${f.pois.length}）</a>
           </div>`).join("")}
       </div>
     `;
