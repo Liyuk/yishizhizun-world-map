@@ -64,7 +64,7 @@
     adj.get(rt.to).push({ to: rt.from, rt });
   });
 
-  const ASSET_VER = "790";
+  const ASSET_VER = "782";
   const VOL_STORAGE_KEY = "yszz_vol";
   const SEAL_STORAGE_KEY = "yszz_seals_v1";
   const FEATURES = window.YSZZ_FEATURES || { loreQuotes: {}, samsaraMissions: [], karmaWeave: {} };
@@ -909,14 +909,8 @@
     return { hops: allHops, error: null };
   }
 
-  const WALKER_SVG = `<svg viewBox="0 0 36 36" width="32" height="32" xmlns="http://www.w3.org/2000/svg">
-    <path d="M9 12 L18 5 L27 12 Z" fill="#d9a441" stroke="#3a2310" stroke-width="1.6"/>
-    <circle cx="18" cy="14.5" r="3.4" fill="#f5e3c3" stroke="#3a2310" stroke-width="1.4"/>
-    <line x1="11" y1="13" x2="26" y2="27" stroke="#c9d6e2" stroke-width="2.2" stroke-linecap="round"/>
-    <path d="M13 18 L23 18 L25 27 L11 27 Z" fill="#a82e24" stroke="#f5d27a" stroke-width="1.3"/>
-    <line x1="15" y1="27" x2="12" y2="33" stroke="#2c1a0e" stroke-width="2.4" stroke-linecap="round"/>
-    <line x1="21" y1="27" x2="25" y2="32.5" stroke="#2c1a0e" stroke-width="2.4" stroke-linecap="round"/>
-  </svg>`;
+  const SUMENG_STANDEE_URL = "../assets/v6_bespoke/sprites/char_sumeng_standee.png";
+  const SUMENG_TOKEN_HTML = `<span class="traveler-pedestal"></span><img class="traveler-standee" src="${SUMENG_STANDEE_URL}?v=${ASSET_VER}" alt="苏孟" draggable="false"/>`;
   const BOAT_SVG = `<svg viewBox="0 0 36 36" width="32" height="32" xmlns="http://www.w3.org/2000/svg">
     <path d="M18 6 L18 22 L28 19 Z" fill="#f6ecd4" stroke="#5b3b1e" stroke-width="1.4"/>
     <path d="M16 9 L16 22 L9 19 Z" fill="#e9d8b5" stroke="#5b3b1e" stroke-width="1.2"/>
@@ -949,7 +943,7 @@
     const renderTok = (st) => {
       const facing = st.dx < -0.5 ? " facing-left" : "";
       const boatCls = st.isBoat ? " is-boat" : "";
-      return `<div class="traveler-avatar${boatCls}${facing}">${st.isBoat ? BOAT_SVG : WALKER_SVG}</div>`;
+      return `<div class="traveler-avatar${boatCls}${facing}">${st.isBoat ? BOAT_SVG : SUMENG_TOKEN_HTML}</div>`;
     };
     const tok = L.marker(pxToLL(steps[0].x, steps[0].y), {
       icon: L.divIcon({ className: "jump-icon-wrap", html: renderTok(steps[0]), iconSize: null }),
@@ -1381,69 +1375,151 @@
     });
   }
 
-  // ---- 孟奇足迹漫游 (40-Stop Vol-by-Vol Multi-Plane Journey, anti-spoiler aware!) ----
+  // ---- 孟奇足迹漫游 (87-Stop Canon-Aligned Vol-by-Vol + Small World Internal Beats!) ----
   const MENGQI_JOURNEY = [
-    // 卷一（5 站）
-    { id: "multiverse_earth", kind: "sw", vol: 1, realm: "凡人", title: "现代地球 · 穿越锚点", sub: "现代青年苏子远意外穿越至真实界" },
-    { id: "poi_shaolin", kind: "poi", vol: 1, realm: "蓄气", title: "莲台山 · 少林寺", sub: "剃度法号真定，于杂役院与武僧院百日筑基" },
-    { id: "sw_yinhuangbao", kind: "sw", vol: 1, realm: "蓄气", title: "初入六道 · 隐皇堡", sub: "初临轮回空间，与江芷微、张远山并肩首战" },
-    { id: "sw_shaohuashan", kind: "sw", vol: 1, realm: "开窍", title: "少华山少林世界", sub: "激战朵儿察，轮回小队初现默契" },
-    { id: "poi_maoling", kind: "poi", vol: 1, realm: "开窍", title: "茂陵 · 东阳别府", sub: "初下少室山历练江东水乡，崭露头角" },
-    // 卷二（6 站）
-    { id: "poi_yumenguan", kind: "poi", vol: 2, realm: "开窍", title: "西出玉门关", sub: "还俗易名苏孟，策马踏入西域茫茫瀚海" },
-    { id: "poi_liushaji", kind: "poi", vol: 2, realm: "开窍", title: "流沙集", sub: "狂刀苏孟初扬名，结交江湖豪杰" },
-    { id: "poi_bomi", kind: "poi", vol: 2, realm: "开窍", title: "播密 · 无忧谷", sub: "西域密宗与江湖暗流交汇之地" },
-    { id: "poi_yuhai", kind: "poi", vol: 2, realm: "半步外景", title: "瀚海鱼海（小江东）", sub: "大漠绿洲繁华重镇，卷入各方角逐" },
-    { id: "sw_shenghuoshan", kind: "sw", vol: 2, realm: "半步外景", title: "圣火山 · 魔坟世界", sub: "深入魔坟遗迹，直面安国邪与上古秘辛" },
-    { id: "poi_xieling", kind: "poi", vol: 2, realm: "外景", title: "邪岭（库尔扎山）", sub: "绝境破局，雷刀狂僧名震西域" },
-    // 卷三（6 站）
-    { id: "poi_xiliang", kind: "poi", vol: 3, realm: "外景", title: "西凉城（司马氏）", sub: "东归中原，周旋于西北世家格局" },
-    { id: "poi_yedu", kind: "poi", vol: 3, realm: "外景", title: "邺都（桓州府）", sub: "查探大晋北境风波，步入朝堂江湖漩涡" },
-    { id: "poi_xijiange", kind: "poi", vol: 3, realm: "外景", title: "华洲北 · 洗剑阁", sub: "赴约会友江芷微，论剑天下天骄" },
-    { id: "poi_langya", kind: "poi", vol: 3, realm: "外景", title: "琅琊（余湖阮氏）", sub: "探访顶尖世家，与阮玉书、王思远交锋博弈" },
-    { id: "poi_guangling", kind: "poi", vol: 3, realm: "外景", title: "广陵（江东王氏）", sub: "江东霸王世家重地，天下大势暗潮涌动" },
-    { id: "poi_shendu", kind: "poi", vol: 3, realm: "外景", title: "神都（大晋皇城）", sub: "入主中原中枢，与高览结义、直面魔教暗流" },
-    // 卷四（6 站）
-    { id: "poi_peijing", kind: "poi", vol: 4, realm: "外景", title: "陪京（曹氏祖宅）", sub: "北上斡旋南北局势，洞悉大晋北周暗战" },
-    { id: "poi_wangchaoshi", kind: "poi", vol: 4, realm: "外景", title: "东海望潮石", sub: "海外群雄拍卖盛会，机缘与杀机并存" },
-    { id: "poi_haiyan", kind: "poi", vol: 4, realm: "半步法身", title: "东海海眼 · 妖皇殿", sub: "探秘太古妖圣遗迹，见证上古因果" },
-    { id: "sw_lanruo_heishan", kind: "sw", vol: 4, realm: "半步法身", title: "兰若寺 · 黑山老妖世界", sub: "助燕赤霞破黑山老妖局，道心愈坚" },
-    { id: "poi_jinzhang", kind: "poi", vol: 4, realm: "半步法身", title: "古纳河金帐王庭", sub: "深入苍茫草原，直面金帐大汗古尔多" },
-    { id: "poi_h_nantianmen", kind: "poi", vol: 4, realm: "半步法身", title: "初登九重天 · 南天门残骸", sub: "踏足太古天庭遗址，窥见彼岸冰山一角" },
-    // 卷五（4 站）
-    { id: "poi_licheng", kind: "poi", vol: 5, realm: "法身", title: "黎城 · 孤岭破庙", sub: "先死后生破茧悟道，重塑自我踏入法身" },
-    { id: "poi_sixiushan", kind: "poi", vol: 5, realm: "法身", title: "四秀山 · 浣花剑派", sub: "再聚齐正言，布局正邪决战" },
-    { id: "sw_xiyou_lingshan", kind: "sw", vol: 5, realm: "法身", title: "西游 · 灵山净土死亡任务", sub: "破灵山绝境，洞悉魔佛阿难惊天算计" },
-    { id: "poi_lingshan_ruin", kind: "poi", vol: 5, realm: "法身", title: "西极灵山坠落遗迹", sub: "感应佛门古遗蜕，因果直指末劫" },
-    // 卷六（4 站）
-    { id: "sw_biyougong", kind: "sw", vol: 6, realm: "法身", title: "碧游天 · 仙迹坊", sub: "加入「仙迹」获代号「元皇」，纵横诸天大能圈" },
-    { id: "sw_fengshen_xiyou", kind: "sw", vol: 6, realm: "传说", title: "封神世界", sub: "执棋封神旧事，收束万界他我证道传说" },
-    { id: "poi_huamei", kind: "poi", vol: 6, realm: "传说", title: "北周 · 画眉山庄", sub: "大周一统前夜，暗中布子北境" },
-    { id: "poi_yuhuang", kind: "poi", vol: 6, realm: "传说", title: "玉皇山 · 玄天宗", sub: "宗门风波与人皇之争交汇" },
-    // 卷七（5 站）
-    { id: "poi_yuxugong", kind: "poi", vol: 7, realm: "传说/造化", title: "昆仑 · 玉虚宫", sub: "重立玉虚道统，成真实界与诸天中枢" },
-    { id: "poi_changle", kind: "poi", vol: 7, realm: "造化", title: "北周长乐 · 封天台", sub: "末劫暗涌，与诸方巨头争锋封天台" },
-    { id: "poi_u_huangquan", kind: "poi", vol: 7, realm: "造化", title: "九幽黄泉与石庙", sub: "下探九幽魔域，直面魔佛与黄泉暗局" },
-    { id: "poi_u_origin", kind: "poi", vol: 7, realm: "造化", title: "九幽 · 生死原点", sub: "破生死之秘，夺取末劫先机" },
-    { id: "poi_ganzhou", kind: "poi", vol: 7, realm: "造化", title: "甘州 · 渊海缺口", sub: "九幽魔潮倾泻，镇压末劫前线" },
-    // 卷八（4 站）
-    { id: "poi_h_jianmu", kind: "poi", vol: 8, realm: "造化圆满", title: "九重天 · 建木之巅", sub: "登临天庭至高处，与三清、天帝共弈末劫" },
-    { id: "poi_changmendao", kind: "poi", vol: 8, realm: "半步彼岸", title: "东海长门岛（大周新都）", sub: "见证人道皇朝迁都新局" },
-    { id: "sw_zhenkong", kind: "sw", vol: 8, realm: "彼岸", title: "真空家乡", sub: "与顾小桑、无生老母终极对弈并破局" },
-    { id: "poi_yuxugong", kind: "poi", vol: 8, realm: "元始道果", title: "昆仑玉虚 · 证道元始", sub: "逆斩魔佛、收束诸果之因，开辟新纪元（一世为尊）" },
+    // 卷一（14 站）
+    { id: "poi_shaolin", kind: "poi", vol: 1, chapter: "第1卷第1章", persona: "真定·少林杂役僧", realm: "凡人/蓄气", title: "少林剃度", sub: "苏子远穿越为杂役僧真定，百日筑基入武僧院" },
+    { id: "poi_sw_yinhuangbao_tunnel", kind: "sw_poi", swId: "sw_yinhuangbao", vol: 1, chapter: "第1卷第9章", persona: "真定", realm: "蓄气", title: "隐皇堡·地下甬道", sub: "初入六道轮回，探查机关暗道" },
+    { id: "poi_sw_yinhuangbao_fork", kind: "sw_poi", swId: "sw_yinhuangbao", vol: 1, chapter: "第1卷第11章", persona: "真定", realm: "蓄气", title: "隐皇堡·分岔石室", sub: "破毒气陷阱，解救麻良翰等人" },
+    { id: "poi_sw_yinhuangbao_hut", kind: "sw_poi", swId: "sw_yinhuangbao", vol: 1, chapter: "第1卷第14章", persona: "真定", realm: "蓄气", title: "隐皇堡·汇合石屋", sub: "清景遇袭惊变，生死一线稳住阵脚" },
+    { id: "poi_sw_yinhuangbao_palace", kind: "sw_poi", swId: "sw_yinhuangbao", vol: 1, chapter: "第1卷第16章", persona: "真定", realm: "蓄气", title: "隐皇堡·仿皇宫大殿", sub: "合击斩杀毒兽与堡主，首战生还" },
+    { id: "poi_sw_shaohuashan_tea", kind: "sw_poi", swId: "sw_shaohuashan", vol: 1, chapter: "第1卷第28章", persona: "真定", realm: "蓄气", title: "少华山·官道茶铺", sub: "夜林遇袭突围夺马，驰援少华山" },
+    { id: "poi_sw_shaohuashan_guanhe", kind: "sw_poi", swId: "sw_shaohuashan", vol: 1, chapter: "第1卷第31章", persona: "真定", realm: "蓄气", title: "少华山·关河镇口", sub: "与张远山联手诛杀“镇河洛”关浩然" },
+    { id: "poi_sw_shaohuashan_hall", kind: "sw_poi", swId: "sw_shaohuashan", vol: 1, chapter: "第1卷第33章", persona: "真定", realm: "蓄气", title: "少华山·大雄宝殿", sub: "百变书生偷袭心寂方丈，朵儿察破山门" },
+    { id: "poi_sw_shaohuashan_cave", kind: "sw_poi", swId: "sw_shaohuashan", vol: 1, chapter: "第1卷第38章", persona: "真定", realm: "蓄气", title: "少华山·赤石密道", sub: "探密道见阿难梵文与“情义善仁，莫入此门”" },
+    { id: "poi_sw_shaohuashan_tower", kind: "sw_poi", swId: "sw_shaohuashan", vol: 1, chapter: "第1卷第41章", persona: "真定", realm: "开窍", title: "少华山·七层舍利塔", sub: "心寂舍身废朵儿察左臂，小队绝境过关" },
+    { id: "poi_sw_shier_xiangshen_boat", kind: "sw_poi", swId: "sw_shier_xiangshen", vol: 1, chapter: "第1卷第57章", persona: "真定", realm: "开窍", title: "十二相神·大江楼船", sub: "斩“申猴”，卷入天定城连环悬案" },
+    { id: "poi_sw_shier_xiangshen_tianding", kind: "sw_poi", swId: "sw_shier_xiangshen", vol: 1, chapter: "第1卷第60章", persona: "真定", realm: "开窍", title: "天定城·水门与城主府", sub: "潜查地牢冰窖与雪神宫线索" },
+    { id: "poi_sw_shier_xiangshen_qiuchan", kind: "sw_poi", swId: "sw_shier_xiangshen", vol: 1, chapter: "第1卷第67章", persona: "真定", realm: "开窍", title: "天定城·秋蝉堂与大悲寺", sub: "解救白衣剑神洛青，破十二相神局" },
+    { id: "poi_maoling", kind: "poi", vol: 1, chapter: "第1卷末", persona: "真定", realm: "开窍", title: "茂陵·东阳别府", sub: "初下少室山历练，卷入江东暗流" },
+    // 卷二（11 站）
+    { id: "poi_yumenguan", kind: "poi", vol: 2, chapter: "第2卷第1章", persona: "狂刀苏孟", realm: "开窍", title: "西出玉门关", sub: "还俗易名苏孟，孤身踏入西域死亡瀚海" },
+    { id: "poi_liushaji", kind: "poi", vol: 2, chapter: "第2卷第1章", persona: "狂刀苏孟", realm: "开窍", title: "流沙集", sub: "大漠驿站初露锋芒，结交江湖豪客" },
+    { id: "poi_sw_shenghuoshan_fengyun", kind: "sw_poi", swId: "sw_shenghuoshan", vol: 2, chapter: "第2卷第11章", persona: "苏孟", realm: "开窍", title: "魔坟世界·风云庄", sub: "正道四大门派集结，随队奔赴圣火山" },
+    { id: "poi_sw_shenghuoshan_desert_temple", kind: "sw_poi", swId: "sw_shenghuoshan", vol: 2, chapter: "第2卷第15章", persona: "苏孟", realm: "开窍", title: "魔坟世界·魔主神庙", sub: "破三头六臂神像机关，步入地底魔坟" },
+    { id: "poi_sw_shenghuoshan_black_peak", kind: "sw_poi", swId: "sw_shenghuoshan", vol: 2, chapter: "第2卷第22章", persona: "苏孟", realm: "开窍", title: "魔坟世界·九霄神雷黑峰", sub: "见魔主残躯与“你来迟了”遗言" },
+    { id: "poi_sw_shenghuoshan_gold_palace", kind: "sw_poi", swId: "sw_shenghuoshan", vol: 2, chapter: "第2卷第25章", persona: "苏孟", realm: "开窍", title: "魔坟世界·绝顶金殿", sub: "破重叠石门幻境，窥见天庭界碑" },
+    { id: "poi_sw_shier_xiangshen_ningcheng", kind: "sw_poi", swId: "sw_shier_xiangshen", vol: 2, chapter: "第2卷第31章", persona: "苏孟", realm: "开窍", title: "重返十二相神·宁城", sub: "持轮回符再临，东行购《易经》战车婉秀" },
+    { id: "poi_sw_shier_xiangshen_changhua", kind: "sw_poi", swId: "sw_shier_xiangshen", vol: 2, chapter: "第2卷第34章", persona: "苏孟", realm: "开窍", title: "长华寺藏经阁", sub: "得圆蒙留信“灵山何处寻？”，广场斩盖远" },
+    { id: "poi_bomi", kind: "poi", vol: 2, chapter: "第2卷第41章", persona: "雷刀狂僧", realm: "开窍", title: "播密·无忧谷", sub: "西域密宗与瀚海势力暗流交锋" },
+    { id: "poi_yuhai", kind: "poi", vol: 2, chapter: "第2卷第45章", persona: "雷刀狂僧", realm: "开窍", title: "瀚海鱼海（小江东）", sub: "大漠绿洲繁华重镇，扬名西域" },
+    { id: "poi_xieling", kind: "poi", vol: 2, chapter: "第2卷第45章", persona: "雷刀狂僧", realm: "半步外景", title: "邪岭（库尔扎山）", sub: "绝境连战破局，“雷刀狂僧”威震瀚海" },
+    // 卷三（18 站）
+    { id: "poi_xiliang", kind: "poi", vol: 3, chapter: "第3卷第2章", persona: "雷刀狂僧", realm: "半步外景", title: "西凉城（司马氏）", sub: "东归中原，周旋西北世家" },
+    { id: "poi_sw_jianhuang_yuexi", kind: "sw_poi", swId: "sw_jianhuang", vol: 3, chapter: "第3卷第16章", persona: "苏孟", realm: "半步外景", title: "大安朝·越西山神庙", sub: "护送陆观起步，斩郑家四凶与剑将军" },
+    { id: "poi_sw_jianhuang_peishui", kind: "sw_poi", swId: "sw_jianhuang", vol: 3, chapter: "第3卷第22章", persona: "苏孟", realm: "半步外景", title: "大安朝·裴水渡口", sub: "初遇“邪君”关颖，暗潮渐起" },
+    { id: "poi_sw_jianhuang_capital", kind: "sw_poi", swId: "sw_jianhuang", vol: 3, chapter: "第3卷第27章", persona: "苏孟", realm: "半步外景", title: "大安朝·大安京师", sub: "周旋太子与四皇子夺嫡棋局" },
+    { id: "poi_sw_jianhuang_zijige", kind: "sw_poi", swId: "sw_jianhuang", vol: 3, chapter: "第3卷第39章", persona: "苏孟", realm: "外景", title: "大安朝·紫极阁", sub: "决杀邪君关颖，吸收天外陨晶破境" },
+    { id: "poi_yedu", kind: "poi", vol: 3, chapter: "第3卷第47章", persona: "人榜苏孟", realm: "外景", title: "邺都（桓州府）", sub: "查探大晋北境风波，登临人榜高位" },
+    { id: "poi_xijiange", kind: "poi", vol: 3, chapter: "第3卷", persona: "人榜苏孟", realm: "外景", title: "华洲北·洗剑阁", sub: "会友江芷微，论剑天下英杰" },
+    { id: "poi_langya", kind: "poi", vol: 3, chapter: "第3卷第17章", persona: "人榜苏孟", realm: "外景", title: "琅琊（余湖阮氏）", sub: "探访顶尖世家，与阮玉书、王思远交锋" },
+    { id: "poi_sw_xiyou_lingshan_old_temple", kind: "sw_poi", swId: "sw_xiyou_lingshan", vol: 3, chapter: "第3卷第91章", persona: "苏孟", realm: "外景", title: "西游灵山·残破大雷音寺", sub: "凭匾额与小玉佛叩开灵山死亡任务" },
+    { id: "poi_sw_xiyou_lingshan_lingyundu", kind: "sw_poi", swId: "sw_xiyou_lingshan", vol: 3, chapter: "第3卷第102章", persona: "苏孟", realm: "外景", title: "西游灵山·凌云渡", sub: "以匾额渡河，全员褪去肉体凡胎" },
+    { id: "poi_sw_xiyou_lingshan_golden_staff", kind: "sw_poi", swId: "sw_xiyou_lingshan", vol: 3, chapter: "第3卷第104章", persona: "苏孟", realm: "外景", title: "西游灵山·破碎石门与金箍棒", sub: "窥见大圣与妖神镇压遗迹" },
+    { id: "poi_sw_xiyou_lingshan_daxiong", kind: "sw_poi", swId: "sw_xiyou_lingshan", vol: 3, chapter: "第3卷第107章", persona: "苏孟", realm: "外景", title: "西游灵山·半塌大雄宝殿", sub: "反杀奔波儿灞，夺得“佛前青灯”" },
+    { id: "poi_guangling", kind: "poi", vol: 3, chapter: "第3卷第124章", persona: "人榜第一·苏孟", realm: "外景", title: "广陵（江东王氏）", sub: "会霸王传人王载，搅动江东风云" },
+    { id: "poi_shendu", kind: "poi", vol: 3, chapter: "第3卷", persona: "苏孟", realm: "外景", title: "神都（大晋皇城）", sub: "入中原中枢，与高览结义、直面魔教暗流" },
+    { id: "poi_sw_zhenwu_tomb_valley", kind: "sw_poi", swId: "sw_zhenwu_tomb", vol: 3, chapter: "第3卷第139章", persona: "苏孟", realm: "外景", title: "真武疑冢·九乡红河谷", sub: "深入九乡崇山，踏入真武疑冢前哨" },
+    { id: "poi_sw_zhenwu_tomb_bridge", kind: "sw_poi", swId: "sw_zhenwu_tomb", vol: 3, chapter: "第3卷第140章", persona: "苏孟", realm: "外景", title: "真武疑冢·生死铁索桥", sub: "见“过者死，出者生”古碑" },
+    { id: "poi_sw_zhenwu_tomb_dragon_altar", kind: "sw_poi", swId: "sw_zhenwu_tomb", vol: 3, chapter: "第3卷第144章", persona: "苏孟", realm: "外景", title: "真武疑冢·镇龙台", sub: "观真武大帝生平九憾石刻" },
+    { id: "poi_sw_zhenwu_tomb_coffin", kind: "sw_poi", swId: "sw_zhenwu_tomb", vol: 3, chapter: "第3卷第145章", persona: "苏孟", realm: "外景", title: "真武疑冢·九龙铜棺", sub: "悟“斩一丝恶念替死”，惊见雷神壁画" },
+    // 卷四（17 站）
+    { id: "poi_sw_biyougong_plaza", kind: "sw_poi", swId: "sw_biyougong", vol: 4, chapter: "第4卷第3章", persona: "仙迹·元皇", realm: "外景", title: "碧游天·仙迹坊", sub: "正式加入「仙迹」，获代号「元皇」" },
+    { id: "poi_sw_biyougong_biyou", kind: "sw_poi", swId: "sw_biyougong", vol: 4, chapter: "第4卷第70章", persona: "仙迹·元皇", realm: "外景", title: "碧游天·碧游宫正殿", sub: "拜会冲和与仙迹总坛，探第十入口" },
+    { id: "poi_sw_biyougong_qiaoxia", kind: "sw_poi", swId: "sw_biyougong", vol: 4, chapter: "第4卷第73章", persona: "仙迹·元皇", realm: "外景", title: "碧游天·侨夏州新海城", sub: "渡仙见愁赴海外，探大青根九重封印" },
+    { id: "poi_wangchaoshi", kind: "poi", vol: 4, chapter: "第4卷第80章", persona: "苏孟 / 元皇", realm: "外景", title: "东海望潮石", sub: "海外群雄拍卖盛会，机缘与杀机并存" },
+    { id: "poi_peijing", kind: "poi", vol: 4, chapter: "第4卷第156章", persona: "苏孟 / 元皇", realm: "外景", title: "陪京（曹氏祖宅）", sub: "斡旋南北朝堂，洞察大晋北周暗战" },
+    { id: "poi_sw_xiyou_tianting_five_finger", kind: "sw_poi", swId: "sw_xiyou_tianting", vol: 4, chapter: "第4卷第165章", persona: "元皇", realm: "外景宗师", title: "天庭碎片·五指山入口", sub: "潜入太古天庭碎片秘境" },
+    { id: "poi_sw_xiyou_tianting_south_gate", kind: "sw_poi", swId: "sw_xiyou_tianting", vol: 4, chapter: "第4卷第166章", persona: "元皇", realm: "外景宗师", title: "天庭碎片·南天门残骸", sub: "闯破败天门，战守桥银甲天兵" },
+    { id: "poi_sw_xiyou_tianting_tianhe", kind: "sw_poi", swId: "sw_xiyou_tianting", vol: 4, chapter: "第4卷第168章", persona: "元皇", realm: "外景宗师", title: "天庭碎片·天河白云长桥", sub: "探天蓬浮岛兵营与黄金战车" },
+    { id: "poi_sw_xiyou_tianting_gaolao", kind: "sw_poi", swId: "sw_xiyou_tianting", vol: 4, chapter: "第4卷第176章", persona: "元皇", realm: "外景宗师", title: "天庭碎片·高老庄藏书阁", sub: "星空跃迁脱险，拾得《道德经》" },
+    { id: "poi_sw_shenmo_nujiang_wudi", kind: "sw_poi", swId: "sw_shenmo_nujiang", vol: 4, chapter: "第4卷第216章", persona: "元皇", realm: "外景宗师", title: "怒江神魔界·武帝城客栈", sub: "降临探查神魔乱世局势" },
+    { id: "poi_sw_shenmo_nujiang_south_army", kind: "sw_poi", swId: "sw_shenmo_nujiang", vol: 4, chapter: "第4卷第219章", persona: "元皇", realm: "外景宗师", title: "怒江神魔界·南岸义军", sub: "联手镇世天王杜怀伤共抗邪魔" },
+    { id: "poi_sw_shenmo_nujiang_river", kind: "sw_poi", swId: "sw_shenmo_nujiang", vol: 4, chapter: "第4卷第234章", persona: "元皇", realm: "半步法身", title: "怒江神魔界·决战怒江", sub: "跨界一剑斩断通天之路，放逐神魔" },
+    { id: "poi_jinzhang", kind: "poi", vol: 4, chapter: "第4卷第264章", persona: "苏孟 / 元皇", realm: "半步法身", title: "古纳河金帐王庭", sub: "深入苍茫草原，直面金帐大汗古尔多" },
+    { id: "poi_haiyan", kind: "poi", vol: 4, chapter: "第4卷第291章", persona: "苏孟 / 元皇", realm: "半步法身", title: "东海海眼·妖皇殿", sub: "探秘太古妖圣遗迹，见证上古因果" },
+    { id: "poi_sw_lanruo_heishan_lanruo", kind: "sw_poi", swId: "sw_lanruo_heishan", vol: 4, chapter: "第4卷第320章", persona: "苏孟", realm: "半步法身", title: "兰若世界·兰若寺乱葬岗", sub: "助燕赤霞、宁采臣抗衡树妖姥姥" },
+    { id: "poi_sw_lanruo_heishan_blood_eye", kind: "sw_poi", swId: "sw_lanruo_heishan", vol: 4, chapter: "第4卷第335章", persona: "苏孟", realm: "半步法身", title: "兰若世界·鬼村血海眼", sub: "直面黑山老妖真实巨尸魔身" },
+    { id: "poi_sw_lanruo_heishan_modern", kind: "sw_poi", swId: "sw_lanruo_heishan", vol: 4, chapter: "第4卷第338章", persona: "苏孟", realm: "半步法身", title: "兰若世界·苍穹游戏公司", sub: "惊见平行现代界与《黑山老妖》源头" },
+    // 卷五（5 站）
+    { id: "poi_licheng", kind: "poi", vol: 5, chapter: "第5卷第1章", persona: "苏孟 / 元皇", realm: "半步法身→法身", title: "黎城·孤岭破庙", sub: "先死后生破茧悟道，重塑自我证道法身" },
+    { id: "poi_sw_xiyou_lingshan_summit", kind: "sw_poi", swId: "sw_xiyou_lingshan", vol: 5, chapter: "第5卷第21章", persona: "元皇", realm: "法身", title: "西游灵山·峰顶万佛大阵", sub: "再临灵山绝顶，直面魔佛阿难真身" },
+    { id: "poi_sw_fengshen_xiyou_stars", kind: "sw_poi", swId: "sw_fengshen_xiyou", vol: 5, chapter: "第5卷第24章", persona: "元皇", realm: "法身", title: "封神世界·无垠星空", sub: "斩过去未来，证就「不灭元始身」" },
+    { id: "poi_sixiushan", kind: "poi", vol: 5, chapter: "第5卷", persona: "元皇", realm: "法身", title: "四秀山·浣花剑派", sub: "再聚齐正言，布局正邪决战" },
+    { id: "poi_lingshan_ruin", kind: "poi", vol: 5, chapter: "第5卷", persona: "元皇", realm: "法身", title: "西极·灵山坠落遗迹", sub: "感应佛门古遗蜕，因果直指末劫" },
+    // 卷六（5 站）
+    { id: "poi_sw_sunv_peak", kind: "sw_poi", swId: "sw_sunv_xianjie", vol: 6, chapter: "第6卷第10章", persona: "元皇", realm: "法身→传说", title: "素女仙界·玄女冰峰", sub: "探太阴玄女秘印与上古因果" },
+    { id: "poi_sw_fusang_tree", kind: "sw_poi", swId: "sw_fusang_yaojie", vol: 6, chapter: "第6卷第20章", persona: "元皇", realm: "传说", title: "扶桑古树界·扶桑本体", sub: "登临妖族星域神树主干" },
+    { id: "poi_sw_fusang_canopy", kind: "sw_poi", swId: "sw_fusang_yaojie", vol: 6, chapter: "第6卷第40章", persona: "元皇", realm: "传说", title: "扶桑古树界·树冠妖圣宫殿", sub: "与群妖大圣、妖皇旧部博弈" },
+    { id: "poi_huamei", kind: "poi", vol: 6, chapter: "第6卷", persona: "玉虚宫主", realm: "传说", title: "北周·画眉山庄", sub: "大周一统前夜，落子北境棋局" },
+    { id: "poi_yuhuang", kind: "poi", vol: 6, chapter: "第6卷", persona: "玉虚宫主", realm: "传说", title: "玉皇山·玄天宗", sub: "宗门风波与人皇之争交汇" },
+    // 卷七（10 站）
+    { id: "poi_yuxugong", kind: "poi", vol: 7, chapter: "第7卷第1章", persona: "玉虚宫主", realm: "传说→造化", title: "昆仑·玉虚宫", sub: "重立玉虚道统，成真实界与诸天中枢" },
+    { id: "poi_ganzhou", kind: "poi", vol: 7, chapter: "第7卷第23章", persona: "玉虚宫主", realm: "造化", title: "甘州·渊海缺口", sub: "九幽魔潮倾泻，镇压末劫前线" },
+    { id: "poi_sw_zhixu_qingwei_qingwei", kind: "sw_poi", swId: "sw_zhixu_qingwei", vol: 7, chapter: "第7卷第32章", persona: "玉虚宫主", realm: "造化", title: "清微界·彼岸古战场", sub: "窥见元始与灵宝打破过去未来之痕" },
+    { id: "poi_sw_zhixu_qingwei_truth", kind: "sw_poi", swId: "sw_zhixu_qingwei", vol: 7, chapter: "第7卷第47章", persona: "玉虚宫主", realm: "造化", title: "止虚山·真理与术数门", sub: "闯外道六师先天术数考验" },
+    { id: "poi_sw_zhixu_qingwei_ice_wall", kind: "sw_poi", swId: "sw_zhixu_qingwei", vol: 7, chapter: "第7卷第50章", persona: "玉虚宫主", realm: "造化", title: "止虚山·冰晶墙与宿命河", sub: "以变数搅乱宿命渡河寻踪" },
+    { id: "poi_u_huangquan", kind: "poi", vol: 7, chapter: "第7卷第73章", persona: "玉虚宫主", realm: "造化", title: "九幽·黄泉与石庙", sub: "下探九幽魔域，直面魔佛与黄泉暗局" },
+    { id: "poi_u_origin", kind: "poi", vol: 7, chapter: "第7卷第73章", persona: "玉虚宫主", realm: "造化", title: "九幽·生死原点", sub: "破生死之秘，夺取末劫先机" },
+    { id: "poi_h_tianlao", kind: "poi", vol: 7, chapter: "第7卷第135章", persona: "玉虚宫主", realm: "造化", title: "九重天·仙界天牢", sub: "直面轮回磨盘与天庭旧秘" },
+    { id: "poi_h_jianmu", kind: "poi", vol: 7, chapter: "第7卷第145章", persona: "玉虚宫主", realm: "造化", title: "九重天·建木之巅", sub: "登天庭至高处，与三清、天帝共弈末劫" },
+    { id: "poi_changle", kind: "poi", vol: 7, chapter: "第7卷", persona: "玉虚宫主", realm: "造化", title: "北周长乐·封天台", sub: "末劫暗涌，与诸方巨头争锋封天台" },
+    // 卷八（7 站）
+    { id: "poi_changmendao", kind: "poi", vol: 8, chapter: "第8卷第4章", persona: "玉虚宫主", realm: "造化圆满", title: "东海长门岛（大周新都）", sub: "见证人道皇朝迁都新局" },
+    { id: "poi_sw_zhenkong_white_lotus", kind: "sw_poi", swId: "sw_zhenkong", vol: 8, chapter: "第8卷第12章", persona: "玉虚宫主→元始", realm: "半步彼岸", title: "真空家乡·白莲圣殿", sub: "直面无生老母（金皇）与顾小桑净土棋局" },
+    { id: "poi_sw_zhenkong_hell_merge", kind: "sw_poi", swId: "sw_zhenkong", vol: 8, chapter: "第8卷第12章", persona: "元始天尊", realm: "彼岸", title: "真空家乡·混沌阴曹域", sub: "封神榜镇压阴曹地府融入真空家乡" },
+    { id: "poi_sw_fengshen_xiyou_qishan", kind: "sw_poi", swId: "sw_fengshen_xiyou", vol: 8, chapter: "第8卷第27章", persona: "元始天尊", realm: "彼岸", title: "封神世界·岐山封神台", sub: "封神榜显化与天帝重置历史终局" },
+    { id: "poi_sw_zhenkong_liuhun", kind: "sw_poi", swId: "sw_zhenkong", vol: 8, chapter: "第8卷第47章", persona: "元始天尊", realm: "彼岸", title: "真空家乡·六魂幡台", sub: "末日决战破金皇六魂幡绝命反击" },
+    { id: "poi_yuxugong", kind: "poi", vol: 8, chapter: "第8卷终局", persona: "元始天尊", realm: "元始道果", title: "昆仑玉虚·证道元始", sub: "逆斩魔佛、收束诸果之因，开辟新纪元" },
+    { id: "poi_me_city", kind: "sw_poi", swId: "multiverse_earth", vol: 8, chapter: "第8卷第22章", persona: "元始天尊", realm: "元始道果", title: "地球现代·紫霄宫", sub: "遥呼最初穿越锚点，一世为尊闭环" },
   ];
 
   function getJourneyStops() {
     return MENGQI_JOURNEY.filter((st) => {
       if (st.vol > activeVolume) return false;
       if (journeyVolFilter > 0 && st.vol !== journeyVolFilter) return false;
+      if (st.kind === "sw_poi") return regionMap.has(st.swId) && poiMap.has(st.id);
       return st.kind === "sw" ? regionMap.has(st.id) : poiMap.has(st.id);
     });
   }
   function journeyPlaneTag(st) {
+    if (st.kind === "sw_poi") {
+      const r = regionMap.get(st.swId);
+      return r ? `界内 · ${r.short_name || r.name}` : "小世界";
+    }
     if (st.kind === "sw") return "小世界";
     const p = poiMap.get(st.id);
     return (p && PLANE_LABELS[p.plane]) || "真实界";
+  }
+  function drawSwJourneyTrail(stops, swId, activeIdx) {
+    layerNavPath.clearLayers();
+    const swStops = stops
+      .map((st, idx) => ({ st, idx, p: (st.kind === "sw_poi" && st.swId === swId) ? poiMap.get(st.id) : null }))
+      .filter((x) => x.p);
+    if (!swStops.length) return;
+    if (swStops.length >= 2) {
+      const allPts = swStops.map((x) => pxToLL((x.p.local_x || 0.5) * curSwW, (x.p.local_y || 0.5) * curSwH));
+      L.polyline(allPts, { color: "#1a1109", weight: 5, opacity: 0.25 }).addTo(layerNavPath);
+      L.polyline(allPts, { color: "#e6c36a", weight: 2.4, opacity: 0.5, dashArray: "6,8" }).addTo(layerNavPath);
+    }
+    const passedPts = swStops.filter((x) => x.idx <= activeIdx).map((x) => pxToLL((x.p.local_x || 0.5) * curSwW, (x.p.local_y || 0.5) * curSwH));
+    if (passedPts.length >= 2) {
+      L.polyline(passedPts, { color: "#1a1109", weight: 6, opacity: 0.48 }).addTo(layerNavPath);
+      L.polyline(passedPts, { color: "#ffd24d", weight: 3.2, dashArray: "10,10", className: "nav-route-flow" }).addTo(layerNavPath);
+    }
+    swStops.forEach(({ idx, p }) => {
+      const isCur = idx === activeIdx;
+      const isDone = idx < activeIdx;
+      L.marker(pxToLL((p.local_x || 0.5) * curSwW, (p.local_y || 0.5) * curSwH), {
+        interactive: false,
+        icon: L.divIcon({
+          className: "jump-icon-wrap",
+          html: `<div class="journey-pin-num${isCur ? " is-cur" : isDone ? " is-done" : ""}">${idx + 1}</div>`,
+          iconSize: null,
+        }),
+        zIndexOffset: isCur ? 930 : 880,
+      }).addTo(layerNavPath);
+    });
   }
   function drawJourneyTrail(stops, activeIdx) {
     layerNavPath.clearLayers();
@@ -1483,8 +1559,8 @@
     const tEl = document.getElementById("journeyStageTitle");
     const sEl = document.getElementById("journeyStageSub");
     const pBtn = document.getElementById("btnJourneyPause");
-    if (tEl) tEl.textContent = `${idx + 1}/${stops.length} · ${VOLUME_NAMES[st.vol]} · ${st.title}（${st.realm}）`;
-    if (sEl) sEl.textContent = `${journeyPlaneTag(st)} · ${st.sub}`;
+    if (tEl) tEl.textContent = `${idx + 1}/${stops.length} · ${st.chapter || VOLUME_NAMES[st.vol]} · ${st.persona || ""} · ${st.title}`;
+    if (sEl) sEl.textContent = `${st.realm} · ${journeyPlaneTag(st)} · ${st.sub}`;
     if (pBtn) pBtn.textContent = journeyPaused ? "▶" : "⏸";
     toast.classList.remove("hidden");
   }
@@ -1523,7 +1599,23 @@
     journeyIdx = ((idx % stops.length) + stops.length) % stops.length;
     const st = stops[journeyIdx];
     stopTraveler();
-    if (st.kind === "sw") {
+    if (st.kind === "sw_poi") {
+      if (viewMode !== "SW" || activeSwId !== st.swId) {
+        enterSmallWorld(st.swId, true, true);
+      }
+      const p = poiMap.get(st.id);
+      if (p) {
+        drawSwJourneyTrail(stops, st.swId, journeyIdx);
+        const sx = (p.local_x || 0.5) * curSwW;
+        const sy = (p.local_y || 0.5) * curSwH;
+        setSelectedNode(p.id);
+        L.marker(pxToLL(sx, sy), {
+          icon: L.divIcon({ className: "jump-icon-wrap", html: `<div class="traveler-avatar">${SUMENG_TOKEN_HTML}</div>`, iconSize: null }),
+          zIndexOffset: 999,
+        }).addTo(layerTraveler);
+        map.flyTo(pxToLL(sx, sy), Math.max(2.0, map.getZoom()), { duration: 0.7 });
+      }
+    } else if (st.kind === "sw") {
       enterSmallWorld(st.id, true, true);
     } else {
       const p = poiMap.get(st.id);
@@ -1536,7 +1628,7 @@
         else layerNavPath.clearLayers();
         setSelectedNode(p.id);
         L.marker(pxToLL(p.x, p.y), {
-          icon: L.divIcon({ className: "jump-icon-wrap", html: `<div class="traveler-avatar">${WALKER_SVG}</div>`, iconSize: null }),
+          icon: L.divIcon({ className: "jump-icon-wrap", html: `<div class="traveler-avatar">${SUMENG_TOKEN_HTML}</div>`, iconSize: null }),
           zIndexOffset: 999,
         }).addTo(layerTraveler);
         map.flyTo(pxToLL(p.x, p.y), Math.max(2.6, Math.min(3.3, map.getZoom())), { duration: 0.75 });
@@ -1556,11 +1648,11 @@
       volBtns.push(`<button class="chip${journeyVolFilter === v ? " active" : ""}" data-jv="${v}" type="button">${VOLUME_NAMES[v]} (${cnt})</button>`);
     }
     const listHtml = stops.map((st, idx) => `
-      <div class="journey-item${idx === journeyIdx ? " is-active" : ""}" data-jidx="${idx}">
+      <div class="journey-item${st.kind === "sw_poi" ? " is-sub" : ""}${idx === journeyIdx ? " is-active" : ""}" data-jidx="${idx}">
         <span class="ji-num">${idx + 1}</span>
         <div class="ji-body">
-          <div class="ji-title">${escapeHtml(st.title)}</div>
-          <div class="ji-meta"><span class="ji-tag">${VOLUME_NAMES[st.vol]}</span><span class="ji-tag realm">${escapeHtml(st.realm)}</span><span class="ji-tag plane">${journeyPlaneTag(st)}</span></div>
+          <div class="ji-title">${st.kind === "sw_poi" ? "↳ " : ""}${escapeHtml(st.title)}</div>
+          <div class="ji-meta"><span class="ji-tag">${escapeHtml(st.chapter || VOLUME_NAMES[st.vol])}</span><span class="ji-tag persona">${escapeHtml(st.persona || "")}</span><span class="ji-tag realm">${escapeHtml(st.realm)}</span><span class="ji-tag plane">${escapeHtml(journeyPlaneTag(st))}</span></div>
           <div class="ji-sub">${escapeHtml(st.sub)}</div>
         </div>
       </div>`).join("");

@@ -23,7 +23,7 @@
   <meta name="twitter:description" content="35 域界 · 180 地标 · 19 精绘城池宗门内图 · 18 诸天小世界 · 272 角色图谱。" />
   <meta name="twitter:image" content="https://liyuk.github.io/yishizhizun-world-map/assets/og_cover.jpg" />
   <link rel="stylesheet" href="vendor/leaflet.css" />
-  <link rel="stylesheet" href="style.css?v=790" />
+  <link rel="stylesheet" href="style.css?v=791" />
 </head>
 <body>
   <div id="gameViewport">
@@ -86,14 +86,14 @@
         <div class="wiki-menu-wrap" id="wikiMenuWrap">
           <button class="hud-btn wiki-trigger" id="btnWikiMenu" type="button" aria-haspopup="menu" aria-expanded="false" title="打开典籍百科（人物 · 图谱 · 神兵 · 榜单 · 势力 · 纪元 · 大纲）">典籍百科 ▾</button>
           <div class="wiki-dropdown" role="menu">
-            <a class="wd-item" href="wiki.html?v=790#/wiki" data-wiki-link="1" role="menuitem"><span>人物志</span><small>人物库</small></a>
-            <a class="wd-item" href="wiki.html?v=790#/graph" data-wiki-link="1" role="menuitem"><span>关系图谱</span><small>力导向</small></a>
-            <a class="wd-item" href="wiki.html?v=790#/karma" data-wiki-link="1" role="menuitem"><span>因果织网</span><small>三身线</small></a>
-            <a class="wd-item" href="wiki.html?v=790#/arsenal" data-wiki-link="1" role="menuitem"><span>神兵绝学</span><small>图鉴</small></a>
-            <a class="wd-item" href="wiki.html?v=790#/rankings" data-wiki-link="1" role="menuitem"><span>江湖榜单</span><small>天/人榜</small></a>
-            <a class="wd-item" href="wiki.html?v=790#/factions" data-wiki-link="1" role="menuitem"><span>势力版图</span><small>宗门世家</small></a>
-            <a class="wd-item" href="wiki.html?v=790#/chronicle" data-wiki-link="1" role="menuitem"><span>纪元彼岸</span><small>大事记</small></a>
-            <a class="wd-item" href="wiki.html?v=790#/outline" data-wiki-link="1" role="menuitem"><span>全书大纲</span><small>分卷索引</small></a>
+            <a class="wd-item" href="wiki.html?v=791#/wiki" data-wiki-link="1" role="menuitem"><span>人物志</span><small>人物库</small></a>
+            <a class="wd-item" href="wiki.html?v=791#/graph" data-wiki-link="1" role="menuitem"><span>关系图谱</span><small>力导向</small></a>
+            <a class="wd-item" href="wiki.html?v=791#/karma" data-wiki-link="1" role="menuitem"><span>因果织网</span><small>三身线</small></a>
+            <a class="wd-item" href="wiki.html?v=791#/arsenal" data-wiki-link="1" role="menuitem"><span>神兵绝学</span><small>图鉴</small></a>
+            <a class="wd-item" href="wiki.html?v=791#/rankings" data-wiki-link="1" role="menuitem"><span>江湖榜单</span><small>天/人榜</small></a>
+            <a class="wd-item" href="wiki.html?v=791#/factions" data-wiki-link="1" role="menuitem"><span>势力版图</span><small>宗门世家</small></a>
+            <a class="wd-item" href="wiki.html?v=791#/chronicle" data-wiki-link="1" role="menuitem"><span>纪元彼岸</span><small>大事记</small></a>
+            <a class="wd-item" href="wiki.html?v=791#/outline" data-wiki-link="1" role="menuitem"><span>全书大纲</span><small>分卷索引</small></a>
             <div class="wd-sep" role="separator"></div>
             <button id="btnOverview" class="wd-item" type="button" role="menuitem"><span>舆图总纲</span><small>侧栏</small></button>
           </div>
@@ -209,14 +209,20 @@
             <option value="法身">法身</option>
             <option value="传说彼岸">传说 / 造化 / 彼岸</option>
           </select>
-          <button id="btnDrawMission" class="p-btn" type="button">✦ 抽取轮回任务</button>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button id="btnSamsaraBrowse" class="p-btn dark" type="button">浏览任务库</button>
+            <button id="btnDrawMission" class="p-btn" type="button">✦ 抽取轮回任务</button>
+          </div>
         </div>
         <div id="samsaraCardArea" class="fm-body"></div>
-        <div class="fm-foot">
-          <button id="btnMissionGoto" class="p-btn jade" type="button">前往任务地点</button>
+        <div id="samsaraFooter" class="fm-foot hidden">
           <div class="fm-foot-right">
-            <button id="btnMissionCopyLink" class="p-btn dark" type="button">复制任务深链</button>
-            <button id="btnExportMissionPng" class="p-btn" type="button">导出任务卡 PNG</button>
+            <button id="btnSamsaraBack" class="p-btn dark" type="button">← 返回广场</button>
+            <button id="btnMissionGoto" class="p-btn jade" type="button">前往任务地点</button>
+          </div>
+          <div class="fm-foot-right">
+            <button id="btnMissionCopyLink" class="p-btn dark" type="button">复制深链</button>
+            <button id="btnExportMissionPng" class="p-btn" type="button">导出 PNG</button>
           </div>
         </div>
       </div>
@@ -263,9 +269,9 @@
   </div>
 
   <script src="vendor/leaflet.js"></script>
-  <script src="data.js?v=790"></script>
-  <script src="codex_data.js?v=790"></script>
-  <script src="features_data.js?v=790"></script>
-  <script src="app.js?v=790"></script>
+  <script src="data.js?v=791"></script>
+  <script src="codex_data.js?v=791"></script>
+  <script src="features_data.js?v=791"></script>
+  <script src="app.js?v=791"></script>
 </body>
 </html>
