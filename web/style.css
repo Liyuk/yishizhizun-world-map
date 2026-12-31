@@ -396,6 +396,21 @@ a.figure-chip:hover {
 .wd-item:hover { background: rgba(214, 176, 100, 0.18); color: #fff7df; }
 .wd-item:hover small { color: #f4d892; }
 .wd-sep { height: 1px; margin: 4px 6px; background: rgba(214, 176, 100, 0.24); }
+.wd-group-title {
+  padding: 4px 10px 2px; font-size: 10px; letter-spacing: 0.8px;
+  color: rgba(214, 176, 100, 0.72); font-weight: 700;
+}
+.wd-item.active { background: rgba(214, 176, 100, 0.22); color: #fff7df; }
+.wd-item.wd-highlight {
+  background: rgba(168, 46, 36, 0.24);
+  border: 1px solid rgba(214, 176, 100, 0.35);
+  color: #ffe7b8;
+}
+.wd-item.wd-highlight:hover {
+  background: rgba(168, 46, 36, 0.42);
+  border-color: var(--gold-bright);
+  color: #fff7df;
+}
 
 /* Asset Library Lightbox Preview Modal */
 .asset-lightbox {
@@ -492,7 +507,7 @@ a.figure-chip:hover {
 
 /* Layer Popover */
 .layer-popover {
-  position: absolute; top: 52px; right: 170px; width: 224px; z-index: 850;
+  position: absolute; top: 52px; right: 76px; width: 224px; z-index: 850;
   background: var(--ebony); border: 1px solid var(--gold); border-radius: 6px;
   padding: 10px 12px; box-shadow: 0 10px 28px rgba(0,0,0,0.52);
 }
@@ -500,6 +515,18 @@ a.figure-chip:hover {
 .popover-title { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: var(--gold-bright); border-bottom: 1px solid var(--gold-dim); padding-bottom: 5px; margin-bottom: 6px; }
 .popover-title button { background: none; border: none; color: var(--ivory-muted); font-size: 16px; cursor: pointer; }
 .popover-sub { font-size: 10px; color: var(--ivory-muted); margin-bottom: 3px; }
+.popover-actions { display: flex; flex-direction: column; gap: 5px; margin-top: 4px; }
+.popover-action-btn {
+  width: 100%; padding: 6px 9px; border-radius: 5px; cursor: pointer;
+  background: rgba(28, 20, 14, 0.92); color: var(--ivory);
+  border: 1px solid var(--gold-dim); font-family: var(--font-serif);
+  font-size: 11.5px; font-weight: 600; text-align: left;
+  transition: border-color 0.14s, color 0.14s, background 0.14s;
+}
+.popover-action-btn:hover {
+  border-color: var(--gold-bright); color: var(--gold-bright);
+  background: rgba(214, 176, 100, 0.16);
+}
 .layer-item { display: flex; align-items: center; gap: 6px; padding: 2px 0; font-size: 12px; cursor: pointer; }
 .layer-item input { accent-color: var(--gold); }
 .layer-item em { font-style: normal; font-size: 10.5px; color: var(--gold); }
@@ -863,9 +890,10 @@ body.hide-labels .bldg-label { opacity: 0; pointer-events: none; }
 .leaflet-control-zoom a { background: var(--ebony) !important; color: var(--gold-bright) !important; border-color: var(--gold-dim) !important; }
 .leaflet-tooltip.parchment-tip { background: var(--ebony-solid); color: var(--ivory); border: 1px solid var(--gold); font-family: var(--font-serif); font-size: 11.5px; }
 
-/* Click/tap toggle for 典籍百科 dropdown */
+/* Click/tap toggle for topbar dropdowns */
 .wiki-menu-wrap.is-open .wiki-dropdown {
   opacity: 1;
+  visibility: visible;
   pointer-events: auto;
   transform: translateY(0);
 }

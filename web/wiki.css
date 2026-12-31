@@ -50,6 +50,20 @@ html, body {
   background: linear-gradient(180deg, #dfb86b 0%, #b88b3f 100%);
   color: #1c1209; border-color: #fff0c2; font-weight: 700;
 }
+.wt-tab-sep {
+  width: 1px; height: 18px; align-self: center; margin: 0 3px;
+  background: rgba(212, 175, 95, 0.34);
+}
+.wt-tab-arena {
+  background: rgba(158, 45, 34, 0.28);
+  border-color: rgba(230, 184, 106, 0.65);
+  color: #ffe8b8;
+}
+.wt-tab-arena:hover {
+  background: rgba(158, 45, 34, 0.45);
+  border-color: var(--gold-bright);
+  color: #fff6dc;
+}
 
 .wt-right { display: flex; align-items: center; gap: 10px; }
 .wt-search-wrap { position: relative; }
@@ -727,3 +741,54 @@ html, body {
   .ar-mid-badge { justify-self: center; }
   .ar-portrait-frame { width: 58px; height: 58px; }
 }
+
+/* ── True Taiwu Arena Additions + Wiki Per-Realm Techniques ── */
+.ar-portrait-img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+.ar-portrait-img.is-flip { transform: scaleX(-1); }
+.ar-bar.inner i { background: linear-gradient(90deg, #5e2469, #b858cc); }
+.ar-dual-row { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.ar-orbs { display: flex; gap: 3px; align-items: center; margin-top: 2px; }
+.ar-stance-orb {
+  width: 18px; height: 18px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  font-size: 9.5px; font-weight: 800; color: #7e6e58;
+  background: rgba(0,0,0,0.48); border: 1px solid rgba(212,175,95,0.28);
+}
+.ar-stance-orb.is-full {
+  color: #fff5d6; background: radial-gradient(circle, #c83e2b, #701a12);
+  border-color: #ffd866; box-shadow: 0 0 6px rgba(255,216,102,0.55);
+}
+.ar-parts { display: flex; gap: 3px; flex-wrap: wrap; }
+.ar-part {
+  font-size: 9px; padding: 0 4px; border-radius: 3px; color: #c8b694;
+  background: rgba(0,0,0,0.4); border: 1px solid rgba(255,240,200,0.16);
+}
+.ar-part.w-1 { background: rgba(168,122,28,0.35); color: #ffe7a6; border-color: #e6b85c; }
+.ar-part.w-2 { background: rgba(184,74,36,0.45); color: #ffd4cc; border-color: #ff8c66; }
+.ar-part.w-3 { background: rgba(168,26,26,0.7); color: #fff; border-color: #ff5555; font-weight: 800; }
+.ar-tag.def { background: rgba(52,102,148,0.38); color: #ccebff; border-color: #7ac8ff; }
+.ar-tag.mov { background: rgba(42,122,86,0.38); color: #c7f9de; border-color: #88f0b0; }
+.ar-tag.bad { background: rgba(168,46,36,0.42); color: #ffd4cc; border-color: #ff8877; }
+.sk-chip.mov { background: rgba(42,122,86,0.28); color: #c2fae0; border-color: rgba(120,235,165,0.45); }
+
+.arena-jump-btn {
+  text-decoration: none; background: linear-gradient(180deg, #b8362a, #832018) !important;
+  color: #fff6dc !important; border: 1px solid #ffd866 !important; font-weight: 700; cursor: pointer;
+}
+.tbr-wrap { margin: 10px 0 14px; }
+.tbr-wrap h3 { margin: 0 0 8px; font-size: 13.5px; color: #5a3c20; }
+.tbr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; }
+.tbr-card {
+  padding: 9px 10px; border-radius: 7px;
+  background: #f8efd9; border: 1px solid rgba(154,116,52,0.42);
+}
+.tbr-card.is-locked { opacity: 0.65; border-style: dashed; }
+.tbr-head { font-size: 12px; font-weight: 800; color: #7a261d; margin-bottom: 5px; border-bottom: 1px dashed rgba(154,116,52,0.32); padding-bottom: 3px; }
+.tbr-lock { font-size: 11px; color: #7c674d; font-style: italic; }
+.tbr-row { display: flex; align-items: flex-start; gap: 5px; margin-top: 4px; font-size: 11.5px; }
+.tbr-cat { flex-shrink: 0; font-size: 9.5px; font-weight: 700; padding: 1px 5px; border-radius: 3px; color: #fff; }
+.tbr-cat.atk { background: #a82e24; }
+.tbr-cat.def { background: #2d628f; }
+.tbr-cat.mov { background: #2f7358; }
+.tbr-cat.heal { background: #8f681c; }
+.tbr-skills { display: flex; flex-wrap: wrap; gap: 4px; }
+.tbr-skills em { font-style: normal; color: #3a2414; background: rgba(154,116,52,0.14); padding: 0 5px; border-radius: 3px; }

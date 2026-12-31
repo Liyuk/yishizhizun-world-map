@@ -150,9 +150,11 @@
     try { localStorage.setItem(SEAL_STORAGE_KEY, JSON.stringify(seals)); } catch (_) {}
   }
   function updateSealBadge() {
+    const n = Object.keys(loadSeals()).length;
     const badge = document.getElementById("sealCountBadge");
-    if (!badge) return;
-    badge.textContent = String(Object.keys(loadSeals()).length);
+    if (badge) badge.textContent = String(n);
+    const menuCnt = document.getElementById("sealMenuCount");
+    if (menuCnt) menuCnt.textContent = `${n} 枚印玺`;
   }
   function showSealToast(msg) {
     const el = document.getElementById("sealToast");
@@ -1408,7 +1410,10 @@
   });
   document.getElementById("btnRoute").onclick = () => showRoutePanel(true);
   document.getElementById("btnAssets").onclick = () => showAssetsPanel("sprite");
-  document.getElementById("btnOverview").onclick = () => showCodexPanel();
+  document.getElementById("btnOverview").onclick = () => {
+    document.getElementById("layerPopover")?.classList.add("hidden");
+    showCodexPanel();
+  };
   document.getElementById("btnLayers").onclick = () => document.getElementById("layerPopover").classList.toggle("hidden");
   document.getElementById("btnClosePopover").onclick = () => document.getElementById("layerPopover").classList.add("hidden");
   document.getElementById("btnEditor").onclick = (e) => {
@@ -1422,20 +1427,33 @@
   const btnL2Mode = document.getElementById("btnL2Mode");
   if (btnL2Mode) btnL2Mode.onclick = () => { l2PinMode = l2PinMode === "compact" ? "full" : "compact"; updateHud(); };
 
-  // Touch-friendly dropdown toggle for 典籍百科 ▾
-  const wikiMenuWrap = document.getElementById("wikiMenuWrap");
-  const btnWikiMenu = document.getElementById("btnWikiMenu");
-  if (wikiMenuWrap && btnWikiMenu) {
-    btnWikiMenu.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const open = wikiMenuWrap.classList.toggle("is-open");
-      btnWikiMenu.setAttribute("aria-expanded", String(open));
+  // Touch-friendly dropdown toggles for topbar menus (游历玩法 / 典籍百科)
+  const menuWraps = Array.from(document.querySelectorAll(".wiki-menu-wrap"));
+  if (menuWraps.length) {
+    const closeAllMenus = (except = null) => {
+      menuWraps.forEach((w) => {
+        if (w === except) return;
+        w.classList.remove("is-open");
+        w.querySelector(".wiki-trigger")?.setAttribute("aria-expanded", "false");
+      });
+    };
+    menuWraps.forEach((wrap) => {
+      const trigger = wrap.querySelector(".wiki-trigger");
+      if (!trigger) return;
+      trigger.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const willOpen = !wrap.classList.contains("is-open");
+        closeAllMenus(willOpen ? wrap : null);
+        wrap.classList.toggle("is-open", willOpen);
+        trigger.setAttribute("aria-expanded", String(willOpen));
+        if (willOpen) document.getElementById("layerPopover")?.classList.add("hidden");
+      });
+      wrap.querySelectorAll(".wiki-dropdown button.wd-item, .wiki-dropdown a.wd-item").forEach((item) => {
+        item.addEventListener("click", () => closeAllMenus());
+      });
     });
     document.addEventListener("click", (e) => {
-      if (!wikiMenuWrap.contains(e.target)) {
-        wikiMenuWrap.classList.remove("is-open");
-        btnWikiMenu.setAttribute("aria-expanded", "false");
-      }
+      if (!menuWraps.some((w) => w.contains(e.target))) closeAllMenus();
     });
   }
 
@@ -1775,8 +1793,15 @@
       updateJourneyToast(stops, journeyIdx);
       if (journeyPanelOpen || fromPanel) highlightJourneyPanelItem(journeyIdx);
     }
+    syncJourneyBtnState(journeyActive);
+  }
+  function syncJourneyBtnState(active) {
     const btn = document.getElementById("btnJourney");
-    if (btn) { btn.classList.toggle("active", journeyActive); btn.textContent = journeyActive ? "漫游中" : "足迹"; }
+    if (btn) btn.classList.toggle("active", active);
+    const playBtn = document.getElementById("btnPlayMenu");
+    if (playBtn) playBtn.classList.toggle("active", active);
+    const hint = document.getElementById("journeyStateHint");
+    if (hint) hint.textContent = active ? "漫游中…" : "87站漫游";
   }
   function cycleJourneySpeed() {
     journeySpeed = journeySpeed === 1 ? 1.5 : journeySpeed === 1.5 ? 0.7 : 1;
@@ -1790,8 +1815,7 @@
     if (journeyStopTimer) { clearTimeout(journeyStopTimer); journeyStopTimer = null; }
     const toast = document.getElementById("journeyToast");
     if (toast) toast.classList.add("hidden");
-    const btn = document.getElementById("btnJourney");
-    if (btn) { btn.classList.remove("active"); btn.textContent = "足迹"; }
+    syncJourneyBtnState(false);
   }
   function startJourney() {
     const stops = getJourneyStops();
@@ -1799,8 +1823,7 @@
     journeyActive = true;
     journeyPaused = false;
     journeyIdx = 0;
-    const btn = document.getElementById("btnJourney");
-    if (btn) { btn.classList.add("active"); btn.textContent = "漫游中"; }
+    syncJourneyBtnState(true);
     showJourneyPanel();
     goToJourneyStep(0, true);
   }
@@ -1906,7 +1929,10 @@
 
   document.getElementById("btnClearStatus").onclick = () => { highlightSpriteKey = null; clearFactionHighlight(); document.getElementById("statusBanner").classList.add("hidden"); if (viewMode === "PLANE") renderPlane(); };
   const btnFactions = document.getElementById("btnFactions");
-  if (btnFactions) btnFactions.onclick = () => showFactionsPanel();
+  if (btnFactions) btnFactions.onclick = () => {
+    document.getElementById("layerPopover")?.classList.add("hidden");
+    showFactionsPanel();
+  };
   document.querySelectorAll(".ptab").forEach((b) => {
     b.onclick = () => {
       if (b.dataset.tab === "route") showRoutePanel(false);
