@@ -64,18 +64,80 @@
     adj.get(rt.to).push({ to: rt.from, rt });
   });
 
-  const ASSET_VER = "792";
+  const ASSET_VER = "793";
   const VOL_STORAGE_KEY = "yszz_vol";
   const SEAL_STORAGE_KEY = "yszz_seals_v1";
   const FEATURES = window.YSZZ_FEATURES || { loreQuotes: {}, samsaraMissions: [], karmaWeave: {} };
   const LORE_QUOTES = FEATURES.loreQuotes || {};
   const SAMSARA_MISSIONS = FEATURES.samsaraMissions || [];
+  const SAMSARA_AFFIXES = FEATURES.samsaraAffixes || [];
+  const SAMSARA_TRIGGERS = FEATURES.samsaraHiddenTriggers || [];
+  const SAMSARA_HISTORY_KEY = "yszz_samsara_history_v1";
   let sealTimer = null;
   let sealFilter = "all";
   let currentMission = null;
+  let currentAffixes = [];
+  let currentChoiceIdx = -1;
+  let currentTwist = null;
   let missionForceUnseal = false;
   let samsaraView = "lobby"; // "lobby" | "browse" | "card"
   let samsaraBrowseQuery = "";
+
+  function loadSamsaraHistory() {
+    try {
+      const arr = JSON.parse(localStorage.getItem(SAMSARA_HISTORY_KEY) || "[]");
+      return Array.isArray(arr) ? arr : [];
+    } catch (_) { return []; }
+  }
+  function pushSamsaraHistory(entry) {
+    try {
+      const hist = loadSamsaraHistory();
+      hist.unshift({ ...entry, ts: Date.now() });
+      localStorage.setItem(SAMSARA_HISTORY_KEY, JSON.stringify(hist.slice(0, 10)));
+    } catch (_) {}
+  }
+  function rollAffixesForMission(m) {
+    if (!SAMSARA_AFFIXES.length) return [];
+    const want = (m.difficulty === "死亡" || m.difficulty === "终极") ? 2 : (Math.random() < 0.7 ? 2 : 1);
+    const out = [];
+    const used = new Set();
+    if (m.difficulty === "死亡" || m.difficulty === "终极") {
+      const dangers = SAMSARA_AFFIXES.filter((a) => a.tone === "danger");
+      if (dangers.length) {
+        const d = dangers[Math.floor(Math.random() * dangers.length)];
+        out.push(d); used.add(d.id);
+      }
+    }
+    let guard = 0;
+    while (out.length < want && guard < 20) {
+      guard += 1;
+      const cand = SAMSARA_AFFIXES[Math.floor(Math.random() * SAMSARA_AFFIXES.length)];
+      if (!used.has(cand.id)) { out.push(cand); used.add(cand.id); }
+    }
+    return out;
+  }
+  function matchHiddenTrigger() {
+    const hist = loadSamsaraHistory();
+    if (!hist.length || !SAMSARA_TRIGGERS.length) return null;
+    for (const tr of SAMSARA_TRIGGERS) {
+      if (tr.requireKind) {
+        const c = hist.filter((h) => h.kind === tr.requireKind || h.difficulty === tr.requireKind).length;
+        if (c >= (tr.minCount || 1)) return tr;
+      } else if (tr.minRuns && hist.length >= tr.minRuns) {
+        return tr;
+      }
+    }
+    return null;
+  }
+  function getChoicesForMission(m) {
+    if (Array.isArray(m.choices) && m.choices.length === 3) return m.choices;
+    const w = m.worldName || "此界";
+    return [
+      { label: "奇袭破局 · 冒死争甲上", grade: "甲上", delta: "善功加成 +40%", outcome: `你于「${w}」剑走偏锋，虽触动暗险却抢先截获核心机缘，评价跃升甲上。` },
+      { label: "循规蹈矩 · 稳健收官", grade: "甲", delta: "标准善功结算", outcome: `严格遵循禁制与队友配合，在「${w}」有惊无险完成主线任务。` },
+      { label: "留有余地 · 换取退路", grade: "乙", delta: "善功 -15% / 风险降低", outcome: `你在关键处果断收敛锋芒，虽收益略减，却平安带走全部底牌。` },
+    ];
+  }
 
   function loadSeals() {
     try {
@@ -2183,13 +2245,14 @@
     const pool = getFilteredMissions();
     const rf = document.getElementById("samsaraRealmFilter")?.value || "all";
     const rfText = rf === "all" ? "全部境界" : rf;
+    const histLen = loadSamsaraHistory().length;
     area.innerHTML = `
       <div class="samsara-lobby">
         <div class="sl-wheel">轮回</div>
         <h3 class="sl-title">六道轮回空间 · 殿前抽签</h3>
-        <p class="sl-voice">「白光将散，任务将启。你可按当前阅读进度随机抽取一纸轮回任务令，或浏览已解锁任务库自行择选。」</p>
+        <p class="sl-voice">「白光将散，任务将启。每张任务令将随机附加 1–2 条六道异常词缀与三选一抉择分支（一令三判）。」</p>
         <div class="sl-pool-bar">
-          当前进度：<strong>${VOLUME_NAMES[activeVolume]}</strong> ｜ 已解锁 <strong>${unlocked.length}</strong> / ${SAMSARA_MISSIONS.length} 项 ｜ 当前池（${escapeHtml(rfText)}）：<strong>${pool.length}</strong> 项
+          当前进度：<strong>${VOLUME_NAMES[activeVolume]}</strong> ｜ 已解锁 <strong>${unlocked.length}</strong> / ${SAMSARA_MISSIONS.length} 项 ｜ 当前池（${escapeHtml(rfText)}）：<strong>${pool.length}</strong> 项 ｜ 已历 <strong>${histLen}</strong> 劫
         </div>
         <div class="sl-actions">
           <button id="btnLobbyDraw" class="p-btn" type="button"${pool.length ? "" : " disabled"}>✦ 殿前抽签 · 抽取任务</button>
@@ -2238,7 +2301,14 @@
     area.querySelectorAll("[data-pick-mission]").forEach((b) => {
       b.onclick = () => {
         const hit = SAMSARA_MISSIONS.find((m) => m.id === b.dataset.pickMission);
-        if (hit) { currentMission = hit; missionForceUnseal = false; renderSamsaraCard(); }
+        if (hit) {
+          currentMission = hit;
+          currentAffixes = rollAffixesForMission(hit);
+          currentChoiceIdx = -1;
+          currentTwist = matchHiddenTrigger();
+          missionForceUnseal = false;
+          renderSamsaraCard();
+        }
       };
     });
   }
@@ -2248,6 +2318,9 @@
     if (!pool.length) { showSealToast("当前境界暂无已解锁任务"); renderSamsaraLobby(); return; }
     const candidates = pool.length > 1 && currentMission ? pool.filter((m) => m.id !== currentMission.id) : pool;
     currentMission = candidates[Math.floor(Math.random() * candidates.length)];
+    currentAffixes = rollAffixesForMission(currentMission);
+    currentChoiceIdx = -1;
+    currentTwist = matchHiddenTrigger();
     missionForceUnseal = false;
     renderSamsaraCard();
   }
@@ -2278,24 +2351,50 @@
     const mates = (m.teammates || []).map((t) =>
       `<a class="figure-chip" href="${wikiHref(`#/char/${encodeURIComponent(t.name)}`)}" target="_blank" rel="noopener" title="新窗口查看 ${escapeHtml(t.name)} 人物档案">${escapeHtml(t.name)} <small>(${escapeHtml(t.realm)})</small></a>`
     ).join("");
+    const affixHtml = (currentAffixes || []).length
+      ? `<div class="st-affix-row">${currentAffixes.map((a) => `<span class="st-affix t-${escapeHtml(a.tone)}" title="${escapeHtml(a.desc)}">◈ ${escapeHtml(a.name)}</span>`).join("")}</div>`
+      : "";
+    const twistHtml = currentTwist
+      ? `<div class="st-twist-banner"><strong>✦ ${escapeHtml(currentTwist.title)}：</strong>${escapeHtml(currentTwist.text)}</div>`
+      : "";
+    const choices = getChoicesForMission(m);
+    const picked = currentChoiceIdx >= 0 ? choices[currentChoiceIdx] : null;
+    const kindLabel = m.kind ? ` ｜ 类型：${escapeHtml(m.kind)}` : "";
     area.innerHTML = `
       <div class="samsara-tablet">
+        ${twistHtml}
         <div class="st-top">
           <div>
             <div class="st-voice">${escapeHtml(m.voiceLine || "")}</div>
             <h3 class="st-title">${escapeHtml(m.title)}</h3>
-            <div class="st-meta">世界：${escapeHtml(m.worldName)} ｜ 卷${m.vol} ｜ 境界：${escapeHtml(m.realmTag)}</div>
+            <div class="st-meta">世界：${escapeHtml(m.worldName)} ｜ 卷${m.vol} ｜ 境界：${escapeHtml(m.realmTag)}${kindLabel}</div>
           </div>
           <span class="st-diff d-${escapeHtml(m.difficulty)}">${escapeHtml(m.difficulty)}</span>
         </div>
+        ${affixHtml}
         <div class="st-row"><h4>主线目标</h4><p>${escapeHtml(m.objective)}</p></div>
         <div class="st-row is-danger"><h4>轮回禁制</h4><p>${escapeHtml(m.taboo)}</p></div>
         <div class="st-row"><h4>推荐小队（新标签打开档案）</h4><div class="figure-chip-row">${mates}</div></div>
+        <div class="st-row">
+          <h4>一令三判 · 你的抉择</h4>
+          <div class="st-choices">
+            ${choices.map((ch, idx) => `<button class="st-choice-btn${currentChoiceIdx === idx ? " is-picked" : ""}" data-choice-idx="${idx}" type="button">${escapeHtml(ch.label)}</button>`).join("")}
+          </div>
+          ${picked ? `<div class="st-verdict"><strong>【评价：${escapeHtml(picked.grade)}】${escapeHtml(picked.delta)}</strong> — ${escapeHtml(picked.outcome)}</div>` : ""}
+        </div>
         <div class="st-split">
           <div class="st-row"><h4>善功奖励</h4><p>${escapeHtml(m.reward)}</p></div>
           <div class="st-row is-danger"><h4>失败代价</h4><p>${escapeHtml(m.penalty)}</p></div>
         </div>
       </div>`;
+    area.querySelectorAll("[data-choice-idx]").forEach((btn) => {
+      btn.onclick = () => {
+        const idx = Number(btn.dataset.choiceIdx);
+        currentChoiceIdx = idx;
+        pushSamsaraHistory({ id: m.id, kind: m.kind || "探索", difficulty: m.difficulty, choice: choices[idx]?.grade || "甲" });
+        renderSamsaraCard();
+      };
+    });
   }
   function openSamsaraModal(missionId = null) {
     const modal = document.getElementById("samsaraModal");
@@ -2303,7 +2402,15 @@
     modal.classList.remove("hidden");
     if (missionId) {
       const hit = SAMSARA_MISSIONS.find((m) => m.id === missionId);
-      if (hit) { currentMission = hit; missionForceUnseal = false; renderSamsaraCard(); return; }
+      if (hit) {
+        currentMission = hit;
+        currentAffixes = rollAffixesForMission(hit);
+        currentChoiceIdx = -1;
+        currentTwist = matchHiddenTrigger();
+        missionForceUnseal = false;
+        renderSamsaraCard();
+        return;
+      }
     }
     renderSamsaraLobby();
   }
