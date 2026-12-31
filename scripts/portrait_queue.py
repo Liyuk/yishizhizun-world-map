@@ -70,6 +70,14 @@ PORTRAITS: list[tuple[str, str, str]] = [
     ("char_004_v5", "齐正言·魔君", "Same aloof stoic Chinese young swordsman face and penetrating calm gaze as Qi Zhengyan, dark obsidian-and-deep-crimson Demon Lord silk robe with antique bronze trim, faint dark-crimson saber-qi and frost-fire mist drifting around."),
     ("char_005_v7", "阮玉书·广寒", "Same serene aristocratic Chinese noblewoman face as Ruan Yushu, luminous moon-silver and pale-celadon celestial silk hanfu, antique jade-trimmed guqin corner held in front, soft full-moon halo behind."),
     ("char_041_v3", "高览·将军", "Same commanding heroic Chinese face and square jaw as Gao Lan, dark-gold tied warrior topknot (NO emperor crown yet), weathered dark-iron and crimson Northern Zhou general lamellar armor and cloak, warm fierce battlefield aura."),
+
+    # --- 6 Additional Protagonist-Team Multi-Stage Portrait Variants ---
+    ("char_001_v5", "孟奇·元皇", "Same sharp handsome Chinese hero face, determined eyebrows and bright eyes as Su Meng (mid-20s mature heroic bearing), sleek high-bound ink-black hair with antique bronze-jade pin, grand indigo-black and antique-gold YuXu/XianJi coat with subtle cloud-thunder embroidery, faint golden lightning and star-compass aura behind."),
+    ("char_006_v6", "赵恒·天子", "Same composed refined Chinese prince face and watchful calculating eyes as Zhao Heng, imperial gold-and-jade nine-tassel dragon crown, grand crimson-and-gold imperial dragon vestments with dark bronze trim, luminous golden Investiture-of-the-Gods radiance and faint dragon-qi mist behind."),
+    ("char_007_v6", "张远山·法身", "Same warm upright Chinese Daoist swordsman face and resolute eyes as Zhang Yuanshan (late-20s seasoned grandmaster bearing), dark-gold Daoist crown over neat black topknot, deep-indigo and antique-gold Zhenwu grandmaster robe with taiji emblem, subtle taiji-constellation sword aura behind."),
+    ("char_008_v6", "符真真·仙姿", "Same clever poised Chinese Daoist martial woman face and observant gentle eyes as Fu Zhenzhen, ornate turquoise-jade Daoist hairpin crown, flowing pale-azure and white-gold immortal Daoist robe, luminous pale-azure talisman constellation mist swirling behind."),
+    ("char_009_v6", "清景·真君", "Same bright alert friendly Chinese Daoist face as Qingjing (mid-20s mature Daoist master bearing), refined azure-jade coronet over neat black topknot, crisp sky-blue and antique-gold Xuantian master robe, swirling mountain-cloud sword aura behind."),
+    ("char_015_v6", "真慧·金身", "Same pure honest gentle young monk face and bright golden-flecked eyes as Zhenhui (mid-20s dignified Arhat bearing), shaved head with faint incense dots, grand antique-gold and crimson-saffron Shaolin grandmaster kasaya, luminous golden Arhat dharma halo behind."),
 ]
 
 

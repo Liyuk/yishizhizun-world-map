@@ -173,18 +173,22 @@
     return { atk: base.atk, def: base.def, heal: base.heal, ult };
   }
 
-  function getCharPortraitHtml(ch, flip = false, arenaMode = "fair") {
+  function resolveStageIdx(ch, arenaMode = "fair", customIdx = null) {
+    if (!ch || !Array.isArray(ch.portrait_stages) || !ch.portrait_stages.length) return -1;
+    if (customIdx !== null && customIdx >= 0 && customIdx < ch.portrait_stages.length) return customIdx;
+    if (arenaMode === "peak" || arenaMode === "custom") return ch.portrait_stages.length - 1;
+    const mid = ch.portrait_stages.findIndex((s) => s.min_vol <= 4 && s.max_vol >= 2);
+    return mid >= 0 ? mid : 0;
+  }
+
+  function getCharPortraitHtml(ch, flip = false, arenaMode = "fair", customIdx = null) {
     let url = ch && ch.portrait;
-    if (ch && Array.isArray(ch.portrait_stages) && ch.portrait_stages.length) {
-      if (arenaMode === "peak") {
-        url = ch.portrait_stages[ch.portrait_stages.length - 1].url;
-      } else {
-        const mid = ch.portrait_stages.find((s) => s.min_vol <= 4 && s.max_vol >= 2) || ch.portrait_stages[0];
-        url = mid.url;
-      }
+    const idx = resolveStageIdx(ch, arenaMode, customIdx);
+    if (idx >= 0) {
+      url = ch.portrait_stages[idx].url;
     }
     if (url) {
-      return `<img class="ar-portrait-img${flip ? " is-flip" : ""}" src="${esc(url)}?v=793" alt="${esc(ch.name)}" loading="lazy" decoding="async" />`;
+      return `<img class="ar-portrait-img${flip ? " is-flip" : ""}" src="${esc(url)}?v=794" alt="${esc(ch.name)}" loading="lazy" decoding="async" />`;
     }
     return getCharPortraitSvg(ch, flip);
   }
@@ -339,6 +343,7 @@
       let realmB = inferMaxRealmIdx(charByName.get(nameB));
       let fieldId = BATTLEFIELDS.some((f) => f.id === opts.field) ? opts.field : "shaolin";
       let wepA = "", wepB = "";
+      let stageIdxA = null, stageIdxB = null;
       let speed = 1;
       let timer = null, running = false, finished = false, turn = 0;
       let stateA = null, stateB = null, logs = [];
@@ -667,6 +672,14 @@
         const wepOpts = `<option value="">默认本门兵刃</option>` + weapons.slice(0, 36).map((w) => `<option value="${esc(w.name)}">${esc(w.name)}</option>`).join("");
         const realmOpts = (cap) => REALMS.map((r) => `<option value="${r.id}"${r.id > cap ? " disabled" : ""}>${r.name}${r.id > cap ? "（超上限）" : ""}</option>`).join("");
 
+        const stagePillsHtml = (side, ch, customIdx) => {
+          if (!ch || !Array.isArray(ch.portrait_stages) || ch.portrait_stages.length < 2) return "";
+          const curIdx = resolveStageIdx(ch, mode, customIdx);
+          return `<div class="ar-stage-pills">${ch.portrait_stages.map((st, idx) =>
+            `<button type="button" class="ar-st-btn${idx === curIdx ? " active" : ""}" data-side="${side}" data-sidx="${idx}" title="卷${st.min_vol}–${st.max_vol}">${esc(st.label)}</button>`
+          ).join("")}</div>`;
+        };
+
         const skillRow = (st) => `
           <div class="ar-skill-strip">
             <span class="sk-stat">攻 <b>${st.atk}</b></span>
@@ -711,9 +724,10 @@
             <div class="ar-stage-inner">
               <div class="ar-hud">
                 <div class="ar-fighter-hud side-a">
-                  <div class="ar-portrait-frame">${getCharPortraitHtml(stateA.char, false, mode)}<span class="ar-realm-pill">${esc(stateA.realmName)}</span></div>
+                  <div class="ar-portrait-frame">${getCharPortraitHtml(stateA.char, false, mode, stageIdxA)}<span class="ar-realm-pill">${esc(stateA.realmName)}</span></div>
                   <div class="ar-bars">
                     <div class="ar-f-title"><strong>${esc(stateA.name)}</strong><small>${esc(stateA.weaponName)} · ${esc(stateA.camp)}</small></div>
+                    ${stagePillsHtml("a", stateA.char, stageIdxA)}
                     <div class="ar-bar hp"><i id="arHpA"></i><span>气血 <em id="arHpTxtA"></em></span></div>
                     <div class="ar-bar qi"><i id="arQiA"></i><span>真元 <em id="arQiTxtA"></em></span></div>
                     <div class="ar-bar po"><i id="arPoA"></i><span>架势 <em id="arPoTxtA"></em></span></div>
@@ -724,12 +738,13 @@
                 <div class="ar-fighter-hud side-b">
                   <div class="ar-bars">
                     <div class="ar-f-title"><small>${esc(stateB.camp)} · ${esc(stateB.weaponName)}</small><strong>${esc(stateB.name)}</strong></div>
+                    ${stagePillsHtml("b", stateB.char, stageIdxB)}
                     <div class="ar-bar hp"><i id="arHpB"></i><span>气血 <em id="arHpTxtB"></em></span></div>
                     <div class="ar-bar qi"><i id="arQiB"></i><span>真元 <em id="arQiTxtB"></em></span></div>
                     <div class="ar-bar po"><i id="arPoB"></i><span>架势 <em id="arPoTxtB"></em></span></div>
                     <div id="arBuffB" class="ar-buffs"></div>
                   </div>
-                  <div class="ar-portrait-frame">${getCharPortraitHtml(stateB.char, true, mode)}<span class="ar-realm-pill">${esc(stateB.realmName)}</span></div>
+                  <div class="ar-portrait-frame">${getCharPortraitHtml(stateB.char, true, mode, stageIdxB)}<span class="ar-realm-pill">${esc(stateB.realmName)}</span></div>
                 </div>
               </div>
 
@@ -767,9 +782,9 @@
         const sWA = container.querySelector("#arWepA"); sWA.value = wepA;
         const sWB = container.querySelector("#arWepB"); sWB.value = wepB;
 
-        sA.onchange = () => { nameA = sA.value; realmA = inferMaxRealmIdx(charByName.get(nameA)); initMatch(); renderAll(); };
-        sB.onchange = () => { nameB = sB.value; realmB = inferMaxRealmIdx(charByName.get(nameB)); initMatch(); renderAll(); };
-        sM.onchange = () => { mode = sM.value; initMatch(); renderAll(); };
+        sA.onchange = () => { nameA = sA.value; stageIdxA = null; realmA = inferMaxRealmIdx(charByName.get(nameA)); initMatch(); renderAll(); };
+        sB.onchange = () => { nameB = sB.value; stageIdxB = null; realmB = inferMaxRealmIdx(charByName.get(nameB)); initMatch(); renderAll(); };
+        sM.onchange = () => { mode = sM.value; stageIdxA = null; stageIdxB = null; initMatch(); renderAll(); };
         sF.onchange = () => { fieldId = sF.value; initMatch(); renderAll(); };
         sWA.onchange = () => { wepA = sWA.value; initMatch(); renderAll(); };
         sWB.onchange = () => { wepB = sWB.value; initMatch(); renderAll(); };
@@ -786,6 +801,7 @@
           let i2 = Math.floor(Math.random() * chars.length);
           if (i2 === i1) i2 = (i2 + 1) % chars.length;
           nameA = chars[i1].name; nameB = chars[i2].name;
+          stageIdxA = null; stageIdxB = null;
           realmA = inferMaxRealmIdx(chars[i1]); realmB = inferMaxRealmIdx(chars[i2]);
           wepA = ""; wepB = "";
           fieldId = BATTLEFIELDS[Math.floor(Math.random() * BATTLEFIELDS.length)].id;
@@ -796,10 +812,29 @@
             const p = PRESETS[Number(btn.dataset.preset)];
             if (!p) return;
             nameA = p.a; nameB = p.b; mode = p.mode; fieldId = p.field; wepA = ""; wepB = "";
+            stageIdxA = null; stageIdxB = null;
             if (p.fairRealm !== undefined) fairRealm = p.fairRealm;
             realmA = inferMaxRealmIdx(charByName.get(nameA));
             realmB = inferMaxRealmIdx(charByName.get(nameB));
             initMatch(); renderAll();
+          };
+        });
+        container.querySelectorAll(".ar-st-btn").forEach((btn) => {
+          btn.onclick = () => {
+            const side = btn.dataset.side;
+            const sidx = Number(btn.dataset.sidx);
+            if (side === "a") stageIdxA = sidx;
+            else stageIdxB = sidx;
+            const hud = container.querySelector(`.ar-fighter-hud.side-${side}`);
+            const frame = hud && hud.querySelector(".ar-portrait-frame");
+            const ch = side === "a" ? stateA.char : stateB.char;
+            if (frame && ch && ch.portrait_stages && ch.portrait_stages[sidx]) {
+              const img = frame.querySelector(".ar-portrait-img");
+              if (img) img.src = `${ch.portrait_stages[sidx].url}?v=794`;
+            }
+            if (hud) {
+              hud.querySelectorAll(".ar-st-btn").forEach((b) => b.classList.toggle("active", b === btn));
+            }
           };
         });
         container.querySelector("#arBtnStart").onclick = startOrToggle;

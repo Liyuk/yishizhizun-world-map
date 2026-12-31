@@ -61,7 +61,7 @@ CURATED_CHARS = [
      "curated_relations": [("孟奇", "队友/好友"), ("江芷微", "道侣"), ("阮玉书", "队友"), ("张远山", "队友"), ("赵恒", "队友")]},
     {"name": "阮玉书", "aliases": ["玉书", "广寒仙子"], "camp": "玉虚主角团", "faction": "琅琊阮氏", "realm": "传说（新纪元广寒仙子）", "tier": "core",
      "bio": "蓬州琅琊阮氏千金，绝世才女、痴爱美食与音律，执掌度人琴，新纪元居月宫为广寒仙子。",
-     "curated_relations": [("孟奇", "队友/好友"), ("江芷微", "好友"), ("齐正言", "队友"), ("赵恒", "队友"), ("琅琊阮氏", "血亲")]},
+     "curated_relations": [("孟奇", "队友/好友"), ("江芷微", "好友"), ("齐正言", "队友"), ("赵恒", "队友")]},
     {"name": "赵恒", "aliases": ["晋王", "三皇子"], "camp": "玉虚主角团", "faction": "大晋皇室 / 玉虚", "realm": "传说 / 天子法身", "tier": "core",
      "bio": "大晋皇室三皇子晋王，城府深沉、帝王心术纯熟，后期证天子法身并密接封神榜，与孟奇屡次生死合作。",
      "curated_relations": [("孟奇", "队友/盟友"), ("高览", "对手/君臣"), ("江芷微", "队友"), ("阮玉书", "队友"), ("齐正言", "队友")]},
@@ -235,12 +235,6 @@ CURATED_CHARS = [
     {"name": "钱允", "aliases": [], "camp": "世家江湖", "faction": "新纪元", "realm": "凡俗 / 武者", "tier": "supporting",
      "bio": "番外《当时明月在》中的新纪元少年观众，通过万界通识符观看月宫厨神大赛直播。",
      "curated_relations": [("阮玉书", "敬仰")]},
-    {"name": "琅琊阮氏", "aliases": [], "camp": "世家江湖", "faction": "蓬州琅琊", "realm": "顶尖世家", "tier": "supporting",
-     "bio": "十四世家之一，坐镇琅琊余湖与东海大港，以琴道和度人琴闻名天下。",
-     "curated_relations": [("阮玉书", "血亲")]},
-    {"name": "江东王氏", "aliases": [], "camp": "世家江湖", "faction": "江东广陵", "realm": "顶尖世家", "tier": "supporting",
-     "bio": "十四世家之首流，坐镇广陵，霸王绝学与朝堂权谋兼备。",
-     "curated_relations": [("王载", "血亲"), ("王思远", "血亲")]},
     {"name": "铁衣楼主", "aliases": ["铁衣"], "camp": "世家江湖", "faction": "东海铁衣楼", "realm": "法身", "tier": "supporting",
      "bio": "东海铁衣楼之主，雄踞东海诸岛势力一方。",
      "curated_relations": [("何暮", "对手")]},
@@ -431,10 +425,10 @@ CURATED_CHARS = [
      "bio": "上古十二祖巫之一，掌冰霜幽暗权柄。", "curated_relations": [("后土", "同族")]},
     {"name": "鲲鹏", "aliases": [], "camp": "太古彼岸", "faction": "太古妖族", "realm": "造化 / 彼岸", "tier": "supporting",
      "bio": "太古妖族巨擘，逍遥北冥、速度冠绝诸天。", "curated_relations": [("东皇太一", "旧部")]},
-    {"name": "赤帝", "aliases": [], "camp": "太古彼岸", "faction": "上古五帝", "realm": "造化", "tier": "supporting",
-     "bio": "太古五帝之一，火德至尊。", "curated_relations": [("黄帝", "同道"), ("青帝", "同道")]},
-    {"name": "黑帝", "aliases": [], "camp": "太古彼岸", "faction": "上古五帝", "realm": "造化", "tier": "supporting",
-     "bio": "太古五帝之一，玄水北帝。", "curated_relations": [("黄帝", "同道"), ("青帝", "同道")]},
+    {"name": "赤帝", "aliases": ["孙楚辞"], "camp": "太古彼岸", "faction": "上古五帝", "realm": "造化", "tier": "supporting",
+     "bio": "太古五帝之一，火德至尊；现世传承与孙楚辞一脉相连。", "curated_relations": [("黄帝", "同道"), ("青帝", "同道")]},
+    {"name": "黑帝", "aliases": ["林风啸"], "camp": "太古彼岸", "faction": "上古五帝", "realm": "造化", "tier": "supporting",
+     "bio": "太古五帝之一，玄水北帝；现世传承与林风啸一脉相连。", "curated_relations": [("黄帝", "同道"), ("青帝", "同道")]},
     {"name": "帝俊", "aliases": [], "camp": "太古彼岸", "faction": "上古天庭", "realm": "彼岸（古老者）", "tier": "supporting",
      "bio": "上古妖族天帝，与东皇太一同掌太古天庭。", "curated_relations": [("东皇太一", "血亲/同道")]},
     {"name": "赤精子", "aliases": [], "camp": "道门昆仑", "faction": "玉虚宫 / 阐教", "realm": "造化", "tier": "supporting",
@@ -447,7 +441,7 @@ CURATED_CHARS = [
      "bio": "二郎神杨戬座下神犬，随侍左右屡立奇功。", "curated_relations": [("杨戬", "主从")]},
     {"name": "苏妲己", "aliases": ["妲己"], "camp": "道门昆仑", "faction": "金鳌岛 / 封神", "realm": "传说", "tier": "supporting",
      "bio": "封神与上古妖族因果中的标志性人物。", "curated_relations": [("姜子牙", "对手")]},
-    {"name": "文殊", "aliases": ["文殊菩萨"], "camp": "佛门圣地", "faction": "灵山 / 阐教", "realm": "造化", "tier": "supporting",
+    {"name": "文殊", "aliases": ["文殊菩萨", "文殊广法天尊"], "camp": "佛门圣地", "faction": "灵山 / 阐教", "realm": "造化", "tier": "supporting",
      "bio": "灵山大智慧菩萨，原阐教金仙转入佛门。", "curated_relations": [("观音", "同门"), ("阿弥陀佛", "同道")]},
     {"name": "普贤", "aliases": ["普贤菩萨"], "camp": "佛门圣地", "faction": "灵山 / 阐教", "realm": "造化", "tier": "supporting",
      "bio": "灵山大行菩萨，与文殊、观音并称。", "curated_relations": [("观音", "同门"), ("文殊", "同门")]},
@@ -515,7 +509,221 @@ CURATED_CHARS = [
     {"name": "白宁", "aliases": [], "camp": "世家江湖", "faction": "江湖", "realm": "外景", "tier": "supporting", "bio": "原著中登场的江湖人物。", "curated_relations": [("孟奇", "交集")]},
     {"name": "翁灵玉", "aliases": [], "camp": "世家江湖", "faction": "江湖", "realm": "外景", "tier": "supporting", "bio": "原著中登场的江湖人物。", "curated_relations": [("孟奇", "交集")]},
     {"name": "钱楷", "aliases": [], "camp": "世家江湖", "faction": "江湖", "realm": "外景", "tier": "supporting", "bio": "原著中登场的江湖人物。", "curated_relations": [("孟奇", "交集")]},
+    # ── 实测全书遗漏补录（彼岸/天庭/地府/人榜天榜/轮回世界主角）──
+    {"name": "金皇", "aliases": [], "camp": "太古彼岸", "faction": "金皇道统 / 罗教", "realm": "彼岸（古老者）", "tier": "core",
+     "bio": "太古彼岸大能，与无生老母、西王母及顾小桑道果因果深重。", "curated_relations": [("顾小桑", "转世/因果"), ("无生老母", "化身/因果")]},
+    {"name": "碧霞元君", "aliases": [], "camp": "道门昆仑", "faction": "东岳 / 碧游", "realm": "传说 / 造化", "tier": "major",
+     "bio": "全书高频登场的道门仙真，在后期仙界与真实界风云中举足轻重。", "curated_relations": [("孟奇", "交集")]},
+    {"name": "斗姆元君", "aliases": [], "camp": "太古彼岸", "faction": "天庭星斗", "realm": "彼岸 / 造化", "tier": "major",
+     "bio": "天庭星斗与雷法体系核心母神，多次牵动星海与天庭局势。", "curated_relations": [("天帝", "同道")]},
+    {"name": "渡世法王", "aliases": [], "camp": "佛门圣地", "faction": "西域 / 密宗", "realm": "法身 / 传说", "tier": "major",
+     "bio": "西域佛门与密宗线重要法王，活跃于中后期正邪博弈。", "curated_relations": [("孟奇", "对手")]},
+    {"name": "毒手魔君", "aliases": [], "camp": "魔门九幽", "faction": "邪魔外道", "realm": "法身", "tier": "supporting",
+     "bio": "凶名赫赫的魔门法身强者，以毒功与诡道闻名江湖。", "curated_relations": [("孟奇", "对手")]},
+    {"name": "月光菩萨", "aliases": [], "camp": "佛门圣地", "faction": "灵山", "realm": "造化", "tier": "supporting",
+     "bio": "佛门净土重要菩萨，活跃于佛门线与后期大劫。", "curated_relations": [("药师王佛", "同道")]},
+    {"name": "顽石真人", "aliases": [], "camp": "道门昆仑", "faction": "道门", "realm": "外景 / 法身", "tier": "supporting",
+     "bio": "道门活跃名宿，在多卷江湖与仙道事件中现身。", "curated_relations": [("冲和", "同道")]},
+    {"name": "洗月先生", "aliases": [], "camp": "世家江湖", "faction": "江湖", "realm": "外景 / 法身", "tier": "supporting",
+     "bio": "江湖清雅名宿，以见识与身手闻名。", "curated_relations": [("孟奇", "交集")]},
+    {"name": "寒冰仙子", "aliases": [], "camp": "世家江湖", "faction": "极北 / 仙道", "realm": "法身", "tier": "supporting",
+     "bio": "擅长寒冰道法的女修名宿。", "curated_relations": [("孟奇", "交集")]},
+    {"name": "清源道长", "aliases": [], "camp": "道门昆仑", "faction": "道门", "realm": "外景", "tier": "supporting",
+     "bio": "道门中坚修士，屡见于前期与中期江湖历练。", "curated_relations": [("孟奇", "交集")]},
+    {"name": "太乙救苦天尊", "aliases": ["太乙天尊"], "camp": "太古彼岸", "faction": "天庭 / 东方", "realm": "彼岸（古老者）", "tier": "major",
+     "bio": "东方青华长乐界尊神，掌救苦度亡与幽冥权柄。", "curated_relations": [("天帝", "同道"), ("地藏王", "同道")]},
+    {"name": "追魂魔君", "aliases": [], "camp": "魔门九幽", "faction": "魔门", "realm": "外景 / 法身", "tier": "supporting",
+     "bio": "魔门精于追踪与暗杀的悍将。", "curated_relations": [("韩广", "同阵营")]},
+    {"name": "怜欲菩萨", "aliases": [], "camp": "魔门九幽", "faction": "欢喜禅 / 魔佛", "realm": "法身", "tier": "supporting",
+     "bio": "与欢喜庙及魔佛一脉相关的菩萨级强者。", "curated_relations": [("欢喜菩萨", "同脉")]},
+    {"name": "混元仙子", "aliases": [], "camp": "道门昆仑", "faction": "仙道", "realm": "法身", "tier": "supporting",
+     "bio": "仙道活跃女修，擅长混元法术。", "curated_relations": [("孟奇", "交集")]},
+    {"name": "血婴尊者", "aliases": [], "camp": "魔门九幽", "faction": "魔门", "realm": "外景 / 法身", "tier": "supporting",
+     "bio": "邪魔外道成名尊者。", "curated_relations": [("血衣教主", "同阵营")]},
+    {"name": "万虫尊者", "aliases": [], "camp": "魔门九幽", "faction": "南荒 / 魔门", "realm": "外景 / 法身", "tier": "supporting",
+     "bio": "南荒蛊虫魔道高手。", "curated_relations": [("孟奇", "对手")]},
+    {"name": "商水仙子", "aliases": [], "camp": "世家江湖", "faction": "江湖", "realm": "外景", "tier": "supporting",
+     "bio": "江淮商水一带成名女侠。", "curated_relations": [("孟奇", "交集")]},
+    {"name": "金鳞仙子", "aliases": [], "camp": "世家江湖", "faction": "东海", "realm": "外景 / 法身", "tier": "supporting",
+     "bio": "东海诸岛活跃女修。", "curated_relations": [("何暮", "交集")]},
+    {"name": "孔雀妖王", "aliases": [], "camp": "诸天小世界", "faction": "妖族", "realm": "法身 / 传说", "tier": "supporting",
+     "bio": "妖族强横妖王之一。", "curated_relations": [("妖圣", "同族")]},
+    {"name": "紫微大帝", "aliases": [], "camp": "太古彼岸", "faction": "天庭四御", "realm": "彼岸（古老者）", "tier": "supporting",
+     "bio": "太古天庭中天紫微北极大帝，掌众星与帝星权柄。", "curated_relations": [("天帝", "同道")]},
+    {"name": "勾陈大帝", "aliases": [], "camp": "太古彼岸", "faction": "天庭四御", "realm": "造化 / 彼岸", "tier": "supporting",
+     "bio": "太古天庭四御之一，统摄万兵与战伐。", "curated_relations": [("天帝", "同道")]},
+    {"name": "长生大帝", "aliases": [], "camp": "太古彼岸", "faction": "天庭四御", "realm": "造化 / 彼岸", "tier": "supporting",
+     "bio": "南极长生大帝，长生道统源头之一。", "curated_relations": [("天帝", "同道")]},
+    {"name": "酆都大帝", "aliases": [], "camp": "太古彼岸", "faction": "九幽地府", "realm": "彼岸（古老者）", "tier": "supporting",
+     "bio": "九幽地府至尊之一，执掌罗酆黑狱与幽冥秩序。", "curated_relations": [("冥皇", "同道"), ("地藏王", "同道")]},
+    {"name": "太阴星君", "aliases": [], "camp": "太古彼岸", "faction": "太古天庭", "realm": "造化", "tier": "supporting",
+     "bio": "太阴广寒星君，与广寒仙乐道统遥相呼应。", "curated_relations": [("嫦娥", "同道"), ("阮玉书", "道统")]},
+    {"name": "太阳星君", "aliases": [], "camp": "太古彼岸", "faction": "太古天庭", "realm": "造化", "tier": "supporting",
+     "bio": "太阳星域尊神，掌大日真火与扶桑神树因果。", "curated_relations": [("东皇太一", "同源")]},
+    {"name": "白素贞", "aliases": ["白娘子"], "camp": "诸天小世界", "faction": "白蛇世界", "realm": "外景 / 法身", "tier": "supporting",
+     "bio": "轮回任务世界核心人物，与许仙、小青、法海构成完整因果。", "curated_relations": [("法海", "宿敌"), ("许仙", "道侣"), ("小青", "姐妹")]},
+    {"name": "许仙", "aliases": [], "camp": "诸天小世界", "faction": "白蛇世界", "realm": "凡俗", "tier": "supporting",
+     "bio": "白蛇任务世界因果起点人物。", "curated_relations": [("白素贞", "道侣"), ("法海", "交集")]},
+    {"name": "小青", "aliases": ["青蛇"], "camp": "诸天小世界", "faction": "白蛇世界", "realm": "开窍 / 外景", "tier": "supporting",
+     "bio": "白蛇任务世界青蛇，重情刚烈。", "curated_relations": [("白素贞", "姐妹"), ("法海", "宿敌")]},
+    {"name": "纣王", "aliases": ["帝辛"], "camp": "诸天小世界", "faction": "封神世界", "realm": "人皇", "tier": "supporting",
+     "bio": "封神世界最后一位商王，牵动大劫与苏妲己、闻仲因果。", "curated_relations": [("苏妲己", "妃嫔"), ("闻仲", "君臣")]},
+    {"name": "铁扇公主", "aliases": ["罗刹女"], "camp": "诸天小世界", "faction": "西游世界", "realm": "法身", "tier": "supporting",
+     "bio": "西游世界牛魔王之妻，执掌芭蕉扇。", "curated_relations": [("牛魔王", "道侣"), ("孙悟空", "对手")]},
+    {"name": "铁狂徒", "aliases": [], "camp": "世家江湖", "faction": "江湖", "realm": "法身 / 天榜", "tier": "supporting",
+     "bio": "原著天榜层面活跃的狂放强者。", "curated_relations": [("孟奇", "交集")]},
+    {"name": "唐景", "aliases": [], "camp": "世家江湖", "faction": "洗剑阁 / 人榜", "realm": "外景 / 人榜", "tier": "supporting",
+     "bio": "人榜活跃剑修，洗剑阁一脉代表人物。", "curated_relations": [("江芷微", "同门")]},
 ]
+
+# Authoritative per-realm canon techniques for Top 24 core/major characters (zero co-occurrence pollution!)
+# Schema: { xuqi_kaiqiao|waijing|fashen|chuanshuo_zaohua_bian: { cuipo, huti, qingling, tiaoxi } }
+CURATED_REALM_TECHNIQUES = {
+    "孟奇": {
+        "xuqi_kaiqiao": {"cuipo": ["燃木刀法", "阿难破戒刀法"], "huti": ["金钟罩"], "qingling": ["如影随形腿"], "tiaoxi": ["少林易筋调息"]},
+        "waijing": {"cuipo": ["阿难破戒刀法", "紫雷七击", "天外飞仙"], "huti": ["金钟罩", "八九玄功"], "qingling": ["咫尺天涯"], "tiaoxi": ["八九玄功·自愈"]},
+        "fashen": {"cuipo": ["阿难破戒刀法", "如来神掌", "霸王绝刀"], "huti": ["八九玄功", "丈六金身"], "qingling": ["筋斗云意"], "tiaoxi": ["法身滴血重生"]},
+        "chuanshuo_zaohua_bian": {"cuipo": ["诸果之因", "无极印", "元始一印"], "huti": ["混沌青莲"], "qingling": ["时光长河步"], "tiaoxi": ["一元复始"]},
+    },
+    "江芷微": {
+        "xuqi_kaiqiao": {"cuipo": ["浣花剑法", "太上剑经"], "huti": ["守中剑幕"], "qingling": ["剑影轻身"], "tiaoxi": ["剑心息气"]},
+        "waijing": {"cuipo": ["太上剑经", "截天七剑"], "huti": ["无垢剑幕"], "qingling": ["掠影御风"], "tiaoxi": ["澄明剑心"]},
+        "fashen": {"cuipo": ["截天七剑", "长生剑"], "huti": ["虚空剑域"], "qingling": ["一剑渡虚"], "tiaoxi": ["剑意涤伤"]},
+        "chuanshuo_zaohua_bian": {"cuipo": ["截天七剑·极致", "太上忘情剑"], "huti": ["万剑护道"], "qingling": ["剑光遁空"], "tiaoxi": ["剑道不朽"]},
+    },
+    "顾小桑": {
+        "xuqi_kaiqiao": {"cuipo": ["无生剑法", "罗教幻刃"], "huti": ["白莲幻雾"], "qingling": ["轻烟踏莲"], "tiaoxi": ["无生调息"]},
+        "waijing": {"cuipo": ["无生剑法", "真空大手印", "天魔音"], "huti": ["真空虚影"], "qingling": ["莲华瞬身"], "tiaoxi": ["白莲回春"]},
+        "fashen": {"cuipo": ["真空大手印", "无生大道"], "huti": ["真空不染身"], "qingling": ["无影踏空"], "tiaoxi": ["太古莲台愈伤"]},
+        "chuanshuo_zaohua_bian": {"cuipo": ["金皇大道", "真空家乡"], "huti": ["彼岸莲华障"], "qingling": ["一念归墟"], "tiaoxi": ["莲华不灭"]},
+    },
+    "齐正言": {
+        "xuqi_kaiqiao": {"cuipo": ["浑天宝鉴·白云烟", "太极剑"], "huti": ["玫霞荡"], "qingling": ["寒梅步"], "tiaoxi": ["浣花心法"]},
+        "waijing": {"cuipo": ["浑天宝鉴·土昆仑", "太极剑意"], "huti": ["浑天护体罡"], "qingling": ["踏雪无痕"], "tiaoxi": ["太极归元"]},
+        "fashen": {"cuipo": ["浑天宝鉴·金晨曦", "血苍穹"], "huti": ["浑天魔铠"], "qingling": ["冷影遁空"], "tiaoxi": ["玄阴自愈"]},
+        "chuanshuo_zaohua_bian": {"cuipo": ["浑天宝鉴·圆满"], "huti": ["玄穹护道"], "qingling": ["虚空步"], "tiaoxi": ["本源复原"]},
+    },
+    "阮玉书": {
+        "xuqi_kaiqiao": {"cuipo": ["琅琊琴艺", "天魔琴音"], "huti": ["清音障壁"], "qingling": ["凌波微步"], "tiaoxi": ["静心曲"]},
+        "waijing": {"cuipo": ["凤凰神音", "天魔琴"], "huti": ["水月琴幕"], "qingling": ["鹤唳身法"], "tiaoxi": ["素女清音"]},
+        "fashen": {"cuipo": ["凤凰神音", "广寒仙乐"], "huti": ["清辉仙障"], "qingling": ["广寒踏月"], "tiaoxi": ["瑶台仙露"]},
+        "chuanshuo_zaohua_bian": {"cuipo": ["广寒仙乐·绝响", "音律大道"], "huti": ["大道清音"], "qingling": ["月影横空"], "tiaoxi": ["仙乐复元"]},
+    },
+    "赵恒": {
+        "xuqi_kaiqiao": {"cuipo": ["神都皇族剑法", "天子剑法·初式"], "huti": ["龙气护体"], "qingling": ["御风步"], "tiaoxi": ["皇道吐纳"]},
+        "waijing": {"cuipo": ["天子剑法", "皇道龙拳"], "huti": ["帝王威仪"], "qingling": ["九五腾云"], "tiaoxi": ["气运调息"]},
+        "fashen": {"cuipo": ["天子剑法", "皇极大道"], "huti": ["天子法身"], "qingling": ["御空巡天"], "tiaoxi": ["国运愈体"]},
+        "chuanshuo_zaohua_bian": {"cuipo": ["天子之道", "人皇气象"], "huti": ["万民护道"], "qingling": ["九州一步"], "tiaoxi": ["气运长存"]},
+    },
+    "张远山": {
+        "xuqi_kaiqiao": {"cuipo": ["纯阳剑法", "纯阳无极功"], "huti": ["纯阳护体"], "qingling": ["梯云步"], "tiaoxi": ["纯阳导引"]},
+        "waijing": {"cuipo": ["纯阳无极功", "纯阳剑阵"], "huti": ["两仪护身"], "qingling": ["云鹤步"], "tiaoxi": ["太极回气"]},
+        "fashen": {"cuipo": ["纯阳剑道", "纯阳无极功·大成"], "huti": ["纯阳金身"], "qingling": ["御虚乘风"], "tiaoxi": ["元气归元"]},
+        "chuanshuo_zaohua_bian": {"cuipo": ["纯阳仙道"], "huti": ["太上清辉"], "qingling": ["逍遥游"], "tiaoxi": ["纯阳复始"]},
+    },
+    "高览": {
+        "xuqi_kaiqiao": {"cuipo": ["北周军中刀法"], "huti": ["铁血战甲"], "qingling": ["行军轻身"], "tiaoxi": ["战阵调息"]},
+        "waijing": {"cuipo": ["杀伐武道", "千军破阵"], "huti": ["军煞护体"], "qingling": ["疾风冲阵"], "tiaoxi": ["百战回气"]},
+        "fashen": {"cuipo": ["杀伐法身", "军道绝学"], "huti": ["兵煞不侵"], "qingling": ["铁骑踏虚"], "tiaoxi": ["战意重塑"]},
+        "chuanshuo_zaohua_bian": {"cuipo": ["人皇镇世印"], "huti": ["人道长河护体"], "qingling": ["山河一步"], "tiaoxi": ["九州生机"]},
+    },
+    "韩广": {
+        "xuqi_kaiqiao": {"cuipo": ["韩氏家传武学"], "huti": ["魔元护体"], "qingling": ["幽影步"], "tiaoxi": ["魔门吐纳"]},
+        "waijing": {"cuipo": ["魔师宫绝学", "权谋杀局"], "huti": ["天魔护身"], "qingling": ["鬼魅遁法"], "tiaoxi": ["暗魔调息"]},
+        "fashen": {"cuipo": ["魔主法身绝学"], "huti": ["魔域屏障"], "qingling": ["无影魔遁"], "tiaoxi": ["九幽回元"]},
+        "chuanshuo_zaohua_bian": {"cuipo": ["灭天魔道"], "huti": ["万魔不灭"], "qingling": ["魔光横渡"], "tiaoxi": ["真魔复生"]},
+    },
+    "王思远": {
+        "xuqi_kaiqiao": {"cuipo": ["江东王氏家学"], "huti": ["星棋护身"], "qingling": ["从容步法"], "tiaoxi": ["静算调息"]},
+        "waijing": {"cuipo": ["天机算术", "阵法推演"], "huti": ["奇门护障"], "qingling": ["移星换斗"], "tiaoxi": ["清心养神"]},
+        "fashen": {"cuipo": ["天机算尽", "江东王氏法身"], "huti": ["八卦镇盘"], "qingling": ["瞬移算位"], "tiaoxi": ["天机续命"]},
+        "chuanshuo_zaohua_bian": {"cuipo": ["天机大道"], "huti": ["因果迷障"], "qingling": ["乾坤一瞬"], "tiaoxi": ["大道推演"]},
+    },
+    "陆大先生": {
+        "xuqi_kaiqiao": {"cuipo": ["纯阳剑法"], "huti": ["纯阳真气"], "qingling": ["鹤行步"], "tiaoxi": ["纯阳息气"]},
+        "waijing": {"cuipo": ["纯阳无极功", "陆地剑气"], "huti": ["纯阳护罩"], "qingling": ["青云步"], "tiaoxi": ["道门调息"]},
+        "fashen": {"cuipo": ["纯阳剑道", "纯阳无极功"], "huti": ["无极护体"], "qingling": ["乘云御风"], "tiaoxi": ["太清回元"]},
+        "chuanshuo_zaohua_bian": {"cuipo": ["纯阳仙道"], "huti": ["清虚护道"], "qingling": ["一步仙途"], "tiaoxi": ["仙元复始"]},
+    },
+    "苏无名": {
+        "xuqi_kaiqiao": {"cuipo": ["浣花剑法", "太上剑经"], "huti": ["剑心护体"], "qingling": ["流云步"], "tiaoxi": ["剑息归元"]},
+        "waijing": {"cuipo": ["太上剑经", "截天七剑"], "huti": ["太上剑幕"], "qingling": ["掠风剑遁"], "tiaoxi": ["澄明调息"]},
+        "fashen": {"cuipo": ["截天七剑", "太上剑道"], "huti": ["剑道法域"], "qingling": ["无痕剑步"], "tiaoxi": ["剑意愈体"]},
+        "chuanshuo_zaohua_bian": {"cuipo": ["截天七剑·通神"], "huti": ["无上剑障"], "qingling": ["一剑破空"], "tiaoxi": ["剑心不灭"]},
+    },
+    "冲和": {
+        "xuqi_kaiqiao": {"cuipo": ["纯阳剑法"], "huti": ["纯阳护体"], "qingling": ["云鹤步"], "tiaoxi": ["纯阳吐纳"]},
+        "waijing": {"cuipo": ["纯阳无极功", "纯阳剑法"], "huti": ["两仪剑幕"], "qingling": ["道风步"], "tiaoxi": ["清虚回气"]},
+        "fashen": {"cuipo": ["纯阳剑道", "纯阳无极功"], "huti": ["纯阳法身障"], "qingling": ["御剑万里"], "tiaoxi": ["道元归宗"]},
+        "chuanshuo_zaohua_bian": {"cuipo": ["纯阳仙道"], "huti": ["太极护道"], "qingling": ["虚空踏风"], "tiaoxi": ["纯阳不灭"]},
+    },
+    "古尔多": {
+        "xuqi_kaiqiao": {"cuipo": ["草原刀术"], "huti": ["狼皮铁身"], "qingling": ["逐日步"], "tiaoxi": ["狂血调息"]},
+        "waijing": {"cuipo": ["草原杀伐武学"], "huti": ["苍狼罡气"], "qingling": ["长风奔袭"], "tiaoxi": ["蛮血回春"]},
+        "fashen": {"cuipo": ["草原武道法身"], "huti": ["金帐护体"], "qingling": ["天狼踏空"], "tiaoxi": ["巨灵愈伤"]},
+        "chuanshuo_zaohua_bian": {"cuipo": ["长生天杀伐印"], "huti": ["苍穹战体"], "qingling": ["草原风雷"], "tiaoxi": ["不灭战血"]},
+    },
+    "魔佛": {
+        "xuqi_kaiqiao": {"cuipo": ["阿难破戒刀法·本源"], "huti": ["佛魔护体"], "qingling": ["魔步"], "tiaoxi": ["禅魔调息"]},
+        "waijing": {"cuipo": ["阿难破戒刀法", "佛魔双修"], "huti": ["丈六魔身"], "qingling": ["无相魔遁"], "tiaoxi": ["魔莲愈体"]},
+        "fashen": {"cuipo": ["佛魔金身", "如来魔掌"], "huti": ["大自在魔障"], "qingling": ["一念横空"], "tiaoxi": ["吞元复原"]},
+        "chuanshuo_zaohua_bian": {"cuipo": ["他化自在天魔刀", "佛魔大道"], "huti": ["魔佛不灭"], "qingling": ["诸天投影"], "tiaoxi": ["一念佛魔生"]},
+    },
+    "元始天尊": {
+        "xuqi_kaiqiao": {"cuipo": ["玉虚基础道法"], "huti": ["清气护身"], "qingling": ["驾云"], "tiaoxi": ["三清吐纳"]},
+        "waijing": {"cuipo": ["玉虚仙法"], "huti": ["太清清光"], "qingling": ["纵地金光"], "tiaoxi": ["玉虚调息"]},
+        "fashen": {"cuipo": ["元始金章"], "huti": ["玉虚法域"], "qingling": ["缩地成寸"], "tiaoxi": ["造化回元"]},
+        "chuanshuo_zaohua_bian": {"cuipo": ["诸果之因", "元始一印"], "huti": ["混沌青莲"], "qingling": ["诸天一步"], "tiaoxi": ["道果永存"]},
+    },
+    "道德天尊": {
+        "xuqi_kaiqiao": {"cuipo": ["道门玄法"], "huti": ["紫气护体"], "qingling": ["清风步"], "tiaoxi": ["无为调息"]},
+        "waijing": {"cuipo": ["一气化三清·初"], "huti": ["太极清光"], "qingling": ["青牛踏云"], "tiaoxi": ["自然回元"]},
+        "fashen": {"cuipo": ["一气化三清"], "huti": ["玄黄玲珑意"], "qingling": ["虚空自在"], "tiaoxi": ["阴阳调和"]},
+        "chuanshuo_zaohua_bian": {"cuipo": ["道德大道", "太极图意"], "huti": ["万法归虚"], "qingling": ["道化十方"], "tiaoxi": ["无极复始"]},
+    },
+    "灵宝天尊": {
+        "xuqi_kaiqiao": {"cuipo": ["截教剑法"], "huti": ["剑气护身"], "qingling": ["流云遁"], "tiaoxi": ["剑元调息"]},
+        "waijing": {"cuipo": ["青萍剑意"], "huti": ["截教剑阵"], "qingling": ["剑光瞬移"], "tiaoxi": ["清气愈伤"]},
+        "fashen": {"cuipo": ["诛仙剑意"], "huti": ["万仙阵影"], "qingling": ["斩空剑步"], "tiaoxi": ["上清复元"]},
+        "chuanshuo_zaohua_bian": {"cuipo": ["截天大道", "诛仙四剑意"], "huti": ["剑开混沌"], "qingling": ["纵横诸天"], "tiaoxi": ["大道长存"]},
+    },
+    "无生老母": {
+        "xuqi_kaiqiao": {"cuipo": ["无生幻术"], "huti": ["白莲微光"], "qingling": ["踏莲"], "tiaoxi": ["无生调息"]},
+        "waijing": {"cuipo": ["真空大手印"], "huti": ["白莲护体"], "qingling": ["莲华瞬影"], "tiaoxi": ["真空回春"]},
+        "fashen": {"cuipo": ["无生大道"], "huti": ["真空家乡障"], "qingling": ["无生渡空"], "tiaoxi": ["莲台重生"]},
+        "chuanshuo_zaohua_bian": {"cuipo": ["真空家乡·终极"], "huti": ["万法皆空"], "qingling": ["一念归真"], "tiaoxi": ["不生不灭"]},
+    },
+    "金皇": {
+        "xuqi_kaiqiao": {"cuipo": ["金皇初印"], "huti": ["金光护体"], "qingling": ["流光步"], "tiaoxi": ["太古调息"]},
+        "waijing": {"cuipo": ["金皇古印"], "huti": ["不朽金障"], "qingling": ["瞬移金光"], "tiaoxi": ["金皇回元"]},
+        "fashen": {"cuipo": ["金皇法相"], "huti": ["太古神衣"], "qingling": ["横渡星河"], "tiaoxi": ["神血愈伤"]},
+        "chuanshuo_zaohua_bian": {"cuipo": ["金皇大道"], "huti": ["彼岸金光"], "qingling": ["无界穿梭"], "tiaoxi": ["道果长青"]},
+    },
+    "青帝": {
+        "xuqi_kaiqiao": {"cuipo": ["乙木剑气"], "huti": ["生机护体"], "qingling": ["木影步"], "tiaoxi": ["青木回春"]},
+        "waijing": {"cuipo": ["青帝长生功"], "huti": ["碧波青障"], "qingling": ["乘风化木"], "tiaoxi": ["万木复苏"]},
+        "fashen": {"cuipo": ["青帝木皇功"], "huti": ["长生青莲"], "qingling": ["虚空化枝"], "tiaoxi": ["生生不息"]},
+        "chuanshuo_zaohua_bian": {"cuipo": ["建木大道"], "huti": ["万古长青"], "qingling": ["岁月穿梭"], "tiaoxi": ["生机永驻"]},
+    },
+    "霸王": {
+        "xuqi_kaiqiao": {"cuipo": ["霸王刀法"], "huti": ["霸体初成"], "qingling": ["踏山步"], "tiaoxi": ["狂战吐纳"]},
+        "waijing": {"cuipo": ["霸王绝刀·初"], "huti": ["战意护体"], "qingling": ["雷霆奔袭"], "tiaoxi": ["热血回气"]},
+        "fashen": {"cuipo": ["霸王绝刀"], "huti": ["霸王金身"], "qingling": ["裂空猛冲"], "tiaoxi": ["战神愈体"]},
+        "chuanshuo_zaohua_bian": {"cuipo": ["无双霸道"], "huti": ["万法难折"], "qingling": ["气吞万里"], "tiaoxi": ["战意不灭"]},
+    },
+    "空闻": {
+        "xuqi_kaiqiao": {"cuipo": ["罗汉拳", "少林棍法"], "huti": ["金钟罩"], "qingling": ["少林身法"], "tiaoxi": ["易筋调息"]},
+        "waijing": {"cuipo": ["拈花指", "般若掌"], "huti": ["金刚不坏神功"], "qingling": ["菩提步"], "tiaoxi": ["洗髓易筋"]},
+        "fashen": {"cuipo": ["如来神掌·初"], "huti": ["丈六金身"], "qingling": ["莲华渡江"], "tiaoxi": ["佛光愈体"]},
+        "chuanshuo_zaohua_bian": {"cuipo": ["掌中佛国"], "huti": ["不动明王身"], "qingling": ["一苇渡虚"], "tiaoxi": ["净土复元"]},
+    },
+    "玄悲": {
+        "xuqi_kaiqiao": {"cuipo": ["少林罗汉拳"], "huti": ["金钟罩"], "qingling": ["禅步"], "tiaoxi": ["易筋吐纳"]},
+        "waijing": {"cuipo": ["拈花指", "阿难破戒刀法"], "huti": ["金刚不坏"], "qingling": ["袈裟渡空"], "tiaoxi": ["佛门调息"]},
+        "fashen": {"cuipo": ["大金刚掌", "如来神掌"], "huti": ["护法金身"], "qingling": ["禅意瞬身"], "tiaoxi": ["佛光普照"]},
+        "chuanshuo_zaohua_bian": {"cuipo": ["佛门法印"], "huti": ["万法不侵"], "qingling": ["虚空禅步"], "tiaoxi": ["金身复原"]},
+    },
+}
 
 CHAP_RE = re.compile(r"^(第[一二三四五六七八九十百千0-9]+章[^\n]{0,40}|番外[一二三四五六七八九十0-9]+[^\n]{0,40})")
 
@@ -529,7 +737,7 @@ HONORIFICS = (
 TITLE_RE = re.compile(r"(?:^|[，。！？：“”\s、；与和跟对向从])([\u4e00-\u9fa5]{2,3})(?:" + "|".join(HONORIFICS) + r")")
 
 DISCOVER_STOP = {
-    "江东王氏", "琅琊阮氏", "凌家", "雷部", "周郡", "宁武", "卢龙夏", "陈姓", "清晰加", "冲销", "杜当归", "白泽妖", "魔皇爪",
+    "江东王氏", "琅琊阮氏", "凌家", "雷部", "周郡", "宁武", "卢龙夏", "陈姓", "清晰加", "冲销", "杜当归", "白泽妖", "魔皇爪", "林风啸", "孙楚辞",
     "自己", "他们", "她们", "我们", "你们", "众人", "大家", "有人", "一人", "那人", "此人", "来人",
     "这位", "那位", "各位", "诸位", "其他", "另外", "几个", "两个", "三个", "许多", "不少", "所有",
     "少林", "玉虚", "洗剑", "浣花", "玄天", "真武", "金刚", "血衣", "罗教", "神都", "长乐", "茂陵",
@@ -944,6 +1152,7 @@ def main():
 
     # Build per-volume outline accumulators
     roster_name_map = {c["id"]: c["name"] for c in roster}
+    roster_alias_map = {c["id"]: c["aliases"] for c in roster}
     vol_chaps = defaultdict(list)
     vol_chars = defaultdict(Counter)
     vol_locs = defaultdict(Counter)
@@ -1000,14 +1209,17 @@ def main():
         best_poi = max(present_pois.items(), key=lambda x: x[1])[0] if present_pois else None
         for cid, cnt in present_chars.items():
             # Lightweight realm/ranking clue detection around first mention in chapter
-            if char_by_id_hint := None:
-                pass
             pos = text.find(roster_name_map[cid])
             if pos >= 0:
-                seg = text[max(0, pos - 120):min(len(text), pos + 150)]
+                seg = text[max(0, pos - 90):min(len(text), pos + 120)]
                 for rm in REALM_RE.findall(seg):
                     char_realms[cid][rm] += 1
-                for sg in SIG_RE.findall(seg):
+            # Strict subject-constrained skill detection (eliminates Meng Qi co-occurrence pollution)
+            c_names = [roster_name_map[cid]] + [a for a in (roster_alias_map.get(cid) or []) if len(a) >= 2]
+            name_alt = "|".join(re.escape(n) for n in c_names)
+            subj_pat = re.compile(rf"(?:{name_alt})[^。！？\n]{{0,18}}(?:施展|催动|使出|运起|修炼|祭起|斩出|打出|演练|领悟|悟出)[^。！？\n]{{0,18}}")
+            for m_seg in subj_pat.findall(text):
+                for sg in SIG_RE.findall(m_seg):
                     char_sigs[cid][sg] += 1
             vs = char_vol_stats[cid][vol_num]
             vs["chaps"] += 1
@@ -1132,7 +1344,18 @@ def main():
             bio = f"{ep_txt}活跃于{v_str}的原著人物（{realm_val}），常现于{top_l}，与{top_r}等有同章交集。"
 
         # Rich structured non-verbatim Career Overview (生平履历概述) + Volume-by-Volume Stages
-        sigs = [sg for sg, _ in char_sigs[cid].most_common(6)]
+        tbr = CURATED_REALM_TECHNIQUES.get(c["name"])
+        if tbr:
+            ordered = []
+            for st_key in ("xuqi_kaiqiao", "waijing", "fashen", "chuanshuo_zaohua_bian"):
+                st = tbr.get(st_key) or {}
+                for cat_key in ("cuipo", "huti", "qingling", "tiaoxi"):
+                    for sk in st.get(cat_key) or []:
+                        if sk not in ordered:
+                            ordered.append(sk)
+            sigs = ordered[:10]
+        else:
+            sigs = [sg for sg, _ in char_sigs[cid].most_common(6)]
         sig_clause = f"常涉功法/神兵：{'、'.join(sigs)}。" if sigs else ""
         ep_clause = f"江湖称「{' / '.join(c['aliases'])}」。" if c["aliases"] else ""
         fc_txt = first_chap.get(cid, "—")
@@ -1178,11 +1401,16 @@ def main():
         portrait_file = portrait_dir / f"{cid}.webp"
         portrait_url = f"../assets/v6_bespoke/portraits/{cid}.webp" if portrait_file.is_file() else ""
         STAGE_DEFS = {
-            "char_001": [(1, 1, "真定·少林僧", "char_001_v1"), (2, 6, "狂刀苏孟", "char_001"), (7, 8, "玉虚元始", "char_001_v7")],
+            "char_001": [(1, 1, "真定·少林僧", "char_001_v1"), (2, 3, "狂刀苏孟", "char_001"), (4, 6, "仙迹·元皇", "char_001_v5"), (7, 8, "玉虚元始", "char_001_v7")],
             "char_002": [(1, 6, "罗教圣女", "char_002"), (7, 8, "真空白莲", "char_002_v7")],
             "char_003": [(1, 6, "洗剑天骄", "char_003"), (7, 8, "剑道彼岸", "char_003_v7")],
             "char_004": [(1, 4, "浣花剑客", "char_004"), (5, 8, "魔君血穹苍", "char_004_v5")],
             "char_005": [(1, 6, "琅琊才女", "char_005"), (7, 8, "广寒仙子", "char_005_v7")],
+            "char_006": [(1, 5, "大晋晋王", "char_006"), (6, 8, "天子法身", "char_006_v6")],
+            "char_007": [(1, 4, "真武弟子", "char_007"), (5, 8, "真武法身", "char_007_v6")],
+            "char_008": [(1, 4, "真武女侠", "char_008"), (5, 8, "真武仙姿", "char_008_v6")],
+            "char_009": [(1, 4, "玄天道童", "char_009"), (5, 8, "玄天真君", "char_009_v6")],
+            "char_015": [(1, 4, "少林武僧", "char_015"), (5, 8, "金身法身", "char_015_v6")],
             "char_041": [(1, 5, "北周将军", "char_041_v3"), (6, 8, "大周人皇", "char_041")],
         }
         portrait_stages = [
@@ -1202,6 +1430,7 @@ def main():
             "portrait_stages": portrait_stages,
             "bio": bio,
             "signatures": sigs,
+            "techniques_by_realm": tbr or {},
             "career_summary": career_summary,
             "career_stages": career_stages,
             "mentions": mentions[cid],
