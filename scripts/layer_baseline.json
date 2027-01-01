@@ -3,7 +3,7 @@
   "updatedAt": "2027-01-01",
   "totals": {
     "engine": 0,
-    "capability": 190,
+    "capability": 186,
     "presentation": 8
   },
   "violations": {
@@ -37,7 +37,7 @@
       "pres:vendor-outside-adapter": 1
     },
     "web/game/missions.js": {
-      "cap:no-presentation-global": 15
+      "cap:no-presentation-global": 14
     },
     "web/game/relations.js": {
       "cap:no-presentation-global": 2,
@@ -49,9 +49,6 @@
     },
     "web/game/services.js": {
       "cap:no-presentation-global": 30
-    },
-    "web/game/state.js": {
-      "cap:no-presentation-global": 2
     },
     "web/game/story_director.js": {
       "cap:no-presentation-global": 1
@@ -74,9 +71,6 @@
     "web/game/weather.js": {
       "cap:no-presentation-global": 4,
       "cap:no-dom": 16
-    },
-    "web/game/world_roam.js": {
-      "cap:no-dom": 1
     }
   }
 }

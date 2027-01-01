@@ -115,4 +115,8 @@ export const EngineCore = Object.freeze({
 
 if (typeof globalThis !== "undefined") {
   /** @type {any} */ (globalThis).EngineCore = EngineCore;
+  /** @type {any} */ (globalThis).__ENGINE_CORE_READY__ = true;
+  if (typeof globalThis.dispatchEvent === "function" && typeof CustomEvent === "function") {
+    globalThis.dispatchEvent(new CustomEvent("engine-core-ready", { detail: EngineCore }));
+  }
 }

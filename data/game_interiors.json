@@ -691,7 +691,7 @@
       "category": "sect",
       "building_layer": "ruin",
       "sprite": "../assets/v3/sprites/bldg_demon_citadel.png",
-      "sprite_scale": 1.0,
+      "sprite_scale": 1,
       "x": 3560,
       "y": 3180,
       "canon_note": "同人原创游戏专属隐藏据点：原著灭天门依附魔师宫，并无公开山门，此处以暗影据点形式挂载于游戏图层。",
@@ -739,7 +739,7 @@
         ]
       ],
       "distance_li": 0,
-      "travel_days": 0.0,
+      "travel_days": 0,
       "travel_cost_silver": 0,
       "requirement": "步行/轻功",
       "min_realm": "蓄气",
@@ -749,6 +749,39 @@
       "to_plane": "real",
       "isGameOnly": true,
       "isOriginal": true
+    },
+    {
+      "id": "p_game_mw_emeng",
+      "from": "poi_mw_hub",
+      "to": "poi_mw_emeng",
+      "from_region": "multiverse_worlds",
+      "to_region": "multiverse_dungeons",
+      "type": "dimensional_portal",
+      "label": "六道噩梦界门",
+      "waypoints": [
+        [
+          5100,
+          1728
+        ],
+        [
+          4472,
+          1218
+        ],
+        [
+          3845,
+          709
+        ]
+      ],
+      "distance_li": 0,
+      "travel_days": 0,
+      "travel_cost_silver": 0,
+      "requirement": "轮回印/噩梦敕令",
+      "min_realm": "法身",
+      "world_state": "轮回/界门开启",
+      "bidirectional": true,
+      "from_plane": "cosmos",
+      "to_plane": "cosmos",
+      "isGameOnly": true
     }
   ],
   "interior_flags": [

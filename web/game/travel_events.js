@@ -206,7 +206,7 @@
   }
 
   function mapPeriod(cal) {
-    var sh = (cal && cal.shichenIndex) || 0;
+    var sh = (cal && (cal.shichen != null ? cal.shichen : cal.shichenIndex)) || 0;
     if (sh <= 2 || sh >= 11) return "night";
     if (sh <= 4) return "dawn";
     if (sh <= 5) return "morning";
@@ -219,11 +219,34 @@
     var s = state();
     var wx = window.GameWeather && window.GameWeather.getCurrent ? window.GameWeather.getCurrent() : null;
     var cal = s.calendar || {};
-    var inv = s.inventory || {};
+    var cargoObj = (s.tradeCargo && typeof s.tradeCargo === "object" && !Array.isArray(s.tradeCargo)) ? s.tradeCargo : {};
+    var cargoQty = 0;
     var cargoVal = 0;
-    Object.keys(inv).forEach(function (k) {
-      if (k.indexOf("trade:") === 0 && inv[k] > 0) cargoVal += inv[k] * 15;
+    Object.keys(cargoObj).forEach(function (goodId) {
+      var entry = cargoObj[goodId];
+      var q = typeof entry === "number" ? entry : (entry && Number(entry.qty)) || 0;
+      if (q > 0) {
+        cargoQty += q;
+        var unitCost = (entry && Number(entry.avgCost)) || 20;
+        cargoVal += q * unitCost;
+      }
     });
+    var inv = s.inventory || {};
+    if (Array.isArray(inv)) {
+      inv.forEach(function (it) {
+        if (it && typeof it.id === "string" && it.id.indexOf("trade:") === 0 && Number(it.qty) > 0) {
+          cargoQty += Number(it.qty);
+          cargoVal += Number(it.qty) * 15;
+        }
+      });
+    } else {
+      Object.keys(inv).forEach(function (k) {
+        if (k.indexOf("trade:") === 0 && inv[k] > 0) {
+          cargoQty += Number(inv[k]);
+          cargoVal += Number(inv[k]) * 15;
+        }
+      });
+    }
     var comp = (window.GameState && window.GameState.getComputedStats) ? (window.GameState.getComputedStats() || {}) : {};
     var baseAttrs = s.attrs || {};
     var stats = {
@@ -240,25 +263,37 @@
     var rel = s.relations || {};
     var swornCount = Array.isArray(rel.sworn) ? rel.sworn.length : 0;
     var hasMaster = !!(rel.master || s.masterId);
-    var party = Array.isArray(s.party) ? s.party : [];
+    var party = Array.isArray(s.partyIds) ? s.partyIds : (Array.isArray(s.party) ? s.party : []);
+    var partySize = Math.max(1, party.length);
     var tier = (window.GameState && window.GameState.realmIndex) ? window.GameState.realmIndex() : 0;
+    var period = mapPeriod(cal);
+    var karma = Number(s.karma) || 0;
+    var bounty = Number(s.bounty) || 0;
 
     return {
       region: (poi && poi.region_id) || "zone_zhongzhou",
       routeType: routeType || s.lastRouteType || "imperial_road",
       weather: (wx && wx.id) || "clear",
       season: mapSeason(cal),
-      period: mapPeriod(cal),
+      period: period,
+      isNight: period === "night",
+      isHazardousWeather: !!(wx && wx.hazardous),
       tier: tier,
-      karma: Number(s.karma) || 0,
-      isWanted: (Number(s.karma) || 0) >= 60,
-      sect: s.sect || s.faction || "",
+      realmIndex: tier,
+      storyStage: Number(s.storyStage) || 0,
+      karma: karma,
+      bounty: bounty,
+      reputation: Number(s.reputation) || 0,
+      isWanted: bounty > 0 || karma >= 60,
+      sect: s.sect || s.sectId || s.faction || "",
       professions: s.professions || {},
-      hasCargo: cargoVal > 0,
+      cargoQty: cargoQty,
+      hasCargo: cargoQty > 0,
       cargoValue: cargoVal,
       swornCount: swornCount,
       hasMaster: hasMaster,
-      hasCompanion: party.length > 1,
+      partySize: partySize,
+      hasCompanion: partySize > 1,
       silver: Number(s.silver) || 0,
       flags: Object.assign({}, s.travelFlags || {}),
       stats: stats,

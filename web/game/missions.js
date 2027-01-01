@@ -738,10 +738,55 @@
     return { ok: true, mission };
   }
 
+  function recordSmallWorldReturn() {
+    const s = gs().get();
+    if (s.samsaraReturnContext && s.samsaraReturnContext.returnPoiId) return s.samsaraReturnContext;
+    const pinned = (s.activeQuest && !s.activeQuest.isSmallWorld) ? s.activeQuest.id : null;
+    const ctx = {
+      returnPoiId: s.currentPoiId || "poi_shaolin",
+      returnL2Id: s.activeL2Id || null,
+      returnPinnedQuestId: pinned
+    };
+    gs().set({ samsaraReturnContext: ctx });
+    return ctx;
+  }
+
+  function claimSmallWorldNode(missionId, choiceIdx) {
+    const s = gs().get();
+    const mission = SAMSARA_MISSIONS.find(m => m.id === missionId);
+    if (!mission) return fail("未找到对应小世界敕令");
+    const choices = Array.isArray(mission.step1Choices) ? mission.step1Choices : [];
+    const idx = Number(choiceIdx);
+    const ch = choices[idx];
+    if (!ch) return fail("无效探查选项");
+    const claimedMap = (s.samsaraClaimedNodes && typeof s.samsaraClaimedNodes === "object") ? s.samsaraClaimedNodes : {};
+    const missionClaimed = (claimedMap[mission.id] && typeof claimedMap[mission.id] === "object") ? claimedMap[mission.id] : {};
+    if (missionClaimed[idx]) {
+      return { ok: true, alreadyClaimed: true, bonusSilver: 0, bonusQi: Number(ch.bonusQi) || 0, choice: ch };
+    }
+    const bonusSilver = Number(ch.bonusSilver) || 0;
+    const nextClaimed = {
+      ...claimedMap,
+      [mission.id]: {
+        ...missionClaimed,
+        [idx]: { at: Date.now(), day: Number(s.day) || 1, silver: bonusSilver }
+      }
+    };
+    gs().set({ samsaraClaimedNodes: nextClaimed });
+    if (bonusSilver > 0) gs().addSilver(bonusSilver, "小世界搜获");
+    if (window.GameCalendar && typeof window.GameCalendar.advance === "function") {
+      gs().set({ calendar: window.GameCalendar.advance(gs().get().calendar, 1) });
+    } else if (typeof gs().spendShichen === "function") {
+      gs().spendShichen(1);
+    }
+    return { ok: true, alreadyClaimed: false, bonusSilver, bonusQi: Number(ch.bonusQi) || 0, choice: ch };
+  }
+
   function accept(id) {
     const s = gs().get();
     const mission = [...SAMSARA_MISSIONS, ...getRealWorldQuests()].find(q => q.id === id);
     if (!mission) return fail("未找到此敕令");
+    if (mission.isSmallWorld) recordSmallWorldReturn();
     const status = mission.isSmallWorld ? "small_world" : (s.currentPoiId === mission.poiId ? "arrived" : "accepted");
     const acc = Array.from(new Set([...(Array.isArray(s.acceptedQuests) ? s.acceptedQuests : []), id]));
     gs().set({
@@ -885,7 +930,9 @@
       : prevStage;
     patch.storyStage = nextStage;
     gs().set(patch);
-    if (window.EngineCore && window.EngineCore.plugins) window.EngineCore.plugins.runHook("onQuestEvent", { type: "completed", questId: quest.id, quest: quest, isSmallWorld: false });
+    if (!alreadyDone && window.EngineCore && window.EngineCore.plugins) {
+      window.EngineCore.plugins.runHook("onQuestEvent", { type: "completed", questId: quest.id, quest: quest, nextQuest: nextQuest, isSmallWorld: false });
+    }
     if (nextQuest) gs().emit("quest", nextQuest);
 
     const hud = window.GameHUD;
@@ -930,7 +977,6 @@
         }
       ]
     });
-    if (window.EngineCore && window.EngineCore.plugins) window.EngineCore.plugins.runHook("onQuestEvent", { type: "completed", questId: quest.id, quest: quest, nextQuest: nextQuest });
     return { ok: true, quest, nextQuest };
   }
 
@@ -939,7 +985,9 @@
     if (!mission || !mission.isSmallWorld) return window.GameHUD.toast("未找到对应小世界敕令");
     const hud = window.GameHUD;
     const esc = hud.escapeHtml;
+    recordSmallWorldReturn();
     if (gs().get().activeQuest?.id !== mission.id) accept(mission.id);
+    const claimedForMission = (gs().get().samsaraClaimedNodes && gs().get().samsaraClaimedNodes[mission.id]) || {};
 
     hud.openEventModal({
       badge: "诸天小世界 · 步一 破界探查",
@@ -961,14 +1009,20 @@
           extra.push({ label: "探查此界商迹（无行商 · 死域考据）", icon: "scroll", tag: "无商", onClick() { window.GameTrade.openSmallWorldMerchantModal(mission.id, () => openSmallWorld(mission.id)); } });
         }
         return extra;
-      })().concat((mission.step1Choices || []).map(ch => ({
-        label: ch.label,
-        icon: "samsara",
-        onClick() {
-          if (ch.bonusSilver) gs().addSilver(ch.bonusSilver, "小世界搜获");
-          openSmallWorldBossStep(mission, ch);
-        }
-      }))).concat([{ label: "暂退回真实界", icon: "map" }])
+      })().concat((mission.step1Choices || []).map((ch, idx) => {
+        const claimed = !!claimedForMission[idx];
+        return {
+          label: claimed ? (ch.label + "（已搜刮）") : ch.label,
+          icon: "samsara",
+          onClick() {
+            const res = claimSmallWorldNode(mission.id, idx);
+            if (res && res.alreadyClaimed && ch.bonusSilver) {
+              hud.toast("此处已搜刮完毕，不再重复获银");
+            }
+            openSmallWorldBossStep(mission, ch);
+          }
+        };
+      })).concat([{ label: "暂退回真实界", icon: "map" }])
     });
   }
 
@@ -1034,31 +1088,51 @@
       nextFlags["mission:m_shaolin_04:done"] = true;
       autoNextQuest = getRealWorldQuests().find(q => q.id === "m_shaolin_05") || null;
     }
+    const retCtx = (s.samsaraReturnContext && typeof s.samsaraReturnContext === "object") ? s.samsaraReturnContext : {};
+    const targetPoi = retCtx.returnPoiId || s.currentPoiId || "poi_shaolin";
+    const targetL2 = (retCtx.returnL2Id && retCtx.returnL2Id === targetPoi) ? retCtx.returnL2Id : null;
+    let restoredQuest = autoNextQuest;
+    if (!restoredQuest && retCtx.returnPinnedQuestId && !Object.hasOwn(nextHist, retCtx.returnPinnedQuestId)) {
+      restoredQuest = getRealWorldQuests().find(q => q.id === retCtx.returnPinnedQuestId) || null;
+    }
+    const nextClaimed = { ...(s.samsaraClaimedNodes || {}) };
+    delete nextClaimed[mission.id];
+    const targetPoiObj = (window.WORLD_DATA && Array.isArray(window.WORLD_DATA.pois))
+      ? window.WORLD_DATA.pois.find(p => p.id === targetPoi)
+      : null;
+    const targetPoiName = targetPoiObj ? targetPoiObj.name : (targetPoi === "poi_shaolin" ? "少林" : "真实界");
     gs().set({
-      activeQuest: autoNextQuest,
-      missionProgress: autoNextQuest ? { id: autoNextQuest.id, status: "arrived" } : null,
-      currentPoiId: "poi_shaolin",
+      activeQuest: restoredQuest,
+      missionProgress: restoredQuest ? { id: restoredQuest.id, status: targetPoi === restoredQuest.poiId ? "arrived" : "accepted" } : null,
+      currentPoiId: targetPoi,
+      activeL2Id: targetL2,
+      samsaraReturnContext: null,
+      samsaraClaimedNodes: nextClaimed,
       storyFlags: nextFlags,
       missionHistory: nextHist,
       questStats: { completed: (s.questStats?.completed || 0) + 1, failed: s.questStats?.failed || 0 }
     });
-    if (autoNextQuest) gs().emit("quest", autoNextQuest);
+    if (restoredQuest) gs().emit("quest", restoredQuest);
     const totalMerit = merit + (combatLoot?.merit || 0);
     const totalSilver = silver + (combatLoot?.silver || 0);
-    window.GameHUD.openEventModal({
-      badge: "六道轮回 · 步三 返界结算",
-      title: mission.title + " · 敕令已了",
-      body: '<p>白光垂落，你已斩杀「' + window.GameHUD.escapeHtml(mission.bossName) + '」，回归真实界少林。</p>' +
-        '<p>结算收益：善功 +' + totalMerit + ' · 银两 +' + totalSilver + '</p>' +
-        (items.length ? '<p>战利品：' + rewardsHtml(items) + '</p>' : ''),
-      choices: [{
-        label: "回归真实界少林",
-        icon: "map",
-        onClick() {
-          window.GameRouter.go("map", { poiId: "poi_shaolin", enterL2: true });
-        }
-      }]
-    });
+    const hud = window.GameHUD;
+    if (hud && hud.openEventModal) {
+      const esc = hud.escapeHtml;
+      hud.openEventModal({
+        badge: "六道轮回 · 步三 返界结算",
+        title: mission.title + " · 敕令已了",
+        body: '<p>白光垂落，你已斩杀「' + esc(mission.bossName) + '」，回归真实界「' + esc(targetPoiName) + '」。</p>' +
+          '<p>结算收益：善功 +' + totalMerit + ' · 银两 +' + totalSilver + '</p>' +
+          (items.length ? '<p>战利品：' + rewardsHtml(items) + '</p>' : ''),
+        choices: [{
+          label: "回归「" + targetPoiName + "」",
+          icon: "map",
+          onClick() {
+            window.GameRouter.go("map", { poiId: targetPoi, enterL2: !!targetL2 });
+          }
+        }]
+      });
+    }
   }
 
   function openCard() {
@@ -1097,6 +1171,8 @@
   }
 
   window.GameMissions = {
+    claimSmallWorldNode,
+    recordSmallWorldReturn,
     list,
     listAllQuests,
     getRealWorldQuests,

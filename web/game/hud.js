@@ -433,6 +433,8 @@
           toast("破境成功 · 踏入" + payload.to);
         }
       });
+      window.GameState.on("toast", (msg) => { if (msg) toast(String(msg)); });
+      window.GameState.on("audio", (sfx) => { if (sfx && window.GameAudio && window.GameAudio.play) window.GameAudio.play(sfx); });
     }
     initDevDrawer();
     render();

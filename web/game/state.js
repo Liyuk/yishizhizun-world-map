@@ -127,6 +127,8 @@
     missionProgress: null,
     missionHistory: {},
     drawnMissionId: null,
+    samsaraClaimedNodes: {},
+    samsaraReturnContext: null,
     storyFlags: {},
     sectContrib: 0,
     sectId: "fac_shaolin",
@@ -561,6 +563,8 @@
     if (!state.npcRoam || typeof state.npcRoam !== "object" || Array.isArray(state.npcRoam)) state.npcRoam = {};
     delete state.bagTier;
     if (!state.tradeCargo || typeof state.tradeCargo !== "object" || Array.isArray(state.tradeCargo)) state.tradeCargo = {};
+    if (!state.samsaraClaimedNodes || typeof state.samsaraClaimedNodes !== "object" || Array.isArray(state.samsaraClaimedNodes)) state.samsaraClaimedNodes = {};
+    if (state.samsaraReturnContext && typeof state.samsaraReturnContext !== "object") state.samsaraReturnContext = null;
     if (!state.tradeMarket || typeof state.tradeMarket !== "object") state.tradeMarket = { lastDecayDay: 1, saturation: {}, stockUsed: {}, swVisit: {} };
     if (!state.questStats || typeof state.questStats !== "object") {
       state.questStats = { completed: 0, failed: 0 };
@@ -1172,7 +1176,7 @@
     set(patch);
     if (Number(effect.healOuter) > 0 || Number(effect.healInner) > 0 ||
         Number(effect.healPart) > 0 || breath > 0 || effect.detox) {
-      window.GameAudio?.play("heal");
+      emit("audio", "heal");
     }
   }
 
@@ -1220,7 +1224,7 @@
     if (techName && (!memberId || memberId === state.protagonistId) && window.GameTaiko && window.GameTaiko.checkExternalManualLimit) {
       var capRes = window.GameTaiko.checkExternalManualLimit(techName, state);
       if (capRes && !capRes.allowed) {
-        if (window.GameHUD && window.GameHUD.toast) window.GameHUD.toast(capRes.reason);
+        emit("toast", capRes.reason);
         return false;
       }
     }

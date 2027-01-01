@@ -148,13 +148,21 @@
   function waitForEngineCore(timeoutMs = 3000) {
     if (window.EngineCore) return Promise.resolve(window.EngineCore);
     return new Promise((resolve) => {
-      const start = Date.now();
-      const timer = setInterval(() => {
-        if (window.EngineCore || Date.now() - start >= timeoutMs) {
-          clearInterval(timer);
-          resolve(window.EngineCore || null);
+      let settled = false;
+      const done = (core, timedOut) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        window.removeEventListener("engine-core-ready", onReady);
+        if (timedOut && !core) {
+          console.warn("[GameMain] EngineCore 未在 " + timeoutMs + "ms 内就绪，降级进入壳层初始化");
         }
-      }, 10);
+        resolve(core || null);
+      };
+      const onReady = () => done(window.EngineCore, false);
+      window.addEventListener("engine-core-ready", onReady, { once: true });
+      const timer = setTimeout(() => done(window.EngineCore || null, true), timeoutMs);
+      if (window.EngineCore) done(window.EngineCore, false);
     });
   }
   function boot() {
