@@ -1,0 +1,135 @@
+/* 明怪切磋系统（T-40）：青烟墨玉哑光地图锚点 */
+.vf-marker-wrap {
+  background: transparent;
+  border: 0;
+}
+
+.vf-pin {
+  position: relative;
+  transform: translate(-50%, -100%);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.14s ease;
+}
+
+.vf-pin:hover {
+  transform: translate(-50%, -104%);
+}
+
+.vf-pin-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: rgba(16, 20, 24, 0.94);
+  border: 1px solid rgba(212, 175, 103, 0.62);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.52);
+  color: #f3e8d2;
+  white-space: nowrap;
+  font-size: 12px;
+  line-height: 1.25;
+}
+
+.vf-pin.is-l1 .vf-pin-badge {
+  border-color: rgba(182, 74, 58, 0.72);
+  background: rgba(24, 17, 16, 0.94);
+}
+
+.vf-pin.is-defeated .vf-pin-badge {
+  opacity: 0.66;
+  border-color: rgba(140, 196, 176, 0.42);
+  background: rgba(18, 24, 22, 0.88);
+}
+
+.vf-pin-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 5px;
+  border-radius: 2px;
+  font-family: var(--font-serif, "Songti SC", serif);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  background: rgba(94, 163, 140, 0.22);
+  color: #a9dbc9;
+  border: 1px solid rgba(94, 163, 140, 0.48);
+}
+
+.vf-pin.is-l1 .vf-pin-seal {
+  background: rgba(164, 52, 38, 0.26);
+  color: #f0b5a8;
+  border-color: rgba(182, 74, 58, 0.55);
+}
+
+.vf-pin.is-defeated .vf-pin-seal {
+  background: rgba(110, 122, 118, 0.22);
+  color: #b7c4bf;
+  border-color: rgba(140, 160, 152, 0.35);
+}
+
+.vf-pin-name {
+  font-family: var(--font-serif, "Songti SC", serif);
+  font-weight: 700;
+  color: #f4ebd8;
+}
+
+.vf-pin-realm {
+  font-size: 10px;
+  padding: 0 4px;
+  border-radius: 2px;
+  background: rgba(212, 175, 103, 0.16);
+  color: #e4c481;
+  border: 1px solid rgba(212, 175, 103, 0.35);
+}
+
+.vf-pin-stem {
+  width: 2px;
+  height: 7px;
+  background: rgba(212, 175, 103, 0.65);
+}
+
+.vf-pin.is-l1 .vf-pin-stem {
+  background: rgba(182, 74, 58, 0.72);
+}
+
+.vf-pin.is-defeated .vf-pin-stem {
+  background: rgba(140, 196, 176, 0.45);
+}
+
+.vf-modal-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 10px;
+}
+
+.vf-meta-tag {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 3px;
+  background: rgba(212, 175, 103, 0.14);
+  border: 1px solid rgba(212, 175, 103, 0.38);
+  color: #e5c683;
+}
+
+.vf-meta-tag.is-safe {
+  background: rgba(94, 163, 140, 0.14);
+  border-color: rgba(94, 163, 140, 0.42);
+  color: #9fd4c1;
+}
+
+.vf-quote {
+  margin: 8px 0;
+  padding: 8px 12px;
+  border-left: 2px solid rgba(212, 175, 103, 0.55);
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(237, 227, 207, 0.88);
+  font-size: 13px;
+  line-height: 1.55;
+}

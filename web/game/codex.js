@@ -7,6 +7,7 @@
     arsenal: "神兵典籍",
     factions: "势力门派",
     quests: "任务志",
+    achievements: "成就录",
     guide: "玩法说明"
   };
   const realms = {
@@ -1353,6 +1354,7 @@
     if (tab === "arsenal") showArsenal(s);
     if (tab === "factions") showFactions(s);
     if (tab === "quests") showQuests(s);
+    if (tab === "achievements" && window.GameAchievements) window.GameAchievements.renderPanel(content);
     if (tab === "guide") showGuide();
     if (focusAttr) content.querySelector(`[${focusAttr}="${CSS.escape(focusValue)}"]`)?.focus({ preventScroll: true });
   }

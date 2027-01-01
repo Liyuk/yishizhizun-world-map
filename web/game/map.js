@@ -23,6 +23,7 @@
   let routeLayer = null;
   let poiLayer = null;
   let l2Layer = null;
+  let foeLayer = null;
   let inited = false;
   let viewMode = "real";
   let selectedPoiId = null;
@@ -297,6 +298,7 @@
     routeLayer = L.layerGroup().addTo(map);
     poiLayer = L.layerGroup().addTo(map);
     l2Layer = L.layerGroup().addTo(map);
+    foeLayer = L.layerGroup().addTo(map);
     map.fitBounds(fullBounds(), { padding: [18, 18], animate: false });
     fittedReal = true;
     drawRealWorld();
@@ -307,6 +309,7 @@
     if (routeLayer) routeLayer.clearLayers();
     if (poiLayer) poiLayer.clearLayers();
     if (l2Layer) l2Layer.clearLayers();
+    if (foeLayer) foeLayer.clearLayers();
   }
 
   /* =========================================================
@@ -563,6 +566,9 @@
       });
     });
 
+    if (window.GameVisibleFoes && foeLayer) {
+      window.GameVisibleFoes.renderLayer(map, foeLayer, { viewMode: "real", pxToLL, selectPoi });
+    }
     renderChrome();
   }
 
@@ -578,6 +584,9 @@
     const { pxToLL } = proj();
     L.imageOverlay(im.image, bounds, { zIndex: 1 }).addTo(overlayLayer);
     drawInteriorPins(poi, im);
+    if (window.GameVisibleFoes && foeLayer) {
+      window.GameVisibleFoes.renderLayer(map, foeLayer, { viewMode: "L2", poiId, pxToLL, subW: SUB_W, subH: SUB_H, selectPoi });
+    }
     const fitZoom = map.getBoundsZoom(bounds, false, [28, 28]);
     // Give densely placed hall badges enough room on narrow screens.
     const minBadgeZoom = Math.log2(640 / (SUB_W * proj().SCALE_FACTOR));
@@ -840,6 +849,10 @@
     }
     const elapsed = gameState.advanceTime(actualShichen, "travel", { currentPoiId: poi.id });
     window.GameMissions.arrive(poi.id);
+    if (window.GameAchievements && window.GameAchievements.recordTravel) {
+      const curWx = window.GameWeather && window.GameWeather.getCurrent ? window.GameWeather.getCurrent() : null;
+      window.GameAchievements.recordTravel(poi.id, curWx && curWx.id);
+    }
     toast("抵达「" + poi.name + "」 · " + window.GameCalendar.formatDuration(actualShichen));
     flyToPoi(poi.id, true);
     const encounter = () => {
