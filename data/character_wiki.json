@@ -4705,7 +4705,7 @@
           "target_id": "char_030",
           "target_name": "道德天尊",
           "type": "同门/兄弟",
-          "weight": 257,
+          "weight": 255,
           "curated": true
         },
         {
@@ -5619,7 +5619,7 @@
           "target_id": "char_030",
           "target_name": "道德天尊",
           "type": "同章交集",
-          "weight": 168,
+          "weight": 166,
           "curated": false
         },
         {
@@ -7581,8 +7581,8 @@
           "companions": [
             "冲和",
             "菩提古佛",
-            "孟奇",
-            "空闻"
+            "守静道人",
+            "孟奇"
           ]
         },
         {
@@ -7773,8 +7773,8 @@
           "companions": [
             "弥勒",
             "元始天尊",
-            "观音",
-            "孟奇"
+            "守静道人",
+            "观音"
           ]
         },
         {
@@ -12314,7 +12314,7 @@
           "target_id": "char_030",
           "target_name": "道德天尊",
           "type": "同章交集",
-          "weight": 140,
+          "weight": 138,
           "curated": false
         },
         {
@@ -18163,7 +18163,7 @@
           "target_id": "char_028",
           "target_name": "元始天尊",
           "type": "同门/兄弟",
-          "weight": 257,
+          "weight": 255,
           "curated": true
         },
         {
@@ -18177,14 +18177,14 @@
           "target_id": "char_001",
           "target_name": "孟奇",
           "type": "指点",
-          "weight": 392,
+          "weight": 390,
           "curated": true
         },
         {
           "target_id": "char_020",
           "target_name": "魔佛",
           "type": "同章交集",
-          "weight": 168,
+          "weight": 166,
           "curated": false
         },
         {
@@ -18205,7 +18205,7 @@
           "target_id": "char_071",
           "target_name": "天帝",
           "type": "同章交集",
-          "weight": 140,
+          "weight": 138,
           "curated": false
         },
         {
@@ -25307,8 +25307,8 @@
           "companions": [
             "孟奇",
             "韩广",
-            "白虎妖王",
-            "陆大先生"
+            "守静道人",
+            "白虎妖王"
           ]
         },
         {
@@ -25319,8 +25319,8 @@
           "companions": [
             "韩广",
             "菩提古佛",
-            "孟奇",
-            "空闻"
+            "守静道人",
+            "孟奇"
           ]
         },
         {
@@ -32092,9 +32092,9 @@
             "元始天尊",
             "大青根",
             "苏无名",
-            "道德天尊"
+            "江芷微"
           ],
-          "narrative": "在「第六卷 · 玉虚传说彼岸」（大周一统）阶段，共登场 3 章（提及 25 次），主要现身于昆仑·玉虚宫、四秀山·浣花剑派，同章交集较多的人物为孟奇、元始天尊、大青根、苏无名、道德天尊。关键节点章节包括《第三章 凭吊》、《第十一章 但愿人长久》、《第一百五十二章 不靠谱的师父》。"
+          "narrative": "在「第六卷 · 玉虚传说彼岸」（大周一统）阶段，共登场 3 章（提及 25 次），主要现身于昆仑·玉虚宫、四秀山·浣花剑派，同章交集较多的人物为孟奇、元始天尊、大青根、苏无名、江芷微。关键节点章节包括《第三章 凭吊》、《第十一章 但愿人长久》、《第一百五十二章 不靠谱的师父》。"
         },
         {
           "volume": 7,
@@ -48460,21 +48460,21 @@
           "target_id": "char_003",
           "target_name": "江芷微",
           "type": "同章交集",
-          "weight": 35,
+          "weight": 34,
           "curated": false
         },
         {
           "target_id": "char_047",
           "target_name": "王思远",
           "type": "同章交集",
-          "weight": 27,
+          "weight": 26,
           "curated": false
         },
         {
           "target_id": "char_005",
           "target_name": "阮玉书",
           "type": "同章交集",
-          "weight": 25,
+          "weight": 24,
           "curated": false
         },
         {
@@ -48502,7 +48502,7 @@
           "target_id": "char_004",
           "target_name": "齐正言",
           "type": "同章交集",
-          "weight": 17,
+          "weight": 16,
           "curated": false
         },
         {
@@ -48530,12 +48530,12 @@
           "target_id": "char_222",
           "target_name": "流苏",
           "type": "同章交集",
-          "weight": 13,
+          "weight": 12,
           "curated": false
         },
         {
-          "target_id": "char_046",
-          "target_name": "王载",
+          "target_id": "char_073",
+          "target_name": "妖圣",
           "type": "同章交集",
           "weight": 12,
           "curated": false
@@ -61397,7 +61397,7 @@
             "韩广",
             "冲和",
             "菩提古佛",
-            "孟奇"
+            "守静道人"
           ]
         },
         {
@@ -61509,7 +61509,7 @@
           "target_id": "char_001",
           "target_name": "孟奇",
           "type": "同章交集",
-          "weight": 69,
+          "weight": 68,
           "curated": false
         },
         {
@@ -61527,13 +61527,6 @@
           "curated": false
         },
         {
-          "target_id": "char_062",
-          "target_name": "韩广",
-          "type": "同章交集",
-          "weight": 27,
-          "curated": false
-        },
-        {
           "target_id": "char_003",
           "target_name": "江芷微",
           "type": "同章交集",
@@ -61541,15 +61534,22 @@
           "curated": false
         },
         {
-          "target_id": "char_106",
-          "target_name": "如来",
+          "target_id": "char_062",
+          "target_name": "韩广",
           "type": "同章交集",
-          "weight": 24,
+          "weight": 26,
           "curated": false
         },
         {
           "target_id": "char_022",
           "target_name": "阿弥陀佛",
+          "type": "同章交集",
+          "weight": 23,
+          "curated": false
+        },
+        {
+          "target_id": "char_106",
+          "target_name": "如来",
           "type": "同章交集",
           "weight": 23,
           "curated": false
@@ -61583,15 +61583,15 @@
           "curated": false
         },
         {
-          "target_id": "char_021",
-          "target_name": "菩提古佛",
+          "target_id": "char_047",
+          "target_name": "王思远",
           "type": "同章交集",
-          "weight": 13,
+          "weight": 12,
           "curated": false
         },
         {
-          "target_id": "char_047",
-          "target_name": "王思远",
+          "target_id": "char_021",
+          "target_name": "菩提古佛",
           "type": "同章交集",
           "weight": 12,
           "curated": false
@@ -61933,7 +61933,7 @@
             "冲和",
             "孟奇",
             "韩广",
-            "白虎妖王"
+            "守静道人"
           ]
         },
         {
@@ -62137,7 +62137,7 @@
             "韩广",
             "弥勒",
             "元始天尊",
-            "孟奇"
+            "守静道人"
           ]
         },
         {
@@ -64749,7 +64749,7 @@
           "target_id": "char_152",
           "target_name": "清余",
           "type": "同章交集",
-          "weight": 13,
+          "weight": 12,
           "curated": false
         },
         {
@@ -70847,13 +70847,6 @@
           "curated": false
         },
         {
-          "target_id": "char_478",
-          "target_name": "袁离火",
-          "type": "同章交集",
-          "weight": 14,
-          "curated": false
-        },
-        {
           "target_id": "char_106",
           "target_name": "如来",
           "type": "同章交集",
@@ -70870,6 +70863,13 @@
         {
           "target_id": "char_470",
           "target_name": "白虎妖王",
+          "type": "同章交集",
+          "weight": 14,
+          "curated": false
+        },
+        {
+          "target_id": "char_065",
+          "target_name": "血衣教主",
           "type": "同章交集",
           "weight": 14,
           "curated": false
@@ -82220,7 +82220,7 @@
             "韩广",
             "弥勒",
             "元始天尊",
-            "观音"
+            "守静道人"
           ]
         },
         {
@@ -87576,6 +87576,503 @@
           "target_name": "如来",
           "type": "同章交集",
           "weight": 5,
+          "curated": false
+        }
+      ]
+    },
+    {
+      "id": "char_395",
+      "name": "守静道人",
+      "aliases": [
+        "守静"
+      ],
+      "camp": "世家江湖",
+      "world_type": "主世界",
+      "world_name": "真实界",
+      "world_camp": "世家江湖",
+      "secret_org": "",
+      "faction": "真实界",
+      "realm": "江湖人物",
+      "tier": "supporting",
+      "portrait": "../assets/v6_bespoke/portraits/char_395.webp",
+      "portrait_stages": [],
+      "bio": "道人，卷1至卷6间有出场（原著出现：卷1,卷4,卷6，7次/7章）",
+      "signatures": [],
+      "techniques_by_realm": {},
+      "career_summary": "【身份与境界】隶属世家江湖（真实界），境界/榜单定位：江湖人物。江湖称「守静」。【登场跨度】全书共登场 21 章、累计提及 57 次；初见于 第1卷 · 第十九章 勇气，末见于 第8卷 · 第十三章 若我得证菩提。【足迹与交集】主要活动于玉皇山·玄天宗、水月庵、兰柯寺（显化秘径）、华洲北·洗剑阁等处，核心关联人物包括孟奇、韩广、陆大先生、冲和。【关键节点】代表性登场章节：第1卷《第十九章 勇气》；第4卷《第四十二章 合纵连横》；第4卷《第六十四章 白热化》。",
+      "career_stages": [
+        {
+          "volume": 1,
+          "vol_title": "第一卷 · 少林初出",
+          "era": "晋周并立",
+          "chap_count": 1,
+          "mentions": 4,
+          "locations": [
+            {
+              "poi_id": "poi_yuhuang",
+              "poi_name": "玉皇山·玄天宗"
+            }
+          ],
+          "companions": [
+            "空闻",
+            "六道轮回之主",
+            "江芷微",
+            "张远山",
+            "清景"
+          ],
+          "narrative": "在「第一卷 · 少林初出」（晋周并立）阶段，共登场 1 章（提及 4 次），主要现身于玉皇山·玄天宗，同章交集较多的人物为空闻、六道轮回之主、江芷微、张远山、清景。关键节点章节包括《第十九章 勇气》。"
+        },
+        {
+          "volume": 4,
+          "vol_title": "第四卷 · 西域东海风云",
+          "era": "正邪大战",
+          "chap_count": 13,
+          "mentions": 31,
+          "locations": [
+            {
+              "poi_id": "poi_shuiyue",
+              "poi_name": "水月庵"
+            },
+            {
+              "poi_id": "poi_yuhai",
+              "poi_name": "鱼海（小江东）"
+            },
+            {
+              "poi_id": "poi_cangjian",
+              "poi_name": "藏剑楼"
+            },
+            {
+              "poi_id": "poi_chunyang",
+              "poi_name": "纯阳宗"
+            }
+          ],
+          "companions": [
+            "孟奇",
+            "冲和",
+            "陆大先生",
+            "如来",
+            "六道轮回之主"
+          ],
+          "narrative": "在「第四卷 · 西域东海风云」（正邪大战）阶段，共登场 13 章（提及 31 次），主要现身于水月庵、鱼海（小江东）、藏剑楼、纯阳宗，同章交集较多的人物为孟奇、冲和、陆大先生、如来、六道轮回之主。关键节点章节包括《第六十四章 白热化》、《第六十五章 枭雄之姿》、《第四十二章 合纵连横》。"
+        },
+        {
+          "volume": 5,
+          "vol_title": "第五卷 · 人皇北周天下",
+          "era": "大周一统",
+          "chap_count": 2,
+          "mentions": 4,
+          "locations": [
+            {
+              "poi_id": "poi_sixiushan",
+              "poi_name": "四秀山·浣花剑派"
+            },
+            {
+              "poi_id": "poi_h_yaochi",
+              "poi_name": "九重天·瑶池"
+            }
+          ],
+          "companions": [
+            "江芷微",
+            "阮玉书",
+            "王思远",
+            "高览",
+            "魔皇"
+          ],
+          "narrative": "在「第五卷 · 人皇北周天下」（大周一统）阶段，共登场 2 章（提及 4 次），主要现身于四秀山·浣花剑派、九重天·瑶池，同章交集较多的人物为江芷微、阮玉书、王思远、高览、魔皇。关键节点章节包括《第一章 一盏残灯，倾塌的山门》、《第十二章 再起波澜》。"
+        },
+        {
+          "volume": 6,
+          "vol_title": "第六卷 · 玉虚传说彼岸",
+          "era": "大周一统",
+          "chap_count": 4,
+          "mentions": 12,
+          "locations": [
+            {
+              "poi_id": "poi_h_yaochi",
+              "poi_name": "九重天·瑶池"
+            },
+            {
+              "poi_id": "poi_xijiange",
+              "poi_name": "华洲北·洗剑阁"
+            },
+            {
+              "poi_id": "poi_shaolin",
+              "poi_name": "莲台山·少林寺"
+            }
+          ],
+          "companions": [
+            "孟奇",
+            "苏无名",
+            "韩广",
+            "天帝",
+            "陆大先生"
+          ],
+          "narrative": "在「第六卷 · 玉虚传说彼岸」（大周一统）阶段，共登场 4 章（提及 12 次），主要现身于九重天·瑶池、华洲北·洗剑阁、莲台山·少林寺，同章交集较多的人物为孟奇、苏无名、韩广、天帝、陆大先生。关键节点章节包括《第二十八章 四十年来如一梦》、《第三十二章 似曾相识又不同》、《第三十八章 狡兔三窟之一》。"
+        },
+        {
+          "volume": 8,
+          "vol_title": "第八卷 · 玉虚新纪元始",
+          "era": "玉虚新纪",
+          "chap_count": 1,
+          "mentions": 6,
+          "locations": [
+            {
+              "poi_id": "poi_yuhuang",
+              "poi_name": "玉皇山·玄天宗"
+            }
+          ],
+          "companions": [
+            "韩广",
+            "弥勒",
+            "元始天尊",
+            "观音",
+            "孟奇"
+          ],
+          "narrative": "在「第八卷 · 玉虚新纪元始」（玉虚新纪）阶段，共登场 1 章（提及 6 次），主要现身于玉皇山·玄天宗，同章交集较多的人物为韩广、弥勒、元始天尊、观音、孟奇。关键节点章节包括《第十三章 若我得证菩提》。"
+        }
+      ],
+      "mentions": 57,
+      "chapter_count": 21,
+      "volumes": [
+        1,
+        4,
+        5,
+        6,
+        8
+      ],
+      "first_chapter": "第1卷 · 第十九章 勇气",
+      "last_chapter": "第8卷 · 第十三章 若我得证菩提",
+      "locations": [
+        {
+          "poi_id": "poi_yuhuang",
+          "poi_name": "玉皇山·玄天宗",
+          "hits": 21,
+          "first_vol": 1
+        },
+        {
+          "poi_id": "poi_shuiyue",
+          "poi_name": "水月庵",
+          "hits": 9,
+          "first_vol": 4
+        },
+        {
+          "poi_id": "poi_lankesi",
+          "poi_name": "兰柯寺（显化秘径）",
+          "hits": 9,
+          "first_vol": 4
+        },
+        {
+          "poi_id": "poi_xijiange",
+          "poi_name": "华洲北·洗剑阁",
+          "hits": 8,
+          "first_vol": 1
+        },
+        {
+          "poi_id": "poi_yuhai",
+          "poi_name": "鱼海（小江东）",
+          "hits": 8,
+          "first_vol": 4
+        },
+        {
+          "poi_id": "poi_h_yaochi",
+          "poi_name": "九重天·瑶池",
+          "hits": 8,
+          "first_vol": 4
+        },
+        {
+          "poi_id": "poi_tanhan",
+          "poi_name": "贪汗（天海源秘境）",
+          "hits": 5,
+          "first_vol": 4
+        },
+        {
+          "poi_id": "poi_chunyang",
+          "poi_name": "纯阳宗",
+          "hits": 5,
+          "first_vol": 4
+        },
+        {
+          "poi_id": "poi_shendu",
+          "poi_name": "神都（大晋皇城）",
+          "hits": 5,
+          "first_vol": 4
+        },
+        {
+          "poi_id": "poi_yuxugong",
+          "poi_name": "昆仑·玉虚宫",
+          "hits": 5,
+          "first_vol": 4
+        },
+        {
+          "poi_id": "poi_shaolin",
+          "poi_name": "莲台山·少林寺",
+          "hits": 4,
+          "first_vol": 1
+        },
+        {
+          "poi_id": "poi_huamei",
+          "poi_name": "画眉山庄",
+          "hits": 4,
+          "first_vol": 4
+        }
+      ],
+      "timeline": [
+        {
+          "volume": 1,
+          "chapter": "第十九章 勇气",
+          "poi_id": "poi_yuhuang",
+          "poi_name": "玉皇山·玄天宗",
+          "companions": [
+            "空闻",
+            "六道轮回之主",
+            "江芷微",
+            "张远山"
+          ]
+        },
+        {
+          "volume": 4,
+          "chapter": "第四十二章 合纵连横",
+          "poi_id": "poi_shuiyue",
+          "poi_name": "水月庵",
+          "companions": [
+            "灵宝天尊",
+            "孟奇",
+            "崔清流",
+            "冲和"
+          ]
+        },
+        {
+          "volume": 4,
+          "chapter": "第六十四章 白热化",
+          "poi_id": "poi_chunyang",
+          "poi_name": "纯阳宗",
+          "companions": [
+            "冲和",
+            "孟奇",
+            "韩广",
+            "白虎妖王"
+          ]
+        },
+        {
+          "volume": 4,
+          "chapter": "第六十五章 枭雄之姿",
+          "poi_id": "poi_shuiyue",
+          "poi_name": "水月庵",
+          "companions": [
+            "韩广",
+            "冲和",
+            "菩提古佛",
+            "孟奇"
+          ]
+        },
+        {
+          "volume": 4,
+          "chapter": "第六十六章 半途截胡",
+          "poi_id": "poi_yuhai",
+          "poi_name": "鱼海（小江东）",
+          "companions": [
+            "孟奇",
+            "赵谦",
+            "菩提古佛",
+            "云鹤真人"
+          ]
+        },
+        {
+          "volume": 5,
+          "chapter": "第一章 一盏残灯，倾塌的山门",
+          "poi_id": "poi_sixiushan",
+          "poi_name": "四秀山·浣花剑派",
+          "companions": [
+            "穆云乐",
+            "齐正言",
+            "陆大先生",
+            "江芷微"
+          ]
+        },
+        {
+          "volume": 5,
+          "chapter": "第十二章 再起波澜",
+          "poi_id": "poi_h_yaochi",
+          "poi_name": "九重天·瑶池",
+          "companions": [
+            "江芷微",
+            "王思远",
+            "孟奇",
+            "段瑞"
+          ]
+        },
+        {
+          "volume": 6,
+          "chapter": "第二十六章 光阴刀",
+          "poi_id": "poi_h_yaochi",
+          "poi_name": "九重天·瑶池",
+          "companions": [
+            "陆大先生",
+            "韩广",
+            "天帝",
+            "渡世法王"
+          ]
+        },
+        {
+          "volume": 6,
+          "chapter": "第二十八章 四十年来如一梦",
+          "poi_id": "poi_h_yaochi",
+          "poi_name": "九重天·瑶池",
+          "companions": [
+            "韩广",
+            "孟奇",
+            "陆大先生",
+            "苏无名"
+          ]
+        },
+        {
+          "volume": 6,
+          "chapter": "第三十二章 似曾相识又不同",
+          "poi_id": "poi_xijiange",
+          "poi_name": "华洲北·洗剑阁",
+          "companions": [
+            "江芷微",
+            "孟奇",
+            "苏无名",
+            "空闻"
+          ]
+        },
+        {
+          "volume": 6,
+          "chapter": "第三十八章 狡兔三窟之一",
+          "poi_id": "poi_shaolin",
+          "poi_name": "莲台山·少林寺",
+          "companions": [
+            "江芷微",
+            "孟奇",
+            "赵恒",
+            "符真真"
+          ]
+        },
+        {
+          "volume": 8,
+          "chapter": "第十三章 若我得证菩提",
+          "poi_id": "poi_yuhuang",
+          "poi_name": "玉皇山·玄天宗",
+          "companions": [
+            "韩广",
+            "弥勒",
+            "元始天尊",
+            "观音"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "target_id": "char_001",
+          "target_name": "孟奇",
+          "type": "同章交集",
+          "weight": 43,
+          "curated": false
+        },
+        {
+          "target_id": "char_062",
+          "target_name": "韩广",
+          "type": "同章交集",
+          "weight": 29,
+          "curated": false
+        },
+        {
+          "target_id": "char_033",
+          "target_name": "陆大先生",
+          "type": "同章交集",
+          "weight": 26,
+          "curated": false
+        },
+        {
+          "target_id": "char_031",
+          "target_name": "冲和",
+          "type": "同章交集",
+          "weight": 24,
+          "curated": false
+        },
+        {
+          "target_id": "char_011",
+          "target_name": "空闻",
+          "type": "同章交集",
+          "weight": 20,
+          "curated": false
+        },
+        {
+          "target_id": "char_071",
+          "target_name": "天帝",
+          "type": "同章交集",
+          "weight": 19,
+          "curated": false
+        },
+        {
+          "target_id": "char_042",
+          "target_name": "苏无名",
+          "type": "同章交集",
+          "weight": 18,
+          "curated": false
+        },
+        {
+          "target_id": "char_106",
+          "target_name": "如来",
+          "type": "同章交集",
+          "weight": 17,
+          "curated": false
+        },
+        {
+          "target_id": "char_021",
+          "target_name": "菩提古佛",
+          "type": "同章交集",
+          "weight": 15,
+          "curated": false
+        },
+        {
+          "target_id": "char_078",
+          "target_name": "六道轮回之主",
+          "type": "同章交集",
+          "weight": 14,
+          "curated": false
+        },
+        {
+          "target_id": "char_028",
+          "target_name": "元始天尊",
+          "type": "同章交集",
+          "weight": 13,
+          "curated": false
+        },
+        {
+          "target_id": "char_003",
+          "target_name": "江芷微",
+          "type": "同章交集",
+          "weight": 12,
+          "curated": false
+        },
+        {
+          "target_id": "char_184",
+          "target_name": "渡世法王",
+          "type": "同章交集",
+          "weight": 12,
+          "curated": false
+        },
+        {
+          "target_id": "char_108",
+          "target_name": "古尔多",
+          "type": "同章交集",
+          "weight": 12,
+          "curated": false
+        },
+        {
+          "target_id": "char_470",
+          "target_name": "白虎妖王",
+          "type": "同章交集",
+          "weight": 11,
+          "curated": false
+        },
+        {
+          "target_id": "char_054",
+          "target_name": "叶玉琦",
+          "type": "同章交集",
+          "weight": 9,
           "curated": false
         }
       ]
@@ -94887,6 +95384,370 @@
       ]
     },
     {
+      "id": "char_248",
+      "name": "朱吾",
+      "aliases": [
+        "白泽妖王",
+        "白泽妖王朱吾"
+      ],
+      "camp": "太古彼岸",
+      "world_type": "主世界",
+      "world_name": "真实界",
+      "world_camp": "太古彼岸",
+      "secret_org": "",
+      "faction": "妖族",
+      "realm": "人仙",
+      "tier": "supporting",
+      "portrait": "../assets/v6_bespoke/portraits/char_248.webp",
+      "portrait_stages": [],
+      "bio": "白泽妖王，昔年最强之妖，曾达人仙顶峰，后被少林祖师镇压。",
+      "signatures": [],
+      "techniques_by_realm": {},
+      "career_summary": "【身份与境界】隶属太古彼岸（妖族），境界/榜单定位：人仙。江湖称「白泽妖王 / 白泽妖王朱吾」。【登场跨度】全书共登场 10 章、累计提及 45 次；初见于 第4卷 · 第二百八十七章 双星，末见于 第6卷 · 第七十三章 一双脚。【足迹与交集】主要活动于华洲北·洗剑阁、藏剑楼、二十八界、莲台山·少林寺等处，核心关联人物包括苏无名、孟奇、白泽、苏妲己。【关键节点】代表性登场章节：第4卷《第二百八十七章 双星》；第4卷《第二百九十一章 大战尾声》；第4卷《第二百九十四章 天榜和地榜更新》。",
+      "career_stages": [
+        {
+          "volume": 4,
+          "vol_title": "第四卷 · 西域东海风云",
+          "era": "正邪大战",
+          "chap_count": 3,
+          "mentions": 19,
+          "locations": [
+            {
+              "poi_id": "poi_cangjian",
+              "poi_name": "藏剑楼"
+            },
+            {
+              "poi_id": "poi_shaolin",
+              "poi_name": "莲台山·少林寺"
+            }
+          ],
+          "companions": [
+            "韩广",
+            "苏无名",
+            "魔佛",
+            "高览",
+            "江芷微"
+          ],
+          "narrative": "在「第四卷 · 西域东海风云」（正邪大战）阶段，共登场 3 章（提及 19 次），主要现身于藏剑楼、莲台山·少林寺，同章交集较多的人物为韩广、苏无名、魔佛、高览、江芷微。关键节点章节包括《第二百九十一章 大战尾声》、《第二百八十七章 双星》、《第二百九十四章 天榜和地榜更新》。"
+        },
+        {
+          "volume": 6,
+          "vol_title": "第六卷 · 玉虚传说彼岸",
+          "era": "大周一统",
+          "chap_count": 7,
+          "mentions": 26,
+          "locations": [
+            {
+              "poi_id": "poi_mw_28realms",
+              "poi_name": "二十八界"
+            },
+            {
+              "poi_id": "poi_yuxugong",
+              "poi_name": "昆仑·玉虚宫"
+            },
+            {
+              "poi_id": "poi_shijuedao",
+              "poi_name": "十绝岛"
+            },
+            {
+              "poi_id": "poi_haiyan",
+              "poi_name": "东海海眼·妖皇殿"
+            }
+          ],
+          "companions": [
+            "孟奇",
+            "苏无名",
+            "陆大先生",
+            "苏妲己",
+            "霍离殇"
+          ],
+          "narrative": "在「第六卷 · 玉虚传说彼岸」（大周一统）阶段，共登场 7 章（提及 26 次），主要现身于二十八界、昆仑·玉虚宫、十绝岛、东海海眼·妖皇殿，同章交集较多的人物为孟奇、苏无名、陆大先生、苏妲己、霍离殇。关键节点章节包括《第六十八章 挫折》、《第六十九章 第一批失败者》、《第六十四章 殷商再临》。"
+        }
+      ],
+      "mentions": 45,
+      "chapter_count": 10,
+      "volumes": [
+        4,
+        6
+      ],
+      "first_chapter": "第4卷 · 第二百八十七章 双星",
+      "last_chapter": "第6卷 · 第七十三章 一双脚",
+      "locations": [
+        {
+          "poi_id": "poi_xijiange",
+          "poi_name": "华洲北·洗剑阁",
+          "hits": 5,
+          "first_vol": 4
+        },
+        {
+          "poi_id": "poi_cangjian",
+          "poi_name": "藏剑楼",
+          "hits": 5,
+          "first_vol": 4
+        },
+        {
+          "poi_id": "poi_mw_28realms",
+          "poi_name": "二十八界",
+          "hits": 5,
+          "first_vol": 6
+        },
+        {
+          "poi_id": "poi_shaolin",
+          "poi_name": "莲台山·少林寺",
+          "hits": 4,
+          "first_vol": 4
+        },
+        {
+          "poi_id": "poi_haiyan",
+          "poi_name": "东海海眼·妖皇殿",
+          "hits": 4,
+          "first_vol": 4
+        },
+        {
+          "poi_id": "poi_shendu",
+          "poi_name": "神都（大晋皇城）",
+          "hits": 3,
+          "first_vol": 4
+        },
+        {
+          "poi_id": "poi_yuxugong",
+          "poi_name": "昆仑·玉虚宫",
+          "hits": 3,
+          "first_vol": 6
+        },
+        {
+          "poi_id": "poi_lulong",
+          "poi_name": "卢龙（映月潭）",
+          "hits": 2,
+          "first_vol": 4
+        },
+        {
+          "poi_id": "poi_yuhuang",
+          "poi_name": "玉皇山·玄天宗",
+          "hits": 2,
+          "first_vol": 4
+        },
+        {
+          "poi_id": "poi_huamei",
+          "poi_name": "画眉山庄",
+          "hits": 2,
+          "first_vol": 4
+        },
+        {
+          "poi_id": "poi_langya",
+          "poi_name": "琅琊（余湖阮氏）",
+          "hits": 2,
+          "first_vol": 4
+        },
+        {
+          "poi_id": "poi_changle",
+          "poi_name": "长乐（封天台·飞雁湖）",
+          "hits": 1,
+          "first_vol": 4
+        }
+      ],
+      "timeline": [
+        {
+          "volume": 4,
+          "chapter": "第二百八十七章 双星",
+          "poi_id": "poi_shaolin",
+          "poi_name": "莲台山·少林寺",
+          "companions": [
+            "高览",
+            "韩广",
+            "江芷微",
+            "苏无名"
+          ]
+        },
+        {
+          "volume": 4,
+          "chapter": "第二百九十一章 大战尾声",
+          "poi_id": "poi_cangjian",
+          "poi_name": "藏剑楼",
+          "companions": [
+            "苏无名",
+            "白泽",
+            "菩提古佛",
+            "韩广"
+          ]
+        },
+        {
+          "volume": 4,
+          "chapter": "第二百九十四章 天榜和地榜更新",
+          "poi_id": "poi_cangjian",
+          "poi_name": "藏剑楼",
+          "companions": [
+            "孟奇",
+            "司马石",
+            "苏无名",
+            "陆大先生"
+          ]
+        },
+        {
+          "volume": 6,
+          "chapter": "第十一章 但愿人长久",
+          "poi_id": "poi_yuxugong",
+          "poi_name": "昆仑·玉虚宫",
+          "companions": [
+            "孟奇",
+            "云鹤真人",
+            "赵恒",
+            "苏无名"
+          ]
+        },
+        {
+          "volume": 6,
+          "chapter": "第六十四章 殷商再临",
+          "poi_id": "poi_shijuedao",
+          "poi_name": "十绝岛",
+          "companions": [
+            "苏妲己",
+            "孟奇",
+            "霍离殇",
+            "陆大先生"
+          ]
+        },
+        {
+          "volume": 6,
+          "chapter": "第六十八章 挫折",
+          "poi_id": "poi_mw_28realms",
+          "poi_name": "二十八界",
+          "companions": [
+            "苏妲己",
+            "李蒹葭",
+            "宋蒹葭",
+            "霍离殇"
+          ]
+        },
+        {
+          "volume": 6,
+          "chapter": "第六十九章 第一批失败者",
+          "poi_id": "poi_mw_28realms",
+          "poi_name": "二十八界",
+          "companions": [
+            "霍离殇",
+            "秦跃",
+            "苏妲己",
+            "妖圣"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "target_id": "char_042",
+          "target_name": "苏无名",
+          "type": "同章交集",
+          "weight": 18,
+          "curated": false
+        },
+        {
+          "target_id": "char_001",
+          "target_name": "孟奇",
+          "type": "同章交集",
+          "weight": 18,
+          "curated": false
+        },
+        {
+          "target_id": "char_238",
+          "target_name": "白泽",
+          "type": "同章交集",
+          "weight": 16,
+          "curated": false
+        },
+        {
+          "target_id": "char_137",
+          "target_name": "苏妲己",
+          "type": "同章交集",
+          "weight": 15,
+          "curated": false
+        },
+        {
+          "target_id": "char_476",
+          "target_name": "霍离殇",
+          "type": "同章交集",
+          "weight": 15,
+          "curated": false
+        },
+        {
+          "target_id": "char_073",
+          "target_name": "妖圣",
+          "type": "同章交集",
+          "weight": 12,
+          "curated": false
+        },
+        {
+          "target_id": "char_037",
+          "target_name": "云鹤真人",
+          "type": "同章交集",
+          "weight": 11,
+          "curated": false
+        },
+        {
+          "target_id": "char_033",
+          "target_name": "陆大先生",
+          "type": "同章交集",
+          "weight": 11,
+          "curated": false
+        },
+        {
+          "target_id": "char_021",
+          "target_name": "菩提古佛",
+          "type": "同章交集",
+          "weight": 10,
+          "curated": false
+        },
+        {
+          "target_id": "char_477",
+          "target_name": "徐悲",
+          "type": "同章交集",
+          "weight": 10,
+          "curated": false
+        },
+        {
+          "target_id": "char_041",
+          "target_name": "高览",
+          "type": "同章交集",
+          "weight": 8,
+          "curated": false
+        },
+        {
+          "target_id": "char_062",
+          "target_name": "韩广",
+          "type": "同章交集",
+          "weight": 8,
+          "curated": false
+        },
+        {
+          "target_id": "char_003",
+          "target_name": "江芷微",
+          "type": "同章交集",
+          "weight": 7,
+          "curated": false
+        },
+        {
+          "target_id": "char_020",
+          "target_name": "魔佛",
+          "type": "同章交集",
+          "weight": 7,
+          "curated": false
+        },
+        {
+          "target_id": "char_146",
+          "target_name": "妖皇",
+          "type": "同章交集",
+          "weight": 7,
+          "curated": false
+        },
+        {
+          "target_id": "char_560",
+          "target_name": "秦跃",
+          "type": "同章交集",
+          "weight": 7,
+          "curated": false
+        }
+      ]
+    },
+    {
       "id": "char_268",
       "name": "云飞扬",
       "aliases": [
@@ -97522,369 +98383,6 @@
       ]
     },
     {
-      "id": "char_248",
-      "name": "朱吾",
-      "aliases": [
-        "白泽妖王"
-      ],
-      "camp": "太古彼岸",
-      "world_type": "主世界",
-      "world_name": "真实界",
-      "world_camp": "太古彼岸",
-      "secret_org": "",
-      "faction": "妖族",
-      "realm": "人仙",
-      "tier": "supporting",
-      "portrait": "../assets/v6_bespoke/portraits/char_248.webp",
-      "portrait_stages": [],
-      "bio": "白泽妖王，昔年最强之妖，曾达人仙顶峰，后被少林祖师镇压。",
-      "signatures": [],
-      "techniques_by_realm": {},
-      "career_summary": "【身份与境界】隶属太古彼岸（妖族），境界/榜单定位：人仙。江湖称「白泽妖王」。【登场跨度】全书共登场 10 章、累计提及 41 次；初见于 第4卷 · 第二百八十七章 双星，末见于 第6卷 · 第七十三章 一双脚。【足迹与交集】主要活动于华洲北·洗剑阁、藏剑楼、二十八界、莲台山·少林寺等处，核心关联人物包括白泽、苏无名、孟奇、苏妲己。【关键节点】代表性登场章节：第4卷《第二百八十七章 双星》；第4卷《第二百九十一章 大战尾声》；第4卷《第二百九十四章 天榜和地榜更新》。",
-      "career_stages": [
-        {
-          "volume": 4,
-          "vol_title": "第四卷 · 西域东海风云",
-          "era": "正邪大战",
-          "chap_count": 3,
-          "mentions": 18,
-          "locations": [
-            {
-              "poi_id": "poi_cangjian",
-              "poi_name": "藏剑楼"
-            },
-            {
-              "poi_id": "poi_shaolin",
-              "poi_name": "莲台山·少林寺"
-            }
-          ],
-          "companions": [
-            "韩广",
-            "苏无名",
-            "魔佛",
-            "高览",
-            "江芷微"
-          ],
-          "narrative": "在「第四卷 · 西域东海风云」（正邪大战）阶段，共登场 3 章（提及 18 次），主要现身于藏剑楼、莲台山·少林寺，同章交集较多的人物为韩广、苏无名、魔佛、高览、江芷微。关键节点章节包括《第二百九十一章 大战尾声》、《第二百八十七章 双星》、《第二百九十四章 天榜和地榜更新》。"
-        },
-        {
-          "volume": 6,
-          "vol_title": "第六卷 · 玉虚传说彼岸",
-          "era": "大周一统",
-          "chap_count": 7,
-          "mentions": 23,
-          "locations": [
-            {
-              "poi_id": "poi_mw_28realms",
-              "poi_name": "二十八界"
-            },
-            {
-              "poi_id": "poi_yuxugong",
-              "poi_name": "昆仑·玉虚宫"
-            },
-            {
-              "poi_id": "poi_shijuedao",
-              "poi_name": "十绝岛"
-            },
-            {
-              "poi_id": "poi_haiyan",
-              "poi_name": "东海海眼·妖皇殿"
-            }
-          ],
-          "companions": [
-            "孟奇",
-            "苏无名",
-            "陆大先生",
-            "苏妲己",
-            "霍离殇"
-          ],
-          "narrative": "在「第六卷 · 玉虚传说彼岸」（大周一统）阶段，共登场 7 章（提及 23 次），主要现身于二十八界、昆仑·玉虚宫、十绝岛、东海海眼·妖皇殿，同章交集较多的人物为孟奇、苏无名、陆大先生、苏妲己、霍离殇。关键节点章节包括《第六十八章 挫折》、《第六十九章 第一批失败者》、《第六十四章 殷商再临》。"
-        }
-      ],
-      "mentions": 41,
-      "chapter_count": 10,
-      "volumes": [
-        4,
-        6
-      ],
-      "first_chapter": "第4卷 · 第二百八十七章 双星",
-      "last_chapter": "第6卷 · 第七十三章 一双脚",
-      "locations": [
-        {
-          "poi_id": "poi_xijiange",
-          "poi_name": "华洲北·洗剑阁",
-          "hits": 5,
-          "first_vol": 4
-        },
-        {
-          "poi_id": "poi_cangjian",
-          "poi_name": "藏剑楼",
-          "hits": 5,
-          "first_vol": 4
-        },
-        {
-          "poi_id": "poi_mw_28realms",
-          "poi_name": "二十八界",
-          "hits": 5,
-          "first_vol": 6
-        },
-        {
-          "poi_id": "poi_shaolin",
-          "poi_name": "莲台山·少林寺",
-          "hits": 4,
-          "first_vol": 4
-        },
-        {
-          "poi_id": "poi_haiyan",
-          "poi_name": "东海海眼·妖皇殿",
-          "hits": 4,
-          "first_vol": 4
-        },
-        {
-          "poi_id": "poi_shendu",
-          "poi_name": "神都（大晋皇城）",
-          "hits": 3,
-          "first_vol": 4
-        },
-        {
-          "poi_id": "poi_lulong",
-          "poi_name": "卢龙（映月潭）",
-          "hits": 2,
-          "first_vol": 4
-        },
-        {
-          "poi_id": "poi_yuhuang",
-          "poi_name": "玉皇山·玄天宗",
-          "hits": 2,
-          "first_vol": 4
-        },
-        {
-          "poi_id": "poi_huamei",
-          "poi_name": "画眉山庄",
-          "hits": 2,
-          "first_vol": 4
-        },
-        {
-          "poi_id": "poi_langya",
-          "poi_name": "琅琊（余湖阮氏）",
-          "hits": 2,
-          "first_vol": 4
-        },
-        {
-          "poi_id": "poi_yuxugong",
-          "poi_name": "昆仑·玉虚宫",
-          "hits": 2,
-          "first_vol": 6
-        },
-        {
-          "poi_id": "poi_changle",
-          "poi_name": "长乐（封天台·飞雁湖）",
-          "hits": 1,
-          "first_vol": 4
-        }
-      ],
-      "timeline": [
-        {
-          "volume": 4,
-          "chapter": "第二百八十七章 双星",
-          "poi_id": "poi_shaolin",
-          "poi_name": "莲台山·少林寺",
-          "companions": [
-            "高览",
-            "韩广",
-            "江芷微",
-            "苏无名"
-          ]
-        },
-        {
-          "volume": 4,
-          "chapter": "第二百九十一章 大战尾声",
-          "poi_id": "poi_cangjian",
-          "poi_name": "藏剑楼",
-          "companions": [
-            "苏无名",
-            "白泽",
-            "菩提古佛",
-            "韩广"
-          ]
-        },
-        {
-          "volume": 4,
-          "chapter": "第二百九十四章 天榜和地榜更新",
-          "poi_id": "poi_cangjian",
-          "poi_name": "藏剑楼",
-          "companions": [
-            "孟奇",
-            "司马石",
-            "苏无名",
-            "陆大先生"
-          ]
-        },
-        {
-          "volume": 6,
-          "chapter": "第十一章 但愿人长久",
-          "poi_id": "poi_yuxugong",
-          "poi_name": "昆仑·玉虚宫",
-          "companions": [
-            "孟奇",
-            "云鹤真人",
-            "赵恒",
-            "苏无名"
-          ]
-        },
-        {
-          "volume": 6,
-          "chapter": "第六十四章 殷商再临",
-          "poi_id": "poi_shijuedao",
-          "poi_name": "十绝岛",
-          "companions": [
-            "苏妲己",
-            "孟奇",
-            "霍离殇",
-            "陆大先生"
-          ]
-        },
-        {
-          "volume": 6,
-          "chapter": "第六十八章 挫折",
-          "poi_id": "poi_mw_28realms",
-          "poi_name": "二十八界",
-          "companions": [
-            "苏妲己",
-            "李蒹葭",
-            "宋蒹葭",
-            "霍离殇"
-          ]
-        },
-        {
-          "volume": 6,
-          "chapter": "第六十九章 第一批失败者",
-          "poi_id": "poi_mw_28realms",
-          "poi_name": "二十八界",
-          "companions": [
-            "霍离殇",
-            "秦跃",
-            "苏妲己",
-            "妖圣"
-          ]
-        }
-      ],
-      "relations": [
-        {
-          "target_id": "char_238",
-          "target_name": "白泽",
-          "type": "同章交集",
-          "weight": 16,
-          "curated": false
-        },
-        {
-          "target_id": "char_042",
-          "target_name": "苏无名",
-          "type": "同章交集",
-          "weight": 14,
-          "curated": false
-        },
-        {
-          "target_id": "char_001",
-          "target_name": "孟奇",
-          "type": "同章交集",
-          "weight": 14,
-          "curated": false
-        },
-        {
-          "target_id": "char_137",
-          "target_name": "苏妲己",
-          "type": "同章交集",
-          "weight": 14,
-          "curated": false
-        },
-        {
-          "target_id": "char_476",
-          "target_name": "霍离殇",
-          "type": "同章交集",
-          "weight": 14,
-          "curated": false
-        },
-        {
-          "target_id": "char_073",
-          "target_name": "妖圣",
-          "type": "同章交集",
-          "weight": 12,
-          "curated": false
-        },
-        {
-          "target_id": "char_021",
-          "target_name": "菩提古佛",
-          "type": "同章交集",
-          "weight": 10,
-          "curated": false
-        },
-        {
-          "target_id": "char_477",
-          "target_name": "徐悲",
-          "type": "同章交集",
-          "weight": 10,
-          "curated": false
-        },
-        {
-          "target_id": "char_041",
-          "target_name": "高览",
-          "type": "同章交集",
-          "weight": 8,
-          "curated": false
-        },
-        {
-          "target_id": "char_062",
-          "target_name": "韩广",
-          "type": "同章交集",
-          "weight": 8,
-          "curated": false
-        },
-        {
-          "target_id": "char_037",
-          "target_name": "云鹤真人",
-          "type": "同章交集",
-          "weight": 7,
-          "curated": false
-        },
-        {
-          "target_id": "char_146",
-          "target_name": "妖皇",
-          "type": "同章交集",
-          "weight": 7,
-          "curated": false
-        },
-        {
-          "target_id": "char_033",
-          "target_name": "陆大先生",
-          "type": "同章交集",
-          "weight": 7,
-          "curated": false
-        },
-        {
-          "target_id": "char_560",
-          "target_name": "秦跃",
-          "type": "同章交集",
-          "weight": 7,
-          "curated": false
-        },
-        {
-          "target_id": "char_241",
-          "target_name": "空慧",
-          "type": "同章交集",
-          "weight": 6,
-          "curated": false
-        },
-        {
-          "target_id": "char_088",
-          "target_name": "孙悟空",
-          "type": "同章交集",
-          "weight": 6,
-          "curated": false
-        }
-      ]
-    },
-    {
       "id": "char_012",
       "name": "空见",
       "aliases": [
@@ -99971,6 +100469,424 @@
       ]
     },
     {
+      "id": "char_199",
+      "name": "孔雀妖王",
+      "aliases": [
+        "孔雀妖王大离",
+        "大离"
+      ],
+      "camp": "诸天小世界",
+      "world_type": "小世界",
+      "world_name": "诸天异界",
+      "world_camp": "小世界妖魔",
+      "secret_org": "",
+      "faction": "妖族",
+      "realm": "法身 / 传说",
+      "tier": "supporting",
+      "portrait": "../assets/v6_bespoke/portraits/char_199.webp",
+      "portrait_stages": [],
+      "bio": "妖族强横妖王之一。",
+      "signatures": [],
+      "techniques_by_realm": {},
+      "career_summary": "【身份与境界】隶属诸天小世界（妖族），境界/榜单定位：法身 / 传说。江湖称「孔雀妖王大离 / 大离」。【登场跨度】全书共登场 26 章、累计提及 39 次；初见于 第3卷 · 第九十四章 活口，末见于 第6卷 · 第二百章 妖族的计划。【足迹与交集】主要活动于昆仑·玉虚宫、东海海眼·妖皇殿、二十八界、华洲北·洗剑阁等处，核心关联人物包括妖圣、孟奇、陆大先生、高览。【关键节点】代表性登场章节：第3卷《第九十四章 活口》；第4卷《第六十九章 告别老爷爷》；第4卷《第七十七章 说书人》。",
+      "career_stages": [
+        {
+          "volume": 3,
+          "vol_title": "第三卷 · 满堂花醉三千客",
+          "era": "晋周并立",
+          "chap_count": 1,
+          "mentions": 1,
+          "locations": [
+            {
+              "poi_id": "poi_chunyang",
+              "poi_name": "纯阳宗"
+            }
+          ],
+          "companions": [
+            "孟奇",
+            "张远山",
+            "江芷微",
+            "符真真",
+            "孙悟空"
+          ],
+          "narrative": "在「第三卷 · 满堂花醉三千客」（晋周并立）阶段，共登场 1 章（提及 1 次），主要现身于纯阳宗，同章交集较多的人物为孟奇、张远山、江芷微、符真真、孙悟空。关键节点章节包括《第九十四章 活口》。"
+        },
+        {
+          "volume": 4,
+          "vol_title": "第四卷 · 西域东海风云",
+          "era": "正邪大战",
+          "chap_count": 17,
+          "mentions": 26,
+          "locations": [
+            {
+              "poi_id": "poi_yuhai",
+              "poi_name": "鱼海（小江东）"
+            },
+            {
+              "poi_id": "poi_cangjian",
+              "poi_name": "藏剑楼"
+            },
+            {
+              "poi_id": "poi_shuiyue",
+              "poi_name": "水月庵"
+            },
+            {
+              "poi_id": "poi_lankesi",
+              "poi_name": "兰柯寺（显化秘径）"
+            }
+          ],
+          "companions": [
+            "孟奇",
+            "空闻",
+            "如来",
+            "韩广",
+            "灵宝天尊"
+          ],
+          "narrative": "在「第四卷 · 西域东海风云」（正邪大战）阶段，共登场 17 章（提及 26 次），主要现身于鱼海（小江东）、藏剑楼、水月庵、兰柯寺（显化秘径），同章交集较多的人物为孟奇、空闻、如来、韩广、灵宝天尊。关键节点章节包括《第二百九十四章 天榜和地榜更新》、《第七十七章 说书人》、《第六十九章 告别老爷爷》。"
+        },
+        {
+          "volume": 6,
+          "vol_title": "第六卷 · 玉虚传说彼岸",
+          "era": "大周一统",
+          "chap_count": 8,
+          "mentions": 12,
+          "locations": [
+            {
+              "poi_id": "poi_yuxugong",
+              "poi_name": "昆仑·玉虚宫"
+            },
+            {
+              "poi_id": "poi_haiyan",
+              "poi_name": "东海海眼·妖皇殿"
+            },
+            {
+              "poi_id": "poi_mw_28realms",
+              "poi_name": "二十八界"
+            },
+            {
+              "poi_id": "poi_shijuedao",
+              "poi_name": "十绝岛"
+            }
+          ],
+          "companions": [
+            "孟奇",
+            "陆大先生",
+            "妖圣",
+            "苏无名",
+            "苏妲己"
+          ],
+          "narrative": "在「第六卷 · 玉虚传说彼岸」（大周一统）阶段，共登场 8 章（提及 12 次），主要现身于昆仑·玉虚宫、东海海眼·妖皇殿、二十八界、十绝岛，同章交集较多的人物为孟奇、陆大先生、妖圣、苏无名、苏妲己。关键节点章节包括《第二百章 妖族的计划》、《第六十七章 四帝成员》、《第一百一十六章 会盟》。"
+        }
+      ],
+      "mentions": 39,
+      "chapter_count": 26,
+      "volumes": [
+        3,
+        4,
+        6
+      ],
+      "first_chapter": "第3卷 · 第九十四章 活口",
+      "last_chapter": "第6卷 · 第二百章 妖族的计划",
+      "locations": [
+        {
+          "poi_id": "poi_yuxugong",
+          "poi_name": "昆仑·玉虚宫",
+          "hits": 9,
+          "first_vol": 4
+        },
+        {
+          "poi_id": "poi_haiyan",
+          "poi_name": "东海海眼·妖皇殿",
+          "hits": 8,
+          "first_vol": 4
+        },
+        {
+          "poi_id": "poi_mw_28realms",
+          "poi_name": "二十八界",
+          "hits": 7,
+          "first_vol": 6
+        },
+        {
+          "poi_id": "poi_xijiange",
+          "poi_name": "华洲北·洗剑阁",
+          "hits": 6,
+          "first_vol": 3
+        },
+        {
+          "poi_id": "poi_lankesi",
+          "poi_name": "兰柯寺（显化秘径）",
+          "hits": 6,
+          "first_vol": 4
+        },
+        {
+          "poi_id": "poi_cangjian",
+          "poi_name": "藏剑楼",
+          "hits": 6,
+          "first_vol": 4
+        },
+        {
+          "poi_id": "poi_shuiyue",
+          "poi_name": "水月庵",
+          "hits": 5,
+          "first_vol": 4
+        },
+        {
+          "poi_id": "poi_yuhai",
+          "poi_name": "鱼海（小江东）",
+          "hits": 5,
+          "first_vol": 4
+        },
+        {
+          "poi_id": "poi_shaolin",
+          "poi_name": "莲台山·少林寺",
+          "hits": 5,
+          "first_vol": 4
+        },
+        {
+          "poi_id": "poi_guangling",
+          "poi_name": "广陵（江东王氏）",
+          "hits": 5,
+          "first_vol": 4
+        },
+        {
+          "poi_id": "poi_chunyang",
+          "poi_name": "纯阳宗",
+          "hits": 4,
+          "first_vol": 3
+        },
+        {
+          "poi_id": "poi_yuhuang",
+          "poi_name": "玉皇山·玄天宗",
+          "hits": 4,
+          "first_vol": 4
+        }
+      ],
+      "timeline": [
+        {
+          "volume": 3,
+          "chapter": "第九十四章 活口",
+          "poi_id": "poi_chunyang",
+          "poi_name": "纯阳宗",
+          "companions": [
+            "孟奇",
+            "张远山",
+            "江芷微",
+            "符真真"
+          ]
+        },
+        {
+          "volume": 4,
+          "chapter": "第六十九章 告别老爷爷",
+          "poi_id": "poi_yuhai",
+          "poi_name": "鱼海（小江东）",
+          "companions": [
+            "孟奇",
+            "云鹤真人",
+            "灵宝天尊",
+            "碧霞元君"
+          ]
+        },
+        {
+          "volume": 4,
+          "chapter": "第七十七章 说书人",
+          "poi_id": "poi_guangling",
+          "poi_name": "广陵（江东王氏）",
+          "companions": [
+            "元央",
+            "翁灵玉",
+            "孟奇",
+            "王思远"
+          ]
+        },
+        {
+          "volume": 4,
+          "chapter": "第二百八十六章 宿敌",
+          "poi_id": "poi_changle",
+          "poi_name": "长乐（封天台·飞雁湖）",
+          "companions": [
+            "崔清河",
+            "妖圣",
+            "空闻",
+            "云鹤真人"
+          ]
+        },
+        {
+          "volume": 4,
+          "chapter": "第二百九十四章 天榜和地榜更新",
+          "poi_id": "poi_cangjian",
+          "poi_name": "藏剑楼",
+          "companions": [
+            "孟奇",
+            "司马石",
+            "苏无名",
+            "陆大先生"
+          ]
+        },
+        {
+          "volume": 6,
+          "chapter": "第十一章 但愿人长久",
+          "poi_id": "poi_yuxugong",
+          "poi_name": "昆仑·玉虚宫",
+          "companions": [
+            "孟奇",
+            "云鹤真人",
+            "赵恒",
+            "苏无名"
+          ]
+        },
+        {
+          "volume": 6,
+          "chapter": "第六十七章 四帝成员",
+          "poi_id": "poi_mw_28realms",
+          "poi_name": "二十八界",
+          "companions": [
+            "徐悲",
+            "孟奇",
+            "高览",
+            "苏妲己"
+          ]
+        },
+        {
+          "volume": 6,
+          "chapter": "第一百一十六章 会盟",
+          "poi_id": "poi_luocheng",
+          "poi_name": "罗城",
+          "companions": [
+            "孟奇",
+            "苏无名",
+            "钟离昧",
+            "陆大先生"
+          ]
+        },
+        {
+          "volume": 6,
+          "chapter": "第二百章 妖族的计划",
+          "poi_id": "poi_haiyan",
+          "poi_name": "东海海眼·妖皇殿",
+          "companions": [
+            "孟奇",
+            "顾良",
+            "霸王",
+            "妖皇"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "target_id": "char_073",
+          "target_name": "妖圣",
+          "type": "同族",
+          "weight": 10,
+          "curated": true
+        },
+        {
+          "target_id": "char_001",
+          "target_name": "孟奇",
+          "type": "同章交集",
+          "weight": 22,
+          "curated": false
+        },
+        {
+          "target_id": "char_033",
+          "target_name": "陆大先生",
+          "type": "同章交集",
+          "weight": 14,
+          "curated": false
+        },
+        {
+          "target_id": "char_041",
+          "target_name": "高览",
+          "type": "同章交集",
+          "weight": 12,
+          "curated": false
+        },
+        {
+          "target_id": "char_011",
+          "target_name": "空闻",
+          "type": "同章交集",
+          "weight": 11,
+          "curated": false
+        },
+        {
+          "target_id": "char_062",
+          "target_name": "韩广",
+          "type": "同章交集",
+          "weight": 10,
+          "curated": false
+        },
+        {
+          "target_id": "char_106",
+          "target_name": "如来",
+          "type": "同章交集",
+          "weight": 10,
+          "curated": false
+        },
+        {
+          "target_id": "char_042",
+          "target_name": "苏无名",
+          "type": "同章交集",
+          "weight": 9,
+          "curated": false
+        },
+        {
+          "target_id": "char_037",
+          "target_name": "云鹤真人",
+          "type": "同章交集",
+          "weight": 9,
+          "curated": false
+        },
+        {
+          "target_id": "char_031",
+          "target_name": "冲和",
+          "type": "同章交集",
+          "weight": 8,
+          "curated": false
+        },
+        {
+          "target_id": "char_470",
+          "target_name": "白虎妖王",
+          "type": "同章交集",
+          "weight": 8,
+          "curated": false
+        },
+        {
+          "target_id": "char_047",
+          "target_name": "王思远",
+          "type": "同章交集",
+          "weight": 8,
+          "curated": false
+        },
+        {
+          "target_id": "char_108",
+          "target_name": "古尔多",
+          "type": "同章交集",
+          "weight": 8,
+          "curated": false
+        },
+        {
+          "target_id": "char_071",
+          "target_name": "天帝",
+          "type": "同章交集",
+          "weight": 7,
+          "curated": false
+        },
+        {
+          "target_id": "char_471",
+          "target_name": "夔牛妖王",
+          "type": "同章交集",
+          "weight": 7,
+          "curated": false
+        },
+        {
+          "target_id": "char_029",
+          "target_name": "灵宝天尊",
+          "type": "同章交集",
+          "weight": 6,
+          "curated": false
+        }
+      ]
+    },
+    {
       "id": "char_234",
       "name": "许飞翎",
       "aliases": [],
@@ -100877,421 +101793,6 @@
           "target_name": "素女道主",
           "type": "同章交集",
           "weight": 1,
-          "curated": false
-        }
-      ]
-    },
-    {
-      "id": "char_199",
-      "name": "孔雀妖王",
-      "aliases": [],
-      "camp": "诸天小世界",
-      "world_type": "小世界",
-      "world_name": "诸天异界",
-      "world_camp": "小世界妖魔",
-      "secret_org": "",
-      "faction": "妖族",
-      "realm": "法身 / 传说",
-      "tier": "supporting",
-      "portrait": "../assets/v6_bespoke/portraits/char_199.webp",
-      "portrait_stages": [],
-      "bio": "妖族强横妖王之一。",
-      "signatures": [],
-      "techniques_by_realm": {},
-      "career_summary": "【身份与境界】隶属诸天小世界（妖族），境界/榜单定位：法身 / 传说。【登场跨度】全书共登场 26 章、累计提及 37 次；初见于 第3卷 · 第九十四章 活口，末见于 第6卷 · 第二百章 妖族的计划。【足迹与交集】主要活动于昆仑·玉虚宫、东海海眼·妖皇殿、二十八界、华洲北·洗剑阁等处，核心关联人物包括妖圣、孟奇、陆大先生、空闻。【关键节点】代表性登场章节：第3卷《第九十四章 活口》；第4卷《第六十九章 告别老爷爷》；第4卷《第七十七章 说书人》。",
-      "career_stages": [
-        {
-          "volume": 3,
-          "vol_title": "第三卷 · 满堂花醉三千客",
-          "era": "晋周并立",
-          "chap_count": 1,
-          "mentions": 1,
-          "locations": [
-            {
-              "poi_id": "poi_chunyang",
-              "poi_name": "纯阳宗"
-            }
-          ],
-          "companions": [
-            "孟奇",
-            "张远山",
-            "江芷微",
-            "符真真",
-            "孙悟空"
-          ],
-          "narrative": "在「第三卷 · 满堂花醉三千客」（晋周并立）阶段，共登场 1 章（提及 1 次），主要现身于纯阳宗，同章交集较多的人物为孟奇、张远山、江芷微、符真真、孙悟空。关键节点章节包括《第九十四章 活口》。"
-        },
-        {
-          "volume": 4,
-          "vol_title": "第四卷 · 西域东海风云",
-          "era": "正邪大战",
-          "chap_count": 17,
-          "mentions": 24,
-          "locations": [
-            {
-              "poi_id": "poi_yuhai",
-              "poi_name": "鱼海（小江东）"
-            },
-            {
-              "poi_id": "poi_cangjian",
-              "poi_name": "藏剑楼"
-            },
-            {
-              "poi_id": "poi_shuiyue",
-              "poi_name": "水月庵"
-            },
-            {
-              "poi_id": "poi_lankesi",
-              "poi_name": "兰柯寺（显化秘径）"
-            }
-          ],
-          "companions": [
-            "孟奇",
-            "空闻",
-            "如来",
-            "韩广",
-            "灵宝天尊"
-          ],
-          "narrative": "在「第四卷 · 西域东海风云」（正邪大战）阶段，共登场 17 章（提及 24 次），主要现身于鱼海（小江东）、藏剑楼、水月庵、兰柯寺（显化秘径），同章交集较多的人物为孟奇、空闻、如来、韩广、灵宝天尊。关键节点章节包括《第七十七章 说书人》、《第二百九十四章 天榜和地榜更新》、《第六十九章 告别老爷爷》。"
-        },
-        {
-          "volume": 6,
-          "vol_title": "第六卷 · 玉虚传说彼岸",
-          "era": "大周一统",
-          "chap_count": 8,
-          "mentions": 12,
-          "locations": [
-            {
-              "poi_id": "poi_yuxugong",
-              "poi_name": "昆仑·玉虚宫"
-            },
-            {
-              "poi_id": "poi_haiyan",
-              "poi_name": "东海海眼·妖皇殿"
-            },
-            {
-              "poi_id": "poi_mw_28realms",
-              "poi_name": "二十八界"
-            },
-            {
-              "poi_id": "poi_shijuedao",
-              "poi_name": "十绝岛"
-            }
-          ],
-          "companions": [
-            "孟奇",
-            "陆大先生",
-            "妖圣",
-            "苏无名",
-            "苏妲己"
-          ],
-          "narrative": "在「第六卷 · 玉虚传说彼岸」（大周一统）阶段，共登场 8 章（提及 12 次），主要现身于昆仑·玉虚宫、东海海眼·妖皇殿、二十八界、十绝岛，同章交集较多的人物为孟奇、陆大先生、妖圣、苏无名、苏妲己。关键节点章节包括《第二百章 妖族的计划》、《第六十七章 四帝成员》、《第一百一十六章 会盟》。"
-        }
-      ],
-      "mentions": 37,
-      "chapter_count": 26,
-      "volumes": [
-        3,
-        4,
-        6
-      ],
-      "first_chapter": "第3卷 · 第九十四章 活口",
-      "last_chapter": "第6卷 · 第二百章 妖族的计划",
-      "locations": [
-        {
-          "poi_id": "poi_yuxugong",
-          "poi_name": "昆仑·玉虚宫",
-          "hits": 9,
-          "first_vol": 4
-        },
-        {
-          "poi_id": "poi_haiyan",
-          "poi_name": "东海海眼·妖皇殿",
-          "hits": 8,
-          "first_vol": 4
-        },
-        {
-          "poi_id": "poi_mw_28realms",
-          "poi_name": "二十八界",
-          "hits": 7,
-          "first_vol": 6
-        },
-        {
-          "poi_id": "poi_xijiange",
-          "poi_name": "华洲北·洗剑阁",
-          "hits": 6,
-          "first_vol": 3
-        },
-        {
-          "poi_id": "poi_lankesi",
-          "poi_name": "兰柯寺（显化秘径）",
-          "hits": 6,
-          "first_vol": 4
-        },
-        {
-          "poi_id": "poi_cangjian",
-          "poi_name": "藏剑楼",
-          "hits": 6,
-          "first_vol": 4
-        },
-        {
-          "poi_id": "poi_shuiyue",
-          "poi_name": "水月庵",
-          "hits": 5,
-          "first_vol": 4
-        },
-        {
-          "poi_id": "poi_yuhai",
-          "poi_name": "鱼海（小江东）",
-          "hits": 5,
-          "first_vol": 4
-        },
-        {
-          "poi_id": "poi_shaolin",
-          "poi_name": "莲台山·少林寺",
-          "hits": 5,
-          "first_vol": 4
-        },
-        {
-          "poi_id": "poi_guangling",
-          "poi_name": "广陵（江东王氏）",
-          "hits": 5,
-          "first_vol": 4
-        },
-        {
-          "poi_id": "poi_chunyang",
-          "poi_name": "纯阳宗",
-          "hits": 4,
-          "first_vol": 3
-        },
-        {
-          "poi_id": "poi_yuhuang",
-          "poi_name": "玉皇山·玄天宗",
-          "hits": 4,
-          "first_vol": 4
-        }
-      ],
-      "timeline": [
-        {
-          "volume": 3,
-          "chapter": "第九十四章 活口",
-          "poi_id": "poi_chunyang",
-          "poi_name": "纯阳宗",
-          "companions": [
-            "孟奇",
-            "张远山",
-            "江芷微",
-            "符真真"
-          ]
-        },
-        {
-          "volume": 4,
-          "chapter": "第六十九章 告别老爷爷",
-          "poi_id": "poi_yuhai",
-          "poi_name": "鱼海（小江东）",
-          "companions": [
-            "孟奇",
-            "云鹤真人",
-            "灵宝天尊",
-            "碧霞元君"
-          ]
-        },
-        {
-          "volume": 4,
-          "chapter": "第七十七章 说书人",
-          "poi_id": "poi_guangling",
-          "poi_name": "广陵（江东王氏）",
-          "companions": [
-            "元央",
-            "翁灵玉",
-            "孟奇",
-            "王思远"
-          ]
-        },
-        {
-          "volume": 4,
-          "chapter": "第二百八十六章 宿敌",
-          "poi_id": "poi_changle",
-          "poi_name": "长乐（封天台·飞雁湖）",
-          "companions": [
-            "崔清河",
-            "妖圣",
-            "空闻",
-            "云鹤真人"
-          ]
-        },
-        {
-          "volume": 4,
-          "chapter": "第二百九十四章 天榜和地榜更新",
-          "poi_id": "poi_cangjian",
-          "poi_name": "藏剑楼",
-          "companions": [
-            "孟奇",
-            "司马石",
-            "苏无名",
-            "陆大先生"
-          ]
-        },
-        {
-          "volume": 6,
-          "chapter": "第十一章 但愿人长久",
-          "poi_id": "poi_yuxugong",
-          "poi_name": "昆仑·玉虚宫",
-          "companions": [
-            "孟奇",
-            "云鹤真人",
-            "赵恒",
-            "苏无名"
-          ]
-        },
-        {
-          "volume": 6,
-          "chapter": "第六十七章 四帝成员",
-          "poi_id": "poi_mw_28realms",
-          "poi_name": "二十八界",
-          "companions": [
-            "徐悲",
-            "孟奇",
-            "高览",
-            "苏妲己"
-          ]
-        },
-        {
-          "volume": 6,
-          "chapter": "第一百一十六章 会盟",
-          "poi_id": "poi_luocheng",
-          "poi_name": "罗城",
-          "companions": [
-            "孟奇",
-            "苏无名",
-            "钟离昧",
-            "陆大先生"
-          ]
-        },
-        {
-          "volume": 6,
-          "chapter": "第二百章 妖族的计划",
-          "poi_id": "poi_haiyan",
-          "poi_name": "东海海眼·妖皇殿",
-          "companions": [
-            "孟奇",
-            "顾良",
-            "霸王",
-            "妖皇"
-          ]
-        }
-      ],
-      "relations": [
-        {
-          "target_id": "char_073",
-          "target_name": "妖圣",
-          "type": "同族",
-          "weight": 10,
-          "curated": true
-        },
-        {
-          "target_id": "char_001",
-          "target_name": "孟奇",
-          "type": "同章交集",
-          "weight": 20,
-          "curated": false
-        },
-        {
-          "target_id": "char_033",
-          "target_name": "陆大先生",
-          "type": "同章交集",
-          "weight": 12,
-          "curated": false
-        },
-        {
-          "target_id": "char_011",
-          "target_name": "空闻",
-          "type": "同章交集",
-          "weight": 11,
-          "curated": false
-        },
-        {
-          "target_id": "char_062",
-          "target_name": "韩广",
-          "type": "同章交集",
-          "weight": 10,
-          "curated": false
-        },
-        {
-          "target_id": "char_106",
-          "target_name": "如来",
-          "type": "同章交集",
-          "weight": 10,
-          "curated": false
-        },
-        {
-          "target_id": "char_041",
-          "target_name": "高览",
-          "type": "同章交集",
-          "weight": 10,
-          "curated": false
-        },
-        {
-          "target_id": "char_037",
-          "target_name": "云鹤真人",
-          "type": "同章交集",
-          "weight": 9,
-          "curated": false
-        },
-        {
-          "target_id": "char_031",
-          "target_name": "冲和",
-          "type": "同章交集",
-          "weight": 8,
-          "curated": false
-        },
-        {
-          "target_id": "char_470",
-          "target_name": "白虎妖王",
-          "type": "同章交集",
-          "weight": 8,
-          "curated": false
-        },
-        {
-          "target_id": "char_108",
-          "target_name": "古尔多",
-          "type": "同章交集",
-          "weight": 8,
-          "curated": false
-        },
-        {
-          "target_id": "char_042",
-          "target_name": "苏无名",
-          "type": "同章交集",
-          "weight": 7,
-          "curated": false
-        },
-        {
-          "target_id": "char_071",
-          "target_name": "天帝",
-          "type": "同章交集",
-          "weight": 7,
-          "curated": false
-        },
-        {
-          "target_id": "char_471",
-          "target_name": "夔牛妖王",
-          "type": "同章交集",
-          "weight": 7,
-          "curated": false
-        },
-        {
-          "target_id": "char_029",
-          "target_name": "灵宝天尊",
-          "type": "同章交集",
-          "weight": 6,
-          "curated": false
-        },
-        {
-          "target_id": "char_078",
-          "target_name": "六道轮回之主",
-          "type": "同章交集",
-          "weight": 6,
           "curated": false
         }
       ]
@@ -104753,8 +105254,8 @@
           "curated": false
         },
         {
-          "target_id": "char_037",
-          "target_name": "云鹤真人",
+          "target_id": "char_395",
+          "target_name": "守静道人",
           "type": "同章交集",
           "weight": 3,
           "curated": false
@@ -106110,7 +106611,7 @@
             "冲和",
             "孟奇",
             "韩广",
-            "白虎妖王"
+            "守静道人"
           ]
         },
         {
@@ -106947,7 +107448,7 @@
             "冲和",
             "孟奇",
             "韩广",
-            "陆大先生"
+            "守静道人"
           ]
         },
         {
@@ -106959,7 +107460,7 @@
             "韩广",
             "冲和",
             "菩提古佛",
-            "孟奇"
+            "守静道人"
           ]
         },
         {
@@ -107045,6 +107546,13 @@
           "curated": false
         },
         {
+          "target_id": "char_395",
+          "target_name": "守静道人",
+          "type": "同章交集",
+          "weight": 11,
+          "curated": false
+        },
+        {
           "target_id": "char_106",
           "target_name": "如来",
           "type": "同章交集",
@@ -107091,13 +107599,6 @@
           "target_name": "妖圣",
           "type": "同章交集",
           "weight": 7,
-          "curated": false
-        },
-        {
-          "target_id": "char_028",
-          "target_name": "元始天尊",
-          "type": "同章交集",
-          "weight": 6,
           "curated": false
         }
       ]
@@ -107411,10 +107912,10 @@
             "孟奇",
             "苏无名",
             "陆大先生",
-            "苏妲己",
-            "霍离殇"
+            "朱吾",
+            "苏妲己"
           ],
-          "narrative": "在「第六卷 · 玉虚传说彼岸」（大周一统）阶段，共登场 6 章（提及 11 次），主要现身于二十八界、昆仑·玉虚宫、十绝岛、东海海眼·妖皇殿，同章交集较多的人物为孟奇、苏无名、陆大先生、苏妲己、霍离殇。关键节点章节包括《第六十八章 挫折》、《第六十九章 第一批失败者》、《第六十四章 殷商再临》。"
+          "narrative": "在「第六卷 · 玉虚传说彼岸」（大周一统）阶段，共登场 6 章（提及 11 次），主要现身于二十八界、昆仑·玉虚宫、十绝岛、东海海眼·妖皇殿，同章交集较多的人物为孟奇、苏无名、陆大先生、朱吾、苏妲己。关键节点章节包括《第六十八章 挫折》、《第六十九章 第一批失败者》、《第六十四章 殷商再临》。"
         },
         {
           "volume": 7,
@@ -110617,10 +111118,10 @@
             "韩广",
             "冲和",
             "菩提古佛",
-            "孟奇",
-            "空闻"
+            "守静道人",
+            "孟奇"
           ],
-          "narrative": "在「第四卷 · 西域东海风云」（正邪大战）阶段，共登场 1 章（提及 1 次），主要现身于水月庵，同章交集较多的人物为韩广、冲和、菩提古佛、孟奇、空闻。关键节点章节包括《第六十五章 枭雄之姿》。"
+          "narrative": "在「第四卷 · 西域东海风云」（正邪大战）阶段，共登场 1 章（提及 1 次），主要现身于水月庵，同章交集较多的人物为韩广、冲和、菩提古佛、守静道人、孟奇。关键节点章节包括《第六十五章 枭雄之姿》。"
         }
       ],
       "mentions": 23,
@@ -110763,7 +111264,7 @@
             "韩广",
             "冲和",
             "菩提古佛",
-            "孟奇"
+            "守静道人"
           ]
         }
       ],
@@ -111808,6 +112309,13 @@
           "curated": false
         },
         {
+          "target_id": "char_395",
+          "target_name": "守静道人",
+          "type": "同章交集",
+          "weight": 3,
+          "curated": false
+        },
+        {
           "target_id": "char_004",
           "target_name": "齐正言",
           "type": "同章交集",
@@ -111819,13 +112327,6 @@
           "target_name": "太乙救苦天尊",
           "type": "同章交集",
           "weight": 2,
-          "curated": false
-        },
-        {
-          "target_id": "char_031",
-          "target_name": "冲和",
-          "type": "同章交集",
-          "weight": 1,
           "curated": false
         }
       ]
@@ -112557,6 +113058,13 @@
           "curated": false
         },
         {
+          "target_id": "char_395",
+          "target_name": "守静道人",
+          "type": "同章交集",
+          "weight": 4,
+          "curated": false
+        },
+        {
           "target_id": "char_005",
           "target_name": "阮玉书",
           "type": "同章交集",
@@ -112566,13 +113074,6 @@
         {
           "target_id": "char_149",
           "target_name": "蒋横川",
-          "type": "同章交集",
-          "weight": 3,
-          "curated": false
-        },
-        {
-          "target_id": "char_152",
-          "target_name": "清余",
           "type": "同章交集",
           "weight": 3,
           "curated": false
@@ -113337,8 +113838,8 @@
           "curated": false
         },
         {
-          "target_id": "char_242",
-          "target_name": "玄元子",
+          "target_id": "char_395",
+          "target_name": "守静道人",
           "type": "同章交集",
           "weight": 5,
           "curated": false
@@ -116834,473 +117335,6 @@
           "target_name": "齐正言",
           "type": "同章交集",
           "weight": 1,
-          "curated": false
-        }
-      ]
-    },
-    {
-      "id": "char_395",
-      "name": "守静道人",
-      "aliases": [],
-      "camp": "世家江湖",
-      "world_type": "主世界",
-      "world_name": "真实界",
-      "world_camp": "世家江湖",
-      "secret_org": "",
-      "faction": "真实界",
-      "realm": "江湖人物",
-      "tier": "supporting",
-      "portrait": "../assets/v6_bespoke/portraits/char_395.webp",
-      "portrait_stages": [],
-      "bio": "道人，卷1至卷6间有出场（原著出现：卷1,卷4,卷6，7次/7章）",
-      "signatures": [],
-      "techniques_by_realm": {},
-      "career_summary": "【身份与境界】隶属世家江湖（真实界），境界/榜单定位：江湖人物。【登场跨度】全书共登场 13 章、累计提及 16 次；初见于 第1卷 · 第十九章 勇气，末见于 第8卷 · 第十三章 若我得证菩提。【足迹与交集】主要活动于玉皇山·玄天宗、水月庵、兰柯寺（显化秘径）、华洲北·洗剑阁等处，核心关联人物包括孟奇、韩广、如来、空闻。【关键节点】代表性登场章节：第1卷《第十九章 勇气》；第4卷《第六十四章 白热化》；第4卷《第六十五章 枭雄之姿》。",
-      "career_stages": [
-        {
-          "volume": 1,
-          "vol_title": "第一卷 · 少林初出",
-          "era": "晋周并立",
-          "chap_count": 1,
-          "mentions": 1,
-          "locations": [
-            {
-              "poi_id": "poi_yuhuang",
-              "poi_name": "玉皇山·玄天宗"
-            }
-          ],
-          "companions": [
-            "空闻",
-            "六道轮回之主",
-            "江芷微",
-            "张远山",
-            "清景"
-          ],
-          "narrative": "在「第一卷 · 少林初出」（晋周并立）阶段，共登场 1 章（提及 1 次），主要现身于玉皇山·玄天宗，同章交集较多的人物为空闻、六道轮回之主、江芷微、张远山、清景。关键节点章节包括《第十九章 勇气》。"
-        },
-        {
-          "volume": 4,
-          "vol_title": "第四卷 · 西域东海风云",
-          "era": "正邪大战",
-          "chap_count": 7,
-          "mentions": 8,
-          "locations": [
-            {
-              "poi_id": "poi_chunyang",
-              "poi_name": "纯阳宗"
-            },
-            {
-              "poi_id": "poi_shuiyue",
-              "poi_name": "水月庵"
-            },
-            {
-              "poi_id": "poi_yuhai",
-              "poi_name": "鱼海（小江东）"
-            },
-            {
-              "poi_id": "poi_lankesi",
-              "poi_name": "兰柯寺（显化秘径）"
-            }
-          ],
-          "companions": [
-            "冲和",
-            "孟奇",
-            "如来",
-            "陆大先生",
-            "空闻"
-          ],
-          "narrative": "在「第四卷 · 西域东海风云」（正邪大战）阶段，共登场 7 章（提及 8 次），主要现身于纯阳宗、水月庵、鱼海（小江东）、兰柯寺（显化秘径），同章交集较多的人物为冲和、孟奇、如来、陆大先生、空闻。关键节点章节包括《第六十五章 枭雄之姿》、《第六十四章 白热化》、《第六十六章 半途截胡》。"
-        },
-        {
-          "volume": 5,
-          "vol_title": "第五卷 · 人皇北周天下",
-          "era": "大周一统",
-          "chap_count": 1,
-          "mentions": 1,
-          "locations": [
-            {
-              "poi_id": "poi_sixiushan",
-              "poi_name": "四秀山·浣花剑派"
-            }
-          ],
-          "companions": [
-            "穆云乐",
-            "齐正言",
-            "陆大先生",
-            "江芷微",
-            "梁九州"
-          ],
-          "narrative": "在「第五卷 · 人皇北周天下」（大周一统）阶段，共登场 1 章（提及 1 次），主要现身于四秀山·浣花剑派，同章交集较多的人物为穆云乐、齐正言、陆大先生、江芷微、梁九州。关键节点章节包括《第一章 一盏残灯，倾塌的山门》。"
-        },
-        {
-          "volume": 6,
-          "vol_title": "第六卷 · 玉虚传说彼岸",
-          "era": "大周一统",
-          "chap_count": 3,
-          "mentions": 3,
-          "locations": [
-            {
-              "poi_id": "poi_h_yaochi",
-              "poi_name": "九重天·瑶池"
-            },
-            {
-              "poi_id": "poi_xijiange",
-              "poi_name": "华洲北·洗剑阁"
-            },
-            {
-              "poi_id": "poi_shaolin",
-              "poi_name": "莲台山·少林寺"
-            }
-          ],
-          "companions": [
-            "孟奇",
-            "苏无名",
-            "韩广",
-            "古尔多",
-            "天帝"
-          ],
-          "narrative": "在「第六卷 · 玉虚传说彼岸」（大周一统）阶段，共登场 3 章（提及 3 次），主要现身于九重天·瑶池、华洲北·洗剑阁、莲台山·少林寺，同章交集较多的人物为孟奇、苏无名、韩广、古尔多、天帝。关键节点章节包括《第二十八章 四十年来如一梦》、《第三十二章 似曾相识又不同》、《第三十八章 狡兔三窟之一》。"
-        },
-        {
-          "volume": 8,
-          "vol_title": "第八卷 · 玉虚新纪元始",
-          "era": "玉虚新纪",
-          "chap_count": 1,
-          "mentions": 3,
-          "locations": [
-            {
-              "poi_id": "poi_yuhuang",
-              "poi_name": "玉皇山·玄天宗"
-            }
-          ],
-          "companions": [
-            "韩广",
-            "弥勒",
-            "元始天尊",
-            "观音",
-            "孟奇"
-          ],
-          "narrative": "在「第八卷 · 玉虚新纪元始」（玉虚新纪）阶段，共登场 1 章（提及 3 次），主要现身于玉皇山·玄天宗，同章交集较多的人物为韩广、弥勒、元始天尊、观音、孟奇。关键节点章节包括《第十三章 若我得证菩提》。"
-        }
-      ],
-      "mentions": 16,
-      "chapter_count": 13,
-      "volumes": [
-        1,
-        4,
-        5,
-        6,
-        8
-      ],
-      "first_chapter": "第1卷 · 第十九章 勇气",
-      "last_chapter": "第8卷 · 第十三章 若我得证菩提",
-      "locations": [
-        {
-          "poi_id": "poi_yuhuang",
-          "poi_name": "玉皇山·玄天宗",
-          "hits": 10,
-          "first_vol": 1
-        },
-        {
-          "poi_id": "poi_shuiyue",
-          "poi_name": "水月庵",
-          "hits": 5,
-          "first_vol": 4
-        },
-        {
-          "poi_id": "poi_lankesi",
-          "poi_name": "兰柯寺（显化秘径）",
-          "hits": 5,
-          "first_vol": 4
-        },
-        {
-          "poi_id": "poi_xijiange",
-          "poi_name": "华洲北·洗剑阁",
-          "hits": 4,
-          "first_vol": 1
-        },
-        {
-          "poi_id": "poi_yuhai",
-          "poi_name": "鱼海（小江东）",
-          "hits": 4,
-          "first_vol": 4
-        },
-        {
-          "poi_id": "poi_tanhan",
-          "poi_name": "贪汗（天海源秘境）",
-          "hits": 3,
-          "first_vol": 4
-        },
-        {
-          "poi_id": "poi_shendu",
-          "poi_name": "神都（大晋皇城）",
-          "hits": 3,
-          "first_vol": 4
-        },
-        {
-          "poi_id": "poi_yuxugong",
-          "poi_name": "昆仑·玉虚宫",
-          "hits": 3,
-          "first_vol": 4
-        },
-        {
-          "poi_id": "poi_shaolin",
-          "poi_name": "莲台山·少林寺",
-          "hits": 2,
-          "first_vol": 1
-        },
-        {
-          "poi_id": "poi_sixiushan",
-          "poi_name": "四秀山·浣花剑派",
-          "hits": 2,
-          "first_vol": 1
-        },
-        {
-          "poi_id": "poi_chunyang",
-          "poi_name": "纯阳宗",
-          "hits": 2,
-          "first_vol": 4
-        },
-        {
-          "poi_id": "poi_zhenwu",
-          "poi_name": "华洲南·真武派",
-          "hits": 1,
-          "first_vol": 1
-        }
-      ],
-      "timeline": [
-        {
-          "volume": 1,
-          "chapter": "第十九章 勇气",
-          "poi_id": "poi_yuhuang",
-          "poi_name": "玉皇山·玄天宗",
-          "companions": [
-            "空闻",
-            "六道轮回之主",
-            "江芷微",
-            "张远山"
-          ]
-        },
-        {
-          "volume": 4,
-          "chapter": "第六十四章 白热化",
-          "poi_id": "poi_chunyang",
-          "poi_name": "纯阳宗",
-          "companions": [
-            "冲和",
-            "孟奇",
-            "韩广",
-            "白虎妖王"
-          ]
-        },
-        {
-          "volume": 4,
-          "chapter": "第六十五章 枭雄之姿",
-          "poi_id": "poi_shuiyue",
-          "poi_name": "水月庵",
-          "companions": [
-            "韩广",
-            "冲和",
-            "菩提古佛",
-            "孟奇"
-          ]
-        },
-        {
-          "volume": 4,
-          "chapter": "第六十六章 半途截胡",
-          "poi_id": "poi_yuhai",
-          "poi_name": "鱼海（小江东）",
-          "companions": [
-            "孟奇",
-            "赵谦",
-            "菩提古佛",
-            "云鹤真人"
-          ]
-        },
-        {
-          "volume": 4,
-          "chapter": "第六十七章 兰柯寺",
-          "poi_id": "poi_lankesi",
-          "poi_name": "兰柯寺（显化秘径）",
-          "companions": [
-            "孟奇",
-            "如来",
-            "菩提古佛",
-            "药师王佛"
-          ]
-        },
-        {
-          "volume": 5,
-          "chapter": "第一章 一盏残灯，倾塌的山门",
-          "poi_id": "poi_sixiushan",
-          "poi_name": "四秀山·浣花剑派",
-          "companions": [
-            "穆云乐",
-            "齐正言",
-            "陆大先生",
-            "江芷微"
-          ]
-        },
-        {
-          "volume": 6,
-          "chapter": "第二十八章 四十年来如一梦",
-          "poi_id": "poi_h_yaochi",
-          "poi_name": "九重天·瑶池",
-          "companions": [
-            "韩广",
-            "孟奇",
-            "陆大先生",
-            "苏无名"
-          ]
-        },
-        {
-          "volume": 6,
-          "chapter": "第三十二章 似曾相识又不同",
-          "poi_id": "poi_xijiange",
-          "poi_name": "华洲北·洗剑阁",
-          "companions": [
-            "江芷微",
-            "孟奇",
-            "苏无名",
-            "空闻"
-          ]
-        },
-        {
-          "volume": 6,
-          "chapter": "第三十八章 狡兔三窟之一",
-          "poi_id": "poi_shaolin",
-          "poi_name": "莲台山·少林寺",
-          "companions": [
-            "江芷微",
-            "孟奇",
-            "赵恒",
-            "符真真"
-          ]
-        },
-        {
-          "volume": 8,
-          "chapter": "第十三章 若我得证菩提",
-          "poi_id": "poi_yuhuang",
-          "poi_name": "玉皇山·玄天宗",
-          "companions": [
-            "韩广",
-            "弥勒",
-            "元始天尊",
-            "观音"
-          ]
-        }
-      ],
-      "relations": [
-        {
-          "target_id": "char_001",
-          "target_name": "孟奇",
-          "type": "同章交集",
-          "weight": 13,
-          "curated": false
-        },
-        {
-          "target_id": "char_062",
-          "target_name": "韩广",
-          "type": "同章交集",
-          "weight": 9,
-          "curated": false
-        },
-        {
-          "target_id": "char_106",
-          "target_name": "如来",
-          "type": "同章交集",
-          "weight": 8,
-          "curated": false
-        },
-        {
-          "target_id": "char_011",
-          "target_name": "空闻",
-          "type": "同章交集",
-          "weight": 7,
-          "curated": false
-        },
-        {
-          "target_id": "char_031",
-          "target_name": "冲和",
-          "type": "同章交集",
-          "weight": 7,
-          "curated": false
-        },
-        {
-          "target_id": "char_021",
-          "target_name": "菩提古佛",
-          "type": "同章交集",
-          "weight": 7,
-          "curated": false
-        },
-        {
-          "target_id": "char_071",
-          "target_name": "天帝",
-          "type": "同章交集",
-          "weight": 7,
-          "curated": false
-        },
-        {
-          "target_id": "char_078",
-          "target_name": "六道轮回之主",
-          "type": "同章交集",
-          "weight": 5,
-          "curated": false
-        },
-        {
-          "target_id": "char_042",
-          "target_name": "苏无名",
-          "type": "同章交集",
-          "weight": 5,
-          "curated": false
-        },
-        {
-          "target_id": "char_033",
-          "target_name": "陆大先生",
-          "type": "同章交集",
-          "weight": 5,
-          "curated": false
-        },
-        {
-          "target_id": "char_028",
-          "target_name": "元始天尊",
-          "type": "同章交集",
-          "weight": 5,
-          "curated": false
-        },
-        {
-          "target_id": "char_108",
-          "target_name": "古尔多",
-          "type": "同章交集",
-          "weight": 5,
-          "curated": false
-        },
-        {
-          "target_id": "char_470",
-          "target_name": "白虎妖王",
-          "type": "同章交集",
-          "weight": 4,
-          "curated": false
-        },
-        {
-          "target_id": "char_066",
-          "target_name": "欢喜菩萨",
-          "type": "同章交集",
-          "weight": 4,
-          "curated": false
-        },
-        {
-          "target_id": "char_003",
-          "target_name": "江芷微",
-          "type": "同章交集",
-          "weight": 3,
-          "curated": false
-        },
-        {
-          "target_id": "char_022",
-          "target_name": "阿弥陀佛",
-          "type": "同章交集",
-          "weight": 3,
           "curated": false
         }
       ]
@@ -124933,6 +124967,13 @@
           "curated": false
         },
         {
+          "target_id": "char_248",
+          "target_name": "朱吾",
+          "type": "同章交集",
+          "weight": 4,
+          "curated": false
+        },
+        {
           "target_id": "char_146",
           "target_name": "妖皇",
           "type": "同章交集",
@@ -124949,13 +124990,6 @@
         {
           "target_id": "char_134",
           "target_name": "云中子",
-          "type": "同章交集",
-          "weight": 3,
-          "curated": false
-        },
-        {
-          "target_id": "char_248",
-          "target_name": "朱吾",
           "type": "同章交集",
           "weight": 3,
           "curated": false
@@ -125304,7 +125338,7 @@
       "bio": "江湖名宿，人称“祖奶奶”。",
       "signatures": [],
       "techniques_by_realm": {},
-      "career_summary": "【身份与境界】隶属世家江湖（江湖），境界/榜单定位：法身。江湖称「祖奶奶」。【登场跨度】全书共登场 5 章、累计提及 6 次；初见于 第4卷 · 第二百九十四章 天榜和地榜更新，末见于 第5卷 · 第十二章 再起波澜。【足迹与交集】主要活动于画眉山庄、神都（大晋皇城）、玉皇山·玄天宗、卢龙（映月潭）等处，核心关联人物包括孟奇、苏无名、不仁楼楼主、叶玉琦。【关键节点】代表性登场章节：第4卷《第二百九十四章 天榜和地榜更新》；第4卷《第二百九十七章 狂客与狂刀》；第4卷《第三百六十一章 接下来的打算》。",
+      "career_summary": "【身份与境界】隶属世家江湖（江湖），境界/榜单定位：法身。江湖称「祖奶奶」。【登场跨度】全书共登场 5 章、累计提及 6 次；初见于 第4卷 · 第二百九十四章 天榜和地榜更新，末见于 第5卷 · 第十二章 再起波澜。【足迹与交集】主要活动于画眉山庄、神都（大晋皇城）、玉皇山·玄天宗、卢龙（映月潭）等处，核心关联人物包括孟奇、苏无名、守静道人、不仁楼楼主。【关键节点】代表性登场章节：第4卷《第二百九十四章 天榜和地榜更新》；第4卷《第二百九十七章 狂客与狂刀》；第4卷《第三百六十一章 接下来的打算》。",
       "career_stages": [
         {
           "volume": 4,
@@ -125355,10 +125389,10 @@
             "江芷微",
             "阮玉书",
             "王思远",
-            "高览",
-            "魔皇"
+            "守静道人",
+            "高览"
           ],
-          "narrative": "在「第五卷 · 人皇北周天下」（大周一统）阶段，共登场 2 章（提及 2 次），主要现身于四秀山·浣花剑派、九重天·瑶池，同章交集较多的人物为江芷微、阮玉书、王思远、高览、魔皇。关键节点章节包括《第一章 一盏残灯，倾塌的山门》、《第十二章 再起波澜》。"
+          "narrative": "在「第五卷 · 人皇北周天下」（大周一统）阶段，共登场 2 章（提及 2 次），主要现身于四秀山·浣花剑派、九重天·瑶池，同章交集较多的人物为江芷微、阮玉书、王思远、守静道人、高览。关键节点章节包括《第一章 一盏残灯，倾塌的山门》、《第十二章 再起波澜》。"
         }
       ],
       "mentions": 6,
@@ -125521,6 +125555,13 @@
           "curated": false
         },
         {
+          "target_id": "char_395",
+          "target_name": "守静道人",
+          "type": "同章交集",
+          "weight": 3,
+          "curated": false
+        },
+        {
           "target_id": "char_396",
           "target_name": "不仁楼楼主",
           "type": "同章交集",
@@ -125607,13 +125648,6 @@
         {
           "target_id": "char_236",
           "target_name": "邱万生",
-          "type": "同章交集",
-          "weight": 1,
-          "curated": false
-        },
-        {
-          "target_id": "char_336",
-          "target_name": "明通",
           "type": "同章交集",
           "weight": 1,
           "curated": false
@@ -133940,10 +133974,10 @@
       "tier": "minor",
       "portrait": "../assets/v6_bespoke/portraits/char_478.webp",
       "portrait_stages": [],
-      "bio": "绰号「血牙神捕、广成天尊」，活跃于第3—8卷的原著人物（天榜），常现于神都（大晋皇城）、九重天·瑶池、昆仑·玉虚宫、平津（崔氏），与孟奇、顾小桑、元始天尊、赵恒等有同章交集。",
+      "bio": "绰号「血牙神捕、广成天尊」，活跃于第3—8卷的原著人物（天榜），常现于神都（大晋皇城）、九重天·瑶池、昆仑·玉虚宫、平津（崔氏），与孟奇、顾小桑、赵恒、阮玉书等有同章交集。",
       "signatures": [],
       "techniques_by_realm": {},
-      "career_summary": "【身份与境界】隶属玉虚主角团（江湖 / 原著人物），境界/榜单定位：天榜。江湖称「血牙神捕 / 广成天尊」。【登场跨度】全书共登场 38 章、累计提及 135 次；初见于 第3卷 · 第二百章 一刀两断，末见于 第8卷 · 第十章 一声钟响召同门。【足迹与交集】主要活动于神都（大晋皇城）、九重天·瑶池、昆仑·玉虚宫、平津（崔氏）等处，核心关联人物包括孟奇、顾小桑、元始天尊、赵恒。【关键节点】代表性登场章节：第3卷《第二百章 一刀两断》；第4卷《第一百八十章 只叹江湖几人回》；第6卷《第十一章 但愿人长久》。",
+      "career_summary": "【身份与境界】隶属玉虚主角团（江湖 / 原著人物），境界/榜单定位：天榜。江湖称「血牙神捕 / 广成天尊」。【登场跨度】全书共登场 38 章、累计提及 135 次；初见于 第3卷 · 第二百章 一刀两断，末见于 第8卷 · 第十章 一声钟响召同门。【足迹与交集】主要活动于神都（大晋皇城）、九重天·瑶池、昆仑·玉虚宫、平津（崔氏）等处，核心关联人物包括孟奇、顾小桑、赵恒、阮玉书。【关键节点】代表性登场章节：第3卷《第二百章 一刀两断》；第4卷《第一百八十章 只叹江湖几人回》；第6卷《第十一章 但愿人长久》。",
       "career_stages": [
         {
           "volume": 3,
@@ -134034,11 +134068,11 @@
           "companions": [
             "元始天尊",
             "孟奇",
-            "道德天尊",
             "灵宝天尊",
-            "真武大帝"
+            "真武大帝",
+            "陆大先生"
           ],
-          "narrative": "在「第六卷 · 玉虚传说彼岸」（大周一统）阶段，共登场 5 章（提及 5 次），主要现身于昆仑·玉虚宫、护国观、罗城，同章交集较多的人物为元始天尊、孟奇、道德天尊、灵宝天尊、真武大帝。关键节点章节包括《第十一章 但愿人长久》、《第八十六章 截教》、《第一百八十二章 神仙业位图》。"
+          "narrative": "在「第六卷 · 玉虚传说彼岸」（大周一统）阶段，共登场 5 章（提及 5 次），主要现身于昆仑·玉虚宫、护国观、罗城，同章交集较多的人物为元始天尊、孟奇、灵宝天尊、真武大帝、陆大先生。关键节点章节包括《第十一章 但愿人长久》、《第八十六章 截教》、《第一百八十二章 神仙业位图》。"
         },
         {
           "volume": 7,
@@ -134226,7 +134260,7 @@
           "target_id": "char_001",
           "target_name": "孟奇",
           "type": "同章交集",
-          "weight": 76,
+          "weight": 74,
           "curated": false
         },
         {
@@ -134234,13 +134268,6 @@
           "target_name": "顾小桑",
           "type": "同章交集",
           "weight": 48,
-          "curated": false
-        },
-        {
-          "target_id": "char_028",
-          "target_name": "元始天尊",
-          "type": "同章交集",
-          "weight": 24,
           "curated": false
         },
         {
@@ -134253,6 +134280,13 @@
         {
           "target_id": "char_005",
           "target_name": "阮玉书",
+          "type": "同章交集",
+          "weight": 22,
+          "curated": false
+        },
+        {
+          "target_id": "char_028",
+          "target_name": "元始天尊",
           "type": "同章交集",
           "weight": 22,
           "curated": false
@@ -134275,21 +134309,21 @@
           "target_id": "char_054",
           "target_name": "叶玉琦",
           "type": "同章交集",
-          "weight": 17,
+          "weight": 15,
           "curated": false
         },
         {
-          "target_id": "char_106",
-          "target_name": "如来",
+          "target_id": "char_181",
+          "target_name": "金皇",
           "type": "同章交集",
-          "weight": 14,
+          "weight": 13,
           "curated": false
         },
         {
-          "target_id": "char_078",
-          "target_name": "六道轮回之主",
+          "target_id": "char_043",
+          "target_name": "司马石",
           "type": "同章交集",
-          "weight": 14,
+          "weight": 13,
           "curated": false
         }
       ]
@@ -147446,10 +147480,10 @@
             "孟奇",
             "冲和",
             "韩广",
-            "白虎妖王",
-            "陆大先生"
+            "守静道人",
+            "白虎妖王"
           ],
-          "narrative": "在「第四卷 · 西域东海风云」（正邪大战）阶段，共登场 2 章（提及 2 次），主要现身于纯阳宗、砀山，同章交集较多的人物为孟奇、冲和、韩广、白虎妖王、陆大先生。关键节点章节包括《第六十四章 白热化》、《第一百六十七章 老祖宗》。"
+          "narrative": "在「第四卷 · 西域东海风云」（正邪大战）阶段，共登场 2 章（提及 2 次），主要现身于纯阳宗、砀山，同章交集较多的人物为孟奇、冲和、韩广、守静道人、白虎妖王。关键节点章节包括《第六十四章 白热化》、《第一百六十七章 老祖宗》。"
         },
         {
           "volume": 6,
@@ -147578,7 +147612,7 @@
             "冲和",
             "孟奇",
             "韩广",
-            "白虎妖王"
+            "守静道人"
           ]
         },
         {
@@ -171739,6 +171773,13 @@
           "curated": false
         },
         {
+          "target_id": "char_199",
+          "target_name": "孔雀妖王",
+          "type": "同章交集",
+          "weight": 4,
+          "curated": false
+        },
+        {
           "target_id": "char_054",
           "target_name": "叶玉琦",
           "type": "同章交集",
@@ -171748,13 +171789,6 @@
         {
           "target_id": "char_002",
           "target_name": "顾小桑",
-          "type": "同章交集",
-          "weight": 3,
-          "curated": false
-        },
-        {
-          "target_id": "char_020",
-          "target_name": "魔佛",
           "type": "同章交集",
           "weight": 3,
           "curated": false
@@ -172646,6 +172680,13 @@
         {
           "target_id": "char_065",
           "target_name": "血衣教主",
+          "type": "同章交集",
+          "weight": 1,
+          "curated": false
+        },
+        {
+          "target_id": "char_395",
+          "target_name": "守静道人",
           "type": "同章交集",
           "weight": 1,
           "curated": false
@@ -174983,7 +175024,7 @@
         "source": "char_001",
         "target": "char_030",
         "type": "指点",
-        "weight": 392,
+        "weight": 390,
         "curated": true
       },
       {
@@ -175095,7 +175136,7 @@
         "source": "char_028",
         "target": "char_030",
         "type": "同门/兄弟",
-        "weight": 257,
+        "weight": 255,
         "curated": true
       },
       {
@@ -176327,7 +176368,7 @@
         "source": "char_020",
         "target": "char_030",
         "type": "同章交集",
-        "weight": 168,
+        "weight": 166,
         "curated": false
       },
       {
@@ -176513,13 +176554,6 @@
         "curated": false
       },
       {
-        "source": "char_030",
-        "target": "char_071",
-        "type": "同章交集",
-        "weight": 140,
-        "curated": false
-      },
-      {
         "source": "char_002",
         "target": "char_059",
         "type": "同章交集",
@@ -176543,6 +176577,13 @@
       {
         "source": "char_062",
         "target": "char_108",
+        "type": "同章交集",
+        "weight": 138,
+        "curated": false
+      },
+      {
+        "source": "char_030",
+        "target": "char_071",
         "type": "同章交集",
         "weight": 138,
         "curated": false

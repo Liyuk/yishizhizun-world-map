@@ -1330,6 +1330,12 @@ def main():
         encoding="utf-8",
     )
     print(f"v5.0 BUILD OK: {len(regions)} zones | {len(pois)} POIs | {len(routes)} routes | {len(props)} plane props | {sum(len(v) for v in sw_props.values())} SW props | {len(interiors)} L2 interiors ({sum(len(v['buildings']) for v in interiors.values())} bldgs, {sum(len(v.get('props', [])) for v in interiors.values())} L2 props)")
+    import sys
+    _scripts_dir = str(Path(__file__).resolve().parent)
+    if _scripts_dir not in sys.path:
+        sys.path.insert(0, _scripts_dir)
+    from build_asset_catalog import main as build_asset_catalog_main
+    build_asset_catalog_main()
 
 
 if __name__ == "__main__":

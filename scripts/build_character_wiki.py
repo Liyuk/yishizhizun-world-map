@@ -1562,6 +1562,15 @@ def main():
             "name": "阮瑶光",
             "add_aliases": ["阮摇光"],
         },
+        "char_199": {
+            "add_aliases": ["孔雀妖王大离", "大离"],
+        },
+        "char_248": {
+            "add_aliases": ["白泽妖王朱吾"],
+        },
+        "char_395": {
+            "add_aliases": ["守静"],
+        },
         "char_548": {
             "camp": "诸天小世界",
             "faction": "九乡世界 · 聚神庄",

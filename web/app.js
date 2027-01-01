@@ -2250,7 +2250,7 @@
     const F = (window.CODEX_DATA && window.CODEX_DATA.factions) || [];
     panelBody.innerHTML = `<h2 class="d-title">势力版图高亮（${F.length}）</h2>
       <p style="font-size:12px;color:#5a4128;margin:4px 0 10px;">点击任意势力即可在世界地图上高亮其全部据点。</p>
-      <div class="btn-row"><button class="p-btn dark" id="btnClrFac">清除高亮</button><a class="p-btn" href="wiki.html?v=771#/factions" style="text-decoration:none;display:inline-flex;align-items:center;">打开势力图鉴 ↗</a></div>
+      <div class="btn-row"><button class="p-btn dark" id="btnClrFac">清除高亮</button><a class="p-btn" href="wiki.html?v=820#/factions" style="text-decoration:none;display:inline-flex;align-items:center;">打开势力图鉴 ↗</a></div>
       <div class="card-list">${F.map((f) => `<div class="mini-card" data-fac="${f.id}"><div><div class="mc-title"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${f.color};margin-right:6px;"></span>${f.name}</div><div class="mc-desc">${f.camp} · ${f.pois.length} 处据点</div></div></div>`).join("")}</div>`;
     document.getElementById("btnClrFac").onclick = () => clearFactionHighlight();
     panelBody.querySelectorAll("[data-fac]").forEach((el) => {
