@@ -179,7 +179,10 @@
       qingling: null,
       tiaoxi: null
     },
-    questStats: { completed: 0, failed: 0 }
+    questStats: { completed: 0, failed: 0 },
+    relations: {},
+    karma: 0,
+    bounty: 0
   };
   var state = JSON.parse(JSON.stringify(defaults));
   var pendingEvents = null;
@@ -529,6 +532,10 @@
       } else state.bagExpansions = 0;
     }
     state.bagExpansions = Math.max(0, Math.min(18, Math.floor(Number(state.bagExpansions))));
+    if (!state.relations || typeof state.relations !== "object" || Array.isArray(state.relations)) state.relations = {};
+    if (state.karma == null && state.sin != null) state.karma = Number(state.sin) || 0;
+    state.karma = Math.max(0, Math.min(100, Math.round(Number(state.karma) || 0)));
+    state.bounty = Math.max(0, Math.round(Number(state.bounty) || 0));
     delete state.bagTier;
     if (!state.tradeCargo || typeof state.tradeCargo !== "object" || Array.isArray(state.tradeCargo)) state.tradeCargo = {};
     if (!state.tradeMarket || typeof state.tradeMarket !== "object") state.tradeMarket = { lastDecayDay: 1, saturation: {}, stockUsed: {}, swVisit: {} };

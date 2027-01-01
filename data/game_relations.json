@@ -1,0 +1,229 @@
+{
+  "version": 1,
+  "note": "游戏专属：江湖关系网与杀业悬赏配置。isGameOnly 条目不回写舆图/百科。",
+  "affinityTiers": [
+    {
+      "id": "deadly",
+      "name": "死敌",
+      "min": -100
+    },
+    {
+      "id": "grudge",
+      "name": "仇怨",
+      "min": -69
+    },
+    {
+      "id": "cold",
+      "name": "冷淡",
+      "min": -29
+    },
+    {
+      "id": "known",
+      "name": "相识",
+      "min": -9
+    },
+    {
+      "id": "friendly",
+      "name": "友善",
+      "min": 20
+    },
+    {
+      "id": "close",
+      "name": "至交",
+      "min": 50
+    },
+    {
+      "id": "life",
+      "name": "生死之交",
+      "min": 80
+    }
+  ],
+  "rules": {
+    "giftCost": 8,
+    "giftGain": 8,
+    "sparGain": 6,
+    "askGain": 3,
+    "askPractice": 6,
+    "masterPracticeBonus": 4,
+    "swornMin": 70,
+    "swornMax": 3,
+    "partyMax": 4,
+    "grudgeAt": -30,
+    "masterMeritDiscount": 0.15,
+    "friendlyDiscount": 0.05,
+    "closeDiscount": 0.1
+  },
+  "blockedNames": [
+    "孟奇",
+    "苏孟",
+    "真定",
+    "天帝",
+    "青帝",
+    "元始天尊",
+    "灵宝天尊",
+    "道德天尊",
+    "阿难",
+    "魔佛阿难",
+    "六道轮回之主",
+    "无生老母",
+    "金皇",
+    "妖皇",
+    "伏羲",
+    "女娲",
+    "菩提",
+    "道尊",
+    "佛祖",
+    "阿弥陀佛",
+    "如来",
+    "接引",
+    "准提",
+    "西王母",
+    "玉皇",
+    "截教教主",
+    "通天教主",
+    "太上老君",
+    "广成子",
+    "南华",
+    "魔皇",
+    "天尊",
+    "古佛"
+  ],
+  "socialArchetypes": [
+    "tavern",
+    "arena",
+    "hall",
+    "sacred_hall",
+    "manor",
+    "imperial_yamen"
+  ],
+  "karmaTiers": [
+    {
+      "at": 30,
+      "name": "恶名昭彰",
+      "bounty": 300
+    },
+    {
+      "at": 60,
+      "name": "六扇门通缉",
+      "bounty": 1200
+    },
+    {
+      "at": 90,
+      "name": "天下公敌",
+      "bounty": 5000
+    }
+  ],
+  "karmaSources": {
+    "duel": {
+      "name": "正邪决斗",
+      "delta": 0
+    },
+    "counter": {
+      "name": "邪派伏击反杀",
+      "delta": 0
+    },
+    "innocent": {
+      "name": "滥杀无辜",
+      "delta": 15
+    },
+    "yamen": {
+      "name": "强闯官府",
+      "delta": 20
+    },
+    "rob": {
+      "name": "劫掠商旅",
+      "delta": 12
+    }
+  },
+  "cleansing": {
+    "surrender": {
+      "karmaDrop": 20,
+      "silverPerKarma": 6
+    },
+    "chant": {
+      "karmaDrop": 8
+    },
+    "demonHunt": {
+      "karmaDrop": 10
+    }
+  },
+  "orthodoxFactions": [
+    "fac_shaolin",
+    "fac_xijiange",
+    "fac_zhenwu",
+    "fac_yuxugong",
+    "fac_huanhua",
+    "fac_xuantian",
+    "fac_dajin",
+    "fac_liushanmen"
+  ],
+  "demonFactions": [
+    {
+      "id": "fac_xueyijiao",
+      "name": "血衣教",
+      "alignment": "魔道",
+      "isGameOnly": true,
+      "initialRep": -15,
+      "hqPoi": "poi_xueyijiao",
+      "note": "荒荡山血衣教，魔道左道"
+    },
+    {
+      "id": "fac_xiuluosi",
+      "name": "修罗寺",
+      "alignment": "魔道",
+      "isGameOnly": true,
+      "initialRep": -15,
+      "hqPoi": "poi_xiuluosi",
+      "note": "灵山一脉堕魔之修罗寺"
+    },
+    {
+      "id": "fac_sunvdao",
+      "name": "素女道",
+      "alignment": "魔道/旁门",
+      "isGameOnly": true,
+      "initialRep": -5,
+      "hqPoi": "poi_sw_sunv_palace",
+      "note": "离华岛素女道"
+    },
+    {
+      "id": "fac_luojiao",
+      "name": "罗教",
+      "alignment": "神道/邪魔",
+      "isGameOnly": true,
+      "initialRep": -10,
+      "hqPoi": "poi_sanxiaodao",
+      "note": "沿用既有 fac_luojiao 声望键"
+    },
+    {
+      "id": "fac_shengsiwuchang",
+      "name": "生死无常宗",
+      "alignment": "魔道",
+      "isGameOnly": true,
+      "initialRep": -10,
+      "hqPoi": "poi_longtai",
+      "note": "龙台古墓界生死无常宗"
+    },
+    {
+      "id": "fac_mietianmen",
+      "name": "灭天门",
+      "alignment": "魔道",
+      "isGameOnly": true,
+      "initialRep": -15,
+      "hqPoi": "",
+      "note": "沿用既有 fac_mietianmen 声望键"
+    }
+  ],
+  "notDemonic": [
+    {
+      "name": "雪山派（大雪山）",
+      "reason": "持剑六派之一，正派"
+    },
+    {
+      "name": "九幽",
+      "reason": "独立界域，不是门派"
+    }
+  ],
+  "governmentPattern": "六扇门|府衙|县衙|衙门|政事堂|皇宫|官府",
+  "buddhistPattern": "寺|佛|禅|宝殿|舍利|功德池|白马",
+  "demonPoiPattern": "血衣|修罗|素女|罗教|灭天|生死无常|白骨|左道"
+}
