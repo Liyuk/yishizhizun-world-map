@@ -77,7 +77,7 @@
   function buildSummary(state) {
     state = state || currentState();
     return {
-      name: charName(state.protagonistId),
+      name: state.name || charName(state.protagonistId),
       realm: state.realm || "开窍",
       merit: Number(state.merit) || 0,
       origin: state.originLabel || state.origin || "",
@@ -187,7 +187,7 @@
       uid: rec.uid || uid,
       rev: Number(rec.rev) || 0,
       ts: Number(rec.ts) || 0,
-      name: summary.name || charName(rec.state && rec.state.protagonistId),
+      name: saved.name || summary.name || charName(saved.protagonistId),
       realm: summary.realm || (rec.state && rec.state.realm) || "开窍",
       merit: summary.merit != null ? summary.merit : (rec.state && rec.state.merit) || 0,
       origin: summary.origin || "",
@@ -200,11 +200,11 @@
     return cloudStatus;
   }
 
-  function applyState(state, fresh) {
+  function applyState(state) {
     if (!window.GameState || !state || typeof state !== "object" || Array.isArray(state)) return false;
     restoring = true;
     try {
-      window.GameState.restore(clone(state), fresh);
+      window.GameState.restore(clone(state));
     } finally {
       restoring = false;
     }
@@ -415,97 +415,13 @@
     return { ok: true, summary: getSummary() };
   }
 
-  function emptyFighter() {
-    return {
-      outer: 100,
-      inner: 100,
-      breath: 60,
-      posture: 60,
-      orbs: 2,
-      parts: { head: 0, chest: 0, belly: 0, hand: 0, foot: 0 },
-      guard: false
-    };
-  }
-
-  function partyFor(protagonistId) {
-    var ids = [protagonistId];
-    ["char_001", "char_003", "char_004", "char_002"].forEach(function (id) {
-      if (ids.length >= 3) return;
-      if (ids.indexOf(id) < 0) ids.push(id);
-    });
-    while (ids.length < 3) ids.push(protagonistId);
-    return ids.slice(0, 3);
-  }
-
-  function resolveProfile(profile) {
-    profile = profile || {};
-    var origin = profile.origin || "shaolin";
-    var canonId = profile.canonId || profile.protagonistId || "";
-    var protagonistId = "char_001";
-    var originLabel = "少林杂役";
-    var poi = "poi_shaolin";
-    if (origin === "clan") {
-      protagonistId = "char_003";
-      originLabel = "世家子弟";
-      poi = "poi_shendu";
-    } else if (origin === "wanderer") {
-      protagonistId = "char_004";
-      originLabel = "散修剑客";
-      poi = "poi_maoling";
-    } else if (origin === "sect") {
-      originLabel = "宗门外门";
-    } else if (origin === "canon") {
-      protagonistId = canonId || "char_001";
-      originLabel = "原著角色直扮";
-      poi = "poi_shaolin";
-    }
-    if (profile.protagonistId) protagonistId = profile.protagonistId;
-    return {
-      origin: origin,
-      originLabel: profile.originLabel || originLabel,
-      protagonistId: protagonistId,
-      weapon: profile.weapon || "刀",
-      currentPoiId: profile.currentPoiId || poi
-    };
-  }
-
   function resetSave(profile) {
-    var cfg = resolveProfile(profile);
-    var prev = window.GameState && window.GameState.get ? window.GameState.get() : {};
-    var partyIds = partyFor(cfg.protagonistId);
-    var next = {
-      scene: "map",
-      protagonistId: cfg.protagonistId,
-      realm: "开窍",
-      outerHp: 100,
-      outerMax: 100,
-      innerHp: 100,
-      innerMax: 100,
-      merit: 1200,
-      calendar: window.GameCalendar.normalize(window.GameCalendar.DEFAULT_START),
-      shichenMax: 12,
-      lastSamsaraDay: 0,
-      samsaraPromptedDay: 0,
-      partyIds: partyIds,
-      activeQuest: null,
-      currentPoiId: cfg.currentPoiId,
-      activeL2Id: null,
-      ownedIds: [],
-      audio: clone(prev.audio || { muted: false, volume: 0.65 }),
-      battle: {
-        leftId: partyIds[0],
-        rightId: partyIds[1] || partyIds[0],
-        realmKey: "xuqi_kaiqiao",
-        left: emptyFighter(),
-        right: emptyFighter(),
-        log: []
-      },
-      origin: cfg.origin,
-      originLabel: cfg.originLabel,
-      weapon: cfg.weapon,
-      started: true
-    };
-    applyState(next, true);
+    restoring = true;
+    try {
+      window.GameState.initNewGame(profile);
+    } finally {
+      restoring = false;
+    }
     armed = true;
     return saveLocal(false);
   }

@@ -367,7 +367,7 @@
 }
 .decree-banner h2 {
   margin: 0 0 4px;
-  font-family: var(--font-serif);
+  font-family: var(--font-banner);
   font-size: 18px;
   letter-spacing: 0.14em;
   color: var(--gold-bright);
@@ -1211,4 +1211,72 @@
   background: var(--jade);
   border-color: #f2ebca;
   box-shadow: 0 0 0 3px #336e5799, 0 0 13px #81e6b5;
+}
+
+.practice-panel, .acupoint-panel {
+  margin-block: 20px;
+}
+.practice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 8px;
+  margin-block: 8px;
+}
+.practice-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 7px;
+  padding: 10px;
+  border: 1px solid var(--gold-line);
+  background: #161712;
+}
+.practice-progress {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 6px;
+  accent-color: #bfa363;
+}
+.practice-percent, .acupoint-stats { color: var(--gold-bright); }
+.acupoint-chart {
+  border: 1px solid var(--gold-line);
+  background: radial-gradient(ellipse, #373528, #171910 72%);
+}
+.acupoint-chart svg {
+  display: block;
+  width: min(100%, 320px);
+  margin-inline: auto;
+}
+.acupoint-silhouette {
+  stroke: #8c8050;
+  stroke-width: 0.8;
+  fill: #b1a37112;
+}
+.acupoint-link {
+  stroke: #716441;
+  stroke-width: 0.9;
+  fill: none;
+}
+.acupoint-link.is-lit {
+  stroke: #e8c574;
+  stroke-width: 1.6;
+  filter: drop-shadow(0 0 2px #e8c574);
+}
+.acupoint-node { cursor: pointer; color: #a99d81; outline: none; }
+.acupoint-node.is-ready { color: #ded0aa; }
+.acupoint-node.is-lit { color: #ffe1a1; cursor: default; }
+.acupoint-node circle { fill: #22231c; stroke: currentColor; }
+.acupoint-node .acupoint-hit { fill: transparent; stroke: transparent; }
+.acupoint-node.is-lit circle:not(.acupoint-hit) {
+  fill: #ffda83;
+  filter: drop-shadow(0 0 3px #ffda83);
+}
+.acupoint-node:hover circle,
+.acupoint-node:focus-visible circle { stroke: #ffe1a1; }
+.acupoint-node text {
+  fill: currentColor;
+  font: 9px var(--font-serif);
+  paint-order: stroke;
+  stroke: #181910;
+  stroke-width: 2px;
 }

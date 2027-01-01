@@ -2,15 +2,24 @@
   "use strict";
 
   var SAMPLE_RATE = 22050;
-  var NAMES = ["guqin", "page", "slash", "thunder", "guard", "merit"];
+  var NAMES = ["page", "slash", "thunder", "guard", "merit"];
   var howls = {};
-  var blobUrls = [];
   var muted = false;
   var volume = 0.65;
   var inited = false;
-  var bgmUnlocked = false;
-  var bgmWanted = false;
-  var unlockBound = false;
+  const sceneKeys = {
+    bgm_title: ["title", "atlas_wiki"],
+    bgm_map_central: ["map_central", "travel_default"],
+    bgm_sect_orthodox: ["sect_orthodox"],
+    bgm_battle_normal: ["battle_normal"]
+  };
+  const tracks = Object.fromEntries(Object.entries(sceneKeys).map(([key, scenes]) =>
+    [key, { file: "../assets/audio/bgm/" + key + ".mp3", loop: true, scenes }]
+  ));
+  const voices = new Map();
+  const gestures = ["pointerdown", "keydown", "click"];
+  let wanted, active, pending, frame;
+  let unlockBound = false;
 
   function clamp01(v) {
     v = Number(v);
@@ -87,19 +96,6 @@
     return buf;
   }
 
-  function crossfadeLoop(buf, fadeSec) {
-    var n = Math.min(Math.floor(buf.length / 3), Math.floor(fadeSec * SAMPLE_RATE));
-    if (n < 8) return buf;
-    for (var i = 0; i < n; i++) {
-      var w = i / n;
-      var a = buf[i];
-      var b = buf[buf.length - n + i];
-      buf[i] = a * w + b * (1 - w);
-      buf[buf.length - n + i] = b * (1 - w) + a * w;
-    }
-    return buf;
-  }
-
   function noiseBurst(seconds, color) {
     var buf = makeBuffer(seconds);
     var last = 0;
@@ -122,24 +118,6 @@
     return buf;
   }
 
-  function karplus(freq, seconds, decay) {
-    var n = Math.max(1, Math.floor(seconds * SAMPLE_RATE));
-    var period = Math.max(2, Math.round(SAMPLE_RATE / freq));
-    var ring = new Float32Array(period);
-    for (var i = 0; i < period; i++) ring[i] = Math.random() * 2 - 1;
-    var out = new Float32Array(n);
-    var idx = 0;
-    var damp = decay == null ? 0.996 : decay;
-    for (var s = 0; s < n; s++) {
-      var next = (idx + 1) % period;
-      var v = ring[idx];
-      out[s] = v;
-      ring[idx] = 0.5 * (v + ring[next]) * damp;
-      idx = next;
-    }
-    return out;
-  }
-
   function tone(freq, seconds, harmonics) {
     var buf = makeBuffer(seconds);
     var hs = harmonics || [1];
@@ -152,42 +130,6 @@
       buf[i] = v;
     }
     return buf;
-  }
-
-  function synthGuqin() {
-    var dur = 10.4;
-    var buf = makeBuffer(dur);
-    var scale = [196.0, 220.0, 246.94, 293.66, 329.63, 392.0, 440.0, 493.88, 587.33];
-    var phrase = [
-      [0.15, 5, 2.4, 0.42],
-      [0.95, 3, 2.1, 0.34],
-      [1.85, 7, 2.6, 0.38],
-      [2.7, 4, 2.2, 0.3],
-      [3.55, 6, 2.5, 0.36],
-      [4.5, 2, 2.0, 0.28],
-      [5.35, 8, 2.4, 0.33],
-      [6.2, 5, 2.3, 0.31],
-      [7.05, 1, 2.1, 0.27],
-      [7.9, 4, 2.2, 0.3],
-      [8.7, 6, 2.0, 0.26],
-      [9.35, 3, 1.6, 0.22]
-    ];
-    for (var i = 0; i < phrase.length; i++) {
-      var p = phrase[i];
-      var note = karplus(scale[p[1]], p[2], 0.9972);
-      envExp(note, 0.004, 1.15);
-      addAt(buf, note, p[0], p[3]);
-      var over = karplus(scale[p[1]] * 2.003, p[2] * 0.7, 0.994);
-      envExp(over, 0.003, 2.2);
-      addAt(buf, over, p[0] + 0.01, p[3] * 0.18);
-    }
-    var drone = tone(98.0, dur, [1, 0.35, 0.12]);
-    for (var d = 0; d < drone.length; d++) {
-      var wobble = 0.5 + 0.5 * Math.sin((2 * Math.PI * d) / SAMPLE_RATE / 5.2);
-      buf[d] += drone[d] * 0.045 * wobble;
-    }
-    crossfadeLoop(buf, 0.35);
-    return normalize(buf, 0.72);
   }
 
   function synthPage() {
@@ -297,7 +239,6 @@
   }
 
   var SYNTH = {
-    guqin: synthGuqin,
     page: synthPage,
     slash: synthSlash,
     thunder: synthThunder,
@@ -305,136 +246,153 @@
     merit: synthMerit
   };
 
-  function applyHowlState() {
-    if (window.Howler) {
-      window.Howler.mute(muted);
-      window.Howler.volume(volume);
+  function applyVolume() {
+    window.Howler?.mute(muted);
+    window.Howler?.volume(volume);
+    for (const { media, gain } of voices.values()) {
+      media.muted = muted;
+      media.volume = volume * 0.55 * gain;
     }
-    NAMES.forEach(function (name) {
-      var h = howls[name];
-      if (!h) return;
-      h.mute(muted);
-      h.volume(name === "guqin" ? volume * 0.55 : volume);
-    });
   }
 
-  function makeHowl(name, url) {
-    if (typeof window.Howl !== "function") return null;
-    var isBgm = name === "guqin";
-    return new window.Howl({
-      src: [url],
-      format: ["wav"],
-      loop: isBgm,
-      volume: isBgm ? volume * 0.55 : volume,
-      mute: muted,
-      preload: true,
-      html5: false
-    });
+  function release(voice) {
+    voice.media.pause();
+    voice.media.removeAttribute("src");
+    voice.media.load();
+    voices.delete(voice.url);
+  }
+
+  function fadeTo(next) {
+    cancelAnimationFrame(frame);
+    active = next;
+    const start = performance.now();
+    const fades = [...voices.values()].map(voice => ({ voice, from: voice.gain, to: voice === next ? 1 : 0 }));
+
+    function update(now) {
+      const t = clamp01((now - start) / 550);
+      for (const { voice, from, to } of fades) voice.gain = from + (to - from) * t;
+      applyVolume();
+      if (t < 1) frame = requestAnimationFrame(update);
+      else for (const { voice, to } of fades) {
+        if (!to && voice !== pending) release(voice);
+      }
+    }
+
+    frame = requestAnimationFrame(update);
+  }
+
+  function bindUnlock(bind) {
+    if (unlockBound === bind) return;
+    unlockBound = bind;
+    for (const event of gestures) {
+      if (bind) document.addEventListener(event, unlockBgm, true);
+      else document.removeEventListener(event, unlockBgm, true);
+    }
+  }
+
+  function resolveTrack(keyOrScene) {
+    return Object.hasOwn(tracks, keyOrScene) ? tracks[keyOrScene] :
+      Object.values(tracks).find(track => track.scenes.includes(keyOrScene));
   }
 
   function startBgm() {
-    if (muted) return;
-    var h = howls.guqin;
-    if (!h) return;
-    if (!h.playing()) h.play();
-  }
+    const track = resolveTrack(wanted);
+    if (!track || muted) return;
+    const url = new URL(track.file, document.baseURI).href;
+    if (pending?.url === url || active?.url === url && !pending && !active.media.paused) return;
+    if (pending && pending !== active && !pending.gain) release(pending);
+    let voice = voices.get(url);
+    if (!voice) {
+      const media = new Audio(url);
+      voice = { url, media, gain: 0 };
+      voices.set(url, voice);
+    }
 
-  function onFirstGesture() {
-    unlockBgm();
-  }
-
-  function bindUnlock() {
-    if (unlockBound) return;
-    unlockBound = true;
-    var evs = ["pointerdown", "touchstart", "keydown", "click"];
-    evs.forEach(function (ev) {
-      document.addEventListener(ev, onFirstGesture, true);
+    voice.media.loop = track.loop;
+    pending = voice;
+    const attempt = voice.media.play();
+    attempt.then(() => {
+      if (pending !== voice || attempt !== voice.attempt) return;
+      pending = null;
+      bindUnlock(false);
+      fadeTo(voice);
+    }).catch(error => {
+      if (pending !== voice || attempt !== voice.attempt) return;
+      pending = null;
+      if (voice !== active && !voice.gain) release(voice);
+      if (error.name === "NotAllowedError") bindUnlock(true);
     });
+    voice.attempt = attempt;
+    applyVolume();
   }
 
-  function unbindUnlock() {
-    var evs = ["pointerdown", "touchstart", "keydown", "click"];
-    evs.forEach(function (ev) {
-      document.removeEventListener(ev, onFirstGesture, true);
-    });
-    unlockBound = false;
+  function playBgm(keyOrScene) {
+    if (!resolveTrack(keyOrScene)) return;
+    wanted = keyOrScene;
+    startBgm();
+  }
+
+  function playWorld() {
+    const s = window.GameState.get();
+    const world = window.WORLD_DATA;
+    const poi = world?.pois?.find(entry => entry.id === s.activeL2Id && entry.id === s.currentPoiId);
+    const faction = world?.factions?.find(entry => entry.hq_poi === poi?.id);
+    playBgm(poi?.category === "sect" && /^正道/.test(faction?.alignment || "") ? "sect_orthodox" : "map_central");
+  }
+
+  function unlockBgm() {
+    bindUnlock(false);
+    startBgm();
   }
 
   function init() {
     if (inited) return;
     inited = true;
-    NAMES.forEach(function (name) {
-      try {
-        var samples = SYNTH[name]();
-        var blob = encodeWav(samples, SAMPLE_RATE);
-        var url = URL.createObjectURL(blob);
-        blobUrls.push(url);
-        howls[name] = makeHowl(name, url);
-      } catch (err) {
-        howls[name] = null;
+    const settings = window.GameState?.get().audio;
+    muted = settings?.muted === true;
+    volume = clamp01(settings?.volume ?? volume);
+    applyVolume();
+    if (!/^https?:$/.test(location.protocol)) return;
+    fetch("../assets/audio/manifest.json").then(response => {
+      if (!response.ok) return null;
+      return response.json();
+    }).then(manifest => {
+      for (const [key, track] of Object.entries(manifest?.tracks || {})) {
+        if (typeof track?.file !== "string" || !track.file) continue;
+        const url = new URL(track.file, document.baseURI);
+        if (url.origin !== location.origin || !/^https?:$/.test(url.protocol)) continue;
+        tracks[key] = { file: url.href, loop: track.loop === true, scenes: Array.isArray(track.scenes) ? track.scenes : [] };
       }
-    });
-    applyHowlState();
-    bindUnlock();
+      startBgm();
+    }).catch(() => {});
   }
 
   function play(name) {
-    if (!inited) init();
-    if (!name || !howls[name]) return;
-    if (muted && name !== "guqin") return;
-    if (name === "guqin") {
-      bgmWanted = true;
-      if (!muted) startBgm();
-      return;
+    if (name === "guqin") return playBgm("title");
+    if (resolveTrack(name)) return playBgm(name);
+    if (muted || !NAMES.includes(name) || typeof window.Howl !== "function") return;
+    if (!howls[name]) {
+      const url = URL.createObjectURL(encodeWav(SYNTH[name](), SAMPLE_RATE));
+      howls[name] = new window.Howl({ src: [url], format: ["wav"] });
     }
     howls[name].play();
   }
 
   function setVolume(v) {
     volume = clamp01(v);
-    applyHowlState();
+    applyVolume();
     return volume;
   }
 
   function toggleMute() {
     muted = !muted;
-    applyHowlState();
-    if (muted) {
-      if (howls.guqin) howls.guqin.pause();
-    } else if (bgmWanted || bgmUnlocked) {
-      startBgm();
-    }
-    return muted;
-  }
-
-  function unlockBgm() {
-    if (!inited) init();
-    bgmUnlocked = true;
-    bgmWanted = true;
-    unbindUnlock();
-    if (window.Howler && window.Howler.ctx && window.Howler.ctx.state === "suspended") {
-      try {
-        window.Howler.ctx.resume();
-      } catch (e) {}
-    }
+    applyVolume();
     if (!muted) startBgm();
-  }
-
-  function isMuted() {
     return muted;
-  }
-
-  function getVolume() {
-    return volume;
   }
 
   window.GameAudio = {
-    init: init,
-    play: play,
-    setVolume: setVolume,
-    toggleMute: toggleMute,
-    unlockBgm: unlockBgm,
-    isMuted: isMuted,
-    getVolume: getVolume
+    init, play, playBgm, playWorld, setVolume, toggleMute, unlockBgm,
+    isMuted: () => muted, getVolume: () => volume
   };
 })();

@@ -300,6 +300,7 @@
     if (/极品宝兵/.test(t)) return 16;
     if (/上品宝兵|宝兵/.test(t)) return 12;
     if (/利器/.test(t)) return 6;
+    if (/凡品/.test(t)) return 3;
     if (/法衣|法器/.test(t)) return 8;
     return 8;
   }
@@ -425,9 +426,6 @@
       healInner: 0,
       healPart: 0,
       restoreBreath: 0,
-      ration: 0,
-      breakthrough: 0,
-      combatThrow: 0,
       silverValue: parsePriceSilver(raw.price),
       meritCost: parsePriceMerit(raw.price)
     };
@@ -443,20 +441,13 @@
       effect.restoreBreath = Math.max(effect.restoreBreath, 8);
       effect.healInner = Math.max(effect.healInner, 6);
     }
-    if (has(/内景|玉虚金丹|灌体|延寿|资质|太乙分神/, blob)) {
-      effect.breakthrough = has(/内景|灌体|玉虚金丹/, blob) ? 2 : 1;
-      effect.healInner = Math.max(effect.healInner, 16);
-    }
-    if (has(/毒|散|夺心|悲酥/, blob) && !has(/解药/, blob)) {
-      effect.combatThrow = has(/天崩|紫月|饿鬼/, blob) ? 16 : 12;
-    }
-    if (has(/解药/, blob)) {
+    if (has(/内景|玉虚金丹|灌体|延寿|资质|太乙分神/, blob)) effect.healInner = 16;
+    if (has(/解药|毒|夺心|悲酥/, blob)) {
+      effect.detox = 1;
       effect.healInner = Math.max(effect.healInner, 10);
-      effect.healOuter = Math.max(effect.healOuter, 8);
     }
-    if (!effect.healOuter && !effect.healInner && !effect.combatThrow && !effect.breakthrough) {
-      effect.healOuter = 8;
-    }
+    if (!effect.healOuter && !effect.healInner && !effect.restoreBreath) effect.healOuter = 8;
+    Object.assign(effect, raw.recovery);
     return effect;
   }
 
@@ -516,7 +507,6 @@
     if (has(/清神|通识符/, blob)) effect.restoreBreath = 6;
     if (has(/梨花针|袖箭|暗器/, blob)) effect.combatThrow = 18;
     if (has(/银票/, blob)) effect.silverValue = Math.max(effect.silverValue, 50);
-    if (has(/灌体|材料升华/, blob)) effect.breakthrough = 1;
     if (gear && gear.slot) {
       effect.combatThrow = effect.combatThrow;
     }
@@ -535,7 +525,8 @@
   }
 
   function pushItem(item) {
-    item.stats = statBonuses(item);
+    if (isOriginal(item.raw)) Object.assign(item, { isOriginal: true, source: "original" });
+    item.stats = item.category === "medicine" ? {} : statBonuses(item);
     CATALOG[item.id] = item;
     BY_CAT.all.push(item);
     if (BY_CAT[item.category]) BY_CAT[item.category].push(item);
@@ -595,6 +586,8 @@
       reflect: 0,
       tier: raw.tier || "",
       school: raw.school || "",
+      techniqueKind: raw.techniqueKind,
+      bodyPart: raw.bodyPart,
       desc: raw.desc || "",
       price: raw.price || "",
       priceMerit: parsePriceMerit(raw.price),
@@ -607,6 +600,24 @@
       },
       raw: raw
     };
+  }
+
+  function recoveryDescription(effect) {
+    return [
+      effect.healOuter && "恢复外伤 " + effect.healOuter,
+      effect.healInner && "恢复内伤 " + effect.healInner,
+      effect.healPart && "减轻部位伤势 " + effect.healPart,
+      effect.restoreBreath && "恢复真气 " + effect.restoreBreath,
+      effect.detox && "解毒清脉"
+    ].filter(Boolean).join(" · ");
+  }
+
+  function isOriginal(item) {
+    return item?.isOriginal === true || item?.source === "original";
+  }
+
+  function originalBadge(item) {
+    return (isOriginal(item) || isOriginal(item?.raw)) ? '<span class="orig-badge">同人原创</span>' : "";
   }
 
   function normalizeMedicine(raw) {
@@ -625,13 +636,13 @@
       defInner: 0,
       reflect: 0,
       tier: raw.kind || "丹药",
-      desc: raw.desc || "",
+      desc: recoveryDescription(effect),
       price: raw.price || "",
       priceMerit: effect.meritCost,
       priceSilver: effect.silverValue,
       poiName: "",
       effect: effect,
-      raw: raw
+      raw: { ...raw, desc: recoveryDescription(effect) }
     };
   }
 
@@ -692,6 +703,58 @@
     };
   }
 
+  const ORIGINAL_MANUALS = [
+    ["reed_blade", "折芦刀法", "cuipo", "hand", "少林寺", "基础刀法，以反腕斩压制对手兵刃。"],
+    ["eave_sword", "穿檐剑诀", "cuipo", "chest", "洗剑阁", "收肩藏锋，一剑取中线。"],
+    ["courtyard_staff", "扫庭棍法", "cuipo", "foot", "少林寺", "贴地横扫，逼对手移步露隙。"],
+    ["stone_palm", "推石掌", "cuipo", "belly", "真武派", "沉胯推掌，劲透中腹。"],
+    ["bridge_step", "过桥步", "qingling", "foot", "洗剑阁", "窄步换重，退身时仍能守住中线。"],
+    ["pine_guard", "抱松架", "huti", "chest", "少林寺", "合肘护胸，受力时以腰背卸劲。"],
+    ["ridge_step", "绕峰身法", "qingling", "foot", "玉虚宫", "斜身走弧，避开正面的追击。"],
+    ["lantern_breath", "守灯吐纳", "tiaoxi", "belly", "玉虚宫", "细匀吐纳，战中借片刻缓势回气。"],
+    ["river_guard", "抱潮劲", "huti", "hand", "真武派", "双臂交错引劲，稳住握兵的手臂。"]
+  ];
+
+  const ORIGINAL_WEAPONS = [
+    ["wood_staff", "榆木练棍", "凡品", "便于收势的齐眉棍。"],
+    ["river_blade", "渡川短刀", "凡品", "刀背厚实，便于近身招架。"],
+    ["reed_sword", "青芦剑", "利器", "剑脊窄直，适合刺击。"],
+    ["bell_staff", "镇钟棍", "宝兵", "裹铜棍首，横扫时易压住对方兵刃。"],
+    ["tide_sword", "横潮剑", "宝兵", "剑锋修长，擅取身前空隙。"],
+    ["cotton_robe", "夹棉僧衣", "凡品", "厚棉衬里，能缓冲钝击。"],
+    ["reed_armor", "织藤软甲", "利器", "藤条交织，兼顾防护和活动。"],
+    ["water_charm", "避水秘宝", "法器", "东海商旅随身携带的护身秘宝。"]
+  ];
+
+  const ORIGINAL_MEDICINES = [
+    ["bruise", "石苓伤药", 8, { healOuter: 24, healPart: 1 }],
+    ["qi", "松露回气丸", 12, { healOuter: 0, restoreBreath: 24 }],
+    ["inner", "竹露养息丹", 14, { healOuter: 0, healInner: 28 }],
+    ["detox", "清脉解毒散", 16, { healOuter: 0, detox: 1 }]
+  ];
+
+  function addOriginals() {
+    const source = { isOriginal: true, source: "original" };
+    ORIGINAL_MANUALS.forEach(([key, name, techniqueKind, bodyPart, school, desc]) => {
+      pushItem(normalizeManual({ ...source, id: "orig_tech_" + key, name, techniqueKind,
+        bodyPart, school, desc, tier: "筑基功法" }));
+    });
+    ORIGINAL_WEAPONS.forEach(([key, name, tier, traits]) => {
+      pushItem(normalizeWeapon({ ...source, id: "orig_" + key, name, tier, traits }));
+    });
+    ORIGINAL_MEDICINES.forEach(([key, name, price, recovery]) => {
+      pushItem(normalizeMedicine({ ...source, id: "orig_med_" + key, name, kind: "伤药",
+        price: price + "两", recovery }));
+    });
+    [
+      ["camel", "骆驼", "瀚海商队驯养的脚力。"],
+      ["waterskin", "水囊", "皮制水囊，可盛沙漠路上的饮水。"],
+      ["ferry_ticket", "船票", "东海渡口签发的渡船凭票。"]
+    ].forEach(([key, name, desc]) => {
+      pushItem(normalizeItem({ ...source, id: "orig_" + key, name, desc, kind: "行旅用品" }));
+    });
+  }
+
   function resetCatalog() {
     CATALOG = {};
     BY_CAT = { weapon: [], armor: [], manual: [], medicine: [], food: [], item: [], all: [] };
@@ -705,6 +768,7 @@
     (data.medicines || []).forEach(function (raw) { pushItem(normalizeMedicine(raw)); });
     (data.foods || []).forEach(function (raw) { pushItem(normalizeFood(raw)); });
     (data.items || []).forEach(function (raw) { pushItem(normalizeItem(raw)); });
+    addOriginals();
     inited = true;
     return BY_CAT.all.length;
   }
@@ -843,6 +907,8 @@
     parsePriceSilver: parsePriceSilver,
     slotForItem: slotForItem,
     resolveId: resolveId,
+    originalBadge: originalBadge,
+    bodyBonusPractice: 50,
     emptyEquipment: emptyEquipment
   };
 })();

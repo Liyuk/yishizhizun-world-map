@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "generator": "Google Lyria 4 via Flow Music (instrumental, non-commercial fan project)",
+  "tracks": {
+    "bgm_title": {
+      "title": "一世沧溟",
+      "file": "../assets/audio/bgm/bgm_title.mp3",
+      "loop": true,
+      "priority": "P0",
+      "bpm": 86,
+      "duration_sec": 85.0,
+      "scenes": ["title", "atlas_wiki"],
+      "source_title": "Fate Unbroken",
+      "source_url": "https://www.flowmusic.app/song/f4de7a28-d687-4afe-b4dc-b14e25aab036"
+    },
+    "bgm_map_central": {
+      "title": "万里神州",
+      "file": "../assets/audio/bgm/bgm_map_central.mp3",
+      "loop": true,
+      "priority": "P0",
+      "bpm": 94,
+      "duration_sec": 85.0,
+      "scenes": ["map_central", "travel_default"],
+      "source_title": "Verdant Horizon",
+      "source_url": "https://www.flowmusic.app/song/6736f291-9588-4d3e-be43-231986eb3244"
+    },
+    "bgm_sect_orthodox": {
+      "title": "古刹青灯",
+      "file": "../assets/audio/bgm/bgm_sect_orthodox.mp3",
+      "loop": true,
+      "priority": "P0",
+      "bpm": 66,
+      "duration_sec": 85.0,
+      "scenes": ["sect_orthodox"],
+      "source_title": "Misty Mountain Temple",
+      "source_url": "https://www.flowmusic.app/song/dde7c20d-1f97-42c4-9f0c-8bd2f0e5d6e8"
+    },
+    "bgm_battle_normal": {
+      "title": "寒刃交锋",
+      "file": "../assets/audio/bgm/bgm_battle_normal.mp3",
+      "loop": true,
+      "priority": "P0",
+      "bpm": 134,
+      "duration_sec": 85.0,
+      "scenes": ["battle_normal"],
+      "source_title": "Swift Steel",
+      "source_url": "https://www.flowmusic.app/song/26a27289-8e0c-499f-abe4-b67c5e45730a"
+    }
+  }
+}

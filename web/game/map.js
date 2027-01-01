@@ -328,6 +328,7 @@
       const showLabel = hasL2 || isQuest || isHere || p.id === selectedPoiId;
       const marker = L.marker(pxToLL(p.x, p.y), {
         riseOnHover: true,
+        title: p.name,
         icon: L.divIcon({
           className: "game-poi-icon",
           html: `<div class="game-poi-marker${hasL2 ? " has-l2" : ""}${isQuest ? " is-quest" : ""}${isHere ? " is-here" : ""}">
@@ -430,6 +431,7 @@
     const s = state();
     const here = s.currentPoiId === poi.id;
     const hasL2 = !!interiorOf(poi.id);
+    const services = window.GameServices.getServicesForPoi(poi);
     const trip = here ? null : estimateTravel(s.currentPoiId, poi.id);
     const travelLabel = here ? "已在此地" : "启程";
     el.innerHTML = `
@@ -444,10 +446,11 @@
           ${poi.recommended_realm ? `<span class="seal-tag">${esc(poi.recommended_realm)}</span>` : ""}
         </div>
         <p class="mission-desc">${esc(poi.canon_note || "真实界一处可踏足之地。")}</p>
-        <div class="party-card-sub">服务：${esc((poi.services || []).join(" · ") || "无")}</div>
+        <div class="party-card-sub">服务：${esc(services.map(service => service.label).join(" · ") || "无")}</div>
         ${trip ? tripPreview(trip, s.calendar) : ""}
         <div class="map-poi-figures">${figureChips(poi.key_figures)}</div>
         <button type="button" class="btn-gold" data-act="travel" ${here ? "disabled" : ""}>${window.GameIcons.svg("compass")} ${travelLabel}</button>
+        ${services.length ? `<button type="button" class="btn-gold" data-act="poi-services">${window.GameIcons.svg("scroll")} 据点服务</button>` : ""}
         ${hasL2 && here ? `<button type="button" class="btn-crimson" data-act="enter-l2">${window.GameIcons.svg("portal")} 步入内城</button>` : ""}
       </div>
     `;
@@ -468,6 +471,8 @@
       <button type="button" class="btn-ink" data-act="exit-l2">真实界</button>
       <span>/</span>
       <span>${esc((im && im.title) || (poi && poi.name) || "城池内图")}</span>
+      ${window.GameServices.getServicesForPoi(poi).length ?
+        `<button type="button" class="btn-gold" data-act="poi-services">据点服务</button>` : ""}
     `;
   }
 
@@ -496,11 +501,7 @@
     ensureDom();
     ensureMap();
     if (!map) return;
-    if (viewMode === "L2") {
-      viewMode = "real";
-      drawRealWorld();
-      map.fitBounds(fullBounds(), { padding: [18, 18], animate: false });
-    }
+    if (viewMode === "L2") return exitL2(poiId, openDrawer);
     selectedPoiId = poiId;
     drawerOpen = !!openDrawer;
     map.invalidateSize();
@@ -532,6 +533,7 @@
     }
     const elapsed = gameState.advanceTime(trip.totalShichen, "travel");
     gameState.set({ currentPoiId: poi.id });
+    window.GameMissions.arrive(poi.id);
     toast("抵达「" + poi.name + "」 · " + window.GameCalendar.formatDuration(trip.totalShichen));
     flyToPoi(poi.id, true);
     const encounter = () => {
@@ -558,16 +560,17 @@
     drawerOpen = false;
     map.invalidateSize();
     drawL2(id);
+    window.GameAudio.playWorld();
   }
 
-  function exitL2() {
+  function exitL2(poiId = selectedPoiId || state().currentPoiId, openDrawer = true) {
     if (!map) return;
-    const keep = selectedPoiId || state().currentPoiId;
     viewMode = "real";
     if (window.GameState) window.GameState.set({ activeL2Id: null });
     drawRealWorld();
+    window.GameAudio.playWorld();
     map.invalidateSize();
-    if (keep) flyToPoi(keep, true);
+    if (poiId) flyToPoi(poiId, openDrawer);
     else map.fitBounds(fullBounds(), { padding: [18, 18], animate: false });
   }
 
@@ -576,6 +579,10 @@
       const type = window.GameEvents.classifyService
         ? window.GameEvents.classifyService(poi, bd)
         : "explore";
+      if (type !== "quest_boss") {
+        const service = window.GameServices.serviceForBuilding(poi, bd);
+        if (service && window.GameServices.openService(poi, service)) return;
+      }
       window.GameEvents.openServiceModal(type, poi, bd);
       return;
     }
@@ -592,6 +599,10 @@
     if (ev.target.closest("[data-act='close-drawer']")) {
       drawerOpen = false;
       renderDrawer();
+      return;
+    }
+    if (ev.target.closest("[data-act='poi-services']")) {
+      window.GameServices.openPoiServices(selectedPoiId);
       return;
     }
     if (ev.target.closest("[data-act='travel']")) {

@@ -1,4 +1,11 @@
 /* 《一世之尊》游戏化界面 · 宋画卷轴暗金玄墨 Design Tokens */
+@font-face {
+  font-family: 'MaShanZhengLocal';
+  src: url('../../assets/fonts/MaShanZheng-Subset.woff2') format('woff2'),
+       url('../assets/fonts/MaShanZheng-Subset.woff2') format('woff2');
+  font-display: swap;
+}
+
 :root {
   --ink-bg: #0e1211;
   --ink-deep: #090c0b;
@@ -28,7 +35,13 @@
   --bottomnav-h: 58px;
 
   --tablet-shimmer: linear-gradient(116deg, transparent 25%, #ffe9ad42 45%, transparent 68%);
-  --font-serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+  --font-brush: 'MaShanZhengLocal', 'STKaiti', 'KaiTi', serif;
+  --font-serif: "LXGW WenKai", "Noto Serif SC", "Songti SC", "STSong", "PingFang SC", "Microsoft YaHei", serif;
+  --font-body: "LXGW WenKai", "Noto Serif SC", "Songti SC", "STSong", "PingFang SC", "Microsoft YaHei", serif;
+  --font-display: var(--font-brush);
+  --font-title: var(--font-display);
+  --font-banner: var(--font-display);
+  --font-menu: var(--font-display);
   --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
 
   --radius-sm: 4px;
@@ -49,7 +62,7 @@ html, body, #gameRoot {
   overflow: hidden;
   background: var(--ink-bg);
   color: var(--paper);
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
 }
 

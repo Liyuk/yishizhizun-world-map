@@ -257,13 +257,19 @@
       const choices = skills[base.kind] || [];
       const entry = cfg.techniques?.[slot] || (slot === "cuipo2" && choices[1]) || choices[0];
       const name = typeof entry === "object" ? entry.name || entry.id : entry;
-      const manual = manuals.find(item => item.id === name || item.name === name);
-      const art = typeof entry === "object" ? entry : {};
+      const manual = manuals.find(item => item.id === (entry?.id || name) || item.name === name);
+      const art = entry && typeof entry === "object" ? entry : {};
       const title = art.name || manual?.name || name || { cuipo: "催破", huti: "护体", qingling: "轻灵", tiaoxi: "调息" }[base.kind];
       const targetKind = /指|点穴|剑|针/.test(title) ? "sword" : /腿|杖|棍/.test(title) ? "staff" : kind;
       const ratios = /金刚|刀|拳/.test(title) ? [0.78, 0.22] : /真气|望气|金章|琴/.test(title) ? [0.22, 0.78] : [0.55, 0.45];
       if (slot === "cuipo2") ratios[0] = Math.max(0.12, ratios[0] - 0.22);
       const outerRatio = clamp(art.outerRatio ?? ratios[0], 0, 1);
+      const practice = cfg.getTechniquePractice ? clamp(cfg.getTechniquePractice(manual || entry), 0, 100) : null;
+      const powerMultiplier = practice == null ? 1 : practice <= 50
+        ? 0.85 + practice * 0.004
+        : 1.05 + (practice - 50) * 0.005;
+      const bodyPart = art.bodyPart ?? manual?.bodyPart;
+      const bonusPart = practice != null && practice >= window.GameItems?.bodyBonusPractice ? bodyPart : null;
       return [slot, {
         ...base, ...art, slot, kind: base.kind, name: title,
         durationMs: clamp((art.durationMs ?? base.durationMs) * 100 / (75 + wuxing * 0.5), 250, 10000),
@@ -273,6 +279,7 @@
         cooldownMs: Math.max(0, art.cooldownMs ?? base.cooldownMs),
         interruptible: art.interruptible !== false,
         targetParts: partMap((id, i) => Math.max(0, art.targetParts?.[id] ?? (base.kind === "cuipo" ? TARGETS[targetKind]?.[i] ?? TARGETS.palm[i] : 0))),
+        practice, powerMultiplier, bonusPart,
         outerRatio, innerRatio: clamp(art.innerRatio ?? 1 - outerRatio, 0, 1),
         isOriginal: original(art) || original(manual) || original(manual?.raw),
         source: art.source ?? manual?.source ?? manual?.raw?.source
@@ -472,14 +479,14 @@
     f.stance = clamp(f.stance + stance, 0, 100);
   }
 
-  function heal(f, outerPct, innerPct, parts) {
+  function heal(f, outerPct, innerPct, parts, bonusPart) {
     const outer = Math.min(f.outerDamage, Math.round(f.maxOuter * clamp(outerPct ?? 0, 0, 100) / 100));
     const inner = Math.min(f.innerDamage, Math.round(f.maxInner * clamp(innerPct ?? 0, 0, 100) / 100));
     for (const { id } of PARTS) {
       const wound = f.wounds[id];
       if (outer) wound.outer *= 1 - outer / f.outerDamage;
       if (inner) wound.inner *= 1 - inner / f.innerDamage;
-      f.parts[id] = Math.max(0, f.parts[id] - parts);
+      f.parts[id] = Math.max(0, f.parts[id] - parts * (id === bonusPart ? 1.25 : 1));
     }
     f.outerDamage -= outer;
     f.innerDamage -= inner;
@@ -560,8 +567,10 @@
     const [hit, defense] = HIT_TYPES[orb];
     const aim = attacker[hit] * (hit === "finesse" ? partPenalty(attacker, "head", 0.27) : 1) +
       (Number(weapon.atkBonus) || 0) * 0.8;
+    const footwork = defender.footworkBuffMs > 0 ?
+      1 + 0.45 * defender.footworkPower + (defender.footworkPart === part.id ? 0.15 : 0) : 1;
     const evade = defender[defense] * (defense === "dodge" ?
-      partPenalty(defender, "foot", 0.32) * (defender.footworkBuffMs > 0 ? 1.45 : 1) : 1);
+      partPenalty(defender, "foot", 0.32) * footwork : 1);
     const hitRatio = aim / Math.max(1, evade);
     const name = skill?.name || weapon.name;
     const details = { partId: part.id, slot: skill?.slot, skillName: name, isOriginal: skill?.isOriginal ?? weapon.isOriginal };
@@ -576,11 +585,14 @@
     }
     const crit = rand() < 0.08 + (match.field?.id === "shenghuo" ? 0.08 : 0);
     const form = skill || weapon;
-    const raw = attacker.attackPower * (skill ? 2.55 : 1) * (crit ? 1.44 : 1) *
+    const bonus = skill?.bonusPart === part.id;
+    const raw = attacker.attackPower * (skill ? 2.55 * skill.powerMultiplier : 1) * (bonus ? 1.15 : 1) * (crit ? 1.44 : 1) *
       (skill && match.field?.id === "tianting" ? 1.10 : 1) * (0.91 + rand() * 0.18);
-    const shield = (defender.guardBuffMs > 0 ? 1.68 : 1) * partPenalty(defender, "chest", 0.25);
-    const pierceOuter = (attacker.pierceOuter + (Number(weapon.atkBonus) || 0)) * (skill ? 1.22 : 1);
-    const pierceInner = attacker.pierceInner * (skill ? 1.27 : 1);
+    const guard = defender.guardBuffMs > 0 ?
+      1 + 0.68 * defender.guardPower + (defender.guardPart === part.id ? 0.15 : 0) : 1;
+    const shield = guard * partPenalty(defender, "chest", 0.25);
+    const pierceOuter = (attacker.pierceOuter + (Number(weapon.atkBonus) || 0)) * (skill ? 1.22 : 1) * (bonus ? 1.12 : 1);
+    const pierceInner = attacker.pierceInner * (skill ? 1.27 : 1) * (bonus ? 1.12 : 1);
     const outerDefense = defender.guardOuter * shield / Math.max(1, pierceOuter);
     const innerDefense = defender.guardInner * shield / Math.max(1, pierceInner);
     const guardLoss = Math.min(defender.guard, raw * 0.55);
@@ -630,14 +642,18 @@
     const details = { slot: skill.slot, skillName: skill.name, kind: skill.kind, isOriginal: skill.isOriginal };
     if (skill.kind === "huti") {
       f.guardBuffMs = 5000;
-      f.guard = clamp(f.guard + f.maxGuard * 0.30, 0, f.maxGuard);
+      f.guardPower = skill.powerMultiplier;
+      f.guardPart = skill.bonusPart;
+      f.guard = clamp(f.guard + f.maxGuard * 0.30 * skill.powerMultiplier, 0, f.maxGuard);
     } else if (skill.kind === "qingling") {
       f.footworkBuffMs = 5000;
+      f.footworkPower = skill.powerMultiplier;
+      f.footworkPart = skill.bonusPart;
     } else {
       f.healCdMs = skill.cooldownMs;
-      const potency = match.field?.id === "sunv" ? 1.18 : 1;
-      Object.assign(details, heal(f, 10 * potency, 13 * potency, 8 * potency));
-      recover(f, 25, 21);
+      const potency = skill.powerMultiplier * (match.field?.id === "sunv" ? 1.18 : 1);
+      Object.assign(details, heal(f, 10 * potency, 13 * potency, 8 * potency, skill.bonusPart));
+      recover(f, 25 * potency, 21 * potency);
     }
     emit(match, events, "cast_complete", f, f, details, `${f.name} 施展「${skill.name}」。`);
     emit(match, events, skill.kind === "tiaoxi" ? "heal" : "buff", f, f, details);
@@ -749,7 +765,8 @@
       computedStats: stats,
       equipment: window.GameItems?.getEquipStats(s.equipment || {}),
       ...stats.weapons,
-      techniques: s.equippedTechniques
+      techniques: s.equippedTechniques,
+      getTechniquePractice: gs.getTechniquePractice
     };
   }
 

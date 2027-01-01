@@ -1,23 +1,17 @@
 (function () {
   "use strict";
 
-  var ORIGINS = [
-    { id: "shaolin", name: "少林杂役", desc: "自少林下院起手，根基扎实，先求活命。" },
-    { id: "clan", name: "世家子弟", desc: "出身名门，见多识广，此行先访少林。" },
-    { id: "wanderer", name: "散修剑客", desc: "无门无派，行走江湖，剑走偏锋。" },
-    { id: "canon", name: "原著角色直扮", desc: "直接扮演孟奇、江芷微、齐正言或顾小桑。" }
+  var DESTINIES = [
+    ["佛缘深厚", "幼时听钟入梦，心静时如坐古寺。"],
+    ["剑心通明", "见剑势便能察其转折，落叶亦可为师。"],
+    ["世家遗孤", "旧宅成灰，只余一封未拆的故人书。"],
+    ["江湖散修", "四海为家，曾随走镖人走遍三州。"],
+    ["天生神力", "少年时便能独挽满载的渡舟。"],
+    ["气海宽阔", "调息悠长，静坐能听一夜潮声。"],
+    ["玲珑心窍", "习惯从一句闲谈里听出三分玄机。"],
+    ["刀骨天成", "握刀如执旧友之手，一招便知轻重。"]
   ];
-  var CANON = [
-    { id: "char_001", name: "孟奇", desc: "真定出身，后成狂刀苏孟。" },
-    { id: "char_003", name: "江芷微", desc: "洗剑阁剑仙苗子，锋芒毕露。" },
-    { id: "char_004", name: "齐正言", desc: "外冷内热，剑心澄澈。" },
-    { id: "char_002", name: "顾小桑", desc: "笑语藏锋，因果难测。" }
-  ];
-  var WEAPONS = [
-    { id: "刀", name: "刀", desc: "刚猛开路，适合近身破势。" },
-    { id: "剑", name: "剑", desc: "轻灵多变，利于拆招反击。" },
-    { id: "棍", name: "棍", desc: "横扫稳健，守中带攻。" }
-  ];
+  var POI_CATEGORIES = { imperial_city: "名城", city: "城镇", sect: "宗门", dungeon: "秘境" };
 
   var inited = false;
   var root = null;
@@ -26,8 +20,7 @@
   var modalTrigger = null;
   var cloudBusy = false;
   var icon = window.GameIcons.svg;
-  var createStep = 1;
-  var draft = { origin: "shaolin", canonId: "char_001", weapon: "刀" };
+  var fate = null;
 
   function $(id) { return document.getElementById(id); }
 
@@ -58,100 +51,30 @@
     return "待命";
   }
 
-  function mountBackdrop() {
-    var Pixi = window.PIXI;
-    if (backdrop || !Pixi || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    var app;
-    var texture;
-    try {
-      app = new Pixi.Application({
-        resizeTo: root, backgroundAlpha: 0, antialias: true,
-        resolution: Math.min(1.5, window.devicePixelRatio || 1)
-      });
-      app.ticker.maxFPS = 30;
-      var stamp = document.createElement("canvas");
-      stamp.width = 512;
-      stamp.height = 256;
-      var brush = stamp.getContext("2d");
-      for (var i = 0; i < 32; i++) {
-        var x = 110 + Math.random() * 292;
-        var y = 80 + Math.random() * 96;
-        var r = 22 + Math.random() * 51;
-        var wash = brush.createRadialGradient(x, y, 0, x, y, r);
-        wash.addColorStop(0, "rgba(204, 197, 163, .24)");
-        wash.addColorStop(.45, "rgba(128, 133, 113, .16)");
-        wash.addColorStop(1, "rgba(72, 84, 73, 0)");
-        brush.fillStyle = wash;
-        brush.fillRect(x - r, y - r, r * 2, r * 2);
-      }
-      texture = Pixi.Texture.from(stamp);
-      var clouds = Array.from({ length: 10 }, function (_, i) {
-        var sprite = new Pixi.Sprite(texture);
-        sprite.anchor.set(.5);
-        sprite.rotation = Math.sin(i * 2) * .22;
-        sprite.alpha = .23 + i % 3 * .08;
-        app.stage.addChild(sprite);
-        return { sprite: sprite, x: i / 10, y: .22 + (i % 4) * .22, speed: .0015 + i % 3 * .001 };
-      });
-      var motes = new Pixi.Graphics();
-      app.stage.addChild(motes);
-      var sparks = Array.from({ length: 64 }, function () {
-        return { x: Math.random(), y: Math.random(), size: .65 + Math.random() * 1.45, phase: Math.random() * 7 };
-      });
-      var time = 0;
-      app.ticker.add(function (delta) {
-        time += Math.min(delta, 4) / 60;
-        var width = app.screen.width;
-        var height = app.screen.height;
-        clouds.forEach(function (cloud) {
-          var x = ((cloud.x + time * cloud.speed) % 1) * 1.6 - .3;
-          cloud.sprite.position.set(x * width, (cloud.y + Math.sin(time * .14 + cloud.x * 9) * .06) * height);
-          cloud.sprite.scale.set(Math.max(.9, width / 950), Math.max(.7, height / 720));
-        });
-        motes.clear();
-        sparks.forEach(function (spark) {
-          var x = ((spark.x + time * .006) % 1) * width;
-          var y = (1 + (spark.y - time * (.009 + spark.size * .003)) % 1) % 1 * height;
-          var alpha = .18 + (.5 + .5 * Math.sin(time * 1.5 + spark.phase)) * .6;
-          motes.beginFill(0xc89749, alpha * .18).drawCircle(x, y, spark.size * 2.9).endFill();
-          motes.beginFill(0xf7d795, alpha).drawCircle(x, y, spark.size).endFill();
-        });
-      });
-      app.view.className = "title-backdrop";
-      app.view.setAttribute("aria-hidden", "true");
-      root.prepend(app.view);
-      backdrop = { app: app, texture: texture };
-    } catch (err) {
-      if (app) app.destroy(true, { children: true });
-      texture?.destroy(true);
-    }
-  }
-
-  function destroyBackdrop() {
-    if (!backdrop) return;
-    backdrop.app.destroy(true, { children: true });
-    backdrop.texture.destroy(true);
-    backdrop = null;
-  }
-
   function renderMenu() {
     var buttons = [
-      ["new", "spark", "新的游戏"],
-      ["load", "load", "读取存档"],
-      ["arena", "arena", "诸天竞技场"],
-      ["atlas", "map", "舆图与百科"],
-      ["credits", "credits", "感谢名单"],
-      ["exit", "exit", "离开游戏"]
+      ["new", "新的游戏"],
+      ["load", "读取存档"],
+      ["arena", "诸天竞技场"],
+      ["atlas", "舆图与百科"],
+      ["credits", "感谢名单"],
+      ["exit", "离开游戏"]
     ];
     root.innerHTML =
-      '<div class="title-frame" aria-hidden="true"></div>' +
       '<div class="title-content">' +
-        '<div class="title-hero">' + window.GameIcons.logo("title-crest") +
-          '<h1 class="title-name">一世之尊</h1>' +
-          '<p class="title-sub">非官方非营利开源同人 · 大晋江湖志</p>' +
+        '<div class="title-audio" role="group" aria-label="声音设置">' +
+          '<button type="button" data-act="title-mute" aria-label="静音"></button>' +
+          '<input type="range" min="0" max="1" step="0.05" data-title-volume aria-label="音量">' +
+        '</div>' +
+        '<div class="title-hero">' +
+          '<div class="title-lockup">' + icon("ink-wash", "title-logo-wash") +
+            '<h1 class="title-name">一世之尊</h1>' + icon("title-seal", "title-logo-seal") +
+          '</div>' +
+          '<p class="title-sub">大晋江湖志</p>' +
           '<nav class="title-menu" aria-label="主菜单">' +
-            buttons.map(function ([act, glyph, label]) {
-              return '<button type="button" class="title-btn" data-act="' + act + '">' + icon(glyph) + '<span>' + label + '</span></button>';
+            buttons.map(function ([act, label]) {
+              return '<button type="button" class="title-btn" data-act="' + act + '">' +
+                icon("ink-wash", "title-menu-wash") + '<span>' + label + '</span></button>';
             }).join("") +
           '</nav>' +
         '</div>' +
@@ -162,6 +85,7 @@
         '</footer>' +
       '</div><div class="title-modal" id="titleModal"></div>';
     modal = $("titleModal");
+    renderAudio();
   }
 
   function closeModal(restoreFocus = true) {
@@ -228,84 +152,80 @@
     enterGame(window.GameState.get().scene);
   }
 
-  function originButtons() {
-    return ORIGINS.map(function (item) {
-      return (
-        '<button type="button" class="title-choice' + (draft.origin === item.id ? " is-active" : "") + '" data-origin="' + item.id + '">' +
-          "<strong>" + esc(item.name) + "</strong><span>" + esc(item.desc) + "</span>" +
-        "</button>"
-      );
-    }).join("");
+  function rollFate() {
+    var attrs;
+    var total;
+    do {
+      total = 0;
+      attrs = {};
+      window.GameState.ATTR_META.forEach(function (attr) {
+        var value = 30 + Math.floor(Math.random() * 51);
+        attrs[attr.key] = value;
+        total += value;
+      });
+    } while (total < 330 || total > 360);
+    return { attrs: attrs, destiny: DESTINIES[Math.floor(Math.random() * DESTINIES.length)] };
   }
 
-  function canonButtons() {
-    return CANON.map(function (item) {
-      return (
-        '<button type="button" class="title-choice' + (draft.canonId === item.id ? " is-active" : "") + '" data-canon="' + item.id + '">' +
-          "<strong>" + esc(item.name) + "</strong><span>" + esc(item.desc) + "</span>" +
-        "</button>"
-      );
-    }).join("");
+  function renderFate() {
+    $("titleFate").innerHTML =
+      '<p class="title-destiny"><strong>' + esc(fate.destiny[0]) + '</strong> ' + esc(fate.destiny[1]) + '</p>' +
+      '<dl class="title-attrs">' + window.GameState.ATTR_META.map(function (attr) {
+        return '<div><dt>' + esc(attr.name) + '</dt><dd>' + fate.attrs[attr.key] + '</dd></div>';
+      }).join("") + '</dl>';
   }
 
-  function weaponButtons() {
-    return WEAPONS.map(function (item) {
-      return (
-        '<button type="button" class="title-choice' + (draft.weapon === item.id ? " is-active" : "") + '" data-weapon="' + item.id + '">' +
-          "<strong>" + esc(item.name) + "</strong><span>" + esc(item.desc) + "</span>" +
-        "</button>"
-      );
-    }).join("");
-  }
-
-  function originName() {
-    var found = ORIGINS.filter(function (item) { return item.id === draft.origin; })[0];
-    return found ? found.name : "少林杂役";
-  }
-
-  function canonName() {
-    var found = CANON.filter(function (item) { return item.id === draft.canonId; })[0];
-    return found ? found.name : "孟奇";
+  function spawnOptions() {
+    var world = window.WORLD_DATA;
+    var pois = (world?.pois || []).filter(function (poi) { return poi.has_interior && poi.plane === "real"; });
+    var recommended = pois.find(function (poi) { return poi.id === "poi_shaolin"; });
+    function option(poi, highlight) {
+      var region = world.regions?.find(function (item) { return item.id === poi.region_id; });
+      return '<option value="' + esc(poi.id) + '"' + (highlight ? ' selected' : '') + '>' +
+        esc(poi.name + " · " + (POI_CATEGORIES[poi.category] || poi.category) + " · " + (region?.name || poi.region_id)) +
+        (highlight ? ' · 首个完整试玩据点 · 推荐' : '') + '</option>';
+    }
+    return (recommended ? '<optgroup label="推荐据点">' + option(recommended, true) + '</optgroup>' : '') +
+      '<optgroup label="真实界其他起点">' + pois.filter(function (poi) { return poi !== recommended; })
+        .map(function (poi) { return option(poi, false); }).join("") + '</optgroup>';
   }
 
   function renderCreate() {
-    var body = "";
-    var foot = "";
-    if (createStep === 1) {
-      body = '<p class="title-step">第一步 · 选择出身</p><div class="title-choice-grid">' + originButtons() + "</div>";
-      if (draft.origin === "canon") {
-        body += '<p class="title-step" style="margin-top:14px">直扮角色</p><div class="title-choice-grid">' + canonButtons() + "</div>";
-      }
-      foot = '<button type="button" class="btn-gold" data-act="create-next">下一步</button>';
-    } else if (createStep === 2) {
-      body = '<p class="title-step">第二步 · 选择初始主兵刃</p><div class="title-choice-grid">' + weaponButtons() + "</div>";
-      foot = '<button type="button" class="btn-ink" data-act="create-back">上一步</button><button type="button" class="btn-gold" data-act="create-next">下一步</button>';
-    } else {
-      body =
-        '<p class="title-step">第三步 · 确认开局</p>' +
-        '<div class="title-confirm">' +
-          "<div>出身：<em>" + esc(originName()) + "</em></div>" +
-          (draft.origin === "canon" ? "<div>角色：<em>" + esc(canonName()) + "</em></div>" : "") +
-          "<div>主兵刃：<em>" + esc(draft.weapon) + "</em></div>" +
-          "<div>启程 · 少林寺 · " + esc(window.GameCalendar.format(window.GameCalendar.DEFAULT_START)) + "</div>" +
-          (saveApi()?.hasSave() ? "<div>此举将覆盖本地存档。</div>" : "") +
-        "</div>";
-      foot = '<button type="button" class="btn-ink" data-act="create-back">上一步</button><button type="button" class="btn-crimson" data-act="create-confirm">确认开局</button>';
-    }
-    openModal(scrollShell("新的游戏", body, foot));
+    fate = rollFate();
+    var body =
+      '<div class="title-field"><label for="titlePlayerName">姓名</label>' +
+        '<input id="titlePlayerName" type="text" maxlength="16" placeholder="无名客" autocomplete="off"></div>' +
+      '<section class="title-roll" aria-labelledby="titleFateHeading">' +
+        '<div class="title-roll-head"><h3 id="titleFateHeading">先天命格</h3>' +
+        '<button type="button" class="btn-ink" data-act="reroll">重掷命格</button></div>' +
+        '<div id="titleFate" aria-live="polite" aria-atomic="true"></div></section>' +
+      '<div class="title-field"><label for="titleSpawn">启程地点</label>' +
+        '<select id="titleSpawn" aria-describedby="titleSpawnNote">' + spawnOptions() + '</select>' +
+        '<small id="titleSpawnNote">莲台山·少林寺 · 首个完整试玩据点 · 推荐</small></div>' +
+      '<div class="title-field"><label for="titleTimeline">入世时序</label>' +
+        '<select id="titleTimeline">' +
+          '<option value="main_shaolin">主线初启（大晋天元元年 · 随孟奇少林出山前）</option>' +
+          '<option value="free_wanderer">江湖散修切入（自由游历，不绑主线）</option>' +
+        '</select></div>' +
+      (saveApi()?.hasSave() ? '<p class="title-save-warning">确认开局将覆盖本地存档。</p>' : '');
+    openModal(scrollShell("新的游戏", body,
+      '<button type="button" class="btn-gold" data-act="create-confirm">确认开局</button>'));
+    renderFate();
+    $("titlePlayerName").focus();
   }
 
   function startNewGame() {
     var save = saveApi();
     if (!save) return;
     save.resetSave({
-      origin: draft.origin,
-      canonId: draft.canonId,
-      weapon: draft.weapon,
-      currentPoiId: "poi_shaolin"
+      name: $("titlePlayerName").value,
+      attrs: fate.attrs,
+      destinyTrait: fate.destiny[0],
+      spawnPoiId: $("titleSpawn").value,
+      timelineMode: $("titleTimeline").value
     });
     enterGame("map");
-    toast("新一世已开 · " + originName() + " · " + draft.weapon);
+    toast("新一世已开 · " + window.GameState.get().name + " · " + fate.destiny[0]);
   }
 
   function renderCloud() {
@@ -405,6 +325,21 @@
     toast("已导出 JSON 存档");
   }
 
+  function renderAudio() {
+    const audio = window.GameAudio;
+    const muted = audio.isMuted();
+    const button = root.querySelector('[data-act="title-mute"]');
+    button.innerHTML = icon(muted ? "soundOff" : "soundOn");
+    button.setAttribute("aria-pressed", String(muted));
+    button.title = muted ? "取消静音" : "静音";
+    root.querySelector("[data-title-volume]").value = audio.getVolume();
+  }
+
+  function saveAudio() {
+    const audio = window.GameAudio;
+    window.GameState.set({ audio: { muted: audio.isMuted(), volume: audio.getVolume() } });
+  }
+
   function onRootClick(ev) {
     if (cloudBusy) return;
     var modalOpen = modal && modal.classList.contains("is-open");
@@ -413,44 +348,29 @@
       return;
     }
     var actEl = ev.target.closest("[data-act]");
-    var originEl = ev.target.closest("[data-origin]");
-    var canonEl = ev.target.closest("[data-canon]");
-    var weaponEl = ev.target.closest("[data-weapon]");
-    if (originEl) {
-      draft.origin = originEl.getAttribute("data-origin");
-      renderCreate();
-      return;
-    }
-    if (canonEl) {
-      draft.canonId = canonEl.getAttribute("data-canon");
-      renderCreate();
-      return;
-    }
-    if (weaponEl) {
-      draft.weapon = weaponEl.getAttribute("data-weapon");
-      renderCreate();
-      return;
-    }
     if (!actEl) return;
     var act = actEl.getAttribute("data-act");
+    if (act === "title-mute") {
+      window.GameAudio.toggleMute();
+      renderAudio();
+      saveAudio();
+      return;
+    }
     playUi();
     if (act === "continue") onContinue();
-    else if (act === "new") { createStep = 1; renderCreate(); }
+    else if (act === "new") renderCreate();
     else if (act === "load" || act === "cloud") renderCloud();
     else if (act === "arena") { close(); window.GameBattle.openArena(); }
     else if (act === "atlas") window.open("index.html", "_blank", "noopener");
     else if (act === "credits") renderCredits();
     else if (act === "exit") renderExit();
     else if (act === "confirm-exit") {
-      draft = { origin: "shaolin", canonId: "char_001", weapon: "刀" };
-      createStep = 1;
       closeModal(false);
       root.querySelector("[data-act=new]").focus();
     }
     else if (act === "copy-uid") copyUid();
     else if (act === "close-modal") closeModal();
-    else if (act === "create-next") { createStep = Math.min(3, createStep + 1); renderCreate(); }
-    else if (act === "create-back") { createStep = Math.max(1, createStep - 1); renderCreate(); }
+    else if (act === "reroll") { fate = rollFate(); renderFate(); }
     else if (act === "create-confirm") startNewGame();
     else if (act === "pull-uid" || act === "push-cloud") transferCloud(act === "pull-uid");
     else if (act === "toggle-cloud") {
@@ -473,7 +393,7 @@
     }
     if (ev.key !== "Tab") return;
     var area = modal.classList.contains("is-open") ? modal : root.querySelector(".title-content");
-    var controls = Array.from(area.querySelectorAll("button:enabled, a[href], input, textarea, summary")).filter(function (el) {
+    var controls = Array.from(area.querySelectorAll("button:enabled, a[href], input, select, textarea, summary")).filter(function (el) {
       return el.getClientRects().length;
     });
     var first = controls[0];
@@ -529,7 +449,9 @@
     root.classList.add("is-open");
     root.setAttribute("aria-hidden", "false");
     setGameInert(true);
-    mountBackdrop();
+    renderAudio();
+    window.GameAudio.playBgm("title");
+    if (!backdrop) backdrop = window.GameTitleAmbience.mount(root);
     root.querySelector("[data-act=new]").focus();
   }
 
@@ -539,7 +461,8 @@
     root.classList.remove("is-open");
     root.setAttribute("aria-hidden", "true");
     setGameInert(false);
-    destroyBackdrop();
+    backdrop?.();
+    backdrop = null;
   }
 
   function init() {
@@ -551,6 +474,12 @@
     ensureRoot();
     renderMenu();
     root.addEventListener("click", onRootClick);
+    root.addEventListener("input", function (ev) {
+      if (ev.target.matches("[data-title-volume]")) window.GameAudio.setVolume(ev.target.value);
+    });
+    root.addEventListener("change", function (ev) {
+      if (ev.target.matches("[data-title-volume]")) saveAudio();
+    });
     document.addEventListener("keydown", onKey, true);
     if (saveApi() && saveApi().onStatus) saveApi().onStatus(function () { refresh(); });
     if (saveApi() && saveApi().ensureCloudUid) {

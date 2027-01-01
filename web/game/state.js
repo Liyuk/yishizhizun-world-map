@@ -49,7 +49,7 @@
   function songMoPortrait(ch) {
     var name = (ch && (ch.name || ch.alias)) || "无名";
     if (ch && !ch.name && Array.isArray(ch.aliases) && ch.aliases[0]) name = ch.aliases[0];
-    var label = String(name).slice(0, 2);
+    var label = Array.from(String(name)).slice(0, 2).join("");
     var svg =
       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">' +
       '<rect width="128" height="128" fill="#16120e"/>' +
@@ -144,7 +144,17 @@
     samsaraPromptedDay: 0,
     partyIds: partyIds,
     activeQuest: null,
+    missionProgress: null,
+    missionHistory: {},
+    drawnMissionId: null,
+    storyFlags: {},
+    sectContrib: 0,
+    techniquePractice: {},
+    acupoints: [],
     currentPoiId: "poi_shaolin",
+    name: "",
+    destinyTrait: null,
+    timelineMode: "main_shaolin",
     activeL2Id: null,
     ownedIds: [],
     audio: { muted: false, volume: 0.65 },
@@ -176,8 +186,22 @@
     questStats: { completed: 0, failed: 0 }
   };
   var state = JSON.parse(JSON.stringify(defaults));
+  var pendingEvents = null;
 
   var REALM_ORDER = ["蓄气", "开窍", "外景", "法身", "传说", "造化", "彼岸"];
+  var ACUPOINTS = [
+    { id: "qihai", name: "气海", x: 120, y: 172, cost: 20, stat: "zhenqi" },
+    { id: "danzhong", name: "膻中", x: 120, y: 113, cost: 25, parent: "qihai", stat: "gengu" },
+    { id: "mingmen", name: "命门", x: 144, y: 154, cost: 30, parent: "qihai", stat: "zhenqi" },
+    { id: "quchi", name: "曲池", x: 72, y: 143, cost: 30, parent: "danzhong", stat: "gengu" },
+    { id: "laogong", name: "劳宫", x: 49, y: 194, cost: 35, parent: "quchi", stat: "bili" },
+    { id: "yongquan", name: "涌泉", x: 151, y: 279, cost: 35, parent: "mingmen", stat: "shenfa" },
+    { id: "shenque", name: "神阙", x: 120, y: 146, cost: 40, parent: "danzhong", stat: "zhenqi" },
+    { id: "yuzhen", name: "玉枕", x: 136, y: 59, cost: 45, parent: "shenque", stat: "dingli" },
+    { id: "zuqiao", name: "眉心祖窍", x: 117, y: 44, cost: 50, parent: "yuzhen", stat: "wuxing" },
+    { id: "baihui", name: "百会", x: 120, y: 22, cost: 55, parent: "zuqiao", stat: "zhenqi" }
+  ];
+  var BREAKTHROUGH_POINTS = [2, 4, 6, 8, 9, 10];
   var BREAKTHROUGH_COST = {
     蓄气: { merit: 80, shichen: 2 },
     开窍: { merit: 200, shichen: 3 },
@@ -306,6 +330,12 @@
     state.equippedTechniques = emptyTechniques();
     state.questStats = { completed: 0, failed: 0 };
     state.attrs = normalizeAttrs(null, origin || "shaolin", state.originLabel);
+    if (state.currentPoiId === "poi_shaolin") {
+      var manual = state.weapon === "棍" ? "orig_tech_courtyard_staff" : "orig_tech_reed_blade";
+      state.inventory.push({ id: manual, qty: 1 }, { id: "orig_tech_pine_guard", qty: 1 });
+      state.equippedTechniques.cuipo1 = manual;
+      state.equippedTechniques.huti = "orig_tech_pine_guard";
+    }
     state.inventory.forEach(function (row) { rememberOwned(row.id); });
   }
 
@@ -349,6 +379,78 @@
     }
   }
 
+  function newGameParty(protagonistId) {
+    var ids = [protagonistId];
+    ["char_001", "char_003", "char_004", "char_002"].forEach(function (id) {
+      if (ids.length >= 3) return;
+      if (ids.indexOf(id) < 0) ids.push(id);
+    });
+    while (ids.length < 3) ids.push(protagonistId);
+    return ids.slice(0, 3);
+  }
+
+  function resolveLegacyProfile(profile) {
+    var origin = profile.origin || "shaolin";
+    var canonId = profile.canonId || profile.protagonistId || "";
+    var protagonistId = "char_001";
+    var originLabel = "少林杂役";
+    var poi = "poi_shaolin";
+    if (origin === "clan") {
+      protagonistId = "char_003";
+      originLabel = "世家子弟";
+      poi = "poi_shendu";
+    } else if (origin === "wanderer") {
+      protagonistId = "char_004";
+      originLabel = "散修剑客";
+      poi = "poi_maoling";
+    } else if (origin === "sect") {
+      originLabel = "宗门外门";
+    } else if (origin === "canon") {
+      protagonistId = canonId || "char_001";
+      originLabel = "原著角色直扮";
+      poi = "poi_shaolin";
+    }
+    if (profile.protagonistId) protagonistId = profile.protagonistId;
+    return {
+      origin: origin,
+      originLabel: profile.originLabel || originLabel,
+      protagonistId: protagonistId,
+      weapon: profile.weapon || "刀",
+      currentPoiId: profile.currentPoiId || poi
+    };
+  }
+
+  function initNewGame(profile) {
+    profile = profile || {};
+    var sandbox = ["name", "attrs", "destinyTrait", "spawnPoiId", "timelineMode"].some(function (key) {
+      return Object.prototype.hasOwnProperty.call(profile, key);
+    });
+    var spawnPoiId = profile.spawnPoiId || "poi_shaolin";
+    var cfg = sandbox ? {
+      name: Array.from(String(profile.name || "").trim()).slice(0, 16).join("") || "无名客",
+      origin: "sandbox",
+      originLabel: profile.destinyTrait || "江湖散修",
+      protagonistId: "player_custom",
+      weapon: profile.weapon || "刀",
+      currentPoiId: spawnPoiId,
+      activeL2Id: window.WORLD_DATA?.interior_maps?.[spawnPoiId] ? spawnPoiId : null,
+      attrs: profile.attrs,
+      destinyTrait: profile.destinyTrait || null,
+      timelineMode: profile.timelineMode === "free_wanderer" ? "free_wanderer" : "main_shaolin"
+    } : resolveLegacyProfile(profile);
+    if (cfg.currentPoiId === "poi_shaolin") {
+      cfg.activeL2Id = cfg.currentPoiId;
+      cfg.realm = "蓄气";
+    }
+    var party = newGameParty(cfg.protagonistId);
+    return restore(Object.assign(cfg, {
+      partyIds: party,
+      audio: Object.assign({}, state.audio || defaults.audio),
+      battle: makeBattle(party[0], party[1] || party[0]),
+      started: true
+    }), true);
+  }
+
   function looksLikeFullState(patch) {
     return !!(patch && patch.protagonistId && patch.battle && Object.prototype.hasOwnProperty.call(patch, "ownedIds"));
   }
@@ -370,8 +472,17 @@
       }
     }
     ensurePackFields();
+    state.techniquePractice = Object.fromEntries(Object.entries(state.techniquePractice || {}).map(function ([id, value]) {
+      return [id, Math.max(0, Math.min(100, Number(value) || 0))];
+    }));
+    state.acupoints = ACUPOINTS.filter(function (point) {
+      return Array.isArray(state.acupoints) && state.acupoints.includes(point.id);
+    }).map(function (point) { return point.id; });
+    state.storyFlags = { ...state.storyFlags };
+    state.missionHistory = { ...state.missionHistory };
+    state.sectContrib = Math.max(0, Number(state.sectContrib) || 0);
     packInitialized = true;
-    syncCalendar(snapshot.calendar || legacyCalendar(snapshot.day, snapshot.shichen));
+    syncCalendar(snapshot.calendar || (fresh ? defaults.calendar : legacyCalendar(snapshot.day, snapshot.shichen)));
     state.attrs = normalizeAttrs(snapshot.attrs, state.origin, state.originLabel);
     state.lastSamsaraDay = milestone(snapshot.lastSamsaraDay);
     state.samsaraPromptedDay = Math.max(milestone(snapshot.samsaraPromptedDay), state.lastSamsaraDay);
@@ -392,9 +503,33 @@
   }
 
   function publish() {
+    if (pendingEvents) return state;
     notify();
     emit("change", state);
     return state;
+  }
+
+  function transaction(apply) {
+    if (pendingEvents) return apply();
+    var previous = state;
+    state = JSON.parse(JSON.stringify(state));
+    pendingEvents = [];
+    var notifications = pendingEvents;
+    var result;
+    try {
+      result = apply();
+      if (result?.ok === false) state = previous;
+    } catch (error) {
+      state = previous;
+      throw error;
+    } finally {
+      pendingEvents = null;
+    }
+    if (result?.ok !== false) {
+      publish();
+      notifications.forEach(function ([event, payload]) { emit(event, payload); });
+    }
+    return result;
   }
 
   function set(patch) {
@@ -444,6 +579,10 @@
   }
 
   function emit(evt, payload) {
+    if (pendingEvents) {
+      pendingEvents.push([evt, payload]);
+      return;
+    }
     var arr = events[evt];
     if (!arr || !arr.length) return;
     arr.slice().forEach(function (fn) {
@@ -454,11 +593,14 @@
   }
 
   function getChar(id) {
+    if (id === "player_custom" && state.protagonistId === id) {
+      return { id: id, name: state.name || "无名客", realm: state.realm, faction: "江湖散修" };
+    }
     return findChar(id);
   }
 
   function getPortraitUrl(ch) {
-    if (typeof ch === "string") ch = findChar(ch);
+    if (typeof ch === "string") ch = getChar(ch);
     if (hasPortrait(ch)) return ch.portrait;
     return songMoPortrait(ch);
   }
@@ -620,26 +762,40 @@
 
   function applyHeal(effect) {
     effect = effect || {};
-    var outerHp = Math.min(Number(state.outerMax) || 100, (Number(state.outerHp) || 0) + (Number(effect.healOuter) || 0));
-    var innerHp = Math.min(Number(state.innerMax) || 100, (Number(state.innerHp) || 0) + (Number(effect.healInner) || 0));
-    var patch = { outerHp: outerHp, innerHp: innerHp };
-    if (state.battle && state.battle.left) {
+    var minimum = effect.nonlethal ? 1 : 0;
+    var adjust = function (value, max, delta) {
+      return Math.max(minimum, Math.min(Number(max) || 100, (Number(value) || 0) + (Number(delta) || 0)));
+    };
+    var patch = {
+      outerHp: adjust(state.outerHp, state.outerMax, effect.healOuter),
+      innerHp: adjust(state.innerHp, state.innerMax, effect.healInner)
+    };
+    var reduceParts = function (parts, amount) {
+      return Object.fromEntries(Object.entries(parts || {}).map(function ([part, severity]) {
+        return [part, Math.max(0, severity - amount)];
+      }));
+    };
+    if (effect.healPart && state.parts) patch.parts = reduceParts(state.parts, effect.healPart);
+    if (effect.detox) patch.poison = 0;
+    var breath = Number(effect.restoreBreath ?? effect.restoreQi) || 0;
+    if (breath) patch.qi = adjust(getQi(), 100, breath);
+    if (state.battle?.left) {
       var battle = JSON.parse(JSON.stringify(state.battle));
-      battle.left.outer = Math.min(100, (Number(battle.left.outer) || 0) + (Number(effect.healOuter) || 0));
-      battle.left.inner = Math.min(100, (Number(battle.left.inner) || 0) + (Number(effect.healInner) || 0));
-      if (effect.restoreBreath) {
-        battle.left.breath = Math.min(100, (Number(battle.left.breath) || 0) + (Number(effect.restoreBreath) || 0));
-      }
+      battle.left.outer = patch.outerHp;
+      battle.left.inner = patch.innerHp;
+      if (breath) battle.left.breath = patch.qi;
       if (effect.healPart && battle.left.parts) {
-        Object.keys(battle.left.parts).forEach(function (part) {
-          if (battle.left.parts[part] > 0) {
-            battle.left.parts[part] = Math.max(0, battle.left.parts[part] - (Number(effect.healPart) || 0));
-          }
-        });
+        var scale = battle.mode ? 100 / 3 : 1;
+        battle.left.parts = reduceParts(battle.left.parts, effect.healPart * scale);
       }
+      if (effect.detox) battle.left.sealTimerMs = 0;
       patch.battle = battle;
     }
     set(patch);
+  }
+
+  function getQi() {
+    return state.qi ?? state.battle?.left?.breath ?? 48;
   }
 
   function useItem(itemId, context) {
@@ -665,7 +821,7 @@
       return { ok: true, message: "兑出银两 " + effect.silverValue };
     }
     var consumable = item.category === "medicine" || item.category === "food" ||
-      effect.healOuter || effect.healInner || effect.restoreBreath || effect.ration || effect.breakthrough;
+      effect.healOuter || effect.healInner || effect.restoreBreath || effect.ration;
     if (!consumable && !effect.combatThrow) {
       return { ok: false, message: "此物无法直接使用" };
     }
@@ -718,6 +874,10 @@
     var equipment = Object.assign({}, state.equipment, overrideEquipment);
     var techniques = Object.assign({}, state.equippedTechniques, overrideTechniques);
     var level = Math.max(0, realmIndex(state.realm) - 1);
+    var points = {};
+    ACUPOINTS.forEach(function (point) {
+      if (state.acupoints.includes(point.id)) points[point.stat] = (points[point.stat] || 0) + 1;
+    });
     var countedGear = new Set();
     var countedArt = new Set();
     var manuals = itemsApi() ? itemsApi().listByCategory("manual") : [];
@@ -755,7 +915,7 @@
 
     ATTR_META.forEach(function (meta) {
       var key = meta.key;
-      realm[key] = level * (key === "gengu" || key === "zhenqi" ? 2 : 1);
+      realm[key] = level * (key === "gengu" || key === "zhenqi" ? 2 : 1) + (points[key] || 0);
       gear[key] = gear[key] || 0;
       art[key] = art[key] || 0;
       attrs[key] = base[key] + realm[key] + gear[key] + art[key];
@@ -780,57 +940,92 @@
     return result;
   }
 
-  function findBreakthroughPill() {
-    var api = itemsApi();
-    var inv = Array.isArray(state.inventory) ? state.inventory : [];
-    for (var i = 0; i < inv.length; i++) {
-      var item = api && api.getItem ? api.getItem(inv[i].id) : null;
-      if (item && item.effect && item.effect.breakthrough) return item.id;
-    }
-    return null;
+  function getTechnique(entry) {
+    var key = entry && typeof entry === "object" ? entry.id || entry.name : entry;
+    var manuals = itemsApi()?.listByCategory("manual") || [];
+    return manuals.find(function (item) { return item.id === key || item.name === key; }) || null;
+  }
+
+  function getTechniquePractice(entry) {
+    var manual = getTechnique(entry);
+    var key = entry && typeof entry === "object" ? entry.id || entry.name : entry;
+    return state.techniquePractice[manual?.id || key] ?? state.techniquePractice[manual?.name] ?? 0;
+  }
+
+  function listPracticeTechniques() {
+    var learned = new Map();
+    var add = function (entry) {
+      if (!entry) return;
+      var manual = getTechnique(entry);
+      var technique = manual || (typeof entry === "string" ? { id: entry, name: entry } : entry);
+      learned.set(technique.id || technique.name, technique);
+    };
+    Object.values(state.equippedTechniques).forEach(add);
+    (itemsApi()?.listByCategory("manual") || []).forEach(function (item) {
+      if (getItemQty(item.id) > 0 || state.ownedIds?.includes(item.id)) add(item);
+    });
+    var tiers = ["xuqi_kaiqiao", "waijing", "fashen", "chuanshuo_zaohua_bian"];
+    var allowed = tiers.indexOf(realmKeyFor(state.realm));
+    var packs = getChar(state.protagonistId)?.techniques_by_realm;
+    tiers.slice(0, allowed + 1).forEach(function (key) {
+      Object.values(packs?.[key] || {}).forEach(function (group) {
+        if (Array.isArray(group)) group.forEach(add);
+      });
+    });
+    return Array.from(learned.values());
+  }
+
+  function practiceTechnique(entry, options) {
+    var manual = getTechnique(entry);
+    var id = manual?.id || entry;
+    var technique = listPracticeTechniques().find(function (item) { return (item.id || item.name) === id; });
+    if (!technique) return { ok: false, message: "尚未习得此功法" };
+    var before = getTechniquePractice(id);
+    if (before >= 100) return { ok: false, message: "此功法已修至圆满" };
+    var gain = Math.max(1, Math.floor(Number(options?.gain) || 10));
+    var shichen = Math.max(1, Math.floor(Number(options?.shichen) || 1));
+    var practice = Math.min(100, before + gain);
+    var elapsed = advanceTime(shichen, "practice", {
+      techniquePractice: { ...state.techniquePractice, [id]: practice }
+    });
+    var result = { ok: true, id: id, practice: practice, ...elapsed,
+      message: "「" + technique.name + "」熟练度 " + practice + "%" };
+    emit("practice", result);
+    return result;
+  }
+
+  function illuminateAcupoint(id) {
+    var point = ACUPOINTS.find(function (entry) { return entry.id === id; });
+    if (!point) return { ok: false, message: "此窍穴无记载" };
+    if (state.acupoints.includes(id)) return { ok: false, message: point.name + "已点亮" };
+    if (point.parent && !state.acupoints.includes(point.parent)) return { ok: false, message: "请先点亮上游窍穴" };
+    if (state.merit < point.cost) return { ok: false, message: "善功不足，需 " + point.cost };
+    var elapsed = advanceTime(1, "acupoint", {
+      merit: state.merit - point.cost,
+      acupoints: state.acupoints.concat(id)
+    });
+    return { ok: true, ...elapsed, message: point.name + "已点亮" };
   }
 
   function attemptBreakthrough() {
-    ensurePackFields();
     var current = state.realm || "开窍";
     var idx = realmIndex(current);
-    if (idx >= REALM_ORDER.length - 1) {
-      return { ok: false, message: "已至彼岸，无可再进" };
-    }
+    if (idx >= REALM_ORDER.length - 1) return { ok: false, message: "已至彼岸，无可再进" };
     var next = REALM_ORDER[idx + 1];
-    var cost = BREAKTHROUGH_COST[REALM_ORDER[idx]] || { merit: 200, shichen: 3 };
-    if ((Number(state.merit) || 0) < cost.merit) {
-      return { ok: false, message: "善功不足，需 " + cost.merit };
-    }
-    if ((Number(state.shichen) || 0) < cost.shichen) {
-      return { ok: false, message: "时辰不足，需 " + cost.shichen };
-    }
-    var pillId = findBreakthroughPill();
-    set({ merit: state.merit - cost.merit });
-    if (pillId) removeItem(pillId, 1);
-    var battle = state.battle ? JSON.parse(JSON.stringify(state.battle)) : makeBattle(state.protagonistId, state.protagonistId);
+    var cost = BREAKTHROUGH_COST[REALM_ORDER[idx]];
+    var required = BREAKTHROUGH_POINTS[idx];
+    if (state.acupoints.length < required) return { ok: false, message: "需点亮 " + required + " 处窍穴" };
+    if (state.merit < cost.merit) return { ok: false, message: "善功不足，需 " + cost.merit };
+    var battle = state.battle ? { ...state.battle, realmKey: realmKeyFor(next) } : makeBattle(state.protagonistId, state.protagonistId);
     battle.realmKey = realmKeyFor(next);
     var attrs = normalizeAttrs(state.attrs, state.origin, state.originLabel);
     ATTR_META.forEach(function (meta) {
       attrs[meta.key] += meta.key === "gengu" || meta.key === "zhenqi" ? 2 : 1;
     });
-    set({ realm: next, battle: battle, attrs: attrs });
-    var elapsed = advanceTime(cost.shichen, "breakthrough");
-    emit("breakthrough", {
-      from: current,
-      to: next,
-      merit: cost.merit,
-      shichen: cost.shichen,
-      pillId: pillId
-    });
-    return {
-      ok: true,
-      from: current,
-      to: next,
-      pillId: pillId,
-      samsaraTrigger: elapsed.samsaraTrigger,
-      message: "突破成功，踏入「" + next + "」"
-    };
+    var elapsed = advanceTime(cost.shichen, "breakthrough", { realm: next, battle: battle, attrs: attrs,
+      merit: state.merit - cost.merit });
+    emit("breakthrough", { from: current, to: next, ...cost });
+    return { ok: true, from: current, to: next, ...elapsed, message: "突破成功，踏入「" + next + "」" };
   }
 
   function equipmentEmpty() {
@@ -869,7 +1064,7 @@
     return state.shichen;
   }
 
-  function advanceTime(shichenDelta, reason) {
+  function advanceTime(shichenDelta, reason, changes) {
     var prev = calendarApi.normalize(state.calendar);
     var next = calendarApi.advance(prev, shichenDelta);
     var prevDay = calendarApi.dayNumber(prev);
@@ -877,7 +1072,7 @@
     var crossed = Math.floor(nextDay / 15) * 15;
     var samsaraTrigger = crossed > prevDay && crossed > milestone(state.samsaraPromptedDay) &&
       crossed > milestone(state.lastSamsaraDay);
-    var patch = { calendar: next };
+    var patch = { ...changes, calendar: next };
     if (samsaraTrigger) {
       patch.lastSamsaraDay = crossed;
       patch.samsaraPromptedDay = crossed;
@@ -907,6 +1102,17 @@
     get: get,
     set: set,
     restore: restore,
+    transaction: transaction,
+    applyHeal: applyHeal,
+    getQi: getQi,
+    getTechnique: getTechnique,
+    getTechniquePractice: getTechniquePractice,
+    listPracticeTechniques: listPracticeTechniques,
+    practiceTechnique: practiceTechnique,
+    acupoints: ACUPOINTS,
+    illuminateAcupoint: illuminateAcupoint,
+    realmIndex: realmIndex,
+    initNewGame: initNewGame,
     subscribe: subscribe,
     on: on,
     emit: emit,
@@ -937,7 +1143,8 @@
     realmOrder: REALM_ORDER.slice(),
     breakthroughCost: function (realm) {
       var idx = realmIndex(realm || state.realm);
-      return BREAKTHROUGH_COST[REALM_ORDER[idx]] || null;
+      var cost = BREAKTHROUGH_COST[REALM_ORDER[idx]];
+      return cost ? { ...cost, points: BREAKTHROUGH_POINTS[idx] } : null;
     }
   };
 

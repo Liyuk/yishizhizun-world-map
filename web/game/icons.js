@@ -88,11 +88,26 @@
   }
 
   function has(name) {
-    return Object.prototype.hasOwnProperty.call(GLYPHS, name);
+    return Object.prototype.hasOwnProperty.call(GLYPHS, name) ||
+      Object.prototype.hasOwnProperty.call(TITLE_ART, name);
   }
+
+  var TITLE_ART = {
+    "ink-wash": ["0 0 440 104",
+      '<path fill="currentColor" d="M4 57 41 45 27 44 84 29 76 28 146 20 199 12 268 13 308 8 366 15 353 20 414 23 404 27 438 34 416 38 428 40 413 48 421 50 394 57 426 56 387 69 404 70 337 79 294 89 225 86 185 95 133 91 148 86 83 91 94 84 42 87 60 78 11 79 37 70 1 70 23 63Z"/>' +
+      '<path fill="currentColor" opacity=".44" d="m19 37 58-14 75-9-48 9Zm296-29 50-6 43 11-53-5ZM16 91l74-8-31 9Zm176 9 124-15-38 10Zm155-21 70-14-11 7Z"/>'],
+    "title-seal": ["0 0 48 48",
+      '<path fill="#a73025" d="M1 2 46 1l1 45-45 1Z"/>' +
+      '<path fill="none" stroke="#f5d5a5" stroke-width="1.15" d="M5 12V5h37v37H5V15m2 25h6m26-33v5"/>' +
+      '<text x="24" y="21" text-anchor="middle" fill="#ffe2b8" font-size="17">彼</text>' +
+      '<text x="24" y="38" text-anchor="middle" fill="#ffe2b8" font-size="17">岸</text>']
+  };
 
   function svg(name, cls) {
     if (!has(name)) return "";
+    if (Object.prototype.hasOwnProperty.call(TITLE_ART, name)) {
+      return svgRoot(name, cls, TITLE_ART[name][0]) + TITLE_ART[name][1] + "</svg>";
+    }
     var glyph = GLYPHS[name];
     return svgRoot(name, cls, "0 0 24 24") +
       '<g fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' +
@@ -148,6 +163,6 @@
     logo: logo,
     seal: seal,
     has: has,
-    names: function () { return Object.keys(GLYPHS); }
+    names: function () { return Object.keys(GLYPHS).concat(Object.keys(TITLE_ART)); }
   };
 })();

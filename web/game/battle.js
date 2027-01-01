@@ -410,17 +410,19 @@
       btn.disabled = controlsLocked || !st.ready;
       btn.classList.toggle("is-casting-now", Boolean(left.casting && left.casting.slot === slot));
       if (skill) {
+        const badge = window.GameItems.originalBadge(skill);
         const meta = skill.kind === "cuipo"
           ? `主攻 ${topPartsText(skill.targetParts)} · 气${skill.qiCost}/势${skill.stanceCost}/式${skill.orbCost}`
           : st.cooldownMs > 0
             ? `回息 ${(st.cooldownMs / 1000).toFixed(1)}s`
             : `气${skill.qiCost}/势${skill.stanceCost}`;
         btn.querySelector("strong").innerHTML =
-          icon(skillSlots.find(s => s[0] === slot)?.[1] || "battle") + skill.name + origBadge(skill.isOriginal);
+          icon(skillSlots.find(s => s[0] === slot)?.[1] || "battle") + window.GameHUD.escapeHtml(skill.name) + badge;
         btn.querySelector("small").textContent = st.cooldownMs > 0
           ? `回息 ${(st.cooldownMs / 1000).toFixed(1)}s`
           : meta;
-        btn.title = st.ready ? `${skill.name}（可运功）` : (st.message || skill.name);
+        btn.title = [skill.name, badge ? "同人原创" : "", skill.practice == null ? "" : `熟练度 ${skill.practice}%`,
+          st.ready ? "可运功" : st.message].filter(Boolean).join(" · ");
       }
     });
 
@@ -442,7 +444,7 @@
         const item = itemOf(id);
         const qty = id ? state().getItemQty(id) : 0;
         const okPill = item && engine().isRecoveryPill(item);
-        btn.querySelector("strong").innerHTML = item ? (item.name + origBadge(item.isOriginal || item.raw?.isOriginal)) : "空快捷栏";
+        btn.querySelector("strong").innerHTML = item ? (item.name + window.GameItems.originalBadge(item)) : "空快捷栏";
         btn.querySelector("small").textContent = !item ? "未装配"
           : !okPill ? "非恢复药"
           : left.pillCdMs > 0 ? `余 ${qty} · 化药 ${(left.pillCdMs / 1000).toFixed(1)}s`
@@ -602,7 +604,10 @@
     stage.querySelector("[data-field-bonus]").textContent = field?.note || "";
     syncBattleState();
     render({ reset: true });
-    if (!extra.paused && (!arenaMode || arenaStarted)) startLoop();
+    if (!extra.paused && (!arenaMode || arenaStarted)) {
+      window.GameAudio.playBgm("bgm_battle_normal");
+      startLoop();
+    } else if (arenaMode) window.GameAudio.playWorld();
   }
 
   function startCampaign(opts = {}) {
@@ -657,6 +662,7 @@
     if (!match || !match.ended || settled) return;
     settled = true;
     stopLoop();
+    window.GameAudio.playWorld();
     writeBackCampaign();
     render();
     if (arenaMode) {
@@ -672,7 +678,10 @@
     }
     if (match.winner === "left") {
       if (mode === "free") {
-        toast("演武得胜，点到为止");
+        if (missionContext?.type === "sect_spar") {
+          state().set({ sectContrib: state().get().sectContrib + 10 });
+          toast("切磋得胜 · 门派贡献 +10");
+        } else toast("演武得胜，点到为止");
         return;
       }
       const loot = grantVictoryLoot();

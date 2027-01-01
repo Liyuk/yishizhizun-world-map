@@ -208,7 +208,7 @@
     modalChoices = Array.isArray(cfg.choices) ? cfg.choices : [];
     modalDismiss = cfg.onDismiss;
     modal.innerHTML = `
-      <div class="modal-scroll${cfg.variant === "samsara" ? " modal-samsara" : ""}" role="dialog" aria-modal="true" aria-labelledby="eventTitle">
+      <div class="modal-scroll${cfg.variant === "samsara" ? " modal-samsara" : cfg.variant === "services" ? " modal-services" : ""}" role="dialog" aria-modal="true" aria-labelledby="eventTitle">
         <div class="modal-head">
           <div style="display:flex;align-items:center;gap:8px;min-width:0">
             ${cfg.badge ? `<span class="seal-tag">${esc(cfg.badge)}</span>` : ""}
@@ -219,8 +219,8 @@
         <div class="modal-body">${cfg.body || ""}</div>
         <div class="modal-choices">
           ${modalChoices.map((c, i) => `
-            <button type="button" class="modal-choice-btn" data-choice="${i}">
-              <span>${c.icon ? icon(c.icon) : ""}${esc(c.label || "继续")}</span>
+            <button type="button" class="modal-choice-btn" data-choice="${i}" ${c.disabled ? "disabled" : ""}>
+              <span>${c.icon ? icon(c.icon) : ""}${esc(c.label || "继续")}${window.GameItems.originalBadge(c.item)}</span>
               ${c.tag ? `<span class="seal-tag gold">${esc(c.tag)}</span>` : ""}
             </button>
           `).join("")}
@@ -229,7 +229,7 @@
     `;
     modal.classList.add("is-open");
     modal.setAttribute("aria-hidden", "false");
-    (modal.querySelector("[data-choice]") || modal.querySelector("[data-act=close-modal]")).focus();
+    (modal.querySelector("[data-choice]:not(:disabled)") || modal.querySelector("[data-act=close-modal]")).focus();
     playUi();
   }
 
@@ -313,7 +313,7 @@
       return;
     }
     const choiceBtn = ev.target.closest("[data-choice]");
-    if (!choiceBtn) return;
+    if (!choiceBtn || choiceBtn.disabled) return;
     const idx = Number(choiceBtn.getAttribute("data-choice"));
     const choice = modalChoices[idx];
     closeEventModal();
@@ -388,6 +388,7 @@
     togglePartyDrawer,
     openEventModal,
     closeEventModal,
+    escapeHtml: esc,
     toast,
   };
 })();

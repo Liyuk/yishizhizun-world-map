@@ -1,7 +1,8 @@
 (function () {
   "use strict";
 
-  var FOOD_ID = "food:军中干粮";
+  var engine = window.GameEventEngine;
+  var FOOD_ID = engine.FOOD_ID;
   var JINCHUANG_ID = "medicine:普通疗伤丹药";
   var ANTIDOTE_ID = "medicine:解药（悲酥清风等）";
   var SWORD_ID = "wp_ex_068";
@@ -191,145 +192,70 @@
     return window.GameState.spendSilver(cost, reason);
   }
 
-  function goBattle(opts) {
-    window.GameHUD.closeEventModal();
-    if (window.GameRouter && window.GameRouter.go) window.GameRouter.go("battle", opts || {});
-  }
+  const effect = (type, value) => ({ type, value });
+  const say = value => effect("toast", value);
+  const buy = (label, tag, silver, id) => ({
+    label, tag, cost: { silver }, effects: [{ type: "addItem", id }, say("购得" + itemName(id))]
+  });
 
-  function startCampaignFight(cfg) {
-    var s = state();
-    var rightId = cfg.rightId || pickFoeId(cfg.figures, true);
-    goBattle({
-      mode: "campaign",
-      leftId: s.protagonistId,
-      rightId: rightId,
-      encounter: true,
-      missionContext: cfg.missionContext || null,
-      boss: !!cfg.boss,
-      foeName: cfg.foeName || ""
-    });
-  }
+  const roadChoices = {
+    peace: [],
+    bandit: [
+      { label: "拔刀迎战", tag: "战斗", effects: [effect("startBattle", ({ poi }) => ({
+        mode: "campaign", encounter: true, poiId: poi?.id, foeName: "截道山匪",
+        rightId: pickFoeId(poi?.key_figures || [], true),
+        missionContext: { type: "road", kind: "bandit", poiId: poi?.id }
+      }))] },
+      { label: "破财消灾", tag: "银两", cost: ({ encounter }) => ({
+        silver: encounter.safety === "危险" ? 18 : 10
+      }), effects: [say("山匪收了银子，让开道路")] },
+      { label: "且战且退", tag: "气血", effects: [
+        effect("heal", { healOuter: -12, nonlethal: true }), say("且战且退，外伤加重")
+      ] }
+    ],
+    merchant: [
+      buy("购金创药（8 两）", "药铺", 8, JINCHUANG_ID),
+      buy("购军中干粮（3 两）", "干粮", 3, FOOD_ID),
+      { label: "拱手作别", tag: "离开" }
+    ],
+    cave: [
+      { label: "入洞探查", tag: "机缘", effects: () => {
+        if (Math.random() >= 0.55) return [
+          effect("heal", { healOuter: -10, healInner: -8, nonlethal: true }), say("触动机关，内外伤齐至")
+        ];
+        const merit = 24 + Math.floor(Math.random() * 20);
+        return [effect("merit", merit), say("残碑悟得一缕真意，善功 +" + merit)];
+      } },
+      { label: "绕道而行", tag: "离开" }
+    ],
+    hero: [
+      { label: "抱拳切磋", tag: "演武", effects: [effect("startBattle", ({ poi }) => ({
+        mode: "free", poiId: poi?.id, rightId: pickFoeId(poi?.key_figures || [], false)
+      }))] },
+      { label: "问路讨教", tag: "情报", effects: [effect("merit", 12), say("豪侠指点前路，善功 +12")] }
+    ]
+  };
 
-  function presentRoadEncounter(enc, poi) {
-    if (!enc || enc.kind === "peace") {
-      toast(enc && enc.body ? enc.body : "平安抵达");
-      return enc;
-    }
-    var choices = [];
-    if (enc.kind === "bandit") {
-      choices = [
-        {
-          label: "拔刀迎战",
-          tag: "战斗",
-          onClick: function () {
-            startCampaignFight({
-              figures: (poi && poi.key_figures) || [],
-              foeName: "截道山匪",
-              missionContext: { type: "road", kind: "bandit", poiId: poi && poi.id }
-            });
-          }
-        },
-        {
-          label: "破财消灾",
-          tag: "银两",
-          onClick: function () {
-            var cost = enc.safety === "危险" ? 18 : 10;
-            if (!spendOrToast(cost, "山匪买路")) return;
-            toast("交出 " + cost + " 两银子，山匪让开道路");
-          }
-        },
-        {
-          label: "且战且退",
-          tag: "气血",
-          onClick: function () {
-            if (!window.GameState) return;
-            var s = state();
-            window.GameState.set({ outerHp: Math.max(1, (s.outerHp || 100) - 12) });
-            toast("且战且退，外伤加重");
-          }
-        }
-      ];
-    } else if (enc.kind === "merchant") {
-      choices = [
-        {
-          label: "购金创药（8 两）",
-          tag: "药铺",
-          onClick: function () {
-            if (!spendOrToast(8, "行脚药商")) return;
-            window.GameState.addItem(JINCHUANG_ID, 1);
-            toast("购得金创药一瓶");
-          }
-        },
-        {
-          label: "购军中干粮（3 两）",
-          tag: "干粮",
-          onClick: function () {
-            if (!spendOrToast(3, "行脚药商")) return;
-            window.GameState.addItem(FOOD_ID, 1);
-            toast("购得军中干粮一份");
-          }
-        },
-        { label: "拱手作别", tag: "离开", onClick: function () {} }
-      ];
-    } else if (enc.kind === "cave") {
-      choices = [
-        {
-          label: "入洞探查",
-          tag: "机缘",
-          onClick: function () {
-            if (Math.random() < 0.55) {
-              var merit = 24 + Math.floor(Math.random() * 20);
-              window.GameState.addMerit(merit, "前人洞府");
-              if (window.GameFX) window.GameFX.play("merit", { delta: merit, text: "洞府机缘" });
-              toast("残碑悟得一缕真意，善功 +" + merit);
-            } else {
-              var s = state();
-              window.GameState.set({
-                outerHp: Math.max(1, (s.outerHp || 100) - 10),
-                innerHp: Math.max(1, (s.innerHp || 100) - 8)
-              });
-              toast("触动机关，内外伤齐至");
-            }
-          }
-        },
-        { label: "绕道而行", tag: "离开", onClick: function () {} }
-      ];
-    } else if (enc.kind === "hero") {
-      choices = [
-        {
-          label: "抱拳切磋",
-          tag: "演武",
-          onClick: function () {
-            var s = state();
-            goBattle({
-              mode: "free",
-              leftId: s.protagonistId,
-              rightId: pickFoeId((poi && poi.key_figures) || [], false),
-              encounter: false
-            });
-          }
-        },
-        {
-          label: "问路讨教",
-          tag: "情报",
-          onClick: function () {
-            window.GameState.addMerit(12, "江湖豪侠指路");
-            toast("豪侠指点前路，善功 +12");
-          }
-        }
-      ];
-    }
-    var duration = enc.kind === "cave" ? 2 : 1;
-    passTime(duration, "encounter", function () {
-      openModal({
-        badge: "路遇",
-        title: enc.title,
-        body: "<p>" + esc(enc.body) + "</p><p class='party-card-sub'>地界安危：" + esc(enc.safety) +
-          " · 耗时 " + window.GameCalendar.formatDuration(duration) + "</p>",
-        choices: choices
-      });
+  Object.entries(roadChoices).forEach(([kind, choices]) => {
+    const duration = kind === "cave" ? 2 : 1;
+    engine.register({
+      id: "road:" + kind, trigger: "road", choices,
+      effects: kind === "peace" ? [say(({ encounter }) => encounter.body)] :
+        [{ type: "advanceShichen", value: duration, reason: "encounter" }],
+      dialog: kind === "peace" ? null : ({ encounter }) => ({
+        badge: "路遇", title: encounter.title,
+        body: "<p>" + esc(encounter.body) + "</p><p class='party-card-sub'>地界安危：" +
+          esc(encounter.safety) + " · 耗时 " + window.GameCalendar.formatDuration(duration) + "</p>"
+      })
     });
-    return enc;
+  });
+
+  function presentRoadEncounter(encounter, poi, roadType) {
+    if (!encounter) return;
+    const context = { encounter, poi, roadType };
+    const event = engine.evaluate(context, "road").find(entry => entry.id === "road:" + encounter.kind);
+    if (event) engine.present(event.id, context);
+    return encounter;
   }
 
   function classifyService(poi, bldg) {
@@ -338,10 +264,11 @@
     var boss = quest && QUEST_BOSSES[quest.id];
     var name = ((bldg && bldg.name) || "") + " " + ((poi && poi.name) || "");
     var services = ((poi && poi.services) || []).join(" ");
-    if (quest && poi && quest.poiId === poi.id) {
+    if (quest && quest.bossName && poi && quest.poiId === poi.id) {
       if (boss && bldg && bldg.id === boss.buildingId) return "quest_boss";
       if (/首领|总坛|暗宅|禁地|伏兵|细作|溶洞|祭坛/.test(name)) return "quest_boss";
     }
+    if (poi?.has_interior && poi.category === "sect") return "explore";
     if (/客栈|驿馆|酒楼|春风楼|英雄楼|安泰楼|天香楼|不仁楼|宿园|会馆/.test(name) || (/客栈/.test(services) && /楼|馆|栈/.test(name))) {
       return "inn";
     }
@@ -512,83 +439,48 @@
     });
   }
 
+  engine.register({
+    id: "building:quest", trigger: "building",
+    dialog: ({ poi, bldg, quest, bossName }) => ({
+      badge: "敕令", title: bldg?.name || bossName,
+      body: "<p>当前目标首领：<strong>" + esc(bossName) + "</strong></p><p>" +
+        esc(quest.title) + " · " + esc(poi?.name) + "</p>"
+    }),
+    choices: [
+      { label: "发起太吾首领战", tag: "战斗", effects: [effect("startBattle", ({ poi, bldg, quest, bossName }) => ({
+        mode: "campaign", encounter: true, boss: true, poiId: poi.id, foeName: bossName,
+        rightId: pickFoeId((bldg?.key_figures || []).concat(poi.key_figures || []), true),
+        missionContext: { type: "quest_boss", questId: quest.id, poiId: poi.id, buildingId: bldg?.id, bossName }
+      }))] },
+      { label: "再作准备", tag: "离开" }
+    ]
+  });
+
+  engine.register({
+    id: "building:explore", trigger: "building",
+    dialog: ({ poi, bldg }) => ({
+      badge: "城内", title: bldg?.name || poi?.name || "探查",
+      body: "<p>" + esc(bldg?.desc || "城中一处可探之地。") + "</p>"
+    }),
+    choices: [
+      { label: "打探情报", tag: "+善功", effects: [effect("merit", 28), say("探得一则江湖消息")] },
+      { label: "休整调息", tag: "2 时辰", effects: [
+        effect("heal", { healOuter: 18, healInner: 18 }), effect("advanceShichen", 2), say("稍作休整，气血回升")
+      ] },
+      { label: "切磋演武", tag: "战斗", effects: [effect("startBattle", ({ poi, bldg }) => ({
+        mode: "free", poiId: poi?.id, rightId: pickFoeId(bldg?.key_figures?.length ? bldg.key_figures : poi?.key_figures || [], false)
+      }))] }
+    ]
+  });
+
   function questBossModal(poi, bldg) {
-    var s = state();
-    var quest = s.activeQuest;
-    var meta = (quest && QUEST_BOSSES[quest.id]) || {};
-    var bossName = meta.bossName || "任务目标";
-    openModal({
-      badge: "敕令",
-      title: (bldg && bldg.name) || bossName,
-      body: "<p>此地正是六道敕令所指。当前目标首领：<strong>" + esc(bossName) + "</strong>。</p><p class='party-card-sub'>" +
-        esc((quest && quest.title) || "") + " · " + esc((poi && poi.name) || "") + "</p>",
-      choices: [
-        {
-          label: "发起太吾首领战",
-          tag: "战斗",
-          onClick: function () {
-            startCampaignFight({
-              figures: ((bldg && bldg.key_figures) || []).concat((poi && poi.key_figures) || []),
-              boss: true,
-              foeName: bossName,
-              missionContext: {
-                type: "quest_boss",
-                questId: quest && quest.id,
-                poiId: poi && poi.id,
-                buildingId: bldg && bldg.id,
-                bossName: bossName
-              }
-            });
-          }
-        },
-        { label: "再作准备", tag: "离开", onClick: function () {} }
-      ]
-    });
+    const quest = state().activeQuest;
+    if (!quest || quest.poiId !== poi.id) return;
+    engine.present("building:quest", { poi, bldg, quest, bossName: quest.bossName || QUEST_BOSSES[quest.id]?.bossName || "任务目标" });
   }
 
   function exploreModal(poi, bldg) {
-    var figs = (bldg && bldg.key_figures && bldg.key_figures.length) ? bldg.key_figures : ((poi && poi.key_figures) || []);
-    openModal({
-      badge: "城内",
-      title: (bldg && bldg.name) || ((poi && poi.name) || "探查"),
-      body: "<p>" + esc((bldg && bldg.desc) || "城中一处可探之地。") + "</p>",
-      choices: [
-        {
-          label: "打探情报",
-          tag: "+善功",
-          onClick: function () {
-            window.GameState.addMerit(28, "打探情报");
-            toast("探得一则江湖消息");
-          }
-        },
-        {
-          label: "休整调息",
-          tag: "2 时辰",
-          onClick: function () {
-            var s = state();
-            window.GameState.set({
-              outerHp: Math.min(s.outerMax || 100, (s.outerHp || 0) + 18),
-              innerHp: Math.min(s.innerMax || 100, (s.innerHp || 0) + 18)
-            });
-            if (window.GameFX) window.GameFX.play("guard", { text: "调息" });
-            passTime(2, "meditation");
-            toast("稍作休整，气血回升");
-          }
-        },
-        {
-          label: "切磋演武",
-          tag: "战斗",
-          onClick: function () {
-            var s = state();
-            goBattle({
-              mode: "free",
-              leftId: s.protagonistId,
-              rightId: pickFoeId(figs, false)
-            });
-          }
-        }
-      ]
-    });
+    engine.present("building:explore", { poi, bldg });
   }
 
   function openServiceModal(serviceType, poi, bldg) {

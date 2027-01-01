@@ -13,6 +13,9 @@
     document.getElementById("gameRoot").classList.toggle("is-arena", !!opts.arenaMode);
     if (!opts.arenaMode && game.state.get().scene !== sceneName) game.state.set({ scene: sceneName });
     const scene = game[sceneName];
+    if (sceneName !== "battle" && !document.getElementById("titleScreen").classList.contains("is-open")) {
+      game.audio.playWorld();
+    }
     if (scene.onEnter) scene.onEnter(opts);
     else scene.render();
   }
@@ -48,22 +51,15 @@
       document.head.append(favicon);
     }
     if (window.GameCalendar) game.calendar = window.GameCalendar;
-    game.audio.init();
     game.state.init?.();
     if (window.GameSave && window.GameSave.init) window.GameSave.init();
     if (window.GameSave && window.GameSave.armAutoSave) window.GameSave.armAutoSave(false);
+    game.audio.init();
     game.hud.init();
     for (const name of scenes) game[name].init();
     enter(scenes.includes(game.state.get().scene) ? game.state.get().scene : "map", {});
     if (window.GameTitle && window.GameTitle.init) window.GameTitle.init();
 
-    function unlock() {
-      document.removeEventListener("pointerdown", unlock, true);
-      document.removeEventListener("keydown", unlock, true);
-      game.audio.unlockBgm();
-    }
-    document.addEventListener("pointerdown", unlock, true);
-    document.addEventListener("keydown", unlock, true);
     window.addEventListener("resize", () => game.fx.resize());
   }
 

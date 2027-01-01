@@ -1,66 +1,6 @@
 (function () {
   "use strict";
 
-  const PATHS = [
-    { name: "天人", fill: "#c9a24a" },
-    { name: "阿修罗", fill: "#a33a2c" },
-    { name: "人间", fill: "#b08948" },
-    { name: "畜生", fill: "#6e5430" },
-    { name: "饿鬼", fill: "#5a3d62" },
-    { name: "地狱", fill: "#3d2420" },
-  ];
-
-  const QUEST_SEEDS = [
-    {
-      id: "m_shaolin_01",
-      title: "莲台晨钟护法",
-      poiId: "poi_shaolin",
-      path: "人间道",
-      difficulty: "普通",
-      desc: "于寺外巡查三日，识破并擒获趁佛事混入山门的邪派细作。",
-      reward: "善功 360",
-      bossName: "邪派细作",
-      meritReward: 360,
-      silverReward: 48,
-    },
-    {
-      id: "m_maoling_01",
-      title: "茂陵水巷追凶",
-      poiId: "poi_maoling",
-      path: "人间道",
-      difficulty: "普通",
-      desc: "配合地方捕快彻查运河连环失踪案，截获幕后邪修的渡船。",
-      reward: "善功 320",
-      bossName: "邪修渡船主",
-      meritReward: 320,
-      silverReward: 42,
-    },
-    {
-      id: "m_shendu_01",
-      title: "神都坊市暗流",
-      poiId: "poi_shendu",
-      path: "人间道",
-      difficulty: "困难",
-      desc: "在宵禁钟敲响前截获混入东市的密折，安全交至六扇门暗桩。",
-      reward: "善功 450",
-      bossName: "东市密使",
-      meritReward: 450,
-      silverReward: 60,
-    },
-    {
-      id: "m_changle_01",
-      title: "飞雁湖密会",
-      poiId: "poi_changle",
-      path: "人间道",
-      difficulty: "困难",
-      desc: "于北周长乐飞雁湖畔接应潜伏密探，并避开朝廷鹰犬追踪。",
-      reward: "善功 1100",
-      bossName: "飞雁湖伏兵",
-      meritReward: 1100,
-      silverReward: 120,
-    },
-  ];
-
   const SHOP_PREF = {
     manuals: ["mn_bajiu", "mn_suodi_chengcun", "mn_fatian_xiangdi", "mn_kaitian_yin"],
     weapons: ["wp_lunhui_fu", "wp_ex_068", "wp_ex_074", "wp_ex_075"],
@@ -78,27 +18,6 @@
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
-  }
-
-  function interiors() {
-    return (window.WORLD_DATA && window.WORLD_DATA.interior_maps) || {};
-  }
-
-  function poiById(id) {
-    const pois = (window.WORLD_DATA && window.WORLD_DATA.pois) || [];
-    return pois.find((p) => p.id === id) || null;
-  }
-
-  function getMissions() {
-    const maps = interiors();
-    return QUEST_SEEDS.filter((q) => maps[q.poiId]).map((q) => {
-      const poi = poiById(q.poiId);
-      return {
-        ...q,
-        poiName: poi ? poi.name : q.poiId,
-        hasInterior: true,
-      };
-    });
   }
 
   function parseMeritCost(price, fallback) {
@@ -170,7 +89,7 @@
       kind: "medicine",
       id: itemId("medicine", m),
       name: m.name,
-      desc: m.desc || "",
+      desc: window.GameItems.getItem(itemId("medicine", m))?.desc || "",
       meta: m.kind || "丹药",
       priceText: m.price || "",
       cost: parseMeritCost(m.price, 30),
@@ -216,25 +135,18 @@
   }
 
   function missionHtml(s) {
-    const activeId = s.activeQuest && s.activeQuest.id;
-    return getMissions().map((m) => `
-      <article class="mission-slip${activeId === m.id ? " is-active" : ""}" data-mission="${esc(m.id)}">
-        <div class="mission-top">
-          <div class="mission-title">${esc(m.title)}</div>
-          <span class="seal-tag${m.difficulty === "困难" ? "" : " gold"}">${esc(m.difficulty)}</span>
-        </div>
-        <p class="mission-desc">${esc(m.desc)}</p>
-        <div class="mission-meta">
-          <span>目标首领 · ${esc(m.bossName || "待探")}</span>
-          <span>奖励银两 · ${esc(m.silverReward != null ? m.silverReward : "—")}</span>
-          <span>善功 · ${esc(m.meritReward != null ? m.meritReward : m.reward)}</span>
-        </div>
-        <div class="mission-foot">
-          <span>${esc(m.poiName)} · 已了 ${esc((s.questStats && s.questStats.completed) || 0)} 桩</span>
-          <button type="button" class="btn-gold" data-accept="${esc(m.id)}">${activeId === m.id ? "追踪敕令" : "接取并降临"}</button>
-        </div>
-      </article>
-    `).join("");
+    const quest = s.activeQuest;
+    if (!quest) return '<p class="mission-desc">向六道光柱抽取任务卡。</p>';
+    const ready = s.missionProgress?.status === "ready";
+    return `<article class="mission-slip is-active">
+      <div class="mission-title">${esc(quest.title)}</div>
+      <p class="mission-desc">${esc(quest.desc)}</p>
+      <p>${esc(window.GameMissions.statusLabel(s))}</p>
+      <div class="mission-foot">
+        <span>${esc(quest.poiName || quest.poiId)}</span>
+        <button type="button" class="btn-gold" data-act="${ready ? "claim" : "track"}">${ready ? "领取赏格" : "追踪敕令"}</button>
+      </div>
+    </article>`;
   }
 
   function ownedQty(id) {
@@ -252,7 +164,7 @@
       return `
         <article class="shop-item">
           <div class="shop-item-head">
-            <div class="shop-item-name">${esc(it.name)}${qtyLabel ? `<span class="shop-qty">${esc(qtyLabel)}</span>` : ""}</div>
+            <div class="shop-item-name">${esc(it.name)}${window.GameItems.originalBadge(window.GameItems.getItem(it.id))}${qtyLabel ? `<span class="shop-qty">${esc(qtyLabel)}</span>` : ""}</div>
             <span class="seal-tag gold">${esc(it.meta)}</span>
           </div>
           <div class="shop-item-desc">${esc(it.desc)}</div>
@@ -285,10 +197,13 @@
           </div>
           <div class="decree-banner">
             <h2>六道光柱</h2>
+            <button type="button" class="btn-gold" data-act="draw" ${quest ? "disabled" : ""}>${window.GameIcons.svg("scroll")} 抽六道轮回任务卡</button>
             <p>${quest ? esc(quest.title) + " · 目标 " + esc(quest.poiName || quest.poiId || "") + (quest.bossName ? " · 首领 " + esc(quest.bossName) : "") : "玉柱垂光，候轮回者领取此世任务。已了 " + esc((s.questStats && s.questStats.completed) || 0) + " 桩。"}</p>
           </div>
           <div class="hub-actions">
             <button type="button" class="btn-gold" data-go="map">${window.GameIcons.svg("back")} 返回真实界</button>
+            ${window.GameServices.getServicesForPoi(window.WORLD_DATA?.pois?.find(poi => poi.id === s.currentPoiId)).length
+              ? `<button type="button" class="btn-ink" data-act="local-services">${window.GameIcons.svg("map")} 当前据点服务</button>` : ""}
             <button type="button" class="btn-crimson" data-go="battle">${window.GameIcons.svg("battle")} 演武切磋</button>
             <button type="button" class="btn-ink" data-go="codex">${window.GameIcons.svg("codex")} 命格功法</button>
             <button type="button" class="btn-ink" data-act="party">${window.GameIcons.svg("party")} 查看队伍</button>
@@ -306,31 +221,6 @@
         </section>
       </div>
     `;
-  }
-
-  function acceptMission(id) {
-    const mission = getMissions().find((m) => m.id === id);
-    if (!mission) {
-      if (window.GameHUD) window.GameHUD.toast("此敕令目标尚未载入内图");
-      return;
-    }
-    if (window.GameState && window.GameState.setActiveQuest) {
-      window.GameState.setActiveQuest({
-        id: mission.id,
-        title: mission.title,
-        poiId: mission.poiId,
-        poiName: mission.poiName,
-        desc: mission.desc,
-        reward: mission.reward,
-        bossName: mission.bossName,
-        meritReward: mission.meritReward,
-        silverReward: mission.silverReward,
-      });
-    }
-    if (window.GameHUD) window.GameHUD.toast("已接取「" + mission.title + "」，即将降临真实界");
-    if (window.GameRouter && window.GameRouter.go) {
-      window.GameRouter.go("map", { poiId: mission.poiId, openDrawer: true });
-    }
   }
 
   function buyItem(id) {
@@ -366,10 +256,17 @@
       render();
       return;
     }
-    const accept = ev.target.closest("[data-accept]");
-    if (accept) {
-      acceptMission(accept.getAttribute("data-accept"));
+    const action = ev.target.closest("[data-act]")?.dataset.act;
+    if (action === "draw") return window.GameMissions.openCard();
+    if (action === "claim") return window.GameMissions.claim();
+    if (action === "track") {
+      const s = window.GameState.get();
+      const poiId = s.activeQuest?.poiId;
+      if (poiId) window.GameRouter.go("map", { poiId, openDrawer: true, enterL2: s.activeL2Id === poiId });
       return;
+    }
+    if (action === "local-services") {
+      return window.GameServices.openPoiServices(window.GameState.get().currentPoiId);
     }
     const buy = ev.target.closest("[data-buy]");
     if (buy && !buy.disabled) {
@@ -404,6 +301,6 @@
   window.GameHub = {
     init,
     render,
-    getMissions,
+    getMissions: window.GameMissions.list,
   };
 })();

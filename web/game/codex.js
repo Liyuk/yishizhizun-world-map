@@ -47,6 +47,7 @@
     ["hand", "手", "spark"], ["foot", "足", "footwork"]
   ];
   const icon = window.GameIcons.svg;
+  const escapeHtml = window.GameHUD.escapeHtml;
   const REALM_ORDER = ["蓄气", "开窍", "外景", "法身", "传说", "造化", "彼岸"];
 
   let root, profile, content;
@@ -75,6 +76,15 @@
 
   function toast(msg) {
     if (window.GameHUD && window.GameHUD.toast) window.GameHUD.toast(msg);
+  }
+
+  function appendOriginal(element, item) {
+    element.insertAdjacentHTML("beforeend", window.GameItems.originalBadge(item));
+  }
+
+  function techniqueInfo(entry) {
+    const key = entry?.id || entry?.name || entry;
+    return window.GameItems.listByCategory("manual").find(item => item.id === key || item.name === key) || entry;
   }
 
   function itemOf(id) {
@@ -141,6 +151,7 @@
       slotLabel.innerHTML = icon(id);
       slotLabel.append(label);
       btn.append(slotLabel, node("strong", "equip-slot-name", item ? item.name : "空"));
+      appendOriginal(btn, item);
       grid.append(btn);
     }
     doll.append(box, name, grid);
@@ -266,6 +277,7 @@
       const label = node(canEquip(item) ? "button" : "span", "shop-item-name item-preview");
       label.innerHTML = icon(item.slot || (item.category === "food" ? "rations" : item.category === "medicine" ? "pill" : "scroll"));
       label.append(item.name);
+      appendOriginal(label, item);
       if (canEquip(item)) {
         label.type = "button";
         label.dataset.selectItem = row.id;
@@ -311,6 +323,7 @@
       btn.dataset.quickUse = String(i);
       btn.append(node("span", "equip-slot-label", "快捷 " + (i + 1)));
       btn.append(node("strong", "", item ? item.name + " ×" + qtyOf(id) : "空"));
+      appendOriginal(btn, item);
       btn.disabled = !item;
       const cell = node("div", "quick-cell");
       cell.append(btn);
@@ -338,10 +351,12 @@
   function techniqueCandidates(s, ch) {
     const names = [];
     const seen = new Set();
-    function add(name, group) {
+    function add(entry, group) {
+      const item = techniqueInfo(entry);
+      const name = item?.name || entry;
       if (!name || seen.has(name)) return;
       seen.add(name);
-      names.push({ name, group });
+      names.push({ name, group, item });
     }
     unlockedRealmKeys(s.realm).forEach(key => {
       const pack = ch?.techniques_by_realm?.[key] || {};
@@ -357,7 +372,7 @@
       else if (/调息|救人|疗|长春/.test(blob)) group = "tiaoxi";
       else if (/刀|剑|掌|拳|斩|击|印|破戒|飞仙/.test(blob)) group = "cuipo";
       else if (/经|功|典|章|总纲|心诀/.test(blob)) group = "neigong";
-      add(manual.name, group);
+      add(manual, manual.techniqueKind || group);
     });
     return names;
   }
@@ -380,7 +395,9 @@
       btn.type = "button";
       btn.dataset.techSlot = info.id;
       btn.append(node("span", "equip-slot-label", info.label));
-      btn.append(node("strong", "", current || "未装配"));
+      const art = techniqueInfo(current);
+      btn.append(node("strong", "", art?.name || current || "未装配"));
+      appendOriginal(btn, art);
       if (info.id === "cuipo1") slots.append(strikes);
       (info.id.startsWith("cuipo") ? strikes : slots).append(btn);
     });
@@ -393,9 +410,13 @@
       const btn = node("button", "tab-chip tech-cand", row.name);
       btn.type = "button";
       btn.dataset.equipTech = row.name;
+      appendOriginal(btn, row.item);
       candWrap.append(btn);
     });
     content.append(node("div", "shop-item-desc", "先点选装配槽，再点候选功法。候选来自已解锁境界招式与已兑换典籍。"), candWrap);
+
+    showPractice();
+    showAcupoints(s);
 
     const idx = realmIndex(s.realm);
     const next = idx < REALM_ORDER.length - 1 ? REALM_ORDER[idx + 1] : null;
@@ -404,7 +425,8 @@
     panel.append(node("div", "mission-title", "闭关突破"));
     const grid = node("div", "stat-grid");
     [["当前境界", s.realm || "开窍"], ["下一境界", next || "已至彼岸"],
-      ["所需善功", cost ? cost.merit : "—"], ["所需时辰", cost ? cost.shichen : "—"]].forEach(([label, value]) => {
+      ["所需善功", cost ? cost.merit : "—"], ["所需时辰", cost ? cost.shichen : "—"],
+      ["窍穴进度", cost ? s.acupoints.length + " / " + cost.points : s.acupoints.length]].forEach(([label, value]) => {
       const cell = node("div", "stat-cell", label);
       cell.append(node("strong", "", value));
       grid.append(cell);
@@ -425,12 +447,105 @@
       card.append(node("span", "seal-tag gold", label));
       for (const [group, title] of Object.entries(categories)) {
         const row = node("div", "mission-desc");
-        row.append(node("strong", "serif", `${title}　`), techniques?.[group]?.join("、") || "暂无记载");
+        row.append(node("strong", "serif", `${title}　`));
+        const entries = techniques?.[group] || [];
+        if (!entries.length) row.append("暂无记载");
+        entries.forEach((entry, index) => {
+          const art = techniqueInfo(entry);
+          row.append((index ? "、" : "") + (art?.name || entry));
+          appendOriginal(row, art);
+        });
         card.append(row);
       }
       lore.append(card);
     }
     content.append(node("div", "mission-title", "分境界功法"), lore);
+  }
+
+  function showPractice() {
+    const api = window.GameState;
+    const threshold = window.GameItems.bodyBonusPractice;
+    const panel = node("section", "practice-panel");
+    const list = node("div", "practice-grid");
+    panel.append(node("h3", "mission-title", "功法研习"), list);
+    const learned = api.listPracticeTechniques();
+    if (!learned.length) list.append(node("p", "mission-desc", "学得功法后即可研习。"));
+    for (const art of learned) {
+      const id = art.id || art.name;
+      const progress = api.getTechniquePractice(id);
+      const card = node("article", "practice-card");
+      const name = node("strong", "", art.name);
+      appendOriginal(name, art);
+      const meter = node("progress", "practice-progress");
+      meter.max = 100;
+      meter.value = progress;
+      meter.setAttribute("aria-label", art.name + "熟练度");
+      const part = MERIDIANS.find(([key]) => key === art.bodyPart)?.[1];
+      const bonus = { cuipo: "伤害与破防", huti: "护体", qingling: "闪避", tiaoxi: "疗伤" }[art.techniqueKind];
+      const status = part && bonus ? `${part}部${bonus} · ${progress >= threshold ? "已解锁" : threshold + "% 解锁"}` : "无部位加成";
+      const study = node("button", "btn-ink", "研习功法");
+      study.type = "button";
+      study.dataset.practice = id;
+      study.disabled = progress >= 100;
+      study.setAttribute("aria-label", "研习功法 · " + art.name + " · 1 时辰");
+      card.append(name, node("span", "practice-percent", progress + "%"), meter,
+        node("small", "shop-item-desc", status), study);
+      list.append(card);
+    }
+    if (learned.length) panel.append(node("p", "shop-item-desc", "每次研习耗费 1 时辰，熟练度提升 10%。"));
+    content.append(panel);
+  }
+
+  function showAcupoints(s) {
+    const api = window.GameState;
+    const points = api.acupoints;
+    const lit = new Set(s.acupoints);
+    const merit = s.merit;
+    const stats = api.getComputedStats().attrs;
+    const attrName = key => api.ATTR_META.find(meta => meta.key === key)?.name || key;
+    const panel = node("section", "acupoint-panel");
+    panel.append(node("h3", "mission-title", "蓄气 / 开窍 窍穴突破图"));
+    panel.append(node("p", "shop-item-desc", `已点亮 ${lit.size} / ${points.length} · 善功 ${merit}`));
+    const chart = node("div", "acupoint-chart");
+    chart.innerHTML = `
+      <svg viewBox="0 0 240 304" aria-label="经络与窍穴">
+        <path class="acupoint-silhouette" aria-hidden="true"
+          d="M120 18 C94 18 93 51 105 66 L104 76 Q77 79 74 101 L62 142 41 183 Q35 203 50 207
+            Q58 209 64 191 L87 150 96 119 94 167 Q86 187 92 212 L99 263 87 282
+            Q84 292 102 290 L114 285 120 209 137 279 Q139 288 151 289 Q168 290 163 281
+            L150 264 151 212 Q156 186 147 163 L143 119 155 153 175 191 Q182 210 194 205
+            Q204 201 195 182 L177 142 165 100 Q159 80 136 76 L134 67 Q151 49 143 32 Q137 18 120 18Z"/>
+        ${points.map(point => {
+          const parent = points.find(entry => entry.id === point.parent);
+          return parent ? `<path class="acupoint-link${lit.has(point.id) && lit.has(parent.id) ? " is-lit" : ""}"
+            d="M${parent.x} ${parent.y} Q${point.x} ${parent.y} ${point.x} ${point.y}" />` : "";
+        }).join("")}
+        ${points.map(point => {
+          const parent = points.find(entry => entry.id === point.parent);
+          const isLit = lit.has(point.id);
+          const ready = (!parent || lit.has(parent.id)) && merit >= point.cost;
+          const status = isLit ? "已点亮" : parent && !lit.has(parent.id) ? "先点亮" + parent.name :
+            point.cost + " 善功 · 1 时辰";
+          const label = escapeHtml(`${point.name} · ${status} · ${attrName(point.stat)} +1`);
+          const left = ["quchi", "laogong", "zuqiao", "shenque", "qihai"].includes(point.id);
+          return `<g class="acupoint-node${isLit ? " is-lit" : ready ? " is-ready" : ""}" data-acupoint="${point.id}"
+            transform="translate(${point.x} ${point.y})" role="button" tabindex="${isLit ? -1 : 0}"
+            aria-label="${label}" aria-disabled="${isLit}">
+            <title>${label}</title><circle class="acupoint-hit" r="10"/><circle r="4"/>
+            <text x="${left ? -10 : 10}" y="4" text-anchor="${left ? "end" : "start"}">${point.name}</text>
+          </g>`;
+        }).join("")}
+      </svg>`;
+    panel.append(chart, node("p", "shop-item-desc", "循经络点亮窍穴，每处提升对应属性 1 点。"));
+    const keys = [...new Set(points.map(point => point.stat))];
+    panel.append(node("p", "acupoint-stats", keys.map(key => `${attrName(key)} ${stats[key]}`).join(" · ")));
+    content.append(panel);
+  }
+
+  function advanceCultivation(result) {
+    toast(result.message);
+    if (result.samsaraTrigger) window.GameEvents.presentSamsara();
+    return false;
   }
 
   function isOwned(s, item) {
@@ -450,6 +565,13 @@
         items.push({ item, label, acquired, id });
       });
     }
+    const ids = new Set(items.map(row => row.id));
+    for (const item of window.GameItems.listByCategory("all")) {
+      if (!ids.has(item.id) && window.GameItems.originalBadge(item)) {
+        items.push({ item, label: { manual: "功法", medicine: "丹药", weapon: "兵器", armor: "防具" }[item.category] || "道具",
+          acquired: isOwned(s, item), id: item.id });
+      }
+    }
     items.sort((a, b) => Number(b.acquired) - Number(a.acquired));
     content.append(node("div", "mission-title", `已拥有 ${items.filter(row => row.acquired).length} 件 · 共 ${items.length} 件`));
     const grid = node("div", "codex-grid");
@@ -457,7 +579,9 @@
       const card = node("article", "shop-item");
       const head = node("div", "shop-item-head");
       const qty = qtyOf(id);
-      head.append(node("span", "shop-item-name", item.name + (qty ? ` ×${qty}` : "")),
+      const name = node("span", "shop-item-name", item.name + (qty ? ` ×${qty}` : ""));
+      appendOriginal(name, itemOf(id) || item);
+      head.append(name,
         node("span", acquired ? "seal-tag jade" : "seal-tag gold", acquired ? "已拥有" : label));
       const source = item.poi_name || item.school || item.kind || "轮回兑换 / 江湖流传";
       const foot = node("div", "shop-item-foot");
@@ -533,11 +657,14 @@
       toast("已装配「" + btn.dataset.equipTech + "」");
       return false;
     }
+    if (btn.dataset.practice) {
+      return advanceCultivation(window.GameState.practiceTechnique(btn.dataset.practice));
+    }
+    if (btn.dataset.acupoint) {
+      return advanceCultivation(window.GameState.illuminateAcupoint(btn.dataset.acupoint));
+    }
     if (btn.dataset.breakthrough) {
-      const result = window.GameState.attemptBreakthrough();
-      toast(result && result.message ? result.message : "突破未成");
-      if (result?.samsaraTrigger) window.GameEvents.presentSamsara();
-      return false;
+      return advanceCultivation(window.GameState.attemptBreakthrough());
     }
     if (btn.dataset.unequip) {
       const id = btn.dataset.unequip;
@@ -599,6 +726,9 @@
       btn.classList.toggle("is-active", active);
       btn.setAttribute("aria-pressed", active);
     });
+    const focus = document.activeElement;
+    const focusAttr = ["data-practice", "data-acupoint", "data-breakthrough"].find(attr => focus?.hasAttribute(attr));
+    const focusValue = focusAttr && focus.getAttribute(focusAttr);
     content.replaceChildren();
     content.classList.toggle("is-inventory", tab === "inventory");
     hoveredItemId = null;
@@ -611,6 +741,7 @@
     if (tab === "techniques") showTechniques(s, ch);
     if (tab === "arsenal") showArsenal(s);
     if (tab === "party") showParty(s);
+    if (focusAttr) content.querySelector(`[${focusAttr}="${CSS.escape(focusValue)}"]`)?.focus({ preventScroll: true });
   }
 
   function init() {
@@ -649,6 +780,13 @@
     content.addEventListener("pointerout", event => updateHover(event, true));
     content.addEventListener("focusin", event => updateHover(event, false));
     content.addEventListener("focusout", event => updateHover(event, true));
+    content.addEventListener("keydown", event => {
+      const point = event.target.closest("[data-acupoint]");
+      if (!point || point.getAttribute("aria-disabled") === "true" || !["Enter", " "].includes(event.key)) return;
+      event.preventDefault();
+      window.GameFX.play("page");
+      handleAction(point);
+    });
     root.addEventListener("click", event => {
       const select = event.target.closest("[data-select-item]") ||
         (!event.target.closest("button") && event.target.closest("[data-preview-item]"));
@@ -658,8 +796,8 @@
         updatePreview();
         return;
       }
-      const btn = event.target.closest("button");
-      if (!btn || btn.disabled) return;
+      const btn = event.target.closest("button, [data-acupoint]");
+      if (!btn || btn.disabled || btn.getAttribute("aria-disabled") === "true") return;
       window.GameFX.play("page");
       const shouldRender = handleAction(btn);
       if (shouldRender) render();
