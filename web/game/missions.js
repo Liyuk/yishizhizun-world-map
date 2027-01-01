@@ -885,6 +885,7 @@
       : prevStage;
     patch.storyStage = nextStage;
     gs().set(patch);
+    if (window.EngineCore && window.EngineCore.plugins) window.EngineCore.plugins.runHook("onQuestEvent", { type: "completed", questId: quest.id, quest: quest, isSmallWorld: false });
     if (nextQuest) gs().emit("quest", nextQuest);
 
     const hud = window.GameHUD;
