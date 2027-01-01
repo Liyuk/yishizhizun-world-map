@@ -385,8 +385,66 @@
     });
 
     var flockStart = 1.2;
-    var flockIndex = 0;
-    var flockDuration = 8.6;
+    var flock = null;
+    var riverMask = null;
+    var riverW = 0, riverH = 0;
+
+    function spawnFlock(start) {
+      var roll = Math.random();
+      var count = roll < .22 ? 1 : roll < .62 ? 2 + Math.floor(Math.random() * 2) : 4 + Math.floor(Math.random() * 3);
+      var dir = Math.random() < .5 ? 1 : -1;
+      var birds = [];
+      for (var i = 0; i < count; i++) {
+        birds.push({
+          dx: -dir * i * (12 + Math.random() * 12) + (Math.random() - .5) * 8,
+          dy: (Math.random() - .5) * (count > 1 ? 26 : 0) - i * (Math.random() * 4),
+          size: 5.2 + Math.random() * 2.6,
+          speed: .85 + Math.random() * .35,
+          phase: Math.random() * TAU,
+          flapRate: 3.4 + Math.random() * 1.8
+        });
+      }
+      return {
+        start: start,
+        duration: 7 + Math.random() * 6,
+        dir: dir,
+        y0: .07 + Math.random() * .16,
+        slope: (Math.random() - .5) * .08,
+        curve: (Math.random() - .5) * .05,
+        birds: birds,
+        gap: 4 + Math.random() * 12
+      };
+    }
+
+    function buildRiverMask(img) {
+      var w = img.naturalWidth || 1344, h = img.naturalHeight || 756;
+      var c = surface(w, h);
+      var g = c.getContext("2d", { willReadFrequently: true });
+      g.drawImage(img, 0, 0, w, h);
+      var data = g.getImageData(0, 0, w, h).data;
+      var mask = new Uint8Array(w * h);
+      for (var y = 0; y < h; y++) {
+        for (var x = 0; x < w; x++) {
+          var nx = x / w;
+          if (nx > .70 || y / h < .30) continue;
+          var i = (y * w + x) * 4;
+          var R = data[i], G = data[i + 1], B = data[i + 2];
+          if (B >= R + 2 && B >= G - 16 && G >= R - 4 && B > 95 && B < 200 && G - B < 22) mask[y * w + x] = 1;
+        }
+      }
+      riverW = w; riverH = h;
+      release(c);
+      return mask;
+    }
+
+    function riverAt(nx, ny) {
+      if (!riverMask) return false;
+      var x = Math.round(nx * riverW), y = Math.round(ny * riverH);
+      if (x < 1 || y < 1 || x >= riverW - 1 || y >= riverH - 1) return false;
+      var hits = 0;
+      for (var dy = -1; dy <= 1; dy++) for (var dx = -1; dx <= 1; dx++) hits += riverMask[(y + dy) * riverW + x + dx];
+      return riverMask[y * riverW + x] === 1 && hits >= 4;
+    }
 
     function resize() {
       if (disposed) return;
@@ -531,34 +589,71 @@
     }
 
     function drawBirds() {
-      if (time < flockStart) return;
-      var elapsed = time - flockStart;
-      if (elapsed > flockDuration) {
-        flockIndex++;
-        flockStart += 10.5 + (flockIndex % 3) * 2;
+      if (!flock) flock = spawnFlock(flockStart);
+      if (time < flock.start) return;
+      var elapsed = time - flock.start;
+      if (elapsed > flock.duration) {
+        flock = spawnFlock(flock.start + flock.duration + flock.gap);
         return;
       }
-      var p = elapsed / flockDuration;
-      var fade = smooth(0, .12, p) * (1 - smooth(.83, 1, p));
-      var leadX = (-.03 + p * 1.06) * MW;
-      var leadY = (.115 + (flockIndex % 2) * .045 - Math.sin(p * Math.PI) * .025) * MH;
-      var formation = [[0,0],[-19,-10],[-22,12],[-39,-19],[-43,22],[-59,-27]];
+      var p = elapsed / flock.duration;
+      var fade = smooth(0, .12, p) * (1 - smooth(.84, 1, p));
+      var dir = flock.dir;
+      var leadX = (dir > 0 ? -.05 + p * 1.1 : 1.05 - p * 1.1) * MW;
+      var leadY = (flock.y0 + flock.slope * p + Math.sin(p * Math.PI) * flock.curve) * MH;
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
-      formation.forEach(function (f, i) {
-        var x = leadX + f[0] + Math.sin(time * .8 + i * 2) * 2;
-        var y = leadY + f[1] + Math.cos(time * .7 + i) * 1.8;
-        var size = i === 0 ? 7.2 : 6.4 - i * .32;
-        var flapCycle = Math.sin(time * 4.1 + i * .65);
-        var gliding = Math.sin(time * .9 + i * .3) > .45;
-        var flap = gliding ? -.25 : flapCycle * .65 - .15;
-        ctx.strokeStyle = "rgba(48,51,41," + (.62 * fade).toFixed(3) + ")";
-        ctx.lineWidth = 1.25;
+      flock.birds.forEach(function (bird, i) {
+        var local = Math.min(1, p * bird.speed + i * .004);
+        var x = leadX + bird.dx + Math.sin(time * .6 + bird.phase) * 1.6;
+        var y = leadY + bird.dy + Math.cos(time * .5 + bird.phase) * 1.4 + local * 0;
+        var size = bird.size;
+        var cycle = (time * bird.flapRate + bird.phase) % TAU;
+        var gliding = Math.sin(time * .7 + bird.phase) > .35;
+        var flap = gliding ? -.22 : Math.sin(cycle) * .7 - .1;
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(dir, 1);
+        ctx.strokeStyle = "rgba(48,51,41," + (.6 * fade).toFixed(3) + ")";
+        ctx.lineWidth = 1.15;
         ctx.beginPath();
-        ctx.moveTo(x - size, y + size * flap);
-        ctx.quadraticCurveTo(x - size * .48, y - size * .65 + size * flap * .35, x, y);
-        ctx.quadraticCurveTo(x + size * .45, y - size * .55 + size * flap * .3, x + size, y + size * (flap - .05));
+        ctx.moveTo(-size, size * flap);
+        ctx.quadraticCurveTo(-size * .48, -size * .65 + size * flap * .35, 0, 0);
+        ctx.quadraticCurveTo(size * .45, -size * .55 + size * flap * .3, size, size * (flap - .05));
         ctx.stroke();
+        ctx.restore();
+      });
+    }
+
+    function drawRivers() {
+      if (!riverMask) return;
+      // 内陆河道：沿河心向东海方向流动的细小波光，仅落在河道像素内
+      var lanes = [
+        [[.375,.493],[.381,.509],[.393,.541],[.427,.557],[.465,.557],[.489,.573],[.504,.589],[.510,.620],[.517,.636],[.501,.652],[.550,.652],[.597,.668],[.623,.684],[.638,.700],[.649,.716],[.658,.731],[.662,.747],[.677,.763]],
+        [[.453,.668],[.472,.651],[.501,.652]],
+        [[.573,.683],[.576,.700],[.583,.716],[.596,.747],[.613,.779],[.620,.795],[.654,.811],[.665,.843],[.689,.858]],
+        [[.334,.763],[.336,.779],[.314,.795],[.311,.811]]
+      ];
+      ctx.lineCap = "round";
+      lanes.forEach(function (lane, li) {
+        for (var k = 0; k < lane.length - 1; k++) {
+          var a = lane[k], b = lane[k + 1];
+          for (var j = 0; j < 3; j++) {
+            var t = fract(time * .11 + k * .23 + j / 3 + li * .37);
+            var nx = a[0] + (b[0] - a[0]) * t;
+            var ny = a[1] + (b[1] - a[1]) * t;
+            if (!riverAt(nx, ny)) continue;
+            var ang = Math.atan2((b[1] - a[1]) * MH, (b[0] - a[0]) * MW);
+            var len = 5 + 3 * Math.sin(time * 1.3 + k + j);
+            var alpha = .22 + .16 * Math.sin(time * 1.7 + k * .8 + j);
+            ctx.strokeStyle = "rgba(226,238,226," + Math.max(.05, alpha).toFixed(3) + ")";
+            ctx.lineWidth = 1.4;
+            ctx.beginPath();
+            ctx.moveTo(nx * MW - Math.cos(ang) * len / 2, ny * MH - Math.sin(ang) * len / 2);
+            ctx.lineTo(nx * MW + Math.cos(ang) * len / 2, ny * MH + Math.sin(ang) * len / 2);
+            ctx.stroke();
+          }
+        }
       });
     }
 
@@ -579,6 +674,7 @@
       ctx.drawImage(glow, .934 * MW - 16, .433 * MH - 12, 32, 24);
 
       drawClouds();
+      drawRivers();
       drawBirds();
       ctx.fillStyle = "#f1dfb3";
       motes.forEach(function (m) {
@@ -647,6 +743,7 @@
           resize();
         }
         mask = makeSeaMask(image);
+        try { riverMask = buildRiverMask(image); } catch (err) { riverMask = null; }
       } catch (err) {
         // Without a reliable water mask, retain clouds only.
         mask = null;

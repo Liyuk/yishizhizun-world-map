@@ -421,22 +421,36 @@
     const idx = realmIndex(s.realm);
     const next = idx < REALM_ORDER.length - 1 ? REALM_ORDER[idx + 1] : null;
     const cost = window.GameState.breakthroughCost ? window.GameState.breakthroughCost(s.realm) : null;
+    const gateInfo = window.GameState.breakthroughGate ? window.GameState.breakthroughGate(s.realm) : null;
+    const meritNeed = gateInfo?.checks?.find(c => c.label === "善功")?.req;
+    const pointNeed = gateInfo?.checks?.find(c => c.label === "点亮窍穴")?.req;
     const panel = node("div", "break-panel");
     panel.append(node("div", "mission-title", "闭关突破"));
     const grid = node("div", "stat-grid");
     [["当前境界", s.realm || "开窍"], ["下一境界", next || "已至彼岸"],
-      ["所需善功", cost ? cost.merit : "—"], ["所需时辰", cost ? cost.shichen : "—"],
-      ["窍穴进度", cost ? s.acupoints.length + " / " + cost.points : s.acupoints.length]].forEach(([label, value]) => {
+      ["所需善功", meritNeed ?? (cost ? cost.merit : "—")], ["所需时辰", cost ? cost.shichen : "—"],
+      ["窍穴进度", pointNeed != null ? s.acupoints.length + " / " + pointNeed : (cost ? s.acupoints.length + " / " + cost.points : s.acupoints.length)]].forEach(([label, value]) => {
       const cell = node("div", "stat-cell", label);
       cell.append(node("strong", "", value));
       grid.append(cell);
     });
     panel.append(grid);
     panel.append(node("div", "mission-desc", "突破顺序：蓄气 → 开窍 → 外景 → 法身 → 传说 → 造化 → 彼岸。囊中若有突破丹药，闭关时会一并服用。"));
+    const gate = window.GameState.breakthroughGate ? window.GameState.breakthroughGate(s.realm) : null;
+    if (gate && gate.checks && gate.checks.length) {
+      const req = node("ul", "breakthrough-reqs");
+      gate.checks.forEach(check => {
+        const li = node("li", check.ok ? "is-met" : "is-unmet",
+          `${check.ok ? "已足" : "未足"} · ${check.label} ${check.have}/${check.req}`);
+        req.append(li);
+      });
+      panel.append(req);
+    }
     const go = node("button", "btn-crimson", next ? "闭关突破" : "已至绝巅");
     go.type = "button";
     go.dataset.breakthrough = "1";
-    go.disabled = !next;
+    go.disabled = !next || Boolean(gate && !gate.ok);
+    if (gate && !gate.ok) go.title = "突破条件未足：" + gate.missing.join("；");
     panel.append(go);
     content.append(panel);
 
@@ -462,6 +476,16 @@
     content.append(node("div", "mission-title", "分境界功法"), lore);
   }
 
+  function techniqueBonusText(art) {
+    const name = String(art?.name || "");
+    const kind = art?.techniqueKind || "";
+    if (/腿|步|身法|纵/.test(name) || kind === "qingling") return "足部身法 / 移速";
+    if (/钟|护体|金身|甲/.test(name) || kind === "huti") return "胸腹护体 / 抗外伤";
+    if (/调息|吐纳|易筋|心法|内功|经/.test(name) || kind === "tiaoxi") return "内息 / 调息回复";
+    if (/刀|剑|掌|拳|指|棍|枪|爪/.test(name) || kind === "cuipo") return "手部臂力 / 破甲";
+    return "手部臂力 / 破甲";
+  }
+
   function showPractice() {
     const api = window.GameState;
     const threshold = window.GameItems.bodyBonusPractice;
@@ -480,9 +504,12 @@
       meter.max = 100;
       meter.value = progress;
       meter.setAttribute("aria-label", art.name + "熟练度");
-      const part = MERIDIANS.find(([key]) => key === art.bodyPart)?.[1];
-      const bonus = { cuipo: "伤害与破防", huti: "护体", qingling: "闪避", tiaoxi: "疗伤" }[art.techniqueKind];
-      const status = part && bonus ? `${part}部${bonus} · ${progress >= threshold ? "已解锁" : threshold + "% 解锁"}` : "无部位加成";
+      const tier = progress >= 100 ? "圆满 (+50%威力 + 部位专精特效)"
+        : progress >= 75 ? "大成 (+35%威力)"
+        : progress >= 50 ? "小成 (+22%威力)"
+        : progress >= 25 ? "入门 (+10%威力)"
+        : "初窥";
+      const status = `${tier} · ${techniqueBonusText(art)}`;
       const study = node("button", "btn-ink", "研习功法");
       study.type = "button";
       study.dataset.practice = id;

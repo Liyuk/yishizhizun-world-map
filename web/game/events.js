@@ -447,7 +447,7 @@
         esc(quest.title) + " · " + esc(poi?.name) + "</p>"
     }),
     choices: [
-      { label: "发起太吾首领战", tag: "战斗", effects: [effect("startBattle", ({ poi, bldg, quest, bossName }) => ({
+      { label: "迎战强敌", tag: "战斗", effects: [effect("startBattle", ({ poi, bldg, quest, bossName }) => ({
         mode: "campaign", encounter: true, boss: true, poiId: poi.id, foeName: bossName,
         rightId: pickFoeId((bldg?.key_figures || []).concat(poi.key_figures || []), true),
         missionContext: { type: "quest_boss", questId: quest.id, poiId: poi.id, buildingId: bldg?.id, bossName }

@@ -119,7 +119,8 @@
         </div>
       </article>
     ` : "";
-    const team = ids.map((id, idx) => {
+    const companions = ids.filter((id) => id && id !== s.protagonistId);
+    const team = companions.map((id, idx) => {
       const ch = charOf(id) || { name: "空位" };
       return `
         <article class="party-card${idx === 0 ? " is-leader" : ""}">
@@ -131,7 +132,8 @@
         </article>
       `;
     }).join("");
-    return heroHtml + team;
+    const empty = companions.length ? "" : '<p class="party-card-sub">孑然一身，尚未结伴同行。</p>';
+    return heroHtml + team + empty;
   }
 
   function missionHtml(s) {

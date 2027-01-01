@@ -250,6 +250,24 @@
     });
   }
 
+  function masteryPower(practice) {
+    const p = Math.max(0, Math.min(100, Number(practice) || 0));
+    if (p >= 100) return 1.5;
+    if (p >= 75) return 1.35;
+    if (p >= 50) return 1.22;
+    if (p >= 25) return 1.10;
+    return 1;
+  }
+
+  function inferredBodyPart(name, kind) {
+    const n = String(name || "");
+    if (/腿|步|身法|纵/.test(n) || kind === "qingling") return "foot";
+    if (/刀|剑|掌|拳|指|爪|手/.test(n)) return "hand";
+    if (/钟|护体|金身|甲/.test(n) || kind === "huti") return "chest";
+    if (/调息|吐纳|易筋|心法|内功|经/.test(n) || kind === "tiaoxi") return "belly";
+    return "chest";
+  }
+
   function makeTechniques(cfg, kind, skills, wuxing) {
     const manuals = window.GameItems?.listByCategory("manual") || [];
     return Object.fromEntries(SLOTS.map(slot => {
@@ -265,11 +283,9 @@
       if (slot === "cuipo2") ratios[0] = Math.max(0.12, ratios[0] - 0.22);
       const outerRatio = clamp(art.outerRatio ?? ratios[0], 0, 1);
       const practice = cfg.getTechniquePractice ? clamp(cfg.getTechniquePractice(manual || entry), 0, 100) : null;
-      const powerMultiplier = practice == null ? 1 : practice <= 50
-        ? 0.85 + practice * 0.004
-        : 1.05 + (practice - 50) * 0.005;
+      const powerMultiplier = practice == null ? 1 : masteryPower(practice);
       const bodyPart = art.bodyPart ?? manual?.bodyPart;
-      const bonusPart = practice != null && practice >= window.GameItems?.bodyBonusPractice ? bodyPart : null;
+      const bonusPart = practice != null && practice >= 100 ? (bodyPart || inferredBodyPart(title, base.kind)) : null;
       return [slot, {
         ...base, ...art, slot, kind: base.kind, name: title,
         durationMs: clamp((art.durationMs ?? base.durationMs) * 100 / (75 + wuxing * 0.5), 250, 10000),
@@ -287,22 +303,43 @@
     }));
   }
 
+  function baselineComputedStats(realmIdx) {
+    const level = Math.max(0, (Number(realmIdx) || 0) - 1);
+    const attrs = {};
+    ["gengu", "bili", "shenfa", "zhenqi", "wuxing", "dingli"].forEach(key => {
+      attrs[key] = 56 + level * (key === "gengu" || key === "zhenqi" ? 2 : 1);
+    });
+    return {
+      attrs,
+      maxHp: 30 + attrs.gengu * 5,
+      maxGuard: 30 + attrs.zhenqi * 5,
+      outerAtk: attrs.bili * 2,
+      innerAtk: attrs.zhenqi * 2 + Math.floor(attrs.wuxing / 2),
+      pierce: Math.floor(attrs.bili / 2),
+      dodge: Math.floor(attrs.shenfa / 2),
+      speed: 20 + attrs.shenfa * 2,
+      qiRate: Math.floor((attrs.zhenqi + attrs.wuxing) / 4),
+      resistSeal: attrs.dingli
+    };
+  }
+
   function buildFighter(cfg, side, field, campaignScale) {
     const ch = cfg.char || (cfg.id && window.GameState?.getChar(cfg.id)) || {};
     const name = cfg.name || ch.name || (side === "left" ? "左方" : "右方");
     const realmIdx = realmIndexOf(cfg.realmIdx ?? cfg.realm ?? cfg.realmKey ?? ch.realm);
     const realm = REALMS[realmIdx];
     const wk = cfg.weaponKind || inferWeaponKind({ ...ch, name });
-    const stats = cfg.computedStats;
+    const stats = cfg.computedStats || baselineComputedStats(realmIdx);
     const tier = (ch.tier === "core" ? 1.07 : ch.tier === "major" ? 1.03 : 1) * (cfg.boss ? 1.12 : 1);
     const favored = field?.bonusCamp === ch.camp && field?.bonusCamp;
     const campBoost = favored ? 1.06 : 1;
     const rank = realm.mul * tier;
-    const poolScale = campaignScale ? 0.40 : 1;
+    const poolScale = 1;
     const equipment = cfg.equipment || {};
     const { gengu = 52, bili = 52, shenfa = 52, zhenqi = 52, wuxing = 50, dingli = 50 } = stats?.attrs || {};
-    const maxOuter = Math.max(1, Math.round(cfg.maxOuter ?? stats?.maxHp ?? 920 * rank * poolScale));
-    const maxInner = Math.max(1, Math.round(cfg.maxInner ?? stats?.maxHp ?? 860 * rank * poolScale));
+    const sparScale = Number(cfg.sparScale) > 0 ? Number(cfg.sparScale) : 1;
+    const maxOuter = Math.max(1, Math.round((cfg.maxOuter ?? stats?.maxHp ?? 920 * rank * poolScale) * sparScale));
+    const maxInner = Math.max(1, Math.round((cfg.maxInner ?? stats?.maxHp ?? 860 * rank * poolScale) * sparScale));
     const maxGuard = Math.max(1, Math.round(cfg.maxGuard ?? stats?.maxGuard ?? 240 * rank * poolScale));
     const skills = cfg.skills || getSkillsForRealm(ch, wk, realmIdx);
     return {

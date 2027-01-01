@@ -123,18 +123,22 @@
           effects: [{ type: "practiceTechnique", id: item.id }] });
       });
     } else if (id === "spar") {
-      const names = poi.id === "poi_shaolin" ? ["真慧"] : poi.key_figures;
-      choices.push({ label: "入场切磋", icon: "battle", tag: "实时演武", effects: [{
+      choices.push({ label: "同阶切磋", icon: "battle", tag: "实时演武", effects: [{
         type: "startBattle", value: { mode: "free", poiId: poi.id, leftId: s.protagonistId,
-          rightId: window.GameEvents.pickFoeId(names, false), missionContext: { type: "sect_spar", poiId: poi.id } }
+          sparIntensity: "peer", missionContext: { type: "sect_spar", poiId: poi.id } }
       }] });
-      body = "<p>切磋得胜可获门派贡献 10。</p>";
+      choices.push({ label: "高阶试炼", icon: "battle", tag: "高一阶", effects: [{
+        type: "startBattle", value: { mode: "free", poiId: poi.id, leftId: s.protagonistId,
+          sparIntensity: "high", missionContext: { type: "sect_spar", poiId: poi.id } }
+      }] });
+      body = "<p>同阶切磋对手与你境界相当；高阶试炼对手高出一阶。切磋得胜可获门派贡献 10。</p>";
     } else if (["rest", "inn", "post"].includes(id)) {
       choices.push({
         label: id === "rest" ? "入室调息" : "过夜歇脚", tag: id === "rest" ? "2 时辰" : "12 两 · 6 时辰",
         cost: id === "rest" ? {} : { silver: 12 },
-        effects: [heal({ healOuter: s.outerMax, healInner: s.innerMax, restoreBreath: 100, healPart: 1 }),
-          time(id === "rest" ? 2 : 6)]
+        effects: [heal({ healOuter: 9999, healInner: 9999, restoreBreath: 100, healPart: 99 }),
+          time(id === "rest" ? 2 : 6),
+          { type: "toast", value: id === "rest" ? "入室调息两时辰，气血内外伤俱已平复" : "歇脚一夜，气血内外伤俱已平复" }]
       });
       if (id === "inn") choices.push(
         { label: "点菜肴", tag: "6 两", cost: { silver: 6 }, effects: [heal({ healOuter: 28, healInner: 16 })] },

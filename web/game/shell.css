@@ -1280,3 +1280,23 @@
   stroke: #181910;
   stroke-width: 2px;
 }
+
+/* 舆图缩放控件：移至右下并改为玄黑鎏金 */
+.leaflet-control-zoom {
+  border: 1px solid #c8a86b !important;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,.45);
+}
+.leaflet-control-zoom a,
+.leaflet-control-zoom a:hover {
+  background: #19140f !important;
+  color: #c8a86b !important;
+  border-bottom-color: #c8a86b66 !important;
+  text-shadow: none;
+}
+.leaflet-control-zoom a:hover { background: #2a2118 !important; color: #f0d79a !important; }
+.leaflet-control-zoom a.leaflet-disabled { color: #6f6046 !important; background: #14100c !important; }
+.breakthrough-reqs { margin: 8px 0; padding: 0; list-style: none; display: grid; gap: 3px; font-size: 12px; }
+.breakthrough-reqs .is-met { color: #b9d39a; }
+.breakthrough-reqs .is-unmet { color: #e7a08a; }

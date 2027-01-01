@@ -22,6 +22,13 @@
 
   function go(sceneName, opts = {}) {
     if (!scenes.includes(sceneName)) return;
+    if (sceneName === "battle" && !opts.arenaMode && window.GameState) {
+      const s = window.GameState.get();
+      if ((Number(s.outerHp) || 0) <= 0 || (Number(s.innerHp) || 0) <= 0) {
+        window.GameHUD?.toast("身受重伤，气息衰微，请先前往禅房、客栈调息或服药疗伤后再战");
+        return;
+      }
+    }
     const curtain = document.getElementById("inkTransition");
     window.GameAudio.play("page");
     transition?.kill();

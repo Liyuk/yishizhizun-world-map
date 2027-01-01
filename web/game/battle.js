@@ -1,79 +1,115 @@
 (function () {
   "use strict";
 
-  const standingNodes = [[51, 22], [49, 46], [49, 69], [78, 54], [72, 108]];
-  const defeatedNodes = [[67, 44], [51, 65], [51, 86], [79, 64], [30, 108]];
-  const CAMP_THEME = {
-    "玉虚主角团": { accent: "#f0c869", robe: "#243044" },
-    "佛门圣地": { accent: "#e8a24a", robe: "#7a441e" },
-    "道门昆仑": { accent: "#78c2f0", robe: "#2c4c63" },
-    "大晋大周": { accent: "#e07764", robe: "#6b2620" },
-    "世家江湖": { accent: "#6bc2a3", robe: "#255246" },
-    "魔门九幽": { accent: "#c76b94", robe: "#401d35" },
-    "太古彼岸": { accent: "#bca6f7", robe: "#372c5e" },
-    "诸天小世界": { accent: "#92c972", robe: "#344f25" },
+  // 水墨剪影：男女 × 少/青/中/老，朝右绘制，右侧角色由容器镜像
+  const SIL_NODES = {
+    child: [[70, 40], [70, 66], [70, 86], [92, 74], [62, 150]],
+    youth: [[70, 30], [70, 60], [70, 82], [96, 70], [60, 160]],
+    middle: [[70, 30], [70, 60], [70, 84], [98, 70], [60, 160]],
+    elder: [[68, 34], [68, 62], [68, 86], [94, 72], [60, 160]]
   };
+  const SIL_HAND = { child: [94, 76], youth: [98, 72], middle: [100, 72], elder: [96, 74] };
 
-  function getArticulatedPuppetSvg(ch, wk, sideColor) {
-    const theme = CAMP_THEME[ch.camp] || CAMP_THEME["世家江湖"];
-    const robe = theme.robe, accent = theme.accent;
-    const wep = wk === "blade"
-      ? `<g class="pp-weapon"><path d="M 76 50 L 116 20 Q 120 24 114 31 L 78 56 Z" fill="#e6eef5" stroke="${accent}" stroke-width="1.3"/></g>`
-      : wk === "sword"
-        ? `<g class="pp-weapon"><line x1="74" y1="54" x2="118" y2="26" stroke="#e4f5ff" stroke-width="3.2" stroke-linecap="round"/><line x1="72" y1="48" x2="82" y2="59" stroke="${accent}" stroke-width="3"/></g>`
-        : wk === "qin"
-          ? `<g class="pp-weapon"><rect x="44" y="50" width="44" height="8" rx="3" fill="#6b3e1d" stroke="${accent}" stroke-width="1.2"/></g>`
-          : wk === "staff"
-            ? `<g class="pp-weapon"><line x1="56" y1="14" x2="94" y2="106" stroke="#a67c46" stroke-width="4.2" stroke-linecap="round"/></g>`
-            : `<g class="pp-weapon"><circle cx="84" cy="46" r="11" fill="rgba(240,200,105,0.18)" stroke="${accent}" stroke-width="1.6" stroke-dasharray="3,2"/></g>`;
-    return `<svg viewBox="0 0 128 124" aria-hidden="true" class="battle-puppet-svg">
-      <ellipse cx="52" cy="114" rx="32" ry="7" fill="rgba(0,0,0,0.52)" stroke="${sideColor}" stroke-opacity="0.5" stroke-width="1.2"/>
-      <ellipse class="pp-shield-dome" cx="54" cy="64" rx="44" ry="50" fill="rgba(240,200,105,0.14)" stroke="#ffd866" stroke-width="2" stroke-dasharray="6,4"/>
-      <ellipse class="pp-heal-ring" cx="54" cy="108" rx="36" ry="10" fill="rgba(120,235,165,0.22)" stroke="#88f0b0" stroke-width="2"/>
-      <path d="M 38 66 Q 16 74 10 92 Q 24 88 38 78 Z" fill="${sideColor}" opacity="0.72"/>
-      <g class="pp-leg-back"><path d="M 46 76 L 34 94 L 26 110" fill="none" stroke="#241b14" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="94" r="3.4" fill="${accent}"/></g>
-      <g class="pp-leg-front"><path d="M 56 76 L 68 92 L 72 110" fill="none" stroke="#2d2219" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="68" cy="92" r="3.6" fill="${accent}"/></g>
-      <g class="pp-arm-back"><path d="M 44 46 L 28 58 L 36 68" fill="none" stroke="#36281c" stroke-width="6" stroke-linecap="round"/></g>
-      <path d="M 38 40 Q 52 35 64 42 L 66 78 Q 52 84 36 78 Z" fill="${robe}" stroke="${accent}" stroke-width="1.5"/>
-      <rect x="37" y="66" width="28" height="6" rx="2" fill="#8f2319" stroke="${accent}" stroke-width="1"/>
-      <rect x="48" y="30" width="8" height="9" rx="3" fill="#d9b994"/>
-      <circle cx="52" cy="22" r="11" fill="#e6c8a4" stroke="#3a291a" stroke-width="1.4"/>
-      <path d="M 41 21 Q 42 10 52 10 Q 62 10 63 21 Q 56 16 52 16 Q 46 16 41 21 Z" fill="#1b1612"/>
-      <circle cx="56" cy="22" r="1.4" fill="#1b140f"/>
-      <g class="pp-arm-front"><path d="M 58 46 L 70 56 L 76 52" fill="none" stroke="#c7a57c" stroke-width="6.2" stroke-linecap="round"/><circle cx="58" cy="46" r="3.8" fill="${accent}"/><circle cx="70" cy="56" r="3.0" fill="${accent}"/>${wep}</g>
-    </svg>`;
+  function silhouetteKind(f) {
+    const ch = f.char || {};
+    const text = [f.name, ch.name, ch.faction, ch.realm, (ch.aliases || []).join(" "), String(ch.bio || "").slice(0, 80)].join(" ");
+    const female = /女|仙子|姑娘|夫人|娘子|婆婆|尼|庵主|公主|妃|后|母|姬|姝|萝|姑|小姐|郡主|妖女|圣女/.test(
+      [f.name, ch.name, (ch.aliases || []).join(" ")].join(" ")) && !/孟奇|和尚/.test(f.name);
+    let age = "youth";
+    if (/童|小孩|幼|孩童|小沙弥/.test(text)) age = "child";
+    else if (/老|翁|婆|祖师|方丈|掌门|真人|前辈|宿老/.test(text)) age = "elder";
+    else if (/中年|壮年/.test(text)) age = "middle";
+    if (f.id === "player_custom" || ch.id === "player_custom") age = "youth";
+    const monk = /僧|和尚|少林|罗汉|头陀|禅师/.test(text) || /少林/.test(ch.faction || "");
+    return { key: (female ? "female_" : "male_") + age, female, age, monk: monk && !female };
   }
 
-  function getDefeatedPuppetSvg(ch, wk, sideColor) {
-    const theme = CAMP_THEME[ch.camp] || CAMP_THEME["世家江湖"];
-    const robe = theme.robe, accent = theme.accent;
-    const wep = wk === "blade"
-      ? `<g class="pp-weapon-down"><path d="M 80 56 L 89 112 L 82 112 L 73 59 Z" fill="#cfd8e0" stroke="${accent}" stroke-width="1.2"/><line x1="72" y1="60" x2="84" y2="57" stroke="${accent}" stroke-width="3" stroke-linecap="round"/></g>`
-      : wk === "sword"
-        ? `<g class="pp-weapon-down"><line x1="78" y1="54" x2="86" y2="112" stroke="#cfe4f0" stroke-width="3" stroke-linecap="round"/><line x1="71" y1="58" x2="85" y2="55" stroke="${accent}" stroke-width="2.8" stroke-linecap="round"/></g>`
-        : wk === "qin"
-          ? `<g class="pp-weapon-down"><rect x="64" y="99" width="44" height="8" rx="3" fill="#5e3619" stroke="${accent}" stroke-width="1.2" transform="rotate(9 86 103)"/><line x1="69" y1="103" x2="103" y2="106" stroke="#d8b77e" stroke-width="0.9" opacity="0.7"/></g>`
-          : wk === "staff"
-            ? `<g class="pp-weapon-down"><line x1="74" y1="36" x2="88" y2="112" stroke="#926c3d" stroke-width="4" stroke-linecap="round"/><circle cx="74" cy="36" r="4" fill="${accent}"/></g>`
-            : `<g class="pp-weapon-down"><ellipse cx="80" cy="108" rx="11" ry="4" fill="rgba(214,175,95,0.12)" stroke="${accent}" stroke-width="1.2" stroke-dasharray="3,2"/></g>`;
-    return `<svg viewBox="0 0 128 124" aria-hidden="true" class="battle-puppet-svg is-defeated-svg">
-      <ellipse cx="56" cy="113" rx="46" ry="8" fill="rgba(0,0,0,0.42)" stroke="${sideColor}" stroke-opacity="0.32" stroke-width="1.1"/>
-      <ellipse cx="56" cy="113" rx="34" ry="5.5" fill="rgba(180,150,110,0.12)" stroke="rgba(214,175,95,0.28)" stroke-width="1" stroke-dasharray="4,4"/>
-      <path d="M 38 78 Q 16 90 10 108 Q 26 106 42 92 Z" fill="${sideColor}" opacity="0.45"/>
-      <g class="pp-leg-back"><path d="M 46 88 L 32 106 L 18 110" fill="none" stroke="#1f1711" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="106" r="3.2" fill="${accent}" opacity="0.8"/></g>
-      <g class="pp-leg-front"><path d="M 56 88 L 66 96 L 62 110" fill="none" stroke="#281e16" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="66" cy="96" r="3.4" fill="${accent}" opacity="0.85"/></g>
-      <g class="pp-arm-back"><path d="M 46 64 L 38 86 L 44 108" fill="none" stroke="#36281c" stroke-width="5.8" stroke-linecap="round"/></g>
-      <path d="M 40 58 Q 56 54 68 64 L 64 92 Q 48 96 36 88 Z" fill="${robe}" stroke="${accent}" stroke-width="1.4"/>
-      <rect x="38" y="81" width="26" height="5.5" rx="2" fill="#7a1e16" stroke="${accent}" stroke-width="0.9"/>
-      <rect x="56" y="51" width="8" height="8" rx="3" fill="#cfb08b" transform="rotate(24 60 55)"/>
-      <circle cx="65" cy="46" r="10.5" fill="#d9b994" stroke="#3a291a" stroke-width="1.4"/>
-      <path d="M 54 44 Q 56 33 67 34 Q 76 35 76 46 Q 69 40 64 41 Q 58 41 54 44 Z" fill="#1b1612"/>
-      <path d="M 67 47 Q 70 49 72 47" fill="none" stroke="#2a1910" stroke-width="1.4" stroke-linecap="round"/>
-      <path d="M 68 53 Q 69 57 67.5 58" fill="none" stroke="#b82e24" stroke-width="1.8" stroke-linecap="round"/>
-      <circle cx="67.5" cy="59.5" r="1.4" fill="#b82e24"/>
-      <g class="pp-arm-front"><path d="M 60 66 L 72 70 L 78 62" fill="none" stroke="#b9966f" stroke-width="6" stroke-linecap="round"/><circle cx="60" cy="66" r="3.4" fill="${accent}"/><circle cx="72" cy="70" r="2.8" fill="${accent}"/>${wep}</g>
-      <path d="M 86 28 Q 92 22 96 16" fill="none" stroke="rgba(255,140,110,0.45)" stroke-width="1.5" stroke-dasharray="2,3"/>
-      <path d="M 92 34 Q 100 30 105 24" fill="none" stroke="rgba(214,175,95,0.4)" stroke-width="1.2" stroke-dasharray="2,3"/>
+  function weaponSilhouetteType(weapon) {
+    const n = String(weapon?.name || "") + " " + String(weapon?.weaponType || "");
+    if (/飞刀|暗器|镖|袖箭|飞蝗|弓|弩|飞刃|金钱|远击|飞针/.test(n)) return "thrown";
+    if (/短刃|匕首|短剑|峨眉刺|分水刺|刺$|短刀/.test(n)) return "dagger";
+    if (/琴|箫|笛|琵琶|拂尘|扇|钟/.test(n) && !/镇钟棍/.test(n)) return "instrument";
+    if (/棍|枪|杖|戟|矛|铲|棒/.test(n)) return "polearm";
+    if (/刀/.test(n)) return "blade";
+    if (/剑/.test(n)) return "sword";
+    return "unarmed";
+  }
+
+  function weaponShape(type, hx, hy) {
+    const ink = '#0b0b0c';
+    const edge = 'rgba(214,196,150,0.55)';
+    const g = (inner) => `<g class="ink-weapon" data-weapon-type="${type}" transform="translate(${hx} ${hy})">${inner}</g>`;
+    if (type === "blade") return g(`<path d="M -6 3 L 0 -2 L 2 -4" stroke="#3a2a1a" stroke-width="3" stroke-linecap="round"/>
+      <path d="M 1 -3 Q 22 -14 48 -40 Q 52 -36 47 -27 Q 28 -8 5 2 Z" fill="${ink}" stroke="${edge}" stroke-width="0.9"/>
+      <path d="M -3 -6 L 7 2" stroke="#6b5636" stroke-width="2.4" stroke-linecap="round"/>`);
+    if (type === "sword") return g(`<path d="M -7 5 L -1 -1" stroke="#3a2a1a" stroke-width="3" stroke-linecap="round"/>
+      <path d="M 0 -2 L 46 -44 L 49 -41 L 4 2 Z" fill="${ink}" stroke="${edge}" stroke-width="0.8"/>
+      <path d="M -4 -6 L 6 4" stroke="#7a6440" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M -7 5 Q -12 12 -9 19" stroke="#8e2b22" stroke-width="1.6" fill="none"/>`);
+    if (type === "dagger") return g(`<path d="M -4 3 L 0 0" stroke="#3a2a1a" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M 0 -1 Q 12 -8 24 -22 Q 25 -16 18 -9 Q 10 -2 3 3 Z" fill="${ink}" stroke="${edge}" stroke-width="0.8"/>`);
+    if (type === "polearm") return g(`<path d="M -16 62 L 22 -70" stroke="${ink}" stroke-width="3.6" stroke-linecap="round"/>
+      <path d="M -16 62 L 22 -70" stroke="${edge}" stroke-width="0.7"/>
+      <circle cx="20" cy="-64" r="4.5" fill="none" stroke="${edge}" stroke-width="1.4"/>
+      <circle cx="15" cy="-56" r="3.6" fill="none" stroke="${edge}" stroke-width="1.2"/>`);
+    if (type === "instrument") return g(`<path d="M 2 -2 Q 10 -16 6 -30" stroke="#5a4630" stroke-width="2" fill="none"/>
+      <path d="M 4 -30 Q -8 -44 -2 -62 Q 6 -74 16 -66 Q 24 -56 14 -44 Q 8 -38 6 -30 Z" fill="${ink}" stroke="${edge}" stroke-width="0.9"/>
+      <path d="M 2 -4 Q 14 2 26 0" stroke="${ink}" stroke-width="3" fill="none" stroke-linecap="round"/>`);
+    if (type === "thrown") return g(`<path d="M 2 -2 L 16 -12 L 13 -6 L 4 2 Z" fill="${ink}" stroke="${edge}" stroke-width="0.7"/>
+      <path d="M 6 4 L 22 -2 L 18 3 L 8 8 Z" fill="${ink}" stroke="${edge}" stroke-width="0.7"/>
+      <path d="M -2 -8 L 12 -20 L 10 -14 L 1 -4 Z" fill="${ink}" stroke="${edge}" stroke-width="0.7"/>`);
+    return g(`<circle cx="3" cy="-2" r="6" fill="${ink}"/>
+      <circle cx="3" cy="-2" r="11" fill="none" stroke="rgba(232,196,120,0.45)" stroke-width="1.4" stroke-dasharray="3 3"/>`);
+  }
+
+  function silhouetteBody(kind) {
+    const ink = '#0a0a0b';
+    const { age, female, monk } = kind;
+    const s = age === "child" ? 0.78 : 1;
+    const shoulder = age === "middle" ? 20 : age === "child" ? 13 : female ? 14 : 17;
+    const hip = female && age !== "middle" ? 15 : shoulder - 2;
+    const hem = age === "elder" ? 30 : female ? 28 : 25;
+    const headR = age === "child" ? 12 : 10.5;
+    const top = age === "child" ? 50 : 40;
+    const headCy = top - headR + 2;
+    const lean = age === "elder" ? 4 : 0;
+    let hair = "";
+    if (monk && age !== "child") {
+      hair = `<path d="M ${70 - headR} ${headCy - 1} Q 70 ${headCy - headR - 3} ${70 + headR} ${headCy - 1}" fill="none"/>`;
+    } else if (female && age === "child") {
+      hair = `<circle cx="57" cy="${headCy - 6}" r="4.5" fill="${ink}"/><circle cx="83" cy="${headCy - 6}" r="4.5" fill="${ink}"/>`;
+    } else if (female && age === "youth") {
+      hair = `<path d="M 59 ${headCy} Q 50 ${headCy + 22} 54 ${headCy + 44} Q 60 ${headCy + 30} 62 ${headCy + 12} Z" fill="${ink}"/>
+        <path d="M 62 ${headCy - 8} Q 48 ${headCy - 2} 40 ${headCy + 10}" stroke="#7d2a24" stroke-width="2" fill="none"/>`;
+    } else if (female) {
+      hair = `<circle cx="70" cy="${headCy - headR - 2}" r="6" fill="${ink}"/>`;
+    } else if (age === "child") {
+      hair = `<circle cx="63" cy="${headCy - headR}" r="4" fill="${ink}"/><circle cx="77" cy="${headCy - headR}" r="4" fill="${ink}"/>`;
+    } else {
+      hair = `<circle cx="68" cy="${headCy - headR - 3}" r="5" fill="${ink}"/>
+        <path d="M 66 ${headCy - headR - 4} Q 52 ${headCy - headR + 2} 44 ${headCy + 6}" stroke="${ink}" stroke-width="2.2" fill="none"/>`;
+    }
+    const beard = age === "elder" ? `<path d="M 64 ${headCy + 6} Q 70 ${headCy + 30} 77 ${headCy + 7} Z" fill="${ink}"/>` : "";
+    const sleeve = age === "elder" || age === "middle" ? 9 : 7;
+    return `<g transform="translate(${70 * (1 - s) + lean} ${180 * (1 - s)}) scale(${s})" fill="${ink}">
+      <path d="M ${70 - shoulder} ${top + 14} Q ${70 - shoulder - 6} ${top + 50} ${70 - hem} 132 L ${70 - 8} 136 L ${70 - 6} 166 L ${70 - 16} 168 L ${70 - 14} 136 L ${70 + 2} 136 L ${70 + 8} 168 L ${70 + 18} 166 L ${70 + 12} 134 L ${70 + hem} 132 Q ${70 + hip + 6} ${top + 50} ${70 + shoulder} ${top + 14} Q 70 ${top + 6} ${70 - shoulder} ${top + 14} Z"/>
+      <path d="M ${70 - shoulder + 2} ${top + 18} Q ${70 - shoulder - 12} ${top + 34} ${70 - shoulder - 8} ${top + 50} L ${70 - shoulder + sleeve} ${top + 48} Z"/>
+      <path d="M ${70 + shoulder - 4} ${top + 17} Q ${70 + shoulder + 12} ${top + 22} ${SIL_HAND[age][0] - lean} ${SIL_HAND[age][1] + 2}" stroke="${ink}" stroke-width="${sleeve}" fill="none" stroke-linecap="round"/>
+      <rect x="${66}" y="${top + 4}" width="8" height="10" rx="3"/>
+      <circle cx="70" cy="${headCy}" r="${headR}"/>
+      ${hair}${beard}
+      <path d="M ${70 - shoulder + 1} ${top + 44} L ${70 + shoulder - 1} ${top + 44}" stroke="#3b2a1c" stroke-width="3"/>
+    </g>`;
+  }
+
+  function inkSilhouetteSvg(f, weapon, ko) {
+    const kind = silhouetteKind(f);
+    const type = weaponSilhouetteType(weapon);
+    const [hx, hy] = SIL_HAND[kind.age];
+    const pose = ko ? ' transform="rotate(78 70 160)" opacity="0.82"' : "";
+    return `<svg viewBox="0 0 140 180" aria-hidden="true" class="battle-puppet-svg ink-silhouette" data-silhouette="${kind.key}" data-weapon-type="${type}">
+      <ellipse cx="70" cy="170" rx="40" ry="6" fill="rgba(0,0,0,0.45)"/>
+      <g class="ink-figure"${pose}>${silhouetteBody(kind)}${ko ? "" : weaponShape(type, hx, hy)}</g>
     </svg>`;
   }
 
@@ -197,7 +233,7 @@
       <div class="puppet-center"><div class="puppet-motion">
         <div class="puppet-flip"><div class="puppet-art"></div>
           <div class="puppet-parts">${engine().PARTS.map(({ id, name }) =>
-            `<button type="button" class="part-node" data-part="${id}">${name}</button>`).join("")}</div>
+            `<button type="button" class="part-node" data-part="${id}" aria-label="${name}"></button>`).join("")}</div>
         </div>
       </div></div>
     </div>`;
@@ -300,11 +336,13 @@
     view.card.querySelector(".stance-orbs").setAttribute("aria-label", `式珠 ${f.stanceOrbs.length}/6`);
 
     const ko = pf.defeated;
-    if (reset || view.ko !== ko) {
-      const draw = ko ? getDefeatedPuppetSvg : getArticulatedPuppetSvg;
-      view.art.innerHTML = draw(f.char, f.wk, f.side === "left" ? "#e87862" : "#6fc0e8");
+    const artKey = [ko, f.wepIdx, weapon.name, f.name, f.id].join("|");
+    if (reset || view.artKey !== artKey) {
+      view.art.innerHTML = inkSilhouetteSvg(f, weapon, ko);
+      view.artKey = artKey;
       view.ko = ko;
     }
+    view.position.dataset.weaponType = weaponSilhouetteType(weapon);
     view.motion.classList.toggle("is-guarding", f.guardBuffMs > 0);
     view.motion.classList.toggle("is-recovering", Boolean(f.casting && f.casting.kind === "tiaoxi"));
     view.motion.classList.toggle("is-casting", Boolean(f.casting));
@@ -314,9 +352,12 @@
       const { id, name } = engine().PARTS[i];
       const w = f.wounds[id];
       const injury = f.parts[id] || 0;
-      const [x, y] = (ko ? defeatedNodes : standingNodes)[i];
-      node.style.left = 100 * x / 128 + "%";
-      node.style.top = 100 * y / 124 + "%";
+      const kind = silhouetteKind(f);
+      const [x, y] = SIL_NODES[kind.age][i];
+      const sy = ko ? 160 + (x - 70) * 0.98 : y;
+      const sx = ko ? 70 + (160 - y) * 0.98 : x;
+      node.style.left = 100 * sx / 140 + "%";
+      node.style.top = 100 * sy / 180 + "%";
       const heavy = injury >= 50 || (w.outer / f.maxOuter + w.inner / f.maxInner) >= 0.25;
       const injured = injury > 2 || (w.outer + w.inner) > 0;
       node.dataset.wound = w.sealed > 0 ? "sealed" : heavy ? "heavy" : injured ? "injured" : "healthy";
@@ -610,16 +651,97 @@
     } else if (arenaMode) window.GameAudio.playWorld();
   }
 
+  const FOE_BLACKLIST = /魔佛|元始天尊|灵宝天尊|道德天尊|阿弥陀佛|菩提古佛|陆压|欢喜菩萨|无生老母|霸王|六道轮回之主|青帝|天帝|妖圣|真武大帝|多宝天尊|魔主/;
+  const FIXED_FOE_REALM = { "邪派细作": 1, "邪修渡船主": 1, "东市密使": 1, "飞雁湖伏兵": 2, "截道山匪": 0 };
+  let lastCampaignOpts = null;
+  let sparIntensity = "peer";
+
+  function exactChar(name) {
+    return (window.WIKI_DATA?.characters || []).find(c => c && c.name === name) || null;
+  }
+
+  function foeAllowed(ch, playerId) {
+    if (!ch || ch.id === playerId) return false;
+    if (FOE_BLACKLIST.test(ch.name || "")) return false;
+    if (/彼岸|造化|传说/.test(String(ch.realm || ""))) return false;
+    if (ch.camp === "太古彼岸") return false;
+    return true;
+  }
+
+  function sectSparRoster(poi, realmIdx) {
+    const faction = String(poi?.faction || "");
+    const shaolin = poi?.id === "poi_shaolin" || /少林/.test(faction + (poi?.name || ""));
+    if (shaolin) {
+      if (realmIdx <= 1) return ["真妙", "真德", "真量", "真慧", "真明"];
+      if (realmIdx === 2) return ["真永", "玄心", "真常", "真慧"];
+      return ["玄悲", "玄苦", "空见", "真永"];
+    }
+    const key = faction.replace(/[派宗寺阁庵楼庄]$/, "");
+    const pool = (window.WIKI_DATA?.characters || []).filter(c =>
+      key && String(c.faction || "").includes(key) && foeAllowed(c, state().get().protagonistId) &&
+      !/孟奇|苏孟/.test(c.name));
+    return pool.map(c => c.name).slice(0, 6);
+  }
+
+  function genericFoeName(poi, spar) {
+    const sect = poi && (poi.category === "sect" || /少林/.test(poi.name || ""));
+    if (spar) return sect ? "本门师兄" : "护院武师";
+    return "江湖敌手";
+  }
+
+  function resolveCampaignFoe(opts, s) {
+    const poiId = opts.poiId || missionContext?.poiId || s.currentPoiId;
+    const poi = window.WORLD_DATA?.pois?.find(p => p.id === poiId);
+    const playerRealm = engine().realmIndexOf(s.realm);
+    const ctxType = missionContext?.type || opts.missionContext?.type || "";
+    const spar = mode === "free" || ctxType === "sect_spar";
+    let realmIdx;
+    if (spar) {
+      const intensity = opts.sparIntensity || sparIntensity;
+      realmIdx = intensity === "high" ? Math.min(6, playerRealm + 1) : playerRealm;
+    } else if (opts.foeName && FIXED_FOE_REALM[opts.foeName] != null) {
+      realmIdx = FIXED_FOE_REALM[opts.foeName];
+    } else if (opts.boss || ctxType === "quest_boss") {
+      realmIdx = 1;
+    } else {
+      realmIdx = Math.min(playerRealm, 1);
+    }
+
+    let chosen = null;
+    if (spar) {
+      const roster = sectSparRoster(poi, realmIdx).map(exactChar).filter(c => foeAllowed(c, s.protagonistId));
+      if (opts.keepFoeId) chosen = roster.find(c => c.id === opts.keepFoeId) || null;
+      if (!chosen && roster.length) chosen = roster[Math.floor(Math.random() * roster.length)];
+    } else {
+      const candidate = opts.rightId ? window.GameState.getChar(opts.rightId) : null;
+      if (candidate && foeAllowed(candidate, s.protagonistId) && !opts.foeName) chosen = candidate;
+    }
+    const cfg = { realmIdx, boss: !!opts.boss && !spar };
+    if (chosen) {
+      cfg.id = chosen.id;
+      cfg.char = chosen;
+    } else {
+      cfg.id = "foe_local";
+      cfg.char = { id: "foe_local", name: opts.foeName || genericFoeName(poi, spar), faction: poi?.faction || "江湖", camp: "世家江湖" };
+      cfg.name = cfg.char.name;
+    }
+    if (opts.foeName) cfg.name = opts.foeName;
+    if (spar && (opts.sparIntensity || sparIntensity) === "high") cfg.sparScale = 1.12;
+    else if (spar) cfg.sparScale = 1;
+    return cfg;
+  }
+
   function startCampaign(opts = {}) {
     const s = state().get();
-    const realmIdx = opts.realmIdx != null ? Number(opts.realmIdx) :
-      engine().realmIndexOf(opts.realmKey || s.realm);
-    const leftId = opts.leftId || (mode === "free" ? s.battle?.leftId : null) || s.protagonistId;
-    const rightId = opts.rightId || s.battle?.rightId || s.partyIds[1] || leftId;
-    const left = leftId === s.protagonistId ? engine().cfgFromGameState("left") : { id: leftId };
+    const realmIdx = engine().realmIndexOf(s.realm);
+    const leftId = s.protagonistId;
+    const left = engine().cfgFromGameState("left");
     if (mode === "free") Object.assign(left, { outer: 100, inner: 100, parts: undefined });
     const field = campaignField(opts.poiId || s.currentPoiId);
-    setMatch(Object.assign(left, { realmIdx }), { id: rightId, realmIdx, boss: !!opts.boss, name: opts.foeName }, field);
+    if (opts.sparIntensity) sparIntensity = opts.sparIntensity;
+    const foe = resolveCampaignFoe(opts, s);
+    lastCampaignOpts = { ...opts, keepFoeId: foe.id, sparIntensity };
+    setMatch(Object.assign(left, { realmIdx }), foe, field);
   }
 
   function grantVictoryLoot() {
@@ -677,6 +799,7 @@
       return;
     }
     if (match.winner === "left") {
+      state().set({ combatWins: (Number(state().get().combatWins) || 0) + 1 });
       if (mode === "free") {
         if (missionContext?.type === "sect_spar") {
           state().set({ sectContrib: state().get().sectContrib + 10 });
@@ -850,7 +973,7 @@
         <section class="combat-log" aria-label="战报竹简">
           <header><strong>${icon("scroll")} 战报竹简</strong>
             <button class="btn-ink" type="button" data-practice-restart hidden>重开切磋</button>
-            <button class="btn-ink" type="button" data-retreat>撤退</button>
+            <button class="btn-ink" type="button" data-retreat>撤出战斗</button>
           </header>
           <div data-entries role="log" tabindex="0"></div>
         </section>
@@ -915,7 +1038,7 @@
       else if (quick != null) useQuick(Number(quick));
       else if (button.hasAttribute("data-retreat")) handlePlayerResult(engine().retreat(match, "left"));
       else if (button.hasAttribute("data-practice-restart")) {
-        startCampaign({ leftId: match.left.id, rightId: match.right.id, realmIdx: match.left.realmIdx });
+        startCampaign({ ...(lastCampaignOpts || {}), keepFoeId: match.right.id });
       }
     });
 

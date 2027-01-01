@@ -268,8 +268,10 @@
       zoomSnap: 0.05,
       zoomDelta: 0.35,
       attributionControl: false,
+      zoomControl: false,
       doubleClickZoom: false,
     });
+    L.control.zoom({ position: "bottomright" }).addTo(map);
     overlayLayer = L.layerGroup().addTo(map);
     routeLayer = L.layerGroup().addTo(map);
     poiLayer = L.layerGroup().addTo(map);

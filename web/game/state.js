@@ -380,13 +380,8 @@
   }
 
   function newGameParty(protagonistId) {
-    var ids = [protagonistId];
-    ["char_001", "char_003", "char_004", "char_002"].forEach(function (id) {
-      if (ids.length >= 3) return;
-      if (ids.indexOf(id) < 0) ids.push(id);
-    });
-    while (ids.length < 3) ids.push(protagonistId);
-    return ids.slice(0, 3);
+    // 新一世独自上路，同伴日后在江湖中结识
+    return [protagonistId];
   }
 
   function resolveLegacyProfile(profile) {
@@ -913,6 +908,20 @@
       addBonuses(art, manual ? manual.stats : entry.stats);
     });
 
+    listPracticeTechniques().forEach(function (art) {
+      var practice = getTechniquePractice(art.id || art.name);
+      if (practice < 25) return;
+      var tier = practice >= 100 ? 4 : practice >= 75 ? 3 : practice >= 50 ? 2 : 1;
+      var name = String(art.name || "");
+      var kind = art.techniqueKind || "";
+      var bonus = {};
+      if (/腿|步|身法/.test(name) || kind === "qingling") bonus.shenfa = tier;
+      else if (/钟|护体|金身/.test(name) || kind === "huti") bonus.gengu = tier;
+      else if (/调息|吐纳|易筋|心法|内功/.test(name) || kind === "tiaoxi") bonus.zhenqi = tier;
+      else bonus.bili = tier;
+      addBonuses(art, bonus);
+    });
+
     ATTR_META.forEach(function (meta) {
       var key = meta.key;
       realm[key] = level * (key === "gengu" || key === "zhenqi" ? 2 : 1) + (points[key] || 0);
@@ -1007,15 +1016,72 @@
     return { ok: true, ...elapsed, message: point.name + "已点亮" };
   }
 
+  function masteryCount(min) {
+    return listPracticeTechniques().filter(function (art) {
+      return getTechniquePractice(art.id || art.name) >= min;
+    });
+  }
+
+  function isInnerArt(art) {
+    var kind = art.techniqueKind || "";
+    var name = String(art.name || "");
+    return kind === "tiaoxi" || /内功|心法|吐纳|调息|易筋|真经|神经|气功/.test(name);
+  }
+
+  function breakthroughGate(realm) {
+    var current = realm || state.realm || "蓄气";
+    var idx = realmIndex(current);
+    if (idx >= REALM_ORDER.length - 1) return { ok: false, missing: ["已至彼岸"], checks: [] };
+    var wins = Number(state.combatWins) || 0;
+    var checks = [];
+    function need(label, have, req) {
+      checks.push({ label: label, have: have, req: req, ok: have >= req });
+    }
+    var half = masteryCount(50);
+    var full = masteryCount(100);
+    if (idx === 0) {
+      need("内功心法修至 50%", half.filter(isInnerArt).length, 1);
+      need("武学招式修至 50%", half.filter(function (a) { return !isInnerArt(a); }).length, 1);
+      need("点亮窍穴", state.acupoints.length, 5);
+      need("善功", state.merit, 200);
+    } else if (idx === 1) {
+      need("点亮窍穴", state.acupoints.length, 10);
+      need("功法修至圆满", full.length, 2);
+      need("善功", state.merit, 1500);
+      need("江湖胜绩", wins, 2);
+    } else if (idx === 2) {
+      need("功法修至圆满", full.length, 4);
+      need("善功", state.merit, 8000);
+      need("江湖胜绩", wins, 6);
+    } else if (idx === 3) {
+      need("功法修至圆满", full.length, 6);
+      need("善功", state.merit, 20000);
+      need("江湖胜绩", wins, 10);
+    } else if (idx === 4) {
+      need("功法修至圆满", full.length, 8);
+      need("善功", state.merit, 40000);
+      need("江湖胜绩", wins, 16);
+    } else {
+      need("功法修至圆满", full.length, 10);
+      need("善功", state.merit, 80000);
+      need("江湖胜绩", wins, 24);
+    }
+    var missing = checks.filter(function (c) { return !c.ok; }).map(function (c) {
+      return c.label + " " + c.have + "/" + c.req;
+    });
+    var points = (checks.find(function (c) { return c.label === "点亮窍穴"; }) || {}).req || 0;
+    return { ok: missing.length === 0, missing: missing, checks: checks, points: points, next: REALM_ORDER[idx + 1] };
+  }
+
   function attemptBreakthrough() {
     var current = state.realm || "开窍";
     var idx = realmIndex(current);
     if (idx >= REALM_ORDER.length - 1) return { ok: false, message: "已至彼岸，无可再进" };
     var next = REALM_ORDER[idx + 1];
     var cost = BREAKTHROUGH_COST[REALM_ORDER[idx]];
-    var required = BREAKTHROUGH_POINTS[idx];
-    if (state.acupoints.length < required) return { ok: false, message: "需点亮 " + required + " 处窍穴" };
-    if (state.merit < cost.merit) return { ok: false, message: "善功不足，需 " + cost.merit };
+    var gate = breakthroughGate(current);
+    if (!gate.ok) return { ok: false, message: "突破条件未足：" + gate.missing.join("；") };
+    var required = gate.points;
     var battle = state.battle ? { ...state.battle, realmKey: realmKeyFor(next) } : makeBattle(state.protagonistId, state.protagonistId);
     battle.realmKey = realmKeyFor(next);
     var attrs = normalizeAttrs(state.attrs, state.origin, state.originLabel);
@@ -1140,6 +1206,7 @@
     useItem: useItem,
     equipTechnique: equipTechnique,
     attemptBreakthrough: attemptBreakthrough,
+    breakthroughGate: breakthroughGate,
     realmOrder: REALM_ORDER.slice(),
     breakthroughCost: function (realm) {
       var idx = realmIndex(realm || state.realm);
