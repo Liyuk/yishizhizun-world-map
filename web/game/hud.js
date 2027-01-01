@@ -126,6 +126,7 @@
       <div class="hud-cluster hud-calendar">
         ${icon(period.icon)}
         <div><time>${esc(date)}</time><strong>${esc(location)}</strong></div>
+        ${window.GameWeather ? window.GameWeather.renderHudBadge(s.weather, window.GameWeather.regionOfPoi(s.currentPoiId)) : ""}
       </div>
       <div class="hud-cluster hud-purse">
         <div class="tb-resources">
@@ -151,6 +152,7 @@
     if (bar.renderedHud === html) return;
     bar.renderedHud = html;
     bar.innerHTML = html;
+    if (window.GameWeather && window.GameWeather.syncAtmosphere) window.GameWeather.syncAtmosphere();
     if (focused) bar.querySelector(`[data-act="${focused}"]`)?.focus({ preventScroll: true });
   }
 

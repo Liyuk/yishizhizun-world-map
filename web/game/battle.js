@@ -744,6 +744,7 @@
       left: leftCfg,
       right: rightCfg,
       field,
+      weather: extra.weather || window.GameWeather?.getCurrent?.() || null,
       paused: Boolean(extra.paused),
       aiLeft: Boolean(extra.aiLeft),
       aiRight: extra.aiRight !== false
@@ -752,6 +753,8 @@
     if (field?.img) bg.src = field.img;
     stage.querySelector("[data-field-name]").textContent = field?.name || "演武场";
     stage.querySelector("[data-field-bonus]").textContent = field?.note || "";
+    const wxHost = stage.querySelector("[data-battle-weather-host]");
+    if (wxHost) wxHost.innerHTML = window.GameWeather ? window.GameWeather.renderBattleBadge(match.weather) : "";
     syncBattleState();
     render({ reset: true });
     if (!extra.paused && (!arenaMode || arenaStarted)) {
@@ -858,7 +861,7 @@
     if (opts.sparIntensity) sparIntensity = opts.sparIntensity;
     const foe = resolveCampaignFoe(opts, s);
     lastCampaignOpts = { ...opts, keepFoeId: foe.id, sparIntensity };
-    setMatch(Object.assign(left, { realmIdx }), foe, field);
+    setMatch(Object.assign(left, { realmIdx }), foe, field, { weather: window.GameWeather?.getCurrent?.() || null });
   }
 
   function grantVictoryLoot() {
@@ -1057,6 +1060,7 @@
         <header class="battle-stage-head">
           <h2 data-field-name></h2>
           <span class="field-bonus">${icon("spark")} <span data-field-bonus></span></span>
+          <span data-battle-weather-host></span>
           <div class="battle-timeline" aria-label="实时时间轴控制">
             <button type="button" class="timeline-btn" data-pause-toggle title="空格键切换暂停">${icon("pause")} 暂停</button>
             <button type="button" class="timeline-btn auto-ai-btn" data-auto-toggle aria-pressed="false" title="开启宗师代打自动战斗">${icon("spark")} 宗师代打</button>

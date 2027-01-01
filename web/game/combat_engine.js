@@ -460,7 +460,7 @@
     const campaignScale = Boolean(left.computedStats || right.computedStats);
     const match = {
       left: buildFighter(left, "left", field, campaignScale), right: buildFighter(right, "right", field, campaignScale),
-      field, elapsedMs: 0, paused: Boolean(opts.paused), speedMul: SPEEDS.includes(opts.speedMul) ? opts.speedMul : 1,
+      field, weather: opts.weather || (typeof window !== "undefined" && window.GameWeather ? window.GameWeather.getCurrent() : null), elapsedMs: 0, paused: Boolean(opts.paused), speedMul: SPEEDS.includes(opts.speedMul) ? opts.speedMul : 1,
       distance: clamp(opts.distance ?? 5.2, 2, 9), aiLeft: Boolean(opts.aiLeft), aiRight: opts.aiRight !== false, aiLeftProfile: opts.aiLeftProfile || "optimal", aiRightProfile: opts.aiRightProfile || "enemy",
       ended: false, winner: null, endReason: "", log: []
     };
@@ -643,13 +643,16 @@
     const part = pickPart(skill?.targetParts);
     const orb = skill ? (skill.slot === "cuipo2" ? "点" : weapon.stances[0]) : weapon.stances[Math.floor(rand() * weapon.stances.length)];
     const [hit, defense] = HIT_TYPES[orb];
-    const aim = attacker[hit] * (hit === "finesse" ? partPenalty(attacker, "head", 0.27) : 1) +
-      (Number(weapon.atkBonus) || 0) * 0.8;
+    const wxMod = (typeof window !== "undefined" && window.GameWeather && match.weather)
+      ? window.GameWeather.getCombatModifiers(match.weather, { skill, weapon, fighter: attacker, defender })
+      : null;
+    const aim = (attacker[hit] * (hit === "finesse" ? partPenalty(attacker, "head", 0.27) : 1) +
+      (Number(weapon.atkBonus) || 0) * 0.8) * (wxMod ? wxMod.hitMul : 1);
     const footwork = defender.footworkBuffMs > 0 ?
       1 + 0.45 * defender.footworkPower + (defender.footworkPart === part.id ? 0.15 : 0) : 1;
     const footBonus = defense === "dodge" ? footwork : (1 + (footwork - 1) * 0.45);
     const evade = defender[defense] * (defense === "dodge" ?
-      partPenalty(defender, "foot", 0.32) : 1) * footBonus;
+      partPenalty(defender, "foot", 0.32) : 1) * footBonus * (wxMod && defense === "dodge" ? wxMod.evadeMul : 1);
     const hitRatio = aim / Math.max(1, evade);
     const name = skill?.name || weapon.name;
     const details = { partId: part.id, slot: skill?.slot, skillName: name, isOriginal: skill?.isOriginal ?? weapon.isOriginal };
@@ -669,7 +672,7 @@
     const critMul = 1.44 + clamp(attacker.critDmgBonus || 0, -0.15, 0.36);
     const skillMul = skill ? 2.55 * skill.powerMultiplier * (1 + clamp(attacker.skillPowerBonus || 0, -0.15, 0.25)) : 1;
     const raw = attacker.attackPower * skillMul * (counterOpening ? 1.26 : 1) * (bonus ? 1.15 : 1) * (crit ? critMul : 1) *
-      (skill && match.field?.id === "tianting" ? 1.10 : 1) * (0.91 + rand() * 0.18);
+      (skill && match.field?.id === "tianting" ? 1.10 : 1) * (wxMod ? wxMod.damageMul : 1) * (0.91 + rand() * 0.18);
     const perfectGuard = defender.guardBuffMs > 3500;
     const guard = defender.guardBuffMs > 0 ?
       1 + (perfectGuard ? 0.58 : 0.34) * defender.guardPower + (defender.guardPart === part.id ? 0.12 : 0) : 1;
@@ -762,7 +765,10 @@
     for (const slot of SLOTS) f.skillCdMs[slot] = Math.max(0, f.skillCdMs[slot] - dt);
     for (const wound of Object.values(f.wounds)) wound.sealed = Math.max(0, wound.sealed - dt);
     const seal = f.sealTimerMs > 0 ? 0.33 : 1;
-    recover(f, seconds * f.qiRate * seal * partPenalty(f, "chest", 0.35) * (match.field?.id === "biyou" ? 1.18 : 1),
+    const wxTick = (typeof window !== "undefined" && window.GameWeather && match.weather)
+      ? window.GameWeather.getCombatModifiers(match.weather, { fighter: f })
+      : null;
+    recover(f, seconds * f.qiRate * seal * partPenalty(f, "chest", 0.35) * (match.field?.id === "biyou" ? 1.18 : 1) * (wxTick ? wxTick.qiRateMul : 1),
       seconds * 4.4 * seal * partPenalty(f, "belly", 0.38) * (match.field?.id === "fusang" ? 1.18 : 1));
     f.guard = Math.min(f.maxGuard, f.guard + seconds * f.maxGuard * 0.038 * partPenalty(f, "chest", 0.30));
     if (f.stunMs > 0) return;
@@ -776,10 +782,10 @@
     }
   }
 
-  function moveFighter(f, seconds) {
+  function moveFighter(f, seconds, moveMul = 1) {
     const direction = INTENTS[f.moveIntent];
     if (!direction || f.stunMs > 0 || f.casting) return 0;
-    const speed = (85 + f.shenfa * 1.25) * partPenalty(f, "foot", 0.40) * (f.footworkBuffMs > 0 ? 1.48 : 1);
+    const speed = (85 + f.shenfa * 1.25) * partPenalty(f, "foot", 0.40) * (f.footworkBuffMs > 0 ? 1.48 : 1) * moveMul;
     f.moveProgress += seconds * speed;
     if (f.moveProgress >= 100) {
       f.moveProgress -= 100;
@@ -903,7 +909,9 @@
       for (const f of fighters) tickFighter(match, f, slice, slice / 1000);
       if (match.aiLeft) decideAI(match, match.left, events, slice, match.aiLeftProfile || "optimal");
       if (match.aiRight) decideAI(match, match.right, events, slice, match.aiRightProfile || "enemy");
-      const [leftMove, rightMove] = fighters.map(f => moveFighter(f, slice / 1000));
+      const wxMove = (typeof window !== "undefined" && window.GameWeather && match.weather)
+        ? window.GameWeather.getCombatModifiers(match.weather).moveSpeedMul : 1;
+      const [leftMove, rightMove] = fighters.map(f => moveFighter(f, slice / 1000, wxMove));
       match.distance = clamp(match.distance + leftMove + rightMove, 2, 9);
       // Ready actions resolve in order of initiative. A strike can interrupt a ready cast.
       if (match.right.swift > match.left.swift) fighters.reverse();

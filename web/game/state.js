@@ -112,6 +112,7 @@
     innerMax: 100,
     merit: 1200,
     calendar: calendarApi.normalize(calendarApi.DEFAULT_START),
+    weather: null,
     day: 1,
     shichen: 9,
     shichenMax: 12,
@@ -652,6 +653,7 @@
     }, state.factionRep || {});
     packInitialized = true;
     syncCalendar(snapshot.calendar || (fresh ? defaults.calendar : legacyCalendar(snapshot.day, snapshot.shichen)));
+    if (window.GameWeather) state.weather = window.GameWeather.ensureState(state);
     state.attrs = normalizeAttrs(snapshot.attrs, state.origin, state.originLabel);
     state.itemAffixes = (snapshot.itemAffixes && typeof snapshot.itemAffixes === "object") ? Object.assign({}, snapshot.itemAffixes) : (state.itemAffixes || {});
     if (window.GameTalents && window.GameTalents.migrateItemAffixes) state.itemAffixes = window.GameTalents.migrateItemAffixes(state.itemAffixes);
@@ -732,6 +734,7 @@
       syncCalendar(previous);
     }
     state.attrs = normalizeAttrs(state.attrs, state.origin, state.originLabel);
+    if (patch.currentPoiId && !patch.weather && window.GameWeather) state.weather = window.GameWeather.ensureState(state);
     ensurePackFields();
     return publish();
   }
@@ -1478,6 +1481,10 @@
     var samsaraTrigger = crossed > prevDay && crossed > milestone(state.samsaraPromptedDay) &&
       crossed > milestone(state.lastSamsaraDay);
     var patch = { ...changes, calendar: next };
+    if (window.GameWeather) {
+      var wxRegion = window.GameWeather.regionOfPoi((changes && changes.currentPoiId) || state.currentPoiId);
+      patch.weather = window.GameWeather.advance(state.weather, shichenDelta, wxRegion, next);
+    }
     if (samsaraTrigger) {
       patch.lastSamsaraDay = crossed;
       patch.samsaraPromptedDay = crossed;

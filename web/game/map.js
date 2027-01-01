@@ -210,8 +210,11 @@
   function estimateTravel(fromId, toId) {
     const trip = routeCost(fromId, toId);
     const rf = window.GameState?.getTravelRationFactor ? window.GameState.getTravelRationFactor() : 1;
+    const wx = window.GameWeather?.getTravelModifiers ? window.GameWeather.getTravelModifiers() : null;
+    const totalShichen = wx ? Math.max(1, Math.round(trip.totalShichen * wx.timeMul)) : trip.totalShichen;
     const rawR = Math.max(1, Math.ceil(trip.totalShichen / 12));
-    return { ...trip, rations: Math.max(0, Math.floor(rawR * rf + (rf >= 1 ? 0 : 0.49))) };
+    const effRf = rf * (wx ? wx.rationMul : 1);
+    return { ...trip, baseShichen: trip.totalShichen, totalShichen, weather: wx, rations: Math.max(0, effRf > 1 ? Math.round(rawR * effRf) : Math.floor(rawR * effRf + (effRf >= 1 ? 0 : 0.49))) };
   }
 
   function tripPreview(trip, calendar) {
@@ -227,6 +230,7 @@
       <div><dt>预计抵达</dt><dd>${clock.estimateArrival(calendar, trip.totalShichen).formatted}</dd></div>
       <div><dt>路网类型</dt><dd>${types.join(" · ") || `${icons.svg("compass")}${trip.estimated ? "距离估算" : "未知路网"}`} · ${trip.li} 里</dd></div>
       <div><dt>消耗</dt><dd>银两 ${trip.silver} 两 · 干粮 ${trip.rations} 份</dd></div>
+      ${trip.weather && trip.weather.summary !== "行旅如常" ? `<div><dt>天色</dt><dd class="map-trip-weather${trip.weather.hazardous ? " is-harsh" : ""}">${trip.weather.name}（${trip.weather.summary}）${trip.weather.hazardNote ? " · " + trip.weather.hazardNote : ""}</dd></div>` : ""}
       ${food < trip.rations ? `<div><dt>缺粮</dt><dd class="delta-down">尚缺 ${trip.rations - food} 份，断粮将陷入「饥疲」（脚程变慢、暂停回血）</dd></div>` : ""}
     </dl>`;
   }
@@ -251,6 +255,7 @@
     root.innerHTML = `
       <div class="map-shell">
         <div id="gameMap"></div>
+        <div class="weather-atmosphere" id="weatherAtmosphere" aria-hidden="true"></div>
         <div class="map-breadcrumb" id="mapBreadcrumb" hidden></div>
         <aside class="map-poi-drawer is-hidden" id="mapPoiDrawer"></aside>
       </div>
@@ -733,6 +738,7 @@
         ${trip ? tripPreview(trip, s.calendar) : ""}
         <div class="map-poi-figures">${figureChips(resolveCanonResidents(poi))}</div>
         <button type="button" class="btn-gold" data-act="travel" ${here ? "disabled" : ""}>${window.GameIcons.svg("compass")} ${travelLabel}</button>
+        ${!here && trip?.weather?.hazardous ? `<button type="button" class="btn-wait-weather" data-act="wait-weather">${window.GameWeather.svg(trip.weather.id)} 候天色转缓（4时辰）</button>` : ""}
         ${services.length ? `<button type="button" class="btn-gold" data-act="poi-services">${window.GameIcons.svg("scroll")} 据点服务</button>${here ? "" : ' <small class="service-lock-hint">抵达后方可使用</small>'}` : ""}
         ${hasL2 ? (here ? `<button type="button" class="btn-crimson" data-act="enter-l2">${window.GameIcons.svg("portal")} 步入内城</button>` : `<button type="button" class="btn-ink is-l2-locked" disabled title="先启程抵达此地，方可步入内城">${window.GameIcons.svg("portal")} 抵达后可入内城</button>`) : ""}
       </div>
@@ -830,10 +836,9 @@
     } else if (s.hungry) {
       gameState.set({ hungry: false });
     }
-    const elapsed = gameState.advanceTime(actualShichen, "travel");
-    gameState.set({ currentPoiId: poi.id });
+    const elapsed = gameState.advanceTime(actualShichen, "travel", { currentPoiId: poi.id });
     window.GameMissions.arrive(poi.id);
-    toast("抵达「" + poi.name + "」 · " + window.GameCalendar.formatDuration(trip.totalShichen));
+    toast("抵达「" + poi.name + "」 · " + window.GameCalendar.formatDuration(actualShichen));
     flyToPoi(poi.id, true);
     const encounter = () => {
       const events = window.GameEvents;
@@ -907,6 +912,17 @@
     }
     if (ev.target.closest("[data-act='travel']")) {
       travelHere();
+      return;
+    }
+    if (ev.target.closest("[data-act='wait-weather']")) {
+      const gs = window.GameState;
+      if (gs && gs.advanceTime) {
+        gs.advanceTime(4, "wait_weather");
+        const cur = window.GameWeather?.getDef?.(gs.get().weather);
+        toast("静候四时辰，当前天色：" + (cur ? cur.name : "如常"));
+        renderDrawer();
+        window.GameWeather?.syncAtmosphere?.();
+      }
       return;
     }
     if (ev.target.closest("[data-act='enter-l2']")) {
