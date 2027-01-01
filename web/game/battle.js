@@ -485,67 +485,76 @@
         const item = itemOf(id);
         const qty = id ? state().getItemQty(id) : 0;
         const okPill = item && engine().isRecoveryPill(item);
-        btn.querySelector("strong").innerHTML = item ? (item.name + window.GameItems.originalBadge(item)) : "空快捷栏";
-        btn.querySelector("small").textContent = !item ? "未装配"
+        btn.classList.toggle("is-empty", !item);
+        btn.querySelector("strong").innerHTML = item ? (item.name + window.GameItems.originalBadge(item)) : "空位";
+        btn.querySelector("small").textContent = !item ? ""
           : !okPill ? "非恢复药"
           : left.pillCdMs > 0 ? `余 ${qty} · 化药 ${(left.pillCdMs / 1000).toFixed(1)}s`
           : `余 ${qty} · 即服`;
         btn.disabled = controlsLocked || !okPill || qty <= 0 || left.pillCdMs > 0;
       });
-      root.querySelector("[data-retreat]").disabled = ended;
+      const exit = root.querySelector("[data-retreat]");
+      exit.disabled = false;
+      exit.hidden = mode === "free" && !ended;
+      exit.textContent = ended ? "离开战场" : "撤出战斗";
     }
 
     startButton.textContent = arenaStarted ? "重开" : "开战";
     renderLog();
   }
 
+  function strikeFeedback(target, heavy) {
+    if (!target) return;
+    const art = target.motion.querySelector(".puppet-art");
+    art.classList.remove("is-impact");
+    void art.offsetWidth;
+    art.classList.add("is-impact");
+    if (heavy && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      stage.getAnimations().forEach(animation => {
+        if (animation.id === "impact-shake") animation.cancel();
+      });
+      const shake = stage.animate([
+        { translate: "0 0" }, { translate: "4px -2px", offset: .22 },
+        { translate: "-3px 1px", offset: .48 }, { translate: "2px 0", offset: .73 }, { translate: "0 0" }
+      ], { duration: 140 });
+      shake.id = "impact-shake";
+    }
+  }
+
   function dispatchEvents(events) {
-    if (!events || !events.length) return;
-    const scenery = stage.querySelector(".battle-scenery");
+    if (!events?.length) return;
     for (const ev of events) {
       const from = views[ev.actorSide];
       const to = views[ev.targetSide];
-      if (ev.type === "strike") {
-        if (from) {
-          from.motion.classList.remove("is-striking");
-          void from.motion.offsetWidth;
-          from.motion.classList.add("is-striking");
-        }
-        const fxKind = ev.skillName ? (ev.innerDmg > ev.outerDmg ? "buddha_light" : "blade_qi") : "slash";
-        const text = ev.evaded ? "化解" : `-${Math.round(ev.damage || 0)}`;
-        fx()?.play(fxKind, {
-          ...ev, side: ev.actorSide, text,
-          kindLabel: ev.evaded ? "miss" : (ev.innerDmg > ev.outerDmg ? "inner" : "outer"),
-          critical: Boolean(ev.critical),
-          fromEl: from?.motion, toEl: to?.motion, targetEl: to?.motion,
-          partEl: ev.partId ? to?.position.querySelector(`[data-part="${ev.partId}"]`) : null,
-          stageEl: scenery
+      const opts = {
+        ...ev, side: ev.actorSide, fromEl: from?.motion, targetEl: to?.motion,
+        partEl: ev.partId ? to?.position.querySelector(`[data-part="${ev.partId}"]`) : null
+      };
+      const skillStrike = ev.type === "cast_complete" && ev.actorSide !== ev.targetSide;
+      if (ev.type === "strike" || skillStrike) {
+        const kind = skillStrike ? (ev.innerDmg > ev.outerDmg ? "buddha_light" : "blade_qi") : "slash";
+        fx()?.play(kind, {
+          ...opts, text: ev.missed ? ev.text : "", kindLabel: ev.missed ? "miss" : "",
+          sound: ev.blocked ? "block" : ev.missed || /sword|blade|剑|刀/.test(ev.weaponKind) ? "blade" : "hit",
+          onImpact() {
+            strikeFeedback(to, skillStrike || ev.isCrit || ev.severity >= .12);
+          }
         });
       } else if (ev.type === "interrupt") {
         if (ev.targetSide) interruptUntil[ev.targetSide] = performance.now() + 750;
-        fx()?.play("interrupt", {
-          ...ev, side: ev.actorSide, text: "破招打断！",
-          targetEl: to?.motion, stageEl: scenery
-        });
+        fx()?.play("interrupt", { ...opts, text: "破招!", offset: -35 });
       } else if (ev.type === "rebound") {
-        fx()?.play("rebound", {
-          ...ev, side: ev.actorSide, text: `反震 -${Math.round(ev.damage || 0)}`,
-          targetEl: to?.motion, stageEl: scenery
-        });
+        fx()?.play("rebound", { ...opts, text: `反震 -${Math.round(ev.damage || 0)}` });
       } else if (ev.type === "seal") {
-        fx()?.play("hit", {
-          ...ev, side: ev.actorSide, text: "封穴！", kindLabel: "seal",
-          targetEl: to?.motion, stageEl: scenery
-        });
-      } else if (ev.type === "pill" || (ev.type === "buff" && ev.slot === "tiaoxi")) {
+        fx()?.play("seal", { ...opts, text: "封穴!", offset: -10 });
+      } else if (ev.type === "pill" || ev.type === "heal") {
         fx()?.play("heal", {
-          ...ev, side: ev.actorSide, text: ev.itemName ? `服${ev.itemName}` : "调息回元",
-          kindLabel: "heal", targetEl: from?.motion, stageEl: scenery
+          ...opts, text: ev.itemName ? `服${ev.itemName}` : "调息回元",
+          kindLabel: "heal", targetEl: from?.motion
         });
       } else if (ev.type === "buff") {
         fx()?.play(ev.slot === "qingling" ? "ink_dash" : "guard", {
-          ...ev, side: ev.actorSide, text: ev.skillName || "运功成势",
-          targetEl: from?.motion, stageEl: scenery
+          ...opts, text: ev.skillName || "运功成势", targetEl: from?.motion
         });
       }
     }
@@ -639,7 +648,7 @@
       aiLeft: Boolean(extra.aiLeft),
       aiRight: extra.aiRight !== false
     });
-    const bg = stage.querySelector(".battle-background");
+    const bg = root.querySelector(".battle-background");
     if (field?.img) bg.src = field.img;
     stage.querySelector("[data-field-name]").textContent = field?.name || "演武场";
     stage.querySelector("[data-field-bonus]").textContent = field?.note || "";
@@ -889,6 +898,7 @@
   }
 
   function onKeyDown(e) {
+    if (document.getElementById("saveLoadDialog")?.open || document.getElementById("eventModal").classList.contains("is-open")) return;
     if (e.code !== "Space") return;
     if (!root || !root.classList.contains("is-active")) return;
     if (!match || match.ended || (arenaMode && !arenaStarted)) return;
@@ -904,6 +914,11 @@
     if (root) return;
     root = document.getElementById("scene-battle");
     root.innerHTML = `<div class="battle-shell">
+      <div class="battle-scenery" aria-hidden="true">
+        <img class="battle-background" alt="">
+        <div class="battle-veil"></div>
+        <div class="battle-ground"></div>
+      </div>
       <section class="battle-selectors" aria-label="诸天竞技场" hidden>
         <h2>${icon("arena")} 诸天竞技场</h2>
         <div class="arena-fields">
@@ -919,11 +934,6 @@
         </div>
       </section>
       <section class="battle-stage" aria-label="交锋舞台">
-        <div class="battle-scenery" aria-hidden="true">
-          <img class="battle-background" alt="">
-          <div class="battle-veil"></div>
-          <div class="battle-ground"></div>
-        </div>
         <header class="battle-stage-head">
           <h2 data-field-name></h2>
           <span class="field-bonus">${icon("spark")} <span data-field-bonus></span></span>
@@ -1036,7 +1046,12 @@
       else if (skillSlot) handlePlayerResult(engine().castSkill(match, "left", skillSlot));
       else if (weaponSlot != null) handlePlayerResult(engine().switchWeapon(match, "left", Number(weaponSlot)));
       else if (quick != null) useQuick(Number(quick));
-      else if (button.hasAttribute("data-retreat")) handlePlayerResult(engine().retreat(match, "left"));
+      else if (button.hasAttribute("data-retreat")) {
+        if (match.ended) {
+          const s = state().get();
+          window.GameRouter.go("map", { poiId: s.currentPoiId, enterL2: s.activeL2Id === s.currentPoiId, openDrawer: true });
+        } else handlePlayerResult(engine().retreat(match, "left"));
+      }
       else if (button.hasAttribute("data-practice-restart")) {
         startCampaign({ ...(lastCampaignOpts || {}), keepFoeId: match.right.id });
       }
@@ -1079,8 +1094,44 @@
       updateArenaPool(opts.leftId || "", opts.rightId || "");
       setupArena(false);
       realmSelect.focus();
+    } else if (canResume(opts.resume)) {
+      ({ match, mode, missionContext, lastCampaignOpts, sparIntensity } = opts.resume);
+      settled = match.ended;
+      lastLog = [];
+      interruptUntil.left = 0;
+      interruptUntil.right = 0;
+      const field = match.field;
+      if (field?.img) root.querySelector(".battle-background").src = field.img;
+      stage.querySelector("[data-field-name]").textContent = field?.name || "演武场";
+      stage.querySelector("[data-field-bonus]").textContent = field?.note || "";
+      root.querySelector("[data-practice-restart]").hidden = mode !== "free";
+      render({ reset: true });
+      if (match.ended) window.GameAudio.playWorld();
+      else {
+        window.GameAudio.playBgm("bgm_battle_normal");
+        startLoop();
+      }
     } else startCampaign(opts);
     fx()?.resize();
+  }
+
+  function captureSave() {
+    if (!match || arenaMode) return null;
+    // The duel needs only these character fields after its fighters have been built.
+    const toSavedFighter = fighter => {
+      const { id, name, portrait, faction, realm, aliases, bio } = fighter.char || {};
+      return { ...fighter, char: { id, name, portrait, faction, realm, aliases, bio: bio?.slice(0, 80) } };
+    };
+    return { match: { ...match, left: toSavedFighter(match.left), right: toSavedFighter(match.right) },
+      mode, missionContext, lastCampaignOpts, sparIntensity };
+  }
+
+  function canResume(saved) {
+    return ["free", "campaign"].includes(saved?.mode) &&
+      Array.isArray(saved.match?.log) &&
+      (saved.match.winner == null || ["left", "right", "draw"].includes(saved.match.winner)) &&
+      sides.every(side => saved.match[side]?.weapons?.length === 3 && saved.match[side]?.techniques &&
+        saved.match[side]?.parts && saved.match[side]?.wounds);
   }
 
   function setFighters(leftId, rightId) {
@@ -1094,5 +1145,5 @@
     window.GameRouter.go("battle", { arenaMode: true });
   }
 
-  window.GameBattle = { init, onEnter, onLeave, render, setFighters, openArena };
+  window.GameBattle = { captureSave, canResume, init, onEnter, onLeave, render, setFighters, openArena };
 })();

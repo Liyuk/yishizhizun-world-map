@@ -21,6 +21,8 @@
   var cloudBusy = false;
   var icon = window.GameIcons.svg;
   var fate = null;
+  var portraits = [];
+  var chosenPortrait = "";
 
   function $(id) { return document.getElementById(id); }
 
@@ -133,23 +135,40 @@
     });
   }
 
-  function enterGame(sceneName) {
+  function enterGame(sceneName, restore = false) {
     saveApi()?.armAutoSave(true);
     close();
     var state = window.GameState.get();
+    if (restore && state.audio) {
+      var audio = window.GameAudio;
+      audio.setVolume(state.audio.volume ?? audio.getVolume());
+      if ((state.audio.muted === true) !== audio.isMuted()) audio.toggleMute();
+      window.GameHUD.render();
+    }
     if (!["map", "hub", "battle", "codex"].includes(sceneName)) sceneName = "map";
+    if (restore && sceneName === "battle" && !window.GameBattle.canResume(state.battle?.resume)) sceneName = "map";
     var opts = sceneName === "map" ? {
       poiId: state.currentPoiId,
       enterL2: state.activeL2Id === state.currentPoiId,
       openDrawer: true
     } : {};
-    window.GameRouter.go(sceneName, opts);
+    window.GameRouter.go(sceneName, { ...opts, restore, resume: restore && sceneName === "battle" ? state.battle.resume : null });
   }
 
-  function onContinue() {
-    var save = saveApi();
-    if (!save?.loadLocal()) return toast("无法读取本地存档");
-    enterGame(window.GameState.get().scene);
+  function choosePortrait() {
+    var options = portraits.filter(function (ch) { return ch.portrait !== chosenPortrait; });
+    chosenPortrait = options.length ? options[Math.floor(Math.random() * options.length)].portrait :
+      portraits[0]?.portrait || "";
+  }
+
+  function renderPortrait() {
+    var ch = portraits.find(function (entry) { return entry.portrait === chosenPortrait; });
+    var preview = $("titlePortraitPreview");
+    preview.src = window.GameState.getPortraitUrl(ch);
+    preview.alt = ch ? "所选立绘" : "默认相貌";
+    modal.querySelectorAll("[data-portrait]").forEach(function (button) {
+      button.setAttribute("aria-pressed", String(portraits[button.dataset.portrait].portrait === chosenPortrait));
+    });
   }
 
   function rollFate() {
@@ -183,7 +202,7 @@
       var region = world.regions?.find(function (item) { return item.id === poi.region_id; });
       return '<option value="' + esc(poi.id) + '"' + (highlight ? ' selected' : '') + '>' +
         esc(poi.name + " · " + (POI_CATEGORIES[poi.category] || poi.category) + " · " + (region?.name || poi.region_id)) +
-        (highlight ? ' · 首个完整试玩据点 · 推荐' : '') + '</option>';
+        (highlight ? ' · 推荐' : '') + '</option>';
     }
     return (recommended ? '<optgroup label="推荐据点">' + option(recommended, true) + '</optgroup>' : '') +
       '<optgroup label="真实界其他起点">' + pois.filter(function (poi) { return poi !== recommended; })
@@ -192,39 +211,55 @@
 
   function renderCreate() {
     fate = rollFate();
+    portraits = window.GameState.getCreationPortraits();
+    chosenPortrait = "";
+    choosePortrait();
     var body =
       '<div class="title-field"><label for="titlePlayerName">姓名</label>' +
         '<input id="titlePlayerName" type="text" maxlength="16" placeholder="无名客" autocomplete="off"></div>' +
+      '<section class="title-roll" aria-labelledby="titlePortraitHeading">' +
+        '<div class="title-roll-head"><h3 id="titlePortraitHeading">相貌立绘</h3></div>' +
+        '<div class="portrait-picker"><img id="titlePortraitPreview" alt="">' +
+        '<button type="button" class="btn-ink" data-act="random-portrait"' + (portraits.length < 2 ? ' disabled' : '') +
+        '>随机换一张</button></div>' +
+        (portraits.length ? '<details class="portrait-gallery"><summary>自选画廊</summary>' +
+          '<div class="portrait-grid">' + portraits.map(function (ch, i) {
+            return '<button type="button" data-act="pick-portrait" data-portrait="' + i + '" aria-label="立绘 · ' +
+              esc(ch.name) + '"><img src="' + esc(ch.portrait) + '" loading="lazy" alt=""></button>';
+          }).join("") + '</div></details>' : '') + '</section>' +
       '<section class="title-roll" aria-labelledby="titleFateHeading">' +
         '<div class="title-roll-head"><h3 id="titleFateHeading">先天命格</h3>' +
         '<button type="button" class="btn-ink" data-act="reroll">重掷命格</button></div>' +
         '<div id="titleFate" aria-live="polite" aria-atomic="true"></div></section>' +
       '<div class="title-field"><label for="titleSpawn">启程地点</label>' +
         '<select id="titleSpawn" aria-describedby="titleSpawnNote">' + spawnOptions() + '</select>' +
-        '<small id="titleSpawnNote">莲台山·少林寺 · 首个完整试玩据点 · 推荐</small></div>' +
+        '<small id="titleSpawnNote">莲台山·少林寺 · 推荐</small></div>' +
       '<div class="title-field"><label for="titleTimeline">入世时序</label>' +
         '<select id="titleTimeline">' +
           '<option value="main_shaolin">主线初启（大晋天元元年 · 随孟奇少林出山前）</option>' +
           '<option value="free_wanderer">江湖散修切入（自由游历，不绑主线）</option>' +
         '</select></div>' +
-      (saveApi()?.hasSave() ? '<p class="title-save-warning">确认开局将覆盖本地存档。</p>' : '');
+      (saveApi()?.hasSave() ? '<p class="title-save-warning">开局将更新自动存档。已有进度可先存入手动存档。</p>' : '');
     openModal(scrollShell("新的游戏", body,
       '<button type="button" class="btn-gold" data-act="create-confirm">确认开局</button>'));
     renderFate();
+    renderPortrait();
     $("titlePlayerName").focus();
   }
 
   function startNewGame() {
     var save = saveApi();
     if (!save) return;
-    save.resetSave({
+    var saved = save.resetSave({
       name: $("titlePlayerName").value,
+      portrait: chosenPortrait,
       attrs: fate.attrs,
       destinyTrait: fate.destiny[0],
       spawnPoiId: $("titleSpawn").value,
       timelineMode: $("titleTimeline").value
     });
     enterGame("map");
+    if (!saved) toast("无法写入自动存档，请检查浏览器存储空间");
     toast("新一世已开 · " + window.GameState.get().name + " · " + fate.destiny[0]);
   }
 
@@ -357,9 +392,9 @@
       return;
     }
     playUi();
-    if (act === "continue") onContinue();
+    if (act === "continue" || act === "load") saveApi().openSaveLoadModal("load");
     else if (act === "new") renderCreate();
-    else if (act === "load" || act === "cloud") renderCloud();
+    else if (act === "cloud") renderCloud();
     else if (act === "arena") { close(); window.GameBattle.openArena(); }
     else if (act === "atlas") window.open("index.html", "_blank", "noopener");
     else if (act === "credits") renderCredits();
@@ -371,6 +406,8 @@
     else if (act === "copy-uid") copyUid();
     else if (act === "close-modal") closeModal();
     else if (act === "reroll") { fate = rollFate(); renderFate(); }
+    else if (act === "random-portrait") { choosePortrait(); renderPortrait(); }
+    else if (act === "pick-portrait") { chosenPortrait = portraits[actEl.dataset.portrait].portrait; renderPortrait(); }
     else if (act === "create-confirm") startNewGame();
     else if (act === "pull-uid" || act === "push-cloud") transferCloud(act === "pull-uid");
     else if (act === "toggle-cloud") {
@@ -386,7 +423,7 @@
   }
 
   function onKey(ev) {
-    if (!root?.classList.contains("is-open") || $("eventModal")?.classList.contains("is-open")) return;
+    if (!root?.classList.contains("is-open") || $("eventModal")?.classList.contains("is-open") || $("saveLoadDialog")?.open) return;
     if (ev.key === "Escape" && modal.classList.contains("is-open")) {
       ev.stopPropagation();
       if (!cloudBusy) closeModal();
@@ -429,7 +466,7 @@
   }
 
   function setGameInert(inert) {
-    ["gameTopbar", "sceneHost", "gameBottomNav", "partyDrawer"].forEach(function (id) {
+    ["gameTopbar", "sceneHost", "partyDrawer"].forEach(function (id) {
       $(id).inert = inert;
     });
   }
@@ -442,7 +479,9 @@
     if (saveApi()?.isArmed()) {
       saveApi().saveLocal(false);
       saveApi().armAutoSave(false);
+      window.GameBattle.onLeave();
     }
+    window.GameRouter.closeScroll();
     window.GameHUD.closeEventModal();
     window.GameHUD.togglePartyDrawer(false);
     refresh();
@@ -492,6 +531,7 @@
     init: init,
     open: open,
     close: close,
-    refresh: refresh
+    refresh: refresh,
+    enterGame: enterGame
   };
 })();

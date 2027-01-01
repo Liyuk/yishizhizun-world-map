@@ -28,6 +28,8 @@
   let selectedPoiId = null;
   let drawerOpen = false;
   let fittedReal = false;
+  let enterTimer = 0;
+  let interiorQuest;
 
   function DATA() {
     return window.WORLD_DATA || { meta: {}, pois: [], routes: [], interior_maps: {} };
@@ -223,14 +225,6 @@
     return window.GameState ? window.GameState.get() : {};
   }
 
-  function ensureLeafletFix() {
-    if (document.getElementById("gameMapLeafletFix")) return;
-    const st = document.createElement("style");
-    st.id = "gameMapLeafletFix";
-    st.textContent = ".game-poi-icon,.l2-bldg-icon{background:transparent!important;border:none!important;}";
-    document.head.appendChild(st);
-  }
-
   function ensureDom() {
     root = document.getElementById("scene-map");
     if (!root) return;
@@ -239,11 +233,16 @@
       <div class="map-shell">
         <div id="gameMap"></div>
         <div class="map-breadcrumb" id="mapBreadcrumb" hidden></div>
-        <aside class="map-quest-float" id="mapQuestFloat"></aside>
         <aside class="map-poi-drawer is-hidden" id="mapPoiDrawer"></aside>
       </div>
     `;
     root.addEventListener("click", onShellClick);
+    root.addEventListener("keydown", event => {
+      if (event.key === "Escape" && drawerOpen && !event.defaultPrevented) {
+        drawerOpen = false;
+        renderDrawer();
+      }
+    });
   }
 
   function fullBounds() {
@@ -259,8 +258,6 @@
 
   function ensureMap() {
     if (map || typeof L === "undefined") return;
-    const { MAX_ZOOM } = meta();
-    ensureLeafletFix();
     map = L.map("gameMap", {
       crs: L.CRS.Simple,
       minZoom: 0,
@@ -271,7 +268,7 @@
       zoomControl: false,
       doubleClickZoom: false,
     });
-    L.control.zoom({ position: "bottomright" }).addTo(map);
+    L.control.zoom({ position: "bottomleft" }).addTo(map);
     overlayLayer = L.layerGroup().addTo(map);
     routeLayer = L.layerGroup().addTo(map);
     poiLayer = L.layerGroup().addTo(map);
@@ -279,7 +276,6 @@
     map.fitBounds(fullBounds(), { padding: [18, 18], animate: false });
     fittedReal = true;
     drawRealWorld();
-    void MAX_ZOOM;
   }
 
   function clearPlayLayers() {
@@ -344,6 +340,7 @@
       }).addTo(poiLayer);
       marker.on("click", (e) => {
         L.DomEvent.stopPropagation(e);
+        window.GameAudio.play("click");
         selectPoi(p.id, true);
       });
     });
@@ -361,54 +358,87 @@
     const bounds = l2Bounds();
     const { pxToLL } = proj();
     L.imageOverlay(im.image, bounds, { zIndex: 1 }).addTo(overlayLayer);
-    const quest = state().activeQuest;
-    const bossMeta = quest && window.GameEvents && window.GameEvents.QUEST_BOSSES
-      ? window.GameEvents.QUEST_BOSSES[quest.id]
-      : null;
-    (im.buildings || []).forEach((bd) => {
-      const isBoss = !!(quest && quest.poiId === poiId && bossMeta && bossMeta.buildingId === bd.id);
-      const marker = L.marker(pxToLL(bd.u * SUB_W, bd.v * SUB_H), {
-        riseOnHover: true,
-        icon: L.divIcon({
-          className: "l2-bldg-icon",
-          html: `<div class="l2-bldg-marker${isBoss ? " is-quest" : ""}" style="transform:translate(-50%,-50%)">
-            <div class="l2-bldg-pin"></div>
-            <div class="l2-bldg-tag">${esc(bd.name)}${isBoss ? " · 首领" : ""}</div>
-          </div>`,
-          iconSize: [0, 0],
-          iconAnchor: [0, 0],
-        }),
-      }).addTo(l2Layer);
-      marker.on("click", (e) => {
-        L.DomEvent.stopPropagation(e);
-        openBuildingEvent(im, bd, poi);
-      });
-    });
-    map.fitBounds(bounds, { padding: [14, 14], animate: false });
-    if (window.GameState) window.GameState.set({ activeL2Id: poiId, currentPoiId: poiId });
+    drawInteriorPins(poi, im);
+    const fitZoom = map.getBoundsZoom(bounds, false, [28, 28]);
+    // Give densely placed hall badges enough room on narrow screens.
+    const minBadgeZoom = Math.log2(640 / (SUB_W * proj().SCALE_FACTOR));
+    map.setView(bounds.getCenter(), Math.max(fitZoom, minBadgeZoom), { animate: false });
+    if (state().activeL2Id !== poiId) window.GameState.set({ activeL2Id: poiId });
     renderChrome();
   }
 
-  function renderQuestFloat() {
-    const el = document.getElementById("mapQuestFloat");
-    if (!el) return;
-    const quest = state().activeQuest;
-    if (!quest) {
-      el.innerHTML = `<h4>任务追踪</h4><p>尚未接取六道敕令。可回轮回广场领取人间道任务。</p>`;
-      return;
+  function drawInteriorPins(poi, interior) {
+    l2Layer.clearLayers();
+    const { pxToLL } = proj();
+    const quest = interiorQuest = state().activeQuest;
+    const boss = quest?.poiId === poi.id && window.GameEvents.QUEST_BOSSES[quest.id];
+    const services = window.GameServices.getServicesForPoi(poi);
+    const svg = window.GameIcons.svg;
+    for (const building of interior.buildings || []) {
+      const target = quest?.poiId === poi.id && (building.id === boss?.buildingId ||
+        building.id === quest.buildingId || (!boss?.buildingId && !quest.buildingId &&
+          window.GameEvents.classifyService(poi, building) === "quest_boss"));
+      const bossGate = building.id === "sl_cave";
+      const service = services.find(item => item.id === window.GameServices.serviceForBuilding(poi, building));
+      const interactive = target || bossGate || Boolean(service);
+      const tier = target || bossGate ? "quest" : service ? "service" : "scenery";
+      const glyph = tier === "quest" ? "sword" : service?.icon;
+      const hint = target ? "查看敕令" : bossGate ? "探查禁地" : service?.hint;
+      const marker = L.marker(pxToLL(building.u * SUB_W, building.v * SUB_H), {
+        interactive, keyboard: interactive, riseOnHover: interactive,
+        title: interactive ? building.name + " · " + hint : "",
+        zIndexOffset: tier === "quest" ? 700 : service ? 300 : 0,
+        icon: L.divIcon({
+          className: "interior-icon" + (interactive ? "" : " is-scenery"),
+          html: `<div class="interior-marker is-${tier}">
+            ${glyph ? `<span class="interior-emblem">${svg(glyph)}</span>` : ""}
+            <span class="interior-name">${esc(building.name)}</span>
+            ${hint ? `<span class="interior-hint" aria-hidden="true">${esc(hint)}</span>` : ""}
+          </div>`,
+          iconSize: [0, 0], iconAnchor: [0, 0]
+        })
+      }).addTo(l2Layer);
+      if (interactive) {
+        marker.getElement().setAttribute("aria-label", building.name + " · " + hint);
+        marker.on("click", () => {
+          window.GameAudio.play("click");
+          if (target) window.GameEvents.openServiceModal("quest_boss", poi, building);
+          else if (service && !bossGate) window.GameServices.openService(poi, service.id);
+          else openBuildingEvent(interior, building, poi);
+        });
+        marker.getElement().addEventListener("keydown", event => {
+          if (event.code !== "Space") return;
+          event.preventDefault();
+          marker.fire("click");
+        });
+      }
     }
-    const poi = poiById(quest.poiId);
-    const boss = (window.GameEvents && window.GameEvents.QUEST_BOSSES && window.GameEvents.QUEST_BOSSES[quest.id]) || {};
-    el.innerHTML = `
-      <h4>${esc(quest.title || "当前敕令")}</h4>
-      <p>${esc(quest.desc || "赶赴目标地点，完成六道敕令。")}</p>
-      <p class="party-card-sub">目标首领：${esc(quest.bossName || boss.bossName || "待探")}</p>
-      <p class="party-card-sub">奖励：善功 ${esc(quest.meritReward != null ? quest.meritReward : (quest.reward || "—"))} · 银两 ${esc(quest.silverReward != null ? quest.silverReward : "—")}</p>
-      <div class="mission-foot">
-        <span>${esc((poi && poi.name) || quest.poiName || quest.poiId || "")}</span>
-        ${quest.poiId ? `<button type="button" class="btn-gold" data-act="track-quest">追踪</button>` : ""}
-      </div>
-    `;
+  }
+
+  function cleanDescription(value) {
+    return String(value || "")
+      .replace(/[（(]\s*双击步入\s*L[2][^）)]*[）)]|双击步入\s*L[2][^。；，）)]*内图/gi, "")
+      .replace(/L[2]\s*建筑群内图|L[2]\s*内图/gi, "内城")
+      .replace(/L[2]|P[O]I|\u592a\u543e|D[e]mo|Sl[i]ce/gi, "")
+      .trim();
+  }
+
+  function resolveCanonResidents(poi) {
+    if (!poi) return [];
+    if (poi.id === "poi_shaolin") return ["空闻", "玄悲", "真慧", "真明", "真永"];
+    const banned = /阿难|阿弥陀佛|元始天尊|魔佛|天帝|灵宝天尊|道德天尊|六道轮回之主|菩提古佛|妖皇|妖圣|陆压|东皇|伏皇|金皇|昊天/;
+    const schools = { poi_xijiange: "洗剑阁", poi_huanhua: "浣花剑派" };
+    const factionCorrections = { 苏无名: "洗剑阁", 戚夏: "大江帮" };
+    const factions = (value) => String(value || "").split(/[／/、·]/).map(v => v.trim()).filter(Boolean);
+    const local = factions(schools[poi.id] || poi.faction || poi.name);
+    const names = new Set();
+    for (const ch of window.WIKI_DATA?.characters || []) {
+      if (!ch.name || banned.test(ch.name) || !factions(factionCorrections[ch.name] || ch.faction).some(f => local.includes(f))) continue;
+      const key = /^(孟奇|苏孟|真定)$/.test(ch.name) ? "孟奇" : ch.name;
+      names.add(key);
+      if (names.size >= 6) break;
+    }
+    return Array.from(names);
   }
 
   function figureChips(names) {
@@ -435,7 +465,7 @@
     const hasL2 = !!interiorOf(poi.id);
     const services = window.GameServices.getServicesForPoi(poi);
     const trip = here ? null : estimateTravel(s.currentPoiId, poi.id);
-    const travelLabel = here ? "已在此地" : "启程";
+    const travelLabel = here ? "已在此地" : "启程前往";
     el.innerHTML = `
       <div class="panel-head">
         <h3>${esc(poi.name)}</h3>
@@ -447,12 +477,12 @@
           ${poi.zone_safety ? `<span class="seal-tag jade">${esc(poi.zone_safety)}</span>` : ""}
           ${poi.recommended_realm ? `<span class="seal-tag">${esc(poi.recommended_realm)}</span>` : ""}
         </div>
-        <p class="mission-desc">${esc(poi.canon_note || "真实界一处可踏足之地。")}</p>
+        <p class="mission-desc">${esc(cleanDescription(poi.canon_note) || "真实界一处可踏足之地。")}</p>
         <div class="party-card-sub">服务：${esc(services.map(service => service.label).join(" · ") || "无")}</div>
         ${trip ? tripPreview(trip, s.calendar) : ""}
-        <div class="map-poi-figures">${figureChips(poi.key_figures)}</div>
+        <div class="map-poi-figures">${figureChips(resolveCanonResidents(poi))}</div>
         <button type="button" class="btn-gold" data-act="travel" ${here ? "disabled" : ""}>${window.GameIcons.svg("compass")} ${travelLabel}</button>
-        ${services.length ? `<button type="button" class="btn-gold" data-act="poi-services">${window.GameIcons.svg("scroll")} 据点服务</button>` : ""}
+        ${services.length ? `<button type="button" class="btn-gold" data-act="poi-services">${window.GameIcons.svg("scroll")} 据点服务</button>${here ? "" : ' <small class="service-lock-hint">抵达后方可使用</small>'}` : ""}
         ${hasL2 && here ? `<button type="button" class="btn-crimson" data-act="enter-l2">${window.GameIcons.svg("portal")} 步入内城</button>` : ""}
       </div>
     `;
@@ -479,7 +509,6 @@
   }
 
   function renderChrome() {
-    renderQuestFloat();
     renderDrawer();
     renderBreadcrumb();
   }
@@ -577,6 +606,7 @@
   }
 
   function openBuildingEvent(im, bd, poi) {
+    if (state().currentPoiId !== poi.id) return;
     if (window.GameEvents && window.GameEvents.openServiceModal) {
       const type = window.GameEvents.classifyService
         ? window.GameEvents.classifyService(poi, bd)
@@ -592,7 +622,7 @@
     window.GameHUD.openEventModal({
       badge: "城内",
       title: bd.name,
-      body: `<p>${esc(bd.desc || (im && im.subtitle) || "城中一处可探之地。")}</p>`,
+      body: `<p>${esc(cleanDescription(bd.desc || im?.subtitle) || "城中一处可探之地。")}</p>`,
       choices: [{ label: "离开", tag: "", onClick: function () {} }],
     });
   }
@@ -619,10 +649,25 @@
       exitL2();
       return;
     }
-    if (ev.target.closest("[data-act='track-quest']")) {
-      const quest = state().activeQuest;
-      if (quest && quest.poiId) flyToPoi(quest.poiId, true);
+  }
+
+  function openCurrent() {
+    const { scene, currentPoiId } = state();
+    if (scene === "battle" || !currentPoiId) return;
+    if (interiorOf(currentPoiId) && viewMode !== "L2") {
+      window.GameAudio.play("scroll");
+      enterL2(currentPoiId);
+    } else if (!window.GameServices.openPoiServices(currentPoiId)) {
+      flyToPoi(currentPoiId, true);
     }
+  }
+
+  function trackQuest() {
+    const quest = state().activeQuest;
+    if (state().scene !== "map" || !quest?.poiId) return;
+    if (quest.poiId === state().currentPoiId && interiorOf(quest.poiId)) {
+      if (viewMode !== "L2") enterL2(quest.poiId);
+    } else flyToPoi(quest.poiId, true);
   }
 
   function onEnter(opts) {
@@ -630,7 +675,9 @@
     ensureDom();
     ensureMap();
     if (!map) return;
-    window.setTimeout(() => {
+    window.clearTimeout(enterTimer);
+    enterTimer = window.setTimeout(() => {
+      if (state().scene !== "map") return;
       map.invalidateSize();
       if (cfg.poiId && interiorOf(cfg.poiId) && cfg.enterL2) {
         enterL2(cfg.poiId);
@@ -648,6 +695,7 @@
       if (viewMode === "real") drawRealWorld();
       if (cfg.poiId) flyToPoi(cfg.poiId, !!cfg.openDrawer);
       else renderChrome();
+      if (cfg.travel && selectedPoiId === cfg.poiId && state().currentPoiId !== cfg.poiId) travelHere();
       map.invalidateSize();
     }, 40);
   }
@@ -660,7 +708,14 @@
         window.GameState.subscribe(() => {
           if (root && root.classList.contains("is-active") && map) {
             if (viewMode === "real") drawRealWorld();
-            else renderChrome();
+            else {
+              const quest = state().activeQuest;
+              if (quest?.id !== interiorQuest?.id || quest?.poiId !== interiorQuest?.poiId ||
+                quest?.buildingId !== interiorQuest?.buildingId) {
+                drawInteriorPins(poiById(selectedPoiId), interiorOf(selectedPoiId));
+              }
+              renderChrome();
+            }
           }
         });
       }
@@ -671,7 +726,11 @@
     init,
     onEnter,
     flyToPoi,
+    openCurrent,
+    trackQuest,
     enterL2,
     exitL2,
+    cleanDescription,
+    resolveCanonResidents
   };
 })();

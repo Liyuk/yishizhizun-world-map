@@ -232,18 +232,26 @@
 
   function popup(opts, fallback = "") {
     if (!floatHost?.clientWidth) return;
-    const damage = opts.damage ? `外 ${opts.outerDmg} · 内 ${opts.innerDmg}` : "";
-    const text = opts.text || [opts.isCrit ? "破绽" : "", opts.isSeal ? "封穴" : "", damage, fallback].filter(Boolean).join(" · ");
-    if (!text) return;
-    const pos = center(opts.partEl || opts.targetEl);
+    const labels = opts.text || fallback ? [[opts.text || fallback, opts.kindLabel || "outer"]] : [
+      opts.outerDmg > 0 && [`外 -${Math.round(opts.outerDmg)}`, "outer"],
+      opts.innerDmg > 0 && [`内 -${Math.round(opts.innerDmg)}`, "inner"],
+      opts.blocked && ["格挡!", "guard"]
+    ].filter(Boolean);
+    if (!labels.length) return;
+    const pos = center(opts.targetEl || opts.partEl);
     const node = document.createElement("div");
-    node.className = "float-dmg " + (opts.isSeal ? "seal" : opts.kindLabel || "outer") + (opts.isCrit ? " is-critical" : "");
-    node.textContent = text;
-    node.style.left = Math.max(60, Math.min(width - 60, pos.x)) + "px";
-    node.style.top = Math.max(34, pos.y - 13) + "px";
+    node.className = "float-dmg" + (opts.isCrit ? " is-critical" : "");
+    for (const [text, kind] of labels) {
+      const line = document.createElement("span");
+      line.className = kind;
+      line.textContent = text;
+      node.append(line);
+    }
+    node.style.left = Math.max(56, Math.min(width - 56, pos.x)) + "px";
+    node.style.top = Math.max(36, pos.y - 32 + (opts.offset || 0)) + "px";
     floatHost.append(node);
     if (motion() && window.gsap) {
-      void animate(node, { opacity: 1 }, { y: -32, opacity: 0 }, { duration: 0.56 }).then(() => node.remove());
+      void animate(node, { opacity: 1 }, { keyframes: [{ y: -15, opacity: 1, duration: .25 }, { y: -42, opacity: 0, duration: .47 }] }, {}).then(() => node.remove());
     } else setTimeout(() => node.remove(), 520);
   }
 
@@ -257,15 +265,10 @@
     const shake = animate(target, {}, {
       keyframes: [{ x: recoil, duration: 0.055 }, { x: -recoil * 0.5, duration: 0.05 }, { x: 0, duration: 0.11 }]
     });
-    const screen = opts.isCrit ? animate(opts.stageEl, {}, {
-      keyframes: [{ x: recoil * 0.45, y: -2, duration: 0.065 }, { x: 0, y: 0, duration: 0.16 }]
-    }) : null;
-    const seal = opts.isSeal ? burst("seal", center(node), center(node)) : null;
-    await Promise.all([shake, screen, seal]);
+    await shake;
   }
 
   async function strike(kind, opts) {
-    audio(kind === "thunder" || kind === "buddha_light" ? "thunder" : "slash");
     const current = epoch;
     const from = center(opts.fromEl);
     const to = center(opts.partEl || opts.targetEl);
@@ -279,13 +282,15 @@
     // Hold the lunge at contact before starting recoil.
     await delay(motion() ? 75 : 0);
     if (current !== epoch) return;
+    audio(opts.sound || "blade");
+    if (!opts.missed) opts.onImpact?.();
     if (!opts.damage) popup(opts);
     await Promise.all([lunge, trail, opts.damage ? impact(opts) : null]);
   }
 
   function play(kind, opts = {}) {
     if (kind === "page" || kind === "ui") {
-      audio("page");
+      audio(kind);
       return Promise.resolve();
     }
     if (kind === "merit") {
@@ -306,21 +311,16 @@
       const from = { x: point.x + (opts.side === "right" ? 26 : -26), y: point.y + 12 };
       return burst(kind, from, point);
     }
-    if (kind === "interrupt") {
-      audio("hit");
-      popup({ ...opts, kindLabel: "crit" }, opts.text || "破招打断！");
-      if (opts.stageEl && window.gsap && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        window.gsap.fromTo(opts.stageEl, { x: -5 }, { x: 0, duration: 0.22, ease: "elastic.out(1, 0.3)", overwrite: "auto" });
-      }
-      return burst("thunder", point, point);
+    if (kind === "interrupt" || kind === "seal") {
+      popup({ ...opts, kindLabel: kind === "seal" ? "seal" : "crit" });
+      return burst(kind === "seal" ? "seal" : "thunder", point, point);
     }
     if (kind === "rebound") {
-      audio("guard");
-      popup({ ...opts, kindLabel: "guard" }, opts.text || "护体反震");
+      popup({ ...opts, kindLabel: "guard" });
       return burst("guard", point, point);
     }
     if (kind === "guard" || kind === "heal") {
-      audio("guard");
+      audio(kind === "heal" ? "heal" : "block");
       popup(opts);
       return burst(kind, point, point);
     }

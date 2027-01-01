@@ -76,31 +76,6 @@
     return chars.length ? chars[0].id : "char_001";
   }
 
-  function pickPartyIds(protagonistId) {
-    var ids = [];
-    if (protagonistId) ids.push(protagonistId);
-    var preferred = ["char_003", "char_004", "char_002", "char_005"];
-    preferred.forEach(function (id) {
-      if (ids.length >= 3) return;
-      var ch = findChar(id);
-      if (ch && hasPortrait(ch) && ids.indexOf(id) < 0) ids.push(id);
-    });
-    if (ids.length < 3) {
-      getPortraitChars().forEach(function (ch) {
-        if (ids.length >= 3) return;
-        if (ids.indexOf(ch.id) < 0) ids.push(ch.id);
-      });
-    }
-    var chars = wikiChars();
-    var i = 0;
-    while (ids.length < 3 && i < chars.length) {
-      if (chars[i] && ids.indexOf(chars[i].id) < 0) ids.push(chars[i].id);
-      i += 1;
-    }
-    while (ids.length < 3) ids.push(protagonistId || "char_001");
-    return ids.slice(0, 3);
-  }
-
   function emptyFighter() {
     return {
       outer: 100,
@@ -125,7 +100,7 @@
   }
 
   var protagonistId = pickProtagonistId();
-  var partyIds = pickPartyIds(protagonistId);
+  var partyIds = [protagonistId];
 
   var defaults = {
     scene: "map",
@@ -143,6 +118,8 @@
     lastSamsaraDay: 0,
     samsaraPromptedDay: 0,
     partyIds: partyIds,
+    companions: {},
+    portrait: "",
     activeQuest: null,
     missionProgress: null,
     missionHistory: {},
@@ -422,6 +399,7 @@
     });
     var spawnPoiId = profile.spawnPoiId || "poi_shaolin";
     var cfg = sandbox ? {
+      portrait: getCreationPortraits().some(function (ch) { return ch.portrait === profile.portrait; }) ? profile.portrait : "",
       name: Array.from(String(profile.name || "").trim()).slice(0, 16).join("") || "无名客",
       origin: "sandbox",
       originLabel: profile.destinyTrait || "江湖散修",
@@ -467,6 +445,14 @@
       }
     }
     ensurePackFields();
+    state.partyIds = Array.from(new Set([state.protagonistId].concat(
+      Array.isArray(state.partyIds) ? state.partyIds.filter(findChar) : []
+    )));
+    state.companions = Object.fromEntries(state.partyIds.slice(1).map(function (id) {
+      var member = state.companions?.[id];
+      return [id, { ...member, equipment: Object.assign(emptyEquipment(), member?.equipment),
+        equippedTechniques: Object.assign(emptyTechniques(), member?.equippedTechniques) }];
+    }));
     state.techniquePractice = Object.fromEntries(Object.entries(state.techniquePractice || {}).map(function ([id, value]) {
       return [id, Math.max(0, Math.min(100, Number(value) || 0))];
     }));
@@ -594,6 +580,51 @@
     return findChar(id);
   }
 
+  function getCreationPortraits() {
+    var excluded = /魔佛|元始天尊|阿弥陀佛|天帝|灵宝天尊|道德天尊|阿难|菩提古佛|妖皇|妖圣|陆压|金皇|伏皇|东皇|昊天|彼岸|六道轮回之主/;
+    return wikiChars().filter(function (ch) {
+      return /^\.\.\/assets\/[\w/-]+\.(webp|png|jpe?g)$/i.test(ch.portrait || "") && !excluded.test(ch.name);
+    });
+  }
+
+  function getPlayerChar(snapshot = state) {
+    var canon = findChar(snapshot.protagonistId);
+    return { ...canon, id: snapshot.protagonistId, name: snapshot.name || canon?.name || "轮回者",
+      realm: snapshot.realm, faction: canon?.faction || "江湖散修", portrait: snapshot.portrait || canon?.portrait };
+  }
+
+  function getMember(id) {
+    if (!id || id === state.protagonistId) return state;
+    if (!state.partyIds.includes(id)) return null;
+    var ch = findChar(id);
+    if (!ch) return null;
+    return {
+      realm: id === "char_015" ? "蓄气" : ch.realm,
+      attrs: ch.attrs, equipment: emptyEquipment(), equippedTechniques: emptyTechniques(),
+      ...state.companions[id]
+    };
+  }
+
+  function updateMember(id, patch) {
+    if (!id || id === state.protagonistId) return set(patch);
+    set({ companions: { ...state.companions, [id]: { ...state.companions[id], ...patch } } });
+  }
+
+  function shaolinInviteStatus() {
+    if (state.currentPoiId !== "poi_shaolin") return "请先抵达少林寺";
+    if (state.partyIds.includes("char_015")) return "真慧已同行";
+    if (Math.max(state.victories || 0, state.combatWins || 0) >= 1 || state.merit >= 200 || state.sectContrib >= 30) return "";
+    return "邀约条件：得胜一次、拥有 200 善功或拥有 30 门派贡献，满足其一即可。";
+  }
+
+  function inviteShaolinCompanion() {
+    if (shaolinInviteStatus() || !findChar("char_015")) return false;
+    set({ partyIds: state.partyIds.concat("char_015"),
+      companions: { ...state.companions, char_015: { equipment: emptyEquipment(), equippedTechniques: emptyTechniques() } } });
+    emit("party", state.partyIds);
+    return true;
+  }
+
   function getPortraitUrl(ch) {
     if (typeof ch === "string") ch = getChar(ch);
     if (hasPortrait(ch)) return ch.portrait;
@@ -660,12 +691,24 @@
     inv[idx].qty -= qty;
     if (inv[idx].qty <= 0) inv.splice(idx, 1);
     var equipment = Object.assign(emptyEquipment(), state.equipment || {});
-    var still = findInvIndex(inv, id) >= 0;
-    if (!still) {
+    var remaining = inv.find(function (row) { return row.id === id; })?.qty || 0;
+    var still = remaining > 0;
+    var companions = { ...state.companions };
+    function releaseExcess(loadout) {
       EQUIP_SLOTS.forEach(function (slot) {
-        if (resolveItemId(equipment[slot]) === id) equipment[slot] = null;
+        if (resolveItemId(loadout[slot]) !== id) return;
+        if (remaining > 0) remaining -= 1;
+        else loadout[slot] = null;
       });
     }
+    releaseExcess(equipment);
+    state.partyIds.slice(1).forEach(function (memberId) {
+      var member = companions[memberId];
+      if (!member?.equipment) return;
+      var loadout = { ...member.equipment };
+      releaseExcess(loadout);
+      companions[memberId] = { ...member, equipment: loadout };
+    });
     var quickSlots = (state.quickSlots || [null, null, null, null]).slice(0, 4);
     while (quickSlots.length < 4) quickSlots.push(null);
     if (!still) {
@@ -673,7 +716,7 @@
         return resolveItemId(qid) === id ? null : qid;
       });
     }
-    set({ inventory: inv, equipment: equipment, quickSlots: quickSlots });
+    set({ inventory: inv, equipment: equipment, companions: companions, quickSlots: quickSlots });
     emit("inventory", { id: id, qty: getItemQty(id), delta: -qty });
     return true;
   }
@@ -689,14 +732,18 @@
   function equippedCount(id) {
     id = resolveItemId(id);
     var n = 0;
-    var equipment = state.equipment || {};
-    EQUIP_SLOTS.forEach(function (slot) {
-      if (resolveItemId(equipment[slot]) === id) n += 1;
+    state.partyIds.forEach(function (memberId) {
+      var equipment = getMember(memberId)?.equipment;
+      EQUIP_SLOTS.forEach(function (slot) {
+        if (resolveItemId(equipment?.[slot]) === id) n += 1;
+      });
     });
     return n;
   }
 
-  function equipItem(slot, itemId) {
+  function equipItem(slot, itemId, memberId) {
+    var member = getMember(memberId);
+    if (!member) return false;
     if (EQUIP_SLOTS.indexOf(slot) < 0) return false;
     itemId = resolveItemId(itemId);
     var api = itemsApi();
@@ -707,33 +754,34 @@
       if (!weaponish) return false;
     }
     ensurePackFields();
-    var equipment = Object.assign(emptyEquipment(), state.equipment || {});
+    var equipment = Object.assign(emptyEquipment(), member.equipment || {});
     var prev = equipment[slot];
     if (prev && resolveItemId(prev) === itemId) return true;
-    var alreadyHere = resolveItemId(prev) === itemId;
-    var free = getItemQty(itemId) - equippedCount(itemId) + (alreadyHere ? 1 : 0);
+    var free = getItemQty(itemId) - equippedCount(itemId);
     var wornElsewhere = false;
     EQUIP_SLOTS.forEach(function (other) {
       if (other !== slot && resolveItemId(equipment[other]) === itemId) wornElsewhere = true;
     });
-    if (!alreadyHere && free <= 0 && !wornElsewhere) return false;
+    if (free <= 0 && !wornElsewhere) return false;
     EQUIP_SLOTS.forEach(function (other) {
       if (other !== slot && resolveItemId(equipment[other]) === itemId) equipment[other] = null;
     });
     equipment[slot] = itemId;
-    set({ equipment: equipment });
+    updateMember(memberId, { equipment: equipment });
     emit("equip", { slot: slot, itemId: itemId, prev: prev || null });
     return true;
   }
 
-  function unequipItem(slot) {
+  function unequipItem(slot, memberId) {
+    var member = getMember(memberId);
+    if (!member) return false;
     if (EQUIP_SLOTS.indexOf(slot) < 0) return false;
     ensurePackFields();
-    var equipment = Object.assign(emptyEquipment(), state.equipment || {});
+    var equipment = Object.assign(emptyEquipment(), member.equipment || {});
     var prev = equipment[slot];
     if (!prev) return false;
     equipment[slot] = null;
-    set({ equipment: equipment });
+    updateMember(memberId, { equipment: equipment });
     emit("unequip", { slot: slot, itemId: prev });
     return true;
   }
@@ -787,6 +835,10 @@
       patch.battle = battle;
     }
     set(patch);
+    if (Number(effect.healOuter) > 0 || Number(effect.healInner) > 0 ||
+        Number(effect.healPart) > 0 || breath > 0 || effect.detox) {
+      window.GameAudio?.play("heal");
+    }
   }
 
   function getQi() {
@@ -826,12 +878,14 @@
     return { ok: true, message: "已使用「" + item.name + "」", effect: effect };
   }
 
-  function equipTechnique(slot, techName) {
+  function equipTechnique(slot, techName, memberId) {
+    var member = getMember(memberId);
+    if (!member) return false;
     if (TECH_SLOTS.indexOf(slot) < 0) return false;
     ensurePackFields();
-    var equippedTechniques = Object.assign(emptyTechniques(), state.equippedTechniques || {});
+    var equippedTechniques = Object.assign(emptyTechniques(), member.equippedTechniques);
     equippedTechniques[slot] = techName || null;
-    set({ equippedTechniques: equippedTechniques });
+    updateMember(memberId, { equippedTechniques: equippedTechniques });
     emit("technique", { slot: slot, techName: equippedTechniques[slot] });
     return true;
   }
@@ -859,19 +913,20 @@
     return api ? api.getItem(typeof entry === "object" ? entry.id : entry) : null;
   }
 
-  function getComputedStats(overrideEquipment, overrideTechniques) {
-    var base = normalizeAttrs(state.attrs, state.origin, state.originLabel);
+  function getComputedStats(overrideEquipment, overrideTechniques, memberId) {
+    var member = getMember(memberId) || state;
+    var base = normalizeAttrs(member.attrs, member.origin, member.originLabel);
     var realm = {};
     var gear = {};
     var art = {};
     var attrs = {};
     var weapons = { weaponShort: null, weaponMid: null, weaponLong: null };
-    var equipment = Object.assign({}, state.equipment, overrideEquipment);
-    var techniques = Object.assign({}, state.equippedTechniques, overrideTechniques);
-    var level = Math.max(0, realmIndex(state.realm) - 1);
+    var equipment = Object.assign({}, member.equipment, overrideEquipment);
+    var techniques = Object.assign({}, member.equippedTechniques, overrideTechniques);
+    var level = Math.max(0, realmIndex(member.realm) - 1);
     var points = {};
     ACUPOINTS.forEach(function (point) {
-      if (state.acupoints.includes(point.id)) points[point.stat] = (points[point.stat] || 0) + 1;
+      if (member.acupoints?.includes(point.id)) points[point.stat] = (points[point.stat] || 0) + 1;
     });
     var countedGear = new Set();
     var countedArt = new Set();
@@ -908,7 +963,7 @@
       addBonuses(art, manual ? manual.stats : entry.stats);
     });
 
-    listPracticeTechniques().forEach(function (art) {
+    (member === state ? listPracticeTechniques() : []).forEach(function (art) {
       var practice = getTechniquePractice(art.id || art.name);
       if (practice < 25) return;
       var tier = practice >= 100 ? 4 : practice >= 75 ? 3 : practice >= 50 ? 2 : 1;
@@ -1114,17 +1169,6 @@
     return state.activeQuest;
   }
 
-  function setPartySlot(idx, charId) {
-    idx = Number(idx);
-    if (!isFinite(idx) || idx < 0 || idx > 2) return state.partyIds;
-    var ids = Array.isArray(state.partyIds) ? state.partyIds.slice() : [];
-    while (ids.length < 3) ids.push(state.protagonistId);
-    ids[idx] = charId;
-    set({ partyIds: ids });
-    emit("party", ids);
-    return ids;
-  }
-
   function consumeShichen(n) {
     advanceTime(n == null ? 1 : n);
     return state.shichen;
@@ -1188,7 +1232,11 @@
     addMerit: addMerit,
     spendMerit: spendMerit,
     setActiveQuest: setActiveQuest,
-    setPartySlot: setPartySlot,
+    getMember: getMember,
+    shaolinInviteStatus: shaolinInviteStatus,
+    inviteShaolinCompanion: inviteShaolinCompanion,
+    getPlayerChar: getPlayerChar,
+    getCreationPortraits: getCreationPortraits,
     consumeShichen: consumeShichen,
     advanceTime: advanceTime,
     ATTR_META: ATTR_META,

@@ -3,7 +3,13 @@
 
   var CLOUD_BASE = "https://yishizhizun-save.try7loving.workers.dev";
   var KEY_UID = "ys_uid_v1";
-  var KEY_SAVE = "ys_save_v1";
+  var KEY_LEGACY = "ys_save_v1";
+  var KEY_SAVE = "ys_saves_v2";
+  var LABELS = {
+    slot_1: "存档一", slot_2: "存档二", slot_3: "存档三",
+    slot_4: "存档四", slot_5: "存档五", autosave: "自动存档"
+  };
+  var SLOT_IDS = Object.keys(LABELS);
   var KEY_CLOUD = "ys_cloud_enabled_v1";
   var UID_CHARSET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
   var UID_FORMAT = /^[A-Za-z0-9_-]{6,48}$/;
@@ -22,6 +28,7 @@
   var cloudTimer = 0;
   var lastSaveAt = 0;
   var syncing = false;
+  var uidRequest = null;
   var statusListeners = [];
 
   function clone(value) {
@@ -62,39 +69,94 @@
   }
 
   function currentState() {
-    if (!window.GameState || !window.GameState.get) return {};
-    return clone(window.GameState.get()) || {};
-  }
-
-  function charName(id) {
-    if (window.GameState && window.GameState.getChar) {
-      var ch = window.GameState.getChar(id);
-      if (ch && ch.name) return ch.name;
+    var state = window.GameState.get();
+    if (state.scene === "battle") {
+      var battle = window.GameBattle?.captureSave();
+      if (battle) return clone({ ...state, battle: { ...state.battle, resume: battle } });
     }
-    return "轮回者";
+    return clone(state);
   }
 
-  function buildSummary(state) {
-    state = state || currentState();
+  function validState(state) {
+    return !!state && typeof state === "object" && !Array.isArray(state);
+  }
+
+  function buildMetadata(slotId, state, at, label) {
+    var calendar = window.GameCalendar;
+    var day = Math.max(1, Math.trunc(Number(state.day)) || 1);
+    var remaining = state.shichen == null ? 12 - calendar.DEFAULT_START.shichen : Number(state.shichen);
+    var hour = Number.isFinite(remaining) ? Math.min(11, Math.max(0, 12 - Math.trunc(remaining))) : calendar.DEFAULT_START.shichen;
+    var date = state.calendar ? calendar.normalize(state.calendar) : calendar.fromTotalShichen((day - 1) * 12 + hour);
+    var poi = window.WORLD_DATA?.pois?.find(function (entry) { return entry.id === state.currentPoiId; });
+    var hero = window.GameState.getPlayerChar(state);
+    var time = new Date(at || Date.now());
     return {
-      name: state.name || charName(state.protagonistId),
-      realm: state.realm || "开窍",
-      merit: Number(state.merit) || 0,
-      origin: state.originLabel || state.origin || "",
-      weapon: state.weapon || "",
-      scene: state.scene || "map"
+      slotId: slotId, label: slotId === "autosave" ? LABELS.autosave : String(label || LABELS[slotId]),
+      portrait: window.GameState.getPortraitUrl(hero), name: hero.name, realm: state.realm || "开窍",
+      poiName: poi?.name || "江湖", calendar: date, dateText: calendar.format(date),
+      silver: Number(state.silver) || 0, merit: Number(state.merit) || 0,
+      savedAt: (Number.isFinite(time.getTime()) ? time : new Date()).toISOString()
     };
   }
 
+  function normalizeBundle(bundle) {
+    var slots = Object.fromEntries(SLOT_IDS.map(function (id) {
+      var entry = bundle.slots?.[id];
+      if (!validState(entry?.state)) return [id, null];
+      return [id, {
+        metadata: buildMetadata(id, entry.state, entry.metadata?.savedAt || bundle.ts, entry.metadata?.label),
+        state: entry.state
+      }];
+    }));
+    return { version: 2, uid: bundle.uid || "", rev: Number(bundle.rev) || 0,
+      ts: Number(bundle.ts) || Date.now(), legacyMigrated: bundle.legacyMigrated === true, activeSlot: SLOT_IDS.includes(bundle.activeSlot) && slots[bundle.activeSlot] ? bundle.activeSlot : null, slots: slots };
+  }
+
+  function convertRecord(record) {
+    if (!validState(record)) return null;
+    if (record.version === 2 && validState(record.slots)) return normalizeBundle(record);
+    if (record.state?.version === 2 && validState(record.state.slots)) {
+      return normalizeBundle({ ...record.state, uid: record.uid, rev: record.rev, ts: record.ts });
+    }
+    if (!validState(record.state)) return null;
+    return normalizeBundle({ ...record, activeSlot: "slot_1", slots: { slot_1: { state: record.state } } });
+  }
+
   function persistRecord(record) {
-    localRecord = record;
+    // A v2 write takes precedence over the legacy record, including after slot deletion.
+    record.legacyMigrated = true;
     writeJson(KEY_SAVE, record);
+    localRecord = record;
+    window.GameTitle?.refresh();
   }
 
   function readLocalRecord() {
-    var rec = readJson(KEY_SAVE);
-    if (!rec || typeof rec !== "object" || !rec.state || typeof rec.state !== "object") return null;
-    return rec;
+    var stored = convertRecord(readJson(KEY_SAVE));
+    if (stored && (stored.legacyMigrated || preferredSlot(stored))) return stored;
+    var migrated = convertRecord(readJson(KEY_LEGACY));
+    if (!migrated) return stored;
+    migrated.legacyMigrated = true;
+    try { persistRecord(migrated); } catch (err) {}
+    return migrated;
+  }
+
+  function getRecord() {
+    if (!localRecord) localRecord = readLocalRecord();
+    return localRecord;
+  }
+
+  function preferredSlot(record) {
+    if (!record) return null;
+    return record.slots[record.activeSlot] || SLOT_IDS.map(function (id) { return record.slots[id]; })
+      .filter(Boolean).sort(function (a, b) { return b.metadata.savedAt.localeCompare(a.metadata.savedAt); })[0] || null;
+  }
+
+  function listSlots() {
+    var record = getRecord();
+    return SLOT_IDS.map(function (id) {
+      var entry = record?.slots[id];
+      return { slotId: id, label: LABELS[id], occupied: !!entry, ...entry?.metadata };
+    });
   }
 
   function generateLocalUid() {
@@ -153,7 +215,9 @@
 
   function ensureCloudUid() {
     if (uid && isValidUid(uid)) return Promise.resolve(uid);
-    return request("/api/uid", { method: "POST" }).then(function (res) {
+    if (uidRequest) return uidRequest;
+    uidRequest = request("/api/uid", { method: "POST" }).then(function (res) {
+      if (uid) return uid;
       if (res.ok && res.data && isValidUid(res.data.uid)) {
         setUid(res.data.uid);
         return uid;
@@ -161,39 +225,24 @@
       setUid(generateLocalUid());
       return uid;
     }).catch(function () {
+      if (uid) return uid;
       setUid(generateLocalUid());
       setStatus("offline");
       return uid;
-    });
+    }).finally(function () { uidRequest = null; });
+    return uidRequest;
   }
 
-  function hasSave() {
-    return !!readLocalRecord();
+  function hasAnySave() {
+    return !!preferredSlot(getRecord());
   }
 
   function getSummary() {
-    var rec = localRecord || readLocalRecord();
-    if (!rec) return null;
-    var summary = rec.summary && typeof rec.summary === "object" ? rec.summary : buildSummary(rec.state);
-    var saved = rec.state || {};
-    var calendar = window.GameCalendar;
-    var legacyDay = Math.max(1, Math.trunc(Number(saved.day)) || 1);
-    var remaining = saved.shichen == null ? 12 - calendar.DEFAULT_START.shichen : Number(saved.shichen);
-    var legacyHour = Number.isFinite(remaining) ? Math.min(11, Math.max(0, 12 - Math.trunc(remaining))) : calendar.DEFAULT_START.shichen;
-    return {
-      calendar: saved.calendar ? calendar.normalize(saved.calendar) : calendar.fromTotalShichen((legacyDay - 1) * 12 + legacyHour),
-      currentPoiId: saved.currentPoiId || "poi_shaolin",
-      silver: saved.silver == null ? (summary.silver || 0) : saved.silver,
-      uid: rec.uid || uid,
-      rev: Number(rec.rev) || 0,
-      ts: Number(rec.ts) || 0,
-      name: saved.name || summary.name || charName(saved.protagonistId),
-      realm: summary.realm || (rec.state && rec.state.realm) || "开窍",
-      merit: summary.merit != null ? summary.merit : (rec.state && rec.state.merit) || 0,
-      origin: summary.origin || "",
-      weapon: summary.weapon || "",
-      scene: summary.scene || (rec.state && rec.state.scene) || "map"
-    };
+    var record = getRecord();
+    var entry = preferredSlot(record);
+    if (!entry) return null;
+    return { ...entry.metadata, currentPoiId: entry.state.currentPoiId || "poi_shaolin",
+      scene: entry.state.scene || "map", uid: record.uid || uid, rev: record.rev, ts: record.ts };
   }
 
   function getCloudStatus() {
@@ -211,16 +260,38 @@
     return true;
   }
 
+  function cancelAutoTimer() {
+    if (saveTimer) window.clearTimeout(saveTimer);
+    saveTimer = 0;
+  }
+
+  function restoreEntry(entry) {
+    if (!entry) return false;
+    cancelAutoTimer();
+    window.GameBattle?.onLeave();
+    return applyState(entry.state);
+  }
+
   function loadLocal() {
-    var rec = readLocalRecord();
-    if (!rec) return false;
-    localRecord = rec;
-    if (rec.uid && isValidUid(rec.uid) && !uid) setUid(rec.uid);
-    return applyState(rec.state);
+    return restoreEntry(preferredSlot(getRecord()));
+  }
+
+  function loadFromSlot(slotId) {
+    if (!SLOT_IDS.includes(slotId)) return false;
+    var record = getRecord();
+    var entry = record?.slots[slotId];
+    if (!entry) return false;
+    if (record.activeSlot !== slotId && !commitSlots(record.slots, slotId)) return false;
+    if (!restoreEntry(entry)) return false;
+    document.getElementById("saveLoadDialog")?.close();
+    window.GameHUD?.closeEventModal();
+    window.GameHUD?.togglePartyDrawer(false);
+    window.GameTitle.enterGame(entry.state.scene, true);
+    return true;
   }
 
   function scheduleCloudSync() {
-    if (!cloudOn()) return;
+    if (!cloudOn() || pendingRemote) return;
     if (cloudTimer) window.clearTimeout(cloudTimer);
     cloudTimer = window.setTimeout(function () {
       cloudTimer = 0;
@@ -228,31 +299,51 @@
     }, CLOUD_DEBOUNCE_MS);
   }
 
-  function saveLocal(skipCloud) {
-    var state = currentState();
-    var prev = localRecord || readLocalRecord();
-    var rec = {
-      uid: uid || (prev && prev.uid) || "",
-      rev: (prev && Number(prev.rev) ? Number(prev.rev) : 0) + 1,
-      ts: Date.now(),
-      summary: buildSummary(state),
-      state: state
-    };
-    persistRecord(rec);
-    lastSaveAt = rec.ts;
+  function commitSlots(slots, activeSlot, skipCloud) {
+    var prev = getRecord();
+    var record = { version: 2, uid: uid || prev?.uid || "", rev: (prev?.rev || 0) + 1,
+      ts: Date.now(), activeSlot: activeSlot, slots: slots };
+    try {
+      persistRecord(record);
+    } catch (err) {
+      return false;
+    }
     if (!skipCloud) scheduleCloudSync();
-    return rec;
+    return record;
+  }
+
+  function writeSlot(slotId, label, skipCloud, select) {
+    var record = getRecord();
+    var state = currentState();
+    var at = Date.now();
+    var slots = record?.slots || normalizeBundle({}).slots;
+    var saved = commitSlots({ ...slots, [slotId]: { metadata: buildMetadata(slotId, state, at, label), state: state } },
+      select ? slotId : record?.activeSlot || slotId, skipCloud);
+    if (saved && slotId === "autosave") lastSaveAt = at;
+    return saved;
+  }
+
+  function saveToSlot(slotId, label) {
+    if (!SLOT_IDS.includes(slotId) || slotId === "autosave") return false;
+    return !!writeSlot(slotId, label, false, true);
+  }
+
+  function saveAuto(skipCloud) {
+    cancelAutoTimer();
+    return writeSlot("autosave", null, skipCloud, false);
+  }
+
+  function deleteSlot(slotId) {
+    if (!SLOT_IDS.includes(slotId) || slotId === "autosave") return false;
+    var record = getRecord();
+    if (!record?.slots[slotId]) return false;
+    return !!commitSlots({ ...record.slots, [slotId]: null }, record.activeSlot === slotId ? null : record.activeSlot);
   }
 
   function writeRemoteToLocal(save) {
-    if (!save || typeof save !== "object" || !save.state) return false;
-    persistRecord({
-      uid: save.uid || uid,
-      rev: Number(save.rev) || 1,
-      ts: Number(save.ts) || Date.now(),
-      summary: save.summary && typeof save.summary === "object" ? save.summary : buildSummary(save.state),
-      state: clone(save.state)
-    });
+    var record = convertRecord(save);
+    if (!record) return false;
+    persistRecord(record);
     return true;
   }
 
@@ -260,9 +351,10 @@
     pendingRemote = remote || pendingRemote;
     setStatus("conflict");
     var body = "<p>云端存档与本地进度不一致。请选择保留哪一份。</p>";
-    if (pendingRemote && pendingRemote.summary) {
-      var s = pendingRemote.summary;
-      body += "<p>云端：" + (s.name || "轮回者") + " · " + (s.realm || "") + " · 善功 " + (s.merit != null ? s.merit : "—") + "</p>";
+    var summary = preferredSlot(convertRecord(pendingRemote))?.metadata;
+    if (summary) {
+      var escape = window.GameHUD.escapeHtml;
+      body += "<p>云端：" + escape(summary.name) + " · " + escape(summary.realm) + " · 善功 " + summary.merit + "</p>";
     }
     if (window.GameHUD && window.GameHUD.openEventModal) {
       window.GameHUD.openEventModal({
@@ -278,9 +370,11 @@
           {
             label: "采用云端存档",
             onClick: function () {
-              if (pendingRemote) {
-                writeRemoteToLocal(pendingRemote);
-                applyState(pendingRemote.state);
+              if (pendingRemote && writeRemoteToLocal(pendingRemote)) {
+                if (armed) {
+                  var entry = preferredSlot(getRecord());
+                  if (entry) loadFromSlot(entry.metadata.slotId);
+                }
                 pendingRemote = null;
                 setStatus("synced");
                 toast("已采用云端存档");
@@ -294,34 +388,36 @@
 
   function syncNow(force) {
     if (!cloudOn() && !force) return Promise.resolve({ ok: false, skipped: true });
-    if (syncing && !force) return Promise.resolve({ ok: false, busy: true });
-    var rec = localRecord || readLocalRecord();
+    if (syncing) return Promise.resolve({ ok: false, busy: true });
+    var rec = getRecord();
     if (!rec) return Promise.resolve({ ok: false, error: "no_save" });
     syncing = true;
     setStatus("syncing");
     return ensureCloudUid().then(function (currentUid) {
       if (localRecord !== rec) return { superseded: true };
-      rec.uid = currentUid;
-      persistRecord(rec);
+
       return request("/api/save/" + encodeURIComponent(currentUid), {
         method: "PUT",
         body: {
           uid: currentUid,
           rev: rec.rev,
           ts: rec.ts,
-          summary: rec.summary,
-          state: rec.state,
+          summary: preferredSlot(rec)?.metadata || {},
+          state: { version: 2, slots: rec.slots, activeSlot: rec.activeSlot },
           force: !!force
         }
-      });
+      }).then(function (res) { return { ...res, requestedUid: currentUid }; });
     }).then(function (res) {
       syncing = false;
-      if (res.superseded || localRecord !== rec) {
-        if (!res.superseded && res.ok && res.data?.rev && localRecord?.uid === rec.uid) {
+      if (res.superseded || localRecord !== rec || uid !== res.requestedUid) {
+        if (!res.superseded && res.ok && res.data?.rev && localRecord?.uid === res.requestedUid && uid === res.requestedUid) {
           localRecord.rev = Math.max(Number(localRecord.rev) || 0, Number(res.data.rev) || 0);
           persistRecord(localRecord);
         }
-        if (cloudStatus === "syncing" && uid === rec.uid) setStatus("idle");
+        if (res.superseded || uid === res.requestedUid) {
+          if (cloudStatus === "syncing") setStatus("idle");
+          if (localRecord !== rec) scheduleCloudSync();
+        }
         return { ok: false, superseded: true };
       }
       if (res.status === 409 || (res.data && res.data.conflict)) {
@@ -335,7 +431,7 @@
       if (res.data && res.data.rev) {
         rec.rev = Number(res.data.rev) || rec.rev;
         rec.ts = Number(res.data.ts) || rec.ts;
-        rec.uid = res.data.uid || rec.uid;
+        rec.uid = res.data.uid || res.requestedUid;
         persistRecord(rec);
       }
       pendingRemote = null;
@@ -358,7 +454,11 @@
         return null;
       }
       var save = res.data.save;
-      writeRemoteToLocal(save);
+      if (!writeRemoteToLocal(save)) {
+        setStatus("offline");
+        return null;
+      }
+      pendingRemote = null;
       setStatus("synced");
       return save;
     }).catch(function () {
@@ -374,24 +474,14 @@
       window.clearTimeout(cloudTimer);
       cloudTimer = 0;
     }
-    setUid(newUid);
     return pullCloud(newUid).then(function (save) {
+      if (save) setUid(newUid);
       return { ok: true, uid: uid, save: save };
     });
   }
 
   function exportJson() {
-    var rec = localRecord || readLocalRecord();
-    if (!rec) {
-      rec = {
-        uid: uid,
-        rev: 0,
-        ts: Date.now(),
-        summary: buildSummary(currentState()),
-        state: currentState()
-      };
-    }
-    return JSON.stringify(rec, null, 2);
+    return JSON.stringify(getRecord() || normalizeBundle({ uid: uid }), null, 2);
   }
 
   function importJson(jsonStr) {
@@ -401,21 +491,97 @@
     } catch (err) {
       return { ok: false, error: "invalid_json" };
     }
-    if (!parsed || typeof parsed !== "object") return { ok: false, error: "invalid_json" };
-    var state = parsed.state && typeof parsed.state === "object" ? parsed.state : parsed;
-    if (!state || typeof state !== "object" || Array.isArray(state)) return { ok: false, error: "invalid_state" };
-    if (parsed.uid && isValidUid(parsed.uid)) setUid(parsed.uid);
-    persistRecord({
-      uid: uid,
-      rev: Number(parsed.rev) || 1,
-      ts: Number(parsed.ts) || Date.now(),
-      summary: parsed.summary && typeof parsed.summary === "object" ? parsed.summary : buildSummary(state),
-      state: clone(state)
-    });
+    var record = convertRecord(parsed);
+    if (!record && validState(parsed) && parsed.protagonistId) record = convertRecord({ state: parsed });
+    if (!record) return { ok: false, error: "invalid_state" };
+    try { persistRecord(record); } catch (err) { return { ok: false, error: "local_storage" }; }
+    if (isValidUid(record.uid)) setUid(record.uid);
     return { ok: true, summary: getSummary() };
   }
 
+  function openSaveLoadModal(mode = "both") {
+    var dialog = document.getElementById("saveLoadDialog");
+    var esc = window.GameHUD.escapeHtml;
+    var icon = window.GameIcons.svg;
+    var confirmation = null;
+    var feedback = "";
+    var heading = mode === "load" ? "读取存档" : mode === "save" ? "保存进度" : "存/读档";
+    var dateFormat = new Intl.DateTimeFormat("zh-CN", { dateStyle: "medium", timeStyle: "short" });
+    function action(id, verb, label, cls = "btn-ink") {
+      return `<button type="button" class="${cls}" data-slot="${id}" data-save-action="${verb}">${label}</button>`;
+    }
+
+    function render() {
+      var scroll = dialog.querySelector(".save-slot-list");
+      var top = scroll?.scrollTop || 0;
+      dialog.innerHTML = `<header class="title-scroll-head">
+        <h2 id="saveLoadHeading">${heading}</h2><button type="button" class="btn-ink" data-save-action="close" autofocus>收卷</button>
+        </header><div class="title-scroll-body save-slot-list">${listSlots().map(function (slot) {
+          var id = slot.slotId;
+          var manual = id !== "autosave";
+          var allowed = manual && mode !== "load";
+          var pending = confirmation?.id === id ? confirmation.verb : "";
+          var info = slot.occupied ? `<img class="save-slot-portrait" src="${esc(slot.portrait)}" alt="">
+            <div><strong>${esc(slot.name)} · ${esc(slot.realm)}</strong>
+              <div>${esc(slot.poiName)} · ${esc(slot.dateText)}</div>
+              <div>${icon("silver")} 银两 ${slot.silver} · ${icon("merit")} 善功 ${slot.merit}</div>
+              <time datetime="${slot.savedAt}">${esc(dateFormat.format(new Date(slot.savedAt)))}</time>
+            </div>` : '<span class="party-card-sub">暂无记录</span>';
+          var buttons = pending ? `<span role="status">${pending === "save" ? "覆盖此存档？" : "删除此存档？"}</span>
+            ${action(id, "confirm", "确认", "btn-crimson")}${action(id, "cancel", "取消")}` :
+            (allowed ? action(id, "save", "保存", "btn-gold") : "") +
+            (slot.occupied && mode !== "save" ? action(id, "load", "读取", mode === "load" ? "btn-gold" : "btn-ink") : "") +
+            (slot.occupied && allowed ? action(id, "delete", "删除") : "");
+          return `<article class="save-slot"><h3>${esc(slot.label)}</h3>
+            <div class="save-slot-info">${info}</div>
+            ${buttons ? `<div class="save-slot-actions">${buttons}</div>` : ""}</article>`;
+        }).join("")}</div><p class="save-slot-feedback" role="status">${esc(feedback)}</p>`;
+      dialog.querySelector(".save-slot-list").scrollTop = top;
+    }
+
+    render();
+    dialog.onclick = function (event) {
+      var button = event.target.closest("[data-save-action]");
+      if (event.target === dialog || button?.dataset.saveAction === "close") return dialog.close();
+      if (!button) return;
+      var id = button.dataset.slot;
+      var verb = button.dataset.saveAction;
+      var occupied = !!getRecord()?.slots[id];
+      var next = verb;
+      feedback = "";
+      if (verb === "delete" || (verb === "save" && occupied)) {
+        confirmation = { id: id, verb: verb };
+        next = "confirm";
+      } else if (verb === "load") {
+        if (loadFromSlot(id)) return;
+        feedback = "无法读取存档";
+      } else {
+        if (verb === "confirm") {
+          verb = confirmation?.verb;
+          confirmation = null;
+        }
+        if (verb === "save") feedback = saveToSlot(id) ? "已保存进度" : "无法保存，请检查浏览器存储空间";
+        if (verb === "delete") {
+          feedback = deleteSlot(id) ? "已删除存档" : "无法删除存档";
+          next = "save";
+        }
+        if (verb === "cancel") {
+          next = confirmation?.verb;
+          confirmation = null;
+        }
+        if (next === "confirm") next = verb;
+      }
+      render();
+      Array.from(dialog.querySelectorAll("button")).find(function (control) {
+        return control.dataset.slot === id && control.dataset.saveAction === next;
+      })?.focus({ preventScroll: true });
+    };
+    if (!dialog.open) dialog.showModal();
+  }
+
   function resetSave(profile) {
+    cancelAutoTimer();
+    window.GameBattle?.onLeave();
     restoring = true;
     try {
       window.GameState.initNewGame(profile);
@@ -423,15 +589,12 @@
       restoring = false;
     }
     armed = true;
-    return saveLocal(false);
+    return writeSlot("autosave", null, false, true);
   }
 
   function armAutoSave(flag) {
     armed = !!flag;
-    if (!armed && saveTimer) {
-      window.clearTimeout(saveTimer);
-      saveTimer = 0;
-    }
+    if (!armed) cancelAutoTimer();
     return armed;
   }
 
@@ -447,7 +610,7 @@
     saveTimer = window.setTimeout(function () {
       saveTimer = 0;
       if (!armed || restoring) return;
-      saveLocal(false);
+      saveAuto(false);
     }, wait);
   }
 
@@ -476,11 +639,15 @@
       cloudEnabled = true;
     }
     localRecord = readLocalRecord();
+    if (!uid && isValidUid(localRecord?.uid)) setUid(localRecord.uid);
     if (window.GameState && window.GameState.subscribe) {
       window.GameState.subscribe(function () {
         scheduleAutoSave();
       });
     }
+    window.addEventListener("pagehide", function () {
+      if (armed && saveTimer) saveAuto(true);
+    });
     ensureCloudUid();
   }
 
@@ -490,11 +657,18 @@
     getUid: getUid,
     setUid: setUid,
     ensureCloudUid: ensureCloudUid,
-    hasSave: hasSave,
+    hasSave: hasAnySave,
+    hasAnySave: hasAnySave,
+    listSlots: listSlots,
+    saveToSlot: saveToSlot,
+    loadFromSlot: loadFromSlot,
+    deleteSlot: deleteSlot,
+    saveAuto: saveAuto,
+    openSaveLoadModal: openSaveLoadModal,
     getSummary: getSummary,
     getCloudStatus: getCloudStatus,
     loadLocal: loadLocal,
-    saveLocal: saveLocal,
+    saveLocal: saveAuto,
     syncNow: syncNow,
     pullCloud: pullCloud,
     switchUid: switchUid,

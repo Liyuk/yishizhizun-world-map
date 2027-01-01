@@ -108,7 +108,7 @@
 
   function partyCards(s) {
     const ids = Array.isArray(s.partyIds) ? s.partyIds : [];
-    const hero = charOf(s.protagonistId);
+    const hero = window.GameState.getPlayerChar();
     const heroHtml = hero ? `
       <article class="party-card is-leader">
         <img src="${esc(portraitOf(hero))}" alt="${esc(hero.name)}" />

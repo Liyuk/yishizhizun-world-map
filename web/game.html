@@ -4,13 +4,13 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>一世之尊 · 大晋江湖志</title>
-  <meta name="description" content="《一世之尊》六道轮回任务制 Roguelite + 真实界大地图成长 · 混合架构（DOM + Leaflet + PixiJS + GSAP + Howler）游戏化界面。" />
+  <meta name="description" content="踏足大晋江湖，游历真实界，结伴闯荡六道轮回。" />
   <meta name="theme-color" content="#0f1215" />
   <link rel="stylesheet" href="vendor/leaflet.css" />
-  <link rel="stylesheet" href="game/tokens.css?v=3" />
-  <link rel="stylesheet" href="game/shell.css?v=10" />
-  <link rel="stylesheet" href="game/battle.css?v=5" />
-  <link rel="stylesheet" href="game/title.css?v=4" />
+  <link rel="stylesheet" href="game/tokens.css?v=4" />
+  <link rel="stylesheet" href="game/shell.css?v=12" />
+  <link rel="stylesheet" href="game/battle.css?v=6" />
+  <link rel="stylesheet" href="game/title.css?v=6" />
 </head>
 <body>
   <div id="gameRoot" class="game-root">
@@ -25,21 +25,31 @@
 
     <!-- Full-viewport Scene Host -->
     <main id="sceneHost" class="scene-host">
-      <section id="scene-hub" class="game-scene" data-scene="hub" aria-label="六道轮回广场"></section>
       <section id="scene-map" class="game-scene is-active" data-scene="map" aria-label="真实界大地图探索"></section>
       <section id="scene-battle" class="game-scene" data-scene="battle" aria-label="演武战斗舞台"></section>
-      <section id="scene-codex" class="game-scene" data-scene="codex" aria-label="轮回者命格与功法"></section>
     </main>
 
-    <!-- Persistent Bottom Navigation -->
-    <nav id="gameBottomNav" class="game-bottom-nav" aria-label="主场景导航"></nav>
+    <dialog id="gameScroll" class="game-scroll" aria-labelledby="gameScrollTitle">
+      <div class="game-scroll-paper">
+        <header class="game-scroll-head">
+          <h2 id="gameScrollTitle"></h2>
+          <button type="button" class="btn-ink" data-close-scroll autofocus>收卷返回</button>
+        </header>
+        <div class="game-scroll-scenes">
+          <section id="scene-hub" class="game-scene" aria-label="六道轮回广场"></section>
+          <section id="scene-codex" class="game-scene" aria-label="轮回者命格与功法"></section>
+        </div>
+      </div>
+    </dialog>
 
     <!-- Quick Party Drawer -->
-    <aside id="partyDrawer" class="party-drawer" aria-hidden="true"></aside>
+    <aside id="partyDrawer" class="party-drawer" aria-hidden="true" inert></aside>
     <div id="drawerBackdrop" class="drawer-backdrop"></div>
 
     <!-- Centered Song-Scroll Event Modal -->
-    <div id="eventModal" class="event-modal" aria-hidden="true"></div>
+    <div id="eventModal" class="event-modal" aria-hidden="true" inert></div>
+
+    <dialog id="saveLoadDialog" class="title-scroll save-scroll" aria-labelledby="saveLoadHeading"></dialog>
 
     <!-- Toast Notification Stack -->
     <div id="gameToastHost" class="toast-host" aria-live="polite"></div>
@@ -67,23 +77,23 @@
   <!-- Hybrid Game Shell Modules -->
   <script src="game/icons.js?v=3"></script>
   <script src="game/calendar.js?v=1"></script>
-  <script src="game/audio.js?v=2"></script>
-  <script src="game/fx.js?v=3"></script>
+  <script src="game/audio.js?v=3"></script>
+  <script src="game/fx.js?v=4"></script>
   <script src="game/items.js?v=3"></script>
-  <script src="game/state.js?v=7"></script>
-  <script src="game/save.js?v=4"></script>
+  <script src="game/state.js?v=9"></script>
+  <script src="game/save.js?v=6"></script>
   <script src="game/event_engine.js?v=1"></script>
   <script src="game/missions.js?v=1"></script>
-  <script src="game/services.js?v=2"></script>
-  <script src="game/hud.js?v=6"></script>
-  <script src="game/hub.js?v=6"></script>
-  <script src="game/map.js?v=5"></script>
-  <script src="game/combat_engine.js?v=6"></script>
-  <script src="game/events.js?v=4"></script>
-  <script src="game/battle.js?v=7"></script>
-  <script src="game/codex.js?v=5"></script>
+  <script src="game/services.js?v=4"></script>
+  <script src="game/hud.js?v=8"></script>
+  <script src="game/hub.js?v=8"></script>
+  <script src="game/map.js?v=7"></script>
+  <script src="game/combat_engine.js?v=8"></script>
+  <script src="game/events.js?v=6"></script>
+  <script src="game/battle.js?v=9"></script>
+  <script src="game/codex.js?v=7"></script>
   <script src="game/title-ambience.js?v=3"></script>
-  <script src="game/title.js?v=4"></script>
-  <script src="game/main.js?v=6"></script>
+  <script src="game/title.js?v=6"></script>
+  <script src="game/main.js?v=8"></script>
 </body>
 </html>

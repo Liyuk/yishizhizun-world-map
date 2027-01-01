@@ -203,7 +203,7 @@
     bandit: [
       { label: "拔刀迎战", tag: "战斗", effects: [effect("startBattle", ({ poi }) => ({
         mode: "campaign", encounter: true, poiId: poi?.id, foeName: "截道山匪",
-        rightId: pickFoeId(poi?.key_figures || [], true),
+        rightId: pickFoeId(window.GameMap.resolveCanonResidents(poi), true),
         missionContext: { type: "road", kind: "bandit", poiId: poi?.id }
       }))] },
       { label: "破财消灾", tag: "银两", cost: ({ encounter }) => ({
@@ -230,7 +230,7 @@
     ],
     hero: [
       { label: "抱拳切磋", tag: "演武", effects: [effect("startBattle", ({ poi }) => ({
-        mode: "free", poiId: poi?.id, rightId: pickFoeId(poi?.key_figures || [], false)
+        mode: "free", poiId: poi?.id, rightId: pickFoeId(window.GameMap.resolveCanonResidents(poi), false)
       }))] },
       { label: "问路讨教", tag: "情报", effects: [effect("merit", 12), say("豪侠指点前路，善功 +12")] }
     ]
@@ -449,7 +449,7 @@
     choices: [
       { label: "迎战强敌", tag: "战斗", effects: [effect("startBattle", ({ poi, bldg, quest, bossName }) => ({
         mode: "campaign", encounter: true, boss: true, poiId: poi.id, foeName: bossName,
-        rightId: pickFoeId((bldg?.key_figures || []).concat(poi.key_figures || []), true),
+        rightId: pickFoeId(window.GameMap.resolveCanonResidents(poi), true),
         missionContext: { type: "quest_boss", questId: quest.id, poiId: poi.id, buildingId: bldg?.id, bossName }
       }))] },
       { label: "再作准备", tag: "离开" }
@@ -468,7 +468,7 @@
         effect("heal", { healOuter: 18, healInner: 18 }), effect("advanceShichen", 2), say("稍作休整，气血回升")
       ] },
       { label: "切磋演武", tag: "战斗", effects: [effect("startBattle", ({ poi, bldg }) => ({
-        mode: "free", poiId: poi?.id, rightId: pickFoeId(bldg?.key_figures?.length ? bldg.key_figures : poi?.key_figures || [], false)
+        mode: "free", poiId: poi?.id, rightId: pickFoeId(window.GameMap.resolveCanonResidents(poi), false)
       }))] }
     ]
   });
@@ -484,6 +484,8 @@
   }
 
   function openServiceModal(serviceType, poi, bldg) {
+    if (poi?.id !== state().currentPoiId) return;
+    if (bldg) bldg = { ...bldg, desc: window.GameMap.cleanDescription(bldg.desc) };
     var type = serviceType || classifyService(poi, bldg);
     if (type === "inn") return innModal(poi, bldg);
     if (type === "pharmacy") return pharmacyModal(poi, bldg);

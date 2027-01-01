@@ -392,3 +392,117 @@
   accent-color: #d3b477;
   cursor: pointer;
 }
+
+.portrait-picker {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.portrait-picker img {
+  width: 84px;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: top;
+  border: 1px solid var(--gold);
+  border-radius: var(--radius-sm);
+}
+.portrait-gallery summary {
+  width: fit-content;
+  padding: 4px 0;
+  color: var(--gold-bright);
+  cursor: pointer;
+}
+.portrait-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(58px, 1fr));
+  gap: 6px;
+  max-height: 208px;
+  overflow-y: auto;
+  padding: 4px;
+}
+.portrait-grid button {
+  padding: 2px;
+  border: 1px solid var(--gold-dim);
+  border-radius: var(--radius-sm);
+  background: #16140f;
+}
+.portrait-grid button[aria-pressed="true"] {
+  border-color: var(--gold-bright);
+  outline: 1px solid var(--gold-bright);
+}
+.portrait-grid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: top;
+}
+
+.save-scroll {
+  padding: 0;
+  margin: auto;
+  max-height: 86dvh;
+  color: var(--paper);
+  overflow: hidden;
+}
+.save-scroll[open] {
+  display: flex;
+  flex-direction: column;
+}
+.save-scroll::backdrop {
+  background: rgba(6, 5, 4, .76);
+}
+.save-slot-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  overflow-y: auto;
+}
+.save-slot {
+  padding: 10px;
+  border: 1px solid var(--gold-dim);
+  border-radius: var(--radius-sm);
+  background: rgba(212, 175, 103, .05);
+}
+.save-slot h3 {
+  margin: 0 0 8px;
+  color: var(--gold-bright);
+  font-size: 15px;
+}
+.save-slot-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.save-slot-info time { color: var(--paper-soft); }
+.save-slot-info svg {
+  width: 14px;
+  height: 14px;
+  vertical-align: middle;
+}
+.save-slot-portrait {
+  width: 48px;
+  height: 56px;
+  object-fit: cover;
+  object-position: top;
+  border: 1px solid var(--gold-dim);
+}
+.save-slot-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 9px;
+}
+.save-slot-feedback {
+  margin: 0;
+  padding: 0 16px 12px;
+  color: var(--gold-bright);
+}
+.save-slot-feedback:empty { display: none; }
+
+@media (max-width: 520px) {
+  .save-slot-list { grid-template-columns: 1fr; }
+}

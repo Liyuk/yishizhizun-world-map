@@ -2,13 +2,44 @@
   "use strict";
 
   const definitions = {
-    inn: ["客栈", "rest"], pharmacy: ["药铺", "pill"], weapons: ["兵器铺", "blade"],
-    goods: ["杂货铺", "bag"], trade: ["商行", "silver"], post: ["驿站", "compass"],
-    bounty: ["悬赏榜", "scroll"], rest: ["静室", "rest"], sectPharmacy: ["门内药房", "pill"],
-    library: ["藏经阁", "codex"], steward: ["门派执事", "scroll"], spar: ["演武场", "battle"],
+    inn: ["客栈", "inn"], pharmacy: ["药铺", "pill"], weapons: ["兵器铺", "blade"],
+    goods: ["杂货铺", "shop"], trade: ["商行", "silver"], post: ["驿站", "compass"],
+    bounty: ["悬赏榜", "scroll"], rest: ["静室", "meditate"], sectPharmacy: ["门内药房", "pill"],
+    library: ["藏经阁", "book"], steward: ["门派执事", "scroll"], spar: ["演武场", "battle"],
     ferry: ["船票", "map"], water: ["水路补给", "rations"], rations: ["干粮补给", "rations"],
     horse: ["驿马", "compass"], merchant: ["行脚商人", "silver"]
   };
+  const attendants = {
+    inn: ["客栈掌柜", "客官一路风尘，先饮盏热茶，歇歇脚。"],
+    pharmacy: ["坐堂郎中", "先让老夫瞧瞧伤处，再说用药。"],
+    weapons: ["兵器铺铁匠", "兵刃趁手方能御敌，客官且试试分量。"],
+    goods: ["杂货铺掌柜", "行囊里缺什么，客官只管开口。"],
+    trade: ["商行掌柜", "四方货物都经这柜台，且看看有无合意的。"],
+    post: ["驿丞", "此去官道迢迢，先在驿中养足精神。"],
+    bounty: ["守榜差役", "新敕令已经挂出，阁下且看。"],
+    rest: ["守静弟子", "此处无外人搅扰，请入内调息。"],
+    sectPharmacy: ["管药弟子", "同门有伤，便来这里取药。"],
+    library: ["守阁长老", "心定则卷中自有所得，请挑一部典籍细读。"],
+    steward: ["门派执事", "门中典籍与兵刃，可凭贡献换取。"],
+    spar: ["演武教习", "请到场中来，咱们点到为止。"],
+    ferry: ["渡口船家", "风顺水稳，客官这便登船么？"],
+    water: ["码头伙计", "水上难寻补给，干粮清水都备些罢。"],
+    rations: ["关口粮商", "出关便是长路，且称些干粮带上。"],
+    horse: ["驿站马倌", "马都喂饱了，上路前请挑一匹。"],
+    merchant: ["行脚货郎", "荒径相逢也是缘分，来瞧瞧我担上的货。"]
+  };
+  const shaolinAttendants = {
+    rest: ["知客僧 · 真永", "禅房已扫净，且放下行囊，静坐片刻。", "真永"],
+    sectPharmacy: ["药王院僧人", "施主莫急，待贫僧为你敷药。"],
+    library: ["藏经阁首座 · 玄悲", "卷中法门须细读，莫急于求成。", "玄悲"],
+    spar: ["罗汉堂执事 · 真慧", "来来来，咱们拆几招，分出高下便收手。", "真慧"],
+    steward: ["少林方丈 · 空闻", "阿弥陀佛，门中诸务，且慢慢说来。", "空闻"]
+  };
+  const serviceHints = {
+    rest: "点击调息", library: "点击研习", spar: "点击切磋",
+    sectPharmacy: "点击疗伤", pharmacy: "点击疗伤", steward: "门派执事"
+  };
+
   const tiers = {
     city: ["inn", "pharmacy", "weapons", "goods", "trade", "post", "bounty"],
     sect: ["rest", "sectPharmacy", "library", "steward", "spar"],
@@ -39,7 +70,7 @@
     return (tiers[tierOf(poi)] || []).map(id => {
       const [label, icon] = definitions[id];
       const shaolinLabel = poi.id === "poi_shaolin" && { rest: "禅房", spar: "罗汉堂" }[id];
-      return { id, label: shaolinLabel || label, icon };
+      return { id, label: shaolinLabel || label, icon, hint: serviceHints[id] || shaolinLabel || label };
     });
   }
 
@@ -78,23 +109,23 @@
     const here = gs().get().currentPoiId === poiId;
     hud().openEventModal({
       variant: "services", title: poi.name,
-      body: here ? "" : "<p>抵达后可使用当地服务。</p>",
+      body: here ? "" : "<p class='service-lock-hint'>抵达后方可使用</p>",
       choices: services.map(service => ({
-        ...service, disabled: !here && service.id === "bounty", onClick: () => openService(poi, service.id)
-      }))
+        ...service, disabled: !here, onClick: () => openService(poi, service.id)
+      })).concat(here ? [] : [{
+        label: "启程前往", icon: "compass",
+        onClick: () => window.GameRouter.go("map", { poiId, openDrawer: true, travel: true })
+      }])
     });
     return true;
   }
 
   function openService(poi, id) {
     const service = getServicesForPoi(poi).find(entry => entry.id === id);
-    if (!service) return false;
-    const here = gs().get().currentPoiId === poi.id;
-    if (id === "bounty") {
-      if (!here) return false;
-      window.GameRouter.go("hub");
-      return true;
-    }
+    if (!service || gs().get().currentPoiId !== poi.id) return false;
+    const [title, greeting, name] = (poi.id === "poi_shaolin" && shaolinAttendants[id]) || attendants[id];
+    const npc = { title, greeting, icon: service.icon,
+      portrait: name && window.WIKI_DATA?.characters?.find(character => character.name === name)?.portrait };
     const engine = window.GameEventEngine;
     const s = gs().get();
     const esc = hud().escapeHtml;
@@ -112,6 +143,11 @@
     let body = stock.length ? '<ul class="service-stock">' + stock.map(({ item }) =>
       `<li><strong>${esc(item.name)}</strong>${window.GameItems.originalBadge(item)}
         <small>${esc(item.desc || item.tier)}</small></li>`).join("") + "</ul>" : "";
+
+    if (id === "steward" && poi.id === "poi_shaolin") {
+      const status = gs().shaolinInviteStatus();
+      body = "<p>" + esc(status || "真慧愿与同门结伴游历。") + "</p>" + body;
+    }
 
     if (id === "library") {
       const practice = gs().listPracticeTechniques();
@@ -156,12 +192,12 @@
     }
 
     hud().openEventModal({
-      variant: "services", badge: service.label, title: poi.name, body,
+      variant: "services", badge: service.label, title: poi.name, body, npc,
       choices: choices.map(choice => {
         const check = engine.checkChoice(choice, { poi });
         return {
-          ...choice, disabled: !here || !!choice.owned || !check.ok,
-          tag: !here ? "抵达后可用" : check.ok ? choice.tag : check.message,
+          ...choice, disabled: !!choice.owned || !check.ok,
+          tag: check.ok ? choice.tag : check.message,
           onClick() {
             if (gs().get().currentPoiId !== poi.id) return;
             const result = engine.runChoice(choice, { poi, reason: service.label });
@@ -170,7 +206,15 @@
             if (!result.samsaraTrigger && id !== "spar") openService(poi, id);
           }
         };
-      }).concat({ label: "返回据点服务", icon: "back", onClick: () => openPoiServices(poi.id) })
+      }).concat(id === "steward" && poi.id === "poi_shaolin" ? [{
+        label: "邀请真慧同行", icon: "party", disabled: Boolean(gs().shaolinInviteStatus()),
+        onClick() {
+          if (gs().inviteShaolinCompanion()) hud().toast("真慧加入队伍");
+          openService(poi, id);
+        }
+      }] : [], id === "bounty" ? [{
+        label: "查阅敕令", icon: "scroll", onClick: () => window.GameRouter.go("hub")
+      }] : [], { label: "返回据点服务", icon: "back", onClick: () => openPoiServices(poi.id) })
     });
     return true;
   }
@@ -178,11 +222,12 @@
   function serviceForBuilding(poi, building) {
     const name = building.name || "";
     const patterns = tierOf(poi) === "sect"
-      ? [["library", /藏经|藏书|藏剑/], ["spar", /罗汉堂|演武/], ["sectPharmacy", /药/],
-        ["rest", /杂役院|弟子道院|静室|禅房/], ["steward", /戒律院|方丈院|执事/]]
+      ? [["library", /藏经|藏书|藏剑|般若堂/], ["spar", /罗汉堂|演武/], ["sectPharmacy", /药/],
+        ["rest", /杂役院|弟子道院|静室|禅房/], ["steward", /戒律院|方丈院|执事|大雄宝殿/]]
       : [["inn", /客栈|酒楼|春风楼|英雄楼|安泰楼|天香楼|宿园|会馆/],
         ["post", /驿馆|驿站/], ["pharmacy", /药王|药铺|药堂|医馆|郎中/],
-        ["trade", /商行|商会|黑市|拍卖|总栈|坊市|当铺/], ["goods", /杂货/], ["weapons", /兵器铺/]];
+        ["trade", /商行|商会|黑市|拍卖|总栈|坊市|当铺/], ["goods", /杂货/], ["weapons", /兵器铺|铁匠/],
+        ["merchant", /货郎|行脚商/], ["ferry", /码头|渡口/], ["bounty", /悬赏/]];
     return patterns.find(([id, pattern]) => pattern.test(name) && getServicesForPoi(poi).some(service => service.id === id))?.[0];
   }
 

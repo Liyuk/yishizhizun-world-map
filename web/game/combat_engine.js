@@ -652,7 +652,11 @@
     const penetration = Math.max(form.outerRatio > 0 ? 1 / outerDefense : 0, form.innerRatio > 0 ? 1 / innerDefense : 0);
     const seal = orb === "点" && rand() < clamp((skill ? 0.62 : 0.23) + (hitRatio - 1) * 0.15 -
       defender.dingli * partPenalty(defender, "head", 0.35) * 0.002, 0.03, 0.82);
-    emit(match, events, type, attacker, defender, { ...details, ...hitDamage, isCrit: crit, stanceAdded: skill ? "" : orb, weaponKind: weapon.kind },
+    const parried = outerRebound || innerRebound;
+    const blocked = parried || (defender.guardBuffMs > 0 && guardLoss > 0);
+    emit(match, events, type, attacker, defender, {
+      ...details, ...hitDamage, isCrit: crit, blocked, stanceAdded: skill ? "" : orb, weaponKind: weapon.kind
+    },
       `${attacker.name}「${name}」击中${defender.name}·${part.name}，外伤 ${hitDamage.outerDmg} / 内伤 ${hitDamage.innerDmg}。`);
     if (seal) {
       defender.wounds[part.id].sealed = 2400;
@@ -660,7 +664,7 @@
       emit(match, events, "seal", attacker, defender, { partId: part.id }, `${defender.name}·${part.name}部封穴。`);
     }
     interrupt(match, events, attacker, defender, part.id, hitDamage.severity, hitRatio, penetration, seal);
-    if (outerRebound || innerRebound) {
+    if (parried) {
       const reflected = 0.23 + clamp(defender.reflect * 0.01, 0, 0.17);
       const recoil = hurt(attacker, "chest", outerRebound ? outer * reflected : 0, innerRebound ? inner * reflected : 0);
       emit(match, events, "rebound", defender, attacker, { partId: "chest", ...recoil },
@@ -794,9 +798,17 @@
     if (!gs || side !== "left") return {};
     const s = gs.get();
     const stats = gs.getComputedStats();
+    // Companions support the duelist with a fraction of their current combat stats.
+    for (const id of s.partyIds) {
+      if (id === s.protagonistId || !gs.getMember(id)) continue;
+      const support = gs.getComputedStats(null, null, id);
+      for (const stat of ["maxGuard", "outerAtk", "innerAtk", "qiRate", "speed", "dodge", "pierce", "resistSeal"]) {
+        stats[stat] += Math.max(0, support[stat]) * 0.05;
+      }
+    }
     const parts = s.parts || s.battle?.left?.parts;
     return {
-      id: s.protagonistId, char: gs.getChar(s.protagonistId), realm: s.realm, outer: s.outerHp, inner: s.innerHp,
+      id: s.protagonistId, char: gs.getPlayerChar(), realm: s.realm, outer: s.outerHp, inner: s.innerHp,
       // Campaign saves store body-part severity in the legacy 0–3 scale.
       parts: partMap(id => clamp(parts?.[id] ?? 0, 0, 3) * 100 / 3),
       computedStats: stats,

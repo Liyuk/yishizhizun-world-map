@@ -1,13 +1,6 @@
 (function () {
   "use strict";
 
-  const NAV = [
-    { scene: "map", icon: "map", label: "真实界大地图" },
-    { scene: "codex", icon: "codex", label: "命格行囊" },
-    { scene: "battle", icon: "battle", label: "演武战斗" },
-    { scene: "hub", icon: "samsara", label: "六道光柱" },
-  ];
-
   let inited = false;
   let toastSeq = 0;
   let modalChoices = [];
@@ -59,8 +52,7 @@
 
   function playUi() {
     unlockAudio();
-    if (window.GameFX && window.GameFX.play) window.GameFX.play("ui");
-    else if (window.GameAudio && window.GameAudio.play) window.GameAudio.play("page");
+    window.GameAudio.play("click");
   }
 
   function audioMuted() {
@@ -79,63 +71,72 @@
     const bar = $("gameTopbar");
     const s = st();
     if (!bar || !s) return;
-    const hero = charOf(s.protagonistId) || { name: "轮回者", realm: s.realm };
+    const hero = window.GameState.getPlayerChar();
     const muted = audioMuted();
     const vol = audioVolume();
     const calendar = window.GameCalendar.normalize(s.calendar);
     const period = window.GameCalendar.getPeriod(calendar.shichen);
     const date = window.GameCalendar.format(calendar).split(" ").join(" · ");
+    const location = window.WORLD_DATA?.pois?.find(poi => poi.id === s.currentPoiId)?.name || "真实界";
+    const quest = s.activeQuest;
     const rations = window.GameState.getItemQty(window.GameEvents.FOOD_ID);
-    const resource = (name, label, value, id = "") =>
-      `<div class="tb-stat" ${id ? `id="${id}"` : ""}>${icon(name)}<span>${label}</span><strong>${esc(value)}</strong></div>`;
-    const action = (name, label, glyph, extra = "") =>
-      `<button type="button" class="btn-ink" data-act="${name}" title="${label}" aria-label="${label}" ${extra}>${icon(glyph)}<span>${label}</span></button>`;
+    const fighter = s.scene === "battle" && s.battle?.left;
+    const guardMax = fighter?.maxGuard ?? window.GameState.getComputedStats().maxGuard;
+    const focused = bar.contains(document.activeElement) ? document.activeElement.dataset.act : null;
+    const resource = (name, label, value) =>
+      `<div class="tb-stat" title="${label}">${icon(name)}<span>${label}</span><strong>${esc(value)}</strong></div>`;
+    const action = (name, label, glyph, className) =>
+      `<button type="button" class="${className}" data-act="${name}" title="${label}" aria-label="${label}">${icon(glyph)}<span>${label}</span></button>`;
     const vital = (glyph, label, cur, max, cls) =>
       `<span class="tb-vital" title="${label} ${esc(cur)}/${esc(max)}">${icon(glyph)}
-        <span class="mini-bar ${cls}" role="meter" aria-label="${label}" aria-valuenow="${pct(cur, max)}"><i style="width:${pct(cur, max)}%"></i></span>
+        <span class="mini-bar ${cls}" role="meter" aria-label="${label}" aria-valuemin="0" aria-valuemax="100"
+          aria-valuenow="${pct(cur, max)}" aria-valuetext="${esc(cur)}/${esc(max)}"><i style="width:${pct(cur, max)}%"></i></span>
       </span>`;
-    bar.innerHTML = `
-      <div class="tb-player">
-        <button type="button" class="tb-identity" data-act="character" title="查看命格">
-          ${window.GameIcons.logo("hud-crest")}
-          <span class="tb-pname">${esc(hero.name)} <span class="seal-tag gold">${esc(s.realm || hero.realm || "开窍")}</span></span>
-        </button>
-        <div class="tb-bars">
-          ${vital("hp", "气血", s.outerHp, s.outerMax, "hp")}
-          ${vital("guard", "护体真气", s.innerHp, s.innerMax, "qi")}
+    const html = `
+      <div class="hud-cluster hud-hero">
+        <div class="tb-player">
+          <button type="button" class="tb-identity" data-act="character" title="查看命格">
+            <img class="hud-crest hud-portrait" src="${esc(portraitOf(hero))}" alt="">
+            <span class="tb-pname">${esc(hero.name)} <small>${esc(s.realm || hero.realm || "开窍")}</small></span>
+          </button>
+          <div class="tb-bars">
+            ${vital("hp", "外伤气血", fighter?.outerHp ?? s.outerHp, fighter?.maxOuter ?? s.outerMax, "hp")}
+            ${vital("qi", "内伤气血", fighter?.innerHp ?? s.innerHp, fighter?.maxInner ?? s.innerMax, "qi")}
+            ${vital("guard", "护体", Math.round(fighter?.guardHp ?? guardMax), guardMax, "guard")}
+          </div>
+        </div>
+        ${quest?.poiId ? `<button type="button" class="hud-quest" data-act="track" title="追踪 · ${esc(quest.title)}">
+          ${icon("quest")}<span>${esc(quest.title || "当前敕令")}</span>
+        </button>` : ""}
+      </div>
+      <div class="hud-cluster hud-calendar">
+        ${icon(period.icon)}
+        <div><time>${esc(date)}</time><strong>${esc(location)}</strong></div>
+      </div>
+      <div class="hud-cluster hud-purse">
+        <div class="tb-resources">
+          ${resource("silver", "银两", s.silver ?? 0)}
+          ${resource("rations", "干粮", rations)}
+          ${resource("merit", "善功", s.merit)}
+        </div>
+        <div class="tb-actions">
+          ${action("save", "存/读档", "save", "hud-round")}
+          ${action("mute", muted ? "开启音效" : "静音", muted ? "soundOff" : "soundOn", "hud-round")}
+          ${action("title", "回主菜单", "exit", "hud-round")}
+          <input type="range" min="0" max="1" step="0.01" value="${vol}" data-act="volume" aria-label="音量" />
         </div>
       </div>
-      <div class="hud-calendar">
-        ${icon(period.icon)}
-        <div><strong>大晋江湖历</strong><time>${esc(date)} · ${esc(period.label)}</time></div>
-      </div>
-      <div class="tb-resources">
-        ${resource("silver", "银两", s.silver ?? 0, "tbSilver")}
-        ${resource("rations", "干粮", rations)}
-        ${resource("merit", "善功", s.merit, "tbMerit")}
-      </div>
-      <div class="tb-actions">
-        ${action("hub", "六道光柱", "samsara")}
-        ${action("party", "队伍", "party")}
-        ${action("mute", muted ? "开启音效" : "关闭音效", muted ? "soundOff" : "soundOn")}
-        <input type="range" min="0" max="1" step="0.01" value="${vol}" data-act="volume" aria-label="音量" />
-        ${action("title", "回到主菜单", "exit")}
-      </div>
+      <nav class="hud-cluster hud-seals" aria-label="江湖行止">
+        ${action("inventory", "命格行囊", "codex", "hud-seal")}
+        ${action("techniques", "功法突破", "breakthrough", "hud-seal")}
+        ${action("hub", "六道光柱", "samsara", "hud-seal")}
+        ${action("location", "当前据点", "map", "hud-seal")}
+      </nav>
     `;
-  }
-
-  function renderBottomNav() {
-    const nav = $("gameBottomNav");
-    const s = st();
-    if (!nav || !s) return;
-    const scene = s.scene || "map";
-    nav.innerHTML = NAV.map((item) => `
-      <button type="button" class="nav-btn${scene === item.scene ? " is-active" : ""}" data-scene="${item.scene}"
-        ${scene === item.scene ? 'aria-current="page"' : ""}>
-        ${icon(item.icon, "nav-icon")}
-        <span class="nav-label">${item.label}</span>
-      </button>
-    `).join("");
+    if (bar.renderedHud === html) return;
+    bar.renderedHud = html;
+    bar.innerHTML = html;
+    if (focused) bar.querySelector(`[data-act="${focused}"]`)?.focus({ preventScroll: true });
   }
 
   function renderPartyDrawer() {
@@ -150,7 +151,7 @@
       </div>
       <div class="panel-body">
         ${ids.map((id, idx) => {
-          const ch = charOf(id) || { name: "空位", faction: "尚未编入" };
+          const ch = (id === s.protagonistId ? window.GameState.getPlayerChar() : charOf(id)) || { name: "空位", faction: "尚未编入" };
           const leader = id === s.protagonistId || idx === 0;
           return `
             <article class="party-card${leader ? " is-leader" : ""}">
@@ -173,7 +174,6 @@
 
   function render() {
     renderTopbar();
-    renderBottomNav();
     renderPartyDrawer();
   }
 
@@ -185,15 +185,17 @@
     drawer.classList.toggle("is-open", next);
     backdrop.classList.toggle("is-open", next);
     drawer.setAttribute("aria-hidden", next ? "false" : "true");
+    drawer.inert = !next;
     if (next) renderPartyDrawer();
   }
 
-  function closeEventModal() {
+  function closeEventModal(sound = true) {
     const modal = $("eventModal");
-    if (!modal) return;
+    if (!modal?.classList.contains("is-open")) return;
+    if (sound) window.GameAudio.play("scroll");
     modal.classList.remove("is-open");
     modal.setAttribute("aria-hidden", "true");
-    modal.innerHTML = "";
+    modal.inert = true;
     modalChoices = [];
     modalDismiss = null;
     modalTrigger?.focus();
@@ -216,7 +218,7 @@
           </div>
           <button type="button" class="btn-ink" data-act="close-modal">收卷</button>
         </div>
-        <div class="modal-body">${cfg.body || ""}</div>
+        <div class="modal-body">${cfg.npc ? npcDialogue(cfg.npc) : ""}${cfg.body || ""}</div>
         <div class="modal-choices">
           ${modalChoices.map((c, i) => `
             <button type="button" class="modal-choice-btn" data-choice="${i}" ${c.disabled ? "disabled" : ""}>
@@ -227,10 +229,22 @@
         </div>
       </div>
     `;
+    const portrait = modal.querySelector(".npc-portrait img");
+    portrait?.addEventListener("error", () => portrait.remove(), { once: true });
+    modal.inert = false;
     modal.classList.add("is-open");
     modal.setAttribute("aria-hidden", "false");
     (modal.querySelector("[data-choice]:not(:disabled)") || modal.querySelector("[data-act=close-modal]")).focus();
-    playUi();
+    window.GameAudio.play("scroll");
+  }
+
+  function npcDialogue(npc) {
+    return `<div class="npc-dialogue">
+      <div class="npc-portrait" aria-hidden="true">${icon(npc.icon || "user")}
+        ${npc.portrait ? `<img src="${esc(npc.portrait)}" alt="">` : ""}
+      </div>
+      <div class="npc-words"><h4>${esc(npc.title)}</h4><p>「${esc(npc.greeting)}」</p></div>
+    </div>`;
   }
 
   function toast(msg) {
@@ -264,16 +278,20 @@
     if (!action) return;
     if (action !== "mute") {
       playUi();
-      if (action === "party") return togglePartyDrawer();
       togglePartyDrawer(false);
+      if (action === "save") return window.GameSave.openSaveLoadModal();
       if (action === "title") return window.GameTitle.open();
-      window.GameRouter.go(action === "character" ? "codex" : "hub");
+      if (action === "location") return window.GameMap.openCurrent();
+      if (action === "track") return window.GameMap.trackQuest();
+      if (action === "hub") return window.GameRouter.go("hub");
+      window.GameRouter.go("codex", { tab: action === "techniques" ? "techniques" : "inventory" });
       return;
     }
     unlockAudio();
     if (window.GameAudio && window.GameAudio.toggleMute) {
       const muted = window.GameAudio.toggleMute();
-      if (window.GameState) window.GameState.set({ audio: { ...(st().audio || {}), muted: muted, volume: audioVolume() } });
+      window.GameState.set({ audio: { ...(st().audio || {}), muted, volume: audioVolume() } });
+      if (!muted) playUi();
     }
     renderTopbar();
   }
@@ -288,14 +306,6 @@
       const s = st();
       window.GameState.set({ audio: { ...(s.audio || {}), muted: audioMuted(), volume: v } });
     }
-  }
-
-  function onNavClick(ev) {
-    const btn = ev.target.closest(".nav-btn[data-scene]");
-    if (!btn) return;
-    playUi();
-    togglePartyDrawer(false);
-    if (window.GameRouter && window.GameRouter.go) window.GameRouter.go(btn.getAttribute("data-scene"), {});
   }
 
   function onDrawerClick(ev) {
@@ -316,7 +326,8 @@
     if (!choiceBtn || choiceBtn.disabled) return;
     const idx = Number(choiceBtn.getAttribute("data-choice"));
     const choice = modalChoices[idx];
-    closeEventModal();
+    closeEventModal(false);
+    playUi();
     if (choice && typeof choice.onClick === "function") choice.onClick();
   }
 
@@ -327,8 +338,9 @@
   }
 
   function onKey(ev) {
+    if (document.getElementById("saveLoadDialog")?.open) return;
     if (ev.key === "Tab" && $("eventModal").classList.contains("is-open")) {
-      const buttons = $("eventModal").querySelectorAll("button");
+      const buttons = $("eventModal").querySelectorAll("button:enabled");
       const first = buttons[0];
       const last = buttons[buttons.length - 1];
       if ((!ev.shiftKey && document.activeElement === last) || (ev.shiftKey && document.activeElement === first)) {
@@ -336,8 +348,12 @@
         (ev.shiftKey ? last : first).focus();
       }
     }
-    if (ev.key === "Escape") {
+    if (ev.key !== "Escape") return;
+    if ($("eventModal").classList.contains("is-open")) {
+      ev.preventDefault();
       dismissEventModal();
+    } else if ($("partyDrawer").classList.contains("is-open")) {
+      ev.preventDefault();
       togglePartyDrawer(false);
     }
   }
@@ -349,7 +365,6 @@
     }
     inited = true;
     const topbar = $("gameTopbar");
-    const nav = $("gameBottomNav");
     const drawer = $("partyDrawer");
     const backdrop = $("drawerBackdrop");
     const modal = $("eventModal");
@@ -357,7 +372,6 @@
       topbar.addEventListener("click", onTopbarClick);
       topbar.addEventListener("change", onTopbarVolumeChange);
     }
-    if (nav) nav.addEventListener("click", onNavClick);
     if (drawer) drawer.addEventListener("click", onDrawerClick);
     if (backdrop) backdrop.addEventListener("click", () => togglePartyDrawer(false));
     if (modal) modal.addEventListener("click", onModalClick);
@@ -376,7 +390,10 @@
         if (delta) toast((delta > 0 ? "银两 +" : "银两 ") + delta + (payload.reason ? " · " + payload.reason : ""));
       });
       window.GameState.on("breakthrough", (payload) => {
-        if (payload && payload.to) toast("破境成功 · 踏入" + payload.to);
+        if (payload && payload.to) {
+          window.GameAudio.play("breakthrough");
+          toast("破境成功 · 踏入" + payload.to);
+        }
       });
     }
     render();

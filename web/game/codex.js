@@ -4,8 +4,7 @@
   const tabs = {
     inventory: "行囊装备",
     techniques: "功法突破",
-    arsenal: "神兵典籍",
-    party: "同行小队（3人）"
+    arsenal: "神兵典籍"
   };
   const realms = {
     xuqi_kaiqiao: "蓄气·开窍", waijing: "外景", fashen: "法身",
@@ -52,7 +51,7 @@
 
   let root, profile, content;
   let tab = "inventory";
-  let slot = 1;
+  let memberId;
   let bagFilter = "all";
   let selectedItemId = null;
   let selectedTechSlot = "neigong";
@@ -150,17 +149,23 @@
       const slotLabel = node("span", "equip-slot-label");
       slotLabel.innerHTML = icon(id);
       slotLabel.append(label);
-      btn.append(slotLabel, node("strong", "equip-slot-name", item ? item.name : "空"));
+      btn.append(slotLabel, node("strong", "equip-slot-name", item ? item.name : "空位"));
       appendOriginal(btn, item);
       grid.append(btn);
     }
-    doll.append(box, name, grid);
+    const stats = window.GameState.getComputedStats(null, null, memberId);
+    const vitals = node("p", "party-card-sub", memberId
+      ? `气血 ${stats.maxHp}/${stats.maxHp} · 护体真气 ${stats.maxGuard}/${stats.maxGuard}`
+      : `气血 ${s.outerHp}/${s.outerMax} · 护体真气 ${s.innerHp}/${s.innerMax}`);
+    doll.append(box, name, vitals);
+    if (memberId) doll.append(node("p", "party-card-sub", "同行者的装备与功法可在交战时助阵。"));
+    doll.append(grid);
     profile.replaceChildren(doll);
   }
 
   function showStats() {
     const api = window.GameState;
-    const base = api.getComputedStats();
+    const base = api.getComputedStats(null, null, memberId);
     const panel = node("section", "character-stats");
     const title = node("h4", "mission-title", "六项属性");
     const previewLabel = node("span", "preview-label");
@@ -212,7 +217,7 @@
     const item = itemOf(id);
     const candidate = canEquip(item) && qtyOf(id) > 0 ? item : null;
     const simulatedEquip = candidate ? { [candidate.slot]: candidate.id } : null;
-    const compared = simulatedEquip ? window.GameState.getComputedStats(simulatedEquip) : preview.base;
+    const compared = simulatedEquip ? window.GameState.getComputedStats(simulatedEquip, null, memberId) : preview.base;
     preview.label.textContent = candidate ? "试装 · " + candidate.name : "";
     for (const { key, value, badge, isAttribute } of preview.deltas) {
       const delta = (isAttribute ? compared.attrs[key] : compared[key]) - value;
@@ -292,13 +297,13 @@
         eq.dataset.equipItem = row.id;
         actions.append(eq);
       }
-      if (canUse(item)) {
+      if (!memberId && canUse(item)) {
         const use = node("button", "btn-crimson", item.category === "food" ? "食用" : "服用");
         use.type = "button";
         use.dataset.useItem = row.id;
         actions.append(use);
       }
-      if (canQuick(item)) {
+      if (!memberId && canQuick(item)) {
         const q = node("button", "btn-ink", "放入快捷栏");
         q.type = "button";
         q.dataset.quickItem = row.id;
@@ -313,6 +318,10 @@
     });
     right.append(grid);
 
+    if (memberId) {
+      content.append(right);
+      return;
+    }
     const quick = node("div", "quick-bar");
     quick.append(node("div", "mission-title", "快捷消耗品"));
     const slots = node("div", "quick-slots");
@@ -322,7 +331,9 @@
       btn.type = "button";
       btn.dataset.quickUse = String(i);
       btn.append(node("span", "equip-slot-label", "快捷 " + (i + 1)));
-      btn.append(node("strong", "", item ? item.name + " ×" + qtyOf(id) : "空"));
+      const slotName = node("strong", "", item ? item.name + " ×" + qtyOf(id) : "空位");
+      if (!item) slotName.insertAdjacentHTML("afterbegin", icon("pill"));
+      btn.append(slotName);
       appendOriginal(btn, item);
       btn.disabled = !item;
       const cell = node("div", "quick-cell");
@@ -396,12 +407,14 @@
       btn.dataset.techSlot = info.id;
       btn.append(node("span", "equip-slot-label", info.label));
       const art = techniqueInfo(current);
-      btn.append(node("strong", "", art?.name || current || "未装配"));
+      const slotName = node("strong", "", art?.name || current || "空位");
+      if (!current) slotName.insertAdjacentHTML("afterbegin", icon("scroll"));
+      btn.append(slotName);
       appendOriginal(btn, art);
       if (info.id === "cuipo1") slots.append(strikes);
       (info.id.startsWith("cuipo") ? strikes : slots).append(btn);
     });
-    content.append(node("div", "mission-title", "功法装配 · 4+1"), slots);
+    content.append(node("div", "mission-title", "功法装配"), slots);
 
     const candWrap = node("div", "tech-candidates");
     const list = techniqueCandidates(s, ch).filter(row => slotAccepts(selectedTechSlot, row.group) || row.group === "neigong");
@@ -415,6 +428,13 @@
     });
     content.append(node("div", "shop-item-desc", "先点选装配槽，再点候选功法。候选来自已解锁境界招式与已兑换典籍。"), candWrap);
 
+    if (s.equippedTechniques[selectedTechSlot]) {
+      const clear = node("button", "btn-ink", "卸下所选功法");
+      clear.type = "button";
+      clear.dataset.clearTech = "";
+      candWrap.append(clear);
+    }
+    if (memberId) return;
     showPractice();
     showAcupoints(s);
 
@@ -620,33 +640,23 @@
     content.append(grid);
   }
 
-  function showParty(s) {
-    const slots = node("div", "panel-tabs");
-    slots.style.flexWrap = "wrap";
-    s.partyIds.forEach((id, i) => {
-      const ch = window.GameState.getChar(id);
-      const btn = node("button", i === slot ? "tab-chip is-active" : "tab-chip",
-        `${i + 1} · ${ch?.name || "空位"}`);
-      btn.dataset.slot = i;
-      btn.setAttribute("aria-pressed", i === slot);
-      slots.append(btn);
-    });
-    const grid = node("div", "codex-grid");
-    for (const ch of window.GameState.getPortraitChars()) {
-      const index = s.partyIds.indexOf(ch.id);
-      const card = node("article", index < 0 ? "roster-card" : "roster-card in-party");
-      const meta = node("div", "party-card-meta");
-      meta.append(node("div", "party-card-name", ch.name),
-        node("div", "party-card-sub", ch.faction || ch.camp),
-        node("div", "party-card-sub", ch.realm));
-      const btn = node("button", "tab-chip", index < 0 ? "入队" : `第 ${index + 1} 位`);
-      btn.dataset.recruit = ch.id;
-      btn.disabled = index >= 0;
-      btn.setAttribute("aria-label", `${ch.name} · ${btn.textContent}`);
-      card.append(portrait(ch), meta, btn);
-      grid.append(card);
+  function showMemberSwitcher(s) {
+    const bar = root.querySelector("[data-members]");
+    bar.replaceChildren(node("strong", "mission-title", "同行成员"));
+    for (const id of s.partyIds) {
+      const hero = id === s.protagonistId;
+      const ch = hero ? window.GameState.getPlayerChar() : window.GameState.getChar(id);
+      if (!ch) continue;
+      const active = id === (memberId || s.protagonistId);
+      const btn = node("button", "tab-chip member-chip" + (active ? " is-active" : ""));
+      btn.type = "button";
+      btn.dataset.member = hero ? "" : id;
+      btn.setAttribute("aria-pressed", String(active));
+      const img = portrait(ch);
+      img.alt = "";
+      btn.append(img, ch.name);
+      bar.append(btn);
     }
-    content.append(slots, node("div", "shop-item-desc", `选择席位后，点击「入队」替换第 ${slot + 1} 位。`), grid);
   }
 
   function firstEmptyQuick(s) {
@@ -667,21 +677,23 @@
       selectedItemId = null;
       return true;
     }
-    if (btn.dataset.slot != null) {
-      slot = Number(btn.dataset.slot);
+    if (btn.hasAttribute("data-member")) {
+      memberId = btn.dataset.member || undefined;
+      selectedItemId = null;
+      selectedTechSlot = "neigong";
       return true;
-    }
-    if (btn.dataset.recruit) {
-      window.GameState.setPartySlot(slot, btn.dataset.recruit);
-      return false;
     }
     if (btn.dataset.techSlot) {
       selectedTechSlot = btn.dataset.techSlot;
       return true;
     }
     if (btn.dataset.equipTech) {
-      window.GameState.equipTechnique(selectedTechSlot, btn.dataset.equipTech);
+      window.GameState.equipTechnique(selectedTechSlot, btn.dataset.equipTech, memberId);
       toast("已装配「" + btn.dataset.equipTech + "」");
+      return false;
+    }
+    if (btn.hasAttribute("data-clear-tech")) {
+      window.GameState.equipTechnique(selectedTechSlot, null, memberId);
       return false;
     }
     if (btn.dataset.practice) {
@@ -695,7 +707,7 @@
     }
     if (btn.dataset.unequip) {
       const id = btn.dataset.unequip;
-      if (window.GameState.unequipItem(id)) {
+      if (window.GameState.unequipItem(id, memberId)) {
         toast("已卸下" + EQUIP_SLOTS.find(item => item.id === id).label);
       }
       return false;
@@ -707,7 +719,7 @@
         toast("此物无法装备");
         return false;
       }
-      const ok = window.GameState.equipItem(target, btn.dataset.equipItem);
+      const ok = window.GameState.equipItem(target, btn.dataset.equipItem, memberId);
       toast(ok ? "已装备「" + (item && item.name) + "」" : "无法装备此物");
       return false;
     }
@@ -746,8 +758,13 @@
   function render() {
     if (!root) return;
     const s = window.GameState.get();
-    const ch = window.GameState.getChar(s.protagonistId);
-    showProfile(s, ch);
+    if (memberId === s.protagonistId || !window.GameState.getMember(memberId)) memberId = undefined;
+    const ch = memberId ? window.GameState.getChar(memberId) : window.GameState.getPlayerChar();
+    const target = memberId ? { ...s, ...window.GameState.getMember(memberId), parts: {} } : s;
+    const focusedMember = document.activeElement?.closest("[data-member]")?.dataset.member;
+    showMemberSwitcher(s);
+    if (focusedMember != null) root.querySelector(`[data-member="${CSS.escape(focusedMember)}"]`)?.focus({ preventScroll: true });
+    showProfile(target, ch);
     root.querySelectorAll("[data-tab]").forEach(btn => {
       const active = btn.dataset.tab === tab;
       btn.classList.toggle("is-active", active);
@@ -765,9 +782,8 @@
       showInventory(s);
       updatePreview();
     }
-    if (tab === "techniques") showTechniques(s, ch);
+    if (tab === "techniques") showTechniques(target, ch);
     if (tab === "arsenal") showArsenal(s);
-    if (tab === "party") showParty(s);
     if (focusAttr) content.querySelector(`[${focusAttr}="${CSS.escape(focusValue)}"]`)?.focus({ preventScroll: true });
   }
 
@@ -777,7 +793,8 @@
     root = document.getElementById("scene-codex");
     root.innerHTML = `<div class="codex-layout">
       <aside class="scroll-panel">
-        <div class="panel-head"><h3>轮回者命格</h3></div>
+        <div class="panel-head"><h3>人物命格</h3></div>
+        <div class="member-switcher" data-members></div>
         <div class="panel-body" data-profile></div>
       </aside>
       <section class="scroll-panel">
@@ -830,12 +847,13 @@
       if (shouldRender) render();
     });
     window.GameState.subscribe(() => {
-      if (window.GameState.get().scene === "codex") render();
+      if (root.classList.contains("is-active") && document.getElementById("gameScroll").open) render();
     });
     render();
   }
 
-  function onEnter() {
+  function onEnter(opts = {}) {
+    if (Object.hasOwn(tabs, opts.tab)) tab = opts.tab;
     render();
   }
 

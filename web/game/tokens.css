@@ -31,13 +31,19 @@
   --azure: #5c90b8;
   --violet: #9e75c9;
 
-  --topbar-h: 64px;
-  --bottomnav-h: 58px;
+  --hud-inset: clamp(8px, 1.7vw, 26px);
+  --hud-top-clearance: 122px;
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='144' height='144'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.73' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath d='M0 0h144v144H0z' filter='url(%23g)' opacity='.17'/%3E%3C/svg%3E");
+  --wood-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='62'%3E%3Cpath d='M0 4q55 2 110 0t110 0M0 11q70 -4 135 0t85 0M0 25q60 4 140 0t80 0M0 38q95 -6 148 0t72 0M0 52q45 2 110 0t110 0M0 60q95 -5 161 0t59 0' fill='none' stroke='%23d6a16a' stroke-opacity='.12'/%3E%3C/svg%3E");
+  --lacquer: var(--wood-grain), linear-gradient(165deg, #3e2c20, #241811 57%, #160f0c);
+  --xuan: var(--paper-grain), radial-gradient(ellipse at 49% 24%, #f4e6c7 15%, #d4b582 100%);
+  --ink-on-xuan: #322117;
+  --bronze: #af854e;
 
   --tablet-shimmer: linear-gradient(116deg, transparent 25%, #ffe9ad42 45%, transparent 68%);
   --font-brush: 'MaShanZhengLocal', 'STKaiti', 'KaiTi', serif;
-  --font-serif: "LXGW WenKai", "Noto Serif SC", "Songti SC", "STSong", "PingFang SC", "Microsoft YaHei", serif;
-  --font-body: "LXGW WenKai", "Noto Serif SC", "Songti SC", "STSong", "PingFang SC", "Microsoft YaHei", serif;
+  --font-serif: "Songti SC", "STSong", "Noto Serif SC", "PingFang SC", "Microsoft YaHei", serif;
+  --font-body: "Songti SC", "STSong", "Noto Serif SC", "PingFang SC", "Microsoft YaHei", serif;
   --font-display: var(--font-brush);
   --font-title: var(--font-display);
   --font-banner: var(--font-display);
