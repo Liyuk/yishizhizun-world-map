@@ -172,9 +172,39 @@
       grid.append(btn);
     }
     const stats = window.GameState.getComputedStats(null, null, memberId);
-    const vitals = node("p", "party-card-sub", memberId
-      ? `气血 ${stats.maxHp}/${stats.maxHp} · 护体真气 ${stats.maxGuard}/${stats.maxGuard}`
-      : `气血 ${s.outerHp}/${s.outerMax} · 护体真气 ${s.innerHp}/${s.innerMax}`);
+    const hpMax = memberId ? stats.maxHp : (s.outerMax || stats.maxHp || 100);
+    const hpCur = memberId ? hpMax : (s.outerHp ?? hpMax);
+    const qiMax = memberId ? stats.maxHp : (s.innerMax || stats.maxHp || 100);
+    const qiCur = memberId ? qiMax : (s.innerHp ?? qiMax);
+    const gMax = memberId ? stats.maxGuard : (s.guardMax || stats.maxGuard || 100);
+    const gCur = memberId ? gMax : (s.guard ?? gMax);
+    const vitals = node("div", "doll-vitals");
+    const addVital = (label, cur, max, cls) => {
+      const row = node("div", "doll-vital-row");
+      const track = node("span", "doll-vital-track " + cls);
+      const fill = node("i", "");
+      fill.style.width = Math.max(0, Math.min(100, Math.round((cur / Math.max(1, max)) * 100))) + "%";
+      track.append(fill);
+      row.append(
+        node("span", "doll-vital-label", label),
+        track,
+        node("span", "doll-vital-num", cur + "/" + max)
+      );
+      vitals.append(row);
+    };
+    addVital("气血", hpCur, hpMax, "is-hp");
+    addVital("内息", qiCur, qiMax, "is-qi");
+    addVital("护体", gCur, gMax, "is-guard");
+    const hurtList = MERIDIANS
+      .map(([id, label]) => [label, Number(parts[id]) || 0])
+      .filter(([, v]) => v > 0)
+      .map(([label, v]) => label + "伤 " + v);
+    const statusRow = node("div", "doll-status-row");
+    statusRow.append(
+      node("span", "doll-vital-label", "状态"),
+      node("span", "seal-tag " + (hurtList.length ? "" : "jade"), hurtList.length ? hurtList.join(" · ") : "周身无碍")
+    );
+    vitals.append(statusRow);
     doll.append(box, name, vitals);
     if (!memberId && window.GameState.getDestinyPerk) {
       const dp = window.GameState.getDestinyPerk();

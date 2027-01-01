@@ -2550,3 +2550,162 @@ dialog#gameScroll.game-scroll {
   transform: translateX(-50%) !important;
   align-items: center !important;
 }
+
+/* ==========================================================================
+   Scheme A Polish v4:
+   - Top-Left Hero HUD: 3 slender horizontal vital bars stacked vertically
+     (Black Myth / Where Winds Meet style) + remove left vertical accent line
+   ========================================================================== */
+
+.hud-hero {
+  min-width: 248px !important;
+  border: 1px solid rgba(218, 204, 174, 0.22) !important;
+  border-left: 1px solid rgba(218, 204, 174, 0.22) !important;
+  padding: 7px 16px 7px 10px !important;
+}
+
+.hud-hero .tb-player {
+  grid-template-columns: 60px 164px !important;
+  grid-template-rows: auto auto !important;
+  column-gap: 12px !important;
+  row-gap: 5px !important;
+  align-items: center !important;
+}
+
+.hud-hero .tb-pname {
+  font-size: 20px !important;
+  line-height: 1 !important;
+}
+
+.hud-hero .tb-bars {
+  display: flex !important;
+  flex-direction: column !important;
+  grid-template-columns: none !important;
+  gap: 4.5px !important;
+  width: 164px !important;
+}
+
+.hud-hero .tb-vital {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  width: 100% !important;
+}
+
+.hud-hero .tb-vital .gi {
+  width: 12px !important;
+  flex: 0 0 12px !important;
+  font-size: 11px !important;
+  line-height: 1 !important;
+}
+
+.hud-hero .mini-bar {
+  flex: 1 1 auto !important;
+  width: 144px !important;
+  height: 3.5px !important;
+}
+
+/* ==========================================================================
+   Scheme A Polish v4b:
+   - Keep .hud-hero bars strictly inside box with clean right padding
+   - Style #scene-codex .doll-vitals 3-bar stack + status row
+   ========================================================================== */
+
+.hud-hero {
+  width: max-content !important;
+  min-width: 266px !important;
+  padding: 8px 18px 8px 10px !important;
+}
+
+.hud-hero .tb-player {
+  grid-template-columns: 60px 172px !important;
+}
+
+.hud-hero .tb-bars {
+  width: 172px !important;
+  max-width: 172px !important;
+}
+
+.hud-hero .mini-bar {
+  width: auto !important;
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  height: 3.5px !important;
+}
+
+#scene-codex .doll-vitals {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+  width: 100% !important;
+  padding: 9px 11px !important;
+  margin: 4px 0 !important;
+  background: rgba(16, 22, 22, 0.66) !important;
+  border: 1px solid rgba(218, 204, 174, 0.22) !important;
+  border-radius: 2px !important;
+}
+
+#scene-codex .doll-vital-row {
+  display: grid !important;
+  grid-template-columns: 34px minmax(0, 1fr) 58px !important;
+  align-items: center !important;
+  gap: 8px !important;
+  font-size: 12px !important;
+}
+
+#scene-codex .doll-vital-label {
+  color: var(--a-text-2) !important;
+  letter-spacing: 0.06em;
+}
+
+#scene-codex .doll-vital-track {
+  display: block !important;
+  position: relative !important;
+  width: 100% !important;
+  height: 4px !important;
+  border-radius: 999px !important;
+  background: rgba(218, 204, 174, 0.15) !important;
+  overflow: hidden !important;
+}
+
+#scene-codex .doll-vital-track i {
+  display: block !important;
+  height: 100% !important;
+  border-radius: 999px !important;
+}
+
+#scene-codex .doll-vital-track.is-hp i {
+  background: linear-gradient(90deg, #9a2f27, #d95b4e) !important;
+}
+
+#scene-codex .doll-vital-track.is-qi i {
+  background: var(--a-jade-grad) !important;
+  box-shadow: 0 0 6px rgba(168, 224, 210, 0.38) !important;
+}
+
+#scene-codex .doll-vital-track.is-guard i {
+  background: linear-gradient(90deg, #9f8b63, #e6d5b2) !important;
+}
+
+#scene-codex .doll-vital-num {
+  color: var(--a-text) !important;
+  font-size: 11px !important;
+  text-align: right !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+#scene-codex .doll-status-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  padding-top: 5px !important;
+  margin-top: 2px !important;
+  border-top: 1px solid rgba(218, 204, 174, 0.14) !important;
+  font-size: 11px !important;
+}
+
+/* Reset shell.css margin: -12px 0 0 58px on .tb-bars so stacked bars sit cleanly inside .hud-hero */
+.hud-hero .tb-bars {
+  margin: 0 !important;
+}
