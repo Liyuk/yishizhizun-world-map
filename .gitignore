@@ -22,3 +22,7 @@ assets/v6_bespoke/raw/
 assets/v4/variants/normal/
 assets/v4/variants/lod/
 tmp/
+
+# Generated TypeScript declarations (tsc --emitDeclarationOnly)
+types/
+node_modules/
