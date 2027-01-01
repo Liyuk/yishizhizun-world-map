@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "isOriginal": true,
+  "note": "游戏版专属：赶路条件事件索引（不回写舆图与百科）。",
+  "packs": [
+    "game_travel_events_chains.json",
+    "game_travel_events_npcs.json",
+    "game_travel_events_zhongzhou.json",
+    "game_travel_events_beizhou.json",
+    "game_travel_events_jiangdong.json",
+    "game_travel_events_west.json",
+    "game_travel_events_wilds.json",
+    "game_travel_events_general.json"
+  ]
+}

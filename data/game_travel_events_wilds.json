@@ -1,0 +1,2010 @@
+{
+  "pack": "wilds_regions",
+  "events": [
+    {
+      "id": "kl_01",
+      "isOriginal": true,
+      "region": "zone_kunlun_snow",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "昆仑雪崩前兆",
+      "body": "昆仑雪岭上方忽传来闷雷般的低沉轰鸣，一道白雪裂缝正迅速蔓延，山下两名采药客商却浑然不觉仍在慢行。漫天冰霜映得山道雪亮，此处步步皆有险机，你运起内息稳住心神细察。",
+      "conditions": {
+        "regions": [
+          "zone_kunlun_snow"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ],
+        "weathers": [
+          "snow",
+          "blizzard"
+        ]
+      },
+      "choices": [
+        {
+          "label": "运足内力高声示警并拉人躲入岩凹",
+          "req": {
+            "attr": "qi",
+            "dc": 13
+          },
+          "success": {
+            "text": "你声震雪谷及时喊醒二人，拉着他们躲进背风岩凹避过雪崩，客商感激涕零奉上二十五两重谢。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 0
+          },
+          "fail": {
+            "text": "雪气扑面震得你胸口发闷，好在全员成功躲入岩凹。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "迅速掠向高处岩石自保",
+          "success": {
+            "text": "待雪浪冲过谷底，你平安绕出险地。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "kl_02",
+      "isOriginal": true,
+      "region": "zone_kunlun_snow",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "雪山派巡山弟子",
+      "body": "昆仑冰道上遇到三名身披白氅的雪山派正派弟子巡山，见你步履稳健，便拱手告知前方冰谷近日有雪豹出没。雪峰巍峨直插云霄，寒风扑面之际，你迅速判断眼前局面的轻重缓急。",
+      "conditions": {
+        "regions": [
+          "zone_kunlun_snow"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "与雪山派同道互换情报并切磋两招",
+          "req": {
+            "attr": "agi",
+            "dc": 12
+          },
+          "success": {
+            "text": "一番友好拆招令彼此大为赞赏，雪山派弟子赠你一瓶御寒药膏与十五两盘缠。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 0
+          },
+          "fail": {
+            "text": "雪地湿滑你收招略慢，雪山派弟子笑着扶你一把。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "拱手致谢并依言避开冰谷",
+          "success": {
+            "text": "正派弟子指明平缓雪径，让你省去不少气力。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "kl_03",
+      "isOriginal": true,
+      "region": "zone_kunlun_snow",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "千年玄冰洞窟",
+      "body": "悬崖背阴处现出一座晶莹剔透的玄冰洞窟，洞内寒气逼人，却隐约可见冰柱中封着几株泛着淡蓝微光的冰莲。昆仑雪岭寒气透骨，山谷回风呼啸不绝，行至高寒险地尤须谨慎行事。",
+      "conditions": {
+        "regions": [
+          "zone_kunlun_snow"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "运功抗寒破冰采得一株冰莲",
+          "req": {
+            "attr": "qi",
+            "dc": 13
+          },
+          "success": {
+            "text": "你真气护体震裂表层坚冰，采得上品冰莲转手值二十八两银，内息更添几分凝练。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 0
+          },
+          "fail": {
+            "text": "玄冰寒气侵入指尖冻得你缩手退回，只得空手离去。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "借洞口清冷寒气打坐锤炼内息",
+          "success": {
+            "text": "虽未采莲，寒气淬炼却让你的真气更加精纯。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "kl_04",
+      "isOriginal": true,
+      "region": "zone_kunlun_snow",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "冰桥裂隙险渡",
+      "body": "深不见底的冰川裂谷上横跨着一座天然冰桥，桥面光洁如镜，阵阵山风吹得人站立不稳。漫天冰霜映得山道雪亮，此处步步皆有险机，你运起内息稳住心神细察。",
+      "conditions": {
+        "regions": [
+          "zone_kunlun_snow"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "足尖凝气稳步疾掠冰桥",
+          "req": {
+            "attr": "agi",
+            "dc": 13
+          },
+          "success": {
+            "text": "你步法轻灵如踏雪无痕，眨眼跃过冰桥，还在对岸捡到前人遗落的二十两碎银。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 0
+          },
+          "fail": {
+            "text": "半途冰面打滑你俯身抱住冰棱才没坠谷，惊出一身冷汗。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "系紧麻绳匍匐缓慢挪过冰桥",
+          "success": {
+            "text": "虽然耗费时辰与体力，却万无一失。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "kl_05",
+      "isOriginal": true,
+      "region": "zone_kunlun_snow",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "日照金山奇景",
+      "body": "破晓朝阳洒向昆仑主峰，万丈雪峰瞬间被染成一片辉煌金红，云海翻涌壮美绝伦。雪峰巍峨直插云霄，寒风扑面之际，你迅速判断眼前局面的轻重缓急。",
+      "conditions": {
+        "regions": [
+          "zone_kunlun_snow"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ],
+        "weathers": [
+          "clear"
+        ]
+      },
+      "choices": [
+        {
+          "label": "迎着朝阳吐纳紫气感悟天威",
+          "req": {
+            "attr": "mind",
+            "dc": 12
+          },
+          "success": {
+            "text": "天地壮阔涤荡胸襟，你只觉灵台空明、武学瓶颈隐隐松动。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 0
+          },
+          "fail": {
+            "text": "雪光刺眼看得双目微酸，急忙闭目养神。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "趁晴朗好天气加快攀越雪岭",
+          "success": {
+            "text": "日照融雪路况转好，脚程快了不少。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "kl_06",
+      "isOriginal": true,
+      "region": "zone_kunlun_snow",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "雪豹守巢对峙",
+      "body": "雪坡岩洞口，一头通体银白的昆仑雪豹正弓背低吼，护着身后的两只幼崽，眼神充满警惕。昆仑雪岭寒气透骨，山谷回风呼啸不绝，行至高寒险地尤须谨慎行事。",
+      "conditions": {
+        "regions": [
+          "zone_kunlun_snow"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "缓缓后退绕道绝不惊扰母兽",
+          "req": {
+            "attr": "wil",
+            "dc": 11
+          },
+          "success": {
+            "text": "雪豹见你无恶意竟收回利爪，你绕行时在坡下意外拾得一块寒玉原石值二十两银。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 0
+          },
+          "fail": {
+            "text": "雪豹依然紧盯不放，你屏息退了半里才脱险。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "掷出半块风干肉示好借道",
+          "success": {
+            "text": "雪豹嗅了嗅肉干叼回洞中，让你安稳通过。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "kl_07",
+      "isOriginal": true,
+      "region": "zone_kunlun_snow",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "冻僵山羊救雪",
+      "body": "积雪深沟里困着一头浑身结霜的昆仑岩羊，蹄子卡在岩缝里动弹不得，眼看就要冻僵。漫天冰霜映得山道雪亮，此处步步皆有险机，你运起内息稳住心神细察。",
+      "conditions": {
+        "regions": [
+          "zone_kunlun_snow"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "撬开岩缝救出岩羊并顺势探路",
+          "req": {
+            "attr": "str",
+            "dc": 12
+          },
+          "success": {
+            "text": "岩羊脱困后轻盈跃上隐秘羊肠小道，你顺着它的足迹走出雪沟，省去半日绕路还拾得十八两银。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 0
+          },
+          "fail": {
+            "text": "岩缝冻得太死你撬得虎口发麻才放跑岩羊。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "不耗体力沿着原定雪道稳步前行",
+          "success": {
+            "text": "保存气力安然翻过山梁，收拾行囊从容继续赶路。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "kl_08",
+      "isOriginal": true,
+      "region": "zone_kunlun_snow",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "雪屋猎人烤茶",
+      "body": "寒风呼啸的山坳里亮起一点橘黄火光，一名昆仑老猎人正在石垒雪屋里煮酥油茶，招呼你进屋避寒。雪峰巍峨直插云霄，寒风扑面之际，你迅速判断眼前局面的轻重缓急。",
+      "conditions": {
+        "regions": [
+          "zone_kunlun_snow"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "付八两茶资畅饮酥油茶听山闻",
+          "req": {
+            "attr": "con",
+            "dc": 11
+          },
+          "success": {
+            "text": "滚烫酥油茶瞬间暖透肺腑，老猎人还告诉你几处雪山隐藏药谷位置，气血大复。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 0
+          },
+          "fail": {
+            "text": "酥油茶味道厚重你喝不大惯，好在暖了身子。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "借火烤干靴袜留份干粮作谢",
+          "success": {
+            "text": "寒气尽去，脚步重新轻快起来。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "kl_09",
+      "isOriginal": true,
+      "region": "zone_kunlun_snow",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "古道冰封石碑",
+      "body": "半埋在冰雪中的一块古老石碑露出半截，上书前代昆仑游侠留下的冰心诀残句，字迹苍劲有力。昆仑雪岭寒气透骨，山谷回风呼啸不绝，行至高寒险地尤须谨慎行事。",
+      "conditions": {
+        "regions": [
+          "zone_kunlun_snow"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "扫雪研读石碑冰心残句",
+          "req": {
+            "attr": "int",
+            "dc": 13
+          },
+          "success": {
+            "text": "你细细体会其中以静制躁之理，内息顿时沉稳许多，武学修为精进。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 0
+          },
+          "fail": {
+            "text": "碑文多半被冻裂剥落，看了半天收获寥寥。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "拂去碑顶积雪行礼离去",
+          "success": {
+            "text": "敬重前贤，心境平和，收拾行囊从容继续赶路。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "kl_10",
+      "isOriginal": true,
+      "region": "zone_kunlun_snow",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "白毛风里寻驿",
+      "body": "狂暴白毛风卷起漫天雪沫，能见度不足三步，前方山驿的红灯笼在风雪中若隐若现。漫天冰霜映得山道雪亮，此处步步皆有险机，你运起内息稳住心神细察。",
+      "conditions": {
+        "regions": [
+          "zone_kunlun_snow"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ],
+        "weathers": [
+          "blizzard"
+        ]
+      },
+      "choices": [
+        {
+          "label": "凝神辨位稳步护送同路客商入驿",
+          "req": {
+            "attr": "per",
+            "dc": 13
+          },
+          "success": {
+            "text": "你凭过人眼力带两名落单客商平安摸进山驿，客商感激涕零凑出二十二两酬银。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 0
+          },
+          "fail": {
+            "text": "风雪实在太猛你走偏半里，冻得手指发僵才摸到驿门。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "就近躲进避风雪窝等风势减弱",
+          "success": {
+            "text": "熬过最猛一阵白毛风后再稳步入驿。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "kl_11",
+      "isOriginal": true,
+      "region": "zone_kunlun_snow",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "寒玉碎矿拾遗",
+      "body": "冰川融水冲刷出的碎石滩上，散落着几块泛着莹润寒光的碎玉石，虽不大却颇受铸兵匠人喜爱。雪峰巍峨直插云霄，寒风扑面之际，你迅速判断眼前局面的轻重缓急。",
+      "conditions": {
+        "regions": [
+          "zone_kunlun_snow"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "细心挑拣成色最纯的寒玉碎料",
+          "req": {
+            "attr": "per",
+            "dc": 12
+          },
+          "success": {
+            "text": "你挑出三块上等寒玉髓，转手卖给城镇铁铺稳赚二十两银。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 0
+          },
+          "fail": {
+            "text": "冰水刺骨你挑错了几块寻常白石英，只值几两碎银。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "捡一块随身把玩静心宁神",
+          "success": {
+            "text": "寒玉清凉贴身，令你头脑始终清明。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "kl_12",
+      "isOriginal": true,
+      "region": "zone_kunlun_snow",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "雪岭采参客求助",
+      "body": "一名背着红绳竹篓的采参老汉在冰坡崴了脚，背篓里满是辛辛苦苦采来的昆仑草药，孤立无援。昆仑雪岭寒气透骨，山谷回风呼啸不绝，行至高寒险地尤须谨慎行事。",
+      "conditions": {
+        "regions": [
+          "zone_kunlun_snow"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "背负老汉护送至山脚集镇",
+          "req": {
+            "attr": "body",
+            "dc": 12
+          },
+          "success": {
+            "text": "你稳稳背着老汉走完五里雪坡，老汉感激不尽奉上二十两谢银与珍贵草药。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 0
+          },
+          "fail": {
+            "text": "雪坡太滑背着人极耗气力，累得你气喘吁吁。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "替他用木枝夹板固定脚踝并留下干粮",
+          "success": {
+            "text": "老汉连声道谢，撑着拐杖慢慢下山。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "kl_13",
+      "isOriginal": true,
+      "region": "zone_kunlun_snow",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "雪松挂冰听韵",
+      "body": "满山雪松垂满晶莹冰棱，山风拂过叮当作响，竟宛如万千玉磬齐鸣，清越动人。漫天冰霜映得山道雪亮，此处步步皆有险机，你运起内息稳住心神细察。",
+      "conditions": {
+        "regions": [
+          "zone_kunlun_snow"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "停步闭目聆听冰棱玉磬之音",
+          "req": {
+            "attr": "mind",
+            "dc": 12
+          },
+          "success": {
+            "text": "清越之声荡涤杂念，你心境透彻，修为悄然增长。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 0
+          },
+          "fail": {
+            "text": "站得太久寒风透骨，打了两个喷嚏赶紧迈步。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "折一截冰棱含化润喉继续赶路",
+          "success": {
+            "text": "冰凉甘冽，解了长途口渴。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "kl_14",
+      "isOriginal": true,
+      "region": "zone_kunlun_snow",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "盗猎雪狐恶客",
+      "body": "雪谷树林里两名黑衣偷猎客正用毒烟熏洞捕杀珍稀白狐，见你路过竟拔刀威胁让你少管闲事。雪峰巍峨直插云霄，寒风扑面之际，你迅速判断眼前局面的轻重缓急。",
+      "conditions": {
+        "regions": [
+          "zone_kunlun_snow"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "出手教训盗猎客毁掉毒烟筒",
+          "req": {
+            "attr": "str",
+            "dc": 13
+          },
+          "success": {
+            "text": "你三两招放倒二人震碎毒烟，缴获二十两赃银，洞中白狐探头轻鸣致意。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 0
+          },
+          "fail": {
+            "text": "偷猎客撒出毒粉偷袭，你屏息逼退对方却略损气血。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "高声呼喊雪山派巡山名号惊走恶客",
+          "success": {
+            "text": "二人闻听雪山派名号吓得丢下猎具仓皇逃窜。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "kl_15",
+      "isOriginal": true,
+      "region": "zone_kunlun_snow",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "雪原温泉煮蛋",
+      "body": "山脚一处冒着热气的硫磺泉边，几名过路药商正用竹篮吊着鸡蛋在泉里煮食，香气四溢。昆仑雪岭寒气透骨，山谷回风呼啸不绝，行至高寒险地尤须谨慎行事。",
+      "conditions": {
+        "regions": [
+          "zone_kunlun_snow"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "搭伙买几枚温泉熟蛋补充体力",
+          "req": {
+            "attr": "con",
+            "dc": 10
+          },
+          "success": {
+            "text": "热乎乎的熟蛋下肚暖胃又顶饿，气血恢复饱满。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 0
+          },
+          "fail": {
+            "text": "泉水略带硫磺味，吃罢倒也饱腹。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "顺手用温水洗去满脸风霜",
+          "success": {
+            "text": "精神一振，轻装上路，收拾行囊从容继续赶路。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "ls_01",
+      "isOriginal": true,
+      "region": "zone_lingshan",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "灵山古道扫阶僧",
+      "body": "灵山千级青石阶云雾缭绕，一名年迈灰衣僧人正用竹帚一丝不苟清扫落叶，扫帚划过石面竟隐含圆转卸力之妙。古道松风清幽，佛门圣地脚下向来善恶分明，你静心端详眼前情形。",
+      "conditions": {
+        "regions": [
+          "zone_lingshan"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "驻足细观扫阶身法领悟卸力诀",
+          "req": {
+            "attr": "per",
+            "dc": 13
+          },
+          "success": {
+            "text": "你盯着竹帚起落半刻，竟悟出一缕四两拨千斤的化劲法门，武学修为精进。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 4
+          },
+          "fail": {
+            "text": "老僧扫得平平无奇，你看了许久只觉眼酸。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "合十助老僧扫完这段石阶",
+          "success": {
+            "text": "老僧微笑赠你两块素斋胡饼，心境格外平和。",
+            "silver": 5,
+            "ration": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "ls_02",
+      "isOriginal": true,
+      "region": "zone_lingshan",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "香客遗落布施袋",
+      "body": "灵山朝圣山道石凳上，一名香客匆忙离去时落下沉甸甸的布施布袋，里面装着三十余两香油银子。山雾在石阶间缓缓流淌，此刻动静皆在眼底，你暗自思忖如何应对最妥。",
+      "conditions": {
+        "regions": [
+          "zone_lingshan"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "快步追上前山石亭归还香客",
+          "req": {
+            "attr": "agi",
+            "dc": 12
+          },
+          "success": {
+            "text": "香客正急得满头大汗，见失物复得千恩万谢，硬塞给你二十两酬谢并赞你佛门善缘。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 4
+          },
+          "fail": {
+            "text": "山道岔路太多未能追上，你只得将银袋交予前方知客僧登记。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "将布袋原封交予路旁佛殿功德箱",
+          "success": {
+            "text": "虽未取分文，心头澄明善功大增。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "ls_03",
+      "isOriginal": true,
+      "region": "zone_lingshan",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "云海佛光奇象",
+      "body": "雨后灵山云海翻腾，日光穿透薄雾竟在云端映出一圈七彩佛光环，将你的身影罩在其中，玄妙非凡。灵山云雾缭绕，远处隐约传来清越钟磐之声，令这番路遇平添几分禅意。",
+      "conditions": {
+        "regions": [
+          "zone_lingshan"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ],
+        "weathers": [
+          "fog",
+          "rain"
+        ]
+      },
+      "choices": [
+        {
+          "label": "借此奇象盘膝冥想凝练心神",
+          "req": {
+            "attr": "wil",
+            "dc": 13
+          },
+          "success": {
+            "text": "灵台一片空明毫无杂念，你顺势运转内息，真气修为精进颇丰。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 4
+          },
+          "fail": {
+            "text": "雾气忽散佛光转瞬即逝，只留满袖湿气。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "合十赞叹造化之奇便继续登山",
+          "success": {
+            "text": "心情愉悦，脚下步伐轻快了许多。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "ls_04",
+      "isOriginal": true,
+      "region": "zone_lingshan",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "古刹斋堂借饭",
+      "body": "午时行经灵山半山小寺，斋堂飘出清淡豆花与蒸馒头香气，知客小僧热情邀过路旅人入内用一顿免费素斋。古道松风清幽，佛门圣地脚下向来善恶分明，你静心端详眼前情形。",
+      "conditions": {
+        "regions": [
+          "zone_lingshan"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "用罢素斋并随喜十两香火钱",
+          "req": {
+            "attr": "wil",
+            "dc": 11
+          },
+          "success": {
+            "text": "一顿热素斋吃得脾胃舒坦，气血全复，知客僧还回赠你一包灵山甘露茶。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 4
+          },
+          "fail": {
+            "text": "素斋清淡寡油，你只填了个半饱便起身。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "帮忙劈完院里半堆柴火换一顿饱饭",
+          "success": {
+            "text": "既饱腹又活动了筋骨，知客僧对你连声称赞。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "ls_05",
+      "isOriginal": true,
+      "region": "zone_lingshan",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "山猴抢夺香囊",
+      "body": "灵山古道一群通人性的野猴拦路讨食，领头大猴眼疾手快竟一把扯下同行女香客的绣花香囊跃上高枝。山雾在石阶间缓缓流淌，此刻动静皆在眼底，你暗自思忖如何应对最妥。",
+      "conditions": {
+        "regions": [
+          "zone_lingshan"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "施展轻功跃树夺回香囊",
+          "req": {
+            "attr": "agi",
+            "dc": 12
+          },
+          "success": {
+            "text": "你身手比灵猴更疾，一把夺回香囊安然落地，女香客感激奉上二十两酬银。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 4
+          },
+          "fail": {
+            "text": "野猴滑溜得紧，你追了三棵树才用干饼换回香囊。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "掏出一块干饼抛给猴王换回香囊",
+          "success": {
+            "text": "猴王美滋滋接过干饼丢下香囊，皆大欢喜。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "ls_06",
+      "isOriginal": true,
+      "region": "zone_lingshan",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "石窟经文辩禅",
+      "body": "灵山石窟凉亭内，两名云游僧人正为一段金刚经偈争辩不休，见你气息沉凝，合十请你也说一句见解。灵山云雾缭绕，远处隐约传来清越钟磐之声，令这番路遇平添几分禅意。",
+      "conditions": {
+        "regions": [
+          "zone_lingshan"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "以江湖历练切入道出贴切见解",
+          "req": {
+            "attr": "int",
+            "dc": 13
+          },
+          "success": {
+            "text": "你一句平实之言切中要害，二僧抚掌大赞，赠你一卷抄本心经与二十两盘缠。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 4
+          },
+          "fail": {
+            "text": "你对佛理一知半解说了两句外行话，二僧微笑合十未予计较。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "微笑合十谦称俗人不敢妄议佛法",
+          "success": {
+            "text": "二僧赞你谦逊，请你喝了一碗山泉清茶。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "ls_07",
+      "isOriginal": true,
+      "region": "zone_lingshan",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "药师谷采灵草",
+      "body": "灵山幽谷石壁潮湿，生满几味外头难见的佛门清心草，正巧一名寺中药僧因采药绳索磨损不敢下崖。古道松风清幽，佛门圣地脚下向来善恶分明，你静心端详眼前情形。",
+      "conditions": {
+        "regions": [
+          "zone_lingshan"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "接过麻绳下崖替药僧采得清心草",
+          "req": {
+            "attr": "agi",
+            "dc": 12
+          },
+          "success": {
+            "text": "你稳稳采回满篮清心草，药僧欢喜异常，分你两瓶上等清心伤药与十八两谢仪。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 4
+          },
+          "fail": {
+            "text": "石壁青苔湿滑蹭破了袖口，好在采回了几株草药。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "把自己的结实备用绳借给药僧",
+          "success": {
+            "text": "药僧平安采完药草，赠你一份干粮作谢。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "ls_08",
+      "isOriginal": true,
+      "region": "zone_lingshan",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "假化缘恶僧讹诈",
+      "body": "灵山外围官道茶摊，两名满嘴酒肉气的假和尚强塞给老农几张破纸符，竟开口勒索三十两消灾钱。山雾在石阶间缓缓流淌，此刻动静皆在眼底，你暗自思忖如何应对最妥。",
+      "conditions": {
+        "regions": [
+          "zone_lingshan"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "当场揭穿假和尚并将其赶走",
+          "req": {
+            "attr": "str",
+            "dc": 12
+          },
+          "success": {
+            "text": "你一掌拍碎假和尚木鱼喝退恶徒，老农跪地感恩，周边茶客纷纷敬茶赞誉，还搜出十五两赃银。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 4
+          },
+          "fail": {
+            "text": "假和尚耍赖撒泼耽搁了半刻，总算把他们轰走。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "通知附近灵山巡山护院僧处置",
+          "success": {
+            "text": "护院武僧赶来当场拿人，大快人心。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "ls_09",
+      "isOriginal": true,
+      "region": "zone_lingshan",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "暮鼓晨钟涤心",
+      "body": "黄昏时分灵山大小寺院同时敲响暮鼓，浑厚鼓声层层叠叠回荡山谷，震得人胸臆舒畅。灵山云雾缭绕，远处隐约传来清越钟磐之声，令这番路遇平添几分禅意。",
+      "conditions": {
+        "regions": [
+          "zone_lingshan"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "随鼓点韵律调整呼吸吐纳",
+          "req": {
+            "attr": "qi",
+            "dc": 12
+          },
+          "success": {
+            "text": "内息竟与百年古鼓共振共鸣，你浑身经脉舒张，修为精进一截。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 4
+          },
+          "fail": {
+            "text": "鼓声太响震得耳膜微鸣，只当听个庄严热闹。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "静立石阶目送夕阳沉入云海",
+          "success": {
+            "text": "旅途尘嚣尽洗，精力大增。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "ls_10",
+      "isOriginal": true,
+      "region": "zone_lingshan",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "禅院残棋求破",
+      "body": "山门外石亭摆着一局三日无人能破的珍珑残棋，亭主老僧笑称凡能破局者便赠一瓶寺中珍藏甘露丸。古道松风清幽，佛门圣地脚下向来善恶分明，你静心端详眼前情形。",
+      "conditions": {
+        "regions": [
+          "zone_lingshan"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "凝神推演连弃二子破开死局",
+          "req": {
+            "attr": "int",
+            "dc": 13
+          },
+          "success": {
+            "text": "老僧拍案叫绝，当场奉上甘露丸与二十两香油润笔，服用后气血修为皆涨。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 4
+          },
+          "fail": {
+            "text": "推演半刻仍陷死劫，只得拱手认输。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "观棋片刻喝盏清茶便下山",
+          "success": {
+            "text": "心神舒缓，不染胜负执念。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "ls_11",
+      "isOriginal": true,
+      "region": "zone_lingshan",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "灵山古泉洗尘",
+      "body": "石阶旁一泓从石雕龙口涌出的甘泉终年不竭，水质清甜微温，传闻饮之可解山间瘴疲。山雾在石阶间缓缓流淌，此刻动静皆在眼底，你暗自思忖如何应对最妥。",
+      "conditions": {
+        "regions": [
+          "zone_lingshan"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "畅饮古泉并顺势调理内伤暗疾",
+          "req": {
+            "attr": "con",
+            "dc": 11
+          },
+          "success": {
+            "text": "泉水入腹化作一股清凉生机，你连日积累的疲乏暗伤尽数好转。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 4
+          },
+          "fail": {
+            "text": "一口气喝得太急略微撑胃，歇了半刻才走。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "灌满随身水囊继续赶路",
+          "success": {
+            "text": "一路都有甘甜泉水相伴，收拾行囊从容继续赶路。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "ls_12",
+      "isOriginal": true,
+      "region": "zone_lingshan",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "佛塔风铃预警",
+      "body": "路过灵山七层古塔，檐角铁马风铃忽无风急响，你心生警觉，果然见塔后窜出两名专劫香客的蒙面飞贼。灵山云雾缭绕，远处隐约传来清越钟磐之声，令这番路遇平添几分禅意。",
+      "conditions": {
+        "regions": [
+          "zone_lingshan"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "疾步拦截夺回被窃香客财物",
+          "req": {
+            "attr": "agi",
+            "dc": 13
+          },
+          "success": {
+            "text": "你身法如风瞬间放倒飞贼，将财物归还失主，获赠二十二两谢银与善名。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 4
+          },
+          "fail": {
+            "text": "飞贼借塔身阴影遁走，只追回半袋散银。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "高声示警惊跑飞贼保住香客平安",
+          "success": {
+            "text": "飞贼闻声仓皇逃入密林，香客连声称谢。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "ls_13",
+      "isOriginal": true,
+      "region": "zone_lingshan",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "枯禅老树落果",
+      "body": "山谷一棵千年菩提古树落下满地圆润菩提子，色泽温润如玉，过往香客正弯腰拾取。古道松风清幽，佛门圣地脚下向来善恶分明，你静心端详眼前情形。",
+      "conditions": {
+        "regions": [
+          "zone_lingshan"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "静心挑选一串品相极佳的菩提子",
+          "req": {
+            "attr": "per",
+            "dc": 12
+          },
+          "success": {
+            "text": "你挑出十八颗纹理天成的极品菩提子，遇上识货香客愿出二十两收购。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 4
+          },
+          "fail": {
+            "text": "拣了半天多是普通果核，权当留作纪念。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "只拾一颗揣入怀中求个平安",
+          "success": {
+            "text": "心境安宁，步伐稳健，收拾行囊从容继续赶路。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "ls_14",
+      "isOriginal": true,
+      "region": "zone_lingshan",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "石桥修缮募工",
+      "body": "灵山溪涧一座青石小桥被山洪冲松了几块桥板，两名寺僧正吃力地抬着新石板准备修补。山雾在石阶间缓缓流淌，此刻动静皆在眼底，你暗自思忖如何应对最妥。",
+      "conditions": {
+        "regions": [
+          "zone_lingshan"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "运劲上前三两下将新石板铺平",
+          "req": {
+            "attr": "str",
+            "dc": 12
+          },
+          "success": {
+            "text": "你臂力沉稳石板严丝合缝，寺僧合十盛赞，赠你二十两谢银与一份素饼。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 4
+          },
+          "fail": {
+            "text": "石板沉重湿滑蹭破了手指，好在顺利修好了石桥。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "留下一份干粮与几两银助其修桥",
+          "success": {
+            "text": "善举结缘，寺僧为你诵经祈福。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "ls_15",
+      "isOriginal": true,
+      "region": "zone_lingshan",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "山雾茶农炒青",
+      "body": "灵山云雾茶园里茶农正支起铁锅翻炒新茶，满山清香扑鼻，让人忍不住放慢脚步。灵山云雾缭绕，远处隐约传来清越钟磐之声，令这番路遇平添几分禅意。",
+      "conditions": {
+        "regions": [
+          "zone_lingshan"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "花十两银买一包云雾新茶并歇脚",
+          "req": {
+            "attr": "mind",
+            "dc": 11
+          },
+          "success": {
+            "text": "饮罢头道灵山新茶，你只觉眼明心亮，赶路效率大增。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 4
+          },
+          "fail": {
+            "text": "新茶略带青涩，倒也提神醒脑。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "向茶农问清前方下山近道",
+          "success": {
+            "text": "顺着茶农指点的石径省下不少脚程。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "sw_01",
+      "isOriginal": true,
+      "region": "zone_south_wildlands",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "南荒瘴林闭气",
+      "body": "南荒密林升起大片淡紫毒瘴，草木枯萎蚊虫绝迹，同行一名采药客商不慎吸入一口，顿时头晕目眩站立不稳。密林幽暗难测，古藤遮天蔽日，你屏息凝神仔细分辨眼前是福是祸。",
+      "conditions": {
+        "regions": [
+          "zone_south_wildlands"
+        ],
+        "routeTypes": [
+          "wilds_track"
+        ],
+        "weathers": [
+          "miasma",
+          "fog"
+        ]
+      },
+      "choices": [
+        {
+          "label": "运起真气护住心脉背商冲出瘴区",
+          "req": {
+            "attr": "con",
+            "dc": 13
+          },
+          "success": {
+            "text": "你屏息运功疾奔三里将客商背至高坡清风处，客商感激涕零奉上二十五两救命银。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 0
+          },
+          "fail": {
+            "text": "瘴气钻入鼻腔令你气血翻涌，拼力冲出后咳了半天。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "掏出解毒湿布掩住口鼻绕行高坡",
+          "success": {
+            "text": "虽多绕半个时辰，却安然避开浓瘴。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "sw_02",
+      "isOriginal": true,
+      "region": "zone_south_wildlands",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "古藤毒蟒拦径",
+      "body": "南荒幽暗古道上方一棵巨榕垂满粗藤，其中一根忽睁开竖瞳吐出猩红信子，竟是一条碗口粗的斑斓毒蟒。南疆山野险象环生却也奇珍遍地，你收紧行囊暗暗做好应对准备。",
+      "conditions": {
+        "regions": [
+          "zone_south_wildlands"
+        ],
+        "routeTypes": [
+          "wilds_track"
+        ]
+      },
+      "choices": [
+        {
+          "label": "抢先一击震退毒蟒取其蟒胆",
+          "req": {
+            "attr": "str",
+            "dc": 13
+          },
+          "success": {
+            "text": "你出招果决重创毒蟒七寸，取下珍稀蟒胆值二十五两银，更得解毒良效。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 0
+          },
+          "fail": {
+            "text": "毒蟒甩尾力大无穷扫中你肩头，苦战半刻才将其赶入密林。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "悄然退后绕开巨榕树冠",
+          "success": {
+            "text": "不与荒野猛兽缠斗，安稳通过。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "sw_03",
+      "isOriginal": true,
+      "region": "zone_south_wildlands",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "南荒蛊寨集市",
+      "body": "密林深处一处吊脚楼山寨正赶墟市，苗疆风格药贩摆满奇特虫草与驱瘴香囊，见外乡武人颇为好奇。南荒林深草密，湿热瘴气与虫鸣交织，荒野之中任何风吹草动都不可轻忽。",
+      "conditions": {
+        "regions": [
+          "zone_south_wildlands"
+        ],
+        "routeTypes": [
+          "wilds_track"
+        ]
+      },
+      "choices": [
+        {
+          "label": "以礼相待换取两包秘制驱瘴香囊",
+          "req": {
+            "attr": "int",
+            "dc": 12
+          },
+          "success": {
+            "text": "你懂山寨规矩赢得药贩好感，花少许碎银换得极品解毒香囊，转手能赚二十两。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 0
+          },
+          "fail": {
+            "text": "言语不大通顺多花了几两冤枉钱，好在香囊管用。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "静静浏览一番买两块竹筒饭充饥",
+          "success": {
+            "text": "竹筒糯米饭清香软糯，补足干粮气力。",
+            "silver": 5,
+            "ration": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "sw_04",
+      "isOriginal": true,
+      "region": "zone_south_wildlands",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "荒荡山外血衣暗哨",
+      "body": "行经荒荡山外围荒岭，草丛里忽闪过两道血红衣角，显是血衣教外围暗哨正暗中清点过往孤身旅人。密林幽暗难测，古藤遮天蔽日，你屏息凝神仔细分辨眼前是福是祸。",
+      "conditions": {
+        "regions": [
+          "zone_south_wildlands"
+        ],
+        "routeTypes": [
+          "wilds_track"
+        ]
+      },
+      "choices": [
+        {
+          "label": "果断突袭拔除暗哨缴获密银",
+          "req": {
+            "attr": "agi",
+            "dc": 13
+          },
+          "success": {
+            "text": "你先发制人打得两名血衣教徒措手不及，缴获二十五两赃银与正道善功。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 4
+          },
+          "fail": {
+            "text": "暗哨诡计多端掷出毒砂遁走，你急忙闪避仍被擦伤。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "隐匿气息借密林阴影悄然绕开",
+          "success": {
+            "text": "避开魔道耳目，平安穿过荒岭。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "sw_05",
+      "isOriginal": true,
+      "region": "zone_south_wildlands",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "暴雨泥沼救马",
+      "body": "南荒热带暴雨倾盆而下，小径低洼处化作吞人泥沼，一名本地猎户的猎犬与驮马双双陷入泥潭拼命挣扎。南疆山野险象环生却也奇珍遍地，你收紧行囊暗暗做好应对准备。",
+      "conditions": {
+        "regions": [
+          "zone_south_wildlands"
+        ],
+        "routeTypes": [
+          "wilds_track"
+        ],
+        "weathers": [
+          "rain",
+          "storm"
+        ]
+      },
+      "choices": [
+        {
+          "label": "借古树藤蔓合力将人畜拉出泥沼",
+          "req": {
+            "attr": "str",
+            "dc": 12
+          },
+          "success": {
+            "text": "你双手紧攥粗藤稳步发力，硬生生将驮马拉回实土，猎户感恩戴德奉上二十两银与野味肉干。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 0
+          },
+          "fail": {
+            "text": "泥沼吸力极大拉得你浑身泥浆，耗去不少体力。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "砍来树枝铺垫成临时木排助其脱困",
+          "success": {
+            "text": "办法巧妙省力，猎户对你佩服不已。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "sw_06",
+      "isOriginal": true,
+      "region": "zone_south_wildlands",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "食人奇花陷阱",
+      "body": "幽谷潮湿处盛开着数朵鲜艳如血的巨型怪花，散发甜腻异香，花瓣边缘却散落着几具小型野兽白骨。南荒林深草密，湿热瘴气与虫鸣交织，荒野之中任何风吹草动都不可轻忽。",
+      "conditions": {
+        "regions": [
+          "zone_south_wildlands"
+        ],
+        "routeTypes": [
+          "wilds_track"
+        ]
+      },
+      "choices": [
+        {
+          "label": "屏息斩断花茎采下罕见奇花汁液",
+          "req": {
+            "attr": "per",
+            "dc": 13
+          },
+          "success": {
+            "text": "你避开毒雾稳稳割下花囊，此汁液是配制上等金疮药的奇珍，卖得二十四两银。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 0
+          },
+          "fail": {
+            "text": "花囊猛然喷出酸液腐蚀了你的靴面，急忙跃开。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "远远绕开怪花丛绝不沾惹",
+          "success": {
+            "text": "谨记南荒越艳越毒的古训，安稳绕道。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "sw_07",
+      "isOriginal": true,
+      "region": "zone_south_wildlands",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "悬崖竹索飞渡",
+      "body": "湍急峡谷两岸仅靠两根碗口粗的竹索相连，竹索因潮湿略显松弛，谷底浪涛轰鸣。密林幽暗难测，古藤遮天蔽日，你屏息凝神仔细分辨眼前是福是祸。",
+      "conditions": {
+        "regions": [
+          "zone_south_wildlands"
+        ],
+        "routeTypes": [
+          "wilds_track"
+        ]
+      },
+      "choices": [
+        {
+          "label": "抓稳竹索借势凌空荡过深谷",
+          "req": {
+            "attr": "agi",
+            "dc": 13
+          },
+          "success": {
+            "text": "你身轻如燕几个纵跃便稳落对岸，还顺手替后方山民拉稳绳索，获赠十八两谢银。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 0
+          },
+          "fail": {
+            "text": "行至谷心竹索剧烈晃动，你死死抱紧竹索惊出一身冷汗。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "多绕半日路程寻找下游石桥",
+          "success": {
+            "text": "虽费些干粮时辰，但步步踏实。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "sw_08",
+      "isOriginal": true,
+      "region": "zone_south_wildlands",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "密林古祭石碑",
+      "body": "藤蔓缠绕的南荒深林里藏着一座苔藓斑驳的远古巫祭石台，石壁刻着奇异兽形吐纳姿态。南疆山野险象环生却也奇珍遍地，你收紧行囊暗暗做好应对准备。",
+      "conditions": {
+        "regions": [
+          "zone_south_wildlands"
+        ],
+        "routeTypes": [
+          "wilds_track"
+        ]
+      },
+      "choices": [
+        {
+          "label": "拂去青苔揣摩远古兽形劲力",
+          "req": {
+            "attr": "body",
+            "dc": 13
+          },
+          "success": {
+            "text": "你效仿兽形舒展筋骨，竟觉气血奔涌力道大增，武学修为悄然精进。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 0
+          },
+          "fail": {
+            "text": "石壁图案太过诡异看了头晕目眩，连忙移开视线。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "不乱动古迹默默退出密林",
+          "success": {
+            "text": "心怀敬畏安然前行，收拾行囊从容继续赶路。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "sw_09",
+      "isOriginal": true,
+      "region": "zone_south_wildlands",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "毒蜂巢下寻灵果",
+      "body": "一株野芭蕉与朱果树共生崖畔，几枚晶莹朱果熟透欲坠，上方却悬着一大窝南荒虎头毒蜂。南荒林深草密，湿热瘴气与虫鸣交织，荒野之中任何风吹草动都不可轻忽。",
+      "conditions": {
+        "regions": [
+          "zone_south_wildlands"
+        ],
+        "routeTypes": [
+          "wilds_track"
+        ]
+      },
+      "choices": [
+        {
+          "label": "轻身点枝摘果后瞬间远遁",
+          "req": {
+            "attr": "agi",
+            "dc": 13
+          },
+          "success": {
+            "text": "你身法迅如鬼魅摘得三枚朱果瞬间跃出十丈，服下顿觉气血大盛、值二十两银。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 0
+          },
+          "fail": {
+            "text": "动静稍大惊动蜂群，被追出半里蜇肿了手臂。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "只采树下无蜂处野芭蕉充饥",
+          "success": {
+            "text": "清甜芭蕉垫腹，省心安全。",
+            "silver": 5,
+            "ration": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "sw_10",
+      "isOriginal": true,
+      "region": "zone_south_wildlands",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "溪谷采药女遇匪",
+      "body": "清溪旁两名流窜山匪正围堵一名背药篓的山寨少女，企图抢走她刚采到的百年何首乌。密林幽暗难测，古藤遮天蔽日，你屏息凝神仔细分辨眼前是福是祸。",
+      "conditions": {
+        "regions": [
+          "zone_south_wildlands"
+        ],
+        "routeTypes": [
+          "wilds_track"
+        ]
+      },
+      "choices": [
+        {
+          "label": "拔兵出手击退山匪救下少女",
+          "req": {
+            "attr": "str",
+            "dc": 12
+          },
+          "success": {
+            "text": "你两招击飞山匪兵刃将其吓跑，少女感激不尽赠你二十两谢银与一株新鲜止血草。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 0
+          },
+          "fail": {
+            "text": "山匪拼命反抗划破你衣袖，好在终究保住了少女与药篓。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "掷石震断树枝佯装大队援兵赶来",
+          "success": {
+            "text": "山匪疑神疑鬼立刻钻林逃窜，兵不血刃解围。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "sw_11",
+      "isOriginal": true,
+      "region": "zone_south_wildlands",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "湿热密林中暑",
+      "body": "南荒密林闷热如蒸笼，毫无一丝风气，行军半个时辰便觉汗如雨下、头昏脑涨。南疆山野险象环生却也奇珍遍地，你收紧行囊暗暗做好应对准备。",
+      "conditions": {
+        "regions": [
+          "zone_south_wildlands"
+        ],
+        "routeTypes": [
+          "wilds_track"
+        ],
+        "weathers": [
+          "scorching"
+        ]
+      },
+      "choices": [
+        {
+          "label": "寻找阴凉溪涧运功导引散热",
+          "req": {
+            "attr": "qi",
+            "dc": 12
+          },
+          "success": {
+            "text": "你盘坐溪石运起清凉内息，不仅暑气全消，内力运转更添几分顺滑。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 0
+          },
+          "fail": {
+            "text": "湿气太重越运功越闷热，只得泼水降温歇息良久。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "砍几片宽大芭蕉叶遮阳缓行",
+          "success": {
+            "text": "虽慢了些许脚程，却避免了中暑伤身。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "sw_12",
+      "isOriginal": true,
+      "region": "zone_south_wildlands",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "林间废弃猎屋",
+      "body": "暮色渐暗，林间空地现出一座无人废弃猎屋，屋内干草整洁，墙角还遗留着半袋风干盐巴与几根完好箭矢。南荒林深草密，湿热瘴气与虫鸣交织，荒野之中任何风吹草动都不可轻忽。",
+      "conditions": {
+        "regions": [
+          "zone_south_wildlands"
+        ],
+        "routeTypes": [
+          "wilds_track"
+        ]
+      },
+      "choices": [
+        {
+          "label": "仔细排查陷阱后安心借宿一宵",
+          "req": {
+            "attr": "per",
+            "dc": 11
+          },
+          "success": {
+            "text": "你细心拆掉门口一根防兽绊绳，安稳睡到天明，还拾得十八两碎银与一份干粮。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 0
+          },
+          "fail": {
+            "text": "未留神踩响门口警戒竹筒吓了一跳，一夜睡得不太踏实。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "在屋外空地生火露宿防备偷袭",
+          "success": {
+            "text": "火光明亮驱散蚊虫野兽，平安过夜。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "sw_13",
+      "isOriginal": true,
+      "region": "zone_south_wildlands",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "南荒异虫药商",
+      "body": "山道茶棚里，一名走南闯北的异虫药商正高价收购活捉的南荒千足毒蜈蚣，称只要抓到便给二十两现银。密林幽暗难测，古藤遮天蔽日，你屏息凝神仔细分辨眼前是福是祸。",
+      "conditions": {
+        "regions": [
+          "zone_south_wildlands"
+        ],
+        "routeTypes": [
+          "wilds_track"
+        ]
+      },
+      "choices": [
+        {
+          "label": "凭过人目力在腐木下活捉毒蜈蚣",
+          "req": {
+            "attr": "per",
+            "dc": 12
+          },
+          "success": {
+            "text": "你用竹夹稳稳夹住一条赤背毒蜈蚣交给药商，立时落袋二十二两现银。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 0
+          },
+          "fail": {
+            "text": "蜈蚣钻得飞快差点反咬手指，折腾半天徒劳无功。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "婉拒抓虫只向药商买一瓶驱虫油",
+          "success": {
+            "text": "抹上驱虫油后密林蚊虫退避三舍。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "sw_14",
+      "isOriginal": true,
+      "region": "zone_south_wildlands",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "山涧断木遇猴酒",
+      "body": "一棵雷劈中空的百年老树洞里竟溢出一股醇厚果香，凑近一看原是山猿藏了多年的天然野果猴儿酒。南疆山野险象环生却也奇珍遍地，你收紧行囊暗暗做好应对准备。",
+      "conditions": {
+        "regions": [
+          "zone_south_wildlands"
+        ],
+        "routeTypes": [
+          "wilds_track"
+        ]
+      },
+      "choices": [
+        {
+          "label": "舀取一葫芦猴儿酒运功吸收药力",
+          "req": {
+            "attr": "con",
+            "dc": 12
+          },
+          "success": {
+            "text": "猴儿酒辛辣甘醇化作澎湃热流，你气血暴涨、修为精进，余酒还值二十两银。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 0
+          },
+          "fail": {
+            "text": "酒劲霸道异常，喝了一口便醉得东倒西歪歇了半日。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "只抿一小口浅尝辄止留给山猿",
+          "success": {
+            "text": "神清气爽，未夺山林灵兽造化。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "sw_15",
+      "isOriginal": true,
+      "region": "zone_south_wildlands",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "南荒木鼓传讯",
+      "body": "远处山谷忽响起低沉富有节奏的木鼓声，本地向导神色一肃，告诉你那是山寨通知前方河谷有猛兽下山的警讯。南荒林深草密，湿热瘴气与虫鸣交织，荒野之中任何风吹草动都不可轻忽。",
+      "conditions": {
+        "regions": [
+          "zone_south_wildlands"
+        ],
+        "routeTypes": [
+          "wilds_track"
+        ]
+      },
+      "choices": [
+        {
+          "label": "听懂鼓点提前绕行山脊避险",
+          "req": {
+            "attr": "int",
+            "dc": 12
+          },
+          "success": {
+            "text": "你按鼓点方位避开猛兽路径，不仅毫发无损，还在山脊捡到一株成熟灵草值二十两银。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 0
+          },
+          "fail": {
+            "text": "鼓点繁复难懂，你多绕了些弯路耗去一点干粮。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "原地戒备握紧兵刃稳步慢行",
+          "success": {
+            "text": "一路警惕提防，有惊无险走出河谷。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    }
+  ]
+}

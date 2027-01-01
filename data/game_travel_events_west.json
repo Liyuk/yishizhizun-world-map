@@ -1,0 +1,1967 @@
+{
+  "pack": "west_regions",
+  "events": [
+    {
+      "id": "hh_01",
+      "isOriginal": true,
+      "region": "zone_hanhai",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "黄沙漫天寻窟",
+      "body": "瀚海骤起遮天蔽日的黑沙暴，狂风夹杂碎砾打得人脸生疼，驼铃声瞬间被吞没，前方只有一道模糊岩缝轮廓。大漠孤烟苍凉辽阔，沙丘起伏间危机与机缘并存，须得步步留神。",
+      "conditions": {
+        "regions": [
+          "zone_hanhai"
+        ],
+        "routeTypes": [
+          "desert_shortcut"
+        ],
+        "weathers": [
+          "sandstorm"
+        ]
+      },
+      "choices": [
+        {
+          "label": "顶风疾掠抢占背风岩窟",
+          "req": {
+            "attr": "con",
+            "dc": 13
+          },
+          "success": {
+            "text": "你护住口鼻抢先钻入岩窟躲过沙暴，还在窟内捡到前人遗落的二十两银与完整水囊。",
+            "silver": 20,
+            "practice": 4
+          },
+          "fail": {
+            "text": "风沙迷眼你踉跄摔倒，呛了一嘴黄沙，耗去不少气血才摸进岩窟。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "伏低身子紧贴沙丘背风面硬扛",
+          "success": {
+            "text": "虽灰头土脸消耗了干粮，总算熬过狂风。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "hh_02",
+      "isOriginal": true,
+      "region": "zone_hanhai",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "瀚海烈日蜃景",
+      "body": "正午瀚海热浪灼人，地平线上凭空浮现一片波光粼粼的绿洲湖泊，同行一名年轻商贩兴奋得就要弃路狂奔过去。热风裹挟细沙掠过耳畔，行至这等绝域，每一次停步都需仔细掂量。",
+      "conditions": {
+        "regions": [
+          "zone_hanhai"
+        ],
+        "routeTypes": [
+          "desert_shortcut"
+        ],
+        "weathers": [
+          "scorching"
+        ]
+      },
+      "choices": [
+        {
+          "label": "一把拉住商贩识破热浪蜃景",
+          "req": {
+            "attr": "per",
+            "dc": 12
+          },
+          "success": {
+            "text": "你指出那是烈日折射虚影，救了商贩一命，他心有余悸地奉上二十两谢银与半壶清水。",
+            "silver": 20,
+            "practice": 4
+          },
+          "fail": {
+            "text": "商贩执拗挣扎耽搁了半刻，好在最终被你拉回正路。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "分他一口清水劝其原地歇凉",
+          "success": {
+            "text": "商贩缓过神来连连道谢，赠你两块胡饼。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "hh_03",
+      "isOriginal": true,
+      "region": "zone_hanhai",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "流沙古碑露角",
+      "body": "一夜大风吹散沙丘，黄沙底下露出一截刻满西域古文的石碑，碑旁散落着几枚泛绿锈的古金币与半截弯刀。瀚海黄沙滚烫，水源与干粮比金银更贵重，你眯眼抵住风沙细细盘算。",
+      "conditions": {
+        "regions": [
+          "zone_hanhai"
+        ],
+        "routeTypes": [
+          "desert_shortcut"
+        ]
+      },
+      "choices": [
+        {
+          "label": "拂去黄沙拓印碑文并拾古币",
+          "req": {
+            "attr": "int",
+            "dc": 12
+          },
+          "success": {
+            "text": "你辨出碑上记载着一段古商路水源位置，连同古币一并折算赚得二十四两银。",
+            "silver": 20,
+            "practice": 4
+          },
+          "fail": {
+            "text": "流沙突陷你急忙抽身后退，只捡到两枚碎铜钱。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "不恋横财快步离开流沙区",
+          "success": {
+            "text": "你稳健绕开松软沙坑，安然前行。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "hh_04",
+      "isOriginal": true,
+      "region": "zone_hanhai",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "西域商队换水",
+      "body": "瀚海驿道旁，一支满载香料的西域商队水囊破裂急需淡水，愿用上等西域藏红花或现银向你换取两份补给。大漠孤烟苍凉辽阔，沙丘起伏间危机与机缘并存，须得步步留神。",
+      "conditions": {
+        "regions": [
+          "zone_hanhai"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ],
+        "hasCargo": true
+      },
+      "choices": [
+        {
+          "label": "公道换取西域香料转手生财",
+          "req": {
+            "attr": "int",
+            "dc": 12
+          },
+          "success": {
+            "text": "你匀出多余补给换得上等藏红花，净赚二十五两银子。",
+            "silver": 20,
+            "practice": 4
+          },
+          "fail": {
+            "text": "你水囊也不算宽裕，只换得十两辛苦钱。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "免费分出半囊清水结个善缘",
+          "success": {
+            "text": "胡商首领感激不尽，赠你一块避沙头巾与善名。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "hh_05",
+      "isOriginal": true,
+      "region": "zone_hanhai",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "沙蝎潜伏鞋履",
+      "body": "清晨拔营整理行囊时，你察觉放在沙地上的靴筒里传出轻微沙沙声，显是有剧毒瀚海金蝎钻了进去。热风裹挟细沙掠过耳畔，行至这等绝域，每一次停步都需仔细掂量。",
+      "conditions": {
+        "regions": [
+          "zone_hanhai"
+        ],
+        "routeTypes": [
+          "desert_shortcut"
+        ]
+      },
+      "choices": [
+        {
+          "label": "以剑鞘轻挑迅速击杀金蝎",
+          "req": {
+            "attr": "agi",
+            "dc": 12
+          },
+          "success": {
+            "text": "你手疾眼快挑出金蝎斩杀，干蝎尾是上好药材，卖给药铺值十八两银。",
+            "silver": 20,
+            "practice": 4
+          },
+          "fail": {
+            "text": "金蝎受惊窜出险些蜇伤指尖，你连退两步才踩死它。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "远远甩出靴子抖落沙蝎",
+          "success": {
+            "text": "金蝎迅速钻回沙地消失无踪，虚惊一场。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "hh_06",
+      "isOriginal": true,
+      "region": "zone_hanhai",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "枯骨路标指迷",
+      "body": "瀚海戈壁岔路口竖着一排风化白骨堆成的路标，其中一根木桩被人恶意挪转了方向，险些把过客引入绝水死谷。瀚海黄沙滚烫，水源与干粮比金银更贵重，你眯眼抵住风沙细细盘算。",
+      "conditions": {
+        "regions": [
+          "zone_hanhai"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ]
+      },
+      "choices": [
+        {
+          "label": "对照星象日影纠正路标方向",
+          "req": {
+            "attr": "per",
+            "dc": 12
+          },
+          "success": {
+            "text": "你细察日影与旧车辙将木桩扶正，恰巧路过的商队见状大为感激，奉上二十两酬银。",
+            "silver": 20,
+            "practice": 4
+          },
+          "fail": {
+            "text": "风沙磨平了车辙，你费了半天劲才勉强辨清方向。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "记下异状按自己判断稳步前行",
+          "success": {
+            "text": "你避开死谷平安抵达下处驿站。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "hh_07",
+      "isOriginal": true,
+      "region": "zone_hanhai",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "荒漠响尾毒蛇",
+      "body": "乱石滩中一条与砂石同色的沙漠响尾蛇盘踞阴凉处，嘶嘶作响拦在必经窄缝前。大漠孤烟苍凉辽阔，沙丘起伏间危机与机缘并存，须得步步留神。",
+      "conditions": {
+        "regions": [
+          "zone_hanhai"
+        ],
+        "routeTypes": [
+          "desert_shortcut"
+        ]
+      },
+      "choices": [
+        {
+          "label": "一击精准震晕毒蛇取其蛇胆",
+          "req": {
+            "attr": "agi",
+            "dc": 13
+          },
+          "success": {
+            "text": "你出招快如闪电震杀毒蛇，取出珍贵蛇胆换得二十两银与清凉解毒药效。",
+            "silver": 20,
+            "practice": 4
+          },
+          "fail": {
+            "text": "毒蛇反扑极快擦破靴面，好在未伤皮肉。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "掷石惊走毒蛇绕石缝而过",
+          "success": {
+            "text": "毒蛇钻入石隙，你平安通过乱石滩。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "hh_08",
+      "isOriginal": true,
+      "region": "zone_hanhai",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "胡姬驿站献舞",
+      "body": "瀚海大驿站灯火通明，几名胡姬伴着琵琶起舞助兴，客商们纷纷掷银叫好，气氛热烈非凡。热风裹挟细沙掠过耳畔，行至这等绝域，每一次停步都需仔细掂量。",
+      "conditions": {
+        "regions": [
+          "zone_hanhai"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ]
+      },
+      "choices": [
+        {
+          "label": "打赏十两银并顺势打听西域商情",
+          "req": {
+            "attr": "int",
+            "dc": 11
+          },
+          "success": {
+            "text": "驿站掌柜见你出手大方，悄悄透露前方绿洲紧缺中原铁器与茶叶，价值不菲。",
+            "silver": 20,
+            "practice": 4
+          },
+          "fail": {
+            "text": "胡乐热闹非凡，你听得兴起多喝了两碗果酒。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "静坐角落吃碗手抓羊肉歇脚",
+          "success": {
+            "text": "饱餐一顿恢复了连日跋涉的气血。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "hh_09",
+      "isOriginal": true,
+      "region": "zone_hanhai",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "沙盗暗哨窥探",
+      "body": "沙丘脊背闪过一道反光，两名伏在黄沙里的沙盗斥候正用铜镜向远处同伙打信号，显是盯上了你的行囊。瀚海黄沙滚烫，水源与干粮比金银更贵重，你眯眼抵住风沙细细盘算。",
+      "conditions": {
+        "regions": [
+          "zone_hanhai"
+        ],
+        "routeTypes": [
+          "desert_shortcut"
+        ]
+      },
+      "choices": [
+        {
+          "label": "疾冲上丘一举拿下沙盗斥候",
+          "req": {
+            "attr": "str",
+            "dc": 13
+          },
+          "success": {
+            "text": "你如猛虎扑食瞬间制伏二人，搜出二十五两贼银与沙盗巡逻路线。",
+            "silver": 20,
+            "practice": 4
+          },
+          "fail": {
+            "text": "黄沙松软不利发力，斥候滚下沙坡逃走，留下一串笑骂。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "迅速改变行进方向甩开暗哨",
+          "success": {
+            "text": "你借沙丘起伏绕道五里，彻底甩掉盯梢。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "hh_10",
+      "isOriginal": true,
+      "region": "zone_hanhai",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "干裂驼鞍修补",
+      "body": "长途酷热炙烤下，驿道上一名孤身药商的骆驼皮鞍裂开大口，药筐眼看就要散落满地。大漠孤烟苍凉辽阔，沙丘起伏间危机与机缘并存，须得步步留神。",
+      "conditions": {
+        "regions": [
+          "zone_hanhai"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ]
+      },
+      "choices": [
+        {
+          "label": "用随身麻绳与巧劲替其绑牢驼鞍",
+          "req": {
+            "attr": "body",
+            "dc": 11
+          },
+          "success": {
+            "text": "你绑得结实牢靠，药商感激涕零奉上十八两酬银与一包止渴梅干。",
+            "silver": 20,
+            "practice": 4
+          },
+          "fail": {
+            "text": "皮鞍太硬勒得手指生疼，好歹绑住了药筐。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "分出半卷备用布带借给药商",
+          "success": {
+            "text": "药商连声道谢，送你两颗西域蜜枣。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "hh_11",
+      "isOriginal": true,
+      "region": "zone_hanhai",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "大漠星夜寒霜",
+      "body": "白日酷热的瀚海入夜后气温骤降如冬，天穹星河璀璨低垂，寒气透过衣衫直往骨缝里钻。热风裹挟细沙掠过耳畔，行至这等绝域，每一次停步都需仔细掂量。",
+      "conditions": {
+        "regions": [
+          "zone_hanhai"
+        ],
+        "routeTypes": [
+          "desert_shortcut"
+        ],
+        "periods": [
+          "night"
+        ]
+      },
+      "choices": [
+        {
+          "label": "盘膝运转真气抵御大漠夜寒",
+          "req": {
+            "attr": "qi",
+            "dc": 12
+          },
+          "success": {
+            "text": "寒热交替反成绝佳磨砺，你一夜吐纳下来内力竟精纯不少。",
+            "silver": 20,
+            "practice": 4
+          },
+          "fail": {
+            "text": "夜寒刺骨你冻得缩成一团，天亮时精神略显萎靡。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "多添干骆驼刺燃起旺火过夜",
+          "success": {
+            "text": "暖火相伴安稳度过寒夜，收拾行囊从容继续赶路。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "hh_12",
+      "isOriginal": true,
+      "region": "zone_hanhai",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "绿洲瓜农叫卖",
+      "body": "行至小绿洲边缘，皮肤黝黑的瓜农守着一车刚摘的瀚海甜瓜，切开一块汁水四溢，清香扑鼻。瀚海黄沙滚烫，水源与干粮比金银更贵重，你眯眼抵住风沙细细盘算。",
+      "conditions": {
+        "regions": [
+          "zone_hanhai"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ]
+      },
+      "choices": [
+        {
+          "label": "买下两颗大甜瓜痛快解渴",
+          "req": {
+            "attr": "con",
+            "dc": 10
+          },
+          "success": {
+            "text": "清甜瓜汁瞬间驱散浑身燥热，气血恢复饱满，瓜农还多送你一小袋干瓜脯。",
+            "silver": 20,
+            "practice": 4
+          },
+          "fail": {
+            "text": "吃得太急略微冰牙，倒也解了大渴。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "向瓜农打听前方井水是否干涸",
+          "success": {
+            "text": "瓜农热心指明十里外还有一口活水井。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "hh_13",
+      "isOriginal": true,
+      "region": "zone_hanhai",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "风蚀雅丹迷宫",
+      "body": "怪石嶙峋的风蚀雅丹地貌如同一座天然迷宫，狂风穿过石孔发出鬼哭般的呼啸，极易令人迷失方向。大漠孤烟苍凉辽阔，沙丘起伏间危机与机缘并存，须得步步留神。",
+      "conditions": {
+        "regions": [
+          "zone_hanhai"
+        ],
+        "routeTypes": [
+          "desert_shortcut"
+        ]
+      },
+      "choices": [
+        {
+          "label": "以听风辨隙之法寻出穿谷捷径",
+          "req": {
+            "attr": "per",
+            "dc": 13
+          },
+          "success": {
+            "text": "你借风声强弱判断出口方位，不仅抄近路省下干粮，还捡到前人遗落的二十两银。",
+            "silver": 20,
+            "practice": 4
+          },
+          "fail": {
+            "text": "石林长得一模一样，你绕了一大圈耗去一份干粮才走出来。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "沿石壁刻下记号稳步试探前行",
+          "success": {
+            "text": "虽多费半个时辰，但绝无迷路之虞。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "hh_14",
+      "isOriginal": true,
+      "region": "zone_hanhai",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "边塞老兵卖旧刀",
+      "body": "瀚海驿口一名退役老兵正兜售随身多年的百炼横刀，刀身虽有缺口却杀气犹存，要价二十两。热风裹挟细沙掠过耳畔，行至这等绝域，每一次停步都需仔细掂量。",
+      "conditions": {
+        "regions": [
+          "zone_hanhai"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ]
+      },
+      "choices": [
+        {
+          "label": "细看刀法磨损请教沙场刀意",
+          "req": {
+            "attr": "mind",
+            "dc": 12
+          },
+          "success": {
+            "text": "你花十二两买下老兵心得而非旧刀，老兵大喜倾囊相授一招破甲直劈，获益匪浅。",
+            "silver": 20,
+            "practice": 4
+          },
+          "fail": {
+            "text": "老兵醉醺醺讲得颠三倒四，你只当陪老人聊了会天。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "礼貌婉拒赠送老兵一壶烈酒",
+          "success": {
+            "text": "老兵仰天大笑祝你武运昌隆。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "hh_15",
+      "isOriginal": true,
+      "region": "zone_hanhai",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "红柳林藏泉",
+      "body": "枯黄瀚海边缘忽见一丛生机勃勃的红柳，根部沙土湿润，地下多半藏着浅层渗水。瀚海黄沙滚烫，水源与干粮比金银更贵重，你眯眼抵住风沙细细盘算。",
+      "conditions": {
+        "regions": [
+          "zone_hanhai"
+        ],
+        "routeTypes": [
+          "desert_shortcut"
+        ]
+      },
+      "choices": [
+        {
+          "label": "运劲挖沙掘出一口清凉沙井",
+          "req": {
+            "attr": "str",
+            "dc": 11
+          },
+          "success": {
+            "text": "不过三尺深便渗出清甜泉水，你灌满水囊痛饮一番，气血精力尽复。",
+            "silver": 20,
+            "practice": 4
+          },
+          "fail": {
+            "text": "沙壁屡屡塌方，你挖了半天只捧到几口混沙水。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "折两根柔韧红柳枝修补行囊",
+          "success": {
+            "text": "行囊加固妥当，赶路轻便许多。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "lx_01",
+      "isOriginal": true,
+      "region": "zone_huanzhou_longxi",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "涣洲剑客论剑",
+      "body": "涣洲青石山道旁，两名浣花剑派外门弟子正为一式剑招变式争论不休，见你路过便拱手请你这位旁观者评评理。涣洲地势险峻而风物厚重，此刻风声穿林而过，你手按兵刃静观其变。",
+      "conditions": {
+        "regions": [
+          "zone_huanzhou_longxi"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "一语点破剑招重心破绽",
+          "req": {
+            "attr": "int",
+            "dc": 12
+          },
+          "success": {
+            "text": "你直指步法与剑尖脱节之处，二弟子恍然大悟佩服不已，赠你二十两谢仪与剑理心得。",
+            "silver": 20,
+            "practice": 4
+          },
+          "fail": {
+            "text": "你对剑道所知有限，说了两句外行话惹得二人礼貌苦笑。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "笑称门派绝学不便置喙",
+          "success": {
+            "text": "二弟子拱手称赞你懂江湖规矩，分你一包干粮。",
+            "silver": 5,
+            "ration": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "lx_02",
+      "isOriginal": true,
+      "region": "zone_huanzhou_longxi",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "陇西马帮过峡",
+      "body": "陇西狭长官道上，一支百余匹骡马组成的马帮浩浩荡荡行来，马铃清脆，领头锅头见你孤身前行，邀你搭伴过前方匪患峡口。山风掠过青石古栈道，眼前之事既可能暗藏风险，也或许是一桩难得善缘。",
+      "conditions": {
+        "regions": [
+          "zone_huanzhou_longxi"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ]
+      },
+      "choices": [
+        {
+          "label": "欣然结伴并在峡口护卫殿后",
+          "req": {
+            "attr": "str",
+            "dc": 12
+          },
+          "success": {
+            "text": "你的威势令暗处窥伺的山匪不敢动手，出峡后锅头爽快奉上二十两护卫银。",
+            "silver": 20,
+            "practice": 4
+          },
+          "fail": {
+            "text": "峡口一路平安无事，倒也省了你不少提心吊胆。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "谢过好意凭轻功先行穿过峡谷",
+          "success": {
+            "text": "你脚程轻快，一炷香工夫便穿出狭谷。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "lx_03",
+      "isOriginal": true,
+      "region": "zone_huanzhou_longxi",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "秦岭烟雨古栈道",
+      "body": "涣洲山间木质古栈道在细雨中湿滑异常，几块腐朽木板发出咯吱脆响，下方云雾深不见底。陇西群山苍劲，古道尘土飞扬，过往马帮与江湖客各自戒备，你暗自留心。",
+      "conditions": {
+        "regions": [
+          "zone_huanzhou_longxi"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ],
+        "weathers": [
+          "rain",
+          "fog"
+        ]
+      },
+      "choices": [
+        {
+          "label": "踏着石壁铆钉轻身飞渡危段",
+          "req": {
+            "attr": "agi",
+            "dc": 13
+          },
+          "success": {
+            "text": "你如履平地连点铆钉掠过朽木段，还顺手替后方旅人绑好警示布条，赢得二十两谢银。",
+            "silver": 20,
+            "practice": 4
+          },
+          "fail": {
+            "text": "一块朽木突然断裂，你险些踩空，急抓岩缝拉起时擦伤手掌。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "贴紧内侧石壁挪步缓行",
+          "success": {
+            "text": "稳扎稳打挪过危段，虽然慢些却绝对安全。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "lx_04",
+      "isOriginal": true,
+      "region": "zone_huanzhou_longxi",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "陇西药材集市",
+      "body": "陇西集镇晒满当归黄芪，药香扑鼻，一名本地药栈东家相中你车里的紧俏日用品，愿拿上等陇西药材溢价抵换。涣洲地势险峻而风物厚重，此刻风声穿林而过，你手按兵刃静观其变。",
+      "conditions": {
+        "regions": [
+          "zone_huanzhou_longxi"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ],
+        "hasCargo": true
+      },
+      "choices": [
+        {
+          "label": "精明议价换取上等药材转手",
+          "req": {
+            "attr": "int",
+            "dc": 12
+          },
+          "success": {
+            "text": "你一眼辨出上品当归，倒手便净赚二十五两银子。",
+            "silver": 20,
+            "practice": 4
+          },
+          "fail": {
+            "text": "药材成色参差不齐，结算下来只小赚十两。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "只买两包止血跌打药粉备用",
+          "success": {
+            "text": "药囊充盈，日后交手底气更足。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "lx_05",
+      "isOriginal": true,
+      "region": "zone_huanzhou_longxi",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "悬崖野蜂采蜜",
+      "body": "山径岩壁挂着一只脸盆大小的野蜂巢，金黄崖蜜顺着石缝滴落，香气诱人，周围却有成群山蜂嗡嗡盘旋。山风掠过青石古栈道，眼前之事既可能暗藏风险，也或许是一桩难得善缘。",
+      "conditions": {
+        "regions": [
+          "zone_huanzhou_longxi"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "燃湿草熏烟巧取半罐崖蜜",
+          "req": {
+            "attr": "per",
+            "dc": 12
+          },
+          "success": {
+            "text": "你借山风把浓烟引向蜂巢，稳稳采得一罐甘醇崖蜜，既补气血又值二十两银。",
+            "silver": 20,
+            "practice": 4
+          },
+          "fail": {
+            "text": "风向突变吹散烟雾，你被野蜂蜇了两下抱头鼠窜。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "不惊动山蜂安稳绕行",
+          "success": {
+            "text": "留得山林清静，也免了一身蜂毒。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "lx_06",
+      "isOriginal": true,
+      "region": "zone_huanzhou_longxi",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "古道皮影戏班",
+      "body": "陇西集镇夜场，一个走江湖的皮影戏班正演《大晋降魔记》，灯影翻飞唱腔高亢，却遭几名醉酒地痞起哄砸场。陇西群山苍劲，古道尘土飞扬，过往马帮与江湖客各自戒备，你暗自留心。",
+      "conditions": {
+        "regions": [
+          "zone_huanzhou_longxi"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ]
+      },
+      "choices": [
+        {
+          "label": "出手制服醉汉护住皮影戏台",
+          "req": {
+            "attr": "str",
+            "dc": 12
+          },
+          "success": {
+            "text": "你一掌震碎地痞酒坛喝退众人，老班主感激不尽奉上十八两谢银与热汤面。",
+            "silver": 20,
+            "practice": 4
+          },
+          "fail": {
+            "text": "醉汉胡搅蛮缠拉扯撕破你衣角，好歹把人赶跑了。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "悄悄通知镇口巡夜更夫解围",
+          "success": {
+            "text": "更夫带人赶来驱散醉汉，戏台继续开演。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "lx_07",
+      "isOriginal": true,
+      "region": "zone_huanzhou_longxi",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "石窟残佛壁画",
+      "body": "涣洲山腰一处隐蔽石窟内绘着数百年前的飞天与降魔壁画，其中一幅降魔金刚的发力架势竟暗含武学真意。涣洲地势险峻而风物厚重，此刻风声穿林而过，你手按兵刃静观其变。",
+      "conditions": {
+        "regions": [
+          "zone_huanzhou_longxi"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "静观壁画临摹金刚镇魔架势",
+          "req": {
+            "attr": "body",
+            "dc": 13
+          },
+          "success": {
+            "text": "你反复揣摩画中筋骨拧转之法，顿觉气血奔涌、修为精进。",
+            "silver": 20,
+            "practice": 4
+          },
+          "fail": {
+            "text": "石窟光线昏暗壁画剥落严重，看了半晌没看出名堂。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "合十瞻仰片刻便离开石窟",
+          "success": {
+            "text": "心中升起一股古朴庄严之感。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "lx_08",
+      "isOriginal": true,
+      "region": "zone_huanzhou_longxi",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "陇西镖局借道",
+      "body": "陇西官道隘口两支镖队狭路相逢，按江湖老规矩须唱镖号礼让，可一方年轻镖师火气上头眼看就要拔刀争道。山风掠过青石古栈道，眼前之事既可能暗藏风险，也或许是一桩难得善缘。",
+      "conditions": {
+        "regions": [
+          "zone_huanzhou_longxi"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ],
+        "professions": [
+          "escort"
+        ]
+      },
+      "choices": [
+        {
+          "label": "以镖师前辈身份出面唱号定礼",
+          "req": {
+            "attr": "wil",
+            "dc": 12
+          },
+          "success": {
+            "text": "你声音洪亮规矩地道，双方立刻服气依序错车，领队奉上二十两敬茶银。",
+            "silver": 20,
+            "practice": 4
+          },
+          "fail": {
+            "text": "年轻镖师初生牛犊不买账，费了不少口舌才劝开。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "退居一旁看两家自行解决",
+          "success": {
+            "text": "少管闲事省心省力，收拾行囊从容继续赶路。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "lx_09",
+      "isOriginal": true,
+      "region": "zone_huanzhou_longxi",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "山涧青石洗剑",
+      "body": "清澈山涧流过平整青石，一名云游剑客正以溪水磨砺断锋，见你停步便微笑分享一段关于兵刃保养的心得。陇西群山苍劲，古道尘土飞扬，过往马帮与江湖客各自戒备，你暗自留心。",
+      "conditions": {
+        "regions": [
+          "zone_huanzhou_longxi"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "虚心请教养兵护刃之法",
+          "req": {
+            "attr": "int",
+            "dc": 11
+          },
+          "success": {
+            "text": "剑客倾囊相授，你顺手保养随身兵刃，修为与精气神俱佳。",
+            "silver": 20,
+            "practice": 4
+          },
+          "fail": {
+            "text": "你本就粗通保养，二人闲聊几句各自散去。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "捧一掬冰凉山泉畅饮洗尘",
+          "success": {
+            "text": "山泉甘冽，洗去满面风尘。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "lx_10",
+      "isOriginal": true,
+      "region": "zone_huanzhou_longxi",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "驿站信使坠马",
+      "body": "陇西官道坡底，一名背插双羽的急件信使因坐骑踩进鼠洞摔落在地，脚踝肿起无法行走，正焦急呼救。涣洲地势险峻而风物厚重，此刻风声穿林而过，你手按兵刃静观其变。",
+      "conditions": {
+        "regions": [
+          "zone_huanzhou_longxi"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ]
+      },
+      "choices": [
+        {
+          "label": "替信使正骨包扎并扶其上马",
+          "req": {
+            "attr": "con",
+            "dc": 12
+          },
+          "success": {
+            "text": "你手法利索稳住伤势，信使感激涕零掏出二十两酬银策马绝尘而去。",
+            "silver": 20,
+            "practice": 4
+          },
+          "fail": {
+            "text": "你不太熟正骨手法疼得信使直吸冷气，好在勉强包扎好了。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "帮他将急件捎往十里外官驿",
+          "success": {
+            "text": "官驿驿丞接过急件连声道谢，送你两份干粮。",
+            "silver": 5,
+            "ration": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "lx_11",
+      "isOriginal": true,
+      "region": "zone_huanzhou_longxi",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "竹林野鸡惊飞",
+      "body": "山道灌木丛里扑棱棱惊起两只肥硕锦鸡，拍着翅膀掠过低空，恰好飞过你头顶丈许。山风掠过青石古栈道，眼前之事既可能暗藏风险，也或许是一桩难得善缘。",
+      "conditions": {
+        "regions": [
+          "zone_huanzhou_longxi"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "顺手弹石击落肥鸡烤食打牙祭",
+          "req": {
+            "attr": "agi",
+            "dc": 12
+          },
+          "success": {
+            "text": "石子破空精准命中，你生火烤得满山飘香，吃罢气血大涨还余下一份肉干。",
+            "silver": 20,
+            "practice": 4
+          },
+          "fail": {
+            "text": "石子擦羽而过，锦鸡咯咯叫着飞远了。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "任其飞去不惊山林生灵",
+          "success": {
+            "text": "林间重归宁静，你步伐轻快前行。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "lx_12",
+      "isOriginal": true,
+      "region": "zone_huanzhou_longxi",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "老农修渠缺力",
+      "body": "陇西旱地村口，几名老农正合力搬动一块堵住引水渠的大青石，累得喘不过气却纹丝不动。陇西群山苍劲，古道尘土飞扬，过往马帮与江湖客各自戒备，你暗自留心。",
+      "conditions": {
+        "regions": [
+          "zone_huanzhou_longxi"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ]
+      },
+      "choices": [
+        {
+          "label": "运劲上前一举推开青石",
+          "req": {
+            "attr": "str",
+            "dc": 11
+          },
+          "success": {
+            "text": "你轻喝一声推石入沟，清泉顿时涌入农田，老农们喜极而泣送来干饼与十五两谢仪。",
+            "silver": 20,
+            "practice": 4
+          },
+          "fail": {
+            "text": "青石嵌得太紧，你使出吃奶劲才撬动，累出一身大汗。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "找来粗木杠教老农巧用杠杆",
+          "success": {
+            "text": "众人一撬即开，赞你不仅有义气更有巧思。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "lx_13",
+      "isOriginal": true,
+      "region": "zone_huanzhou_longxi",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "秦岭松涛悟气",
+      "body": "晴日风过涣洲万顷松海，松涛阵阵起伏如潮，隐隐与人体呼吸吐纳节奏相合。涣洲地势险峻而风物厚重，此刻风声穿林而过，你手按兵刃静观其变。",
+      "conditions": {
+        "regions": [
+          "zone_huanzhou_longxi"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ],
+        "weathers": [
+          "clear"
+        ]
+      },
+      "choices": [
+        {
+          "label": "盘坐松下借风声吐纳调息",
+          "req": {
+            "attr": "qi",
+            "dc": 12
+          },
+          "success": {
+            "text": "你呼吸随松涛起伏，竟觉丹田真气圆转如意，武学修为悄然精进。",
+            "silver": 20,
+            "practice": 4
+          },
+          "fail": {
+            "text": "山风忽急打乱了吐纳节奏，只歇足了精神。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "捡拾几颗饱满松果路上解馋",
+          "success": {
+            "text": "松子清香油润，赶路颇为解闷。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "lx_14",
+      "isOriginal": true,
+      "region": "zone_huanzhou_longxi",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "集镇面馆赌大碗",
+      "body": "陇西官道大碗面馆门口贴着告示，凡一炷香内吃光三海碗油泼辣子面者免单再赏十两银，引来不少壮汉围观。山风掠过青石古栈道，眼前之事既可能暗藏风险，也或许是一桩难得善缘。",
+      "conditions": {
+        "regions": [
+          "zone_huanzhou_longxi"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ]
+      },
+      "choices": [
+        {
+          "label": "坐下豪迈挑战三碗油泼面",
+          "req": {
+            "attr": "con",
+            "dc": 12
+          },
+          "success": {
+            "text": "你内功护胃吃得酣畅淋漓，满堂喝彩中赢得免单与十五两彩头，气血饱胀。",
+            "silver": 20,
+            "practice": 4
+          },
+          "fail": {
+            "text": "第三碗实在太辣呛得你涕泪横流，乖乖付了六两面钱。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "老实花三两银点一碗细嚼慢咽",
+          "success": {
+            "text": "热腾腾的油泼面下肚，浑身舒坦。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "lx_15",
+      "isOriginal": true,
+      "region": "zone_huanzhou_longxi",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "古道残亭避暑",
+      "body": "日头正毒，山径拐角一座青瓦残亭阴凉宜人，石桌上留着前人用炭笔画下的半盘残局与几枚野果。陇西群山苍劲，古道尘土飞扬，过往马帮与江湖客各自戒备，你暗自留心。",
+      "conditions": {
+        "regions": [
+          "zone_huanzhou_longxi"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "一边歇凉一边推演石桌残局",
+          "req": {
+            "attr": "int",
+            "dc": 12
+          },
+          "success": {
+            "text": "你推演半刻豁然开朗，不仅心智清明，还顺手在亭柱缝里发现前人藏的十五两游侠盘缠。",
+            "silver": 20,
+            "practice": 4
+          },
+          "fail": {
+            "text": "残局步步杀机看得你头昏脑涨，只歇了会凉便走。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "歇足脚力吃两枚野果继续赶路",
+          "success": {
+            "text": "凉风习习让你疲惫消散，收拾行囊从容继续赶路。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "hx_01",
+      "isOriginal": true,
+      "region": "zone_gezhou_hexi",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "河西马市试骑",
+      "body": "歌洲河西官道马市热闹非凡，一匹浑身乌黑的河西烈马甩翻三名马夫，马主扬言谁能驯服片刻便赏纹银二十两。边塞古道历来鱼龙混杂，商旅与游侠擦肩而过，你沉心衡量如何处置。",
+      "conditions": {
+        "regions": [
+          "zone_gezhou_hexi"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ]
+      },
+      "choices": [
+        {
+          "label": "翻身上马稳控烈马三圈",
+          "req": {
+            "attr": "agi",
+            "dc": 13
+          },
+          "success": {
+            "text": "你双腿夹紧马腹顺势卸去颠簸，烈马很快服帖慢跑，马主拍案叫好奉上二十五两赏银。",
+            "silver": 20,
+            "practice": 4
+          },
+          "fail": {
+            "text": "烈马一个急停差点把你掀飞，你狼狈翻身落地沾满草屑。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "围观喝彩顺便打听河西路况",
+          "success": {
+            "text": "从马夫口中问清了前方渡口水情。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "hx_02",
+      "isOriginal": true,
+      "region": "zone_gezhou_hexi",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "戈壁风蚀古堡",
+      "body": "歌洲河西荒岭上残存着一座夯土古堡，城墙垛口插着半截褪色军旗，堡内阴凉安静，似曾有侠客在此闭关。风沙吹过残壁与驼铃声交织，你略作停顿，心中已有了几分计较。",
+      "conditions": {
+        "regions": [
+          "zone_gezhou_hexi"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "入堡细查残壁剑痕枪眼",
+          "req": {
+            "attr": "per",
+            "dc": 12
+          },
+          "success": {
+            "text": "你在断墙下发现一段古朴枪法口诀与前人遗留的二十两碎银，收获颇丰。",
+            "silver": 20,
+            "practice": 4
+          },
+          "fail": {
+            "text": "古堡风沙积厚毫无收获，反倒惊起一群蝙蝠。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "借堡墙遮阳歇息半刻再行",
+          "success": {
+            "text": "避过烈日正午，气力恢复不少。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "hx_03",
+      "isOriginal": true,
+      "region": "zone_gezhou_hexi",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "河西茶马互市",
+      "body": "河西走廊互市摊位林立，草原与中原客商摩肩接踵，你随身携带的商货正巧有几样被西边商客急着求购。河西走廊长风万里，戈壁落日苍茫壮阔，你勒步凝神细看眼前动静。",
+      "conditions": {
+        "regions": [
+          "zone_gezhou_hexi"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ],
+        "hasCargo": true
+      },
+      "choices": [
+        {
+          "label": "看准行情高位出手一笔散货",
+          "req": {
+            "attr": "int",
+            "dc": 12
+          },
+          "success": {
+            "text": "你沉着报价不慌不忙，轻松净赚二十六两银。",
+            "silver": 20,
+            "practice": 4
+          },
+          "fail": {
+            "text": "对方咬死底价不松口，你只赚了八两跑腿钱。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "按兵不动只记录各地差价",
+          "success": {
+            "text": "摸清河西物价走势，往后跑商更有把握。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "hx_04",
+      "isOriginal": true,
+      "region": "zone_gezhou_hexi",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "河西风口避砾",
+      "body": "歌洲河西风口狂风骤起，拳头大的碎石被吹得满地滚动，一名挑着盐担的小贩被风吹倒在地动弹不得。边塞古道历来鱼龙混杂，商旅与游侠擦肩而过，你沉心衡量如何处置。",
+      "conditions": {
+        "regions": [
+          "zone_gezhou_hexi"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ],
+        "weathers": [
+          "sandstorm",
+          "storm"
+        ]
+      },
+      "choices": [
+        {
+          "label": "冒风冲出拉起小贩躲入石坳",
+          "req": {
+            "attr": "body",
+            "dc": 13
+          },
+          "success": {
+            "text": "你顶着狂风一把扛起小贩与盐担跃入石坳，风歇后小贩千恩万谢奉上二十两酬银。",
+            "silver": 20,
+            "practice": 4
+          },
+          "fail": {
+            "text": "碎砾砸得你肩头生疼，好歹把小贩拉进了避风处。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "大声呼喊指引小贩滚入路边沟渠",
+          "success": {
+            "text": "小贩依言滚进浅沟避过碎砾，对你连声致谢。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "hx_05",
+      "isOriginal": true,
+      "region": "zone_gezhou_hexi",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "河西琵琶客栈",
+      "body": "傍晚路过河西土坯客栈，大堂里飘出烤馕与孜然羊肉香气，一名游方剑客正弹着西域琵琶自斟自饮。风沙吹过残壁与驼铃声交织，你略作停顿，心中已有了几分计较。",
+      "conditions": {
+        "regions": [
+          "zone_gezhou_hexi"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ]
+      },
+      "choices": [
+        {
+          "label": "买一壶酒坐下与剑客共叙江湖",
+          "req": {
+            "attr": "wil",
+            "dc": 12
+          },
+          "success": {
+            "text": "酒过三巡剑客兴起，指点你一招大开大合的边塞快剑路数，修为精进。",
+            "silver": 20,
+            "practice": 4
+          },
+          "fail": {
+            "text": "剑客醉得太快趴桌睡去，你白请了一壶好酒。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "单独买两张热烤馕装入行囊",
+          "success": {
+            "text": "烤馕香脆耐放，干粮袋又鼓实了几分。",
+            "silver": 5,
+            "ration": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "hx_06",
+      "isOriginal": true,
+      "region": "zone_gezhou_hexi",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "祁连雪水溪流",
+      "body": "歌洲河西山脚一条雪融溪流清澈冰冽，水中竟游动着几尾罕见的冷水银鱼，岸边还长着几株止血草。河西走廊长风万里，戈壁落日苍茫壮阔，你勒步凝神细看眼前动静。",
+      "conditions": {
+        "regions": [
+          "zone_gezhou_hexi"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "采摘止血草并顺手叉鱼充饥",
+          "req": {
+            "attr": "agi",
+            "dc": 12
+          },
+          "success": {
+            "text": "你眼疾手快叉起两条肥美银鱼烤食，又采满药草，气血精力大复还值十五两银。",
+            "silver": 20,
+            "practice": 4
+          },
+          "fail": {
+            "text": "溪水太冷滑了脚，鱼全游跑了，只湿了裤脚。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "灌满冰凉雪水清洗伤口尘土",
+          "success": {
+            "text": "清冽雪水让你神清气爽，收拾行囊从容继续赶路。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "hx_07",
+      "isOriginal": true,
+      "region": "zone_gezhou_hexi",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "驼铃古道拾金",
+      "body": "河西官道尘土里闪着一点金光，拨开一看竟是一只精致的西域鎏金鼻烟壶，显然是前头商队刚颠落不久。边塞古道历来鱼龙混杂，商旅与游侠擦肩而过，你沉心衡量如何处置。",
+      "conditions": {
+        "regions": [
+          "zone_gezhou_hexi"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ]
+      },
+      "choices": [
+        {
+          "label": "策步追上前头商队归还失物",
+          "req": {
+            "attr": "agi",
+            "dc": 12
+          },
+          "success": {
+            "text": "你奔出三里追上商队，商主见失而复得大喜过望，当场奉上二十两酬谢与美名。",
+            "silver": 20,
+            "practice": 4
+          },
+          "fail": {
+            "text": "商队走得太快没追上，你只得暂代收好鼻烟壶。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "留在路边显眼石墩上待失主回头",
+          "success": {
+            "text": "你行事坦荡继续赶路，收拾行囊从容继续赶路。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "hx_08",
+      "isOriginal": true,
+      "region": "zone_gezhou_hexi",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "赤壁丹霞奇观",
+      "body": "夕阳映照下，歌洲河西连绵丹霞山崖红如烈火，层层岩理宛如刀劈斧凿，气势恢宏。风沙吹过残壁与驼铃声交织，你略作停顿，心中已有了几分计较。",
+      "conditions": {
+        "regions": [
+          "zone_gezhou_hexi"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "驻足丹霞崖前观山势悟刀意",
+          "req": {
+            "attr": "mind",
+            "dc": 12
+          },
+          "success": {
+            "text": "天地雄奇入怀，你只觉胸中滞气一扫而空，武学境界隐隐松动。",
+            "silver": 20,
+            "practice": 4
+          },
+          "fail": {
+            "text": "日头太晒看得眼花，歇了口气便继续走。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "趁余晖尚明加快脚程出山",
+          "success": {
+            "text": "顺利在天黑前赶到平缓官道。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "hx_09",
+      "isOriginal": true,
+      "region": "zone_gezhou_hexi",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "河西驿卒借水",
+      "body": "烈日当空，官道旁一名中暑晕倒的年轻驿卒脸色惨白，马匹拴在枯树上焦躁刨蹄。河西走廊长风万里，戈壁落日苍茫壮阔，你勒步凝神细看眼前动静。",
+      "conditions": {
+        "regions": [
+          "zone_gezhou_hexi"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ]
+      },
+      "choices": [
+        {
+          "label": "喂下清水并运功替其推宫解暑",
+          "req": {
+            "attr": "qi",
+            "dc": 12
+          },
+          "success": {
+            "text": "片刻后驿卒缓过气来，感激涕零赠你十八两谢银与官驿优先换马牌。",
+            "silver": 20,
+            "practice": 4
+          },
+          "fail": {
+            "text": "你手边水也不多，只勉强帮他挪到树荫下缓劲。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "留下半囊清水托后方商队照看",
+          "success": {
+            "text": "商队答应捎他一程，你也算救人一命。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "hx_10",
+      "isOriginal": true,
+      "region": "zone_gezhou_hexi",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "荒谷野驴群",
+      "body": "歌洲河西荒谷里一群灰褐野驴正围着浅水洼饮水，警惕地竖起长耳打量着你。边塞古道历来鱼龙混杂，商旅与游侠擦肩而过，你沉心衡量如何处置。",
+      "conditions": {
+        "regions": [
+          "zone_gezhou_hexi"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "放轻脚步绕行并顺手采集盐碱晶",
+          "req": {
+            "attr": "per",
+            "dc": 11
+          },
+          "success": {
+            "text": "你未惊动野驴群，还在水洼边拾得几块天然岩盐，转手值十六两银。",
+            "silver": 20,
+            "practice": 4
+          },
+          "fail": {
+            "text": "脚下碎石作响惊散驴群，尘土扬了你一脸。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "远远绕开浅水洼让生灵安心饮水",
+          "success": {
+            "text": "荒野清静，你心情愉悦，收拾行囊从容继续赶路。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "hx_11",
+      "isOriginal": true,
+      "region": "zone_gezhou_hexi",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "河西关隘验牒",
+      "body": "河西边防关隘石门高耸，守关校尉正挨个核查过往武者身份，见你眉宇煞气颇重，挥手拦下盘问。风沙吹过残壁与驼铃声交织，你略作停顿，心中已有了几分计较。",
+      "conditions": {
+        "regions": [
+          "zone_gezhou_hexi"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ],
+        "minKarma": 30
+      },
+      "choices": [
+        {
+          "label": "稳住心神亮出过往江湖人脉周旋",
+          "req": {
+            "attr": "wil",
+            "dc": 13
+          },
+          "success": {
+            "text": "你从容应答不露怯意，校尉查不出实据只得挥手放行。",
+            "silver": 20,
+            "practice": 4
+          },
+          "fail": {
+            "text": "校尉借题发挥扣下你半个时辰，塞了十八两茶钱才了事。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "沿关外荒原小径绕行过关",
+          "success": {
+            "text": "虽多费半日干粮，却平安绕开关隘。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "hx_12",
+      "isOriginal": true,
+      "region": "zone_gezhou_hexi",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "古道风干胡杨",
+      "body": "戈壁山道旁一棵枯死百年的巨大胡杨仍傲然挺立，树洞里隐约露出半截油布包裹的旧皮囊。河西走廊长风万里，戈壁落日苍茫壮阔，你勒步凝神细看眼前动静。",
+      "conditions": {
+        "regions": [
+          "zone_gezhou_hexi"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "探手取出旧皮囊查明遗物",
+          "req": {
+            "attr": "per",
+            "dc": 12
+          },
+          "success": {
+            "text": "皮囊里竟是二十两碎银与一瓶保存完好的西域行军散，无主之物正好济急。",
+            "silver": 20,
+            "practice": 4
+          },
+          "fail": {
+            "text": "树洞里窜出一只沙鼠吓你一跳，皮囊早已风化空空如也。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "不惊动枯树树洞径直前行",
+          "success": {
+            "text": "胡杨傲骨令你心生敬意，收拾行囊从容继续赶路。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "hx_13",
+      "isOriginal": true,
+      "region": "zone_gezhou_hexi",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "河西打铁帮工",
+      "body": "小镇铁匠铺正赶制一批马掌与骆驼铁铃，老铁匠闪了腰动弹不得，见你体格结实便出钱请帮工半个时辰。边塞古道历来鱼龙混杂，商旅与游侠擦肩而过，你沉心衡量如何处置。",
+      "conditions": {
+        "regions": [
+          "zone_gezhou_hexi"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ]
+      },
+      "choices": [
+        {
+          "label": "撸袖抡锤帮老铁匠赶完这批活",
+          "req": {
+            "attr": "str",
+            "dc": 12
+          },
+          "success": {
+            "text": "你臂力惊人半个时辰便打完所有马掌，领得二十两工钱还顺手练了臂力。",
+            "silver": 20,
+            "practice": 4
+          },
+          "fail": {
+            "text": "火候把握不准废了两块铁坯，老铁匠只付了八两辛苦钱。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "替他请来邻街徒弟搭手便告辞",
+          "success": {
+            "text": "老铁匠连连称谢，送你一枚铜铃作纪念。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "hx_14",
+      "isOriginal": true,
+      "region": "zone_gezhou_hexi",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "山道落石惊马",
+      "body": "峡谷上方山羊奔跑踏落几块碎石，轰隆滚向下方山道，你所雇驮马受惊差点挣脱缰绳。风沙吹过残壁与驼铃声交织，你略作停顿，心中已有了几分计较。",
+      "conditions": {
+        "regions": [
+          "zone_gezhou_hexi"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "单手稳控马缰另一手震开落石",
+          "req": {
+            "attr": "body",
+            "dc": 13
+          },
+          "success": {
+            "text": "你身手稳健人马无损，还顺手从滚落岩块里敲出一块成色不错的玉髓值二十两银。",
+            "silver": 20,
+            "practice": 4
+          },
+          "fail": {
+            "text": "落石擦过马鞍划破行囊一角，损失了一点干粮。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "提前勒马后退十丈避开落石区",
+          "success": {
+            "text": "待碎石滚尽后平安通过，收拾行囊从容继续赶路。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "hx_15",
+      "isOriginal": true,
+      "region": "zone_gezhou_hexi",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "河西葡萄架歇脚",
+      "body": "绿洲小镇官道旁搭满翠绿葡萄架，热情的老农端出一大盘紫红葡萄招待过路行客。河西走廊长风万里，戈壁落日苍茫壮阔，你勒步凝神细看眼前动静。",
+      "conditions": {
+        "regions": [
+          "zone_gezhou_hexi"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ]
+      },
+      "choices": [
+        {
+          "label": "买下一篮鲜葡萄并与老农闲话",
+          "req": {
+            "attr": "con",
+            "dc": 10
+          },
+          "success": {
+            "text": "清甜葡萄补足津液，老农还告诉你前方驿站刚换了公道掌柜，省去被宰之忧。",
+            "silver": 20,
+            "practice": 4
+          },
+          "fail": {
+            "text": "葡萄略带酸涩，不过倒也解渴提神。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "谢过老农好意抓了一小把便走",
+          "success": {
+            "text": "一路果香相伴，心情舒畅。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    }
+  ]
+}

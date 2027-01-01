@@ -822,15 +822,8 @@
     renderChrome();
   }
 
-  function travelHere() {
-    const poi = poiById(selectedPoiId);
-    if (!poi || !window.GameState) return;
+  function executeTravel(poi, trip, routeType) {
     const s = state();
-    if (s.currentPoiId === poi.id) {
-      toast("已在「" + poi.name + "」");
-      return;
-    }
-    const trip = estimateTravel(s.currentPoiId, poi.id);
     const gameState = window.GameState;
     if (trip.silver > 0 && !gameState.spendSilver(trip.silver, "赶路盘缠")) {
       toast("银两不足，此程需 " + trip.silver + " 两");
@@ -851,7 +844,7 @@
     const elapsed = gameState.advanceTime(actualShichen, "travel", { currentPoiId: poi.id });
     window.GameMissions.arrive(poi.id);
     if (window.EngineCore && window.EngineCore.plugins) {
-      window.EngineCore.plugins.runHook("onTravel", { fromPoiId: prevPoiId, toPoiId: poi.id, poi: poi, shichen: actualShichen, silver: trip.silver });
+      window.EngineCore.plugins.runHook("onTravel", { fromPoiId: prevPoiId, toPoiId: poi.id, poi: poi, shichen: actualShichen, silver: trip.silver, routeType: routeType || "imperial_road" });
       window.EngineCore.plugins.runHook("onEnterPoi", { poiId: poi.id, poi: poi, mode: "real" });
     }
     if (window.GameAchievements && window.GameAchievements.recordTravel) {
@@ -863,11 +856,37 @@
     const encounter = () => {
       const events = window.GameEvents;
       const runNormal = () => events.presentRoadEncounter(events.rollRoadEncounter(poi, poi.zone_safety), poi);
-      if (window.GameTrade && window.GameTrade.maybePresentCargoHazard && window.GameTrade.maybePresentCargoHazard(poi, runNormal)) return;
-      runNormal();
+      const runAfterCargo = () => {
+        if (window.GameTravelEvents && window.GameTravelEvents.maybeTriggerTravelEvent) {
+          window.GameTravelEvents.maybeTriggerTravelEvent(poi, routeType || "imperial_road", runNormal);
+          return;
+        }
+        runNormal();
+      };
+      if (window.GameTrade && window.GameTrade.maybePresentCargoHazard && window.GameTrade.maybePresentCargoHazard(poi, runAfterCargo)) return;
+      runAfterCargo();
     };
     if (elapsed.samsaraTrigger) window.GameEvents.presentSamsara(encounter);
     else encounter();
+  }
+
+  function travelHere() {
+    const poi = poiById(selectedPoiId);
+    if (!poi || !window.GameState) return;
+    const s = state();
+    if (s.currentPoiId === poi.id) {
+      toast("已在「" + poi.name + "」");
+      return;
+    }
+    const baseTrip = estimateTravel(s.currentPoiId, poi.id);
+    const fromPoi = poiById(s.currentPoiId);
+    if (window.GameTravelEvents && window.GameTravelEvents.openRouteModal) {
+      window.GameTravelEvents.openRouteModal(fromPoi, poi, baseTrip, (chosenTrip, routeType) => {
+        executeTravel(poi, chosenTrip, routeType);
+      });
+      return;
+    }
+    executeTravel(poi, baseTrip, "imperial_road");
   }
 
   function enterL2(poiId) {

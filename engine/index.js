@@ -10,6 +10,7 @@ import { createSignalBus } from "./core/signal_bus.js";
 import { createPluginHost, STANDARD_HOOKS, hookSignalName } from "./core/plugin_host.js";
 import { createQuestEngine, QUEST_ACTIONS, isQuestAction } from "./core/quest_engine.js";
 import { stepNpcRoaming, convergeNpcs } from "./core/world_sim.js";
+import { matchesConditions, conditionSpecificity, computeCheckChance, evaluateOptionRequirement, applyCooldown, drawEvent } from "./core/event_deck.js";
 import {
   CURRENT_SAVE_SCHEMA_VERSION,
   getSaveSchemaVersion,
@@ -46,6 +47,12 @@ export {
   isQuestAction,
   stepNpcRoaming,
   convergeNpcs,
+  matchesConditions,
+  conditionSpecificity,
+  computeCheckChance,
+  evaluateOptionRequirement,
+  applyCooldown,
+  drawEvent,
   CURRENT_SAVE_SCHEMA_VERSION,
   getSaveSchemaVersion,
   migrateSavePayload,
@@ -70,6 +77,12 @@ export const EngineCore = Object.freeze({
   isQuestAction,
   stepNpcRoaming,
   convergeNpcs,
+  matchesConditions,
+  conditionSpecificity,
+  computeCheckChance,
+  evaluateOptionRequirement,
+  applyCooldown,
+  drawEvent,
   CURRENT_SAVE_SCHEMA_VERSION,
   getSaveSchemaVersion,
   migrateSavePayload,

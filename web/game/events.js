@@ -141,7 +141,7 @@
       return { kind: "peace", title: "诸天渡界", body: "光柱流转、时空瞬息变换，你稳稳落足于「" + placeName + "」。", safety: "安全", poiId: poi && poi.id, poiName: placeName };
     }
     if (reg === "zone_east_sea") {
-      var eKind = weightedPick([{ id: "peace", w: 50 }, { id: "sea_pirate", w: 20 }, { id: "sea_mist", w: 30 }]);
+      var eKind = weightedPick([{ id: "peace", w: 62 }, { id: "sea_pirate", w: 14 }, { id: "sea_mist", w: 30 }]);
       var eCat = {
         peace: { kind: "peace", title: "海风顺航", body: "沧海碧波万里，舟船乘风破浪抵达「" + placeName + "」。" },
         sea_pirate: { kind: "sea_pirate", title: "东海悍寇", body: "几艘挂着黑帆的快船自礁石后包抄而来，东海悍寇呼喝着要截船夺宝！" },
@@ -150,7 +150,7 @@
       return Object.assign({}, eCat[eKind] || eCat.peace, { safety: band, poiId: poi && poi.id, poiName: placeName });
     }
     if (reg === "zone_steppe") {
-      var stKind = weightedPick([{ id: "peace", w: 50 }, { id: "steppe_rider", w: 22 }, { id: "hanhai_caravan", w: 28 }]);
+      var stKind = weightedPick([{ id: "peace", w: 62 }, { id: "steppe_rider", w: 15 }, { id: "hanhai_caravan", w: 28 }]);
       var stCat = {
         peace: { kind: "peace", title: "苍茫牧道", body: "风吹草低，远天孤鹰盘旋，你顺畅抵达「" + placeName + "」。" },
         steppe_rider: { kind: "steppe_rider", title: "草原狼骑", body: "草坡后驰出一队弯弓持刀的草原狼骑，喝问来者何人！" },
@@ -159,7 +159,7 @@
       return Object.assign({}, stCat[stKind] || stCat.peace, { safety: band, poiId: poi && poi.id, poiName: placeName });
     }
     if (reg === "zone_south_wildlands") {
-      var swKind = weightedPick([{ id: "peace", w: 50 }, { id: "south_miasma", w: 30 }, { id: "south_cultist", w: 20 }]);
+      var swKind = weightedPick([{ id: "peace", w: 62 }, { id: "south_miasma", w: 22 }, { id: "south_cultist", w: 20 }]);
       var swCat = {
         peace: { kind: "peace", title: "十万山径", body: "古藤遮天、猿啼空谷，你沿山民秘径抵达「" + placeName + "」。" },
         south_miasma: { kind: "south_miasma", title: "南荒毒瘴", body: "山谷升起五彩毒瘴，须运转真气护住心脉方能穿行。" },
