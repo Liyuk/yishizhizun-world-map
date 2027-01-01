@@ -102,6 +102,7 @@ def main() -> int:
         "v4/variants/damaged",
         "v4/variants/sealed",
         "v6_bespoke/portraits",
+        "v6_bespoke/codex",
     ]
     for sub in extra_dirs:
         src_dir = ASSETS_DIR / sub

@@ -373,7 +373,21 @@ html, body {
   color: #2f1d10; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
   display: flex; flex-direction: column; gap: 7px;
 }
-.codex-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.codex-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.codex-head-main { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+.codex-head-title { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.codex-head-title .codex-badge { align-self: flex-start; }
+.codex-icon {
+  width: 52px; height: 52px; flex-shrink: 0;
+  object-fit: contain; border-radius: 9px; padding: 3px;
+  background: radial-gradient(circle at 50% 42%, #fdf8eb 0%, #ede0c2 100%);
+  border: 1px solid rgba(154,116,52,0.42);
+  box-shadow: 0 2px 6px rgba(60,30,14,0.12);
+}
+.codex-icon.is-bespoke {
+  border-color: rgba(196,138,38,0.85);
+  box-shadow: 0 2px 10px rgba(196,138,38,0.28), inset 0 0 8px rgba(255,226,148,0.35);
+}
 .codex-card h3 { margin: 0; font-size: 16px; color: #3c1e0e; }
 .codex-badge {
   font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 10px; white-space: nowrap;

@@ -911,6 +911,60 @@
     return m ? Math.min(8, Math.max(1, parseInt(m[1], 10))) : 8;
   }
 
+  const CODEX_ICON_VER = "824";
+  const CODEX_BESPOKE_IDS = new Set([]);
+
+  function codexIconFile(item, section) {
+    if (item && item.id && CODEX_BESPOKE_IDS.has(item.id)) {
+      return { file: `${item.id}.png`, bespoke: true };
+    }
+    if (section === "weapons") {
+      const s = `${item.name || ""}${item.title || ""}${item.traits || ""}`;
+      if (/刀/.test(s)) return { file: "cat_wp_blade.png", bespoke: false };
+      if (/剑/.test(s)) return { file: "cat_wp_sword.png", bespoke: false };
+      if (/斧|枪|戟|锤|鞭|棍|矛|爪|弓|针/.test(s)) return { file: "cat_wp_heavy.png", bespoke: false };
+      if (/衣|袍|甲|冠|面具|鞋|靴/.test(s)) return { file: "cat_wp_garment.png", bespoke: false };
+      return { file: "cat_wp_artifact.png", bespoke: false };
+    }
+    if (section === "manuals") {
+      const sc = String(item.school || "");
+      if (/道门/.test(sc)) return { file: "cat_mn_dao.png", bespoke: false };
+      if (/佛门/.test(sc)) return { file: "cat_mn_buddha.png", bespoke: false };
+      if (/魔道/.test(sc)) return { file: "cat_mn_demon.png", bespoke: false };
+      return { file: "cat_mn_martial.png", bespoke: false };
+    }
+    if (section === "medicines") {
+      const k = String(item.kind || "");
+      return /草|果|天材地宝/.test(k)
+        ? { file: "cat_med_herb.png", bespoke: false }
+        : { file: "cat_med_pill.png", bespoke: false };
+    }
+    if (section === "items") {
+      const k = String(item.kind || "");
+      return /世俗|脚力/.test(k)
+        ? { file: "cat_item_secular.png", bespoke: false }
+        : { file: "cat_item_samsara.png", bespoke: false };
+    }
+    if (section === "foods") {
+      const k = String(item.kind || "");
+      return /酒|茶/.test(k)
+        ? { file: "cat_food_drink.png", bespoke: false }
+        : { file: "cat_food_dish.png", bespoke: false };
+    }
+    if (section === "factions") {
+      const cp = String(item.camp || "");
+      if (/皇朝|执律|世家/.test(cp)) return { file: "cat_fac_imperial.png", bespoke: false };
+      if (/佛门|道门|持剑/.test(cp)) return { file: "cat_fac_orthodox.png", bespoke: false };
+      return { file: "cat_fac_heterodox.png", bespoke: false };
+    }
+    return { file: "cat_wp_artifact.png", bespoke: false };
+  }
+
+  function codexIconHtml(item, section) {
+    const info = codexIconFile(item || {}, section);
+    return `<img class="codex-icon${info.bespoke ? " is-bespoke" : ""}" src="../assets/v6_bespoke/codex/${escapeHtml(info.file)}?v=${CODEX_ICON_VER}" alt="" loading="lazy" decoding="async" />`;
+  }
+
   function renderArsenal() {
     const box = document.getElementById("arsenalBody");
     const A = CODEX.arsenal || { weapons: [], manuals: [], medicines: [], items: [], foods: [], prices: {} };
@@ -963,7 +1017,7 @@
       </div>
       ${wList.length ? `<h2 class="codex-sec-title">神兵利器与法宝（${wList.length}）</h2><div class="codex-grid">${wList.map((w) => `
         <div class="codex-card">
-          <div class="codex-card-head"><h3>${escapeHtml(w.name)}</h3><span class="codex-badge ${/彼岸|造化/.test(w.tier) ? "gold" : ""}">${escapeHtml(w.tier)}</span></div>
+          <div class="codex-card-head"><div class="codex-head-main">${codexIconHtml(w, "weapons")}<div class="codex-head-title"><h3>${escapeHtml(w.name)}</h3><span class="codex-badge ${/彼岸|造化/.test(w.tier) ? "gold" : ""}">${escapeHtml(w.tier)}</span></div></div></div>
           <div class="codex-meta">${escapeHtml(w.title || "")} ｜ ${escapeHtml(w.first_chapter || "")}${w.mentions ? ` ｜ 原著提及 ${w.mentions} 次` : ""}</div>
           ${priceTag(w)}
           <p class="codex-desc">${escapeHtml(w.traits || "")}</p>
@@ -971,7 +1025,7 @@
         </div>`).join("")}</div>` : ""}
       ${mList.length ? `<h2 class="codex-sec-title">武道绝学与传承总纲（${mList.length}）</h2><div class="codex-grid">${mList.map((m) => `
         <div class="codex-card">
-          <div class="codex-card-head"><h3>${escapeHtml(m.name)}</h3><span class="codex-badge jade">${escapeHtml(m.school)}</span></div>
+          <div class="codex-card-head"><div class="codex-head-main">${codexIconHtml(m, "manuals")}<div class="codex-head-title"><h3>${escapeHtml(m.name)}</h3><span class="codex-badge jade">${escapeHtml(m.school)}</span></div></div></div>
           <div class="codex-meta">${escapeHtml(m.tier)}${m.mentions ? ` ｜ 原著提及 ${m.mentions} 次` : ""}</div>
           ${priceTag(m)}
           <p class="codex-desc">${escapeHtml(m.desc)}</p>
@@ -979,19 +1033,19 @@
         </div>`).join("")}</div>` : ""}
       ${medList.length ? `<h2 class="codex-sec-title">丹药、灵草与天材地宝（${medList.length}）</h2><div class="codex-grid">${medList.map((x) => `
         <div class="codex-card">
-          <div class="codex-card-head"><h3>${escapeHtml(x.name)}</h3><span class="codex-badge jade">${escapeHtml(x.kind)}</span></div>
+          <div class="codex-card-head"><div class="codex-head-main">${codexIconHtml(x, "medicines")}<div class="codex-head-title"><h3>${escapeHtml(x.name)}</h3><span class="codex-badge jade">${escapeHtml(x.kind)}</span></div></div></div>
           ${priceTag(x)}
           <p class="codex-desc">${escapeHtml(x.desc)}</p>
         </div>`).join("")}</div>` : ""}
       ${itList.length ? `<h2 class="codex-sec-title">物品、符箓与轮回道具（${itList.length}）</h2><div class="codex-grid">${itList.map((x) => `
         <div class="codex-card">
-          <div class="codex-card-head"><h3>${escapeHtml(x.name)}</h3><span class="codex-badge gold">${escapeHtml(x.kind)}</span></div>
+          <div class="codex-card-head"><div class="codex-head-main">${codexIconHtml(x, "items")}<div class="codex-head-title"><h3>${escapeHtml(x.name)}</h3><span class="codex-badge gold">${escapeHtml(x.kind)}</span></div></div></div>
           ${priceTag(x)}
           <p class="codex-desc">${escapeHtml(x.desc)}</p>
         </div>`).join("")}</div>` : ""}
       ${fdList.length ? `<h2 class="codex-sec-title">江湖美食、名菜、小吃与美酒名茶（${fdList.length}）</h2><div class="codex-grid">${fdList.map((x) => `
         <div class="codex-card">
-          <div class="codex-card-head"><h3>${escapeHtml(x.name)}</h3><span class="codex-badge">${escapeHtml(x.kind)}</span></div>
+          <div class="codex-card-head"><div class="codex-head-main">${codexIconHtml(x, "foods")}<div class="codex-head-title"><h3>${escapeHtml(x.name)}</h3><span class="codex-badge">${escapeHtml(x.kind)}</span></div></div></div>
           ${priceTag(x)}
           <p class="codex-desc">${escapeHtml(x.origin)}</p>
         </div>`).join("")}</div>` : ""}
@@ -1139,8 +1193,13 @@
         ${shown.map((f) => `
           <div class="codex-card">
             <div class="codex-card-head">
-              <h3><span class="fac-dot" style="background:${f.color};"></span>${f.name}</h3>
-              <span class="codex-badge ink">${f.camp}</span>
+              <div class="codex-head-main">
+                ${codexIconHtml(f, "factions")}
+                <div class="codex-head-title">
+                  <h3><span class="fac-dot" style="background:${f.color};"></span>${f.name}</h3>
+                  <span class="codex-badge ink">${f.camp}</span>
+                </div>
+              </div>
             </div>
             <div class="codex-meta">领袖/代表：${f.leader} ｜ ${f.era_arc}</div>
             <p class="codex-desc">${f.desc}</p>
