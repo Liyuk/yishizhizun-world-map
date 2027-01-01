@@ -114,6 +114,9 @@
     if (v === "chronicle") renderChronicle();
     if (v === "factions") renderFactions();
     if (v === "karma") renderKarma();
+    if (v !== "arena" && window.YSZZ_ARENA && window.YSZZ_ARENA.destroy) {
+      window.YSZZ_ARENA.destroy();
+    }
     if (v === "arena" && window.YSZZ_ARENA && (!arenaRendered || Object.keys(arenaOpts).length)) {
       window.YSZZ_ARENA.render(document.getElementById("arenaBody"), arenaOpts);
       arenaRendered = true;
@@ -164,6 +167,9 @@
         if (sp.get("b")) arenaOpts.b = sp.get("b");
         if (sp.get("mode")) arenaOpts.mode = sp.get("mode");
         if (sp.get("field")) arenaOpts.field = sp.get("field");
+        if (sp.get("fairRealm") !== null) arenaOpts.fairRealm = sp.get("fairRealm");
+        if (sp.get("realmA") !== null) arenaOpts.realmA = sp.get("realmA");
+        if (sp.get("realmB") !== null) arenaOpts.realmB = sp.get("realmB");
       }
       arenaRendered = false;
       setView("arena", false);
@@ -207,7 +213,8 @@
       (c.aliases || []).some((a) => a.toLowerCase().includes(q)) ||
       (c.faction || "").toLowerCase().includes(q) ||
       (c.world_name || "").toLowerCase().includes(q) ||
-      (c.world_camp || "").toLowerCase().includes(q)
+      (c.world_camp || "").toLowerCase().includes(q) ||
+      (c.secret_org || "").toLowerCase().includes(q)
     ).slice(0, 18);
     gRes.innerHTML = hits.length
       ? hits.map((c) => {
@@ -316,7 +323,7 @@
       }
       if (sideTier !== "all" && c.tier !== sideTier) return false;
       if (sideQuery) {
-        const hay = `${c.name} ${(c.aliases || []).join(" ")} ${c.faction} ${c.camp} ${c.world_type || ""} ${c.world_name || ""} ${c.world_camp || ""}`.toLowerCase();
+        const hay = `${c.name} ${(c.aliases || []).join(" ")} ${c.faction} ${c.camp} ${c.world_type || ""} ${c.world_name || ""} ${c.world_camp || ""} ${c.secret_org || ""}`.toLowerCase();
         if (!hay.includes(sideQuery)) return false;
       }
       return true;
@@ -431,6 +438,7 @@
             <div class="profile-badges">
               <span class="p-badge ${c.world_type === "小世界" ? "world-small" : "world-main"}">${c.world_type === "小世界" ? `小世界 · ${escapeHtml(c.world_name || "诸天异界")}` : `主世界 · ${escapeHtml(c.world_name || "真实界")}`}</span>
               <span class="p-badge camp">${escapeHtml(c.world_camp || c.camp)} · ${escapeHtml(c.faction)}</span>
+              ${c.secret_org ? `<span class="p-badge secret-org">隐秘组织 · ${escapeHtml(c.secret_org)}</span>` : ""}
               <span class="p-badge realm">${escapeHtml(c.realm)}</span>
               <span class="p-badge stat">全书 ${c.mentions} 次提及 · ${c.chapter_count} 章登场</span>
               <a class="p-badge arena-jump-btn" href="#/arena?a=${encodeURIComponent(c.name)}" title="将 ${escapeHtml(c.name)} 带入诸天竞技场切磋">⚔ 带入竞技场</a>
@@ -910,11 +918,14 @@
     const match = (str) => !q || String(str || "").toLowerCase().includes(q);
     const show = (k) => arsenalMode === "all" || arsenalMode === k;
 
-    const wAll = (A.weapons || []).filter((w) => (wikiVolume >= 8 || parseWikiVol(w.first_chapter) <= wikiVolume) && match(w.name + w.title + w.traits + (w.owners || []).join(" ")));
-    const mAll = (A.manuals || []).filter((m) => match(m.name + m.school + m.desc + (m.practitioners || []).join(" ")));
-    const medAll = (A.medicines || []).filter((x) => match(x.name + x.kind + x.desc));
-    const itAll = (A.items || []).filter((x) => match(x.name + x.kind + x.desc));
-    const fdAll = (A.foods || []).filter((x) => match(x.name + x.kind + x.origin));
+    const wAll = (A.weapons || []).filter((w) => (wikiVolume >= 8 || parseWikiVol(w.first_chapter) <= wikiVolume) && match(w.name + w.title + w.traits + (w.price || "") + (w.owners || []).join(" ")));
+    const mAll = (A.manuals || []).filter((m) => match(m.name + m.school + m.desc + (m.price || "") + (m.practitioners || []).join(" ")));
+    const medAll = (A.medicines || []).filter((x) => match(x.name + x.kind + x.desc + (x.price || "")));
+    const itAll = (A.items || []).filter((x) => match(x.name + x.kind + x.desc + (x.price || "")));
+    const fdAll = (A.foods || []).filter((x) => match(x.name + x.kind + x.origin + (x.price || "")));
+    const priceTag = (x) => x && x.price
+      ? `<div class="codex-price-row"><span class="codex-price-tag${x.price_exact ? " is-exact" : ""}">💰 ${escapeHtml(x.price)}</span><small>${x.price_exact ? "原文实价" : "品级/市价参考"}</small></div>`
+      : "";
     const pr = A.prices || { secular: [], samsara: [], tiers: [] };
     const secAll = (pr.secular || []).filter((x) => match((x.section || "") + x.item + x.price + (x.note || "")));
     const samAll = (pr.samsara || []).filter((x) => match((x.section || "") + x.item + x.price + (x.note || "")));
@@ -954,6 +965,7 @@
         <div class="codex-card">
           <div class="codex-card-head"><h3>${escapeHtml(w.name)}</h3><span class="codex-badge ${/彼岸|造化/.test(w.tier) ? "gold" : ""}">${escapeHtml(w.tier)}</span></div>
           <div class="codex-meta">${escapeHtml(w.title || "")} ｜ ${escapeHtml(w.first_chapter || "")}${w.mentions ? ` ｜ 原著提及 ${w.mentions} 次` : ""}</div>
+          ${priceTag(w)}
           <p class="codex-desc">${escapeHtml(w.traits || "")}</p>
           <div class="codex-links">${(w.owners || []).map(charChip).join("")}${locChip(w.poi_id, w.poi_name)}</div>
         </div>`).join("")}</div>` : ""}
@@ -961,22 +973,26 @@
         <div class="codex-card">
           <div class="codex-card-head"><h3>${escapeHtml(m.name)}</h3><span class="codex-badge jade">${escapeHtml(m.school)}</span></div>
           <div class="codex-meta">${escapeHtml(m.tier)}${m.mentions ? ` ｜ 原著提及 ${m.mentions} 次` : ""}</div>
+          ${priceTag(m)}
           <p class="codex-desc">${escapeHtml(m.desc)}</p>
           <div class="codex-links">${(m.practitioners || []).map(charChip).join("")}${locChip(m.poi_id, m.poi_name)}</div>
         </div>`).join("")}</div>` : ""}
       ${medList.length ? `<h2 class="codex-sec-title">丹药、灵草与天材地宝（${medList.length}）</h2><div class="codex-grid">${medList.map((x) => `
         <div class="codex-card">
           <div class="codex-card-head"><h3>${escapeHtml(x.name)}</h3><span class="codex-badge jade">${escapeHtml(x.kind)}</span></div>
+          ${priceTag(x)}
           <p class="codex-desc">${escapeHtml(x.desc)}</p>
         </div>`).join("")}</div>` : ""}
       ${itList.length ? `<h2 class="codex-sec-title">物品、符箓与轮回道具（${itList.length}）</h2><div class="codex-grid">${itList.map((x) => `
         <div class="codex-card">
           <div class="codex-card-head"><h3>${escapeHtml(x.name)}</h3><span class="codex-badge gold">${escapeHtml(x.kind)}</span></div>
+          ${priceTag(x)}
           <p class="codex-desc">${escapeHtml(x.desc)}</p>
         </div>`).join("")}</div>` : ""}
       ${fdList.length ? `<h2 class="codex-sec-title">江湖美食、名菜、小吃与美酒名茶（${fdList.length}）</h2><div class="codex-grid">${fdList.map((x) => `
         <div class="codex-card">
           <div class="codex-card-head"><h3>${escapeHtml(x.name)}</h3><span class="codex-badge">${escapeHtml(x.kind)}</span></div>
+          ${priceTag(x)}
           <p class="codex-desc">${escapeHtml(x.origin)}</p>
         </div>`).join("")}</div>` : ""}
       ${showPrices ? `<h2 class="codex-sec-title">全书物价与货币 / 六道轮回善功兑换体系</h2>

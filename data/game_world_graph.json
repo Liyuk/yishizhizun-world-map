@@ -29604,6 +29604,552 @@
       ],
       "distance_li": 0,
       "travel_days": 0.0
+    },
+    {
+      "id": "rt_geo_full_21",
+      "from": "poi_chengtianshan",
+      "to": "poi_weishan",
+      "from_plane": "real",
+      "to_plane": "real",
+      "type": "mountain_trail",
+      "label": "撑天神山古道",
+      "waypoints": [
+        [
+          860,
+          829
+        ],
+        [
+          1106,
+          725
+        ]
+      ],
+      "distance_li": 0,
+      "travel_days": 0.0
+    },
+    {
+      "id": "rt_geo_full_22",
+      "from": "poi_dangshan",
+      "to": "poi_shendu",
+      "from_plane": "real",
+      "to_plane": "real",
+      "type": "imperial_road",
+      "label": "砀山官道",
+      "waypoints": [
+        [
+          3011,
+          1624
+        ],
+        [
+          3195,
+          1625
+        ]
+      ],
+      "distance_li": 0,
+      "travel_days": 0.0
+    },
+    {
+      "id": "rt_geo_full_23",
+      "from": "poi_dangshan",
+      "to": "poi_shaolin",
+      "from_plane": "real",
+      "to_plane": "real",
+      "type": "mountain_trail",
+      "label": "砀山少林道",
+      "waypoints": [
+        [
+          3011,
+          1624
+        ],
+        [
+          2703,
+          1659
+        ]
+      ],
+      "distance_li": 0,
+      "travel_days": 0.0
+    },
+    {
+      "id": "rt_geo_full_24",
+      "from": "poi_dasheng_yifu",
+      "to": "poi_xuanwu",
+      "from_plane": "real",
+      "to_plane": "real",
+      "type": "mountain_trail",
+      "label": "大圣遗府山道",
+      "waypoints": [
+        [
+          3686,
+          2627
+        ],
+        [
+          3379,
+          2523
+        ]
+      ],
+      "distance_li": 0,
+      "travel_days": 0.0
+    },
+    {
+      "id": "rt_geo_full_25",
+      "from": "poi_dixianhu",
+      "to": "poi_linhai",
+      "from_plane": "real",
+      "to_plane": "real",
+      "type": "imperial_road",
+      "label": "地仙湖临海路",
+      "waypoints": [
+        [
+          4792,
+          2004
+        ],
+        [
+          4793,
+          1935
+        ]
+      ],
+      "distance_li": 0,
+      "travel_days": 0.0
+    },
+    {
+      "id": "rt_geo_full_26",
+      "from": "poi_dixianhu",
+      "to": "poi_anjun",
+      "from_plane": "real",
+      "to_plane": "real",
+      "type": "mountain_trail",
+      "label": "地仙湖安郡径",
+      "waypoints": [
+        [
+          4792,
+          2004
+        ],
+        [
+          4423,
+          1970
+        ]
+      ],
+      "distance_li": 0,
+      "travel_days": 0.0
+    },
+    {
+      "id": "rt_geo_full_27",
+      "from": "poi_fahualin",
+      "to": "poi_shaolin",
+      "from_plane": "real",
+      "to_plane": "real",
+      "type": "mountain_trail",
+      "label": "法华林佛径",
+      "waypoints": [
+        [
+          2826,
+          1452
+        ],
+        [
+          2703,
+          1659
+        ]
+      ],
+      "distance_li": 0,
+      "travel_days": 0.0
+    },
+    {
+      "id": "rt_geo_full_28",
+      "from": "poi_hongrizhen",
+      "to": "poi_yangxia",
+      "from_plane": "real",
+      "to_plane": "real",
+      "type": "imperial_road",
+      "label": "红日镇阳夏道",
+      "waypoints": [
+        [
+          3502,
+          1901
+        ],
+        [
+          3502,
+          2212
+        ]
+      ],
+      "distance_li": 0,
+      "travel_days": 0.0
+    },
+    {
+      "id": "rt_geo_full_29",
+      "from": "poi_hongrizhen",
+      "to": "poi_maoling",
+      "from_plane": "real",
+      "to_plane": "real",
+      "type": "imperial_road",
+      "label": "红日镇茂陵道",
+      "waypoints": [
+        [
+          3502,
+          1901
+        ],
+        [
+          3871,
+          1831
+        ]
+      ],
+      "distance_li": 0,
+      "travel_days": 0.0
+    },
+    {
+      "id": "rt_geo_full_30",
+      "from": "poi_huangfuzhuang",
+      "to": "poi_lulong",
+      "from_plane": "real",
+      "to_plane": "real",
+      "type": "imperial_road",
+      "label": "皇甫庄卢龙道",
+      "waypoints": [
+        [
+          4116,
+          968
+        ],
+        [
+          3994,
+          898
+        ]
+      ],
+      "distance_li": 0,
+      "travel_days": 0.0
+    },
+    {
+      "id": "rt_geo_full_31",
+      "from": "poi_huguoguan",
+      "to": "poi_daxing",
+      "from_plane": "real",
+      "to_plane": "real",
+      "type": "imperial_road",
+      "label": "护国观大兴道",
+      "waypoints": [
+        [
+          3809,
+          1348
+        ],
+        [
+          3994,
+          1452
+        ]
+      ],
+      "distance_li": 0,
+      "travel_days": 0.0
+    },
+    {
+      "id": "rt_geo_full_32",
+      "from": "poi_jinguangdong",
+      "to": "poi_weishan",
+      "from_plane": "real",
+      "to_plane": "real",
+      "type": "mountain_trail",
+      "label": "金光洞山径",
+      "waypoints": [
+        [
+          1290,
+          691
+        ],
+        [
+          1106,
+          725
+        ]
+      ],
+      "distance_li": 0,
+      "travel_days": 0.0
+    },
+    {
+      "id": "rt_geo_full_33",
+      "from": "poi_jiutouchong_dong",
+      "to": "poi_xueyijiao",
+      "from_plane": "real",
+      "to_plane": "real",
+      "type": "mountain_trail",
+      "label": "九头虫荒山径",
+      "waypoints": [
+        [
+          3441,
+          2834
+        ],
+        [
+          3441,
+          3076
+        ]
+      ],
+      "distance_li": 0,
+      "travel_days": 0.0
+    },
+    {
+      "id": "rt_geo_full_34",
+      "from": "poi_jushenzhuang",
+      "to": "poi_longtai",
+      "from_plane": "real",
+      "to_plane": "real",
+      "type": "imperial_road",
+      "label": "聚神庄龙台道",
+      "waypoints": [
+        [
+          4301,
+          2523
+        ],
+        [
+          4485,
+          2143
+        ]
+      ],
+      "distance_li": 0,
+      "travel_days": 0.0
+    },
+    {
+      "id": "rt_geo_full_35",
+      "from": "poi_luocheng",
+      "to": "poi_daxing",
+      "from_plane": "real",
+      "to_plane": "real",
+      "type": "imperial_road",
+      "label": "罗城大兴官道",
+      "waypoints": [
+        [
+          3871,
+          1555
+        ],
+        [
+          3994,
+          1452
+        ]
+      ],
+      "distance_li": 0,
+      "travel_days": 0.0
+    },
+    {
+      "id": "rt_geo_full_36",
+      "from": "poi_luocheng",
+      "to": "poi_pingjin",
+      "from_plane": "real",
+      "to_plane": "real",
+      "type": "imperial_road",
+      "label": "罗城平津官道",
+      "waypoints": [
+        [
+          3871,
+          1555
+        ],
+        [
+          3624,
+          1521
+        ]
+      ],
+      "distance_li": 0,
+      "travel_days": 0.0
+    },
+    {
+      "id": "rt_geo_full_37",
+      "from": "poi_meishan",
+      "to": "poi_chunyang",
+      "from_plane": "real",
+      "to_plane": "real",
+      "type": "mountain_trail",
+      "label": "梅山纯阳径",
+      "waypoints": [
+        [
+          3686,
+          829
+        ],
+        [
+          3624,
+          864
+        ]
+      ],
+      "distance_li": 0,
+      "travel_days": 0.0
+    },
+    {
+      "id": "rt_geo_full_38",
+      "from": "poi_nujiang",
+      "to": "poi_nanzhou",
+      "from_plane": "real",
+      "to_plane": "real",
+      "type": "mountain_trail",
+      "label": "怒江南州古道",
+      "waypoints": [
+        [
+          3195,
+          2730
+        ],
+        [
+          3010,
+          2765
+        ]
+      ],
+      "distance_li": 0,
+      "travel_days": 0.0
+    },
+    {
+      "id": "rt_geo_full_39",
+      "from": "poi_qinghui_shimiao",
+      "to": "poi_tanhan",
+      "from_plane": "real",
+      "to_plane": "real",
+      "type": "mountain_trail",
+      "label": "青灰石庙沙径",
+      "waypoints": [
+        [
+          1782,
+          2004
+        ],
+        [
+          1413,
+          2040
+        ]
+      ],
+      "distance_li": 0,
+      "travel_days": 0.0
+    },
+    {
+      "id": "rt_geo_full_40",
+      "from": "poi_shangying",
+      "to": "poi_changle",
+      "from_plane": "real",
+      "to_plane": "real",
+      "type": "imperial_road",
+      "label": "上营城长乐道",
+      "waypoints": [
+        [
+          3318,
+          864
+        ],
+        [
+          3195,
+          967
+        ]
+      ],
+      "distance_li": 0,
+      "travel_days": 0.0
+    },
+    {
+      "id": "rt_geo_full_41",
+      "from": "poi_tianzhushan",
+      "to": "poi_shuiyue",
+      "from_plane": "real",
+      "to_plane": "real",
+      "type": "mountain_trail",
+      "label": "天柱山云径",
+      "waypoints": [
+        [
+          3133,
+          1279
+        ],
+        [
+          3379,
+          1244
+        ]
+      ],
+      "distance_li": 0,
+      "travel_days": 0.0
+    },
+    {
+      "id": "rt_geo_full_42",
+      "from": "poi_xingyunzhuang",
+      "to": "poi_anjun",
+      "from_plane": "real",
+      "to_plane": "real",
+      "type": "imperial_road",
+      "label": "兴云庄安郡道",
+      "waypoints": [
+        [
+          4669,
+          2177
+        ],
+        [
+          4423,
+          1970
+        ]
+      ],
+      "distance_li": 0,
+      "travel_days": 0.0
+    },
+    {
+      "id": "rt_geo_full_43",
+      "from": "poi_xueshengong",
+      "to": "poi_bayangu",
+      "from_plane": "real",
+      "to_plane": "real",
+      "type": "mountain_trail",
+      "label": "雪神宫雪道",
+      "waypoints": [
+        [
+          2335,
+          484
+        ],
+        [
+          2580,
+          552
+        ]
+      ],
+      "distance_li": 0,
+      "travel_days": 0.0
+    },
+    {
+      "id": "rt_geo_full_44",
+      "from": "poi_yanyushan",
+      "to": "poi_longtai",
+      "from_plane": "real",
+      "to_plane": "real",
+      "type": "mountain_trail",
+      "label": "烟雨山径",
+      "waypoints": [
+        [
+          4485,
+          2350
+        ],
+        [
+          4485,
+          2143
+        ]
+      ],
+      "distance_li": 0,
+      "travel_days": 0.0
+    },
+    {
+      "id": "rt_geo_full_45",
+      "from": "poi_yuanjuesi",
+      "to": "poi_shendu",
+      "from_plane": "real",
+      "to_plane": "real",
+      "type": "imperial_road",
+      "label": "圆觉寺官道",
+      "waypoints": [
+        [
+          3441,
+          1486
+        ],
+        [
+          3195,
+          1625
+        ]
+      ],
+      "distance_li": 0,
+      "travel_days": 0.0
+    },
+    {
+      "id": "rt_geo_full_46",
+      "from": "poi_yuqinggong",
+      "to": "poi_xueshan",
+      "from_plane": "real",
+      "to_plane": "real",
+      "type": "mountain_trail",
+      "label": "玉清宫雪山径",
+      "waypoints": [
+        [
+          1044,
+          1071
+        ],
+        [
+          614,
+          933
+        ]
+      ],
+      "distance_li": 0,
+      "travel_days": 0.0
     }
   ],
   "props": [],
@@ -31236,8 +31782,8 @@
           "layer": "clan",
           "sprite": "../assets/v3/sprites/l2_imperial_yamen.png",
           "scale": 0.88,
-          "u": 0.72,
-          "v": 0.34,
+          "u": 0.74,
+          "v": 0.22,
           "first_chapter": "第3卷第29章",
           "desc": "神都东宫太子府邸，夺嫡风波核心。"
         },
@@ -31258,8 +31804,8 @@
           "layer": "clan",
           "sprite": "../assets/v3/sprites/l2_courtyard_quarters.png",
           "scale": 0.86,
-          "u": 0.16,
-          "v": 0.56,
+          "u": 0.09,
+          "v": 0.45,
           "first_chapter": "第3卷第88章",
           "desc": "神都魏王府邸，跨卷多次出现。"
         },
@@ -31269,8 +31815,8 @@
           "layer": "clan",
           "sprite": "../assets/v3/sprites/l2_courtyard_quarters.png",
           "scale": 0.84,
-          "u": 0.82,
-          "v": 0.64,
+          "u": 0.91,
+          "v": 0.56,
           "first_chapter": "第3卷第165章",
           "desc": "神威侯府邸，负尽狂名一线。"
         },
@@ -31280,8 +31826,8 @@
           "layer": "clan",
           "sprite": "../assets/v3/sprites/l2_courtyard_quarters.png",
           "scale": 0.84,
-          "u": 0.44,
-          "v": 0.82,
+          "u": 0.36,
+          "v": 0.88,
           "first_chapter": "第3卷第329章",
           "desc": "神都桓侯府邸，圣皇魔令一线。"
         },

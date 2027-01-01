@@ -581,9 +581,10 @@ def main() -> int:
         ("fac_changshengjiao", "长生教", "邪魔九道", "#8f4e52", "长生教主", ["长生教"], ["poi_changsheng_mt"], "卷一至卷七", "草原长圣山暗通长生天界的神秘邪教。"),
         ("fac_wanxiangmen", "万象门", "邪魔九道", "#8c5b82", "万象门主", ["万象门"], ["poi_sw_wanxiang_longtai_wanxiang"], "卷二至卷七", "隐于万象洞天的邪魔九道分支之一。"),
         # 隐秘组织、截教与妖族
-        ("fac_xianji", "仙迹组织", "隐秘与截教", "#9c82d6", "冲和", ["叶玉琦", "孟奇", "阮玉书"], ["poi_sw_biyougong_plaza", "poi_yuhai", "poi_wangchaoshi"], "卷四至卷七", "横跨真实界与仙迹坊的匿名强者互助组织，不与截教碧游宫混写。"),
+        ("fac_xianji", "仙迹（诸天隐秘组织）", "隐秘与截教", "#9c82d6", "冲和", ["孟奇", "冲和", "叶玉琦", "陆大先生", "江芷微", "高览", "阮玉书", "寒冰仙子", "清源道长", "月光菩萨", "顽石真人", "洗月先生"], ["poi_sw_biyougong_plaza", "poi_yuhai", "poi_wangchaoshi", "poi_yuxugong"], "卷四至新纪元", "横跨真实界与碧游天仙迹坊的匿名强者隐秘组织，成员以元皇、天尊、仙子等代号行事，串联正道巨擘与主角团抗衡末劫（不与截教碧游宫混写）。"),
         ("fac_jiejiao", "截教碧游宫与东海仙岛", "隐秘与截教", "#4f8ec4", "灵宝天尊", ["灵宝天尊", "多宝天尊"], ["poi_sw_biyougong_biyou", "poi_sanxiaodao", "poi_jin_aodao"], "上古至新纪元", "上古截教/灵宝一脉道场，涵盖碧游宫正殿、三霄岛与金鳌岛旧址。"),
         ("fac_yaozu", "妖族与扶桑星域", "妖族星域", "#5eb878", "妖圣", ["妖圣", "大青根"], ["poi_haiyan", "poi_sw_fusang_tree", "poi_sw_fusang_canopy"], "上古至卷八", "东海海眼妖皇殿与诸天扶桑古树星域；不混挂截教三霄岛/金鳌岛。"),
+        ("fac_shenhua", "神话（幕后隐秘组织）", "隐秘与轮回", "#9c6ade", "神话之主（陆压布局）", ["陆压", "何暮", "严无咎", "商水仙子", "金鳞仙子", "血婴尊者", "追魂魔君", "怜欲菩萨", "混元仙子"], ["poi_shendu"], "卷三至卷七", "与仙迹分庭抗礼的诸天隐秘组织，广纳江湖奇人与魔门高手，以神魔代号隐身幕后布局末劫与封神因果。"),
     ]
 
     factions = []
@@ -625,6 +626,146 @@ def main() -> int:
     misc_items = extra_ip.get("items") or []
     foods = extra_ip.get("foods") or []
     prices = extra_ip.get("prices") or {"secular": [], "samsara": [], "tiers": []}
+
+    # Exact novel-verified gold / silver / karma prices (from 4.73M-char scan + codex price tables)
+    EXACT_CANON_PRICES = {
+        # Weapons & Relics
+        "魔皇爪": "八九十万善功",
+        "人皇剑": "九十万—一百万善功",
+        "光阴刀": "九十万善功",
+        "冥海剑": "九十万善功",
+        "霸王绝刀": "绝世神兵（无常规标价 / 传承重宝）",
+        "妖圣枪": "绝世神兵（数十万—百万善功量级）",
+        "天诛斧": "绝世神兵（数十万—百万善功量级）",
+        "元阳尺": "绝世神兵（数十万—百万善功量级）",
+        "东皇钟": "绝世神兵（多以碎片现世）",
+        "道德冰剑": "一万一千善功起",
+        "万界通识符": "世俗二两—几两银子 / 轮回标配",
+        "轮回符": "100—150 善功",
+        "佛前青灯": "灵山副本机缘 / 回收极高",
+        "九霄神雷矛": "残缺/机缘，完整绝世级数十万善功",
+        "白虹贯日剑": "宝兵利器（数百—数千善功量级）",
+        # Manuals
+        "如来神掌": "总纲 100 万善功 / 单式数万—十余万",
+        "八九玄功": "总纲 95 万善功 / 蓄气开窍篇 100—1,000 善功",
+        "袖里乾坤": "八九十万善功",
+        "截天七剑": "75 万善功",
+        "天帝玉册": "15 万善功",
+        "阿难破戒刀": "整套 12 万善功 / 总纲 3 万 / 八式各 1 万",
+        "太上剑经": "回收 25 万善功",
+        "道德经": "2.4 万善功",
+        "易筋经": "1 万善功",
+        "筋斗云": "1 万善功",
+        "《诛仙剑经》": "6,000 善功",
+        "天打五雷轰": "补全 5,300 善功",
+        "《易筋锻骨篇》": "900 善功",
+        "《九阴真经》": "900 善功",
+        "《救人经》": "900—2,000 善功",
+        "《太阴荡魔真解》": "700—1,500 善功",
+        "《东华青书》": "2,000—4,000 善功",
+        "金钟罩": "前几关数十—数百善功",
+        "《真武七截经》": "外景篇两千善功起",
+        # Medicines & Herbs
+        "天聪丸": "20 善功",
+        "天视地听丸": "20—30 善功",
+        "灵芝补气丸": "30 善功",
+        "补气丸": "30 善功",
+        "普通疗伤丹药": "80 善功",
+        "疗伤丹药": "80—400 善功",
+        "悲酥清风": "50—200 善功",
+        "解药（悲酥清风等）": "130—200 善功",
+        "内景神丹": "540—1,560 善功",
+        "地泉灵芝": "700—1,500 善功",
+        "灵芝（炼丹用）": "30—200 善功",
+        "延寿丹药": "数千—9,000 善功",
+        "天材地宝和灵草": "1,500—2,600 善功",
+        "材料升华": "300 善功",
+        # Items & Talismans
+        "阎罗帖": "70 善功",
+        "暴雨梨花针": "100—110 善功",
+        "暴雨梨花针图纸": "500 善功",
+        "灌体": "500 善功",
+        "昆仑道袍": "6,000—9,700 善功",
+        "清源道袍": "300—2,000 善功",
+        "储物袋": "1.6万—1.9万善功 / 低阶数百起",
+        "玉简": "数百—8,000 善功",
+        "千幻面具": "数百—数千善功",
+        "强行解密": "50,000 善功",
+        "令牌": "200—500 善功",
+        # Foods
+        "王大娘豆腐": "数文铜钱",
+        "酱牛肉": "数十文—数钱银子",
+        "烤肉": "数钱—数两白银",
+        "点心": "数文—数钱银子",
+    }
+
+    def resolve_price(cat: str, name: str, tag: str) -> tuple[str, bool]:
+        base = name.split("（")[0].strip()
+        if name in EXACT_CANON_PRICES:
+            return EXACT_CANON_PRICES[name], True
+        if base in EXACT_CANON_PRICES:
+            return EXACT_CANON_PRICES[base], True
+        t = str(tag or "")
+        if cat == "weapons":
+            if any(k in t for k in ("彼岸", "造化", "至宝", "奇物")):
+                return "非善功可换（机缘/传承）", False
+            if "绝世" in t or "天仙" in t:
+                return "30万—100万善功", False
+            if "极品" in t:
+                return "近十万善功", False
+            if "宝兵" in t:
+                return "数千—数万善功", False
+            if "利器" in t:
+                return "数十两白银 / 100—300 善功", False
+            return "数百—数万善功", False
+        if cat == "manuals":
+            if any(k in t for k in ("彼岸", "造化", "绝世", "至高", "道果", "古老")):
+                return "数十万—100万善功", False
+            if any(k in t for k in ("法身", "传说")):
+                return "10万—30万善功", False
+            if "外景" in t:
+                return "数万—15万善功", False
+            return "100—2,000 善功", False
+        if cat == "medicines":
+            if any(k in t for k in ("仙果", "神丹", "菩提", "仙丹", "蟠桃", "人参果")):
+                return "数万善功 / 机缘难求", False
+            if any(k in t for k in ("灵丹", "灵草", "宝丹", "宝液", "灵果")):
+                return "数百—数千善功", False
+            return "数十—数百善功 / 数十两白银", False
+        if cat == "items":
+            if any(k in t for k in ("彼岸", "造化", "圣物", "至宝")):
+                return "非善功可换（机缘/传承）", False
+            return "数十—数千善功 / 数两—数百两白银", False
+        if cat == "foods":
+            if any(k in t for k in ("仙酿", "灵茶", "御宴", "仙", "灵")):
+                return "数十—数百两白银 / 机缘难求", False
+            if "酒" in t or "茶" in t:
+                return "数两—数十两白银", False
+            if any(k in t for k in ("菜", "肴", "宴", "鸭", "鸡", "鱼", "肉")):
+                return "数钱—数两白银", False
+            return "数文—数十文铜钱", False
+        return "待考", False
+
+    for w in weapons:
+        pr, ex = resolve_price("weapons", w["name"], w.get("tier", ""))
+        w["price"] = pr
+        w["price_exact"] = ex
+    for m in manuals:
+        pr, ex = resolve_price("manuals", m["name"], m.get("tier", ""))
+        m["price"] = pr
+        m["price_exact"] = ex
+    for x in medicines:
+        pr, ex = resolve_price("medicines", x["name"], x.get("kind", ""))
+        x["price"] = pr
+        x["price_exact"] = ex
+    for x in misc_items:
+        pr, ex = resolve_price("items", x["name"], x.get("kind", ""))
+        x["price"] = pr
+        x["price_exact"] = ex
+    for x in foods:
+        pr, ex = resolve_price("foods", x["name"], x.get("kind", ""))
+        x["price"] = pr
+        x["price_exact"] = ex
 
     out = {
         "meta": {

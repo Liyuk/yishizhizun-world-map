@@ -149,6 +149,9 @@ html, body {
 .p-badge.world-small {
   background: rgba(36,102,82,0.15); color: #144d3a; border: 1px solid rgba(46,120,96,0.52);
 }
+.p-badge.secret-org {
+  background: rgba(88,58,138,0.15); color: #3c2169; border: 1px solid rgba(118,86,184,0.55);
+}
 .chip-row { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
 .camp-chip {
   padding: 2px 7px; border-radius: 10px; font-size: 10.5px; cursor: pointer;
@@ -620,7 +623,7 @@ html, body {
 .ar-fighter-hud.side-a .ar-portrait-frame { border-color: #e87862; }
 .ar-fighter-hud.side-b .ar-portrait-frame { border-color: #6fc0e8; }
 .ar-portrait-svg { width: 100%; height: 100%; display: block; }
-.ar-portrait-svg.is-flip, .ar-portrait-img.is-flip { transform: scaleX(-1); }
+.ar-portrait-img.is-flip { transform: scaleX(-1); }
 .ar-portrait-img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
 .profile-portrait-col { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-right: 14px; flex-shrink: 0; }
 .profile-portrait {
@@ -715,10 +718,17 @@ html, body {
 .ar-log-row.is-heal { background: rgba(42,122,86,0.16); padding: 2px 6px; border-radius: 4px; }
 .ar-fighter.anim-lunge-a { animation: arLungeA 0.34s ease; }
 .ar-fighter.anim-lunge-b { animation: arLungeB 0.34s ease; }
-.ar-fighter.anim-hit { animation: arHit 0.32s ease; }
+.ar-fighter.side-a.anim-hit { animation: arHitA 0.32s ease; }
+.ar-fighter.side-b.anim-hit { animation: arHitB 0.32s ease; }
 @keyframes arLungeA { 0%, 100% { transform: translateX(-50%); } 45% { transform: translateX(calc(-50% + 26px)) scale(1.06); } }
 @keyframes arLungeB { 0%, 100% { transform: translateX(-50%); } 45% { transform: translateX(calc(-50% - 26px)) scale(1.06); } }
-@keyframes arHit { 0%, 100% { filter: brightness(1); } 25% { transform: translateX(calc(-50% + 6px)); filter: brightness(1.8); } 65% { transform: translateX(calc(-50% - 6px)); } }
+@keyframes arHitA { 0%, 100% { filter: brightness(1); } 25% { transform: translateX(calc(-50% - 8px)); filter: brightness(1.8); } 65% { transform: translateX(calc(-50% + 4px)); } }
+@keyframes arHitB { 0%, 100% { filter: brightness(1); } 25% { transform: translateX(calc(-50% + 8px)); filter: brightness(1.8); } 65% { transform: translateX(calc(-50% - 4px)); } }
+@media (prefers-reduced-motion: reduce) {
+  .ar-fighter, .ar-float, .ar-fighter.is-defeated, .ar-fighter.anim-lunge-a, .ar-fighter.anim-lunge-b, .ar-fighter.anim-hit {
+    animation: none !important; transition: none !important;
+  }
+}
 .ar-fighter.is-defeated { filter: saturate(0.75) brightness(0.88); }
 .ar-fighter.side-a.is-defeated { animation: arDefeatDropA 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 .ar-fighter.side-b.is-defeated { animation: arDefeatDropB 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
@@ -897,3 +907,16 @@ html, body {
 .codex-price-table tr:hover td { background: rgba(214, 176, 100, 0.08); }
 .codex-price-table .cp-num { color: #ffd982; font-weight: 600; white-space: nowrap; }
 .codex-price-table small { color: var(--ivory-muted); }
+
+.codex-price-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 4px 0 6px; }
+.codex-price-tag {
+  display: inline-flex; align-items: center; gap: 3px;
+  padding: 2px 7px; border-radius: 10px; font-size: 11px; font-weight: 600;
+  background: rgba(214, 176, 100, 0.14); border: 1px solid rgba(214, 176, 100, 0.42);
+  color: #6b4310;
+}
+.codex-price-tag.is-exact {
+  background: rgba(158, 45, 34, 0.14); border-color: rgba(158, 45, 34, 0.55);
+  color: #8f2319; font-weight: 700;
+}
+.codex-price-row small { font-size: 10px; color: #7a5c38; }
