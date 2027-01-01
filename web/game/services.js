@@ -1589,7 +1589,7 @@
       });
       choices.push({
         label: "翻阅诸天神兵与功法图录", icon: "codex", tag: "典籍总览",
-        onClick() { window.GameHUD.closeEventModal(); window.GameRouter.go("codex", { tab: "compendium" }); }
+        onClick() { window.GameHUD.closeEventModal(); window.GameRouter.go("codex", { tab: "arsenal" }); }
       });
     } else if (arch === "arena") {
       npcTitle = building.name + "教头";

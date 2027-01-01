@@ -44,7 +44,7 @@
   function envelope(input, start, length, peak, attack) {
     const gain = context.createGain();
     gain.gain.setValueAtTime(0.0001, start);
-    gain.gain.exponentialRampToValueAtTime(peak, start + attack);
+    gain.gain.exponentialRampToValueAtTime(Math.max(0.0002, Number(peak) || 0.0002), start + attack);
     gain.gain.exponentialRampToValueAtTime(0.0001, start + length);
     input.connect(gain);
     gain.connect(effectsGain);
@@ -96,8 +96,8 @@
         if (now - lastAt < 75) return;
         lastAt = now;
         const f = notes[step++ % notes.length];
-        tone(f, t, 0.09, "triangle", 0.045, f * 0.992);
-        tone(f * 2, t, 0.045, "sine", 0.015);
+        tone(t, f, 0.09, 0.045, f * 0.992);
+        tone(t, f * 2, 0.045, 0.015);
       };
     })(),
     click(t) {
