@@ -758,8 +758,8 @@
       cfg.name = cfg.char.name;
     }
     if (opts.foeName) cfg.name = opts.foeName;
-    if (spar && (opts.sparIntensity || sparIntensity) === "high") cfg.sparScale = 1.02;
-    else if (spar) cfg.sparScale = 1;
+    if (spar && (opts.sparIntensity || sparIntensity) === "high") cfg.sparScale = 1.09;
+    else if (spar) cfg.sparScale = 1.03;
     return cfg;
   }
 

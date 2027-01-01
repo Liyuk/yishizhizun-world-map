@@ -197,11 +197,11 @@
   const TIMERS = ["guardBuffMs", "footworkBuffMs", "sealTimerMs", "switchCdMs", "stunMs", "healCdMs", "pillCdMs"];
   const LIMIT_MS = 90000;
   const TECHNIQUES = {
-    cuipo1: { kind: "cuipo", durationMs: 1150, qiCost: 30, stanceCost: 48, orbCost: 2, cooldownMs: 2400 },
-    cuipo2: { kind: "cuipo", durationMs: 1450, qiCost: 48, stanceCost: 30, orbCost: 2, cooldownMs: 2800 },
-    huti: { kind: "huti", durationMs: 750, qiCost: 8, stanceCost: 34, orbCost: 0, cooldownMs: 7200 },
-    qingling: { kind: "qingling", durationMs: 650, qiCost: 30, stanceCost: 8, orbCost: 0, cooldownMs: 6400 },
-    tiaoxi: { kind: "tiaoxi", durationMs: 1700, qiCost: 12, stanceCost: 12, orbCost: 0, cooldownMs: 10000 }
+    cuipo1: { kind: "cuipo", durationMs: 850, qiCost: 24, stanceCost: 34, orbCost: 2, cooldownMs: 2200 },
+    cuipo2: { kind: "cuipo", durationMs: 1050, qiCost: 34, stanceCost: 24, orbCost: 2, cooldownMs: 2600 },
+    huti: { kind: "huti", durationMs: 180, qiCost: 6, stanceCost: 18, orbCost: 0, cooldownMs: 6500, interruptible: false },
+    qingling: { kind: "qingling", durationMs: 160, qiCost: 16, stanceCost: 6, orbCost: 0, cooldownMs: 5500, interruptible: false },
+    tiaoxi: { kind: "tiaoxi", durationMs: 1350, qiCost: 10, stanceCost: 10, orbCost: 0, cooldownMs: 9500 }
   };
   const SLOTS = Object.keys(TECHNIQUES);
   const TARGETS = {
@@ -330,7 +330,7 @@
     const realm = REALMS[realmIdx];
     const wk = cfg.weaponKind || inferWeaponKind({ ...ch, name });
     const stats = cfg.computedStats || baselineComputedStats(realmIdx);
-    const tier = (ch.tier === "core" ? 1.07 : ch.tier === "major" ? 1.03 : 1) * (cfg.boss ? 1.12 : 1);
+    const tier = (ch.tier === "core" ? 1.07 : ch.tier === "major" ? 1.03 : 1) * (cfg.boss ? 0.98 : 1) * (Number(cfg.sparScale) > 0 ? Math.pow(Number(cfg.sparScale), 0.5) : 1);
     const favored = field?.bonusCamp === ch.camp && field?.bonusCamp;
     const campBoost = favored ? 1.06 : 1;
     const rank = realm.mul * tier;
@@ -426,7 +426,7 @@
     const match = {
       left: buildFighter(left, "left", field, campaignScale), right: buildFighter(right, "right", field, campaignScale),
       field, elapsedMs: 0, paused: Boolean(opts.paused), speedMul: SPEEDS.includes(opts.speedMul) ? opts.speedMul : 1,
-      distance: clamp(opts.distance ?? 5.2, 2, 9), aiLeft: Boolean(opts.aiLeft), aiRight: opts.aiRight !== false,
+      distance: clamp(opts.distance ?? 5.2, 2, 9), aiLeft: Boolean(opts.aiLeft), aiRight: opts.aiRight !== false, aiLeftProfile: opts.aiLeftProfile || "optimal", aiRightProfile: opts.aiRightProfile || "enemy",
       ended: false, winner: null, endReason: "", log: []
     };
     match.log.push(`${match.left.name} 对阵 ${match.right.name}，身距 ${match.distance.toFixed(1)} 丈。`);
@@ -588,7 +588,7 @@
   }
 
   function interrupt(match, events, attacker, defender, partId, severity, hitRatio, penetration, seal) {
-    if (!defender.casting?.interruptible || defeated(defender)) return;
+    if (!defender.casting?.interruptible || defender.guardBuffMs > 0 || defeated(defender)) return;
     const stability = defender.dingli * partPenalty(defender, "head", 0.35);
     const pressure = severity * 220 + (hitRatio - 1) * 24 + (penetration - 1) * 25 + (seal ? 48 : 0) +
       (defender.sealTimerMs > 0 ? 12 : 0);
@@ -611,14 +611,16 @@
       (Number(weapon.atkBonus) || 0) * 0.8;
     const footwork = defender.footworkBuffMs > 0 ?
       1 + 0.45 * defender.footworkPower + (defender.footworkPart === part.id ? 0.15 : 0) : 1;
+    const footBonus = defense === "dodge" ? footwork : (1 + (footwork - 1) * 0.45);
     const evade = defender[defense] * (defense === "dodge" ?
-      partPenalty(defender, "foot", 0.32) * footwork : 1);
+      partPenalty(defender, "foot", 0.32) : 1) * footBonus;
     const hitRatio = aim / Math.max(1, evade);
     const name = skill?.name || weapon.name;
     const details = { partId: part.id, slot: skill?.slot, skillName: name, isOriginal: skill?.isOriginal ?? weapon.isOriginal };
     const type = skill ? "cast_complete" : "strike";
     const reach = inRange(match.distance, weapon);
-    const chance = clamp(0.73 + (hitRatio - 1) * 0.42 + (skill ? 0.1 : 0), 0.12, 0.98);
+    const counterOpening = Boolean(skill && (defender.casting || attacker.footworkBuffMs > 0));
+    const chance = clamp(0.73 + (hitRatio - 1) * 0.42 + (skill ? 0.1 : 0) + (counterOpening ? 0.08 : 0), 0.12, 0.98);
     if (!reach || rand() >= chance) {
       if (reach) recover(defender, 4, 8);
       emit(match, events, type, attacker, defender, { ...details, missed: true, text: reach ? "化解" : "超出射程" },
@@ -628,10 +630,11 @@
     const crit = rand() < 0.08 + (match.field?.id === "shenghuo" ? 0.08 : 0);
     const form = skill || weapon;
     const bonus = skill?.bonusPart === part.id;
-    const raw = attacker.attackPower * (skill ? 2.55 * skill.powerMultiplier : 1) * (bonus ? 1.15 : 1) * (crit ? 1.44 : 1) *
+    const raw = attacker.attackPower * (skill ? 2.55 * skill.powerMultiplier : 1) * (counterOpening ? 1.26 : 1) * (bonus ? 1.15 : 1) * (crit ? 1.44 : 1) *
       (skill && match.field?.id === "tianting" ? 1.10 : 1) * (0.91 + rand() * 0.18);
+    const perfectGuard = defender.guardBuffMs > 3500;
     const guard = defender.guardBuffMs > 0 ?
-      1 + 0.68 * defender.guardPower + (defender.guardPart === part.id ? 0.15 : 0) : 1;
+      1 + (perfectGuard ? 0.58 : 0.34) * defender.guardPower + (defender.guardPart === part.id ? 0.12 : 0) : 1;
     const shield = guard * partPenalty(defender, "chest", 0.25);
     const pierceOuter = (attacker.pierceOuter + (Number(weapon.atkBonus) || 0)) * (skill ? 1.22 : 1) * (bonus ? 1.12 : 1);
     const pierceInner = attacker.pierceInner * (skill ? 1.27 : 1) * (bonus ? 1.12 : 1);
@@ -647,7 +650,7 @@
     const innerRebound = inner > 0 && rebounds(innerDefense);
     const scale = defenseRatio => clamp(1 / (0.35 + defenseRatio * 0.72), 0.27, 1.55);
     const hitDamage = hurt(defender, part.id,
-      outer * scale(outerDefense) * (outerRebound ? 0.60 : 1), inner * scale(innerDefense) * (innerRebound ? 0.60 : 1));
+      outer * scale(outerDefense) * (outerRebound ? (perfectGuard ? 0.56 : 0.78) : 1), inner * scale(innerDefense) * (innerRebound ? (perfectGuard ? 0.56 : 0.78) : 1));
     if (!skill) {
       attacker.stanceOrbs.push(orb);
       if (crit) attacker.stanceOrbs.push(weapon.stances[(weapon.stances.indexOf(orb) + 1) % weapon.stances.length]);
@@ -670,7 +673,14 @@
     }
     interrupt(match, events, attacker, defender, part.id, hitDamage.severity, hitRatio, penetration, seal);
     if (parried) {
-      const reflected = 0.23 + clamp(defender.reflect * 0.01, 0, 0.17);
+      if (perfectGuard) {
+        recover(defender, 14, 14);
+        const defWep = weaponOf(defender);
+        if (defender.stanceOrbs.length < 6 && defWep?.stances?.length) {
+          defender.stanceOrbs.push(defWep.stances[0]);
+        }
+      }
+      const reflected = (perfectGuard ? 0.21 : 0.11) + clamp(defender.reflect * 0.01, 0, 0.15);
       const recoil = hurt(attacker, "chest", outerRebound ? outer * reflected : 0, innerRebound ? inner * reflected : 0);
       emit(match, events, "rebound", defender, attacker, { partId: "chest", ...recoil },
         `${defender.name} 护体反震，${attacker.name} 受震伤 ${recoil.damage}。`);
@@ -715,7 +725,8 @@
     f.guard = Math.min(f.maxGuard, f.guard + seconds * f.maxGuard * 0.038 * partPenalty(f, "chest", 0.30));
     if (f.stunMs > 0) return;
     if (f.casting) {
-      f.casting.progress = clamp(f.casting.progress + 100 * dt / f.casting.durationMs, 0, 100);
+      const castSpeed = (f.casting.kind === "cuipo" && f.footworkBuffMs > 0) ? 1.28 : 1;
+      f.casting.progress = clamp(f.casting.progress + 100 * dt * castSpeed / f.casting.durationMs, 0, 100);
     } else {
       const speed = weaponOf(f).speed * (35 + f.shenfa * 0.44 + f.swift * 0.05);
       f.atkProgress = Math.min(100, f.atkProgress + seconds * speed * (f.footworkBuffMs > 0 ? 1.28 : 1) *
@@ -742,24 +753,40 @@
     if (f.aiThinkMs > 0 || f.casting || f.stunMs > 0) return;
     const tier = profile || (f.side === "left" ? (match.aiLeftProfile || "optimal") : (match.aiRightProfile || "enemy"));
     if (tier === "casual") {
-      f.aiThinkMs = 1800 + Math.round(rand() * 700);
+      f.aiThinkMs = 920 + Math.round(rand() * 380);
     } else if (tier === "optimal") {
-      f.aiThinkMs = 200;
+      f.aiThinkMs = 100;
     } else {
-      f.aiThinkMs = 460;
+      f.aiThinkMs = 680;
     }
     const distance = match.distance;
     const enemy = match[opponent(f.side)];
     const enemyWeapon = weaponOf(enemy);
-    const worn = Math.max(f.outerDamage / f.maxOuter, f.innerDamage / f.maxInner);
+    const outerWorn = f.outerDamage / f.maxOuter;
+    const innerWorn = f.innerDamage / f.maxInner;
+    const worn = Math.max(outerWorn, innerWorn);
+    const enemyInRange = inRange(distance, enemyWeapon);
 
-    // Optimal AI uses recovery pill if player has one and is wounded
-    if (tier === "optimal" && f.side === "left" && worn > 0.45 && window.GameState) {
+    // Optimal AI uses matching recovery pill if player has one and needs that recovery
+    if (tier === "optimal" && f.side === "left" && f.pillCdMs === 0 && window.GameState && window.GameItems) {
       const inv = window.GameState.get()?.inventory || [];
-      const pillRow = inv.find(r => r.qty > 0 && isRecoveryPill(window.GameItems?.getItem(r.id)));
-      if (pillRow && f.pillCdMs === 0) {
-        const res = useRecoveryPill(match, f.side, pillRow.id);
-        if (res.ok) { events.push(...res.events); return; }
+      const pillRow = inv.find(r => {
+        if (r.qty <= 0) return false;
+        const it = window.GameItems.getItem(r.id);
+        if (!isRecoveryPill(it)) return false;
+        const ef = it.effect || {};
+        return (ef.healOuter > 0 && outerWorn > 0.22) ||
+          (ef.healInner > 0 && innerWorn > 0.22) ||
+          ((ef.restoreQi > 0 || ef.restoreBreath > 0) && f.qi < 55);
+      });
+      if (pillRow) {
+        const pillItem = window.GameItems.getItem(pillRow.id);
+        const res = useRecoveryPill(match, f.side, pillItem);
+        if (res.ok) {
+          if (typeof window.GameState.removeItem === "function") window.GameState.removeItem(pillRow.id, 1);
+          events.push(...res.events);
+          return;
+        }
       }
     }
 
@@ -777,26 +804,44 @@
     const intent = distance > max ? "advance" :
       (distance < min || (kite && distance < enemyWeapon.rangeMax + 0.25)) ? "retreat" : "hold";
     setMoveIntent(match, f.side, intent);
+
     const candidates = [];
     if (tier === "optimal") {
+      // 1. Reactive Perfect-Parry right before enemy cuipo or basic strike (grants 霸体 + +14 qi/stance + orb!)
+      if (f.guardBuffMs === 0 && (enemy.casting?.kind === "cuipo" || (enemyInRange && enemy.atkProgress > 75))) {
+        candidates.push("huti");
+      }
+      // 2. Interrupt enemy interruptible casts immediately
       if (enemy.casting?.interruptible && inRange(distance, weapon)) {
         candidates.push("cuipo1", "cuipo2");
       }
-      if (worn > 0.38 && enemy.atkProgress < 75) candidates.push("tiaoxi");
-      if (inRange(distance, weapon)) {
-        candidates.push(enemy.guardOuter > enemy.guardInner ? "cuipo2" : "cuipo1");
-        if (worn > 0.20 && f.guardBuffMs === 0) candidates.push("huti");
-      } else if (f.footworkBuffMs === 0) candidates.push("qingling");
+      // 3. Keep qingling up (enables +40% 破招 combo, +28% atk speed, +28% cast speed)
+      if (f.footworkBuffMs === 0) {
+        candidates.push("qingling");
+      }
+      // 4. Cast cuipo with 霸体 or qingling combo or safe window (never cancel an 85%+ basic attack unless countering)
+      if (inRange(distance, weapon) && (f.atkProgress < 80 || enemy.casting?.interruptible) &&
+          (f.guardBuffMs > 700 || f.footworkBuffMs > 600 || enemy.stunMs > 0 || enemy.atkProgress < 45)) {
+        const c1 = f.techniques.cuipo1, c2 = f.techniques.cuipo2;
+        const s1 = (c1?.powerMultiplier || 1) * (enemy.guardOuter <= enemy.guardInner ? 1.08 : 0.96);
+        const s2 = (c2?.powerMultiplier || 1) * (enemy.guardInner < enemy.guardOuter ? 1.08 : 0.96);
+        candidates.push(s1 >= s2 ? "cuipo1" : "cuipo2", s1 >= s2 ? "cuipo2" : "cuipo1");
+      }
+      // 5. Meditate safely under 霸体 when significantly wounded
+      if (worn > 0.45 && (f.guardBuffMs > 1400 || !enemyInRange || enemy.stunMs > 0)) {
+        candidates.push("tiaoxi");
+      }
     } else if (tier === "casual") {
-      if (worn > 0.55) candidates.push("tiaoxi");
-      if (inRange(distance, weapon) && rand() < 0.55) candidates.push(rand() < 0.5 ? "cuipo1" : "cuipo2");
-      if (worn > 0.40 && f.guardBuffMs === 0 && rand() < 0.45) candidates.push("huti");
+      if (worn > 0.55 && rand() < 0.45) candidates.push("tiaoxi");
+      if (inRange(distance, weapon) && rand() < 0.64) candidates.push(rand() < 0.5 ? "cuipo1" : "cuipo2");
+      if (worn > 0.40 && f.guardBuffMs === 0 && rand() < 0.42) candidates.push("huti");
+      if (f.footworkBuffMs === 0 && rand() < 0.32) candidates.push("qingling");
     } else {
-      if (worn > 0.52 && enemy.atkProgress < 70) candidates.push("tiaoxi");
-      if (inRange(distance, weapon) && rand() < 0.72) {
+      if (worn > 0.55 && enemy.atkProgress < 60 && rand() < 0.55) candidates.push("tiaoxi");
+      if (inRange(distance, weapon) && rand() < 0.58) {
         candidates.push(enemy.guardOuter > enemy.guardInner ? "cuipo2" : "cuipo1");
-        if (worn > 0.30 && f.guardBuffMs === 0) candidates.push("huti");
-      } else if (f.footworkBuffMs === 0 && rand() < 0.5) candidates.push("qingling");
+        if (worn > 0.36 && f.guardBuffMs === 0 && rand() < 0.55) candidates.push("huti");
+      } else if (f.footworkBuffMs === 0 && rand() < 0.40) candidates.push("qingling");
     }
     const ready = candidates.find(slot => skillStatus(match, f.side, slot).ready);
     if (ready) events.push(...castSkill(match, f.side, ready).events);

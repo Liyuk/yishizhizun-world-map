@@ -1,0 +1,619 @@
+/* ============================================================================
+   《一世之尊》仙侠画风 UI 框架层 (xianxia.css)
+   对标：仙剑 / 古剑 / 轩辕剑 / 剑网三 仙侠界面语言 + 《太吾绘卷》面板信息密度
+   严守：复用项目现有工笔水墨/紫檀暗漆/宣纸/青玉/朱砂视觉体系，不动标题页。
+   ============================================================================ */
+
+:root {
+  --xx-frame-9slice: url('../../assets/ui/frame_xianxia_9slice.webp');
+  --xx-plaque-bg: url('../../assets/ui/plaque_header.webp');
+  --xx-corner-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M3 61V13C3 7.5 7.5 3 13 3h48' fill='none' stroke='%23d8b46c' stroke-width='2.4'/%3E%3Cpath d='M9 55V16c0-3.8 3.2-7 7-7h39' fill='none' stroke='%23a67f44' stroke-width='1.1' stroke-opacity='.85'/%3E%3Cpath d='M13 34h10V24h10V14' fill='none' stroke='%23cfa55d' stroke-width='1.4' stroke-opacity='.85'/%3E%3Cpath d='M13 24h10v-10' fill='none' stroke='%23cfa55d' stroke-width='1.1' stroke-opacity='.65'/%3E%3Ccircle cx='12' cy='12' r='5.2' fill='%233d6a5c' stroke='%23ebd08f' stroke-width='1.4'/%3E%3Ccircle cx='12' cy='12' r='2' fill='%239ee0c9'/%3E%3C/svg%3E");
+  --xx-divider-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 14' preserveAspectRatio='none'%3E%3Cline x1='0' y1='7' x2='132' y2='7' stroke='%23c8a05a' stroke-opacity='.55' stroke-width='1'/%3E%3Cline x1='188' y1='7' x2='320' y2='7' stroke='%23c8a05a' stroke-opacity='.55' stroke-width='1'/%3E%3Cpath d='M136 7c4-4 10-4 14 0-4 4-10 4-14 0zm34 0c4-4 10-4 14 0-4 4-10 4-14 0z' fill='none' stroke='%23dfbc74' stroke-width='1.2'/%3E%3Cpolygon points='160,2 166,7 160,12 154,7' fill='%235ea38c' stroke='%23f2d590' stroke-width='1'/%3E%3C/svg%3E");
+  --xx-cloud-rule: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 16'%3E%3Cpath d='M2 10c4 0 5-5 10-5 3.5 0 5 2 8 2s4.5-2 8-2c5 0 6 5 10 5' fill='none' stroke='%23d4af67' stroke-opacity='.5' stroke-width='1.2'/%3E%3C/svg%3E");
+  --xx-lacquer-panel: linear-gradient(170deg, rgba(35, 25, 18, 0.94), rgba(18, 13, 10, 0.97)), url('../../assets/ui/tex_dark_wood.webp') center/420px repeat;
+  --xx-lacquer-btn: linear-gradient(180deg, rgba(56, 41, 28, 0.95) 0%, rgba(30, 21, 15, 0.98) 55%, rgba(22, 15, 11, 0.98) 100%);
+  --xx-jade-btn: linear-gradient(180deg, #325e50 0%, #1d3c33 100%);
+  --xx-glow-gold: 0 0 0 1px rgba(242, 213, 144, 0.55), 0 0 16px rgba(212, 175, 103, 0.32), 0 8px 22px rgba(0, 0, 0, 0.55);
+}
+
+/* ==================== 1. 视口四角祥云窗棂角饰 ==================== */
+.frame-ornament {
+  inset: 6px;
+  z-index: 55;
+}
+.frame-ornament .corner {
+  width: 44px;
+  height: 44px;
+  border: none !important;
+  background: var(--xx-corner-svg) no-repeat center / contain;
+  opacity: 0.88;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.75));
+}
+.frame-ornament .tr { transform: scaleX(-1); }
+.frame-ornament .bl { transform: scaleY(-1); }
+.frame-ornament .br { transform: scale(-1, -1); }
+
+/* ==================== 2. 9-Slice 紫檀祥云窗棂主面板框 ==================== */
+.game-scroll {
+  border: none !important;
+  background: transparent !important;
+  padding: 18px 24px !important;
+  overflow: visible !important;
+  box-shadow: none !important;
+}
+.game-scroll::backdrop,
+.save-scroll::backdrop {
+  background: radial-gradient(ellipse at center, rgba(12, 10, 8, 0.62) 0%, rgba(5, 4, 4, 0.86) 100%);
+  backdrop-filter: blur(4px);
+}
+
+.game-scroll-paper,
+.modal-scroll,
+.save-scroll {
+  position: relative;
+  border: 22px solid transparent !important;
+  border-image-source: var(--xx-frame-9slice) !important;
+  border-image-slice: 108 fill !important;
+  border-image-width: 24px !important;
+  border-image-repeat: round !important;
+  background: var(--xx-lacquer-panel) !important;
+  background-clip: padding-box !important;
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.82),
+    0 0 0 1px rgba(212, 175, 103, 0.28),
+    inset 0 0 36px rgba(0, 0, 0, 0.55) !important;
+  border-radius: 4px !important;
+}
+
+/* 卷轴左右紫檀青玉木轴 */
+.game-scroll-paper::before,
+.game-scroll-paper::after,
+.modal-scroll::before,
+.modal-scroll::after {
+  content: "";
+  position: absolute;
+  top: -16px;
+  bottom: -16px;
+  width: 12px;
+  pointer-events: none;
+  z-index: 4;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #1b110a 0%, #5a3a22 36%, #9b703d 55%, #3d2514 82%, #150d08 100%);
+  border: 1px solid rgba(235, 200, 126, 0.58);
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.78),
+    inset 0 14px 0 -2px #4c8270,
+    inset 0 -14px 0 -2px #4c8270;
+}
+.game-scroll-paper::before,
+.modal-scroll::before { left: -27px; }
+.game-scroll-paper::after,
+.modal-scroll::after { right: -27px; }
+
+/* 侧抽屉与据点详情面板同款紫檀祥云框 */
+.map-poi-drawer,
+.party-drawer {
+  border: 16px solid transparent !important;
+  border-image-source: var(--xx-frame-9slice) !important;
+  border-image-slice: 108 !important;
+  border-image-width: 18px !important;
+  border-image-repeat: round !important;
+  background: var(--xx-lacquer-panel) !important;
+  background-clip: padding-box !important;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.78), inset 0 0 28px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* 内部子面板（卷轴卡片、行囊、突破、纸娃娃） */
+.scroll-panel,
+.paper-doll,
+.bag-panel,
+.break-panel,
+.quick-bar {
+  position: relative;
+  background:
+    linear-gradient(175deg, rgba(33, 25, 18, 0.92), rgba(20, 15, 11, 0.96)),
+    url('../../assets/ui/tex_dark_wood.webp') center/420px repeat !important;
+  border: 1px solid rgba(212, 175, 103, 0.42) !important;
+  outline: 1px solid rgba(114, 83, 42, 0.48);
+  outline-offset: -4px;
+  border-radius: 4px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(248, 224, 165, 0.16),
+    inset 0 0 24px rgba(0, 0, 0, 0.42),
+    0 10px 26px rgba(0, 0, 0, 0.48) !important;
+}
+
+/* ==================== 3. 牌匾式标题栏 + 朱砂印章 + 玉佩分隔线 ==================== */
+.game-scroll-head,
+.modal-head,
+.panel-head {
+  position: relative;
+  background:
+    linear-gradient(90deg, rgba(24, 17, 12, 0.92), rgba(46, 32, 21, 0.92) 50%, rgba(24, 17, 12, 0.92)),
+    var(--xx-plaque-bg) center / auto 100% no-repeat !important;
+  border-bottom: 1px solid rgba(212, 175, 103, 0.45) !important;
+  box-shadow: inset 0 1px 0 rgba(245, 222, 164, 0.22), 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.game-scroll-head::after,
+.modal-head::after {
+  content: "";
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: -7px;
+  height: 14px;
+  background: var(--xx-divider-svg) center / 100% 100% no-repeat;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.game-scroll-head h2,
+.modal-head h3,
+.panel-head h3 {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #f6de9e !important;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85), 0 0 12px rgba(212, 175, 103, 0.22);
+  letter-spacing: 0.1em;
+}
+
+.game-scroll-head h2::before,
+.modal-head h3::before {
+  content: "尊";
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  font: 700 13px/1 var(--font-brush);
+  color: #fff3d6;
+  background: linear-gradient(160deg, #c93d2e, #851d15);
+  border: 1px solid #f0cc84;
+  border-radius: 3px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(255, 232, 186, 0.35);
+  flex: none;
+}
+
+.panel-head h3::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  transform: rotate(45deg);
+  background: linear-gradient(135deg, #86dbc0, #3f7c69);
+  border: 1px solid #f2d590;
+  box-shadow: 0 0 6px rgba(125, 209, 181, 0.5);
+  flex: none;
+}
+
+/* ==================== 4. HUD 紫檀鎏金牌匾与朱砂印章 ==================== */
+.tb-player,
+.hud-calendar,
+.tb-stat,
+.hud-quest,
+.hud-round,
+.hud-seal,
+.map-breadcrumb {
+  background:
+    linear-gradient(170deg, rgba(44, 31, 21, 0.92), rgba(20, 14, 10, 0.96)),
+    url('../../assets/ui/tex_dark_wood.webp') center/360px repeat !important;
+  border: 1px solid rgba(218, 181, 109, 0.58) !important;
+  outline: 1px solid rgba(120, 86, 40, 0.5);
+  outline-offset: -3px;
+  border-radius: 4px !important;
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.64),
+    inset 0 1px 0 rgba(250, 228, 174, 0.24),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.55) !important;
+}
+
+.tb-player {
+  padding: 9px 14px 9px 11px !important;
+  border-left: 3px solid #d8b268 !important;
+}
+.tb-identity .hud-crest {
+  border: 2px solid #e4bf74 !important;
+  box-shadow: 0 0 0 2px rgba(32, 22, 14, 0.9), 0 0 12px rgba(212, 175, 103, 0.35) !important;
+}
+
+.hud-calendar {
+  background:
+    linear-gradient(180deg, rgba(36, 26, 18, 0.94), rgba(18, 13, 9, 0.97)),
+    var(--xx-plaque-bg) center / 100% 100% no-repeat !important;
+  padding: 8px 18px !important;
+  border-color: rgba(232, 196, 122, 0.65) !important;
+}
+
+.hud-quest {
+  border-left: 3px solid #c94435 !important;
+  background: linear-gradient(90deg, rgba(78, 25, 20, 0.92), rgba(28, 19, 14, 0.94)) !important;
+}
+
+.hud-seal {
+  position: relative;
+  min-width: 72px !important;
+  padding: 8px 9px !important;
+}
+.hud-seal::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 1px solid rgba(218, 181, 109, 0.28);
+  pointer-events: none;
+}
+.hud-seal:nth-child(3) {
+  background: linear-gradient(175deg, rgba(132, 40, 31, 0.95), rgba(66, 20, 16, 0.98)) !important;
+  border-color: #ebc47c !important;
+  box-shadow: 0 8px 24px rgba(120, 28, 20, 0.55), inset 0 1px 0 rgba(255, 226, 170, 0.35) !important;
+}
+.hud-seal:hover,
+.hud-round:hover,
+.hud-quest:hover,
+.tb-player:hover {
+  border-color: #f4d896 !important;
+  box-shadow: var(--xx-glow-gold) !important;
+  transform: translateY(-2px);
+}
+
+.mini-bar {
+  height: 6px !important;
+  border-radius: 2px;
+  background: #0d0a08 !important;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(212, 175, 103, 0.45) !important;
+}
+
+/* ==================== 5. 统一紫檀/青玉/鎏金按钮与页签 ==================== */
+.btn-gold {
+  position: relative;
+  background-image: var(--tablet-shimmer), linear-gradient(180deg, #ebd08c 0%, #c69948 52%, #9e732d 100%) !important;
+  color: #1a1107 !important;
+  border: 1px solid #fae3a8 !important;
+  outline: 1px solid rgba(92, 60, 20, 0.72) !important;
+  outline-offset: -3px !important;
+  border-radius: 3px !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 250, 232, 0.78) !important;
+  text-shadow: 0 1px 0 rgba(255, 245, 212, 0.45);
+}
+.btn-gold:hover:not(:disabled) {
+  box-shadow: var(--xx-glow-gold) !important;
+  filter: brightness(1.06);
+}
+
+.btn-crimson {
+  background: linear-gradient(180deg, #d1493a 0%, #9b291e 55%, #741b13 100%) !important;
+  color: #fff4dc !important;
+  border: 1px solid #f0cb83 !important;
+  outline: 1px solid rgba(255, 224, 166, 0.28);
+  outline-offset: -3px;
+  border-radius: 3px !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.54), inset 0 1px 0 rgba(255, 214, 178, 0.35) !important;
+}
+.btn-crimson:hover:not(:disabled) {
+  box-shadow: 0 0 0 1px #f6d893, 0 0 16px rgba(212, 74, 58, 0.45), 0 6px 18px rgba(0, 0, 0, 0.55) !important;
+}
+
+.btn-ink {
+  background: var(--xx-lacquer-btn) !important;
+  color: #f0e3c8 !important;
+  border: 1px solid rgba(206, 169, 102, 0.52) !important;
+  outline: 1px solid rgba(114, 83, 42, 0.4);
+  outline-offset: -3px;
+  border-radius: 3px !important;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(246, 222, 164, 0.16) !important;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.14s ease, background 0.16s ease;
+}
+.btn-ink:hover:not(:disabled) {
+  background: linear-gradient(180deg, rgba(72, 53, 35, 0.96), rgba(38, 27, 18, 0.98)) !important;
+  border-color: #f2d590 !important;
+  box-shadow: var(--xx-glow-gold) !important;
+  transform: translateY(-1px);
+}
+
+.tab-chip {
+  background: var(--xx-lacquer-btn) !important;
+  border: 1px solid rgba(202, 165, 98, 0.42) !important;
+  border-radius: 3px !important;
+  color: #d9cbb0 !important;
+  font-family: var(--font-serif);
+  letter-spacing: 0.06em;
+  transition: all 0.15s ease;
+}
+.tab-chip:hover {
+  border-color: rgba(242, 213, 144, 0.72) !important;
+  color: #fff3d6 !important;
+}
+.tab-chip.is-active {
+  background: linear-gradient(180deg, #4b7d6c 0%, #274a3f 100%) !important;
+  border-color: #f2d590 !important;
+  color: #fff6df !important;
+  box-shadow: 0 0 12px rgba(94, 163, 140, 0.35), inset 0 1px 0 rgba(214, 255, 240, 0.3) !important;
+}
+
+/* 表单控件统一仙侠化（去除默认网页下拉框/输入框质感） */
+.game-root select,
+.game-root input[type="text"],
+.game-root input[type="search"] {
+  background: linear-gradient(180deg, #1b140f, #120d0a);
+  border: 1px solid rgba(212, 175, 103, 0.5);
+  border-radius: 3px;
+  color: #f3e6cc;
+  padding: 5px 10px;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+.game-root select:focus,
+.game-root input[type="text"]:focus {
+  border-color: #f2d590;
+  box-shadow: 0 0 0 1px rgba(242, 213, 144, 0.45), 0 0 12px rgba(212, 175, 103, 0.25);
+}
+
+/* ==================== 6. 人物/行囊/功法槽位（太吾级信息密度 + 玉石鎏金框） ==================== */
+.equip-slot,
+.tech-slot,
+.quick-slot,
+.bag-card,
+.attr-cell,
+.stat-cell,
+.mission-slip,
+.shop-item,
+.party-card,
+.roster-card {
+  background: linear-gradient(170deg, rgba(36, 27, 19, 0.9), rgba(20, 15, 11, 0.95)) !important;
+  border: 1px solid rgba(202, 166, 100, 0.38) !important;
+  border-radius: 3px !important;
+  box-shadow: inset 0 1px 0 rgba(246, 224, 168, 0.12), 0 3px 10px rgba(0, 0, 0, 0.32);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.14s ease;
+}
+
+.equip-slot:hover:not(:disabled),
+.tech-slot:hover:not(:disabled),
+.quick-slot:hover:not(:disabled),
+.bag-card:hover,
+.mission-slip:hover,
+.shop-item:hover,
+.party-card:hover,
+.roster-card:hover {
+  border-color: rgba(242, 213, 144, 0.78) !important;
+  box-shadow: 0 0 0 1px rgba(242, 213, 144, 0.35), 0 0 14px rgba(212, 175, 103, 0.22), 0 6px 16px rgba(0, 0, 0, 0.45) !important;
+}
+
+.equip-slot.is-filled,
+.tech-slot.is-filled,
+.quick-slot.is-filled {
+  background: linear-gradient(165deg, rgba(48, 36, 24, 0.94), rgba(24, 18, 12, 0.97)) !important;
+  border-color: rgba(224, 186, 112, 0.65) !important;
+}
+
+.mission-slip.is-active,
+.party-card.is-leader,
+.bag-card.is-selected {
+  border-color: #f2d590 !important;
+  box-shadow: 0 0 0 1px rgba(242, 213, 144, 0.45), inset 0 0 18px rgba(212, 175, 103, 0.14) !important;
+}
+
+/* 人物页先天命格印章条 */
+.destiny-banner,
+.destiny-card {
+  background: linear-gradient(90deg, rgba(96, 30, 23, 0.85), rgba(38, 26, 17, 0.92)) !important;
+  border: 1px solid rgba(235, 196, 118, 0.62) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 228, 174, 0.25), 0 4px 14px rgba(0, 0, 0, 0.4);
+}
+
+/* ==================== 7. 演武战斗舞台与底栏仙侠化 ==================== */
+.battle-stage {
+  border: 14px solid transparent !important;
+  border-image-source: var(--xx-frame-9slice) !important;
+  border-image-slice: 108 !important;
+  border-image-width: 16px !important;
+  border-image-repeat: round !important;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.82), inset 0 0 40px rgba(0, 0, 0, 0.48) !important;
+}
+
+.battle-stage-head {
+  background:
+    linear-gradient(90deg, rgba(20, 14, 10, 0.92), rgba(44, 30, 19, 0.92) 50%, rgba(20, 14, 10, 0.92)),
+    var(--xx-plaque-bg) center / auto 100% no-repeat !important;
+  border-bottom: 1px solid rgba(218, 181, 109, 0.5) !important;
+}
+
+.fighter-card {
+  background:
+    linear-gradient(170deg, rgba(32, 23, 16, 0.92), rgba(16, 12, 9, 0.95)),
+    url('../../assets/ui/tex_dark_wood.webp') center/380px repeat !important;
+  border: 1px solid rgba(218, 181, 109, 0.52) !important;
+  outline: 1px solid rgba(110, 80, 38, 0.45);
+  outline-offset: -3px;
+  border-radius: 4px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(248, 224, 168, 0.18) !important;
+}
+.fighter-portrait {
+  border: 2px solid #dfba70 !important;
+  box-shadow: 0 0 10px rgba(212, 175, 103, 0.35);
+}
+
+.battle-ruler {
+  background: linear-gradient(180deg, rgba(24, 18, 13, 0.95), rgba(14, 10, 8, 0.98)) !important;
+  border-top: 1px solid rgba(218, 181, 109, 0.55) !important;
+  box-shadow: inset 0 1px 0 rgba(246, 222, 166, 0.18);
+}
+
+.battle-controls button,
+.timeline-btn,
+.speed-btn {
+  background: var(--xx-lacquer-btn) !important;
+  border: 1px solid rgba(210, 172, 104, 0.5) !important;
+  outline: 1px solid rgba(105, 76, 36, 0.42);
+  outline-offset: -3px;
+  border-radius: 3px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(250, 228, 174, 0.18) !important;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease, transform 0.12s ease, filter 0.14s ease;
+}
+.battle-controls button:hover:not(:disabled),
+.timeline-btn:hover:not(:disabled),
+.speed-btn:hover:not(:disabled) {
+  border-color: #f4d896 !important;
+  box-shadow: var(--xx-glow-gold) !important;
+  transform: translateY(-1px);
+}
+.battle-controls :is(.is-cuipo, .is-cuipo2) {
+  background: linear-gradient(180deg, rgba(112, 42, 28, 0.95), rgba(62, 22, 16, 0.98)) !important;
+  border-color: #e4a964 !important;
+}
+.battle-controls .weapon-btn[aria-pressed="true"],
+.battle-controls .move-btn[aria-pressed="true"],
+.timeline-btn[aria-pressed="true"],
+.speed-btn[aria-pressed="true"] {
+  background: var(--xx-jade-btn) !important;
+  border-color: #8ee0c4 !important;
+  box-shadow: 0 0 12px rgba(94, 163, 140, 0.45), inset 0 1px 0 rgba(210, 255, 238, 0.3) !important;
+}
+
+.combat-log {
+  background:
+    linear-gradient(175deg, rgba(28, 21, 15, 0.94), rgba(16, 12, 9, 0.97)),
+    url('../../assets/ui/tex_dark_wood.webp') center/420px repeat !important;
+  border: 1px solid rgba(212, 175, 103, 0.48) !important;
+  outline: 1px solid rgba(112, 82, 40, 0.45);
+  outline-offset: -3px;
+  border-radius: 4px !important;
+  box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.48), 0 8px 20px rgba(0, 0, 0, 0.52) !important;
+}
+.combat-log header {
+  border-bottom: 1px solid rgba(212, 175, 103, 0.35);
+  padding-bottom: 4px;
+  margin-bottom: 4px;
+}
+
+/* ==================== 8. L2 内城可点殿堂挂牌强化 ==================== */
+.interior-name {
+  background: linear-gradient(180deg, rgba(42, 29, 19, 0.95), rgba(22, 15, 10, 0.97)) !important;
+  border: 1px solid rgba(226, 188, 114, 0.68) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(252, 230, 178, 0.25) !important;
+  font-family: var(--font-serif) !important;
+  letter-spacing: 0.08em;
+}
+.interior-icon:is(:hover, :focus-visible) .interior-name {
+  border-color: #f8de9d !important;
+  box-shadow: var(--xx-glow-gold) !important;
+}
+.interior-icon:is(:hover, :focus-visible) .interior-emblem {
+  filter: drop-shadow(0 0 10px rgba(242, 213, 144, 0.75));
+}
+
+/* ==================== 9. 弹窗服务选项与事件卷轴 ==================== */
+.event-choices button,
+.service-actions button,
+.save-slot-row {
+  background: var(--xx-lacquer-btn);
+  border: 1px solid rgba(210, 172, 104, 0.46);
+  border-radius: 3px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+}
+.event-choices button:hover:not(:disabled),
+.service-actions button:hover:not(:disabled),
+.save-slot-row:hover {
+  border-color: #f4d896;
+  box-shadow: var(--xx-glow-gold);
+}
+
+/* Toast 提示牌匾化 */
+.toast-item {
+  background: linear-gradient(170deg, rgba(44, 31, 20, 0.96), rgba(20, 14, 10, 0.98)) !important;
+  border: 1px solid rgba(232, 195, 118, 0.7) !important;
+  border-left: 3px solid #c94435 !important;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(252, 232, 180, 0.25) !important;
+}
+
+/* ==================== 10. 修复卷轴弹窗(.modal-scroll)暗漆高对比文字与选项样式 ==================== */
+.modal-scroll,
+.modal-scroll .modal-body,
+.modal-scroll .modal-body p,
+.modal-scroll .service-npc-line,
+.modal-scroll .service-npc-quote,
+.modal-scroll .service-row-desc,
+.modal-scroll .service-item-desc,
+.modal-scroll small {
+  color: #e8dcc4 !important;
+}
+.modal-scroll strong,
+.modal-scroll h4,
+.modal-scroll .service-npc-name,
+.modal-scroll .service-row-name,
+.modal-scroll .service-item-name {
+  color: #f6de9e !important;
+}
+.modal-scroll .orig-badge {
+  display: inline-flex !important;
+  width: auto !important;
+  align-items: center;
+  padding: 1px 6px;
+  font-size: 11px;
+  color: #f3d796 !important;
+  background: rgba(140, 48, 34, 0.45) !important;
+  border: 1px solid rgba(235, 195, 118, 0.55) !important;
+  border-radius: 2px;
+}
+.modal-scroll .modal-choices button,
+.modal-scroll .event-choice,
+.modal-scroll .choice-btn {
+  background: var(--xx-lacquer-btn) !important;
+  color: #f4e8ce !important;
+  border: 1px solid rgba(218, 181, 109, 0.55) !important;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(250, 228, 174, 0.16) !important;
+}
+.modal-scroll .modal-choices button:hover:not(:disabled),
+.modal-scroll .event-choice:hover:not(:disabled),
+.modal-scroll .choice-btn:hover:not(:disabled) {
+  background: linear-gradient(180deg, rgba(74, 54, 35, 0.96), rgba(38, 27, 17, 0.98)) !important;
+  border-color: #f6dc99 !important;
+  box-shadow: var(--xx-glow-gold) !important;
+}
+.modal-scroll .modal-choices button:disabled,
+.modal-scroll .event-choice:disabled,
+.modal-scroll .choice-btn:disabled {
+  background: rgba(24, 19, 14, 0.72) !important;
+  color: #9e9178 !important;
+  border-color: rgba(160, 134, 88, 0.28) !important;
+  opacity: 0.78 !important;
+}
+.modal-scroll .choice-tag,
+.modal-scroll .choice-cost,
+.modal-scroll .choice-meta {
+  background: rgba(212, 175, 103, 0.16) !important;
+  color: #f6de9e !important;
+  border: 1px solid rgba(212, 175, 103, 0.45) !important;
+}
+.modal-scroll .service-stock-row,
+.modal-scroll .service-item-row,
+.modal-scroll .service-preview-item {
+  background: rgba(28, 21, 15, 0.78) !important;
+  border: 1px solid rgba(202, 166, 100, 0.32) !important;
+  border-radius: 3px;
+  padding: 6px 10px;
+}
+
+/* ==================== 11. 细节精修：orig-badge 紧凑宽度 & 战斗底栏 1440x900 零裁切 ==================== */
+.orig-badge,
+.modal-scroll .orig-badge {
+  align-self: flex-start !important;
+  flex: none !important;
+  width: fit-content !important;
+  max-width: fit-content !important;
+}
+.battle-stage {
+  border-width: 10px !important;
+  border-image-width: 12px !important;
+}
+.battle-bottom {
+  gap: 8px !important;
+}
+.battle-controls {
+  gap: 4px !important;
+}
+.battle-controls button {
+  padding-top: 4px !important;
+  padding-bottom: 4px !important;
+}
+.combat-log {
+  height: 146px !important;
+}
