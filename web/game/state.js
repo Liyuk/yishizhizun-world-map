@@ -126,6 +126,19 @@
     drawnMissionId: null,
     storyFlags: {},
     sectContrib: 0,
+    sectId: "fac_shaolin",
+    sectRank: 0,
+    factionRep: {
+      fac_shaolin: 35,
+      fac_dajin: 10,
+      fac_liushanmen: 5,
+      fac_huanhua: 5,
+      fac_xijiange: 5,
+      fac_xuantian: 5,
+      fac_zhenwu: 5,
+      fac_luojiao: -10,
+      fac_mietianmen: -15
+    },
     techniquePractice: {},
     acupoints: [],
     currentPoiId: "poi_shaolin",
@@ -212,7 +225,82 @@
     var key = traitName || state.destinyTrait || state.originLabel;
     return DESTINY_PERKS[key] ? Object.assign({ name: key }, DESTINY_PERKS[key]) : null;
   }
-  function getShopDiscount() { var p = getDestinyPerk(); return (p && p.shopDiscount) ? p.shopDiscount : 1; }
+  var SECT_RANKS = [
+    { id: "zayi", name: "杂役僧", minContrib: 0, minRealmIdx: 0, discount: 1.0, perk: "斋堂免费领干粮 · 禅房免费挂单", rewardSilver: 0, rewardMerit: 0 },
+    { id: "waiyuan", name: "外院弟子", minContrib: 30, minRealmIdx: 0, discount: 0.9, perk: "藏经阁 / 药王院 / 执事库房 9折", rewardSilver: 35, rewardMerit: 20 },
+    { id: "luohan", name: "罗汉堂弟子", minContrib: 120, minRealmIdx: 1, discount: 0.8, perk: "藏经阁 / 药王院 / 执事库房 8折 · 解锁罗汉阵高阶试炼", rewardSilver: 90, rewardMerit: 60 },
+    { id: "damo", name: "达摩院弟子", minContrib: 300, minRealmIdx: 2, discount: 0.7, perk: "藏经阁 / 药王院 / 执事库房 7折 · 达摩院高阶指点", rewardSilver: 200, rewardMerit: 150 }
+  ];
+  function getSectRankInfo() {
+    var idx = Math.max(0, Math.min(SECT_RANKS.length - 1, Math.floor(Number(state.sectRank) || 0)));
+    var current = SECT_RANKS[idx];
+    var next = SECT_RANKS[idx + 1] || null;
+    var contrib = Math.max(0, Number(state.sectContrib) || 0);
+    var rIdx = realmIndex(state.realm);
+    var canPromote = false;
+    var reason = "已达本门最高阶位";
+    if (next) {
+      if (contrib < next.minContrib) {
+        reason = "尚缺 " + (next.minContrib - contrib) + " 门派贡献（需 " + next.minContrib + "）";
+      } else if (rIdx < next.minRealmIdx) {
+        reason = "境界需达「" + REALM_ORDER[next.minRealmIdx] + "」方能晋升";
+      } else {
+        canPromote = true;
+        reason = "条件齐备，可晋升「" + next.name + "」";
+      }
+    }
+    return { rankIdx: idx, current: current, next: next, canPromote: canPromote, reason: reason, discount: current.discount, contrib: contrib, ranks: SECT_RANKS };
+  }
+  function addSectContrib(amount, reason) {
+    var delta = Math.max(0, Math.round(Number(amount) || 0));
+    if (!delta) return state.sectContrib || 0;
+    var next = Math.max(0, (Number(state.sectContrib) || 0) + delta);
+    var rep = Object.assign({}, state.factionRep || {});
+    var sid = state.sectId || "fac_shaolin";
+    rep[sid] = Math.max(-100, Math.min(100, (Number(rep[sid]) || 0) + Math.max(1, Math.round(delta / 5))));
+    set({ sectContrib: next, factionRep: rep });
+    emit("sectContrib", { delta: delta, total: next, reason: reason || "" });
+    return next;
+  }
+  function spendSectContrib(amount, reason) {
+    var cost = Math.max(0, Math.round(Number(amount) || 0));
+    var cur = Math.max(0, Number(state.sectContrib) || 0);
+    if (cur < cost) return false;
+    set({ sectContrib: cur - cost });
+    emit("sectContrib", { delta: -cost, total: cur - cost, reason: reason || "" });
+    return true;
+  }
+  function promoteSectRank() {
+    var info = getSectRankInfo();
+    if (!info.next) return { ok: false, message: "已位列达摩院弟子，无需再升" };
+    if (!info.canPromote) return { ok: false, message: info.reason };
+    var nextIdx = info.rankIdx + 1;
+    var target = info.next;
+    var rep = Object.assign({}, state.factionRep || {});
+    var sid = state.sectId || "fac_shaolin";
+    rep[sid] = Math.min(100, (Number(rep[sid]) || 0) + 15);
+    set({ sectRank: nextIdx, factionRep: rep });
+    if (target.rewardSilver) addSilver(target.rewardSilver, "晋升" + target.name + "赐银");
+    if (target.rewardMerit) addMerit(target.rewardMerit, "晋升" + target.name + "赐善功");
+    return { ok: true, rank: target, message: "已晋升为「" + target.name + "」，获赐 " + target.rewardSilver + " 两银子、" + target.rewardMerit + " 善功！" };
+  }
+  function getFactionRep(facId) {
+    return Number((state.factionRep || {})[facId]) || 0;
+  }
+  function addFactionRep(facId, delta, reason) {
+    if (!facId || !delta) return getFactionRep(facId);
+    var rep = Object.assign({}, state.factionRep || {});
+    rep[facId] = Math.max(-100, Math.min(100, (Number(rep[facId]) || 0) + Math.round(delta)));
+    set({ factionRep: rep });
+    emit("factionRep", { facId: facId, delta: delta, total: rep[facId], reason: reason || "" });
+    return rep[facId];
+  }
+  function getShopDiscount() {
+    var p = getDestinyPerk();
+    var destiny = (p && p.shopDiscount) ? p.shopDiscount : 1;
+    var sect = getSectRankInfo().discount || 1;
+    return Math.max(0.55, Number((destiny * sect).toFixed(2)));
+  }
   function getTravelRationFactor() { var p = getDestinyPerk(); return (p && p.rationMul) ? p.rationMul : 1; }
   var STAGE1_CANON_REALMS = {
     "孟奇": "蓄气", "苏孟": "蓄气", "真定": "蓄气",
@@ -497,6 +585,12 @@
     state.storyFlags = { ...state.storyFlags };
     state.missionHistory = { ...state.missionHistory };
     state.sectContrib = Math.max(0, Number(state.sectContrib) || 0);
+    state.sectId = state.sectId || "fac_shaolin";
+    state.sectRank = Math.max(0, Math.min(SECT_RANKS.length - 1, Math.floor(Number(state.sectRank) || 0)));
+    state.factionRep = Object.assign({
+      fac_shaolin: 35, fac_dajin: 10, fac_liushanmen: 5, fac_huanhua: 5,
+      fac_xijiange: 5, fac_xuantian: 5, fac_zhenwu: 5, fac_luojiao: -10, fac_mietianmen: -15
+    }, state.factionRep || {});
     packInitialized = true;
     syncCalendar(snapshot.calendar || (fresh ? defaults.calendar : legacyCalendar(snapshot.day, snapshot.shichen)));
     state.attrs = normalizeAttrs(snapshot.attrs, state.origin, state.originLabel);
@@ -1348,6 +1442,41 @@
     getShopDiscount: getShopDiscount,
     getTravelRationFactor: getTravelRationFactor,
     sellItem: sellItem,
+    sellAllSpareGear: function () {
+      var eqCounts = {};
+      Object.values(state.equipment || {}).forEach(function (id) { if (id) eqCounts[id] = (eqCounts[id] || 0) + 1; });
+      var soldCount = 0;
+      var totalSilver = 0;
+      var rows = (state.inventory || []).slice();
+      rows.forEach(function (row) {
+        var item = itemsApi()?.getItem(row.id);
+        if (!item || (item.category !== "weapon" && item.category !== "armor")) return;
+        var keep = eqCounts[row.id] || 0;
+        var spare = Math.max(0, (Number(row.qty) || 0) - keep);
+        for (var i = 0; i < spare; i++) {
+          var r = sellItem(row.id);
+          if (r && r.ok) { soldCount += 1; totalSilver += r.price; }
+        }
+      });
+      if (!soldCount) return { ok: false, count: 0, totalSilver: 0, message: "行囊中并无多余未装备的兵器或防具" };
+      return { ok: true, count: soldCount, totalSilver: totalSilver, message: "已一键典当 " + soldCount + " 件多余装备，得银 " + totalSilver + " 两" };
+    },
+    refillRationsFree: function (targetQty) {
+      var cap = Math.max(6, Math.round(Number(targetQty) || 10));
+      var foodId = (window.GameEventEngine && window.GameEventEngine.FOOD_ID) || "food:军中干粮";
+      var cur = getItemQty(foodId);
+      if (cur >= cap) return { ok: false, added: 0, total: cur, message: "行囊干粮已满 " + cur + " 份，足敷远行" };
+      var diff = cap - cur;
+      addItem(foodId, diff, "大斋堂免费补满干粮");
+      return { ok: true, added: diff, total: cap, message: "大斋堂已为你免费补足 " + diff + " 份干粮（现存 " + cap + " 份）" };
+    },
+    SECT_RANKS: SECT_RANKS,
+    getSectRankInfo: getSectRankInfo,
+    addSectContrib: addSectContrib,
+    spendSectContrib: spendSectContrib,
+    promoteSectRank: promoteSectRank,
+    getFactionRep: getFactionRep,
+    addFactionRep: addFactionRep,
     claimDailyRations: claimDailyRations,
     realmOrder: REALM_ORDER.slice(),
     breakthroughCost: function (realm) {

@@ -405,37 +405,38 @@
         building.id === quest.buildingId || (!boss?.buildingId && !quest.buildingId &&
           window.GameEvents.classifyService(poi, building) === "quest_boss"));
       const bossGate = building.id === "sl_cave";
+      const customBuilding = window.GameServices.hasBuildingInteraction?.(poi, building);
       const service = services.find(item => item.id === window.GameServices.serviceForBuilding(poi, building));
-      const interactive = target || bossGate || Boolean(service);
-      const tier = target || bossGate ? "quest" : service ? "service" : "scenery";
-      const glyph = tier === "quest" ? "sword" : service?.icon;
-      const hint = target ? "查看敕令" : bossGate ? "探查禁地" : service?.hint;
+      const interactive = target || bossGate || Boolean(customBuilding) || Boolean(service);
+      const tier = target || bossGate ? "quest" : (customBuilding || service) ? "service" : "scenery";
+      const glyph = tier === "quest" ? "sword" : (service?.icon || (customBuilding ? "scroll" : ""));
+      const customHint = window.GameServices.buildingHint?.(poi, building);
+      const hint = target ? "查看敕令" : (customHint || (bossGate ? "探查禁地" : service?.hint));
       const layerCls = "layer-" + esc(building.layer || "sect");
       const thumbHtml = building.sprite
-        ? `<img loading="lazy" decoding="async" src="${esc(building.sprite)}" alt="${esc(building.name)}" draggable="false" />`
+        ? '<img loading="lazy" decoding="async" src="' + esc(building.sprite) + '" alt="' + esc(building.name) + '" draggable="false" />'
         : (glyph ? svg(glyph) : svg("map"));
       const marker = L.marker(pxToLL(building.u * SUB_W, building.v * SUB_H), {
         interactive, keyboard: interactive, riseOnHover: interactive,
         title: interactive ? building.name + " · " + hint : building.name,
-        zIndexOffset: tier === "quest" ? 700 : service ? 300 : 120,
+        zIndexOffset: tier === "quest" ? 700 : (customBuilding || service) ? 300 : 120,
         icon: L.divIcon({
           className: "interior-icon" + (interactive ? "" : " is-scenery"),
-          html: `<div class="interior-marker ${layerCls} is-${tier}">
-            <div class="l2-orb-wrap">
-              <div class="l2-orb">${thumbHtml}</div>
-              ${glyph ? `<span class="l2-orb-badge" aria-hidden="true">${svg(glyph)}</span>` : ""}
-            </div>
-            <span class="interior-name">${esc(building.name)}</span>
-            ${hint ? `<span class="interior-hint" aria-hidden="true">${esc(hint)}</span>` : ""}
-          </div>`,
+          html: '<div class="interior-marker ' + layerCls + ' is-' + tier + '" data-bldg-id="' + esc(building.id) + '">' +
+            '<div class="l2-orb-wrap"><div class="l2-orb">' + thumbHtml + '</div>' +
+            (glyph ? '<span class="l2-orb-badge" aria-hidden="true">' + svg(glyph) + '</span>' : '') + '</div>' +
+            '<span class="interior-name">' + esc(building.name) + '</span>' +
+            (hint ? '<span class="interior-hint" aria-hidden="true">' + esc(hint) + '</span>' : '') + '</div>',
           iconSize: [0, 0], iconAnchor: [0, 0]
         })
       }).addTo(l2Layer);
       if (interactive) {
         marker.getElement().setAttribute("aria-label", building.name + " · " + hint);
+        marker.getElement().dataset.bldgId = building.id;
         marker.on("click", () => {
           window.GameAudio.play("click");
           if (target) window.GameEvents.openServiceModal("quest_boss", poi, building);
+          else if (window.GameServices.openBuildingInteraction?.(poi, building)) return;
           else if (service && !bossGate) window.GameServices.openService(poi, service.id);
           else openBuildingEvent(interior, building, poi);
         });
@@ -445,6 +446,35 @@
           marker.fire("click");
         });
       }
+    }
+
+    // Custom Living Anchors (衣 / 食 / 住 / 行) — matte smoked-ink octagonal badges
+    const customAnchors = window.GameServices.getCustomAnchors?.(poi.id) || [];
+    for (const anchor of customAnchors) {
+      const marker = L.marker(pxToLL(anchor.u * SUB_W, anchor.v * SUB_H), {
+        interactive: true, keyboard: true, riseOnHover: true,
+        title: anchor.tag + " · " + anchor.name + " · " + anchor.hint,
+        zIndexOffset: 520,
+        icon: L.divIcon({
+          className: "interior-icon is-living-anchor",
+          html: '<div class="living-anchor is-' + esc(anchor.kind) + '" data-living-id="' + esc(anchor.id) + '">' +
+            '<div class="living-seal"><span class="living-tag">' + esc(anchor.tag) + '</span></div>' +
+            '<span class="living-name">' + esc(anchor.name) + '</span>' +
+            '<span class="living-hint" aria-hidden="true">' + esc(anchor.hint) + '</span></div>',
+          iconSize: [0, 0], iconAnchor: [0, 0]
+        })
+      }).addTo(l2Layer);
+      marker.getElement().setAttribute("aria-label", anchor.tag + " · " + anchor.name + " · " + anchor.hint);
+      marker.getElement().dataset.livingId = anchor.id;
+      marker.on("click", () => {
+        window.GameAudio.play("click");
+        window.GameServices.openCustomAnchor(poi, anchor);
+      });
+      marker.getElement().addEventListener("keydown", event => {
+        if (event.code !== "Space") return;
+        event.preventDefault();
+        marker.fire("click");
+      });
     }
   }
 

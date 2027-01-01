@@ -279,5 +279,837 @@
     return patterns.find(([id, pattern]) => pattern.test(name) && getServicesForPoi(poi).some(service => service.id === id))?.[0];
   }
 
-  window.GameServices = { getServicesForPoi, openPoiServices, getShopStock, openService, serviceForBuilding };
+
+  /* =========================================================
+   * Reusable Custom Living Anchors (衣 / 食 / 住 / 行) per L2
+   * ========================================================= */
+  const L2_CUSTOM_ANCHORS = {
+    poi_shaolin: [
+      { id: "sl_living_yi",   tag: "衣", name: "执事库房", u: 0.80, v: 0.50, hint: "兵器防具·典当", kind: "yi" },
+      { id: "sl_living_shi",  tag: "食", name: "大斋堂",   u: 0.75, v: 0.65, hint: "素斋·一键满干粮", kind: "shi" },
+      { id: "sl_living_zhu",  tag: "住", name: "客僧禅房", u: 0.68, v: 0.78, hint: "免费歇息·存档", kind: "zhu" },
+      { id: "sl_living_xing", tag: "行", name: "山门驿道", u: 0.48, v: 0.85, hint: "路程估算·出山", kind: "xing" }
+    ]
+  };
+
+  function npcOf(title, greeting, icon, canonName) {
+    const ch = canonName && window.WIKI_DATA?.characters?.find(c => c.name === canonName);
+    return { title, greeting, icon: icon || "scroll", portrait: ch?.portrait || "" };
+  }
+
+  function discountPrice(base) {
+    const d = gs().getShopDiscount ? gs().getShopDiscount() : 1;
+    return Math.max(1, Math.round(base * d));
+  }
+
+  function discountLabel() {
+    const info = gs().getSectRankInfo ? gs().getSectRankInfo() : null;
+    if (!info || info.discount >= 1) return "无阶位折扣";
+    return info.current.name + " · " + Math.round(info.discount * 10) + "折";
+  }
+
+  function hurtPartsList(s) {
+    const parts = s.parts || s.battle?.left?.parts || {};
+    const names = { head: "头", chest: "胸", belly: "腹", hand: "手", foot: "足" };
+    return Object.entries(parts).filter(([, v]) => Number(v) > 0).map(([k, v]) => (names[k] || k) + "伤" + v);
+  }
+
+  function bumpTechniquePractice(amount, slotFilter) {
+    const s = gs().get();
+    const eq = s.equippedTechniques || {};
+    const keys = slotFilter ? [slotFilter].filter(k => eq[k]) : Object.values(eq).filter(Boolean);
+    const list = keys.length ? [...new Set(keys)] : (gs().listPracticeTechniques() || []).slice(0, 1).map(t => t.id || t.name);
+    if (!list.length) return { ok: false, message: "尚未习得可研习功法" };
+    const next = Object.assign({}, s.techniquePractice || {});
+    let targetName = "";
+    list.forEach((entry, idx) => {
+      const m = gs().getTechnique(entry);
+      const id = m?.id || (typeof entry === "string" ? entry : entry.id || entry.name);
+      if (idx === 0) targetName = m?.name || id;
+      next[id] = Math.min(100, (Number(next[id]) || 0) + amount);
+    });
+    gs().set({ techniquePractice: next });
+    return { ok: true, name: targetName, count: list.length };
+  }
+
+  function startShaolinBattle(poi, opts) {
+    const s = gs().get();
+    window.GameHUD.closeEventModal();
+    window.GameRouter.go("battle", Object.assign({
+      mode: "free",
+      poiId: poi.id,
+      leftId: s.protagonistId,
+      sparIntensity: "peer",
+      missionContext: { type: "sect_spar", poiId: poi.id }
+    }, opts || {}));
+  }
+
+  /* =========================================================
+   * Custom Living Anchors (衣 / 食 / 住 / 行) Modals
+   * ========================================================= */
+  function openCustomAnchor(poi, anchor) {
+    if (!poi || !anchor) return false;
+    const s = gs().get();
+    const esc = hud().escapeHtml;
+    const rankInfo = gs().getSectRankInfo ? gs().getSectRankInfo() : { current: { name: "杂役僧" }, discount: 1, contrib: s.sectContrib || 0 };
+
+    if (anchor.kind === "yi") {
+      const gearCatalog = [
+        ["orig_wood_staff", 24],
+        ["orig_river_blade", 28],
+        ["orig_reed_sword", 45],
+        ["orig_reed_armor", 40]
+      ];
+      const gearStock = gearCatalog.map(([id, basePrice]) => {
+        const item = window.GameItems?.getItem(id);
+        return item ? { item, price: discountPrice(basePrice), basePrice } : null;
+      }).filter(Boolean);
+      const eqCounts = {};
+      Object.values(s.equipment || {}).forEach(id => { if (id) eqCounts[id] = (eqCounts[id] || 0) + 1; });
+      const spareCount = (s.inventory || []).reduce((acc, row) => {
+        const it = window.GameItems?.getItem(row.id);
+        if (!it || (it.category !== "weapon" && it.category !== "armor")) return acc;
+        return acc + Math.max(0, (row.qty || 0) - (eqCounts[row.id] || 0));
+      }, 0);
+
+      const stockHtml = gearStock.map(({ item, price }) =>
+        '<li><img class="service-item-thumb" src="' + itemArtUrl(item) + '" alt="" loading="lazy">' +
+        '<div class="service-item-copy"><strong>' + esc(item.name) + '</strong><small>' + esc(item.desc || item.tier || "") + ' · 现价 ' + price + ' 两</small></div></li>'
+      ).join("");
+      const body = '<p>执事库房专司门内兵刃护甲采买与冗余战利品典当（按原价 50% 回收银两）。</p>' +
+        '<p class="party-card-sub">当前阶位：<strong>' + esc(rankInfo.current.name) + '</strong>（' + esc(discountLabel()) + '） · 银两 <strong>' + (s.silver ?? 0) + '</strong> 两 · 可典当装备 <strong>' + spareCount + '</strong> 件</p>' +
+        '<ul class="service-stock">' + stockHtml + '</ul>';
+
+      const choices = gearStock.map(({ item, price }) => ({
+        label: "购置 · " + item.name, icon: item.category === "armor" ? "guard" : "blade",
+        tag: price + " 两", disabled: (s.silver || 0) < price,
+        onClick() {
+          if (!gs().spendSilver(price, "库房购置 " + item.name)) return hud().toast("银两不足");
+          gs().addItem(item.id, 1, "执事库房");
+          hud().toast("已购置「" + item.name + "」");
+          openCustomAnchor(poi, anchor);
+        }
+      }));
+      choices.push({
+        label: "一键典当多余装备（50% 银两回收）", icon: "silver",
+        tag: spareCount > 0 ? "可典当 " + spareCount + " 件" : "暂无多余装备",
+        disabled: spareCount <= 0,
+        onClick() {
+          const res = gs().sellAllSpareGear();
+          hud().toast(res.message);
+          openCustomAnchor(poi, anchor);
+        }
+      });
+      choices.push({
+        label: "打开行囊装配查看", icon: "codex", tag: "卷册",
+        onClick() { window.GameHUD.closeEventModal(); window.GameRouter.go("codex", { tab: "inventory" }); }
+      });
+      choices.push({ label: "返回少林全图", icon: "back", onClick: () => window.GameHUD.closeEventModal() });
+
+      hud().openEventModal({
+        variant: "services", badge: "衣 · 执事库房", title: "少林执事库房",
+        npc: npcOf("库房执事僧", "兵器趁手、僧衣坚韧，方好下山历练；多余战利品亦可在此折银。", "blade"),
+        body, choices
+      });
+      return true;
+    }
+
+    if (anchor.kind === "shi") {
+      const curRations = gs().getItemQty(food);
+      const body = '<p>少林大斋堂晨钟暮鼓供养素斋，本门弟子远行前可<strong>一键免费补满干粮</strong>，无须繁琐逐份购置。</p>' +
+        '<p class="party-card-sub">当前干粮：<strong>' + curRations + '</strong> 份 · 气血 <strong>' + s.outerHp + '/' + (s.outerMax || 100) + '</strong> · 内息 <strong>' + s.innerHp + '/' + (s.innerMax || 100) + '</strong></p>';
+      const choices = [
+        {
+          label: "一键免费领满干粮（补满至 10 份）", icon: "rations",
+          tag: curRations >= 10 ? "已备足 10 份" : "免费 · +" + (10 - curRations) + " 份",
+          disabled: curRations >= 10,
+          onClick() {
+            const res = gs().refillRationsFree(10);
+            hud().toast(res.message);
+            openCustomAnchor(poi, anchor);
+          }
+        },
+        {
+          label: "堂前用素斋（免费恢复状态）", icon: "meditate", tag: "免费 · 气血内息 +50%",
+          onClick() {
+            gs().applyHeal({ healOuter: Math.round((s.outerMax || 100) * 0.5), healInner: Math.round((s.innerMax || 100) * 0.5), restoreBreath: 50 });
+            hud().toast("用过一餐清淡素斋，气血与内息舒泰许多");
+            openCustomAnchor(poi, anchor);
+          }
+        },
+        {
+          label: "额外打包远行干粮（+5 份）", icon: "silver", tag: discountPrice(10) + " 两",
+          disabled: (s.silver || 0) < discountPrice(10),
+          onClick() {
+            const p = discountPrice(10);
+            if (!gs().spendSilver(p, "大斋堂打包干粮")) return hud().toast("银两不足");
+            gs().addItem(food, 5, "打包干粮");
+            hud().toast("已额外打包干粮 ×5（现存 " + gs().getItemQty(food) + " 份）");
+            openCustomAnchor(poi, anchor);
+          }
+        },
+        { label: "返回少林全图", icon: "back", onClick: () => window.GameHUD.closeEventModal() }
+      ];
+      hud().openEventModal({
+        variant: "services", badge: "食 · 大斋堂", title: "少林大斋堂",
+        npc: npcOf("斋堂火工僧", "师弟辛苦，先坐下用碗热粥，远行干粮管够自取。", "rations"),
+        body, choices
+      });
+      return true;
+    }
+
+    if (anchor.kind === "zhu") {
+      const hurt = hurtPartsList(s);
+      const body = '<p>客僧禅房清净无扰，免费挂单歇息即可回满气血、内息与护体真气，并平复一般轻伤。</p>' +
+        '<p class="party-card-sub">当前状态：' + (hurt.length ? "负伤（" + esc(hurt.join("、")) + "）" : "周身无碍") + ' · 气血 <strong>' + s.outerHp + '/' + (s.outerMax || 100) + '</strong> · 内息 <strong>' + s.innerHp + '/' + (s.innerMax || 100) + '</strong></p>';
+      const choices = [
+        {
+          label: "禅房挂单歇息（回满全状态 + 疗轻伤）", icon: "inn", tag: "免费 · 1 时辰",
+          onClick() {
+            gs().applyHeal({ healOuter: 9999, healInner: 9999, restoreBreath: 100, healPart: 99 });
+            gs().advanceTime(1, "禅房歇息");
+            hud().toast("于客僧禅房安歇一时辰，气血、内息、护体俱已回满");
+            openCustomAnchor(poi, anchor);
+          }
+        },
+        {
+          label: "静坐调息过夜（推演 2 时辰 + 回满）", icon: "meditate", tag: "免费 · 2 时辰",
+          onClick() {
+            gs().applyHeal({ healOuter: 9999, healInner: 9999, restoreBreath: 100, healPart: 99 });
+            gs().advanceTime(2, "禅房静坐");
+            hud().toast("静坐两时辰，心神澄明，真气圆融");
+            openCustomAnchor(poi, anchor);
+          }
+        },
+        {
+          label: "记入游历存档", icon: "save", tag: "存/读档",
+          onClick() { window.GameHUD.closeEventModal(); window.GameSave?.openSaveLoadModal?.(); }
+        },
+        { label: "返回少林全图", icon: "back", onClick: () => window.GameHUD.closeEventModal() }
+      ];
+      hud().openEventModal({
+        variant: "services", badge: "住 · 客僧禅房", title: "客僧禅房",
+        npc: npcOf("知客僧 · 真永", "禅房已扫净，且放下行囊歇息片刻，养足精神再行。", "inn", "真永"),
+        body, choices
+      });
+      return true;
+    }
+
+    if (anchor.kind === "xing") {
+      const curRations = gs().getItemQty(food);
+      const routes = [
+        { name: "洛阳城", dist: "约 120 里", cost: 2 },
+        { name: "神都（大晋皇城）", dist: "约 260 里", cost: 4 },
+        { name: "江东 · 茂陵", dist: "约 420 里", cost: 6 },
+        { name: "江南 · 洗剑阁", dist: "约 560 里", cost: 8 }
+      ];
+      const routeHtml = routes.map(r =>
+        '<li><div class="service-item-copy"><strong>' + r.name + '</strong>' +
+        '<small>' + r.dist + ' · 预估消耗干粮 ' + r.cost + ' 份（' + (curRations >= r.cost ? "干粮充足" : "建议补给") + '）</small></div></li>'
+      ).join("");
+      const body = '<p>出少林山门即入大晋官道驿路。远行按路程自动扣减干粮；若干粮不足，可先赴「食 · 大斋堂」一键免费领满。</p>' +
+        '<p class="party-card-sub">行囊现存干粮：<strong>' + curRations + '</strong> 份</p>' +
+        '<ul class="service-stock">' + routeHtml + '</ul>';
+      const choices = [
+        {
+          label: "一键出山 · 踏入真实界大地图", icon: "map", tag: "前往大地图",
+          onClick() {
+            window.GameHUD.closeEventModal();
+            window.GameMap?.exitL2?.("poi_shaolin", false);
+          }
+        },
+        {
+          label: "先去大斋堂一键补满干粮", icon: "rations", tag: curRations >= 10 ? "已满 10 份" : "免费补满",
+          onClick() {
+            const shi = L2_CUSTOM_ANCHORS.poi_shaolin.find(a => a.kind === "shi");
+            if (shi) openCustomAnchor(poi, shi);
+          }
+        },
+        { label: "留在少林寺内", icon: "back", onClick: () => window.GameHUD.closeEventModal() }
+      ];
+      hud().openEventModal({
+        variant: "services", badge: "行 · 山门驿道", title: "少林山门驿道",
+        npc: npcOf("驿道脚夫", "山下官道四通八达，备足干粮便好启程下山。", "compass"),
+        body, choices
+      });
+      return true;
+    }
+    return false;
+  }
+
+  /* =========================================================
+   * ALL 15 Shaolin Canon Building Interactions (ZERO dead pins)
+   * ========================================================= */
+  const SHAOLIN_HINTS = {
+    sl_gate: "巡守·打听·出山",
+    sl_zayi: "跑腿赚银·贡献",
+    sl_yanwu: "切磋·越阶试炼",
+    sl_wuseng: "拆招·体魄操练",
+    sl_jielv: "功过·缉邪差事",
+    sl_daxiong: "主线·礼佛静心",
+    sl_fangzhang: "阶位晋升·同行",
+    sl_luohan: "罗汉阵·护体",
+    sl_bore: "参悟·功法提速",
+    sl_cangjing: "兑换秘籍·借阅",
+    sl_puti: "破境答疑·高阶",
+    sl_pagoda: "调息·佛缘奇遇",
+    sl_yaowang: "折扣丹药·疗伤",
+    sl_cave: "禁地探查·试炼",
+    sl_burenlou: "江湖暗线·典当"
+  };
+
+  function openShaolinBuilding(poi, building) {
+    const id = building.id;
+    const s = gs().get();
+    const esc = hud().escapeHtml;
+    const rankInfo = gs().getSectRankInfo ? gs().getSectRankInfo() : { current: { name: "杂役僧", perk: "" }, next: null, canPromote: false, reason: "", contrib: s.sectContrib || 0 };
+    const reopen = () => openShaolinBuilding(poi, building);
+    const backChoice = { label: "返回少林全图", icon: "back", onClick: () => window.GameHUD.closeEventModal() };
+
+    if (id === "sl_gate") {
+      const rumors = [
+        "听说江东茂陵近来风云涌动，洗剑阁与大江帮皆有弟子出没。",
+        "北周与大晋边关暗流渐起，六扇门金章捕头频频南下查案。",
+        "江湖传言西域魔门在暗中搜寻前代法身遗蜕，正道诸派已起戒心。"
+      ];
+      hud().openEventModal({
+        variant: "services", badge: "少林山门", title: building.name,
+        npc: npcOf("迎客知客僧 · 真永", "山门乃少林门户，迎往来香客，亦守莲台安宁。", "compass", "真永"),
+        body: '<p>' + esc(building.desc || "石阶千级通山门，晨钟暮鼓声彻四野。") + '</p><p class="party-card-sub">当前银两 ' + (s.silver ?? 0) + ' 两 · 门派贡献 ' + (s.sectContrib ?? 0) + '</p>',
+        choices: [
+          {
+            label: "承接山门巡守差事", icon: "compass", tag: "1 时辰 · +12 两 · +8 贡献",
+            onClick() {
+              gs().advanceTime(1, "山门巡守");
+              gs().addSilver(12, "山门巡守");
+              gs().addSectContrib(8, "山门巡守");
+              hud().toast("巡视山门石阶无恙，得赏银 12 两、门派贡献 +8");
+              reopen();
+            }
+          },
+          {
+            label: "向往来行脚客打听大晋传闻", icon: "scroll", tag: "免费 · 江湖情报",
+            onClick() {
+              const line = rumors[Math.floor(Math.random() * rumors.length)];
+              gs().addFactionRep("fac_dajin", 1, "江湖打听");
+              hud().toast("传闻：" + line);
+              reopen();
+            }
+          },
+          {
+            label: "出山赴真实界大地图", icon: "map", tag: "离开少林内图",
+            onClick() { window.GameHUD.closeEventModal(); window.GameMap?.exitL2?.("poi_shaolin", false); }
+          },
+          backChoice
+        ]
+      });
+      return true;
+    }
+
+    if (id === "sl_zayi") {
+      const day = Math.floor((Number(s.timeShichen) || 0) / 12);
+      const claimed = Boolean(s.storyFlags && s.storyFlags.lastRationDay === day);
+      hud().openEventModal({
+        variant: "services", badge: "杂役院", title: building.name,
+        npc: npcOf("杂役院执事", "挑水劈柴皆是修行，干完差事银两与贡献一分不少。", "scroll"),
+        body: '<p>' + esc(building.desc || "新入门弟子历练之所，日常杂务源源不断，最宜积累银两与门派贡献。") + '</p><p class="party-card-sub">当前银两 ' + (s.silver ?? 0) + ' 两 · 门派贡献 ' + (s.sectContrib ?? 0) + '</p>',
+        choices: [
+          {
+            label: "挑水劈柴跑腿差事", icon: "silver", tag: "1 时辰 · +15 两 · +10 贡献",
+            onClick() {
+              gs().advanceTime(1, "杂役院跑腿");
+              gs().addSilver(15, "杂役院差事");
+              gs().addSectContrib(10, "杂役院差事");
+              hud().toast("办妥杂役院差事，得银 15 两、门派贡献 +10");
+              reopen();
+            }
+          },
+          {
+            label: "清扫院落与搬运经箱", icon: "scroll", tag: "1 时辰 · +10 两 · +12 贡献",
+            onClick() {
+              gs().advanceTime(1, "搬运经箱");
+              gs().addSilver(10, "搬运经箱");
+              gs().addSectContrib(12, "搬运经箱");
+              hud().toast("搬运经箱稳妥妥当，得银 10 两、门派贡献 +12");
+              reopen();
+            }
+          },
+          {
+            label: "顺手领今日斋粮（+2 干粮）", icon: "rations", tag: claimed ? "今日已领" : "免费", disabled: claimed,
+            onClick() {
+              const r = gs().claimDailyRations();
+              hud().toast(r.ok ? "领得斋粮 ×2" : r.message);
+              reopen();
+            }
+          },
+          backChoice
+        ]
+      });
+      return true;
+    }
+
+    if (id === "sl_yanwu") {
+      hud().openEventModal({
+        variant: "services", badge: "演武大殿", title: building.name,
+        npc: npcOf("演武师兄 · 真明", "刀剑无眼、切磋点到为止。选好对手便上场罢！", "battle", "真明"),
+        body: '<p>' + esc(building.desc || "少林诸院弟子论武校技之大殿，可自由挑选同阶或越阶对手切磋，胜则增门派贡献。") + '</p><p class="party-card-sub">当前门派贡献：' + (s.sectContrib ?? 0) + ' · 气血 ' + s.outerHp + '/' + (s.outerMax || 100) + '</p>',
+        choices: [
+          { label: "同阶切磋 · 少林外院师兄", icon: "battle", tag: "实时演武 · 胜+15贡献", onClick() { startShaolinBattle(poi, { sparIntensity: "peer" }); } },
+          { label: "越阶试炼 · 罗汉堂执事", icon: "sword", tag: "高一阶 · 胜+30贡献", onClick() { startShaolinBattle(poi, { sparIntensity: "high" }); } },
+          { label: "检视自身功法与装配", icon: "codex", tag: "功法突破", onClick() { window.GameHUD.closeEventModal(); window.GameRouter.go("codex", { tab: "techniques" }); } },
+          backChoice
+        ]
+      });
+      return true;
+    }
+
+    if (id === "sl_wuseng") {
+      hud().openEventModal({
+        variant: "services", badge: "武僧院", title: building.name,
+        npc: npcOf("武僧教头", "根基不牢，地动山摇。先拆招练桩，再谈绝学！", "battle"),
+        body: '<p>' + esc(building.desc || "少林武僧日日操演拳脚棍棒之处，可拆解招式提升功法熟练度，或操练体魄积攒贡献。") + '</p>',
+        choices: [
+          {
+            label: "基础招式拆解（当前功法熟练 +18%）", icon: "blade", tag: "1 时辰 · 免费",
+            onClick() {
+              gs().advanceTime(1, "武僧院拆招");
+              const res = bumpTechniquePractice(18);
+              hud().toast(res.ok ? "招式拆解有得，「" + res.name + "」等熟练度 +18%" : res.message);
+              reopen();
+            }
+          },
+          {
+            label: "站桩炼体操练（+6 贡献 · 调顺真气）", icon: "guard", tag: "1 时辰 · 免费",
+            onClick() {
+              gs().advanceTime(1, "武僧院炼体");
+              gs().addSectContrib(6, "武僧院操练");
+              gs().applyHeal({ restoreBreath: 40 });
+              hud().toast("随武僧站桩一时辰，筋骨舒展，门派贡献 +6");
+              reopen();
+            }
+          },
+          backChoice
+        ]
+      });
+      return true;
+    }
+
+    if (id === "sl_jielv") {
+      hud().openEventModal({
+        variant: "services", badge: "戒律院", title: building.name,
+        npc: npcOf("戒律院首座", "门规森严，功过分明。持戒护法者，寺中必有厚报。", "scroll"),
+        body: '<p>' + esc(building.desc || "执掌少林戒律清规、查验门人功过，并派发护法缉邪差事。") + '</p><p class="party-card-sub">当前阶位：<strong>' + esc(rankInfo.current.name) + '</strong> · 门派贡献 <strong>' + (s.sectContrib ?? 0) + '</strong> · 少林声望 <strong>' + gs().getFactionRep("fac_shaolin") + '</strong></p>',
+        choices: [
+          {
+            label: "承接护法缉邪差事（剿除山下流匪）", icon: "battle", tag: "实战 · +25两 +20贡献",
+            onClick() {
+              gs().addSilver(25, "护法缉邪预赏");
+              gs().addSectContrib(20, "护法缉邪");
+              gs().addFactionRep("fac_shaolin", 5, "护法缉邪");
+              startShaolinBattle(poi, { sparIntensity: "peer" });
+            }
+          },
+          {
+            label: "诵经化煞清心（消耗 10 贡献 · 回满内息定力）", icon: "meditate", tag: "10 贡献",
+            disabled: (s.sectContrib || 0) < 10,
+            onClick() {
+              if (!gs().spendSectContrib(10, "戒律院诵经化煞")) return hud().toast("门派贡献不足");
+              gs().applyHeal({ healInner: 9999, restoreBreath: 100 });
+              hud().toast("诵经半卷，心魔尽散，内息与定力已复");
+              reopen();
+            }
+          },
+          {
+            label: "查阅「势力门派」功过与声望总览", icon: "codex", tag: "势力门派",
+            onClick() { window.GameHUD.closeEventModal(); window.GameRouter.go("codex", { tab: "factions" }); }
+          },
+          backChoice
+        ]
+      });
+      return true;
+    }
+
+    if (id === "sl_daxiong") {
+      const quest = s.activeQuest;
+      hud().openEventModal({
+        variant: "services", badge: "大雄宝殿", title: building.name,
+        npc: npcOf("方丈侍者", "阿弥陀佛，礼佛净心，方能明见本性。", "scroll"),
+        body: '<p>' + esc(building.desc || "少林寺中轴主殿，供奉三世佛祖，香火绵延千年。") + '</p><p class="party-card-sub">当前追踪：' + (quest ? esc(quest.title || quest.name) : "暂无门派主线，可先历练积累贡献或步入六道") + ' · 阶位：<strong>' + esc(rankInfo.current.name) + '</strong></p>',
+        choices: [
+          {
+            label: "殿前礼佛静心（恢复内息与护体真气）", icon: "meditate", tag: "免费 · 1 时辰",
+            onClick() {
+              gs().advanceTime(1, "大雄宝殿礼佛");
+              gs().applyHeal({ healInner: 9999, restoreBreath: 100 });
+              gs().addFactionRep("fac_shaolin", 2, "礼佛");
+              hud().toast("礼佛静心一时辰，内息澄明，少林声望 +2");
+              reopen();
+            }
+          },
+          {
+            label: rankInfo.canPromote ? "阶位晋升条件已满 · 前往晋升" : "查看少林阶位与势力声望", icon: "codex",
+            tag: rankInfo.canPromote ? "可晋升 " + rankInfo.next.name : rankInfo.current.name,
+            onClick() { window.GameHUD.closeEventModal(); window.GameRouter.go("codex", { tab: "factions" }); }
+          },
+          backChoice
+        ]
+      });
+      return true;
+    }
+
+    if (id === "sl_fangzhang") {
+      const inviteStatus = gs().shaolinInviteStatus();
+      hud().openEventModal({
+        variant: "services", badge: "方丈院", title: building.name,
+        npc: npcOf("少林方丈 · 空闻", "阿弥陀佛，你近来修行勤勉，有何困惑且道来。", "scroll", "空闻"),
+        body: '<p>' + esc(building.desc || "方丈静修与接见本门俊杰之院落。贡献与境界达标者，可在此请方丈册封晋升。") + '</p><p class="party-card-sub">当前阶位：<strong>' + esc(rankInfo.current.name) + '</strong>（' + esc(rankInfo.current.perk) + '）<br/>下一阶：' + (rankInfo.next ? esc(rankInfo.next.name) + " — " + esc(rankInfo.reason) : "已达最高阶位") + '</p>',
+        choices: [
+          {
+            label: rankInfo.next ? "请方丈册封晋升 · " + rankInfo.next.name : "已位列达摩院弟子", icon: "breakthrough",
+            tag: rankInfo.canPromote ? "立即晋升领赐物" : "条件未满",
+            disabled: !rankInfo.canPromote,
+            onClick() {
+              const res = gs().promoteSectRank();
+              hud().toast(res.message);
+              reopen();
+            }
+          },
+          {
+            label: "邀请真慧同行历练", icon: "party", tag: inviteStatus ? "暂不可邀" : "编入小队",
+            disabled: Boolean(inviteStatus),
+            onClick() {
+              if (gs().inviteShaolinCompanion()) hud().toast("真慧欢喜应诺，已加入轮回小队！");
+              reopen();
+            }
+          },
+          {
+            label: "查看完整「势力门派」阶位与福利", icon: "codex", tag: "势力门派",
+            onClick() { window.GameHUD.closeEventModal(); window.GameRouter.go("codex", { tab: "factions" }); }
+          },
+          backChoice
+        ]
+      });
+      return true;
+    }
+
+    if (id === "sl_luohan") {
+      hud().openEventModal({
+        variant: "services", badge: "罗汉堂", title: building.name,
+        npc: npcOf("罗汉堂首座 · 真慧", "想练就金刚不坏之躯，先过我罗汉堂铜人阵再说！", "battle", "真慧"),
+        body: '<p>' + esc(building.desc || "少林外功重镇，金钟罩、铁布衫、罗汉拳皆出于此。") + '</p>',
+        choices: [
+          { label: "挑战罗汉阵试炼", icon: "battle", tag: "实战试炼 · 胜+25贡献", onClick() { startShaolinBattle(poi, { sparIntensity: "high" }); } },
+          {
+            label: "请教外功护体法门（护体功法熟练 +20% · 回满护体）", icon: "guard", tag: "1 时辰 · 免费",
+            onClick() {
+              gs().advanceTime(1, "罗汉堂护体指点");
+              const res = bumpTechniquePractice(20, "huti");
+              gs().applyHeal({ restoreBreath: 100 });
+              hud().toast(res.ok ? "得罗汉堂外功指点，「" + res.name + "」熟练度 +20%，护体真气全满" : "护体真气已回满");
+              reopen();
+            }
+          },
+          backChoice
+        ]
+      });
+      return true;
+    }
+
+    if (id === "sl_bore") {
+      hud().openEventModal({
+        variant: "services", badge: "般若堂", title: building.name,
+        npc: npcOf("般若堂长老", "禅武一如，心不乱则招自活。且坐下参悟片刻。", "book"),
+        body: '<p>' + esc(building.desc || "少林精研禅理与武学总纲之所，在此参悟可大幅加速功法熟练。") + '</p>',
+        choices: [
+          {
+            label: "禅武参悟（当前功法熟练 +25%）", icon: "book", tag: "1 时辰 · 免费",
+            onClick() {
+              gs().advanceTime(1, "般若堂参悟");
+              const bonus = Math.random() < 0.3 ? 15 : 0;
+              const res = bumpTechniquePractice(25 + bonus);
+              hud().toast(res.ok
+                ? (bonus ? "灵光一闪顿悟禅机！「" + res.name + "」熟练度 +" + (25 + bonus) + "%" : "禅武参悟有得，「" + res.name + "」熟练度 +25%")
+                : res.message);
+              reopen();
+            }
+          },
+          {
+            label: "展开「功法突破」卷册", icon: "breakthrough", tag: "卷册",
+            onClick() { window.GameHUD.closeEventModal(); window.GameRouter.go("codex", { tab: "techniques" }); }
+          },
+          backChoice
+        ]
+      });
+      return true;
+    }
+
+    if (id === "sl_cangjing") {
+      const manuals = (window.GameItems?.listByCategory("manual") || []).filter(m => /少林|金钟|铁布|罗汉|拈花|破戒|易筋|般若|韦陀|达摩|慈悲|折芦|抱松/.test((m.name || "") + (m.school || "") + (m.desc || ""))).slice(0, 6);
+      const listHtml = manuals.map(m =>
+        '<li><img class="service-item-thumb" src="' + itemArtUrl(m) + '" alt="" loading="lazy">' +
+        '<div class="service-item-copy"><strong>' + esc(m.name) + '</strong><small>' + esc(m.desc || m.tier || "少林秘籍") + '</small></div></li>'
+      ).join("");
+      const body = '<p>' + esc(building.desc || "少林四层旧楼藏经阁，典藏天下佛门绝学。凭门派贡献可享阶位折扣兑换秘籍。") + '</p>' +
+        '<p class="party-card-sub">当前门派贡献：<strong>' + (s.sectContrib ?? 0) + '</strong>（' + esc(discountLabel()) + '） · 善功 <strong>' + (s.merit ?? 0) + '</strong></p>' +
+        '<ul class="service-stock">' + listHtml + '</ul>';
+      const choices = manuals.map((m, idx) => {
+        const owned = gs().getItemQty(m.id) > 0;
+        const costContrib = discountPrice(25 + idx * 15);
+        return {
+          label: "贡献兑换 · " + m.name, icon: "book",
+          tag: owned ? "已收录" : costContrib + " 贡献",
+          disabled: owned || (s.sectContrib || 0) < costContrib,
+          onClick() {
+            if (!gs().spendSectContrib(costContrib, "藏经阁兑换 " + m.name)) return hud().toast("门派贡献不足");
+            gs().addItem(m.id, 1, "藏经阁");
+            hud().toast("已从藏经阁请得「" + m.name + "」");
+            reopen();
+          }
+        };
+      });
+      choices.push({
+        label: "借阅旧楼残卷研习（熟练度 +15%）", icon: "scroll", tag: "1 时辰 · 免费",
+        onClick() {
+          gs().advanceTime(1, "藏经阁借阅");
+          const res = bumpTechniquePractice(15);
+          hud().toast(res.ok ? "静读残卷一时辰，「" + res.name + "」熟练度 +15%" : res.message);
+          reopen();
+        }
+      });
+      choices.push(backChoice);
+      hud().openEventModal({
+        variant: "services", badge: "藏经阁", title: building.name,
+        npc: npcOf("藏经阁首座 · 玄悲", "藏经阁中一卷一世界，须凭本门贡献与定力方能取阅。", "book", "玄悲"),
+        body, choices
+      });
+      return true;
+    }
+
+    if (id === "sl_puti") {
+      const gate = gs().breakthroughGate ? gs().breakthroughGate() : null;
+      const guide = gate ? (gate.ok ? "破境机缘已熟，可即刻冲击下一境！" : (gate.reasons || [gate.message]).filter(Boolean).join("；")) : "勤修功法、点亮窍穴、备足善功即可破境";
+      const body = '<p>' + esc(building.desc || "达摩院与菩提院乃少林最高武学圣地，高僧云集，专司指点破境关隘。") + '</p><p class="party-card-sub">当前境界：<strong>' + esc(s.realm || "蓄气") + '</strong> · 破境指引：' + esc(guide) + '</p>';
+      hud().openEventModal({
+        variant: "services", badge: "达摩院 · 菩提院", title: building.name,
+        npc: npcOf("达摩院高僧", "蓄气夯基，开窍通幽，外景交感天地——切莫好高骛远。", "breakthrough"),
+        body,
+        choices: [
+          {
+            label: "请教高阶武学总纲（全装配功法熟练 +10%）", icon: "breakthrough", tag: "1 时辰 · 免费",
+            onClick() {
+              gs().advanceTime(1, "达摩院听讲");
+              const res = bumpTechniquePractice(10);
+              hud().toast(res.ok ? "聆听达摩院高僧开示，所修功法皆有所进（+10%）" : res.message);
+              reopen();
+            }
+          },
+          {
+            label: "前往「功法突破」冲击窍穴与境界", icon: "codex", tag: "功法突破",
+            onClick() { window.GameHUD.closeEventModal(); window.GameRouter.go("codex", { tab: "techniques" }); }
+          },
+          backChoice
+        ]
+      });
+      return true;
+    }
+
+    if (id === "sl_pagoda") {
+      hud().openEventModal({
+        variant: "services", badge: "七层琉璃舍利塔", title: building.name,
+        npc: npcOf("守塔老僧", "舍利塔下佛光澄澈，静心调息或可偶得佛缘机缘。", "meditate"),
+        body: '<p>' + esc(building.desc || "七层琉璃古塔供奉历代高僧舍利，塔下灵气清冽，最宜吐纳提纯真气。") + '</p>',
+        choices: [
+          {
+            label: "塔下瞻仰调息（内息护体全满 · 真气提纯）", icon: "meditate", tag: "1 时辰 · 免费",
+            onClick() {
+              gs().advanceTime(1, "舍利塔调息");
+              gs().applyHeal({ healOuter: 30, healInner: 9999, restoreBreath: 100 });
+              hud().toast("于舍利塔下调息一时辰，内息与护体真气全满");
+              reopen();
+            }
+          },
+          {
+            label: "绕塔默诵佛号寻佛缘", icon: "spark", tag: "1 时辰 · 偶发奇遇",
+            onClick() {
+              gs().advanceTime(1, "绕塔寻缘");
+              const roll = Math.random();
+              if (roll < 0.45) {
+                gs().addMerit(15, "舍利塔佛缘");
+                hud().toast("塔铃清响心有所感，得善功 +15！");
+              } else if (roll < 0.8) {
+                gs().addSectContrib(12, "舍利塔佛缘");
+                hud().toast("偶遇老僧指点禅机，门派贡献 +12！");
+              } else {
+                const res = bumpTechniquePractice(20);
+                hud().toast(res.ok ? "佛光入目豁然开朗，「" + res.name + "」熟练度 +20%！" : "心境澄明如水");
+              }
+              reopen();
+            }
+          },
+          backChoice
+        ]
+      });
+      return true;
+    }
+
+    if (id === "sl_yaowang") {
+      const hurt = hurtPartsList(s);
+      const medStock = recovery.map(([mid, basePrice]) => {
+        const item = window.GameItems?.getItem(mid);
+        return item ? { item, price: discountPrice(basePrice) } : null;
+      }).filter(Boolean);
+      const healFee = discountPrice(10);
+      const medHtml = medStock.map(({ item, price }) =>
+        '<li><img class="service-item-thumb" src="' + itemArtUrl(item) + '" alt="" loading="lazy">' +
+        '<div class="service-item-copy"><strong>' + esc(item.name) + '</strong><small>' + esc(item.desc || "恢复良药") + ' · ' + price + ' 两</small></div></li>'
+      ).join("");
+      const body = '<p>' + esc(building.desc || "少林药王院专炼金疮跌打、回气清毒等恢复灵药，本门弟子按阶位享折扣。") + '</p>' +
+        '<p class="party-card-sub">当前状态：' + (hurt.length ? "负伤（" + esc(hurt.join("、")) + "）" : "周身无碍") + ' · 银两 <strong>' + (s.silver ?? 0) + '</strong> 两（' + esc(discountLabel()) + '）</p>' +
+        '<ul class="service-stock">' + medHtml + '</ul>';
+      const choices = medStock.map(({ item, price }) => ({
+        label: "购置 · " + item.name, icon: "pill", tag: price + " 两",
+        disabled: (s.silver || 0) < price,
+        onClick() {
+          if (!gs().spendSilver(price, "药王院购药")) return hud().toast("银两不足");
+          gs().addItem(item.id, 1, "药王院");
+          hud().toast("已购得「" + item.name + "」");
+          reopen();
+        }
+      }));
+      choices.unshift({
+        label: "执事敷药疗治部位重伤（清全部伤势 + 回满气血）", icon: "pill",
+        tag: hurt.length ? healFee + " 两" : "周身无伤",
+        disabled: !hurt.length || (s.silver || 0) < healFee,
+        onClick() {
+          if (!gs().spendSilver(healFee, "药王院疗伤")) return hud().toast("银两不足");
+          gs().applyHeal({ healOuter: 9999, healInner: 9999, restoreBreath: 100, healPart: 99 });
+          hud().toast("药王院妙手敷药，诸处重伤尽愈！");
+          reopen();
+        }
+      });
+      choices.push(backChoice);
+      hud().openEventModal({
+        variant: "services", badge: "药王院", title: building.name,
+        npc: npcOf("药王院执事僧", "只炼济世恢复之药，不碰虚妄增幅邪丹。哪里受了伤且伸手过来。", "pill"),
+        body, choices
+      });
+      return true;
+    }
+
+    if (id === "sl_cave") {
+      const unlocked = (s.sectContrib || 0) >= 20 || gs().realmIndex(s.realm) >= 1;
+      hud().openEventModal({
+        variant: "services", badge: "后山禁地", title: building.name,
+        npc: npcOf("石门碑影", "阿难净土石门森严，非具修为或门派资历者不可轻入。", "sword"),
+        body: '<p>' + esc(building.desc || "少林后山幽谷石门，隐约透出古拙凌厉的刀意与佛韵。") + '</p><p class="party-card-sub">探查门槛：门派贡献 ≥ 20 或境界达开窍（当前贡献 ' + (s.sectContrib ?? 0) + '，境界 ' + esc(s.realm || "蓄气") + '）</p>',
+        choices: [
+          {
+            label: "石门外参悟残存刀意（高风险高回报感悟）", icon: "spark",
+            tag: unlocked ? "1 时辰 · 善功/熟练" : "需 20 贡献或开窍境",
+            disabled: !unlocked,
+            onClick() {
+              gs().advanceTime(1, "后山禁地参悟");
+              gs().addMerit(25, "石门刀意感悟");
+              bumpTechniquePractice(15);
+              hud().toast("于石门外凝神感悟一丝刀意，善功 +25、功法熟练 +15%！");
+              reopen();
+            }
+          },
+          {
+            label: "迎战禁地石阶守门武僧（高难试炼）", icon: "battle",
+            tag: unlocked ? "高阶实战 · 丰厚回报" : "需 20 贡献或开窍境",
+            disabled: !unlocked,
+            onClick() {
+              gs().addMerit(20, "禁地试炼");
+              startShaolinBattle(poi, { sparIntensity: "high" });
+            }
+          },
+          backChoice
+        ]
+      });
+      return true;
+    }
+
+    if (id === "sl_burenlou") {
+      const eqCounts = {};
+      Object.values(s.equipment || {}).forEach(eid => { if (eid) eqCounts[eid] = (eqCounts[eid] || 0) + 1; });
+      const spareCount = (s.inventory || []).reduce((acc, row) => {
+        const it = window.GameItems?.getItem(row.id);
+        if (!it || (it.category !== "weapon" && it.category !== "armor")) return acc;
+        return acc + Math.max(0, (row.qty || 0) - (eqCounts[row.id] || 0));
+      }, 0);
+      hud().openEventModal({
+        variant: "services", badge: "山下不仁楼", title: building.name,
+        npc: npcOf("茶肆掌柜 · 江湖暗线", "山上清净，山下热闹。魔门动向、黑市典当，坐下喝壶粗茶慢慢聊。", "silver"),
+        body: '<p>' + esc(building.desc || "莲台山脚三教九流汇聚之茶肆酒楼，可打探魔门黑市消息、典当战利品或采买江湖杂货。") + '</p><p class="party-card-sub">当前银两 <strong>' + (s.silver ?? 0) + '</strong> 两 · 可典当多余装备 <strong>' + spareCount + '</strong> 件</p>',
+        choices: [
+          {
+            label: "打听魔门与江湖黑市情报", icon: "scroll", tag: "5 两 · 善功 +12",
+            disabled: (s.silver || 0) < 5,
+            onClick() {
+              if (!gs().spendSilver(5, "不仁楼打听情报")) return hud().toast("银两不足");
+              gs().addMerit(12, "不仁楼情报");
+              hud().toast("掌柜压低嗓音道出数条魔门行踪线索，善功 +12！");
+              reopen();
+            }
+          },
+          {
+            label: "一键典当多余战利品（50% 银两回收）", icon: "silver",
+            tag: spareCount > 0 ? "可典当 " + spareCount + " 件" : "暂无多余装备",
+            disabled: spareCount <= 0,
+            onClick() {
+              const res = gs().sellAllSpareGear();
+              hud().toast(res.message);
+              reopen();
+            }
+          },
+          {
+            label: "购置江湖干粮包（+4 份）", icon: "rations", tag: "8 两",
+            disabled: (s.silver || 0) < 8,
+            onClick() {
+              if (!gs().spendSilver(8, "不仁楼买干粮")) return hud().toast("银两不足");
+              gs().addItem(food, 4, "不仁楼杂货");
+              hud().toast("已购得江湖干粮 ×4");
+              reopen();
+            }
+          },
+          backChoice
+        ]
+      });
+      return true;
+    }
+    return false;
+  }
+
+  function hasBuildingInteraction(poi, building) {
+    if (!poi || !building) return false;
+    if (poi.id === "poi_shaolin" && SHAOLIN_HINTS[building.id]) return true;
+    return Boolean(serviceForBuilding(poi, building));
+  }
+
+  function buildingHint(poi, building) {
+    if (poi?.id === "poi_shaolin" && SHAOLIN_HINTS[building.id]) return SHAOLIN_HINTS[building.id];
+    const sid = serviceForBuilding(poi, building);
+    return sid ? (serviceHints[sid] || "点击进入") : "";
+  }
+
+  function openBuildingInteraction(poi, building) {
+    if (poi?.id === "poi_shaolin" && SHAOLIN_HINTS[building.id]) {
+      return openShaolinBuilding(poi, building);
+    }
+    const sid = serviceForBuilding(poi, building);
+    if (sid) return openService(poi, sid);
+    return false;
+  }
+
+  function getCustomAnchors(poiId) {
+    return L2_CUSTOM_ANCHORS[poiId] || [];
+  }
+
+  window.GameServices = {
+    getServicesForPoi, openPoiServices, getShopStock, openService, serviceForBuilding,
+    L2_CUSTOM_ANCHORS, getCustomAnchors, openCustomAnchor,
+    hasBuildingInteraction, buildingHint, openBuildingInteraction
+  };
+
 })();

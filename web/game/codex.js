@@ -4,7 +4,8 @@
   const tabs = {
     inventory: "行囊装备",
     techniques: "功法突破",
-    arsenal: "神兵典籍"
+    arsenal: "神兵典籍",
+    factions: "势力门派"
   };
   const realms = {
     xuqi_kaiqiao: "蓄气·开窍", waijing: "外景", fashen: "法身",
@@ -88,16 +89,45 @@
     return window.GameItems.listByCategory("manual").find(item => item.id === key || item.name === key) || entry;
   }
 
+  const BESPOKE_CODEX_IDS = new Set(["mn_bajiu","mn_biantian_jidi","mn_busi_yinfa","mn_daoyi_yin","mn_fatian_xiangdi","mn_haoran_zhiqi","mn_huanxing_dafa","mn_jianchu_wuwo","mn_jietian_sword","mn_jinzhongzhao","mn_kaitian_yin","mn_luohan_quan","mn_nianhua_zhi","mn_pojie_daofa","mn_rulai_palm","mn_sheshen_jue","mn_tianwai_feixian","mn_tiebushan","mn_wuji_yinfa","mn_xiuli_qiankun","mn_yijinjing","mn_yiqi_sanqing","mn_yuanshi_jinzhang","mn_yuanshi_jiuyin","wp_baihong_sword","wp_bawang_juedao","wp_dashen_bian","wp_dinghai_zhu","wp_donghuang_zhong","wp_duren_qin","wp_ex_001","wp_ex_002","wp_ex_003","wp_ex_004","wp_ex_006","wp_ex_009","wp_ex_010","wp_ex_012","wp_ex_015","wp_ex_018","wp_ex_020","wp_ex_021","wp_ex_027","wp_ex_030","wp_fantian_yin","wp_fengshen_bang","wp_foqian_qingdeng","wp_guangyin_dao","wp_haotian_mirror","wp_huangquan_haigu","wp_hunyuan_jindou","wp_jinsheng_jing","wp_liuhun_fan","wp_liuhuo","wp_lunhui_fu","wp_lunhui_yin","wp_luoshu","wp_minghai_sword","wp_mohuang_claw","wp_pangu_banner","wp_panguan_bi","wp_puti_miaoshu","wp_qingping_sword","wp_qisha_bei","wp_renhuang_sword","wp_sanbao_ruyi","wp_shanhe_sheji","wp_shengsi_bu","wp_taiji_tu","wp_tianzhu_axe","wp_wanjie_tongshi","wp_wuzhishan","wp_xinghuang_qi","wp_yaosheng_qiang","wp_zhuguo_zhiyin","wp_zhutian_qingyun","wp_zhutian_shengsilun","wp_zhuxian_swords"]);
+
   function itemArtUrl(item) {
-    if (!item) return "../assets/ui/items/token.webp";
+    if (!item) return "../assets/v6_bespoke/codex/cat_item_token.png";
     const id = String(item.id || "");
+    if (BESPOKE_CODEX_IDS.has(id)) return "../assets/v6_bespoke/codex/" + id + ".png";
     const cat = String(item.category || "");
-    if (cat === "food" || /ration|water|camel/.test(id)) return "../assets/ui/items/ration.webp";
-    if (cat === "medicine" || /pill|herb|balm|powder|tonic/.test(id)) return "../assets/ui/items/pill.webp";
-    if (cat === "weapon") return "../assets/ui/items/blade.webp";
-    if (cat === "armor") return "../assets/ui/items/armor.webp";
-    if (cat === "manual") return "../assets/ui/items/manual.webp";
-    return "../assets/ui/items/token.webp";
+    const blob = (item.name || "") + " " + (item.school || "") + " " + (item.kind || "") + " " + (item.tier || "");
+    if (cat === "food" || /ration|water|camel|干粮|菜|茶|酒/.test(id + blob)) {
+      if (/茶/.test(blob)) return "../assets/v6_bespoke/codex/cat_food_tea.png";
+      if (/酒|饮/.test(blob)) return "../assets/v6_bespoke/codex/cat_food_drink.png";
+      return "../assets/v6_bespoke/codex/cat_food_snack.png";
+    }
+    if (cat === "medicine" || /pill|herb|balm|powder|tonic|丹|丸|散|药/.test(id + blob)) {
+      if (/毒/.test(blob)) return "../assets/v6_bespoke/codex/cat_med_poison.png";
+      if (/丹|丸/.test(blob)) return "../assets/v6_bespoke/codex/cat_med_pill.png";
+      return "../assets/v6_bespoke/codex/cat_med_elixir.png";
+    }
+    if (cat === "manual" || id.startsWith("mn_")) {
+      if (/刀/.test(blob)) return "../assets/v6_bespoke/codex/cat_mn_blade.png";
+      if (/剑/.test(blob)) return "../assets/v6_bespoke/codex/cat_mn_sword.png";
+      if (/佛|少林|金刚|罗汉|如来|禅|菩提|易筋/.test(blob)) return "../assets/v6_bespoke/codex/cat_mn_buddha.png";
+      if (/道|玉虚|元始|太上|三清|真武/.test(blob)) return "../assets/v6_bespoke/codex/cat_mn_dao.png";
+      if (/魔|幽|天魔|血/.test(blob)) return "../assets/v6_bespoke/codex/cat_mn_demon.png";
+      if (/步|身法|轻功/.test(blob)) return "../assets/v6_bespoke/codex/cat_mn_movement.png";
+      return "../assets/v6_bespoke/codex/cat_mn_martial.png";
+    }
+    if (cat === "armor" || /甲|衣|袍|衫/.test(blob)) return "../assets/v6_bespoke/codex/cat_wp_garment.png";
+    if (cat === "weapon" || id.startsWith("wp_")) {
+      if (/剑/.test(blob)) return "../assets/v6_bespoke/codex/cat_wp_sword.png";
+      if (/刀/.test(blob)) return "../assets/v6_bespoke/codex/cat_wp_blade.png";
+      if (/钟|塔/.test(blob)) return "../assets/v6_bespoke/codex/cat_wp_bell_pagoda.png";
+      if (/印|镜|图/.test(blob)) return "../assets/v6_bespoke/codex/cat_wp_mirror_seal.png";
+      if (/棍|杖|枪|斧|鞭/.test(blob)) return "../assets/v6_bespoke/codex/cat_wp_heavy.png";
+      return "../assets/v6_bespoke/codex/cat_wp_artifact.png";
+    }
+    if (/通识符|轮回/.test(blob)) return "../assets/v6_bespoke/codex/cat_item_samsara.png";
+    if (/符/.test(blob)) return "../assets/v6_bespoke/codex/cat_item_talisman.png";
+    return "../assets/v6_bespoke/codex/cat_item_token.png";
   }
 
   function itemOf(id) {
@@ -743,15 +773,155 @@
     for (const { item, label, acquired, id } of visible) {
       const card = node("article", "shop-item codex-entry " + (acquired ? "is-owned" : "is-unowned"));
       const head = node("div", "shop-item-head");
+      const thumb = document.createElement("img");
+      thumb.className = "codex-entry-thumb";
+      thumb.src = itemArtUrl({ ...item, id, category: label === "功法" ? "manual" : label === "丹药" ? "medicine" : label === "防具" ? "armor" : "weapon" });
+      thumb.alt = "";
+      thumb.loading = "lazy";
       const qty = qtyOf(id);
       const name = node("span", "shop-item-name", item.name + (qty ? " ×" + qty : ""));
       appendOriginal(name, itemOf(id) || item);
-      head.append(name, node("span", "codex-stamp " + (acquired ? "is-owned" : "is-unowned"), acquired ? "已录" : "未获"));
+      head.append(thumb, name, node("span", "codex-stamp " + (acquired ? "is-owned" : "is-unowned"), acquired ? "已录" : "未获"));
       const source = item.poi_name || item.school || item.kind || "轮回兑换 / 江湖流传";
       const foot = node("div", "shop-item-foot");
       foot.append(node("span", "codex-kind", label + (item.tier || item.kind ? " · " + (item.tier || item.kind) : "")), node("span", "", item.price));
       card.append(head, node("div", "shop-item-desc", item.traits || item.desc),
         node("div", "shop-item-desc", "来源：" + source), foot);
+      grid.append(card);
+    }
+    content.append(grid);
+  }
+
+
+  let factionFilter = "all";
+  const FACTION_FILTERS = [
+    { id: "all", label: "诸天门派" },
+    { id: "orthodox", label: "佛道剑宗" },
+    { id: "imperial", label: "皇朝世家" },
+    { id: "heterodox", label: "魔门异族" },
+    { id: "secret", label: "隐秘轮回" }
+  ];
+
+  function factionGroup(camp) {
+    const c = String(camp || "");
+    if (/佛门|道门|持剑/.test(c)) return "orthodox";
+    if (/皇朝|朝廷|世家/.test(c)) return "imperial";
+    if (/邪魔|草原|妖族/.test(c)) return "heterodox";
+    return "secret";
+  }
+
+  function repLabel(val) {
+    if (val >= 60) return ["崇敬倚重", "is-ally"];
+    if (val >= 25) return ["友善亲厚", "is-friendly"];
+    if (val >= 5) return ["略有交情", "is-warm"];
+    if (val <= -20) return ["势同水火", "is-hostile"];
+    if (val < 0) return ["心存戒备", "is-wary"];
+    return ["素昧平生", "is-neutral"];
+  }
+
+  function showFactions(s) {
+    const gs = window.GameState;
+    const rankInfo = gs.getSectRankInfo ? gs.getSectRankInfo() : null;
+    const factions = (window.CODEX_DATA && window.CODEX_DATA.factions) || [];
+
+    // 1. Player's Current Sect & Promotion Card
+    if (rankInfo) {
+      const sectBox = node("section", "faction-sect-hero");
+      const emblem = document.createElement("img");
+      emblem.className = "faction-hero-emblem";
+      emblem.src = "../assets/v6_bespoke/codex/" + (s.sectId || "fac_shaolin") + ".png";
+      emblem.alt = "少林寺";
+      emblem.loading = "lazy";
+
+      const meta = node("div", "faction-hero-meta");
+      const titleRow = node("div", "faction-hero-title");
+      titleRow.append(
+        node("strong", "", "本门 · 少林寺"),
+        node("span", "seal-tag gold", rankInfo.current.name),
+        node("span", "faction-contrib-pill", "门派贡献 " + rankInfo.contrib)
+      );
+      meta.append(
+        titleRow,
+        node("p", "faction-hero-perk", "现享福利：" + rankInfo.current.perk)
+      );
+
+      if (rankInfo.next) {
+        const pct = Math.min(100, Math.round((rankInfo.contrib / Math.max(1, rankInfo.next.minContrib)) * 100));
+        const progWrap = node("div", "faction-rank-progress");
+        const bar = node("div", "faction-rank-bar");
+        const fill = node("i");
+        fill.style.width = pct + "%";
+        bar.append(fill);
+        progWrap.append(
+          node("div", "faction-rank-note", "下一阶「" + rankInfo.next.name + "」：需贡献 " + rankInfo.contrib + "/" + rankInfo.next.minContrib + " · " + rankInfo.reason),
+          bar
+        );
+        meta.append(progWrap);
+      } else {
+        meta.append(node("div", "faction-rank-note", "已位列少林最高弟子阶位「达摩院弟子」"));
+      }
+
+      const actions = node("div", "faction-hero-actions");
+      const promoBtn = node("button", "btn-ink" + (rankInfo.canPromote ? " is-crimson" : ""),
+        rankInfo.next ? (rankInfo.canPromote ? "晋升 · " + rankInfo.next.name : "贡献/境界未满") : "已达顶阶");
+      promoBtn.type = "button";
+      promoBtn.dataset.promoteSect = "1";
+      promoBtn.disabled = !rankInfo.canPromote;
+      actions.append(promoBtn);
+
+      // Rank ladder chips
+      const ladder = node("div", "faction-ladder");
+      (rankInfo.ranks || []).forEach((r, idx) => {
+        const chip = node("span", "faction-ladder-step" + (idx <= rankInfo.rankIdx ? " is-reached" : ""),
+          r.name + (r.discount < 1 ? " (" + Math.round(r.discount * 10) + "折)" : ""));
+        ladder.append(chip);
+      });
+      meta.append(ladder);
+
+      sectBox.append(emblem, meta, actions);
+      content.append(sectBox);
+    }
+
+    // 2. Camp Filter Bar
+    const toolbar = node("div", "arsenal-toolbar");
+    const filters = node("div", "arsenal-filters panel-tabs");
+    FACTION_FILTERS.forEach(f => {
+      const count = f.id === "all" ? factions.length : factions.filter(fac => factionGroup(fac.camp) === f.id).length;
+      const btn = node("button", "tab-chip" + (f.id === factionFilter ? " is-active" : ""), f.label + " " + count);
+      btn.type = "button";
+      btn.dataset.facCamp = f.id;
+      btn.setAttribute("aria-pressed", String(f.id === factionFilter));
+      filters.append(btn);
+    });
+    toolbar.append(filters);
+    const visible = factions.filter(fac => factionFilter === "all" || factionGroup(fac.camp) === factionFilter);
+    toolbar.append(node("div", "mission-title arsenal-count", "收录诸天势力 " + factions.length + " 门 · 当前显示 " + visible.length + " 门"));
+    content.append(toolbar);
+
+    // 3. 38 Bespoke Faction Emblem Grid
+    const grid = node("div", "faction-grid");
+    for (const fac of visible) {
+      const rep = gs.getFactionRep ? gs.getFactionRep(fac.id) : 0;
+      const [relText, relCls] = repLabel(rep);
+      const card = node("article", "faction-card" + (fac.id === (s.sectId || "fac_shaolin") ? " is-own-sect" : ""));
+      const head = node("div", "faction-card-head");
+      const img = document.createElement("img");
+      img.className = "faction-emblem";
+      img.src = "../assets/v6_bespoke/codex/" + fac.id + ".png";
+      img.alt = fac.name;
+      img.loading = "lazy";
+      const titleWrap = node("div", "faction-card-title");
+      titleWrap.append(
+        node("strong", "", fac.name),
+        node("span", "faction-camp-tag", fac.camp || "江湖势力")
+      );
+      const repBadge = node("span", "faction-rep-badge " + relCls, relText + " (" + (rep > 0 ? "+" : "") + rep + ")");
+      head.append(img, titleWrap, repBadge);
+
+      const metaLine = node("div", "faction-card-meta",
+        "执掌：" + (fac.leader || "群雄共主") + (fac.pois && fac.pois.length ? " · 据点：" + fac.pois.slice(0, 2).map(p => p.name).join("、") : ""));
+      const desc = node("p", "faction-card-desc", fac.desc || fac.era_arc || "");
+      card.append(head, metaLine, desc);
       grid.append(card);
     }
     content.append(grid);
@@ -844,6 +1014,17 @@
       }
       return false;
     }
+    if (btn.dataset.facCamp) {
+      factionFilter = btn.dataset.facCamp;
+      render();
+      return false;
+    }
+    if (btn.dataset.promoteSect) {
+      const res = window.GameState.promoteSectRank();
+      toast(res.message);
+      render();
+      return false;
+    }
     if (btn.dataset.equipItem) {
       const item = itemOf(btn.dataset.equipItem);
       const target = item?.slot;
@@ -920,6 +1101,7 @@
     }
     if (tab === "techniques") showTechniques(target, ch);
     if (tab === "arsenal") showArsenal(s);
+    if (tab === "factions") showFactions(s);
     if (focusAttr) content.querySelector(`[${focusAttr}="${CSS.escape(focusValue)}"]`)?.focus({ preventScroll: true });
   }
 

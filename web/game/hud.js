@@ -129,11 +129,12 @@
           <input type="range" min="0" max="1" step="0.01" value="${vol}" data-act="volume" aria-label="音量" />
         </div>
       </div>
-      <nav class="hud-cluster hud-seals" aria-label="江湖行止">
-        ${action("inventory", "命格行囊", "codex", "hud-seal")}
-        ${action("techniques", "功法突破", "breakthrough", "hud-seal")}
-        ${action("hub", "六道光柱", "samsara", "hud-seal is-crimson")}
-        ${action("location", window.GameMap?.hasInteriorServices?.() ? "据点服务" : "当前据点", "map", "hud-seal")}
+      <nav class="hud-cluster hud-strip" aria-label="江湖行止">
+        <button type="button" class="hud-strip-btn" data-act="inventory" title="卷册（行囊 · 功法 · 典籍 · 势力）">${icon("codex")}<span>卷册</span></button>
+        <i class="hud-strip-sep" aria-hidden="true"></i>
+        <button type="button" class="hud-strip-btn is-crimson" data-act="hub" title="六道轮回广场">${icon("samsara")}<span>六道</span></button>
+        <i class="hud-strip-sep" aria-hidden="true"></i>
+        <button type="button" class="hud-strip-btn" data-act="location" title="${window.GameMap?.hasInteriorServices?.() ? "据点服务总览" : "当前据点"}">${icon("map")}<span>据点</span></button>
       </nav>
     `;
     if (bar.renderedHud === html) return;

@@ -21,7 +21,9 @@
     const scroll = document.getElementById("gameScroll");
     const close = scroll.querySelector("[data-close-scroll]");
     document.getElementById("gameScrollTitle").textContent = name === "hub" ? "六道光柱" :
-      opts.tab === "techniques" ? "功法突破" : "命格行囊";
+      opts.tab === "techniques" ? "功法突破" :
+      opts.tab === "arsenal" ? "神兵典籍" :
+      opts.tab === "factions" ? "势力门派" : "命格行囊";
     for (const scene of ["hub", "codex"]) {
       document.getElementById(`scene-${scene}`).classList.toggle("is-active", scene === name);
     }

@@ -3247,3 +3247,304 @@ dialog#saveLoadDialog :is(button, .save-slot),
 #gameScroll:has(#scene-hub.is-active) .game-scroll-head {
   grid-template-columns: 1fr auto !important;
 }
+
+
+/* =========================================================
+ * T-13: Sleek 3-item Matte Ink Bottom-Right Strip (Scheme A)
+ * ========================================================= */
+.hud-strip {
+  position: fixed;
+  right: 18px;
+  bottom: 16px;
+  z-index: 48;
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  padding: 4px 6px;
+  background: rgba(15, 19, 23, 0.90);
+  border: 1px solid rgba(196, 174, 130, 0.34);
+  border-radius: 3px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.42);
+}
+#gameRoot:has(#scene-battle.is-active) .hud-strip { display: none; }
+.hud-strip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border: 0;
+  background: transparent;
+  color: #dfd8c8;
+  font: 500 13px/1 var(--font-display, "Songti SC", serif);
+  letter-spacing: 0.14em;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: color 0.16s ease, background 0.16s ease;
+}
+.hud-strip-btn .gi {
+  width: 15px;
+  height: 15px;
+  color: #b7a278;
+  flex: 0 0 auto;
+}
+.hud-strip-btn:hover,
+.hud-strip-btn:focus-visible {
+  background: rgba(196, 174, 130, 0.12);
+  color: #f6efe0;
+  outline: none;
+}
+.hud-strip-btn:hover .gi { color: #e2cb96; }
+.hud-strip-btn.is-crimson {
+  color: #e8b3a8;
+}
+.hud-strip-btn.is-crimson .gi {
+  color: #c85243;
+}
+.hud-strip-btn.is-crimson:hover,
+.hud-strip-btn.is-crimson:focus-visible {
+  background: rgba(180, 62, 48, 0.16);
+  color: #ffd6cc;
+}
+.hud-strip-sep {
+  display: block;
+  width: 1px;
+  height: 16px;
+  background: rgba(196, 174, 130, 0.22);
+}
+
+/* =========================================================
+ * T-13: Custom Living Anchors (衣 / 食 / 住 / 行) Matte Seals
+ * ========================================================= */
+.interior-icon.is-living-anchor {
+  pointer-events: auto;
+}
+.living-anchor {
+  position: relative;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  cursor: pointer;
+  user-select: none;
+}
+.living-seal {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  background: #14191e;
+  border: 1.5px solid #c5ae7d;
+  border-radius: 5px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+}
+.living-anchor.is-yi .living-seal { border-color: #bfa675; }
+.living-anchor.is-shi .living-seal { border-color: #7ea88f; }
+.living-anchor.is-zhu .living-seal { border-color: #7b9eb6; }
+.living-anchor.is-xing .living-seal { border-color: #c46a56; }
+.living-anchor:hover .living-seal {
+  transform: translateY(-2px);
+  background: #1d252c;
+  border-color: #e6d09c;
+}
+.living-tag {
+  font: 700 18px/1 var(--font-display, "Songti SC", serif);
+  color: #efe5cf;
+  letter-spacing: 0;
+}
+.living-name {
+  padding: 2px 7px;
+  background: rgba(13, 17, 21, 0.90);
+  border: 1px solid rgba(196, 174, 130, 0.32);
+  border-radius: 2px;
+  color: #ebe3d2;
+  font: 500 11px/1.2 var(--font-display, "Songti SC", serif);
+  white-space: nowrap;
+}
+.living-hint {
+  font-size: 10px;
+  color: #b7a784;
+  background: rgba(13, 17, 21, 0.78);
+  padding: 1px 5px;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+/* =========================================================
+ * T-13: Codex Bespoke Thumbnails & Factions / Sect Loop Tab
+ * ========================================================= */
+.codex-entry-thumb {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  border-radius: 3px;
+  background: rgba(14, 18, 22, 0.85);
+  border: 1px solid rgba(196, 174, 130, 0.24);
+  flex: 0 0 30px;
+}
+.faction-sect-hero {
+  display: grid;
+  grid-template-columns: 76px 1fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 18px;
+  margin-bottom: 16px;
+  background: #14191e;
+  border: 1px solid rgba(196, 174, 130, 0.34);
+  border-radius: 3px;
+}
+.faction-hero-emblem {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  border-radius: 4px;
+  background: #0d1115;
+  border: 1px solid rgba(196, 174, 130, 0.28);
+  padding: 4px;
+}
+.faction-hero-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.faction-hero-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  color: #efe7d6;
+}
+.faction-contrib-pill {
+  padding: 2px 8px;
+  font-size: 12px;
+  color: #d7c192;
+  background: rgba(196, 174, 130, 0.12);
+  border: 1px solid rgba(196, 174, 130, 0.28);
+  border-radius: 2px;
+}
+.faction-hero-perk {
+  margin: 0;
+  font-size: 12px;
+  color: #b7afa0;
+}
+.faction-rank-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.faction-rank-note {
+  font-size: 12px;
+  color: #9e9688;
+}
+.faction-rank-bar {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 2px;
+  overflow: hidden;
+  max-width: 380px;
+}
+.faction-rank-bar > i {
+  display: block;
+  height: 100%;
+  background: #b99e6b;
+}
+.faction-ladder {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+.faction-ladder-step {
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #7d858c;
+}
+.faction-ladder-step.is-reached {
+  color: #e4d4b0;
+  border-color: rgba(196, 174, 130, 0.36);
+  background: rgba(196, 174, 130, 0.12);
+}
+.faction-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}
+.faction-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  background: #14191e;
+  border: 1px solid rgba(196, 174, 130, 0.2);
+  border-radius: 3px;
+}
+.faction-card.is-own-sect {
+  border-color: rgba(208, 179, 118, 0.55);
+  background: #181f25;
+}
+.faction-card-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.faction-emblem {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  border-radius: 3px;
+  background: #0d1115;
+  border: 1px solid rgba(196, 174, 130, 0.22);
+  padding: 2px;
+  flex: 0 0 44px;
+}
+.faction-card-title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+.faction-card-title strong {
+  font-size: 14px;
+  color: #ebe3d2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.faction-camp-tag {
+  font-size: 11px;
+  color: #9b9384;
+}
+.faction-rep-badge {
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 2px;
+  white-space: nowrap;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #a9b0b6;
+}
+.faction-rep-badge.is-ally,
+.faction-rep-badge.is-friendly { color: #8fc7a6; border-color: rgba(143, 199, 166, 0.35); }
+.faction-rep-badge.is-warm { color: #d8c290; border-color: rgba(216, 194, 144, 0.35); }
+.faction-rep-badge.is-wary,
+.faction-rep-badge.is-hostile { color: #d97e72; border-color: rgba(217, 126, 114, 0.35); }
+.faction-card-meta {
+  font-size: 11px;
+  color: #b7a784;
+}
+.faction-card-desc {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #9ba3ab;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
