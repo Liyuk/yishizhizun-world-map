@@ -1,0 +1,2786 @@
+{
+  "pack": "chains",
+  "events": [
+    {
+      "id": "ch_salt_ledger_1",
+      "isOriginal": true,
+      "region": "zone_zhongzhou",
+      "chainId": "ch_salt_ledger",
+      "chainStep": 1,
+      "weight": 1.4,
+      "cooldown": 20,
+      "title": "官道碎账",
+      "body": "雨后官道泥泞，一名青衣账房跌在路边竹笠歪斜，怀中散落半卷私盐暗账。远处马蹄急促，几名腰悬黑牌的汉子正策马逼近，账房哑声求你暂代藏匿账册。",
+      "conditions": {
+        "regions": [
+          "zone_zhongzhou"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ],
+        "notFlags": [
+          "ch_salt_ledger_s1",
+          "ch_salt_ledger_done"
+        ]
+      },
+      "choices": [
+        {
+          "label": "藏匿暗账并引开追兵",
+          "req": {
+            "attr": "per",
+            "dc": 12
+          },
+          "success": {
+            "text": "你顺手将账册塞入行囊暗格，佯装问路拖住黑衣汉子半刻，账房趁机钻入芦苇荡脱身，临走塞给你半块铜符。",
+            "silver": 15,
+            "merit": 6,
+            "setFlags": [
+              "ch_salt_ledger_s1"
+            ]
+          },
+          "fail": {
+            "text": "黑衣人眼神毒辣，虽未搜出账册却起疑纠缠，耽搁半个时辰才脱身。",
+            "hpPct": -0.06,
+            "ration": -1,
+            "setFlags": [
+              "ch_salt_ledger_s1"
+            ]
+          }
+        },
+        {
+          "label": "冷眼旁观不沾是非",
+          "success": {
+            "text": "你收住脚步退到古柳下，黑衣人很快将账房押上马车疾驰而去，路旁只剩半截沾泥的算盘珠。",
+            "silver": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch_salt_ledger_2",
+      "isOriginal": true,
+      "region": "zone_zhongzhou",
+      "chainId": "ch_salt_ledger",
+      "chainStep": 2,
+      "weight": 2.2,
+      "cooldown": 20,
+      "title": "洛水暗桩",
+      "body": "行至洛水渡口，先前那半块铜符竟在茶棚里引来一名独眼船夫。他压低斗笠道出私盐幕后牵连神都豪绅，邀你夜渡浅滩截取证据，报酬丰厚却杀机暗藏。",
+      "conditions": {
+        "regions": [
+          "zone_zhongzhou"
+        ],
+        "allFlags": [
+          "ch_salt_ledger_s1"
+        ],
+        "notFlags": [
+          "ch_salt_ledger_s2",
+          "ch_salt_ledger_done"
+        ]
+      },
+      "choices": [
+        {
+          "label": "随独眼船夫夜探浅滩",
+          "req": {
+            "attr": "agi",
+            "dc": 13
+          },
+          "success": {
+            "text": "你踏雾跃上货船舱顶，顺手拓下船货印记与私盐密信，船夫大喜，付你三十两酬银并约你后日于城外亭台碰头。",
+            "silver": 25,
+            "practice": 8,
+            "setFlags": [
+              "ch_salt_ledger_s2"
+            ]
+          },
+          "fail": {
+            "text": "舱板受潮发响惊动守船打手，你勉强跃水脱身，湿衣寒骨耗去不少气力。",
+            "hpPct": -0.08,
+            "ration": -1,
+            "setFlags": [
+              "ch_salt_ledger_s2"
+            ]
+          }
+        },
+        {
+          "label": "将铜符转交六扇门暗探",
+          "success": {
+            "text": "你寻到渡口茶肆里的六扇门耳目，交出铜符换得二十两线人赏银，也省去一场夜战。",
+            "silver": 15,
+            "merit": 5,
+            "setFlags": [
+              "ch_salt_ledger_s2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch_salt_ledger_3",
+      "isOriginal": true,
+      "region": "zone_zhongzhou",
+      "chainId": "ch_salt_ledger",
+      "chainStep": 3,
+      "weight": 2.8,
+      "cooldown": 40,
+      "title": "私盐案结",
+      "body": "官道古亭风声萧瑟，独眼船夫早已备好酒菜，告知神都豪绅的私盐船队已在昨夜被查封。亭外却忽有数名死士拔刀合围，欲趁夜灭口。远处官道烟尘隐隐，过往旅人皆放缓脚步暗中打量，一时进退全看你的决断。",
+      "conditions": {
+        "regions": [
+          "zone_zhongzhou"
+        ],
+        "allFlags": [
+          "ch_salt_ledger_s2"
+        ],
+        "notFlags": [
+          "ch_salt_ledger_done"
+        ]
+      },
+      "choices": [
+        {
+          "label": "迎战灭口死士",
+          "req": {
+            "attr": "str",
+            "dc": 14
+          },
+          "success": {
+            "text": "刀光交错间你连破三名死士咽喉，余众见势不妙四散奔逃。船夫拱手奉上六十两谢银与一卷商道捷径图。",
+            "silver": 60,
+            "merit": 18,
+            "practice": 12,
+            "setFlags": [
+              "ch_salt_ledger_done"
+            ],
+            "clearFlags": [
+              "ch_salt_ledger_s1",
+              "ch_salt_ledger_s2"
+            ]
+          },
+          "fail": {
+            "text": "死士拼死反扑划伤你肩臂，幸得过路镖队喝止，虽保住性命却未得全赏。",
+            "hpPct": -0.1,
+            "silver": 25,
+            "merit": 8,
+            "setFlags": [
+              "ch_salt_ledger_done"
+            ],
+            "clearFlags": [
+              "ch_salt_ledger_s1",
+              "ch_salt_ledger_s2"
+            ]
+          }
+        },
+        {
+          "label": "借雾掩护护送船夫突围",
+          "success": {
+            "text": "你掷出干柴烟火遮蔽视线，带着船夫沿河堤小径急奔三里，终于甩开追杀，获赠四十两酬银。",
+            "silver": 40,
+            "merit": 12,
+            "setFlags": [
+              "ch_salt_ledger_done"
+            ],
+            "clearFlags": [
+              "ch_salt_ledger_s1",
+              "ch_salt_ledger_s2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch_blood_scroll_1",
+      "isOriginal": true,
+      "region": "zone_south_wildlands",
+      "chainId": "ch_blood_scroll",
+      "chainStep": 1,
+      "weight": 1.4,
+      "cooldown": 20,
+      "title": "荒林血帕",
+      "body": "南荒密林瘴雾微沉，一棵古榕树干上钉着半幅染血素帕，帕角绣着荒荡山暗纹，旁边散落几枚断箭与未冷的炭火，似有重伤武者刚向溪谷逃去。",
+      "conditions": {
+        "regions": [
+          "zone_south_wildlands"
+        ],
+        "routeTypes": [
+          "wilds_track"
+        ],
+        "notFlags": [
+          "ch_blood_scroll_s1",
+          "ch_blood_scroll_done"
+        ]
+      },
+      "choices": [
+        {
+          "label": "顺着血迹追入溪谷",
+          "req": {
+            "attr": "per",
+            "dc": 12
+          },
+          "success": {
+            "text": "你在溪石缝里找到一卷用油纸裹紧的残破血功手札，虽已缺页，却藏着血衣教一处暗库方位。",
+            "silver": 15,
+            "merit": 6,
+            "setFlags": [
+              "ch_blood_scroll_s1"
+            ]
+          },
+          "fail": {
+            "text": "瘴雾遮蔽足迹，你在林中转了半圈反被毒棘划破衣袖，只拾得几两散碎银子。",
+            "hpPct": -0.06,
+            "ration": -1,
+            "setFlags": [
+              "ch_blood_scroll_s1"
+            ]
+          }
+        },
+        {
+          "label": "毁去血帕绕道而行",
+          "success": {
+            "text": "你用剑尖挑落血帕付之一炬，免得被魔道耳目盯上，安稳继续赶路。",
+            "silver": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch_blood_scroll_2",
+      "isOriginal": true,
+      "region": "zone_south_wildlands",
+      "chainId": "ch_blood_scroll",
+      "chainStep": 2,
+      "weight": 2.2,
+      "cooldown": 20,
+      "title": "古庙魔哨",
+      "body": "暮色压低山脊，一座倾颓山神庙内灯火摇曳。你怀中血功手札上的方位竟正指向此处，庙内两名血衣教暗哨正低声清点一箱药材与铁牌。密林幽暗难测，古藤遮天蔽日，你屏息凝神仔细分辨眼前是福是祸。",
+      "conditions": {
+        "regions": [
+          "zone_south_wildlands"
+        ],
+        "allFlags": [
+          "ch_blood_scroll_s1"
+        ],
+        "notFlags": [
+          "ch_blood_scroll_s2",
+          "ch_blood_scroll_done"
+        ]
+      },
+      "choices": [
+        {
+          "label": "潜入庙后偷换密信",
+          "req": {
+            "attr": "agi",
+            "dc": 13
+          },
+          "success": {
+            "text": "你借夜风掩护悄无声息摸进神龛后，拓下暗库机关图并顺手取走一包上等伤药。",
+            "silver": 25,
+            "practice": 8,
+            "setFlags": [
+              "ch_blood_scroll_s2"
+            ]
+          },
+          "fail": {
+            "text": "瓦片松动发出轻响，暗哨警觉喝问，你匆忙翻墙撤离，折损了些许干粮。",
+            "hpPct": -0.08,
+            "ration": -1,
+            "setFlags": [
+              "ch_blood_scroll_s2"
+            ]
+          }
+        },
+        {
+          "label": "直接现身震慑暗哨",
+          "success": {
+            "text": "你提兵踏入庙门，两名暗哨以为正道高手清剿，丢下药包仓皇逃入深林。",
+            "silver": 15,
+            "merit": 5,
+            "setFlags": [
+              "ch_blood_scroll_s2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch_blood_scroll_3",
+      "isOriginal": true,
+      "region": "zone_south_wildlands",
+      "chainId": "ch_blood_scroll",
+      "chainStep": 3,
+      "weight": 2.8,
+      "cooldown": 40,
+      "title": "血库惊变",
+      "body": "循着机关图摸到绝壁石窟，洞口果然堆着血衣教劫掠来的商货与兵刃。一名外景边缘的血衣执事正亲自清点，见生人闯入，阴笑一声横刀挡路。",
+      "conditions": {
+        "regions": [
+          "zone_south_wildlands"
+        ],
+        "allFlags": [
+          "ch_blood_scroll_s2"
+        ],
+        "notFlags": [
+          "ch_blood_scroll_done"
+        ]
+      },
+      "choices": [
+        {
+          "label": "力战血衣执事夺回赃银",
+          "req": {
+            "attr": "str",
+            "dc": 14
+          },
+          "success": {
+            "text": "你抢占石窟窄口化解对方血煞刀势，数合将其击退，清点箱笼得七十两银与不少善功。",
+            "silver": 60,
+            "merit": 18,
+            "practice": 12,
+            "setFlags": [
+              "ch_blood_scroll_done"
+            ],
+            "clearFlags": [
+              "ch_blood_scroll_s1",
+              "ch_blood_scroll_s2"
+            ]
+          },
+          "fail": {
+            "text": "血衣执事刀法诡谲，你虽勉强逼退对手却受了内震，只抢出一袋散银。",
+            "hpPct": -0.1,
+            "silver": 25,
+            "merit": 8,
+            "setFlags": [
+              "ch_blood_scroll_done"
+            ],
+            "clearFlags": [
+              "ch_blood_scroll_s1",
+              "ch_blood_scroll_s2"
+            ]
+          }
+        },
+        {
+          "label": "点火焚毁血库引来正道巡山",
+          "success": {
+            "text": "你点燃洞口火油桶转身疾走，冲天火光很快引来附近门派巡山弟子，你顺手分得三十五两酬谢。",
+            "silver": 40,
+            "merit": 12,
+            "setFlags": [
+              "ch_blood_scroll_done"
+            ],
+            "clearFlags": [
+              "ch_blood_scroll_s1",
+              "ch_blood_scroll_s2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch_beizhou_beacon_1",
+      "isOriginal": true,
+      "region": "zone_beizhou",
+      "chainId": "ch_beizhou_beacon",
+      "chainStep": 1,
+      "weight": 1.4,
+      "cooldown": 20,
+      "title": "残破军驿",
+      "body": "北周官道朔风卷雪，一座军驿木门半掩，驿卒蜷在火盆旁颤声道，昨夜草原游骑潜入割断了传信驿马缰绳，急报军情已被耽搁半日。北疆向来尚武重义，这一遭是顺手结个善缘还是明哲保身，全在一念之间。",
+      "conditions": {
+        "regions": [
+          "zone_beizhou"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ],
+        "notFlags": [
+          "ch_beizhou_beacon_s1",
+          "ch_beizhou_beacon_done"
+        ]
+      },
+      "choices": [
+        {
+          "label": "借出脚力代送急报",
+          "req": {
+            "attr": "con",
+            "dc": 12
+          },
+          "success": {
+            "text": "你顶着寒风疾驰三十里将火漆军报送抵前哨，守将大为赞许，赐你二十两盘缠与一枚北周军驿通行木牌。",
+            "silver": 15,
+            "merit": 6,
+            "setFlags": [
+              "ch_beizhou_beacon_s1"
+            ]
+          },
+          "fail": {
+            "text": "风雪骤紧迷了半刻方向，虽勉强送达却冻得手脚僵硬，耗去不少气血。",
+            "hpPct": -0.06,
+            "ration": -1,
+            "setFlags": [
+              "ch_beizhou_beacon_s1"
+            ]
+          }
+        },
+        {
+          "label": "留下干粮安抚驿卒",
+          "success": {
+            "text": "你分出两日干粮替驿卒添足柴火，他感激之余画下前方避风近道。",
+            "silver": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch_beizhou_beacon_2",
+      "isOriginal": true,
+      "region": "zone_beizhou",
+      "chainId": "ch_beizhou_beacon",
+      "chainStep": 2,
+      "weight": 2.2,
+      "cooldown": 20,
+      "title": "雪原游骑",
+      "body": "行至北疆界碑，几骑披毡草原斥候正伏在雪丘后窥探官道商队。你腰间军驿木牌泛着冷光，斥候似在等待某名内应送出换防时辰。北周朔风刮过衣襟，雪原苍茫无际，此处前不着村后不着店，须得早作打算。",
+      "conditions": {
+        "regions": [
+          "zone_beizhou"
+        ],
+        "allFlags": [
+          "ch_beizhou_beacon_s1"
+        ],
+        "notFlags": [
+          "ch_beizhou_beacon_s2",
+          "ch_beizhou_beacon_done"
+        ]
+      },
+      "choices": [
+        {
+          "label": "截杀草原斥候夺回密图",
+          "req": {
+            "attr": "str",
+            "dc": 13
+          },
+          "success": {
+            "text": "你趁风雪掩护突袭雪丘，一举击溃斥候夺得手绘防线草图，商队感念相助奉上三十两银。",
+            "silver": 25,
+            "practice": 8,
+            "setFlags": [
+              "ch_beizhou_beacon_s2"
+            ]
+          },
+          "fail": {
+            "text": "游骑骑射娴熟，你击退对方却被流矢擦伤左臂，草图只抢回残片。",
+            "hpPct": -0.08,
+            "ration": -1,
+            "setFlags": [
+              "ch_beizhou_beacon_s2"
+            ]
+          }
+        },
+        {
+          "label": "燃放响箭警示前方商队",
+          "success": {
+            "text": "尖锐哨箭划破长空，商队立刻结阵防备，游骑见事败拨马退回雪原深处。",
+            "silver": 15,
+            "merit": 5,
+            "setFlags": [
+              "ch_beizhou_beacon_s2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch_beizhou_beacon_3",
+      "isOriginal": true,
+      "region": "zone_beizhou",
+      "chainId": "ch_beizhou_beacon",
+      "chainStep": 3,
+      "weight": 2.8,
+      "cooldown": 40,
+      "title": "边关内鬼",
+      "body": "风雪夜宿军镇客栈，你比对草图字迹，竟发现客栈掌柜腕间印着与斥候相同的狼纹。此刻他正欲提灯出后院向城外打暗号。关外寒风卷着细雪打在脸上，眼前局面容不得半点犹豫，你沉住气细细端详。",
+      "conditions": {
+        "regions": [
+          "zone_beizhou"
+        ],
+        "allFlags": [
+          "ch_beizhou_beacon_s2"
+        ],
+        "notFlags": [
+          "ch_beizhou_beacon_done"
+        ]
+      },
+      "choices": [
+        {
+          "label": "当场擒拿内应交予军府",
+          "req": {
+            "attr": "per",
+            "dc": 14
+          },
+          "success": {
+            "text": "你抢先点住掌柜穴道并搜出密信，北周守将连夜嘉奖，赠你七十五两赏银与上等伤药。",
+            "silver": 60,
+            "merit": 18,
+            "practice": 12,
+            "setFlags": [
+              "ch_beizhou_beacon_done"
+            ],
+            "clearFlags": [
+              "ch_beizhou_beacon_s1",
+              "ch_beizhou_beacon_s2"
+            ]
+          },
+          "fail": {
+            "text": "掌柜惊觉后掷出石灰粉遁走，你虽追回密信，却也吃了一记暗亏。",
+            "hpPct": -0.1,
+            "silver": 25,
+            "merit": 8,
+            "setFlags": [
+              "ch_beizhou_beacon_done"
+            ],
+            "clearFlags": [
+              "ch_beizhou_beacon_s1",
+              "ch_beizhou_beacon_s2"
+            ]
+          }
+        },
+        {
+          "label": "暗中调换暗号引诱游骑扑空",
+          "success": {
+            "text": "你悄然改换灯笼挂法，城外游骑扑空而归，守军顺藤摸瓜拔除暗桩，予你四十五两酬银。",
+            "silver": 40,
+            "merit": 12,
+            "setFlags": [
+              "ch_beizhou_beacon_done"
+            ],
+            "clearFlags": [
+              "ch_beizhou_beacon_s1",
+              "ch_beizhou_beacon_s2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch_sword_tomb_1",
+      "isOriginal": true,
+      "region": "zone_gezhou_hexi",
+      "chainId": "ch_sword_tomb",
+      "chainStep": 1,
+      "weight": 1.4,
+      "cooldown": 20,
+      "title": "断剑青苔",
+      "body": "河西古道崖壁缝隙里斜插着半截青铜断剑，剑脊铭文历历在目，似是百年前某位剑客留下的试剑记号。石缝深处隐约传来微弱金铁共鸣。风沙吹过残壁与驼铃声交织，你略作停顿，心中已有了几分计较。",
+      "conditions": {
+        "regions": [
+          "zone_gezhou_hexi"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ],
+        "notFlags": [
+          "ch_sword_tomb_s1",
+          "ch_sword_tomb_done"
+        ]
+      },
+      "choices": [
+        {
+          "label": "以真气引动剑鸣拓下铭文",
+          "req": {
+            "attr": "qi",
+            "dc": 12
+          },
+          "success": {
+            "text": "你的真气与残剑隐隐呼应，拓下一段古朴剑意口诀，脑海灵光一闪，修为精进不少。",
+            "silver": 15,
+            "merit": 6,
+            "setFlags": [
+              "ch_sword_tomb_s1"
+            ]
+          },
+          "fail": {
+            "text": "真气甫一触及断剑便遭凌厉剑意反震，虎口发麻退后三步。",
+            "hpPct": -0.06,
+            "ration": -1,
+            "setFlags": [
+              "ch_sword_tomb_s1"
+            ]
+          }
+        },
+        {
+          "label": "收好断剑残片沿途打听",
+          "success": {
+            "text": "你小心拔出残片裹入布囊，准备到前方城镇寻老匠人辨认来历。",
+            "silver": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch_sword_tomb_2",
+      "isOriginal": true,
+      "region": "zone_gezhou_hexi",
+      "chainId": "ch_sword_tomb",
+      "chainStep": 2,
+      "weight": 2.2,
+      "cooldown": 20,
+      "title": "古道老匠",
+      "body": "河西小集市铁铺炉火正旺，白须老匠人摩挲你拓下的铭文，神色骤变，言道这是旧时洗剑阁弃徒留下的剑冢线索，如今已有数波江湖客正往乱石谷赶去。",
+      "conditions": {
+        "regions": [
+          "zone_gezhou_hexi"
+        ],
+        "allFlags": [
+          "ch_sword_tomb_s1"
+        ],
+        "notFlags": [
+          "ch_sword_tomb_s2",
+          "ch_sword_tomb_done"
+        ]
+      },
+      "choices": [
+        {
+          "label": "请老匠人指点剑冢避险法",
+          "req": {
+            "attr": "int",
+            "dc": 13
+          },
+          "success": {
+            "text": "你与老匠人细谈剑理半个时辰，得其传授避开剑气阵眼的步法，顺带磨利兵刃。",
+            "silver": 25,
+            "practice": 8,
+            "setFlags": [
+              "ch_sword_tomb_s2"
+            ]
+          },
+          "fail": {
+            "text": "老匠人不愿深谈往事，只含糊指了个大概方位，收了你十两茶水钱。",
+            "hpPct": -0.08,
+            "ration": -1,
+            "setFlags": [
+              "ch_sword_tomb_s2"
+            ]
+          }
+        },
+        {
+          "label": "花银买下老匠人手绘山图",
+          "success": {
+            "text": "你掏出十五两银换得一卷泛黄山图，图上标着乱石谷后的隐秘泉眼。",
+            "silver": 15,
+            "merit": 5,
+            "setFlags": [
+              "ch_sword_tomb_s2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch_sword_tomb_3",
+      "isOriginal": true,
+      "region": "zone_gezhou_hexi",
+      "chainId": "ch_sword_tomb",
+      "chainStep": 3,
+      "weight": 2.8,
+      "cooldown": 40,
+      "title": "乱石剑冢",
+      "body": "乱石谷风声如吟，数十柄锈剑插满青石台。三名佩剑江湖客正围着石台中央一块无字剑碑争执不休，见你到来，皆按剑冷视。河西走廊长风万里，戈壁落日苍茫壮阔，你勒步凝神细看眼前动静。",
+      "conditions": {
+        "regions": [
+          "zone_gezhou_hexi"
+        ],
+        "allFlags": [
+          "ch_sword_tomb_s2"
+        ],
+        "notFlags": [
+          "ch_sword_tomb_done"
+        ]
+      },
+      "choices": [
+        {
+          "label": "依步法踏入阵眼参悟剑碑",
+          "req": {
+            "attr": "wil",
+            "dc": 14
+          },
+          "success": {
+            "text": "你按老匠所授步法避开残余剑气，在碑前静观一刻，悟得一缕凌厉剑意，满载修为而归。",
+            "silver": 60,
+            "merit": 18,
+            "practice": 12,
+            "setFlags": [
+              "ch_sword_tomb_done"
+            ],
+            "clearFlags": [
+              "ch_sword_tomb_s1",
+              "ch_sword_tomb_s2"
+            ]
+          },
+          "fail": {
+            "text": "剑气突袭迫使你连退数步，虽未重伤却错失最佳参悟时机。",
+            "hpPct": -0.1,
+            "silver": 25,
+            "merit": 8,
+            "setFlags": [
+              "ch_sword_tomb_done"
+            ],
+            "clearFlags": [
+              "ch_sword_tomb_s1",
+              "ch_sword_tomb_s2"
+            ]
+          }
+        },
+        {
+          "label": "与三名剑客各凭本事切磋定归属",
+          "success": {
+            "text": "你提兵上前以武会友，几招压服领头剑客，众人服气退让，赠你四十两盘缠作赔礼。",
+            "silver": 40,
+            "merit": 12,
+            "setFlags": [
+              "ch_sword_tomb_done"
+            ],
+            "clearFlags": [
+              "ch_sword_tomb_s1",
+              "ch_sword_tomb_s2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch_jiangdong_silk_1",
+      "isOriginal": true,
+      "region": "zone_jiangdong",
+      "chainId": "ch_jiangdong_silk",
+      "chainStep": 1,
+      "weight": 1.4,
+      "cooldown": 20,
+      "title": "画舫遗匣",
+      "body": "江东烟雨蒙蒙，一艘挂着世家徽记的画舫与你的渡船擦肩而过。水面忽漂来一只防水漆木小匣，似是方才舫上争执时不慎坠江。细雨微风掠过青石与江面，江东地界人情世故最重分寸，你从容思量对策。",
+      "conditions": {
+        "regions": [
+          "zone_jiangdong"
+        ],
+        "routeTypes": [
+          "river_waterway"
+        ],
+        "notFlags": [
+          "ch_jiangdong_silk_s1",
+          "ch_jiangdong_silk_done"
+        ]
+      },
+      "choices": [
+        {
+          "label": "纵身掠水捞起漆木匣",
+          "req": {
+            "attr": "agi",
+            "dc": 12
+          },
+          "success": {
+            "text": "你踏浪借力稳稳捞起木匣，匣内藏着一枚江东商行印信与半封求援密笺，字迹娟秀急迫。",
+            "silver": 15,
+            "merit": 6,
+            "setFlags": [
+              "ch_jiangdong_silk_s1"
+            ]
+          },
+          "fail": {
+            "text": "船身一晃你脚下打滑，虽捞起木匣却沾湿衣袍，耗去些许体力。",
+            "hpPct": -0.06,
+            "ration": -1,
+            "setFlags": [
+              "ch_jiangdong_silk_s1"
+            ]
+          }
+        },
+        {
+          "label": "高声呼喊提醒画舫随从",
+          "success": {
+            "text": "画舫随从闻声抛下长钩捞回木匣，遥遥向你拱手致谢，掷来十五两碎银。",
+            "silver": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch_jiangdong_silk_2",
+      "isOriginal": true,
+      "region": "zone_jiangdong",
+      "chainId": "ch_jiangdong_silk",
+      "chainStep": 2,
+      "weight": 2.2,
+      "cooldown": 20,
+      "title": "姑苏暗巷",
+      "body": "循着密笺落款行至江东水镇，一名青衫管事在石桥茶摊焦急徘徊。见你亮出印信，他如蒙大赦，道出本家绸缎船队被水匪扣在芦苇荡，官府却按兵不动。",
+      "conditions": {
+        "regions": [
+          "zone_jiangdong"
+        ],
+        "allFlags": [
+          "ch_jiangdong_silk_s1"
+        ],
+        "notFlags": [
+          "ch_jiangdong_silk_s2",
+          "ch_jiangdong_silk_done"
+        ]
+      },
+      "choices": [
+        {
+          "label": "答应随管事探查芦苇荡",
+          "req": {
+            "attr": "per",
+            "dc": 13
+          },
+          "success": {
+            "text": "你借夜色摸清芦苇荡水匪哨位与暗桩分布，管事敬服，先付二十五两定金。",
+            "silver": 25,
+            "practice": 8,
+            "setFlags": [
+              "ch_jiangdong_silk_s2"
+            ]
+          },
+          "fail": {
+            "text": "水匪暗哨隐蔽，你刚近浅滩便惊起水鸟，只得退回镇上另寻良策。",
+            "hpPct": -0.08,
+            "ration": -1,
+            "setFlags": [
+              "ch_jiangdong_silk_s2"
+            ]
+          }
+        },
+        {
+          "label": "引荐本地漕帮居中调停",
+          "success": {
+            "text": "你托人递上拜帖请漕帮出面说项，虽未能白拿人情，却稳住了船队安危。",
+            "silver": 15,
+            "merit": 5,
+            "setFlags": [
+              "ch_jiangdong_silk_s2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch_jiangdong_silk_3",
+      "isOriginal": true,
+      "region": "zone_jiangdong",
+      "chainId": "ch_jiangdong_silk",
+      "chainStep": 3,
+      "weight": 2.8,
+      "cooldown": 40,
+      "title": "芦荡夺船",
+      "body": "残月照水，芦苇荡深处火把通明。水匪头子正喝令手下将江东丝绸搬上快船，见你带人破雾杀出，狞笑挥动鬼头刀迎上。烟波浩渺间过往客商络绎不绝，你驻足片刻，细细衡量眼前得失。",
+      "conditions": {
+        "regions": [
+          "zone_jiangdong"
+        ],
+        "allFlags": [
+          "ch_jiangdong_silk_s2"
+        ],
+        "notFlags": [
+          "ch_jiangdong_silk_done"
+        ]
+      },
+      "choices": [
+        {
+          "label": "突袭水匪头子夺回货船",
+          "req": {
+            "attr": "str",
+            "dc": 14
+          },
+          "success": {
+            "text": "你借船舷纵跃抢占先机，三五合击溃水匪头子，夺回全部丝绸，世家管事重谢七十两银。",
+            "silver": 60,
+            "merit": 18,
+            "practice": 12,
+            "setFlags": [
+              "ch_jiangdong_silk_done"
+            ],
+            "clearFlags": [
+              "ch_jiangdong_silk_s1",
+              "ch_jiangdong_silk_s2"
+            ]
+          },
+          "fail": {
+            "text": "水匪人多势众，激战间你受了轻伤，幸好漕帮援船及时赶到才保住货船。",
+            "hpPct": -0.1,
+            "silver": 25,
+            "merit": 8,
+            "setFlags": [
+              "ch_jiangdong_silk_done"
+            ],
+            "clearFlags": [
+              "ch_jiangdong_silk_s1",
+              "ch_jiangdong_silk_s2"
+            ]
+          }
+        },
+        {
+          "label": "凿沉匪船断其退路逼其就范",
+          "success": {
+            "text": "你潜入水下凿漏两艘快船，水匪进退无路只得弃货求饶，你轻松落袋五十两谢银。",
+            "silver": 40,
+            "merit": 12,
+            "setFlags": [
+              "ch_jiangdong_silk_done"
+            ],
+            "clearFlags": [
+              "ch_jiangdong_silk_s1",
+              "ch_jiangdong_silk_s2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch_hanhai_oasis_1",
+      "isOriginal": true,
+      "region": "zone_hanhai",
+      "chainId": "ch_hanhai_oasis",
+      "chainStep": 1,
+      "weight": 1.4,
+      "cooldown": 20,
+      "title": "枯井驼铃",
+      "body": "瀚海黄沙漫卷，一处早已干涸的古井旁拴着两峰惊惶的骆驼，鞍囊上印着西域药商徽记，井沿却留着一串凌乱血印，通向沙丘背面。瀚海黄沙滚烫，水源与干粮比金银更贵重，你眯眼抵住风沙细细盘算。",
+      "conditions": {
+        "regions": [
+          "zone_hanhai"
+        ],
+        "routeTypes": [
+          "desert_shortcut"
+        ],
+        "notFlags": [
+          "ch_hanhai_oasis_s1",
+          "ch_hanhai_oasis_done"
+        ]
+      },
+      "choices": [
+        {
+          "label": "循血印搜寻失踪药商",
+          "req": {
+            "attr": "con",
+            "dc": 12
+          },
+          "success": {
+            "text": "你在背风沙窝里救起脱水昏迷的药商，喂下清水后他感激涕零，吐露前方月牙泉已被沙盗霸占。",
+            "silver": 15,
+            "merit": 6,
+            "setFlags": [
+              "ch_hanhai_oasis_s1"
+            ]
+          },
+          "fail": {
+            "text": "风沙骤起迷眼，你寻了半个时辰才找到昏迷药商，自己也耗去两份干粮。",
+            "hpPct": -0.06,
+            "ration": -1,
+            "setFlags": [
+              "ch_hanhai_oasis_s1"
+            ]
+          }
+        },
+        {
+          "label": "牵走无主骆驼补充给养",
+          "success": {
+            "text": "你解下鞍囊里的水袋与干粮，留下些许散银系在井绳上，顶着热风继续赶路。",
+            "silver": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch_hanhai_oasis_2",
+      "isOriginal": true,
+      "region": "zone_hanhai",
+      "chainId": "ch_hanhai_oasis",
+      "chainStep": 2,
+      "weight": 2.2,
+      "cooldown": 20,
+      "title": "月牙暗流",
+      "body": "行至月牙泉外围，果然见十余名沙盗支起黑帐，对过往商旅强收高额水税。先前所救药商的伙计认出你，悄声告知泉眼后方有条古渠暗道。大漠孤烟苍凉辽阔，沙丘起伏间危机与机缘并存，须得步步留神。",
+      "conditions": {
+        "regions": [
+          "zone_hanhai"
+        ],
+        "allFlags": [
+          "ch_hanhai_oasis_s1"
+        ],
+        "notFlags": [
+          "ch_hanhai_oasis_s2",
+          "ch_hanhai_oasis_done"
+        ]
+      },
+      "choices": [
+        {
+          "label": "探查古渠暗道摸清虚实",
+          "req": {
+            "attr": "agi",
+            "dc": 13
+          },
+          "success": {
+            "text": "你沿干涸暗渠摸到黑帐后侧，听得沙盗头子正与马贼分赃，顺手记下其换岗空档。",
+            "silver": 25,
+            "practice": 8,
+            "setFlags": [
+              "ch_hanhai_oasis_s2"
+            ]
+          },
+          "fail": {
+            "text": "暗渠沙石塌落半截，你狼狈爬出灰头土脸，幸未被沙盗察觉。",
+            "hpPct": -0.08,
+            "ration": -1,
+            "setFlags": [
+              "ch_hanhai_oasis_s2"
+            ]
+          }
+        },
+        {
+          "label": "花银买水息事宁人",
+          "success": {
+            "text": "你交出十二两水税换得满囊清水，暗中记下沙盗头目的相貌与兵刃。",
+            "silver": 15,
+            "merit": 5,
+            "setFlags": [
+              "ch_hanhai_oasis_s2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch_hanhai_oasis_3",
+      "isOriginal": true,
+      "region": "zone_hanhai",
+      "chainId": "ch_hanhai_oasis",
+      "chainStep": 3,
+      "weight": 2.8,
+      "cooldown": 40,
+      "title": "沙丘清盗",
+      "body": "黎明前瀚海最冷之时，黑帐内鼾声四起。药商联合几支被欺压的驼队在沙丘外集结，请你领头突袭，夺回被劫药材与水源。热风裹挟细沙掠过耳畔，行至这等绝域，每一次停步都需仔细掂量。",
+      "conditions": {
+        "regions": [
+          "zone_hanhai"
+        ],
+        "allFlags": [
+          "ch_hanhai_oasis_s2"
+        ],
+        "notFlags": [
+          "ch_hanhai_oasis_done"
+        ]
+      },
+      "choices": [
+        {
+          "label": "率众夜袭沙盗大营",
+          "req": {
+            "attr": "str",
+            "dc": 14
+          },
+          "success": {
+            "text": "你一马当先挑翻沙盗头子，群盗群龙无首溃散而逃，商队众筹六十两银与两袋珍贵干粮相谢。",
+            "silver": 60,
+            "merit": 18,
+            "practice": 12,
+            "setFlags": [
+              "ch_hanhai_oasis_done"
+            ],
+            "clearFlags": [
+              "ch_hanhai_oasis_s1",
+              "ch_hanhai_oasis_s2"
+            ]
+          },
+          "fail": {
+            "text": "沙盗头子悍勇非常，你苦战方才将其击退，衣甲破损但仍守住了月牙泉。",
+            "hpPct": -0.1,
+            "silver": 25,
+            "merit": 8,
+            "setFlags": [
+              "ch_hanhai_oasis_done"
+            ],
+            "clearFlags": [
+              "ch_hanhai_oasis_s1",
+              "ch_hanhai_oasis_s2"
+            ]
+          }
+        },
+        {
+          "label": "放火烧毁沙盗粮草逼其撤离",
+          "success": {
+            "text": "火借风势吞没黑帐粮堆，沙盗无以为继弃泉而逃，药商奉上四十两谢银。",
+            "silver": 40,
+            "merit": 12,
+            "setFlags": [
+              "ch_hanhai_oasis_done"
+            ],
+            "clearFlags": [
+              "ch_hanhai_oasis_s1",
+              "ch_hanhai_oasis_s2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch_eastsea_chart_1",
+      "isOriginal": true,
+      "region": "zone_east_sea",
+      "chainId": "ch_eastsea_chart",
+      "chainStep": 1,
+      "weight": 1.4,
+      "cooldown": 20,
+      "title": "漂流铜筒",
+      "body": "东海海雾弥漫，浪头将一只密封铜筒拍上甲板。拧开火漆，里面竟是半张海图与一封求救短笺，署名自称海外散修，被困礁石荒岛。海风带着咸湿水汽拍打船舷，茫茫东海瞬息万变，容不得半点大意疏忽。",
+      "conditions": {
+        "regions": [
+          "zone_east_sea"
+        ],
+        "routeTypes": [
+          "sea_route"
+        ],
+        "notFlags": [
+          "ch_eastsea_chart_s1",
+          "ch_eastsea_chart_done"
+        ]
+      },
+      "choices": [
+        {
+          "label": "辨认海图潮汐记下暗礁",
+          "req": {
+            "attr": "int",
+            "dc": 12
+          },
+          "success": {
+            "text": "你对照星象与海流算准暗礁位置，发现那荒岛正位于返航顺风航线上，大可顺路一探。",
+            "silver": 15,
+            "merit": 6,
+            "setFlags": [
+              "ch_eastsea_chart_s1"
+            ]
+          },
+          "fail": {
+            "text": "海图受潮模糊，你费力辨认许久才勉强看出大致海域，耗时不少。",
+            "hpPct": -0.06,
+            "ration": -1,
+            "setFlags": [
+              "ch_eastsea_chart_s1"
+            ]
+          }
+        },
+        {
+          "label": "将铜筒交予老船长处置",
+          "success": {
+            "text": "老船长接过铜筒叹息一声，给你讲了段东海海盗的旧闻，并分你十两茶钱。",
+            "silver": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch_eastsea_chart_2",
+      "isOriginal": true,
+      "region": "zone_east_sea",
+      "chainId": "ch_eastsea_chart",
+      "chainStep": 2,
+      "weight": 2.2,
+      "cooldown": 20,
+      "title": "海雾孤礁",
+      "body": "借着退潮浅水，小舟终于靠上雾中孤礁。礁洞内石壁刻满剑痕，却不见散修踪影，只余一只铁盒与几枚罗教暗器钉在石柱上。浪涛翻涌间天水一色，远航路上每一回抉择都关乎全船安危与机缘。",
+      "conditions": {
+        "regions": [
+          "zone_east_sea"
+        ],
+        "allFlags": [
+          "ch_eastsea_chart_s1"
+        ],
+        "notFlags": [
+          "ch_eastsea_chart_s2",
+          "ch_eastsea_chart_done"
+        ]
+      },
+      "choices": [
+        {
+          "label": "破解铁盒机关取走遗物",
+          "req": {
+            "attr": "per",
+            "dc": 13
+          },
+          "success": {
+            "text": "你细察盒底暗扣，避开毒针取出盒内一卷海商账本与三十两碎金。",
+            "silver": 25,
+            "practice": 8,
+            "setFlags": [
+              "ch_eastsea_chart_s2"
+            ]
+          },
+          "fail": {
+            "text": "机关弹射毒针擦过指尖，你急运真气逼毒，虽保无虞却损了些气血。",
+            "hpPct": -0.08,
+            "ration": -1,
+            "setFlags": [
+              "ch_eastsea_chart_s2"
+            ]
+          }
+        },
+        {
+          "label": "沿石壁剑痕追踪去向",
+          "success": {
+            "text": "你发现散修已被罗教船只押往东南小港，默默记下船帆标记。",
+            "silver": 15,
+            "merit": 5,
+            "setFlags": [
+              "ch_eastsea_chart_s2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch_eastsea_chart_3",
+      "isOriginal": true,
+      "region": "zone_east_sea",
+      "chainId": "ch_eastsea_chart",
+      "chainStep": 3,
+      "weight": 2.8,
+      "cooldown": 40,
+      "title": "海港截舟",
+      "body": "东南避风小港灯火点点，一艘挂黑帆的快舟正欲起锚。甲板上被缚的青衣散修高声呼救，数名罗教教徒持刀冷笑逼近。海鸥盘旋于桅杆之上，你迎风而立稳住身形，心里迅速权衡起利弊。",
+      "conditions": {
+        "regions": [
+          "zone_east_sea"
+        ],
+        "allFlags": [
+          "ch_eastsea_chart_s2"
+        ],
+        "notFlags": [
+          "ch_eastsea_chart_done"
+        ]
+      },
+      "choices": [
+        {
+          "label": "跃上黑帆舟救出散修",
+          "req": {
+            "attr": "agi",
+            "dc": 14
+          },
+          "success": {
+            "text": "你踏浪腾空落于甲板，连挑两名教徒斩断绳索，散修脱困后赠你五十两银与海外奇闻录。",
+            "silver": 60,
+            "merit": 18,
+            "practice": 12,
+            "setFlags": [
+              "ch_eastsea_chart_done"
+            ],
+            "clearFlags": [
+              "ch_eastsea_chart_s1",
+              "ch_eastsea_chart_s2"
+            ]
+          },
+          "fail": {
+            "text": "船身摇晃不利发力，你苦战救出散修却被暗器划伤，获赠三十两谢银。",
+            "hpPct": -0.1,
+            "silver": 25,
+            "merit": 8,
+            "setFlags": [
+              "ch_eastsea_chart_done"
+            ],
+            "clearFlags": [
+              "ch_eastsea_chart_s1",
+              "ch_eastsea_chart_s2"
+            ]
+          }
+        },
+        {
+          "label": "击碎船舵引来海防巡船",
+          "success": {
+            "text": "你远远掷石击碎快舟舵叶，动静惊动附近海防巡船，罗教教徒弃人逃遁。",
+            "silver": 40,
+            "merit": 12,
+            "setFlags": [
+              "ch_eastsea_chart_done"
+            ],
+            "clearFlags": [
+              "ch_eastsea_chart_s1",
+              "ch_eastsea_chart_s2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch_xueshan_herb_1",
+      "isOriginal": true,
+      "region": "zone_kunlun_snow",
+      "chainId": "ch_xueshan_herb",
+      "chainStep": 1,
+      "weight": 1.4,
+      "cooldown": 20,
+      "title": "冰崖残履",
+      "body": "昆仑雪山寒风凛冽，冰崖下积雪里露出一只青布棉履与半截药锄。不远处雪山派巡山记号被人仓促划乱，似有采药弟子遭雪兽围困。昆仑雪岭寒气透骨，山谷回风呼啸不绝，行至高寒险地尤须谨慎行事。",
+      "conditions": {
+        "regions": [
+          "zone_kunlun_snow"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ],
+        "notFlags": [
+          "ch_xueshan_herb_s1",
+          "ch_xueshan_herb_done"
+        ]
+      },
+      "choices": [
+        {
+          "label": "攀上冰崖寻觅失踪弟子",
+          "req": {
+            "attr": "con",
+            "dc": 12
+          },
+          "success": {
+            "text": "你在冰缝避风处寻到冻伤的雪山派弟子，替他敷药护送下坡，他奉上一株冰晶草与宗门谢帖。",
+            "silver": 15,
+            "merit": 6,
+            "setFlags": [
+              "ch_xueshan_herb_s1"
+            ]
+          },
+          "fail": {
+            "text": "冰面湿滑你失足跌滑数丈，虽寻到人却耗去大半体力与干粮。",
+            "hpPct": -0.06,
+            "ration": -1,
+            "setFlags": [
+              "ch_xueshan_herb_s1"
+            ]
+          }
+        },
+        {
+          "label": "吹响山哨通知雪山派巡山队",
+          "success": {
+            "text": "清越哨声在雪谷回荡，不多时三名雪山派正派弟子踏雪赶来接手搜救，赠你十五两盘缠。",
+            "silver": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch_xueshan_herb_2",
+      "isOriginal": true,
+      "region": "zone_kunlun_snow",
+      "chainId": "ch_xueshan_herb",
+      "chainStep": 2,
+      "weight": 2.2,
+      "cooldown": 20,
+      "title": "雪谷采药",
+      "body": "持着雪山派谢帖行至雪谷，山脚药铺掌柜低声相告，近日有一伙黑市药贩潜入雪岭盗采千年雪莲，还暗中在巡山必经之路布下兽夹。漫天冰霜映得山道雪亮，此处步步皆有险机，你运起内息稳住心神细察。",
+      "conditions": {
+        "regions": [
+          "zone_kunlun_snow"
+        ],
+        "allFlags": [
+          "ch_xueshan_herb_s1"
+        ],
+        "notFlags": [
+          "ch_xueshan_herb_s2",
+          "ch_xueshan_herb_done"
+        ]
+      },
+      "choices": [
+        {
+          "label": "暗中拆除兽夹并追踪药贩",
+          "req": {
+            "attr": "per",
+            "dc": 13
+          },
+          "success": {
+            "text": "你一路拔除七具寒铁兽夹，顺着雪地橇痕摸到药贩藏身冰洞，记下其人数与退路。",
+            "silver": 25,
+            "practice": 8,
+            "setFlags": [
+              "ch_xueshan_herb_s2"
+            ]
+          },
+          "fail": {
+            "text": "积雪太厚你误踩一具暗夹，虽运功震断铁齿，仍震伤脚踝。",
+            "hpPct": -0.08,
+            "ration": -1,
+            "setFlags": [
+              "ch_xueshan_herb_s2"
+            ]
+          }
+        },
+        {
+          "label": "先向雪山派长老递信禀报",
+          "success": {
+            "text": "你快步送出消息，雪山派执事感念侠义，赠你二十两银与一瓶御寒丹药。",
+            "silver": 15,
+            "merit": 5,
+            "setFlags": [
+              "ch_xueshan_herb_s2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch_xueshan_herb_3",
+      "isOriginal": true,
+      "region": "zone_kunlun_snow",
+      "chainId": "ch_xueshan_herb",
+      "chainStep": 3,
+      "weight": 2.8,
+      "cooldown": 40,
+      "title": "冰洞夺莲",
+      "body": "风雪扑面，冰洞内火堆正旺，几名黑市药贩正将刚采下的雪莲装入寒玉匣。见你堵住洞口，为首刀客厉喝一声挥刀扑来。雪峰巍峨直插云霄，寒风扑面之际，你迅速判断眼前局面的轻重缓急。",
+      "conditions": {
+        "regions": [
+          "zone_kunlun_snow"
+        ],
+        "allFlags": [
+          "ch_xueshan_herb_s2"
+        ],
+        "notFlags": [
+          "ch_xueshan_herb_done"
+        ]
+      },
+      "choices": [
+        {
+          "label": "击败药贩夺回寒玉雪莲",
+          "req": {
+            "attr": "str",
+            "dc": 14
+          },
+          "success": {
+            "text": "你借洞口地形化解刀势，三两下震落刀客兵刃，将雪莲交还雪山派，得六十两谢银与不少善功。",
+            "silver": 60,
+            "merit": 18,
+            "practice": 12,
+            "setFlags": [
+              "ch_xueshan_herb_done"
+            ],
+            "clearFlags": [
+              "ch_xueshan_herb_s1",
+              "ch_xueshan_herb_s2"
+            ]
+          },
+          "fail": {
+            "text": "冰地打滑让你吃了几招暗亏，所幸雪山派援手及时赶到，仍保住了雪莲。",
+            "hpPct": -0.1,
+            "silver": 25,
+            "merit": 8,
+            "setFlags": [
+              "ch_xueshan_herb_done"
+            ],
+            "clearFlags": [
+              "ch_xueshan_herb_s1",
+              "ch_xueshan_herb_s2"
+            ]
+          }
+        },
+        {
+          "label": "以正道名义威慑逼其交货",
+          "success": {
+            "text": "你亮出雪山派谢帖与江湖名号，药贩自知难逃重围，乖乖交出玉匣仓皇逃窜。",
+            "silver": 40,
+            "merit": 12,
+            "setFlags": [
+              "ch_xueshan_herb_done"
+            ],
+            "clearFlags": [
+              "ch_xueshan_herb_s1",
+              "ch_xueshan_herb_s2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch_lingshan_relic_1",
+      "isOriginal": true,
+      "region": "zone_lingshan",
+      "chainId": "ch_lingshan_relic",
+      "chainStep": 1,
+      "weight": 1.4,
+      "cooldown": 20,
+      "title": "古刹残灯",
+      "body": "灵山石阶绵延入云，一座荒废禅院的铜佛座下竟仍燃着一盏长明残灯。灯油将尽，灯座暗格露出半卷泛黄经笺，记载着一处失落舍利塔。灵山云雾缭绕，远处隐约传来清越钟磐之声，令这番路遇平添几分禅意。",
+      "conditions": {
+        "regions": [
+          "zone_lingshan"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ],
+        "notFlags": [
+          "ch_lingshan_relic_s1",
+          "ch_lingshan_relic_done"
+        ]
+      },
+      "choices": [
+        {
+          "label": "添油护灯细读经笺",
+          "req": {
+            "attr": "int",
+            "dc": 12
+          },
+          "success": {
+            "text": "你顺手添上随身灯油，静心读完经笺，不仅知晓古塔方位，更觉心境澄明，内息顺畅。",
+            "silver": 15,
+            "merit": 6,
+            "setFlags": [
+              "ch_lingshan_relic_s1"
+            ]
+          },
+          "fail": {
+            "text": "经笺字迹古奥难辨，你苦思半刻只记下几个山谷地名，耗去些许时辰。",
+            "hpPct": -0.06,
+            "ration": -1,
+            "setFlags": [
+              "ch_lingshan_relic_s1"
+            ]
+          }
+        },
+        {
+          "label": "合十礼佛不动旧物",
+          "success": {
+            "text": "你恭敬一礼转身离去，心境平和，赶路疲惫竟减轻几分。",
+            "silver": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch_lingshan_relic_2",
+      "isOriginal": true,
+      "region": "zone_lingshan",
+      "chainId": "ch_lingshan_relic",
+      "chainStep": 2,
+      "weight": 2.2,
+      "cooldown": 20,
+      "title": "石林盗僧",
+      "body": "行至灵山石林，几名披着破袈裟的假和尚正用铁撬撬动古塔地宫石门，嘴里骂骂咧咧，显然是冲着塔中佛门旧物而来。古道松风清幽，佛门圣地脚下向来善恶分明，你静心端详眼前情形。",
+      "conditions": {
+        "regions": [
+          "zone_lingshan"
+        ],
+        "allFlags": [
+          "ch_lingshan_relic_s1"
+        ],
+        "notFlags": [
+          "ch_lingshan_relic_s2",
+          "ch_lingshan_relic_done"
+        ]
+      },
+      "choices": [
+        {
+          "label": "喝止盗僧并察看地宫封印",
+          "req": {
+            "attr": "wil",
+            "dc": 13
+          },
+          "success": {
+            "text": "你声如洪钟震慑盗僧，趁其慌乱查清石门机关未被破坏，并从遗落包袱里收回二十两香火赃银。",
+            "silver": 25,
+            "practice": 8,
+            "setFlags": [
+              "ch_lingshan_relic_s2"
+            ]
+          },
+          "fail": {
+            "text": "盗僧见你孤身一人竟拔棍围攻，你击退对方却衣袍破损，耗时良久。",
+            "hpPct": -0.08,
+            "ration": -1,
+            "setFlags": [
+              "ch_lingshan_relic_s2"
+            ]
+          }
+        },
+        {
+          "label": "暗记盗僧相貌通知前山僧众",
+          "success": {
+            "text": "你绕道前山告知护院武僧，寺中知客赠你一包斋饼与十五两谢仪。",
+            "silver": 15,
+            "merit": 5,
+            "setFlags": [
+              "ch_lingshan_relic_s2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch_lingshan_relic_3",
+      "isOriginal": true,
+      "region": "zone_lingshan",
+      "chainId": "ch_lingshan_relic",
+      "chainStep": 3,
+      "weight": 2.8,
+      "cooldown": 40,
+      "title": "古塔禅机",
+      "body": "地宫重归清净，一位白眉老僧已在塔前静候多时。他言道盗僧余党今夜必会卷土重来，邀你同守古塔一宿，以护佛门清净。山雾在石阶间缓缓流淌，此刻动静皆在眼底，你暗自思忖如何应对最妥。",
+      "conditions": {
+        "regions": [
+          "zone_lingshan"
+        ],
+        "allFlags": [
+          "ch_lingshan_relic_s2"
+        ],
+        "notFlags": [
+          "ch_lingshan_relic_done"
+        ]
+      },
+      "choices": [
+        {
+          "label": "与老僧同守古塔击退余党",
+          "req": {
+            "attr": "qi",
+            "dc": 14
+          },
+          "success": {
+            "text": "午夜盗众果然潜回，你与老僧一内一外轻松将其擒服，老僧合十赠你一串檀木念珠与五十两香油谢银。",
+            "silver": 60,
+            "merit": 18,
+            "practice": 12,
+            "setFlags": [
+              "ch_lingshan_relic_done"
+            ],
+            "clearFlags": [
+              "ch_lingshan_relic_s1",
+              "ch_lingshan_relic_s2"
+            ]
+          },
+          "fail": {
+            "text": "夜战激烈你受了些皮外伤，但古塔安然无恙，老僧替你疗伤并赠三十两银。",
+            "hpPct": -0.1,
+            "silver": 25,
+            "merit": 8,
+            "setFlags": [
+              "ch_lingshan_relic_done"
+            ],
+            "clearFlags": [
+              "ch_lingshan_relic_s1",
+              "ch_lingshan_relic_s2"
+            ]
+          }
+        },
+        {
+          "label": "布下禅院警铃以巧破敌",
+          "success": {
+            "text": "你沿石阶系上铜铃与绊索，盗众甫一踏入便惊动全山僧众，不战而溃。",
+            "silver": 40,
+            "merit": 12,
+            "setFlags": [
+              "ch_lingshan_relic_done"
+            ],
+            "clearFlags": [
+              "ch_lingshan_relic_s1",
+              "ch_lingshan_relic_s2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch_steppe_eagle_1",
+      "isOriginal": true,
+      "region": "zone_steppe",
+      "chainId": "ch_steppe_eagle",
+      "chainStep": 1,
+      "weight": 1.4,
+      "cooldown": 20,
+      "title": "草原伤雕",
+      "body": "大草原长风猎猎，草丛里卧着一只翼羽染血的海东青，脚环系着金线皮条，显然是某位部落贵族驯养的信雕，此刻正警惕低鸣。无垠草海长风猎猎，天低云阔间马嘶声隐隐传来，你勒住脚步审视眼前局势。",
+      "conditions": {
+        "regions": [
+          "zone_steppe"
+        ],
+        "routeTypes": [
+          "wilds_track"
+        ],
+        "notFlags": [
+          "ch_steppe_eagle_s1",
+          "ch_steppe_eagle_done"
+        ]
+      },
+      "choices": [
+        {
+          "label": "替海东青拔箭包扎",
+          "req": {
+            "attr": "per",
+            "dc": 12
+          },
+          "success": {
+            "text": "你手法轻稳拔去羽箭敷上伤药，海东青通灵般蹭了蹭你的袖口，展翅盘旋三圈向北飞去。",
+            "silver": 15,
+            "merit": 6,
+            "setFlags": [
+              "ch_steppe_eagle_s1"
+            ]
+          },
+          "fail": {
+            "text": "伤雕受惊猛啄你手背，虽勉强包扎完毕却留下两道血痕。",
+            "hpPct": -0.06,
+            "ration": -1,
+            "setFlags": [
+              "ch_steppe_eagle_s1"
+            ]
+          }
+        },
+        {
+          "label": "取下金线脚环留作凭证",
+          "success": {
+            "text": "你解下脚环打算到前方毡帐集市归还失主，海东青扑腾着飞上矮丘。",
+            "silver": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch_steppe_eagle_2",
+      "isOriginal": true,
+      "region": "zone_steppe",
+      "chainId": "ch_steppe_eagle",
+      "chainStep": 2,
+      "weight": 2.2,
+      "cooldown": 20,
+      "title": "毡帐试马",
+      "body": "行至草原马市，那只海东青竟俯冲落在你肩头，引来一名锦袍部落少年。少年大喜过望，邀你入帐饮马奶酒，并诉说部落骏马近来频频失窃。",
+      "conditions": {
+        "regions": [
+          "zone_steppe"
+        ],
+        "allFlags": [
+          "ch_steppe_eagle_s1"
+        ],
+        "notFlags": [
+          "ch_steppe_eagle_s2",
+          "ch_steppe_eagle_done"
+        ]
+      },
+      "choices": [
+        {
+          "label": "随少年巡查牧场马蹄印",
+          "req": {
+            "attr": "agi",
+            "dc": 13
+          },
+          "success": {
+            "text": "你细辨草地杂乱蹄印，一眼看出盗马贼将马群赶往黑水河谷，少年赠你二十五两银作谢。",
+            "silver": 25,
+            "practice": 8,
+            "setFlags": [
+              "ch_steppe_eagle_s2"
+            ]
+          },
+          "fail": {
+            "text": "草深风急，你追踪半日只寻到几根断缰，颇费气力。",
+            "hpPct": -0.08,
+            "ration": -1,
+            "setFlags": [
+              "ch_steppe_eagle_s2"
+            ]
+          }
+        },
+        {
+          "label": "婉拒追查只收谢礼",
+          "success": {
+            "text": "你拱手辞谢少年厚邀，收下一袋风干牛肉与十五两银便继续行程。",
+            "silver": 15,
+            "merit": 5,
+            "setFlags": [
+              "ch_steppe_eagle_s2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch_steppe_eagle_3",
+      "isOriginal": true,
+      "region": "zone_steppe",
+      "chainId": "ch_steppe_eagle",
+      "chainStep": 3,
+      "weight": 2.8,
+      "cooldown": 40,
+      "title": "黑水追马",
+      "body": "黑水河谷夕阳如血，十余名马贼正给偷来的骏马烙印改记。部落少年带齐骑手埋伏在坡顶，请你先手破阵擒贼首。大草原上一向以实力与胆气说话，此刻四野空旷，你迅速掂量起眼前的分寸。",
+      "conditions": {
+        "regions": [
+          "zone_steppe"
+        ],
+        "allFlags": [
+          "ch_steppe_eagle_s2"
+        ],
+        "notFlags": [
+          "ch_steppe_eagle_done"
+        ]
+      },
+      "choices": [
+        {
+          "label": "突阵擒拿马贼首领",
+          "req": {
+            "attr": "str",
+            "dc": 14
+          },
+          "success": {
+            "text": "你借草坡疾冲而下，数招将贼首挑落马背，百余匹骏马尽数归还，部落厚赠七十两银与上等干粮。",
+            "silver": 60,
+            "merit": 18,
+            "practice": 12,
+            "setFlags": [
+              "ch_steppe_eagle_done"
+            ],
+            "clearFlags": [
+              "ch_steppe_eagle_s1",
+              "ch_steppe_eagle_s2"
+            ]
+          },
+          "fail": {
+            "text": "马贼拼死突围让你受了些撞伤，幸好骏马大多追回，获赠四十两酬银。",
+            "hpPct": -0.1,
+            "silver": 25,
+            "merit": 8,
+            "setFlags": [
+              "ch_steppe_eagle_done"
+            ],
+            "clearFlags": [
+              "ch_steppe_eagle_s1",
+              "ch_steppe_eagle_s2"
+            ]
+          }
+        },
+        {
+          "label": "惊散马群趁乱截断退路",
+          "success": {
+            "text": "你掷出响石惊动马群，马贼阵脚大乱纷纷投降，省去一场死战。",
+            "silver": 40,
+            "merit": 12,
+            "setFlags": [
+              "ch_steppe_eagle_done"
+            ],
+            "clearFlags": [
+              "ch_steppe_eagle_s1",
+              "ch_steppe_eagle_s2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch_longxi_escort_1",
+      "isOriginal": true,
+      "region": "zone_huanzhou_longxi",
+      "chainId": "ch_longxi_escort",
+      "chainStep": 1,
+      "weight": 1.4,
+      "cooldown": 20,
+      "title": "陇西断镖",
+      "body": "陇西官道峡口尘土飞扬，一辆翻倒的镖车横在路中，镖旗被劈成两半。几名受伤镖师背靠车轮喘息，称劫镖人抢走了一只贴着封条的紫檀木箱。",
+      "conditions": {
+        "regions": [
+          "zone_huanzhou_longxi"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ],
+        "notFlags": [
+          "ch_longxi_escort_s1",
+          "ch_longxi_escort_done"
+        ]
+      },
+      "choices": [
+        {
+          "label": "替镖师包扎并记下匪踪",
+          "req": {
+            "attr": "con",
+            "dc": 12
+          },
+          "success": {
+            "text": "你分出伤药稳住镖师伤势，细察车辙认出劫匪往青羊岭去了，总镖头写下荐信托你追查。",
+            "silver": 15,
+            "merit": 6,
+            "setFlags": [
+              "ch_longxi_escort_s1"
+            ]
+          },
+          "fail": {
+            "text": "峡风卷沙迷了踪迹，你忙活半晌只帮他们扶起镖车，耗时不少。",
+            "hpPct": -0.06,
+            "ration": -1,
+            "setFlags": [
+              "ch_longxi_escort_s1"
+            ]
+          }
+        },
+        {
+          "label": "顺手帮镖队护送伤员至驿站",
+          "success": {
+            "text": "你将伤员安顿在十里外的官驿，镖局执事感激涕零，奉上二十两酬银。",
+            "silver": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch_longxi_escort_2",
+      "isOriginal": true,
+      "region": "zone_huanzhou_longxi",
+      "chainId": "ch_longxi_escort",
+      "chainStep": 2,
+      "weight": 2.2,
+      "cooldown": 20,
+      "title": "青羊黑店",
+      "body": "青羊岭下孤零零立着一座土墙客栈，店小二眼神躲闪，后院柴房却隐约传出铁锁撞击声。你瞥见柜台角落露出一角紫檀木箱的红漆封条。山风掠过青石古栈道，眼前之事既可能暗藏风险，也或许是一桩难得善缘。",
+      "conditions": {
+        "regions": [
+          "zone_huanzhou_longxi"
+        ],
+        "allFlags": [
+          "ch_longxi_escort_s1"
+        ],
+        "notFlags": [
+          "ch_longxi_escort_s2",
+          "ch_longxi_escort_done"
+        ]
+      },
+      "choices": [
+        {
+          "label": "假意投宿夜探柴房",
+          "req": {
+            "attr": "agi",
+            "dc": 13
+          },
+          "success": {
+            "text": "你借夜色翻窗入柴房，确认红漆封条完好并摸清黑店东家与山匪勾结的内情。",
+            "silver": 25,
+            "practice": 8,
+            "setFlags": [
+              "ch_longxi_escort_s2"
+            ]
+          },
+          "fail": {
+            "text": "门轴吱呀作响惊动店伙计，你翻墙脱身却被暗箭擦破袖口。",
+            "hpPct": -0.08,
+            "ration": -1,
+            "setFlags": [
+              "ch_longxi_escort_s2"
+            ]
+          }
+        },
+        {
+          "label": "直接亮出镖局荐信震慑掌柜",
+          "success": {
+            "text": "掌柜脸色发白连连赔笑，只敢推托木箱是客商寄放，暗中已派人上山报信。",
+            "silver": 15,
+            "merit": 5,
+            "setFlags": [
+              "ch_longxi_escort_s2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch_longxi_escort_3",
+      "isOriginal": true,
+      "region": "zone_huanzhou_longxi",
+      "chainId": "ch_longxi_escort",
+      "chainStep": 3,
+      "weight": 2.8,
+      "cooldown": 40,
+      "title": "岭上夺箱",
+      "body": "山雾未散，劫镖山匪头目已带人下山提货。你与赶来汇合的镖局人手前后夹击，将黑店围得水泄不通。陇西群山苍劲，古道尘土飞扬，过往马帮与江湖客各自戒备，你暗自留心。",
+      "conditions": {
+        "regions": [
+          "zone_huanzhou_longxi"
+        ],
+        "allFlags": [
+          "ch_longxi_escort_s2"
+        ],
+        "notFlags": [
+          "ch_longxi_escort_done"
+        ]
+      },
+      "choices": [
+        {
+          "label": "迎击山匪头目夺回紫檀箱",
+          "req": {
+            "attr": "str",
+            "dc": 14
+          },
+          "success": {
+            "text": "你步法灵动连破贼首三记重斧，紫檀木箱原封不动交还镖局，领得六十五两厚赏。",
+            "silver": 60,
+            "merit": 18,
+            "practice": 12,
+            "setFlags": [
+              "ch_longxi_escort_done"
+            ],
+            "clearFlags": [
+              "ch_longxi_escort_s1",
+              "ch_longxi_escort_s2"
+            ]
+          },
+          "fail": {
+            "text": "贼首力大斧沉，你硬接数招虎口震裂，但最终仍保住了镖箱。",
+            "hpPct": -0.1,
+            "silver": 25,
+            "merit": 8,
+            "setFlags": [
+              "ch_longxi_escort_done"
+            ],
+            "clearFlags": [
+              "ch_longxi_escort_s1",
+              "ch_longxi_escort_s2"
+            ]
+          }
+        },
+        {
+          "label": "火攻后院迫使匪徒弃箱投降",
+          "success": {
+            "text": "柴房外浓烟滚滚，山匪睁不开眼只得举手投降，镖局奉上四十五两谢银。",
+            "silver": 40,
+            "merit": 12,
+            "setFlags": [
+              "ch_longxi_escort_done"
+            ],
+            "clearFlags": [
+              "ch_longxi_escort_s1",
+              "ch_longxi_escort_s2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch_luojiao_beacon_1",
+      "isOriginal": true,
+      "region": "zone_jiangdong",
+      "chainId": "ch_luojiao_beacon",
+      "chainStep": 1,
+      "weight": 1.4,
+      "cooldown": 20,
+      "title": "山村白莲",
+      "body": "江东山村暮鼓声哑，村口石碑被人用白灰画上诡异圆纹。一名老农瑟缩墙角，低声说近来有自称真空家乡的布道客在村中夜聚，已拐走两户青壮。",
+      "conditions": {
+        "regions": [
+          "zone_jiangdong"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ],
+        "notFlags": [
+          "ch_luojiao_beacon_s1",
+          "ch_luojiao_beacon_done"
+        ]
+      },
+      "choices": [
+        {
+          "label": "暗中查访布道客落脚处",
+          "req": {
+            "attr": "per",
+            "dc": 12
+          },
+          "success": {
+            "text": "你循着香灰味摸到山腰废祠，记下罗教暗桩每日丑时换班的规律。",
+            "silver": 15,
+            "merit": 6,
+            "setFlags": [
+              "ch_luojiao_beacon_s1"
+            ]
+          },
+          "fail": {
+            "text": "布道客耳目众多，你刚打听两句便遭冷眼驱赶，只得暂退。",
+            "hpPct": -0.06,
+            "ration": -1,
+            "setFlags": [
+              "ch_luojiao_beacon_s1"
+            ]
+          }
+        },
+        {
+          "label": "劝诫村民早日向官府报案",
+          "success": {
+            "text": "老农连连点头，塞给你一把干粮并嘱咐前方山路小心。",
+            "silver": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch_luojiao_beacon_2",
+      "isOriginal": true,
+      "region": "zone_jiangdong",
+      "chainId": "ch_luojiao_beacon",
+      "chainStep": 2,
+      "weight": 2.2,
+      "cooldown": 20,
+      "title": "废祠暗语",
+      "body": "夜色深沉，山腰废祠内烛火幽绿，几名罗教香主正用暗语核对往东海输送青壮的船期。你潜伏梁上，听得清清楚楚。细雨微风掠过青石与江面，江东地界人情世故最重分寸，你从容思量对策。",
+      "conditions": {
+        "regions": [
+          "zone_jiangdong"
+        ],
+        "allFlags": [
+          "ch_luojiao_beacon_s1"
+        ],
+        "notFlags": [
+          "ch_luojiao_beacon_s2",
+          "ch_luojiao_beacon_done"
+        ]
+      },
+      "choices": [
+        {
+          "label": "记下船期并偷取名册",
+          "req": {
+            "attr": "agi",
+            "dc": 13
+          },
+          "success": {
+            "text": "你趁香主离席轻盈落梁取走名册，又悄无声息遁入山林，毫无破绽。",
+            "silver": 25,
+            "practice": 8,
+            "setFlags": [
+              "ch_luojiao_beacon_s2"
+            ]
+          },
+          "fail": {
+            "text": "梁木积灰落下引来警觉，你掷石引开视线方才脱身，耗费不少气力。",
+            "hpPct": -0.08,
+            "ration": -1,
+            "setFlags": [
+              "ch_luojiao_beacon_s2"
+            ]
+          }
+        },
+        {
+          "label": "直接破窗打断邪教夜聚",
+          "success": {
+            "text": "你一掌震碎窗棂喝散众人，几名被哄骗的村民趁乱逃回家中。",
+            "silver": 15,
+            "merit": 5,
+            "setFlags": [
+              "ch_luojiao_beacon_s2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch_luojiao_beacon_3",
+      "isOriginal": true,
+      "region": "zone_jiangdong",
+      "chainId": "ch_luojiao_beacon",
+      "chainStep": 3,
+      "weight": 2.8,
+      "cooldown": 40,
+      "title": "渡口清邪",
+      "body": "按名册上的船期赶到江边荒渡，罗教香主正欲将十余名蒙眼青壮押上乌篷船。见你提兵挡在栈桥口，香主冷哼一声抽出双钩。烟波浩渺间过往客商络绎不绝，你驻足片刻，细细衡量眼前得失。",
+      "conditions": {
+        "regions": [
+          "zone_jiangdong"
+        ],
+        "allFlags": [
+          "ch_luojiao_beacon_s2"
+        ],
+        "notFlags": [
+          "ch_luojiao_beacon_done"
+        ]
+      },
+      "choices": [
+        {
+          "label": "击败罗教香主解救青壮",
+          "req": {
+            "attr": "wil",
+            "dc": 14
+          },
+          "success": {
+            "text": "你凝神抵住香主惑心邪音，数合将其震伤擒下，获救村民凑出五十两谢银，更得正道善功。",
+            "silver": 60,
+            "merit": 18,
+            "practice": 12,
+            "setFlags": [
+              "ch_luojiao_beacon_done"
+            ],
+            "clearFlags": [
+              "ch_luojiao_beacon_s1",
+              "ch_luojiao_beacon_s2"
+            ]
+          },
+          "fail": {
+            "text": "邪音扰心让你慢了半拍，受了些轻伤才击退香主，救回大半村民。",
+            "hpPct": -0.1,
+            "silver": 25,
+            "merit": 8,
+            "setFlags": [
+              "ch_luojiao_beacon_done"
+            ],
+            "clearFlags": [
+              "ch_luojiao_beacon_s1",
+              "ch_luojiao_beacon_s2"
+            ]
+          }
+        },
+        {
+          "label": "引来六扇门捕快合力围捕",
+          "success": {
+            "text": "你提前递信招来官府捕快，众人前后合围一举端掉暗桩，领得四十两赏银。",
+            "silver": 40,
+            "merit": 12,
+            "setFlags": [
+              "ch_luojiao_beacon_done"
+            ],
+            "clearFlags": [
+              "ch_luojiao_beacon_s1",
+              "ch_luojiao_beacon_s2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch_constable_hunt_1",
+      "isOriginal": true,
+      "region": "zone_zhongzhou",
+      "chainId": "ch_constable_hunt",
+      "chainStep": 1,
+      "weight": 1.4,
+      "cooldown": 20,
+      "title": "悬赏残纸",
+      "body": "中洲驿站告示栏上贴着一张新墨未干的六扇门通缉令，画中是一名专劫孤身药商的采花悍匪，赏银可观，落款标明其近期常在洛阳南郊出没。",
+      "conditions": {
+        "regions": [
+          "zone_zhongzhou"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ],
+        "notFlags": [
+          "ch_constable_hunt_s1",
+          "ch_constable_hunt_done"
+        ]
+      },
+      "choices": [
+        {
+          "label": "细查告示旁的目击线索",
+          "req": {
+            "attr": "int",
+            "dc": 12
+          },
+          "success": {
+            "text": "你向驿卒打听得知悍匪左耳缺口、喜饮竹叶青，且昨日刚在南郊酒肆赊过账。",
+            "silver": 15,
+            "merit": 6,
+            "setFlags": [
+              "ch_constable_hunt_s1"
+            ]
+          },
+          "fail": {
+            "text": "驿卒支支吾吾说不出所以然，你白费半个时辰只记下画像模样。",
+            "hpPct": -0.06,
+            "ration": -1,
+            "setFlags": [
+              "ch_constable_hunt_s1"
+            ]
+          }
+        },
+        {
+          "label": "记下画像留心沿途可疑人",
+          "success": {
+            "text": "你将画像折好收入怀中，暗自提防南郊官道上的生面孔。",
+            "silver": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch_constable_hunt_2",
+      "isOriginal": true,
+      "region": "zone_zhongzhou",
+      "chainId": "ch_constable_hunt",
+      "chainStep": 2,
+      "weight": 2.2,
+      "cooldown": 20,
+      "title": "南郊酒肆",
+      "body": "南郊官道旁酒旗招展，你刚坐下不久，便见一名左耳缺口的灰衣汉子独自坐在窗边，桌上摆着一壶竹叶青，腰间鼓囊囊似藏暗器。天色流转间路旁行人各怀心思，你略一驻足，心里已盘算起应对之策。",
+      "conditions": {
+        "regions": [
+          "zone_zhongzhou"
+        ],
+        "allFlags": [
+          "ch_constable_hunt_s1"
+        ],
+        "notFlags": [
+          "ch_constable_hunt_s2",
+          "ch_constable_hunt_done"
+        ]
+      },
+      "choices": [
+        {
+          "label": "不动声色暗中跟踪至落脚点",
+          "req": {
+            "attr": "per",
+            "dc": 13
+          },
+          "success": {
+            "text": "你尾随三里摸清其藏身破窑，且确认窑内还绑着一名被劫药商。",
+            "silver": 25,
+            "practice": 8,
+            "setFlags": [
+              "ch_constable_hunt_s2"
+            ]
+          },
+          "fail": {
+            "text": "灰衣汉子警觉回头，你急忙闪入竹林，虽未暴露却跟丢了半段路。",
+            "hpPct": -0.08,
+            "ration": -1,
+            "setFlags": [
+              "ch_constable_hunt_s2"
+            ]
+          }
+        },
+        {
+          "label": "当场点破身份逼其现形",
+          "success": {
+            "text": "你拍案喝问，悍匪脸色一变掀翻酒桌破窗而逃，你紧追不舍。",
+            "silver": 15,
+            "merit": 5,
+            "setFlags": [
+              "ch_constable_hunt_s2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch_constable_hunt_3",
+      "isOriginal": true,
+      "region": "zone_zhongzhou",
+      "chainId": "ch_constable_hunt",
+      "chainStep": 3,
+      "weight": 2.8,
+      "cooldown": 40,
+      "title": "破窑擒凶",
+      "body": "暮雨初歇，破窑外泥泞难行。左耳缺口的悍匪自知退路已断，阴笑拔出淬毒短刃，扬言要与你同归于尽。远处官道烟尘隐隐，过往旅人皆放缓脚步暗中打量，一时进退全看你的决断。",
+      "conditions": {
+        "regions": [
+          "zone_zhongzhou"
+        ],
+        "allFlags": [
+          "ch_constable_hunt_s2"
+        ],
+        "notFlags": [
+          "ch_constable_hunt_done"
+        ]
+      },
+      "choices": [
+        {
+          "label": "正面擒拿悍匪领取悬赏",
+          "req": {
+            "attr": "str",
+            "dc": 14
+          },
+          "success": {
+            "text": "你避开毒刃锋芒一举震断其手腕，押解至六扇门换得六十五两赏银与不少善功。",
+            "silver": 60,
+            "merit": 18,
+            "practice": 12,
+            "setFlags": [
+              "ch_constable_hunt_done"
+            ],
+            "clearFlags": [
+              "ch_constable_hunt_s1",
+              "ch_constable_hunt_s2"
+            ]
+          },
+          "fail": {
+            "text": "毒刃擦破衣袖让你急运真气解毒，虽成功擒凶却也耗损些许气血。",
+            "hpPct": -0.1,
+            "silver": 25,
+            "merit": 8,
+            "setFlags": [
+              "ch_constable_hunt_done"
+            ],
+            "clearFlags": [
+              "ch_constable_hunt_s1",
+              "ch_constable_hunt_s2"
+            ]
+          }
+        },
+        {
+          "label": "布网诱敌活捉归案",
+          "success": {
+            "text": "你借窑口窄道设下绊绳，悍匪冲出时立足不稳被你顺势制住，轻松领赏五十两。",
+            "silver": 40,
+            "merit": 12,
+            "setFlags": [
+              "ch_constable_hunt_done"
+            ],
+            "clearFlags": [
+              "ch_constable_hunt_s1",
+              "ch_constable_hunt_s2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch_antique_jade_1",
+      "isOriginal": true,
+      "region": "zone_huanzhou_longxi",
+      "chainId": "ch_antique_jade",
+      "chainStep": 1,
+      "weight": 1.4,
+      "cooldown": 20,
+      "title": "古道残玉",
+      "body": "涣洲山道塌方露出半截古墓砖石，一名挑担货郎正对着一块沾泥的青玉佩发愁，不知是真是假，见你路过便想低价出手换些盘缠。山风掠过青石古栈道，眼前之事既可能暗藏风险，也或许是一桩难得善缘。",
+      "conditions": {
+        "regions": [
+          "zone_huanzhou_longxi"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ],
+        "notFlags": [
+          "ch_antique_jade_s1",
+          "ch_antique_jade_done"
+        ]
+      },
+      "choices": [
+        {
+          "label": "细鉴玉质花纹辨别真伪",
+          "req": {
+            "attr": "int",
+            "dc": 12
+          },
+          "success": {
+            "text": "你一眼认出这是前朝名匠所琢云纹古玉，公道付了二十两银买下，货郎欢天喜地离去。",
+            "silver": 15,
+            "merit": 6,
+            "setFlags": [
+              "ch_antique_jade_s1"
+            ]
+          },
+          "fail": {
+            "text": "你端详半天拿不准真假，只花十两买下当个念想。",
+            "hpPct": -0.06,
+            "ration": -1,
+            "setFlags": [
+              "ch_antique_jade_s1"
+            ]
+          }
+        },
+        {
+          "label": "劝货郎妥善收好莫露白",
+          "success": {
+            "text": "货郎连连称谢，送你两块干饼便匆匆下山。",
+            "silver": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch_antique_jade_2",
+      "isOriginal": true,
+      "region": "zone_huanzhou_longxi",
+      "chainId": "ch_antique_jade",
+      "chainStep": 2,
+      "weight": 2.2,
+      "cooldown": 20,
+      "title": "古玩暗客",
+      "body": "行至城镇茶馆，一名手持折扇的锦衣客无意瞥见你腰间云纹古玉，眼神骤亮，竟出价五十两欲强买，言语间隐带威胁。陇西群山苍劲，古道尘土飞扬，过往马帮与江湖客各自戒备，你暗自留心。",
+      "conditions": {
+        "regions": [
+          "zone_huanzhou_longxi"
+        ],
+        "allFlags": [
+          "ch_antique_jade_s1"
+        ],
+        "notFlags": [
+          "ch_antique_jade_s2",
+          "ch_antique_jade_done"
+        ]
+      },
+      "choices": [
+        {
+          "label": "沉着周旋打探古玉来历",
+          "req": {
+            "attr": "wil",
+            "dc": 13
+          },
+          "success": {
+            "text": "你寸步不让反套出话来，原来此玉是某座失落藏兵阁的钥匙之一，锦衣客只得恨恨离去。",
+            "silver": 25,
+            "practice": 8,
+            "setFlags": [
+              "ch_antique_jade_s2"
+            ]
+          },
+          "fail": {
+            "text": "锦衣客见软的不行，暗中派随从在镇口堵你，费了一番口舌才脱身。",
+            "hpPct": -0.08,
+            "ration": -1,
+            "setFlags": [
+              "ch_antique_jade_s2"
+            ]
+          }
+        },
+        {
+          "label": "顺势高价脱手换取现银",
+          "success": {
+            "text": "你见好就收以四十五两卖出古玉，落袋为安，省去后续麻烦。",
+            "silver": 15,
+            "merit": 5,
+            "setFlags": [
+              "ch_antique_jade_s2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch_antique_jade_3",
+      "isOriginal": true,
+      "region": "zone_huanzhou_longxi",
+      "chainId": "ch_antique_jade",
+      "chainStep": 3,
+      "weight": 2.8,
+      "cooldown": 40,
+      "title": "山谷秘室",
+      "body": "循着云纹古玉暗藏的方位寻到山谷石壁，锦衣客果然已带打手候在洞口，冷笑要你交出玉佩替他开门。涣洲地势险峻而风物厚重，此刻风声穿林而过，你手按兵刃静观其变。",
+      "conditions": {
+        "regions": [
+          "zone_huanzhou_longxi"
+        ],
+        "allFlags": [
+          "ch_antique_jade_s2"
+        ],
+        "notFlags": [
+          "ch_antique_jade_done"
+        ]
+      },
+      "choices": [
+        {
+          "label": "击退锦衣客独探秘室",
+          "req": {
+            "attr": "str",
+            "dc": 14
+          },
+          "success": {
+            "text": "你三两招放倒随从逼退锦衣客，开启秘室石门得古剑残谱与七十两陈银。",
+            "silver": 60,
+            "merit": 18,
+            "practice": 12,
+            "setFlags": [
+              "ch_antique_jade_done"
+            ],
+            "clearFlags": [
+              "ch_antique_jade_s1",
+              "ch_antique_jade_s2"
+            ]
+          },
+          "fail": {
+            "text": "激战中玉佩磕出一道裂纹，虽击退强敌却只来得及取走四十两银。",
+            "hpPct": -0.1,
+            "silver": 25,
+            "merit": 8,
+            "setFlags": [
+              "ch_antique_jade_done"
+            ],
+            "clearFlags": [
+              "ch_antique_jade_s1",
+              "ch_antique_jade_s2"
+            ]
+          }
+        },
+        {
+          "label": "联手开室平分所得",
+          "success": {
+            "text": "你提议各退一步共探秘室，避开机关后平分宝物，稳稳收入五十两银。",
+            "silver": 40,
+            "merit": 12,
+            "setFlags": [
+              "ch_antique_jade_done"
+            ],
+            "clearFlags": [
+              "ch_antique_jade_s1",
+              "ch_antique_jade_s2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch_samsara_rift_1",
+      "isOriginal": true,
+      "region": "any",
+      "chainId": "ch_samsara_rift",
+      "chainStep": 1,
+      "weight": 1.4,
+      "cooldown": 20,
+      "title": "荒野玉雾",
+      "body": "无风无雨的荒野小径上忽升起一缕淡青玉雾，雾中隐约传来古钟余韵，脚下碎石竟违背常理微微浮起，似有残界裂隙短暂渗透真实界。风尘仆仆的赶路途中陡生插曲，你按住腰间行囊与兵刃，迅速权衡得失。",
+      "conditions": {
+        "routeTypes": [
+          "wilds_track"
+        ],
+        "notFlags": [
+          "ch_samsara_rift_s1",
+          "ch_samsara_rift_done"
+        ]
+      },
+      "choices": [
+        {
+          "label": "凝神感知玉雾中的残界气息",
+          "req": {
+            "attr": "qi",
+            "dc": 12
+          },
+          "success": {
+            "text": "你稳守灵台细察波动，竟从雾气中拾得一枚温润残界晶石，内蕴微薄善功之气。",
+            "silver": 15,
+            "merit": 6,
+            "setFlags": [
+              "ch_samsara_rift_s1"
+            ]
+          },
+          "fail": {
+            "text": "雾气寒意刺骨，你灵台微震急忙退后，只觉气血翻涌。",
+            "hpPct": -0.06,
+            "ration": -1,
+            "setFlags": [
+              "ch_samsara_rift_s1"
+            ]
+          }
+        },
+        {
+          "label": "立刻绕开异象免遭卷入",
+          "success": {
+            "text": "你屏息快步绕过玉雾范围，回头时异象已悄然消散，安然无恙。",
+            "silver": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch_samsara_rift_2",
+      "isOriginal": true,
+      "region": "any",
+      "chainId": "ch_samsara_rift",
+      "chainStep": 2,
+      "weight": 2.2,
+      "cooldown": 20,
+      "title": "裂隙低语",
+      "body": "几日后行至荒岭，怀中残界晶石骤然发烫，前方古树下浮现一道半尺宽的淡青缝隙，缝隙边缘掉出一卷非金非帛的残破古笺。江湖路远风波难测，此刻四下动静微妙，你放缓脚步细细思量应对之法。",
+      "conditions": {
+        "allFlags": [
+          "ch_samsara_rift_s1"
+        ],
+        "notFlags": [
+          "ch_samsara_rift_s2",
+          "ch_samsara_rift_done"
+        ]
+      },
+      "choices": [
+        {
+          "label": "探手取笺并稳住裂隙波动",
+          "req": {
+            "attr": "wil",
+            "dc": 13
+          },
+          "success": {
+            "text": "你以坚定心神抵住低语诱惑，稳稳取下古笺，上面记载着一门奇特的借势吐纳法门。",
+            "silver": 25,
+            "practice": 8,
+            "setFlags": [
+              "ch_samsara_rift_s2"
+            ]
+          },
+          "fail": {
+            "text": "缝隙骤然收缩划伤你掌心，虽抢回古笺却损了些气血。",
+            "hpPct": -0.08,
+            "ration": -1,
+            "setFlags": [
+              "ch_samsara_rift_s2"
+            ]
+          }
+        },
+        {
+          "label": "将晶石投入缝隙使其闭合",
+          "success": {
+            "text": "玉光一闪缝隙缓缓合拢，冥冥中似有一股清气回馈，令你神清气爽。",
+            "silver": 15,
+            "merit": 5,
+            "setFlags": [
+              "ch_samsara_rift_s2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch_samsara_rift_3",
+      "isOriginal": true,
+      "region": "any",
+      "chainId": "ch_samsara_rift",
+      "chainStep": 3,
+      "weight": 2.8,
+      "cooldown": 40,
+      "title": "残界虚影",
+      "body": "暮色四合，古笺上的符纹在荒野石台自行亮起，一道身披古甲的残界剑影缓步走出，举剑向你行礼，似要寻一名当代武者印证剑道。行旅匆匆间忽逢此变，是顺势出手还是抽身避嫌，全凭你当下决断。",
+      "conditions": {
+        "allFlags": [
+          "ch_samsara_rift_s2"
+        ],
+        "notFlags": [
+          "ch_samsara_rift_done"
+        ]
+      },
+      "choices": [
+        {
+          "label": "接下残界剑影三招印证武道",
+          "req": {
+            "attr": "body",
+            "dc": 14
+          },
+          "success": {
+            "text": "你全力以赴硬接三剑，剑影欣慰颔首化作漫天青光散去，留下一笔厚重善功与武道感悟。",
+            "silver": 60,
+            "merit": 18,
+            "practice": 12,
+            "setFlags": [
+              "ch_samsara_rift_done"
+            ],
+            "clearFlags": [
+              "ch_samsara_rift_s1",
+              "ch_samsara_rift_s2"
+            ]
+          },
+          "fail": {
+            "text": "第三剑势若奔雷震得你气血翻腾，但仍咬牙撑住，收获颇丰。",
+            "hpPct": -0.1,
+            "silver": 25,
+            "merit": 8,
+            "setFlags": [
+              "ch_samsara_rift_done"
+            ],
+            "clearFlags": [
+              "ch_samsara_rift_s1",
+              "ch_samsara_rift_s2"
+            ]
+          }
+        },
+        {
+          "label": "以礼相待演练所学回敬",
+          "success": {
+            "text": "你收起杀气演练自身得意招式，剑影微微点头消散，赠你一缕温润灵气。",
+            "silver": 40,
+            "merit": 12,
+            "setFlags": [
+              "ch_samsara_rift_done"
+            ],
+            "clearFlags": [
+              "ch_samsara_rift_s1",
+              "ch_samsara_rift_s2"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

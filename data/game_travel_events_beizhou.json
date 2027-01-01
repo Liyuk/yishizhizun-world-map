@@ -1,0 +1,1808 @@
+{
+  "pack": "beizhou_steppe",
+  "events": [
+    {
+      "id": "bz_01",
+      "isOriginal": true,
+      "region": "zone_beizhou",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "北周雪驿烤羊",
+      "body": "大雪压弯驿馆门楣，几名北周军士正围着炭盆炙烤羊肉，见你满身风霜踏入，豪爽招手邀你同分半块炙肉驱寒。北疆向来尚武重义，这一遭是顺手结个善缘还是明哲保身，全在一念之间。",
+      "conditions": {
+        "regions": [
+          "zone_beizhou"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ],
+        "weathers": [
+          "snow",
+          "blizzard"
+        ]
+      },
+      "choices": [
+        {
+          "label": "接过炙肉并切磋北周军中拳脚",
+          "req": {
+            "attr": "body",
+            "dc": 12
+          },
+          "success": {
+            "text": "酒肉暖身拳脚生风，军士们大赞你痛快，临别塞给你两份军用肉干与十五两盘缠。",
+            "silver": 18,
+            "practice": 4,
+            "ration": 1
+          },
+          "fail": {
+            "text": "北周军拳刚猛硬朗，你接得虎口微麻，倒也喝得浑身暖和。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "谢过好意只烤火烘干鞋袜",
+          "success": {
+            "text": "你在火盆边歇了半刻，寒气退散，精神大振。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "bz_02",
+      "isOriginal": true,
+      "region": "zone_beizhou",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "长乐军车让道",
+      "body": "北周官道旌旗招展，一支押运军械的长乐高氏辎重队迎面驶来，前哨骑兵挥旗喝令过往行人靠边避让。北周朔风刮过衣襟，雪原苍茫无际，此处前不着村后不着店，须得早作打算。",
+      "conditions": {
+        "regions": [
+          "zone_beizhou"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ]
+      },
+      "choices": [
+        {
+          "label": "利索牵马让道并协助清理路障",
+          "req": {
+            "attr": "str",
+            "dc": 11
+          },
+          "success": {
+            "text": "你顺手搬开路边倾倒的枯树，领队校尉赞你识大体，赏你十八两碎银与北周驿道简图。",
+            "silver": 18,
+            "practice": 4,
+            "ration": 0
+          },
+          "fail": {
+            "text": "枯树沉重沾雪湿滑，你忙活一阵才挪开，耗了些体力。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "静立雪坡旁待车队通过",
+          "success": {
+            "text": "车队井然驶过，未曾刁难平民，你继续安心赶路。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "bz_03",
+      "isOriginal": true,
+      "region": "zone_beizhou",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "黑松岭雪狼围困",
+      "body": "北周山道积雪没膝，五六头饥饿的灰毛雪狼绿眼森然，正缓缓合围一名困在枯树上的采参山民。关外寒风卷着细雪打在脸上，眼前局面容不得半点犹豫，你沉住气细细端详。",
+      "conditions": {
+        "regions": [
+          "zone_beizhou"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ],
+        "weathers": [
+          "snow",
+          "blizzard"
+        ]
+      },
+      "choices": [
+        {
+          "label": "挥兵驱散狼群救下山民",
+          "req": {
+            "attr": "str",
+            "dc": 13
+          },
+          "success": {
+            "text": "你身形疾掠连斩两头恶狼，余狼哀嚎遁入雪林，山民感激涕零奉上一支野山参与二十两谢银。",
+            "silver": 18,
+            "practice": 4,
+            "ration": 0
+          },
+          "fail": {
+            "text": "雪深难行你被恶狼扑咬衣袖，虽赶跑狼群却划伤小臂。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "点燃火把掷向狼群将其惊走",
+          "success": {
+            "text": "火光劈啪作响吓退狼群，山民平安下树赠你一份干粮。",
+            "silver": 5,
+            "ration": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "bz_04",
+      "isOriginal": true,
+      "region": "zone_beizhou",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "北境皮草行商",
+      "body": "北周关隘市集上，一名裹着狐裘的皮草商盯着你的商队货箱，愿以北境紧俏的貂皮抵换你手里富余的粮茶。北疆向来尚武重义，这一遭是顺手结个善缘还是明哲保身，全在一念之间。",
+      "conditions": {
+        "regions": [
+          "zone_beizhou"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ],
+        "hasCargo": true
+      },
+      "choices": [
+        {
+          "label": "细验皮草成色谈妥置换",
+          "req": {
+            "attr": "int",
+            "dc": 12
+          },
+          "success": {
+            "text": "你一眼辨出上等紫貂，换手倒腾便净赚二十五两银子。",
+            "silver": 18,
+            "practice": 4,
+            "ration": 0
+          },
+          "fail": {
+            "text": "对方以次充好混进几张旧皮，你察觉稍晚只小赚几两。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "婉拒置换留着商货进大城",
+          "success": {
+            "text": "皮草商拱手告别，临走告诉你前方军镇物价正涨。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "bz_05",
+      "isOriginal": true,
+      "region": "zone_beizhou",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "古长城烽火台",
+      "body": "攀上北周山脊，一座风化残破的古烽火台矗立风口，台内青砖刻着前朝守边将士的练刀心得与残破阵图。北周朔风刮过衣襟，雪原苍茫无际，此处前不着村后不着店，须得早作打算。",
+      "conditions": {
+        "regions": [
+          "zone_beizhou"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "细观青砖刀痕领悟战阵劲力",
+          "req": {
+            "attr": "mind",
+            "dc": 13
+          },
+          "success": {
+            "text": "你迎着朔风演练数遍，竟悟出一股一往无前的沙场锋锐，武学修为精进。",
+            "silver": 18,
+            "practice": 4,
+            "ration": 0
+          },
+          "fail": {
+            "text": "风雪太大青砖覆冰，你看了半晌也没看出门道。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "避入台内挡风吃些干粮",
+          "success": {
+            "text": "烽火台厚墙挡住刺骨北风，你饱餐一顿恢复气血。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "bz_06",
+      "isOriginal": true,
+      "region": "zone_beizhou",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "北周缉盗通文",
+      "body": "北周军镇告示旁，当地捕头正为一名流窜关内的江洋大盗头疼，见你腰佩捕快腰牌，忙邀你协助比对脚印与作案手法。关外寒风卷着细雪打在脸上，眼前局面容不得半点犹豫，你沉住气细细端详。",
+      "conditions": {
+        "regions": [
+          "zone_beizhou"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ],
+        "professions": [
+          "constable"
+        ]
+      },
+      "choices": [
+        {
+          "label": "细查案卷点出大盗藏身规律",
+          "req": {
+            "attr": "per",
+            "dc": 13
+          },
+          "success": {
+            "text": "你指出大盗专挑雪夜马厩下手，帮衙门当夜人赃并获，分得三十两协办赏银。",
+            "silver": 18,
+            "practice": 4,
+            "ration": 0
+          },
+          "fail": {
+            "text": "案卷残缺难寻头绪，你只帮着巡查了一趟街市。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "交流几句办案心得便告辞",
+          "success": {
+            "text": "北周捕头对你颇为敬重，赠你一壶烈酒御寒。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "bz_07",
+      "isOriginal": true,
+      "region": "zone_beizhou",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "冰河采冰匠人",
+      "body": "冻得严严实实的北周河面上，几名采冰匠人正拉动冰锯切割冰砖，忽听咔嚓一声冰面裂纹蔓延，一名少年匠人滑向冰窟。北疆向来尚武重义，这一遭是顺手结个善缘还是明哲保身，全在一念之间。",
+      "conditions": {
+        "regions": [
+          "zone_beizhou"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "疾抛长绳将少年拉离冰窟",
+          "req": {
+            "attr": "agi",
+            "dc": 12
+          },
+          "success": {
+            "text": "你反应神速掷出麻绳稳稳拉回少年，匠人头目千恩万谢奉上二十两酬银。",
+            "silver": 18,
+            "practice": 4,
+            "ration": 0
+          },
+          "fail": {
+            "text": "冰面太滑你跟着打了个趔趄，好在最终仍救起少年。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "高声指挥众人趴伏分散重量",
+          "success": {
+            "text": "众人依言匍匐后退，冰裂止住，少年安然脱险。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "bz_08",
+      "isOriginal": true,
+      "region": "zone_beizhou",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "边镇铁匠淬火",
+      "body": "北周官道铁匠铺炉火通红，赤膊铁匠正锻打一柄玄铁环首刀，见你驻足观摩，笑问你能否帮忙抡几下重锤压实刀胚。北周朔风刮过衣襟，雪原苍茫无际，此处前不着村后不着店，须得早作打算。",
+      "conditions": {
+        "regions": [
+          "zone_beizhou"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ]
+      },
+      "choices": [
+        {
+          "label": "接过重锤运劲锤炼刀胚",
+          "req": {
+            "attr": "str",
+            "dc": 12
+          },
+          "success": {
+            "text": "你沉肩坠肘连落十八锤，锤锤恰到好处，铁匠大喜免费替你修磨兵刃并赠十五两谢银。",
+            "silver": 18,
+            "practice": 4,
+            "ration": 0
+          },
+          "fail": {
+            "text": "你力道稍偏险些震歪刀胚，铁匠笑着接回重锤请你喝碗热汤。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "花八两银请其修整随身兵刃",
+          "success": {
+            "text": "兵刃寒光更甚，你趁机打听了北周近来的边防消息。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "bz_09",
+      "isOriginal": true,
+      "region": "zone_beizhou",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "军镇盘查路引",
+      "body": "北周官道关卡戒备森严，守关军士核对画像时盯着你的眉眼端详良久，手按刀柄低声喝问来历。关外寒风卷着细雪打在脸上，眼前局面容不得半点犹豫，你沉住气细细端详。",
+      "conditions": {
+        "regions": [
+          "zone_beizhou"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ],
+        "minKarma": 30
+      },
+      "choices": [
+        {
+          "label": "镇定自若应答并借商旅掩护",
+          "req": {
+            "attr": "wil",
+            "dc": 13
+          },
+          "success": {
+            "text": "你神色如常对答毫无破绽，守军搜查无果只得放行。",
+            "silver": 18,
+            "practice": 4,
+            "ration": 0
+          },
+          "fail": {
+            "text": "军士起疑扣留盘问半个时辰，你无奈花二十两打点才脱身。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "提前转入山脚牧民小径绕关",
+          "success": {
+            "text": "你顶着寒风多走十里雪路，总算避开正面盘查。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "bz_10",
+      "isOriginal": true,
+      "region": "zone_beizhou",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "雪谷温泉解乏",
+      "body": "行至北周冷清山谷，白雾袅袅处竟有一口天然热泉，泉边岩石干净无人，寒风吹过水汽扑面暖意融融。北疆向来尚武重义，这一遭是顺手结个善缘还是明哲保身，全在一念之间。",
+      "conditions": {
+        "regions": [
+          "zone_beizhou"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "入泉浸泡运功活血化瘀",
+          "req": {
+            "attr": "qi",
+            "dc": 11
+          },
+          "success": {
+            "text": "热水涤去连日寒霜，你顺势运转内息，气血与真气双双大复。",
+            "silver": 18,
+            "practice": 4,
+            "ration": 0
+          },
+          "fail": {
+            "text": "泉水偏烫你不敢久泡，只在泉边洗了把脸便起身。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "装满一壶热泉水继续赶路",
+          "success": {
+            "text": "揣着温热泉水顶风前行，寒意减轻大半。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "bz_11",
+      "isOriginal": true,
+      "region": "zone_beizhou",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "北周说书唱大鼓",
+      "body": "官道暖酒铺内，一名盲眼艺人正敲着牛皮大鼓说唱北周先祖开疆拓土的铁血旧事，听众拍桌喝彩声震屋瓦。北周朔风刮过衣襟，雪原苍茫无际，此处前不着村后不着店，须得早作打算。",
+      "conditions": {
+        "regions": [
+          "zone_beizhou"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ]
+      },
+      "choices": [
+        {
+          "label": "打赏十两银点一段边关秘闻",
+          "req": {
+            "attr": "int",
+            "dc": 11
+          },
+          "success": {
+            "text": "艺人感激之下多唱了一段鲜为人知的旧年古道秘辛，让你获益匪浅。",
+            "silver": 18,
+            "practice": 4,
+            "ration": 0
+          },
+          "fail": {
+            "text": "唱段虽豪迈却多是民间演绎，权当听个热闹。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "静坐饮碗热羊汤暖胃",
+          "success": {
+            "text": "一碗撒满葱花的滚烫羊汤下肚，浑身寒气尽散。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "bz_12",
+      "isOriginal": true,
+      "region": "zone_beizhou",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "迷雪古林寻路",
+      "body": "暴雪伴着白雾吞没了北周松林，前后脚印转眼被风雪填平，同行的一支小商队彻底迷失方向，在原地打转。关外寒风卷着细雪打在脸上，眼前局面容不得半点犹豫，你沉住气细细端详。",
+      "conditions": {
+        "regions": [
+          "zone_beizhou"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ],
+        "weathers": [
+          "fog",
+          "blizzard"
+        ]
+      },
+      "choices": [
+        {
+          "label": "观松枝积雪与风向辨明南向",
+          "req": {
+            "attr": "per",
+            "dc": 13
+          },
+          "success": {
+            "text": "你借树冠向阳面与风雪走势准确指路，带商队走出迷林，获赠二十五两领路银。",
+            "silver": 18,
+            "practice": 4,
+            "ration": 0
+          },
+          "fail": {
+            "text": "白雾太重你也绕了半里弯路，耗去一份干粮才找到官道。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "原地燃火堆等风雪稍歇再走",
+          "success": {
+            "text": "虽耽搁些时辰，但全员安稳无恙。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "bz_13",
+      "isOriginal": true,
+      "region": "zone_beizhou",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "豪商遗落马掌",
+      "body": "官道青石上躺着一只镶铜精铁马掌，不远处一辆华贵马车正因马匹跛脚停在路旁，随从急得满头大汗。北疆向来尚武重义，这一遭是顺手结个善缘还是明哲保身，全在一念之间。",
+      "conditions": {
+        "regions": [
+          "zone_beizhou"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ]
+      },
+      "choices": [
+        {
+          "label": "拾起马掌并帮其钉稳蹄铁",
+          "req": {
+            "attr": "body",
+            "dc": 12
+          },
+          "success": {
+            "text": "你手法利索替骏马钉好马掌，车内富商揭帘致谢，赏你二十两银。",
+            "silver": 18,
+            "practice": 4,
+            "ration": 0
+          },
+          "fail": {
+            "text": "马匹性烈尥蹶子险些踢到你，折腾半晌才安抚下来。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "将马掌递给随从便径直前行",
+          "success": {
+            "text": "随从千恩万谢，塞给你一包精致糕点作干粮。",
+            "silver": 5,
+            "ration": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "bz_14",
+      "isOriginal": true,
+      "region": "zone_beizhou",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "废弃矿洞残铁",
+      "body": "北周山腰一座废弃铁矿洞口积雪半掩，洞壁散落着几块成色极佳的寒铁原矿，隐约听见洞深处有野熊低沉鼾声。北周朔风刮过衣襟，雪原苍茫无际，此处前不着村后不着店，须得早作打算。",
+      "conditions": {
+        "regions": [
+          "zone_beizhou"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "屏息潜入洞口取走寒铁原矿",
+          "req": {
+            "attr": "agi",
+            "dc": 13
+          },
+          "success": {
+            "text": "你脚步轻盈无声，捡起两块上等寒铁原矿迅速撤离，转手能换二十五两银。",
+            "silver": 18,
+            "practice": 4,
+            "ration": 0
+          },
+          "fail": {
+            "text": "脚下碎石滚落惊醒冬眠黑熊，你狼狈奔逃擦伤了衣袖。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "不贪财物静静绕开矿洞",
+          "success": {
+            "text": "你放轻脚步离开是非之地，平安赶路。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "bz_15",
+      "isOriginal": true,
+      "region": "zone_beizhou",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "北境镖师对暗号",
+      "body": "雪夜官道客栈，几名同行镖师正为前方冰坡护镖发愁，见你行囊挂着镖旗旧结，便以江湖暗语试探相认。关外寒风卷着细雪打在脸上，眼前局面容不得半点犹豫，你沉住气细细端详。",
+      "conditions": {
+        "regions": [
+          "zone_beizhou"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ],
+        "professions": [
+          "escort"
+        ]
+      },
+      "choices": [
+        {
+          "label": "对上暗号传授冰坡防滑套索法",
+          "req": {
+            "attr": "int",
+            "dc": 12
+          },
+          "success": {
+            "text": "你细说草绳缠轮之法，众镖师大喜过望，凑出二十两谢银并请吃热酒。",
+            "silver": 18,
+            "practice": 4,
+            "ration": 0
+          },
+          "fail": {
+            "text": "暗号略显生疏，好在彼此坦诚相待，仍聊得颇为投机。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "举杯致意互道北境路况",
+          "success": {
+            "text": "对方告诉你前方十里驿站柴火紧缺，让你提前备足干粮。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "bz_16",
+      "isOriginal": true,
+      "region": "zone_beizhou",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "猎鹰扑兔奇景",
+      "body": "晴朗冬日，北周山坡上一只苍鹰俯冲擒住野兔，却被半路窜出的赤狐抢食，两兽在雪地缠斗翻滚。北疆向来尚武重义，这一遭是顺手结个善缘还是明哲保身，全在一念之间。",
+      "conditions": {
+        "regions": [
+          "zone_beizhou"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "静观鹰狐搏斗悟出迅捷扑击意",
+          "req": {
+            "attr": "per",
+            "dc": 12
+          },
+          "success": {
+            "text": "你从中窥见一缕借风扑击的凌厉身法，武学修为悄然增长。",
+            "silver": 18,
+            "practice": 4,
+            "ration": 0
+          },
+          "fail": {
+            "text": "看得入神脚下一滑滚下小雪坡，惊得鹰狐各自逃散。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "捡起遗落野兔烤作午食",
+          "success": {
+            "text": "你生火烤兔饱餐一顿，气血大为充盈。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "bz_17",
+      "isOriginal": true,
+      "region": "zone_beizhou",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "寒夜流民借宿",
+      "body": "北周破落车马店外，一家逃荒流民缩在屋檐下瑟瑟发抖，店小二嫌其衣衫褴褛正要挥帚驱赶。北周朔风刮过衣襟，雪原苍茫无际，此处前不着村后不着店，须得早作打算。",
+      "conditions": {
+        "regions": [
+          "zone_beizhou"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ]
+      },
+      "choices": [
+        {
+          "label": "掏出十两银替流民开一间柴房",
+          "req": {
+            "attr": "wil",
+            "dc": 11
+          },
+          "success": {
+            "text": "流民一家跪地感恩，老汉将一枚祖传古铜钱硬塞给你，周边食客纷纷赞你侠义。",
+            "silver": 18,
+            "practice": 4,
+            "ration": 0
+          },
+          "fail": {
+            "text": "你帮着说了几句公道话，店小二才勉强容他们靠墙避风。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "分出两份干粮聊表寸心",
+          "success": {
+            "text": "老汉连声道谢，愿上天保佑你一路平安。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "bz_18",
+      "isOriginal": true,
+      "region": "zone_beizhou",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "山谷风哨预警",
+      "body": "北周狭谷风声呜咽，你听出山脊上方有刻意压低的马蹄声与铁器碰撞声，显是有流寇埋伏准备截杀过路单客。关外寒风卷着细雪打在脸上，眼前局面容不得半点犹豫，你沉住气细细端详。",
+      "conditions": {
+        "regions": [
+          "zone_beizhou"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "抢先登高掷石惊溃伏兵",
+          "req": {
+            "attr": "str",
+            "dc": 13
+          },
+          "success": {
+            "text": "你居高临下连砸数石并高声呐喊，流寇误以为官兵清剿慌忙逃窜，遗落二十两散银。",
+            "silver": 18,
+            "practice": 4,
+            "ration": 0
+          },
+          "fail": {
+            "text": "流寇反应极快放箭还击，你虽击退对方却挨了一箭擦伤。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "悄悄后撤改走山脚官道",
+          "success": {
+            "text": "你果断绕行避开埋伏，安然脱险。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "bz_19",
+      "isOriginal": true,
+      "region": "zone_beizhou",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "官道马车陷冰",
+      "body": "融雪后的北周官道结着厚冰，一辆满载药材的马车打滑横在坡道中央，后面排起长队动弹不得。北疆向来尚武重义，这一遭是顺手结个善缘还是明哲保身，全在一念之间。",
+      "conditions": {
+        "regions": [
+          "zone_beizhou"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ]
+      },
+      "choices": [
+        {
+          "label": "铺沙垫草合力推车过冰坡",
+          "req": {
+            "attr": "con",
+            "dc": 11
+          },
+          "success": {
+            "text": "你带头撒土垫草又稳稳托住车厢，药商感激不尽奉上十八两酬银。",
+            "silver": 18,
+            "practice": 4,
+            "ration": 0
+          },
+          "fail": {
+            "text": "冰坡滑不留脚，折腾半个时辰累得气喘吁吁。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "牵马从路旁枯草地绕行",
+          "success": {
+            "text": "你灵巧绕过拥堵路段，省下不少时辰。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "bz_20",
+      "isOriginal": true,
+      "region": "zone_beizhou",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "雪岭古道茶亭",
+      "body": "北周雪岭半腰一座孤零零的石砌茶亭里，独臂老兵守着一壶沸腾砖茶，免费供过路旅人歇脚，只爱听人讲中原近事。北周朔风刮过衣襟，雪原苍茫无际，此处前不着村后不着店，须得早作打算。",
+      "conditions": {
+        "regions": [
+          "zone_beizhou"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "陪老兵饮茶讲述江湖近闻",
+          "req": {
+            "attr": "wil",
+            "dc": 11
+          },
+          "success": {
+            "text": "老兵听得眼眶微热，将一包军中珍藏伤药与十五两旧银塞入你怀中。",
+            "silver": 18,
+            "practice": 4,
+            "ration": 0
+          },
+          "fail": {
+            "text": "你聊了片刻便觉词穷，老兵仍笑呵呵请你喝完热茶。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "留下几两茶资拜别前行",
+          "success": {
+            "text": "老兵拱手目送，一壶热茶让你浑身暖意洋洋。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "st_01",
+      "isOriginal": true,
+      "region": "zone_steppe",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "草原马奶酒宴",
+      "body": "夕阳铺满大草原，一处游牧毡帐正举办丰收小宴，豪爽的牧民见你远道而来，端着大碗马奶酒高歌相迎。大草原上一向以实力与胆气说话，此刻四野空旷，你迅速掂量起眼前的分寸。",
+      "conditions": {
+        "regions": [
+          "zone_steppe"
+        ],
+        "routeTypes": [
+          "wilds_track"
+        ]
+      },
+      "choices": [
+        {
+          "label": "接碗豪饮并与草原勇士摔跤",
+          "req": {
+            "attr": "body",
+            "dc": 13
+          },
+          "success": {
+            "text": "你借力打力将壮汉稳稳放倒，赢得满场喝彩，族长豪爽赠你二十五两银与两大袋风干牛肉。",
+            "silver": 18,
+            "practice": 4,
+            "ration": 1
+          },
+          "fail": {
+            "text": "草原壮汉力大无穷将你掀翻草地，引得众人善意大笑，仍请你吃饱烤全羊。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "礼貌饮下半碗酒便告辞赶路",
+          "success": {
+            "text": "牧民塞给你两块奶酪干，祝你长生天保佑一路顺风。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "st_02",
+      "isOriginal": true,
+      "region": "zone_steppe",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "敕勒野马奔群",
+      "body": "无垠草海忽起闷雷般的蹄声，上百匹无主野马正朝你的行进路线狂奔而来，卷起漫天草屑与尘土。风吹草低见牛羊，草原行路最忌优柔寡断，你眯起眼睛很快拿定主意。",
+      "conditions": {
+        "regions": [
+          "zone_steppe"
+        ],
+        "routeTypes": [
+          "wilds_track"
+        ],
+        "weathers": [
+          "clear",
+          "overcast"
+        ]
+      },
+      "choices": [
+        {
+          "label": "纵身跃上头马借势引偏马群",
+          "req": {
+            "attr": "agi",
+            "dc": 14
+          },
+          "success": {
+            "text": "你轻功绝佳稳落马背轻拍马颈，竟奇迹般引着马群绕开营地，收获牧民三十两重谢。",
+            "silver": 18,
+            "practice": 4,
+            "ration": 0
+          },
+          "fail": {
+            "text": "马群势头太猛你险些被撞翻，急忙翻滚躲进土沟狼狈不堪。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "伏低身形躲入浅洼避其锋芒",
+          "success": {
+            "text": "待野马群如潮水般奔涌而过，你拍拍草屑平安上路。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "st_03",
+      "isOriginal": true,
+      "region": "zone_steppe",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "草原雷暴寻避",
+      "body": "大草原乌云压顶，紫电频频劈向空旷草坡，远处只有一处低矮土丘与一座孤零零的石堆祭坛。无垠草海长风猎猎，天低云阔间马嘶声隐隐传来，你勒住脚步审视眼前局势。",
+      "conditions": {
+        "regions": [
+          "zone_steppe"
+        ],
+        "routeTypes": [
+          "wilds_track"
+        ],
+        "weathers": [
+          "storm",
+          "rain"
+        ]
+      },
+      "choices": [
+        {
+          "label": "迅速躲入低洼干沟避开雷击",
+          "req": {
+            "attr": "int",
+            "dc": 11
+          },
+          "success": {
+            "text": "你深谙雷雨避险之道，在干沟平安熬过雷暴，雨后竟在沟壁捡到一块被冲出的古玉值二十两。",
+            "silver": 18,
+            "practice": 4,
+            "ration": 0
+          },
+          "fail": {
+            "text": "你选错高处石堆险些被雷声震懵，淋得浑身湿透。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "裹紧油布冒雨疾行离开雷区",
+          "success": {
+            "text": "虽然淋湿衣袍耗了点气力，好在很快冲出了暴风云团。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "st_04",
+      "isOriginal": true,
+      "region": "zone_steppe",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "草原胡商易货",
+      "body": "草原商道交叉口，一支刚从西域返程的胡商驼队愿意用上等毡毯与良马换取你车上的中原茶叶与布匹。大草原上一向以实力与胆气说话，此刻四野空旷，你迅速掂量起眼前的分寸。",
+      "conditions": {
+        "regions": [
+          "zone_steppe"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ],
+        "hasCargo": true
+      },
+      "choices": [
+        {
+          "label": "精打细算谈成一笔好买卖",
+          "req": {
+            "attr": "int",
+            "dc": 12
+          },
+          "success": {
+            "text": "你摸准草原急需中原砖茶，溢价成交净赚二十八两银。",
+            "silver": 18,
+            "practice": 4,
+            "ration": 0
+          },
+          "fail": {
+            "text": "胡商精明老道，你只勉强赚了八两辛苦钱。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "只换取两袋干粮与清水",
+          "success": {
+            "text": "补给充足后你继续踏上漫漫草原商路。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "st_05",
+      "isOriginal": true,
+      "region": "zone_steppe",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "白骨古祭坛",
+      "body": "荒凉草原深处立着一座以牛羊角垒成的古老祭坛，坛心供着一柄锈迹斑斑的弯刀，风吹过发出低沉呜咽。风吹草低见牛羊，草原行路最忌优柔寡断，你眯起眼睛很快拿定主意。",
+      "conditions": {
+        "regions": [
+          "zone_steppe"
+        ],
+        "routeTypes": [
+          "wilds_track"
+        ]
+      },
+      "choices": [
+        {
+          "label": "静立坛前感悟古战场煞气",
+          "req": {
+            "attr": "wil",
+            "dc": 13
+          },
+          "success": {
+            "text": "你心如止水接纳那股苍茫战意，竟让自身出招气势大涨，修为精进。",
+            "silver": 18,
+            "practice": 4,
+            "ration": 0
+          },
+          "fail": {
+            "text": "坛上煞气逼人扰动心神，你只觉头晕目眩急忙退开。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "敬畏古俗留下一块干饼离开",
+          "success": {
+            "text": "草原长风拂过，你步伐沉稳地离开祭坛。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "st_06",
+      "isOriginal": true,
+      "region": "zone_steppe",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "夜原狼嚎围火",
+      "body": "夜幕降临草原，篝火外围漆黑草丛里亮起十余双幽绿狼眼，饿狼低吼着一步步缩紧包围圈。无垠草海长风猎猎，天低云阔间马嘶声隐隐传来，你勒住脚步审视眼前局势。",
+      "conditions": {
+        "regions": [
+          "zone_steppe"
+        ],
+        "routeTypes": [
+          "wilds_track"
+        ],
+        "periods": [
+          "dusk",
+          "night"
+        ]
+      },
+      "choices": [
+        {
+          "label": "舞动火把并击杀领头恶狼",
+          "req": {
+            "attr": "str",
+            "dc": 13
+          },
+          "success": {
+            "text": "你一击斩杀冲前的狼王，群狼失了主心骨呜咽逃散，捡得上等狼皮值二十二两银。",
+            "silver": 18,
+            "practice": 4,
+            "ration": 0
+          },
+          "fail": {
+            "text": "恶狼配合刁钻咬破你裤腿，苦战半刻才将其彻底赶跑。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "添足干粪柴火死守营地至天明",
+          "success": {
+            "text": "熊熊烈火让狼群不敢越雷池一步，熬到黎明便安然无恙。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "st_07",
+      "isOriginal": true,
+      "region": "zone_steppe",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "迷路小牧童",
+      "body": "草原商道旁，一名七八岁的牧民小童抱着一只跛脚小羊羔哭泣，称追羊追得太远找不到自家毡帐了。大草原上一向以实力与胆气说话，此刻四野空旷，你迅速掂量起眼前的分寸。",
+      "conditions": {
+        "regions": [
+          "zone_steppe"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ]
+      },
+      "choices": [
+        {
+          "label": "登高望远寻见炊烟送童归家",
+          "req": {
+            "attr": "per",
+            "dc": 11
+          },
+          "success": {
+            "text": "你眼力极佳辨出五里外炊烟方位，将孩童平安送回，牧民全家感恩戴德赠你二十两银与肉干。",
+            "silver": 18,
+            "practice": 4,
+            "ration": 0
+          },
+          "fail": {
+            "text": "草原一望无际你带着孩子绕了大半个时辰才找见毡帐。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "分给孩童干粮陪他在道旁等候大人",
+          "success": {
+            "text": "不多时焦急的牧民骑马寻来，对你千恩万谢。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "st_08",
+      "isOriginal": true,
+      "region": "zone_steppe",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "草原摔跤赌彩",
+      "body": "两支迁徙部落在河湾相遇，照例摆起摔跤擂台，围观牧民起哄邀你这位中原武人上场切磋赢取羊皮彩头。风吹草低见牛羊，草原行路最忌优柔寡断，你眯起眼睛很快拿定主意。",
+      "conditions": {
+        "regions": [
+          "zone_steppe"
+        ],
+        "routeTypes": [
+          "wilds_track"
+        ]
+      },
+      "choices": [
+        {
+          "label": "上台露一手巧劲放倒摔跤手",
+          "req": {
+            "attr": "agi",
+            "dc": 13
+          },
+          "success": {
+            "text": "你以中原沾衣十八跌巧劲赢下比试，满堂喝彩中赢得二十五两彩头银。",
+            "silver": 18,
+            "practice": 4,
+            "ration": 0
+          },
+          "fail": {
+            "text": "对方下盘如铁反将你摔了个四脚朝天，好在草原人重义气仍请了你一顿烤肉。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "拱手笑观不抢部落风头",
+          "success": {
+            "text": "牧民夸你懂规矩，顺手分你一壶甜润马奶酒。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "st_09",
+      "isOriginal": true,
+      "region": "zone_steppe",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "马贼索要过路羊",
+      "body": "草原商道低谷处，五名骑马马贼横刀拦路，狞笑要你留下二十两买路银或全部干粮。无垠草海长风猎猎，天低云阔间马嘶声隐隐传来，你勒住脚步审视眼前局势。",
+      "conditions": {
+        "regions": [
+          "zone_steppe"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ]
+      },
+      "choices": [
+        {
+          "label": "策步迎击震退嚣张马贼",
+          "req": {
+            "attr": "str",
+            "dc": 13
+          },
+          "success": {
+            "text": "你抢步劈断为首马贼长矛，余贼大惊失色调转马头逃遁，留下二十五两贼银。",
+            "silver": 18,
+            "practice": 4,
+            "ration": 0
+          },
+          "fail": {
+            "text": "马贼借马势冲撞让你受了些震伤，好歹护住了行囊。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "交出十五两银息事宁人",
+          "success": {
+            "text": "马贼掂了掂银袋哈哈大笑扬鞭而去。",
+            "silver": -15,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "st_10",
+      "isOriginal": true,
+      "region": "zone_steppe",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "白灾救济羊群",
+      "body": "草原突降暴雪形成白灾，积雪冻硬封住草皮，牧民的羊群冻饿哀鸣，老牧人正拼命挥锹铲雪寻草。大草原上一向以实力与胆气说话，此刻四野空旷，你迅速掂量起眼前的分寸。",
+      "conditions": {
+        "regions": [
+          "zone_steppe"
+        ],
+        "routeTypes": [
+          "wilds_track"
+        ],
+        "weathers": [
+          "snow",
+          "blizzard"
+        ]
+      },
+      "choices": [
+        {
+          "label": "运劲挥铲替羊群破开雪壳",
+          "req": {
+            "attr": "con",
+            "dc": 12
+          },
+          "success": {
+            "text": "你内力绵长连破数亩硬雪，保住大半羊群，老牧人含泪奉上二十两银与厚实羊皮干粮。",
+            "silver": 18,
+            "practice": 4,
+            "ration": 0
+          },
+          "fail": {
+            "text": "暴雪寒风刺骨，你铲得双手麻木耗去不少气血。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "留下两份干粮助老牧人熬过风雪",
+          "success": {
+            "text": "老牧人深深鞠躬，为你指明前方避风河谷。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "st_11",
+      "isOriginal": true,
+      "region": "zone_steppe",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "沙狐引路寻泉",
+      "body": "烈日炙烤草原，水囊即将见底时，一只机敏的小沙狐在你前方十丈处停停走走，频频回首望你。风吹草低见牛羊，草原行路最忌优柔寡断，你眯起眼睛很快拿定主意。",
+      "conditions": {
+        "regions": [
+          "zone_steppe"
+        ],
+        "routeTypes": [
+          "wilds_track"
+        ]
+      },
+      "choices": [
+        {
+          "label": "跟着沙狐追踪隐藏清泉",
+          "req": {
+            "attr": "per",
+            "dc": 12
+          },
+          "success": {
+            "text": "沙狐果然将你引至一处芦苇掩映的甜水泉眼，你畅饮补水还在泉边拾得十五两碎银。",
+            "silver": 18,
+            "practice": 4,
+            "ration": 0
+          },
+          "fail": {
+            "text": "沙狐钻进洞穴没了踪影，你白跑了一里路更加口渴。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "按指南辨明河流大方向稳步前行",
+          "success": {
+            "text": "稳扎稳打走出三里，终于寻到一条清澈小溪。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "st_12",
+      "isOriginal": true,
+      "region": "zone_steppe",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "草原马市相马",
+      "body": "草原临时马市喧闹非凡，一名马贩子正吹嘘一匹毛色斑驳的瘦马是千里良驹，却无人敢买。无垠草海长风猎猎，天低云阔间马嘶声隐隐传来，你勒住脚步审视眼前局势。",
+      "conditions": {
+        "regions": [
+          "zone_steppe"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ]
+      },
+      "choices": [
+        {
+          "label": "细察马齿筋骨辨其优劣",
+          "req": {
+            "attr": "per",
+            "dc": 13
+          },
+          "success": {
+            "text": "你一眼看出那马蹄铁暗伤只是缺铁钉，帮一位识货商客挑中良驹，获赠二十五两相马酬银。",
+            "silver": 18,
+            "practice": 4,
+            "ration": 0
+          },
+          "fail": {
+            "text": "你看得模棱两可，只当凑个热闹笑了笑。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "顺手给自家坐骑添购上等草料",
+          "success": {
+            "text": "马匹吃饱草料脚程大增，赶路轻松不少。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "st_13",
+      "isOriginal": true,
+      "region": "zone_steppe",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "草原鹰笛传讯",
+      "body": "清越鹰笛声在草原上空回荡，几名部落巡骑策马驰近，怀疑你是北周派来刺探牧场的细作。大草原上一向以实力与胆气说话，此刻四野空旷，你迅速掂量起眼前的分寸。",
+      "conditions": {
+        "regions": [
+          "zone_steppe"
+        ],
+        "routeTypes": [
+          "wilds_track"
+        ]
+      },
+      "choices": [
+        {
+          "label": "坦荡说明江湖行旅身份",
+          "req": {
+            "attr": "wil",
+            "dc": 12
+          },
+          "success": {
+            "text": "你气度大方毫无畏缩，巡骑首领查验无误后佩服你的胆识，赠你十五两盘缠与通行骨牌。",
+            "silver": 18,
+            "practice": 4,
+            "ration": 0
+          },
+          "fail": {
+            "text": "言语不通险些酿成误会，费了好大劲比划才脱身。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "主动下马退后以示毫无敌意",
+          "success": {
+            "text": "巡骑见你守礼，挥手放行并指明商道方向。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "st_14",
+      "isOriginal": true,
+      "region": "zone_steppe",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "秋原商队合营",
+      "body": "秋高气爽，三支往来草原与中原的商队在河畔合营扎寨，篝火连绵，商主们正缺一名好手守上半夜防马贼。风吹草低见牛羊，草原行路最忌优柔寡断，你眯起眼睛很快拿定主意。",
+      "conditions": {
+        "regions": [
+          "zone_steppe"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ],
+        "seasons": [
+          "autumn"
+        ]
+      },
+      "choices": [
+        {
+          "label": "接下守夜活计换取丰厚酬银",
+          "req": {
+            "attr": "con",
+            "dc": 12
+          },
+          "success": {
+            "text": "你彻夜警惕喝退两拨摸黑探营的毛贼，清晨领得二十五两酬银与热腾腾早餐。",
+            "silver": 18,
+            "practice": 4,
+            "ration": 0
+          },
+          "fail": {
+            "text": "后半夜寒露沉重你困意上涌，好在平安无事领了十两辛苦钱。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "只花三两银搭伙蹭一顿热饭",
+          "success": {
+            "text": "饱餐一顿又打听到不少沿途行市消息。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "st_15",
+      "isOriginal": true,
+      "region": "zone_steppe",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "古石人像谜刻",
+      "body": "草原荒丘上矗立着一尊饱经风霜的古老石人像，底座刻着几行模糊异族武学呼吸法门。无垠草海长风猎猎，天低云阔间马嘶声隐隐传来，你勒住脚步审视眼前局势。",
+      "conditions": {
+        "regions": [
+          "zone_steppe"
+        ],
+        "routeTypes": [
+          "wilds_track"
+        ]
+      },
+      "choices": [
+        {
+          "label": "尝试照石人姿态吐纳呼吸",
+          "req": {
+            "attr": "qi",
+            "dc": 13
+          },
+          "success": {
+            "text": "你学着石人抱圆吐纳，竟引动丹田一股沉厚暖流，修为颇有精进。",
+            "silver": 18,
+            "practice": 4,
+            "ration": 0
+          },
+          "fail": {
+            "text": "呼吸法门与中原经脉迥异，练得胸口发闷连忙停下。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "绕石人走一圈以示敬意",
+          "success": {
+            "text": "长风掠过耳畔，你心境开阔继续前行。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "st_16",
+      "isOriginal": true,
+      "region": "zone_steppe",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "草原毒蛇惊马",
+      "body": "草丛中一条灰褐草原蝮蛇忽窜出咬向马蹄，坐骑受惊人立而起，险些将行囊甩落草地。大草原上一向以实力与胆气说话，此刻四野空旷，你迅速掂量起眼前的分寸。",
+      "conditions": {
+        "regions": [
+          "zone_steppe"
+        ],
+        "routeTypes": [
+          "wilds_track"
+        ]
+      },
+      "choices": [
+        {
+          "label": "眼疾手快一击挑飞毒蛇",
+          "req": {
+            "attr": "agi",
+            "dc": 12
+          },
+          "success": {
+            "text": "你顺手挑飞毒蛇稳住缰绳，顺带取下蛇胆卖给前方药商得了十八两银。",
+            "silver": 18,
+            "practice": 4,
+            "ration": 0
+          },
+          "fail": {
+            "text": "马匹剧烈颠簸甩落半份干粮，好在未被毒蛇咬中。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "勒紧缰绳向侧方急转避开",
+          "success": {
+            "text": "坐骑灵巧避开毒蛇，有惊无险。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "st_17",
+      "isOriginal": true,
+      "region": "zone_steppe",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "胡琴艺人弹唱",
+      "body": "草原驿站外，一名抱着马头琴的老艺人正奏响苍凉长调，琴声如泣如诉，令过往旅人纷纷驻足。风吹草低见牛羊，草原行路最忌优柔寡断，你眯起眼睛很快拿定主意。",
+      "conditions": {
+        "regions": [
+          "zone_steppe"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ]
+      },
+      "choices": [
+        {
+          "label": "静听琴音并赠十两赏钱",
+          "req": {
+            "attr": "mind",
+            "dc": 11
+          },
+          "success": {
+            "text": "苍茫琴意洗涤连日杀伐戾气，你只觉灵台空明，修为微增。",
+            "silver": 18,
+            "practice": 4,
+            "ration": 0
+          },
+          "fail": {
+            "text": "你匆匆听完一曲放下碎银，心中多了几分感怀。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "向艺人打听前方部落集市日期",
+          "success": {
+            "text": "艺人停琴相告，帮你省去扑空之苦。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "st_18",
+      "isOriginal": true,
+      "region": "zone_steppe",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "草原野蒜采摘",
+      "body": "湿润河滩草地上长满大片野生沙葱与野蒜，清香扑鼻，正是绝佳的赶路佐餐食材。无垠草海长风猎猎，天低云阔间马嘶声隐隐传来，你勒住脚步审视眼前局势。",
+      "conditions": {
+        "regions": [
+          "zone_steppe"
+        ],
+        "routeTypes": [
+          "wilds_track"
+        ]
+      },
+      "choices": [
+        {
+          "label": "采摘野蒜烤干充作干粮佐料",
+          "req": {
+            "attr": "con",
+            "dc": 10
+          },
+          "success": {
+            "text": "你采得满满一袋野蒜沙葱，配合干饼吃得津津有味，气血恢复不少。",
+            "silver": 18,
+            "practice": 4,
+            "ration": 1
+          },
+          "fail": {
+            "text": "不慎拔错了两株苦草，吃得满嘴发苦。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "只摘几根解腻便继续赶路",
+          "success": {
+            "text": "清爽滋味让你精神一振，收拾行囊从容继续赶路。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "st_19",
+      "isOriginal": true,
+      "region": "zone_steppe",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "商车车轮陷沙",
+      "body": "草原商道一处沙化洼地，一辆满载布匹的马车深深陷住，商贩急得直跺脚。大草原上一向以实力与胆气说话，此刻四野空旷，你迅速掂量起眼前的分寸。",
+      "conditions": {
+        "regions": [
+          "zone_steppe"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ]
+      },
+      "choices": [
+        {
+          "label": "垫上木板合力拉出陷车",
+          "req": {
+            "attr": "str",
+            "dc": 12
+          },
+          "success": {
+            "text": "你运足臂力一鼓作气将车拉出沙坑，商贩喜出望外奉上二十两酬银。",
+            "silver": 18,
+            "practice": 4,
+            "ration": 0
+          },
+          "fail": {
+            "text": "黄沙松软费了九牛二虎之力才脱困，满身灰土。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "借出干粮和水囊帮商贩撑到援手",
+          "success": {
+            "text": "商贩记下你的恩情，赠你一块精美丝帕值十两银。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "st_20",
+      "isOriginal": true,
+      "region": "zone_steppe",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "长空大雁南飞",
+      "body": "万里晴空碧蓝如洗，一行大雁排成人字鸣叫着掠过草原上空，视野开阔得令人忘却尘嚣。风吹草低见牛羊，草原行路最忌优柔寡断，你眯起眼睛很快拿定主意。",
+      "conditions": {
+        "regions": [
+          "zone_steppe"
+        ],
+        "routeTypes": [
+          "wilds_track"
+        ],
+        "weathers": [
+          "clear"
+        ]
+      },
+      "choices": [
+        {
+          "label": "驻足舒展筋骨吐纳天地清气",
+          "req": {
+            "attr": "qi",
+            "dc": 11
+          },
+          "success": {
+            "text": "心胸随长空舒展，你运转一周天内息格外顺畅，气血真气双双回复。",
+            "silver": 18,
+            "practice": 4,
+            "ration": 0
+          },
+          "fail": {
+            "text": "你深吸几口清冷空气，顿觉旅途劳顿减轻。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "趁好天气加快脚程多赶十里",
+          "success": {
+            "text": "顺风晴日脚程飞快，省下一份干粮消耗。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    }
+  ]
+}

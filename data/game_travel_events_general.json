@@ -1,0 +1,1926 @@
+{
+  "pack": "general",
+  "events": [
+    {
+      "id": "gn_01",
+      "isOriginal": true,
+      "region": "any",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "暴雨泥泞暗桩截货",
+      "body": "暴雨如注，官道泥泞不堪，数名斗笠压低的劲装汉子趁雨幕遮蔽视线拦在货车前，明面上自称查私货，实则眼神贪婪盯着你的商货封条。行旅匆匆间忽逢此变，是顺势出手还是抽身避嫌，全凭你当下决断。",
+      "conditions": {
+        "weathers": [
+          "rain",
+          "storm"
+        ],
+        "hasCargo": true
+      },
+      "choices": [
+        {
+          "label": "运足气势亮出江湖名号震慑劫匪",
+          "req": {
+            "attr": "wil",
+            "dc": 13
+          },
+          "success": {
+            "text": "你雨中负手而立杀气隐现，对方拿不准你深浅只得讪讪退入雨幕，保住全车货还捡到二十两散银。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "雨声太大对方仗着人多硬闯，你一番周旋虽守住商货，衣衫却被划破损了些气血。",
+            "hpPct": -0.06,
+            "silver": 0
+          }
+        },
+        {
+          "label": "分出十二两买路钱趁雨速行",
+          "success": {
+            "text": "对方收了银子让开官道，你赶在天黑前把商货运出泥泞段。",
+            "silver": -12,
+            "ration": 0,
+            "merit": 0
+          }
+        },
+        {
+          "label": "【镖师】亮出镖局暗语护货",
+          "req": {
+            "profession": "escort"
+          },
+          "success": {
+            "text": "你报出沿途镖局切口与暗记，对方一听不敢招惹行内人，立刻拱手放行并补奉十五两赔礼银。",
+            "silver": 15,
+            "merit": 4,
+            "practice": 0,
+            "karma": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "gn_02",
+      "isOriginal": true,
+      "region": "any",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "浓雾迷津辨钟",
+      "body": "白茫茫大雾笼罩四野，十步之外不辨人影，道路岔口路碑字迹模糊，隐约只听见远方传来的零星犬吠与寺钟。风尘仆仆的赶路途中陡生插曲，你按住腰间行囊与兵刃，迅速权衡得失。",
+      "conditions": {
+        "weathers": [
+          "fog",
+          "sea_fog"
+        ]
+      },
+      "choices": [
+        {
+          "label": "屏息倾听风向与钟声辨明正路",
+          "req": {
+            "attr": "per",
+            "dc": 12
+          },
+          "success": {
+            "text": "你循着微弱钟声准确走出迷雾，不仅省下半日脚程，还在雾边拾得前人遗落的十八两银。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "雾气折射声音让你走岔了半里，多耗去一份干粮才转回正途。",
+            "hpPct": -0.06,
+            "silver": 0
+          }
+        },
+        {
+          "label": "原地生一小堆干柴静候雾散",
+          "success": {
+            "text": "雾散天明再行，虽慢些却平安无虞。",
+            "silver": 4,
+            "ration": 0,
+            "merit": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "gn_03",
+      "isOriginal": true,
+      "region": "any",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "烈日焦土寻荫",
+      "body": "酷暑正午赤日炎炎，路面晒得发烫，随身水囊温热见底，连坐骑都口吐白沫步履蹒跚。江湖路远风波难测，此刻四下动静微妙，你放缓脚步细细思量应对之法。",
+      "conditions": {
+        "weathers": [
+          "scorching"
+        ]
+      },
+      "choices": [
+        {
+          "label": "寻得阴坡古树运功导引清凉气",
+          "req": {
+            "attr": "qi",
+            "dc": 12
+          },
+          "success": {
+            "text": "你以纯正内息化解燥热，不仅暑气顿消，还在树根石缝里找到一处隐蔽冷泉，气血大复。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "暑热难当运功反觉心浮气躁，只得硬扛着慢步前行。",
+            "hpPct": -0.06,
+            "silver": 0
+          }
+        },
+        {
+          "label": "花十两银在路边凉棚痛饮酸梅汤",
+          "success": {
+            "text": "冰凉酸梅汤下肚瞬间解暑，精神抖擞。",
+            "silver": 4,
+            "ration": 0,
+            "merit": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "gn_04",
+      "isOriginal": true,
+      "region": "any",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "风雪孤客同行",
+      "body": "大雪纷飞，一名裹着破棉袄的孤身剑客顶风而行，见你步伐沉稳便拱手提议结伴交替开路挡风。行旅匆匆间忽逢此变，是顺势出手还是抽身避嫌，全凭你当下决断。",
+      "conditions": {
+        "weathers": [
+          "snow",
+          "blizzard"
+        ]
+      },
+      "choices": [
+        {
+          "label": "欣然结伴轮流破雪开道",
+          "req": {
+            "attr": "con",
+            "dc": 12
+          },
+          "success": {
+            "text": "二人齐心破雪二十里省力大半，分手时剑客赞你仗义，赠你十八两盘缠与一式防身剑诀。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "风雪实在太狂，轮到你开路时冻得手脚僵硬。",
+            "hpPct": -0.06,
+            "silver": 0
+          }
+        },
+        {
+          "label": "各自前行免添未知防备",
+          "success": {
+            "text": "虽辛苦些，但独行自在无须防人之心。",
+            "silver": 4,
+            "ration": 0,
+            "merit": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "gn_05",
+      "isOriginal": true,
+      "region": "any",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "轮回玉雾映影",
+      "body": "天际忽垂下淡青色轮回玉雾，周围风声骤停，雾中竟隐约浮现你过往交手过的招式虚影，仿佛天地在替你复盘武道。风尘仆仆的赶路途中陡生插曲，你按住腰间行囊与兵刃，迅速权衡得失。",
+      "conditions": {
+        "weathers": [
+          "samsara_jade"
+        ]
+      },
+      "choices": [
+        {
+          "label": "凝神观摩虚影拆解自身破绽",
+          "req": {
+            "attr": "mind",
+            "dc": 13
+          },
+          "success": {
+            "text": "你一眼看穿自己旧招里的两处迟滞，顿时豁然开朗，武学修为大进。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "虚影变幻莫测看得头晕目眩，只得闭目静候玉雾散去。",
+            "hpPct": -0.06,
+            "silver": 0
+          }
+        },
+        {
+          "label": "紧守心神快步走出玉雾范围",
+          "success": {
+            "text": "灵台稳固不受异象干扰，顺利通过。",
+            "silver": 4,
+            "ration": 0,
+            "merit": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "gn_06",
+      "isOriginal": true,
+      "region": "any",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "恶名引来挑衅",
+      "body": "行至荒野茶摊，一名急于扬名的年轻游侠认出你近来杀业缠身的江湖传闻，按剑起身喝道今日要替武林除害。江湖路远风波难测，此刻四下动静微妙，你放缓脚步细细思量应对之法。",
+      "conditions": {
+        "minKarma": 30
+      },
+      "choices": [
+        {
+          "label": "三招震飞其佩剑令其知难而退",
+          "req": {
+            "attr": "str",
+            "dc": 13
+          },
+          "success": {
+            "text": "你点到为止震落对方长剑却未伤性命，年轻游侠羞愧退去，留下十五两医药赔礼银。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "对方拼死抢攻划破你袖口，你无奈下重手逼退，气血略有损耗。",
+            "hpPct": -0.06,
+            "silver": 0
+          }
+        },
+        {
+          "label": "懒得理会转身大步离去",
+          "success": {
+            "text": "你冷哼一声扬长而去，年轻游侠被你的气场震住未敢追来。",
+            "silver": 4,
+            "ration": 0,
+            "merit": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "gn_07",
+      "isOriginal": true,
+      "region": "any",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "通缉榜下暗伏",
+      "body": "集镇外枯柳树上赫然贴着你的悬赏画像，茶摊角落几名赏金刀客正互相使眼色，准备等你走出镇口便前后夹击。行旅匆匆间忽逢此变，是顺势出手还是抽身避嫌，全凭你当下决断。",
+      "conditions": {
+        "isWanted": true
+      },
+      "choices": [
+        {
+          "label": "抢先出手打乱赏金客埋伏",
+          "req": {
+            "attr": "agi",
+            "dc": 14
+          },
+          "success": {
+            "text": "你借屋檐轻功反客为主，一举击溃为首刀客夺得二十五两盘缠，余众仓皇四散。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "赏金客早有防备掷出暗器，你虽杀出重围却受了些皮外伤。",
+            "hpPct": -0.06,
+            "silver": 0
+          }
+        },
+        {
+          "label": "扯下画像易容改道避开锋芒",
+          "success": {
+            "text": "你悄无声息绕出小镇十里，甩脱这波悬赏追兵。",
+            "silver": 4,
+            "ration": 0,
+            "merit": 0
+          }
+        },
+        {
+          "label": "【捕快】借旧日同僚人情脱身",
+          "req": {
+            "profession": "constable"
+          },
+          "success": {
+            "text": "你暗中递出旧日公门信物，领头耳目卖你个面子撤走人手，顺手还提醒你早日洗清杀业。",
+            "silver": 0,
+            "merit": 0,
+            "practice": 0,
+            "karma": -5
+          }
+        }
+      ]
+    },
+    {
+      "id": "gn_08",
+      "isOriginal": true,
+      "region": "any",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "行商半路遇急客",
+      "body": "官道旁一名焦急的城镇管事拦住你的商车，言道府上办喜事急缺几箱货品，愿当场加价三成收购你车上一小批零货。风尘仆仆的赶路途中陡生插曲，你按住腰间行囊与兵刃，迅速权衡得失。",
+      "conditions": {
+        "hasCargo": true
+      },
+      "choices": [
+        {
+          "label": "核清账目高价脱手赚取快钱",
+          "req": {
+            "attr": "int",
+            "dc": 12
+          },
+          "success": {
+            "text": "你算盘打得飞快，当场落袋二十八两纯利，还不耽误大宗行程。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "对方临时压价纠缠许久，最后只赚了十两跑腿钱。",
+            "hpPct": -0.06,
+            "silver": 0
+          }
+        },
+        {
+          "label": "婉拒零卖保住整批商货品相",
+          "success": {
+            "text": "管事遗憾作罢，你稳稳带着整车货赶赴大城。",
+            "silver": 4,
+            "ration": 0,
+            "merit": 0
+          }
+        },
+        {
+          "label": "【行商】顺势推销整套伴手礼",
+          "req": {
+            "profession": "merchant"
+          },
+          "success": {
+            "text": "你凭老道行商话术多搭售了两批周边杂货，管事欢喜付现，净赚四十两银。",
+            "silver": 40,
+            "merit": 0,
+            "practice": 4,
+            "karma": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "gn_09",
+      "isOriginal": true,
+      "region": "any",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "结义兄弟托信",
+      "body": "驿站茶肆里，一名风尘仆仆的信使认出你的名号，恭敬递上一封你结义兄弟托人捎来的家书与一小袋顺路带上的干粮碎银。江湖路远风波难测，此刻四下动静微妙，你放缓脚步细细思量应对之法。",
+      "conditions": {
+        "minSwornCount": 1
+      },
+      "choices": [
+        {
+          "label": "拆信细读并回赠沿途特产情报",
+          "req": {
+            "attr": "wil",
+            "dc": 11
+          },
+          "success": {
+            "text": "信中尽是江湖关切与一处隐秘商机，读罢心头一暖，还得了二十两盘缠与一份上等干粮。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "信笺被雨水洇湿了几字，好在情意满纸，令人欣慰。",
+            "hpPct": -0.06,
+            "silver": 0
+          }
+        },
+        {
+          "label": "收好家书向信使打赏几两茶资",
+          "success": {
+            "text": "结义之情暖人心田，赶路倦意一扫而空。",
+            "silver": 4,
+            "ration": 0,
+            "merit": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "gn_10",
+      "isOriginal": true,
+      "region": "any",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "师门暗记指路",
+      "body": "路边古树干上刻着一道旁人看不懂的师门暗记，正是你主师父留下的暗号，指向半里外一处隐蔽避风石亭。行旅匆匆间忽逢此变，是顺势出手还是抽身避嫌，全凭你当下决断。",
+      "conditions": {
+        "hasMaster": true
+      },
+      "choices": [
+        {
+          "label": "循师门暗记寻访石亭留笺",
+          "req": {
+            "attr": "per",
+            "dc": 12
+          },
+          "success": {
+            "text": "亭顶瓦片下果然藏着师父留下的练功批注与二十两盘缠，研读之下修为精进。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "暗记略显陈旧，你寻到石亭时留笺已受潮模糊，只歇了会脚。",
+            "hpPct": -0.06,
+            "silver": 0
+          }
+        },
+        {
+          "label": "默记方位继续按原计划赶路",
+          "success": {
+            "text": "知晓师门近在咫尺，行走江湖底气更足。",
+            "silver": 4,
+            "ration": 0,
+            "merit": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "gn_11",
+      "isOriginal": true,
+      "region": "any",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "同行队友夜话",
+      "body": "暮色宿营篝火旁，同行队友一边擦拭兵刃一边聊起彼此出身与昔年旧事，气氛难得轻松融洽。风尘仆仆的赶路途中陡生插曲，你按住腰间行囊与兵刃，迅速权衡得失。",
+      "conditions": {
+        "hasCompanion": true
+      },
+      "choices": [
+        {
+          "label": "与队友切磋合击阵法默契",
+          "req": {
+            "attr": "mind",
+            "dc": 12
+          },
+          "success": {
+            "text": "二人借着火光演练数套掩护配合，默契大增，各自武学体会皆有精进。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "演练时险些碰倒水壶引得彼此哈哈大笑，旅途枯燥一扫而空。",
+            "hpPct": -0.06,
+            "silver": 0
+          }
+        },
+        {
+          "label": "分食随身干粮早早歇息养神",
+          "success": {
+            "text": "一夜安眠，全队气血充盈。",
+            "silver": 4,
+            "ration": 0,
+            "merit": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "gn_12",
+      "isOriginal": true,
+      "region": "any",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "商帮行会暗盘",
+      "body": "路过交通要冲茶楼，几名商帮大掌柜正私下交换各地紧俏货源的暗盘消息，见你身怀行商资历便邀你入席一听。江湖路远风波难测，此刻四下动静微妙，你放缓脚步细细思量应对之法。",
+      "conditions": {
+        "professions": [
+          "merchant"
+        ]
+      },
+      "choices": [
+        {
+          "label": "抛出自己掌握的行情换取暗盘秘闻",
+          "req": {
+            "attr": "int",
+            "dc": 13
+          },
+          "success": {
+            "text": "你一番精准判断赢得众掌柜敬重，不仅白得珍贵差价线索，还顺手做成一笔二十八两中介单。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "众掌柜口风极严，你只套出些寻常消息。",
+            "hpPct": -0.06,
+            "silver": 0
+          }
+        },
+        {
+          "label": "安静斟茶旁听记下几处涨跌",
+          "success": {
+            "text": "不动声色记牢两地货源缺口，受益匪浅。",
+            "silver": 4,
+            "ration": 0,
+            "merit": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "gn_13",
+      "isOriginal": true,
+      "region": "any",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "散镖急托护信",
+      "body": "官道驿口一名受伤的独行信使认出你的镖师身份，愿出二十五两现银托你顺路将一封火漆密函捎往前方城镇镖局。行旅匆匆间忽逢此变，是顺势出手还是抽身避嫌，全凭你当下决断。",
+      "conditions": {
+        "professions": [
+          "escort"
+        ]
+      },
+      "choices": [
+        {
+          "label": "按镖行规矩验封接下顺路散镖",
+          "req": {
+            "attr": "per",
+            "dc": 12
+          },
+          "success": {
+            "text": "你确认封口无违禁物后稳妥接下，按时送达赚得二十五两镖银与江湖信誉。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "沿途遇上两拨窥探毛贼，好在你经验老道平安护住密函。",
+            "hpPct": -0.06,
+            "silver": 0
+          }
+        },
+        {
+          "label": "婉拒急托免得节外生枝",
+          "success": {
+            "text": "信使理解地拱手另寻他人，你按原定节奏前行。",
+            "silver": 4,
+            "ration": 0,
+            "merit": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "gn_14",
+      "isOriginal": true,
+      "region": "any",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "官道协查窃贼",
+      "body": "前方集镇刚发生一起连环入室盗窃案，当地差役人手不足，见你亮出捕快腰牌便恳请你顺道排查官道可疑挑夫。风尘仆仆的赶路途中陡生插曲，你按住腰间行囊与兵刃，迅速权衡得失。",
+      "conditions": {
+        "professions": [
+          "constable"
+        ]
+      },
+      "choices": [
+        {
+          "label": "慧眼识破伪装成货郎的飞贼",
+          "req": {
+            "attr": "per",
+            "dc": 13
+          },
+          "success": {
+            "text": "你一眼看出那挑夫步履轻盈担子却虚浮，当场搜出赃物，领得三十两协查赏银与善功。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "官道人流杂乱未寻到贼踪，只帮着安抚了失主。",
+            "hpPct": -0.06,
+            "silver": 0
+          }
+        },
+        {
+          "label": "留下办案建议后继续赶路",
+          "success": {
+            "text": "差役感激涕零，对你礼敬有加。",
+            "silver": 4,
+            "ration": 0,
+            "merit": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "gn_15",
+      "isOriginal": true,
+      "region": "any",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "官道石碑拓印",
+      "body": "官道古驿旁矗立着一座前代大侠亲笔题字的功德石碑，笔走龙蛇铁画银钩，过往武人常在此驻足感悟。江湖路远风波难测，此刻四下动静微妙，你放缓脚步细细思量应对之法。",
+      "conditions": {
+        "routeTypes": [
+          "imperial_road"
+        ]
+      },
+      "choices": [
+        {
+          "label": "以指代剑临空摹写碑文笔势",
+          "req": {
+            "attr": "mind",
+            "dc": 12
+          },
+          "success": {
+            "text": "铁画银钩间竟暗合发力转折之妙，你临摹半刻修为有所进益。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "日光刺眼看得头晕，只觉字写得确实好看。",
+            "hpPct": -0.06,
+            "silver": 0
+          }
+        },
+        {
+          "label": "在碑荫下歇脚喝口清水",
+          "success": {
+            "text": "片刻小憩让你恢复不少体力。",
+            "silver": 4,
+            "ration": 0,
+            "merit": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "gn_16",
+      "isOriginal": true,
+      "region": "any",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "山径悬藤摘药",
+      "body": "幽深山道石缝里长着一株年份颇足的七叶止血草，根茎紧抓崖壁，下方则是碎石陡坡。行旅匆匆间忽逢此变，是顺势出手还是抽身避嫌，全凭你当下决断。",
+      "conditions": {
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "轻身探崖稳稳采下灵草",
+          "req": {
+            "attr": "agi",
+            "dc": 12
+          },
+          "success": {
+            "text": "你单手攀岩一举采得完整止血草，既可自用疗伤又值二十两银。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "脚下碎石打滑划破靴帮，只扯下半截草叶。",
+            "hpPct": -0.06,
+            "silver": 0
+          }
+        },
+        {
+          "label": "稳妥为上不贪崖边野草",
+          "success": {
+            "text": "平安走过陡坡，分毫不损。",
+            "silver": 4,
+            "ration": 0,
+            "merit": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "gn_17",
+      "isOriginal": true,
+      "region": "any",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "顺水行舟听曲",
+      "body": "客船顺流而下，船尾一名卖唱少女拨动琵琶轻唱江南小调，歌声清越宛转，令满船旅人陶醉。风尘仆仆的赶路途中陡生插曲，你按住腰间行囊与兵刃，迅速权衡得失。",
+      "conditions": {
+        "routeTypes": [
+          "river_waterway"
+        ]
+      },
+      "choices": [
+        {
+          "label": "赏她十两碎银并请唱一首豪迈曲",
+          "req": {
+            "attr": "wil",
+            "dc": 11
+          },
+          "success": {
+            "text": "少女换弹一曲慷慨激昂的侠客行，你听得胸怀大畅，内息随之活跃，修为微增。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "小调婉转悠扬，听得你困意袭来美美打了个盹。",
+            "hpPct": -0.06,
+            "silver": 0
+          }
+        },
+        {
+          "label": "静静倚栏听曲吹江风",
+          "success": {
+            "text": "身心松弛，连日疲惫减轻大半。",
+            "silver": 4,
+            "ration": 0,
+            "merit": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "gn_18",
+      "isOriginal": true,
+      "region": "any",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "荒野枯井避兽",
+      "body": "荒野小径远方传来猛兽低吼，草丛剧烈晃动，四周无树可爬，只有一口早已干涸的砖砌枯井。江湖路远风波难测，此刻四下动静微妙，你放缓脚步细细思量应对之法。",
+      "conditions": {
+        "routeTypes": [
+          "wilds_track"
+        ]
+      },
+      "choices": [
+        {
+          "label": "握紧兵刃迎面震慑惊走野兽",
+          "req": {
+            "attr": "str",
+            "dc": 13
+          },
+          "success": {
+            "text": "你爆喝一声气势如虹，窜出的斑斓猛虎竟被你骇住转身逃入荒林，井旁还捡到十八两旧银。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "猛兽凶悍扑击擦破你衣袖，苦战数合才将其赶跑。",
+            "hpPct": -0.06,
+            "silver": 0
+          }
+        },
+        {
+          "label": "悄然退后绕开草丛避其锋芒",
+          "success": {
+            "text": "不逞一时之勇，安稳绕出荒野。",
+            "silver": 4,
+            "ration": 0,
+            "merit": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "gn_19",
+      "isOriginal": true,
+      "region": "any",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "晨露清风练功",
+      "body": "东方刚泛起鱼肚白，田野山林间晨露晶莹，空气清新得仿佛能涤尽肺腑浊气，正是武者采气练功的绝佳时辰。行旅匆匆间忽逢此变，是顺势出手还是抽身避嫌，全凭你当下决断。",
+      "conditions": {
+        "periods": [
+          "dawn",
+          "morning"
+        ]
+      },
+      "choices": [
+        {
+          "label": "停步迎朝霞吐纳半个时辰",
+          "req": {
+            "attr": "qi",
+            "dc": 11
+          },
+          "success": {
+            "text": "一口先天朝霞紫气入腹，你顿觉经脉通畅、真气充沛，武学修为悄然精进。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "晨露湿寒冻得你连打喷嚏，草草收功上路。",
+            "hpPct": -0.06,
+            "silver": 0
+          }
+        },
+        {
+          "label": "趁清凉晨光多赶十里好路",
+          "success": {
+            "text": "晨间气爽脚程飞快，省下不少精力。",
+            "silver": 4,
+            "ration": 0,
+            "merit": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "gn_20",
+      "isOriginal": true,
+      "region": "any",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "残阳破驿投宿",
+      "body": "天色彻底暗下，前不着村后不着店，路旁只有一座屋顶漏风的破旧草棚，里面已生着一堆火，坐着两名沉默的斗笠客。风尘仆仆的赶路途中陡生插曲，你按住腰间行囊与兵刃，迅速权衡得失。",
+      "conditions": {
+        "periods": [
+          "dusk",
+          "night"
+        ]
+      },
+      "choices": [
+        {
+          "label": "大方拱手借火同宿并暗留警觉",
+          "req": {
+            "attr": "per",
+            "dc": 12
+          },
+          "success": {
+            "text": "你看出二人只是普通走脚镖客，彼此相安无事还互换了干粮与十五两路途消息。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "你整夜不敢合眼守着兵刃，天亮时虽无事却颇为疲惫。",
+            "hpPct": -0.06,
+            "silver": 0
+          }
+        },
+        {
+          "label": "宁可多走五里夜路赶往前方客栈",
+          "success": {
+            "text": "虽然耗费气力，但在客栈睡了个安稳踏实觉。",
+            "silver": 4,
+            "ration": 0,
+            "merit": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "gn_21",
+      "isOriginal": true,
+      "region": "any",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "春泥花雨踏青",
+      "body": "阳春三月细风和煦，道旁野桃李花开满山坡，落英缤纷铺满小径，偶有踏青书生在坡上赋诗饮酒。江湖路远风波难测，此刻四下动静微妙，你放缓脚步细细思量应对之法。",
+      "conditions": {
+        "seasons": [
+          "spring"
+        ]
+      },
+      "choices": [
+        {
+          "label": "应邀饮一杯春酒聊表江湖雅兴",
+          "req": {
+            "attr": "con",
+            "dc": 11
+          },
+          "success": {
+            "text": "春酒甘醇舒筋活血，书生们听闻你江湖阅历佩服不已，临别赠你十五两盘缠与点心。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "春酒后劲不小喝得微醺，歇了半刻才清醒上路。",
+            "hpPct": -0.06,
+            "silver": 0
+          }
+        },
+        {
+          "label": "含笑婉拒踏着花瓣疾步赶路",
+          "success": {
+            "text": "满袖花香伴你前行，心旷神怡。",
+            "silver": 4,
+            "ration": 0,
+            "merit": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "gn_22",
+      "isOriginal": true,
+      "region": "any",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "秋风落叶拾栗",
+      "body": "深秋山林满地金黄落叶，几棵野生板栗树裂开刺球掉下大片饱满油亮的野板栗。行旅匆匆间忽逢此变，是顺势出手还是抽身避嫌，全凭你当下决断。",
+      "conditions": {
+        "seasons": [
+          "autumn"
+        ]
+      },
+      "choices": [
+        {
+          "label": "采摘一袋野板栗生火烤食",
+          "req": {
+            "attr": "con",
+            "dc": 10
+          },
+          "success": {
+            "text": "炭火烤出的野板栗香甜粉糯，不仅补足干粮，还多装了一袋路上当零嘴。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "剥栗子刺球扎红了指尖，只吃了个半饱。",
+            "hpPct": -0.06,
+            "silver": 0
+          }
+        },
+        {
+          "label": "顺手揣几颗进怀里继续赶路",
+          "success": {
+            "text": "秋风飒爽，脚步轻盈，收拾行囊从容继续赶路。",
+            "silver": 4,
+            "ration": 0,
+            "merit": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "gn_23",
+      "isOriginal": true,
+      "region": "any",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "路边残车遗囊",
+      "body": "岔道荒草丛中歪倒着一辆早已腐朽的无主旧马车，车厢缝隙里似乎卡着一只沾满灰尘的皮质小钱袋。风尘仆仆的赶路途中陡生插曲，你按住腰间行囊与兵刃，迅速权衡得失。",
+      "conditions": {},
+      "choices": [
+        {
+          "label": "细查周围有无机关后取出钱袋",
+          "req": {
+            "attr": "per",
+            "dc": 12
+          },
+          "success": {
+            "text": "你确认只是旧年弃车，打开钱袋竟有二十两完好碎银，白捡一笔意外横财。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "刚伸手便惊出一窝毒蛛，急忙抽手退后险些被咬。",
+            "hpPct": -0.06,
+            "silver": 0
+          }
+        },
+        {
+          "label": "荒野无主之物多半不祥径直绕开",
+          "success": {
+            "text": "心无贪念，平安赶路，收拾行囊从容继续赶路。",
+            "silver": 4,
+            "ration": 0,
+            "merit": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "gn_24",
+      "isOriginal": true,
+      "region": "any",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "游方僧道争辩",
+      "body": "路口茶摊里，一名游方和尚与一名云游道士正为先修心还是先炼气争得面红耳赤，拉住路过的你非要评个高下。江湖路远风波难测，此刻四下动静微妙，你放缓脚步细细思量应对之法。",
+      "conditions": {},
+      "choices": [
+        {
+          "label": "各赞其长道出心气合一之理",
+          "req": {
+            "attr": "int",
+            "dc": 12
+          },
+          "success": {
+            "text": "僧道二人听罢如醍醐灌顶双双拜服，合赠你二十两茶资与一份吐纳手记。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "你偏向一方惹得另一方不悦，拉扯半天才脱身。",
+            "hpPct": -0.06,
+            "silver": 0
+          }
+        },
+        {
+          "label": "笑称在下只管赶路不懂玄理",
+          "success": {
+            "text": "二人尴尬一笑各自喝茶，你轻松抽身。",
+            "silver": 4,
+            "ration": 0,
+            "merit": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "gn_25",
+      "isOriginal": true,
+      "region": "any",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "江湖游医兜药",
+      "body": "驿站门口一名摇着虎撑的江湖游医拦住你，神秘兮兮掏出一瓶号称能增十年功力的大力丸，只卖十五两。行旅匆匆间忽逢此变，是顺势出手还是抽身避嫌，全凭你当下决断。",
+      "conditions": {},
+      "choices": [
+        {
+          "label": "细闻药味戳破其淀粉丸把戏",
+          "req": {
+            "attr": "int",
+            "dc": 12
+          },
+          "success": {
+            "text": "游医见遇上行家连连求饶，主动奉上一包真正管用的金疮药粉与十二两封口茶钱。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "你半信半疑买下一颗吞服，果然只是甜面团，白花十五两。",
+            "hpPct": -0.06,
+            "silver": -15
+          }
+        },
+        {
+          "label": "摆手走开不听江湖郎中忽悠",
+          "success": {
+            "text": "捂紧钱袋安稳前行，收拾行囊从容继续赶路。",
+            "silver": 4,
+            "ration": 0,
+            "merit": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "gn_26",
+      "isOriginal": true,
+      "region": "any",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "断桥老人收过路",
+      "body": "一条本可涉水的小溪上新搭了几块厚木板，一名精瘦老汉坐桥头要收每人三两过桥钱，语气理直气壮。风尘仆仆的赶路途中陡生插曲，你按住腰间行囊与兵刃，迅速权衡得失。",
+      "conditions": {},
+      "choices": [
+        {
+          "label": "爽快付钱换取老汉指点前方近道",
+          "req": {
+            "attr": "wil",
+            "dc": 11
+          },
+          "success": {
+            "text": "老汉收钱后眉开眼笑，果然指了一条省半日脚程的隐秘捷径，物超所值。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "付了钱才发现木板摇摇晃晃险些崴脚。",
+            "hpPct": -0.06,
+            "silver": 0
+          }
+        },
+        {
+          "label": "懒得计较直接踏石涉溪而过",
+          "success": {
+            "text": "你轻功点水掠过溪面，分文未花。",
+            "silver": 4,
+            "ration": 0,
+            "merit": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "gn_27",
+      "isOriginal": true,
+      "region": "any",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "蒙面悍匪拦路试刀",
+      "body": "荒郊野岭一处乱石弯道，一名背负大环刀的独行悍匪横刀当道，狞笑称今日刚练成新刀法，正缺个活人试锋。江湖路远风波难测，此刻四下动静微妙，你放缓脚步细细思量应对之法。",
+      "conditions": {},
+      "choices": [
+        {
+          "label": "迎战悍匪以实力将其击溃",
+          "req": {
+            "attr": "str",
+            "dc": 13
+          },
+          "success": {
+            "text": "你招式老练反手夺下其气势，数合将悍匪击退，对方丢下二十五两盘缠仓皇逃命。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "悍匪刀势凶狠划破你肩甲，苦战方才将其逼退。",
+            "hpPct": -0.06,
+            "silver": 0
+          }
+        },
+        {
+          "label": "展露轻功绕石疾掠甩开疯子",
+          "success": {
+            "text": "不与亡命徒做无谓缠斗，几个纵跃便远去。",
+            "silver": 4,
+            "ration": 0,
+            "merit": 0
+          }
+        },
+        {
+          "label": "【正面死斗】拔兵与悍匪决一高下",
+          "success": {
+            "text": "你冷笑拔兵迎上，山道之上顿时刀光剑影！",
+            "battle": {
+              "enemyName": "试刀悍匪",
+              "enemyTierOffset": 0,
+              "style": "blade",
+              "winText": "你干净利落击败试刀悍匪，缴获三十两银与江湖善功。",
+              "loseText": "悍匪招式刁钻，你勉强脱身，耗损不少气血。",
+              "winSilver": 30,
+              "winMerit": 8
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "gn_28",
+      "isOriginal": true,
+      "region": "any",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "山贼小队打劫商旅",
+      "body": "前方官道拐角传来呼救声，四五名手持钢刀的山贼正围着一对父女商贩抢夺布匹与钱箱。行旅匆匆间忽逢此变，是顺势出手还是抽身避嫌，全凭你当下决断。",
+      "conditions": {},
+      "choices": [
+        {
+          "label": "拔刀相助击溃这伙山贼",
+          "req": {
+            "attr": "str",
+            "dc": 13
+          },
+          "success": {
+            "text": "你杀入阵中连伤二贼，余众惊恐四散，父女商贩跪地磕头奉上二十五两谢银。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "山贼狗急跳墙放暗箭擦伤你手臂，好在保住了商贩父女。",
+            "hpPct": -0.06,
+            "silver": 0
+          }
+        },
+        {
+          "label": "趁乱掷石制造大队官兵赶来假象",
+          "success": {
+            "text": "山贼听见呼喝声惊慌撤退，商贩平安脱险。",
+            "silver": 4,
+            "ration": 0,
+            "merit": 0
+          }
+        },
+        {
+          "label": "【正面清剿】出手全歼劫道山贼",
+          "success": {
+            "text": "你一声清喝纵身跃入官道，与劫道山贼正面交锋！",
+            "battle": {
+              "enemyName": "官道山贼头目",
+              "enemyTierOffset": 0,
+              "style": "blade",
+              "winText": "你亲手擒服山贼头目，商贩重谢三十两银，官府亦记你一笔善功。",
+              "loseText": "山贼人多势众，你护着商贩突围而出，颇受轻伤。",
+              "winSilver": 30,
+              "winMerit": 10
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "gn_29",
+      "isOriginal": true,
+      "region": "any",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "魔道散修暗算偷袭",
+      "body": "黄昏密林小径旁，一名眼神阴冷的魔道散修忽然从树后暴起发难，掌风带着淡淡腥臭，显是想杀人越货。风尘仆仆的赶路途中陡生插曲，你按住腰间行囊与兵刃，迅速权衡得失。",
+      "conditions": {},
+      "choices": [
+        {
+          "label": "凝神拆招反制魔道偷袭",
+          "req": {
+            "attr": "agi",
+            "dc": 13
+          },
+          "success": {
+            "text": "你早有防备侧身避过毒掌，反手将其震伤逼退，捡得二十二两银与正道善功。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "偷袭太过突然你仓促硬接半掌，胸口发闷气血翻涌。",
+            "hpPct": -0.06,
+            "silver": 0
+          }
+        },
+        {
+          "label": "掷出干粮袋虚晃一招借林脱身",
+          "success": {
+            "text": "你迅速脱离树林回到宽阔官道，魔修不敢追出。",
+            "silver": 4,
+            "ration": 0,
+            "merit": 0
+          }
+        },
+        {
+          "label": "【迎头痛击】与魔道散修正面一战",
+          "success": {
+            "text": "你冷哼一声不退反进，运起内息正面迎击魔道散修！",
+            "battle": {
+              "enemyName": "阴煞魔修",
+              "enemyTierOffset": 0,
+              "style": "palm",
+              "winText": "你荡平阴煞魔修，替武林除一害，收获三十两银与善功。",
+              "loseText": "魔修阴毒诡谲，你虽力战脱身却也受了些内震。",
+              "winSilver": 30,
+              "winMerit": 10
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "gn_30",
+      "isOriginal": true,
+      "region": "any",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "落魄琴师典当古琴",
+      "body": "小镇当铺门前，一名面容清癯的落魄琴师正抱着一张焦尾古琴与刻薄掌柜争执，只因病重无钱买药却不愿贱卖祖传之物。江湖路远风波难测，此刻四下动静微妙，你放缓脚步细细思量应对之法。",
+      "conditions": {},
+      "choices": [
+        {
+          "label": "慷慨资助十二两药钱而不取古琴",
+          "req": {
+            "attr": "wil",
+            "dc": 11
+          },
+          "success": {
+            "text": "琴师热泪盈眶，当街为你弹奏一曲安魂古调，曲罢你顿觉内息空明，江湖善名远播。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "琴师连声道谢记下你名号，承诺他日必报。",
+            "hpPct": -0.06,
+            "silver": 0
+          }
+        },
+        {
+          "label": "帮他介绍镇上识货的雅士买家",
+          "success": {
+            "text": "古琴卖出了公道好价，琴师感念你的仗义奉上十两谢银。",
+            "silver": -12,
+            "ration": 0,
+            "merit": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": "gn_31",
+      "isOriginal": true,
+      "region": "any",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "荒村老井打水奇遇",
+      "body": "干渴之际你在荒村古井打水，木桶提上来时竟沉得异常，倒出清水一看，桶底赫然沉着一枚湿漉漉的旧银锭。行旅匆匆间忽逢此变，是顺势出手还是抽身避嫌，全凭你当下决断。",
+      "conditions": {},
+      "choices": [
+        {
+          "label": "清洗银锭并留心查看井口周边",
+          "req": {
+            "attr": "per",
+            "dc": 11
+          },
+          "success": {
+            "text": "确认是荒村早年埋藏的无主旧物，你稳稳收入二十两银并痛饮清泉。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "提桶时麻绳突然绷断，银锭噗通又掉回井底，白忙一场。",
+            "hpPct": -0.06,
+            "silver": 0
+          }
+        },
+        {
+          "label": "只取清泉解渴不贪井底旧物",
+          "success": {
+            "text": "清凉井水滋润肺腑，心境坦荡。",
+            "silver": 4,
+            "ration": 0,
+            "merit": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "gn_32",
+      "isOriginal": true,
+      "region": "any",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "过路货郎兜售奇杂",
+      "body": "山道树荫下，一名背着高高货架的货郎摇着拨浪鼓歇脚，架子上针头线脑、干粮药粉一应俱全。风尘仆仆的赶路途中陡生插曲，你按住腰间行囊与兵刃，迅速权衡得失。",
+      "conditions": {},
+      "choices": [
+        {
+          "label": "细心淘选发现一件压箱底好药",
+          "req": {
+            "attr": "per",
+            "dc": 12
+          },
+          "success": {
+            "text": "你花少许铜钱从杂物堆里淘出两包真材实料的止血散，折算赚了十八两银。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "翻找半天都是寻常日用品，只买了块麦芽糖解馋。",
+            "hpPct": -0.06,
+            "silver": 0
+          }
+        },
+        {
+          "label": "花六两银补足两份干粮便走",
+          "success": {
+            "text": "行囊干粮充足，赶路无忧。",
+            "silver": 4,
+            "ration": 1,
+            "merit": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "gn_33",
+      "isOriginal": true,
+      "region": "any",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "驿道石凳拾得残页",
+      "body": "官道凉亭石凳缝隙里夹着两页被风吹散的手抄武学笔记，虽不知哪位前辈遗落，字里行间却颇具见地。江湖路远风波难测，此刻四下动静微妙，你放缓脚步细细思量应对之法。",
+      "conditions": {},
+      "choices": [
+        {
+          "label": "静坐亭中通读残页体会其中巧劲",
+          "req": {
+            "attr": "int",
+            "dc": 12
+          },
+          "success": {
+            "text": "你反复琢磨两页笔记，竟对自身招式衔接有了新悟，修为精进。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "字体龙飞凤舞实在难以辨认，看了半天只认出几个标点。",
+            "hpPct": -0.06,
+            "silver": 0
+          }
+        },
+        {
+          "label": "用石块压好残页留待失主折返",
+          "success": {
+            "text": "君子不夺人所爱，心头坦然。",
+            "silver": 4,
+            "ration": 0,
+            "merit": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "gn_34",
+      "isOriginal": true,
+      "region": "any",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "野狗争食救幼犬",
+      "body": "集镇巷口几条恶犬正围咬一只毛色雪白的小土狗，小狗躲在墙角瑟瑟发抖。行旅匆匆间忽逢此变，是顺势出手还是抽身避嫌，全凭你当下决断。",
+      "conditions": {},
+      "choices": [
+        {
+          "label": "喝退恶犬替小狗包扎并喂半块饼",
+          "req": {
+            "attr": "con",
+            "dc": 10
+          },
+          "success": {
+            "text": "小狗欢快摇尾竟叼出一只埋在墙根的旧荷包报恩，里面装着十五两碎银。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "恶犬凶狠龇牙费了点功夫才赶走。",
+            "hpPct": -0.06,
+            "silver": 0
+          }
+        },
+        {
+          "label": "挥动树枝赶跑恶犬便转身离去",
+          "success": {
+            "text": "小狗平安钻回主人院子，你继续赶路。",
+            "silver": 4,
+            "ration": 0,
+            "merit": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "gn_35",
+      "isOriginal": true,
+      "region": "any",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "古树雷击焦木",
+      "body": "路旁一棵被雷劈断的大槐树树心焦黑，却散发出一股奇异的雷击枣木清香，不少道门中人愿高价收购。风尘仆仆的赶路途中陡生插曲，你按住腰间行囊与兵刃，迅速权衡得失。",
+      "conditions": {},
+      "choices": [
+        {
+          "label": "劈下一块完整雷击木心收好",
+          "req": {
+            "attr": "str",
+            "dc": 12
+          },
+          "success": {
+            "text": "你运劲切下一块色泽紫黑的雷击木心，卖给城镇道观稳赚二十二两银。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "焦木脆硬一劈就碎成黑渣，弄得满手黑灰。",
+            "hpPct": -0.06,
+            "silver": 0
+          }
+        },
+        {
+          "label": "敬畏天雷威严绕树而行",
+          "success": {
+            "text": "安稳赶路不碰雷击之木，收拾行囊从容继续赶路。",
+            "silver": 4,
+            "ration": 0,
+            "merit": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "gn_36",
+      "isOriginal": true,
+      "region": "any",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "同行客商染风寒",
+      "body": "官道同行的一名中年客商淋雨受寒高烧不退，缩在路边草堆里直打哆嗦，眼看支撑不住。江湖路远风波难测，此刻四下动静微妙，你放缓脚步细细思量应对之法。",
+      "conditions": {},
+      "choices": [
+        {
+          "label": "喂服随身伤药并护送至前方医馆",
+          "req": {
+            "attr": "con",
+            "dc": 12
+          },
+          "success": {
+            "text": "客商退烧后感激涕零，当场奉上二十两酬谢与一包家乡特产干粮。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "照看病患耽搁了半个时辰，自己也累得够呛。",
+            "hpPct": -0.06,
+            "silver": 0
+          }
+        },
+        {
+          "label": "留下一份干粮并托前方驿卒派车来接",
+          "success": {
+            "text": "善举助人，心安理得，收拾行囊从容继续赶路。",
+            "silver": 4,
+            "ration": 0,
+            "merit": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "gn_37",
+      "isOriginal": true,
+      "region": "any",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "集市杂耍吞火",
+      "body": "路过热闹集镇，街头杂耍班子正表演口喷烈火与胸口碎大石，围观孩童欢呼雀跃，班主托着铜锣讨彩头。行旅匆匆间忽逢此变，是顺势出手还是抽身避嫌，全凭你当下决断。",
+      "conditions": {},
+      "choices": [
+        {
+          "label": "随手赏十两银并细看其吐气闭气法",
+          "req": {
+            "attr": "qi",
+            "dc": 11
+          },
+          "success": {
+            "text": "你从杂耍艺人的粗浅闭气法里反而印证了一处换气小窍门，修为微增。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "看得哈哈大笑权当放松心情。",
+            "hpPct": -0.06,
+            "silver": 0
+          }
+        },
+        {
+          "label": "挤出人群趁早出镇赶路",
+          "success": {
+            "text": "未耽搁行程，步伐稳健，收拾行囊从容继续赶路。",
+            "silver": 4,
+            "ration": 0,
+            "merit": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "gn_38",
+      "isOriginal": true,
+      "region": "any",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "山谷回声练啸",
+      "body": "空旷幽深的山谷四壁光滑，轻轻一声咳嗽便能激起层层叠叠的悠长回音。风尘仆仆的赶路途中陡生插曲，你按住腰间行囊与兵刃，迅速权衡得失。",
+      "conditions": {},
+      "choices": [
+        {
+          "label": "借山谷回声练习狮子吼吐纳发声",
+          "req": {
+            "attr": "qi",
+            "dc": 12
+          },
+          "success": {
+            "text": "你长啸一声震落枝头枯叶，胸中郁结之气尽数吐出，内功修为精进。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "吼得太猛嗓子发哑，连喝三大口凉水才缓过来。",
+            "hpPct": -0.06,
+            "silver": 0
+          }
+        },
+        {
+          "label": "静静感受山谷清幽继续前行",
+          "success": {
+            "text": "山风拂面，耳清目明，收拾行囊从容继续赶路。",
+            "silver": 4,
+            "ration": 0,
+            "merit": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "gn_39",
+      "isOriginal": true,
+      "region": "any",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "驿站马夫修车轮",
+      "body": "官驿院子里，老马夫正满头大汗给货车套铁箍，独木难支屡屡滑脱。江湖路远风波难测，此刻四下动静微妙，你放缓脚步细细思量应对之法。",
+      "conditions": {},
+      "choices": [
+        {
+          "label": "搭手帮老马夫压紧铁箍钉牢木榫",
+          "req": {
+            "attr": "str",
+            "dc": 11
+          },
+          "success": {
+            "text": "二人配合默契一刻钟便修好车轮，老马夫欢喜奉上十五两茶钱并免费替你照料坐骑。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "铁箍滚烫烫红了手背，好在总算套上了。",
+            "hpPct": -0.06,
+            "silver": 0
+          }
+        },
+        {
+          "label": "站在一旁聊几句沿途官道近况",
+          "success": {
+            "text": "得知前方五十里路况平顺，心里踏实。",
+            "silver": 4,
+            "ration": 0,
+            "merit": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "gn_40",
+      "isOriginal": true,
+      "region": "any",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "荒野弃碑藏药",
+      "body": "荒道一座无名老墓前的石供桌下，似有人新近藏了一只防水蜡丸，旁无字条。行旅匆匆间忽逢此变，是顺势出手还是抽身避嫌，全凭你当下决断。",
+      "conditions": {},
+      "choices": [
+        {
+          "label": "谨慎剖开蜡丸辨别药性",
+          "req": {
+            "attr": "int",
+            "dc": 12
+          },
+          "success": {
+            "text": "你闻香辨出这是上等行军活血丹，服用半颗气血大复，余下还值十八两银。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "药味辛辣难辨真假，为防毒害只得弃之。",
+            "hpPct": -0.06,
+            "silver": 0
+          }
+        },
+        {
+          "label": "来历不明之物绝不轻易触碰",
+          "success": {
+            "text": "江湖险恶小心为上，安然离去。",
+            "silver": 4,
+            "ration": 0,
+            "merit": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "gn_41",
+      "isOriginal": true,
+      "region": "any",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "渡头老妪卖热粥",
+      "body": "清晨寒气未散，渡口码头的老妪支起大锅叫卖滚烫咸肉小米粥，热气腾腾香气四溢。风尘仆仆的赶路途中陡生插曲，你按住腰间行囊与兵刃，迅速权衡得失。",
+      "conditions": {},
+      "choices": [
+        {
+          "label": "花五两银痛饮两大碗热粥暖身",
+          "req": {
+            "attr": "con",
+            "dc": 10
+          },
+          "success": {
+            "text": "热粥下肚浑身暖透，连日赶路损耗的气血迅速恢复。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "粥略微烫嘴吹了半天才喝完，倒也暖胃。",
+            "hpPct": -0.06,
+            "silver": 0
+          }
+        },
+        {
+          "label": "多买一竹筒热粥带着路上喝",
+          "success": {
+            "text": "一路都有暖食相伴，收拾行囊从容继续赶路。",
+            "silver": 4,
+            "ration": 1,
+            "merit": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "gn_42",
+      "isOriginal": true,
+      "region": "any",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "路遇豪强欺压货郎",
+      "body": "镇外岔路口，两名满身酒气的豪强家奴强行扣下挑担货郎的货物，扬言要白拿两匹细布给自家少爷做衣。江湖路远风波难测，此刻四下动静微妙，你放缓脚步细细思量应对之法。",
+      "conditions": {},
+      "choices": [
+        {
+          "label": "冷喝一声出手夺回细布还给货郎",
+          "req": {
+            "attr": "str",
+            "dc": 12
+          },
+          "success": {
+            "text": "你一招卸掉家奴力道吓得二人抱头鼠窜，货郎千恩万谢塞给你十五两谢银与善名。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "家奴撒泼滚地纠缠半刻才灰溜溜逃走。",
+            "hpPct": -0.06,
+            "silver": 0
+          }
+        },
+        {
+          "label": "高声提醒家奴前方正有六扇门巡差经过",
+          "success": {
+            "text": "家奴心虚丢下细布溜走，省去动手麻烦。",
+            "silver": 4,
+            "ration": 0,
+            "merit": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "gn_43",
+      "isOriginal": true,
+      "region": "any",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "荒岭野花采蜜茶",
+      "body": "晴日荒岭开满大片金黄野菊花，蜂蝶飞舞，清香扑鼻，正是晒制清火菊花茶的好材料。行旅匆匆间忽逢此变，是顺势出手还是抽身避嫌，全凭你当下决断。",
+      "conditions": {},
+      "choices": [
+        {
+          "label": "采摘一布袋野菊花留作泡茶",
+          "req": {
+            "attr": "per",
+            "dc": 11
+          },
+          "success": {
+            "text": "野菊花清肝明目，一路泡水喝下精神格外饱满，余下还能卖十五两银。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "不留神踩到泥坑弄脏了靴子，只摘了一小把。",
+            "hpPct": -0.06,
+            "silver": 0
+          }
+        },
+        {
+          "label": "赏花片刻便迈步继续行程",
+          "success": {
+            "text": "心情明朗，倦意全消，收拾行囊从容继续赶路。",
+            "silver": 4,
+            "ration": 0,
+            "merit": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "gn_44",
+      "isOriginal": true,
+      "region": "any",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "夜间宿营防蛇蚁",
+      "body": "扎营在干燥山坡上，入夜前你发现附近石缝有不少蚂蚁成群搬家，按老江湖经验多半预示次日有雨或蛇虫出没。风尘仆仆的赶路途中陡生插曲，你按住腰间行囊与兵刃，迅速权衡得失。",
+      "conditions": {},
+      "choices": [
+        {
+          "label": "提前挖好排水沟并撒一圈草木灰",
+          "req": {
+            "attr": "int",
+            "dc": 11
+          },
+          "success": {
+            "text": "一夜安眠无虫无湿，清晨醒来精力充沛，还在沟边捡到一枚前人遗落的十五两银簪。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "忙活半天其实半夜并没下雨，权当练了身手。",
+            "hpPct": -0.06,
+            "silver": 0
+          }
+        },
+        {
+          "label": "换到更高更干燥的大青石上歇息",
+          "success": {
+            "text": "干爽安稳度过一夜，收拾行囊从容继续赶路。",
+            "silver": 4,
+            "ration": 0,
+            "merit": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "gn_45",
+      "isOriginal": true,
+      "region": "any",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "十字路口江湖碑",
+      "body": "天下通衢的十字路口立着一块刻满各路方向与里数的青石碑，几名初入江湖的少年正对照简图兴奋地商量游历路线。江湖路远风波难测，此刻四下动静微妙，你放缓脚步细细思量应对之法。",
+      "conditions": {},
+      "choices": [
+        {
+          "label": "笑着指点少年几句江湖赶路经验",
+          "req": {
+            "attr": "wil",
+            "dc": 11
+          },
+          "success": {
+            "text": "少年们崇拜不已连声称谢，临别奉上一包家乡干粮与十五两敬茶银，你也重温了初出茅庐的豪情。",
+            "silver": 20,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "少年们兴致太高缠着问东问西，聊得你口干舌燥。",
+            "hpPct": -0.06,
+            "silver": 0
+          }
+        },
+        {
+          "label": "微微颔首继续踏上自己的江湖路",
+          "success": {
+            "text": "望着他们朝气蓬勃的背影，你脚步愈发坚定。",
+            "silver": 4,
+            "ration": 0,
+            "merit": 0
+          }
+        }
+      ]
+    }
+  ]
+}

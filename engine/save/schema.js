@@ -171,6 +171,17 @@ function normalizeV3Containers(state) {
   if (!isRecord(state.curios)) {
     state.curios = {};
   }
+  if (!isRecord(state.travelFlags)) {
+    state.travelFlags = {};
+  }
+  if (!isRecord(state.travelCooldowns)) {
+    state.travelCooldowns = {};
+  }
+  const rawTravelCount = Number(state.travelCount);
+  state.travelCount = Number.isFinite(rawTravelCount) && rawTravelCount >= 0 ? Math.floor(rawTravelCount) : 0;
+  if (state.lastRouteType !== null && typeof state.lastRouteType !== "string") {
+    state.lastRouteType = null;
+  }
   if (isRecord(state.taiko)) {
     if (!isRecord(state.taiko.professions)) state.taiko.professions = {};
     if (!isRecord(state.taiko.betrayedSects)) state.taiko.betrayedSects = {};

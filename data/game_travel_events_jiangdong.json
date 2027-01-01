@@ -1,0 +1,1802 @@
+{
+  "pack": "jiangdong_eastsea",
+  "events": [
+    {
+      "id": "jd_01",
+      "isOriginal": true,
+      "region": "zone_jiangdong",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "烟雨乌篷借伞",
+      "body": "江东细雨如丝，渡口石阶上一名抱琴书生衣衫湿透正发愁过江，见你撑伞登舟便拱手商借半席避雨，愿以一幅字画相酬。江东水汽氤氲，远处画舫灯影与市声交织，这桩插曲看似寻常却暗藏门道。",
+      "conditions": {
+        "regions": [
+          "zone_jiangdong"
+        ],
+        "routeTypes": [
+          "river_waterway"
+        ],
+        "weathers": [
+          "rain",
+          "fog"
+        ]
+      },
+      "choices": [
+        {
+          "label": "欣然让出半席共渡烟雨江",
+          "req": {
+            "attr": "int",
+            "dc": 11
+          },
+          "success": {
+            "text": "二人舟中品茶论剑颇为投机，上岸后书生赠你一卷精妙墨宝，转手可得二十两银。",
+            "silver": 20,
+            "practice": 4,
+            "karma": 0
+          },
+          "fail": {
+            "text": "船舱略显拥挤，书生虽多番致谢，倒也平安渡江。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "顺手送他一把备用油纸伞",
+          "success": {
+            "text": "书生深深一揖，赞你江东少见的热肠侠客。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "jd_02",
+      "isOriginal": true,
+      "region": "zone_jiangdong",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "姑苏绸庄急单",
+      "body": "江东青石驿道旁，一名绸庄大管事焦急拦截商旅，称府上急缺一批北地药材或皮货交差，愿出高价现银收购零星商货。细雨微风掠过青石与江面，江东地界人情世故最重分寸，你从容思量对策。",
+      "conditions": {
+        "regions": [
+          "zone_jiangdong"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ],
+        "hasCargo": true
+      },
+      "choices": [
+        {
+          "label": "抓住商机议定高价成交一笔",
+          "req": {
+            "attr": "int",
+            "dc": 12
+          },
+          "success": {
+            "text": "你从容报出公道高价，管事爽快拍板，让你净赚二十八两现银。",
+            "silver": 20,
+            "practice": 4,
+            "karma": 0
+          },
+          "fail": {
+            "text": "管事精于算计压下价码，你只小赚十两辛苦钱。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "婉拒散卖留着整批货进大城",
+          "success": {
+            "text": "管事遗憾拱手，顺口告诉你姑苏码头近来船运顺畅。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "jd_03",
+      "isOriginal": true,
+      "region": "zone_jiangdong",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "漕帮水寨收例",
+      "body": "运河拐弯处两艘挂着漕帮大旗的快船横在江心，几名赤膊汉子敲着铜锣索要过水茶钱，态度颇为强硬。烟波浩渺间过往客商络绎不绝，你驻足片刻，细细衡量眼前得失。",
+      "conditions": {
+        "regions": [
+          "zone_jiangdong"
+        ],
+        "routeTypes": [
+          "river_waterway"
+        ]
+      },
+      "choices": [
+        {
+          "label": "亮出江湖规矩与实力震慑漕帮",
+          "req": {
+            "attr": "wil",
+            "dc": 13
+          },
+          "success": {
+            "text": "你气息沉稳抱拳切口对答如流，漕帮头目见是行家立刻赔笑放行，还回赠十两茶礼。",
+            "silver": 20,
+            "practice": 4,
+            "karma": 0
+          },
+          "fail": {
+            "text": "对方见你人单势孤纠缠不休，你只得丢下十二两茶钱息事宁人。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "递上十两茶钱买个水路平安",
+          "success": {
+            "text": "漕帮汉子哈哈一笑移开船头，还帮你顺风推了一篙。",
+            "silver": -10,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "jd_04",
+      "isOriginal": true,
+      "region": "zone_jiangdong",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "江东世家诗会",
+      "body": "古镇湖心亭挂满彩灯，江东世家子弟正举办雅集诗会，门童笑邀衣冠整洁的过客留句题壁，佳作者赏银二十两。江东水汽氤氲，远处画舫灯影与市声交织，这桩插曲看似寻常却暗藏门道。",
+      "conditions": {
+        "regions": [
+          "zone_jiangdong"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ]
+      },
+      "choices": [
+        {
+          "label": "提笔留下一首豪迈江湖绝句",
+          "req": {
+            "attr": "int",
+            "dc": 13
+          },
+          "success": {
+            "text": "满座宾客拍案称奇，世家公子当场奉上二十五两润笔银与一壶佳酿。",
+            "silver": 20,
+            "practice": 4,
+            "karma": 0
+          },
+          "fail": {
+            "text": "字迹略显潦草未能夺魁，门童仍客气奉上一盒桂花糕。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "隔岸赏景片刻便继续行程",
+          "success": {
+            "text": "丝竹之声伴你走出古镇，心情颇为舒畅。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "jd_05",
+      "isOriginal": true,
+      "region": "zone_jiangdong",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "竹海暗藏剑痕",
+      "body": "江东翠竹林幽深清静，数十竿老竹上留着齐整如刀切的斜口，切面光滑如镜，显是有剑道高手不久前在此试剑。细雨微风掠过青石与江面，江东地界人情世故最重分寸，你从容思量对策。",
+      "conditions": {
+        "regions": [
+          "zone_jiangdong"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "顺着竹口走势揣摩剑意轨迹",
+          "req": {
+            "attr": "per",
+            "dc": 13
+          },
+          "success": {
+            "text": "你驻足观摩半刻，竟从中领悟几分轻灵迅捷的截击手法，修为精进。",
+            "silver": 20,
+            "practice": 4,
+            "karma": 0
+          },
+          "fail": {
+            "text": "风吹竹叶沙沙作响，你看了许久只觉眼花缭乱。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "砍两节青竹做成盛水竹筒",
+          "success": {
+            "text": "新制竹筒清香实用，装满山泉让你赶路倍感清爽。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "jd_06",
+      "isOriginal": true,
+      "region": "zone_jiangdong",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "江鲜渔船叫卖",
+      "body": "清晨江面薄雾未散，一艘渔船满载刚打上来的肥美江鲈与河蟹，老渔夫笑着招呼过路渡船现煮鲜鱼汤。烟波浩渺间过往客商络绎不绝，你驻足片刻，细细衡量眼前得失。",
+      "conditions": {
+        "regions": [
+          "zone_jiangdong"
+        ],
+        "routeTypes": [
+          "river_waterway"
+        ]
+      },
+      "choices": [
+        {
+          "label": "花八两银痛饮一锅鲜美鱼汤",
+          "req": {
+            "attr": "con",
+            "dc": 10
+          },
+          "success": {
+            "text": "奶白鱼汤鲜掉眉毛，吃罢浑身暖洋洋的，气血与内息大幅恢复。",
+            "silver": 20,
+            "practice": 4,
+            "karma": 0
+          },
+          "fail": {
+            "text": "鱼刺颇多你吃得小心翼翼，倒也饱腹暖身。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "买两条晒干鱼干充作干粮",
+          "success": {
+            "text": "干鱼咸香耐放，替行囊添了实惠补给。",
+            "silver": 5,
+            "ration": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "jd_07",
+      "isOriginal": true,
+      "region": "zone_jiangdong",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "古桥石狮藏匣",
+      "body": "江东一座年久失修的青石拱桥头，石狮张开的嘴里隐约卡着一只油布小卷，过往行人竟都未曾留意。江东水汽氤氲，远处画舫灯影与市声交织，这桩插曲看似寻常却暗藏门道。",
+      "conditions": {
+        "regions": [
+          "zone_jiangdong"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ]
+      },
+      "choices": [
+        {
+          "label": "探手取出油布卷细查来历",
+          "req": {
+            "attr": "per",
+            "dc": 12
+          },
+          "success": {
+            "text": "油布内竟是二十两无主碎银与一页前人手抄的江东水路暗礁图。",
+            "silver": 20,
+            "practice": 4,
+            "karma": 0
+          },
+          "fail": {
+            "text": "你刚伸手便惊动一只栖息狮口的毒蜂，手背肿了个包，只得作罢。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "不动暗藏之物以免卷入私怨",
+          "success": {
+            "text": "你淡淡瞥了一眼继续过桥，省去潜在麻烦。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "jd_08",
+      "isOriginal": true,
+      "region": "zone_jiangdong",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "梅雨山道泥滑",
+      "body": "江东梅雨绵绵，青石山径覆满湿滑青苔，一名挑着瓷器担子的窑工脚下一滑眼看就要连人带担摔下石阶。细雨微风掠过青石与江面，江东地界人情世故最重分寸，你从容思量对策。",
+      "conditions": {
+        "regions": [
+          "zone_jiangdong"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ],
+        "weathers": [
+          "rain",
+          "storm"
+        ]
+      },
+      "choices": [
+        {
+          "label": "疾步上前一把托住瓷器扁担",
+          "req": {
+            "attr": "agi",
+            "dc": 12
+          },
+          "success": {
+            "text": "你脚步稳如磐石稳稳托起担子，瓷器分毫未损，窑工千恩万谢奉上二十两酬银。",
+            "silver": 20,
+            "practice": 4,
+            "karma": 0
+          },
+          "fail": {
+            "text": "青苔太滑你跟着摔了个屁股墩，好歹护住窑工没受重伤。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "提醒窑工换走草坡缓道下山",
+          "success": {
+            "text": "窑工连声称谢，送你一只精致青瓷小茶杯。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "jd_09",
+      "isOriginal": true,
+      "region": "zone_jiangdong",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "夜航水匪摸舷",
+      "body": "月黑风高，渡船行至江东芦苇浅湾时，水下忽悄无声息冒出三名嘴衔短刀的水匪，正欲攀着船帮摸上甲板。烟波浩渺间过往客商络绎不绝，你驻足片刻，细细衡量眼前得失。",
+      "conditions": {
+        "regions": [
+          "zone_jiangdong"
+        ],
+        "routeTypes": [
+          "river_waterway"
+        ],
+        "periods": [
+          "dusk",
+          "night"
+        ]
+      },
+      "choices": [
+        {
+          "label": "听水声辨位一举击退水匪",
+          "req": {
+            "attr": "per",
+            "dc": 13
+          },
+          "success": {
+            "text": "你抢先挥兵击落攀舷水匪，余贼见暴露急忙潜回水底，甲板上遗落二十两贼银。",
+            "silver": 20,
+            "practice": 4,
+            "karma": 0
+          },
+          "fail": {
+            "text": "水匪身手滑溜如泥鳅，你虽将其赶走却湿了大半衣襟。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "敲响船头铜锣惊动岸边巡船",
+          "success": {
+            "text": "锣声震彻江面，水匪不敢恋战迅速遁去。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "jd_10",
+      "isOriginal": true,
+      "region": "zone_jiangdong",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "丝茶牙行拉客",
+      "body": "江东水镇码头边，两名丝茶牙行的伙计为抢生意吵得面红耳赤，见你气度沉稳便争相递上名帖请你评理。江东水汽氤氲，远处画舫灯影与市声交织，这桩插曲看似寻常却暗藏门道。",
+      "conditions": {
+        "regions": [
+          "zone_jiangdong"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ],
+        "professions": [
+          "merchant"
+        ]
+      },
+      "choices": [
+        {
+          "label": "凭商道老练眼光点破货色优劣",
+          "req": {
+            "attr": "int",
+            "dc": 12
+          },
+          "success": {
+            "text": "你一眼辨出新茶陈茶差别，公道评断赢得双边佩服，领了二十两茶水谢仪。",
+            "silver": 20,
+            "practice": 4,
+            "karma": 0
+          },
+          "fail": {
+            "text": "两家各执一词吵得你头大，只得敷衍几句抽身离去。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "顺势打听江东各城丝绸差价",
+          "success": {
+            "text": "你白嫖了一手最新行市消息，满载而归。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "jd_11",
+      "isOriginal": true,
+      "region": "zone_jiangdong",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "茶山姑娘采青",
+      "body": "江东翠绿茶山春风和煦，几名采茶姑娘正唱着吴侬软语山歌采摘明前嫩芽，见你路过笑着递来一捧刚炒好的新茶。细雨微风掠过青石与江面，江东地界人情世故最重分寸，你从容思量对策。",
+      "conditions": {
+        "regions": [
+          "zone_jiangdong"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "掏出十两银买下一罐明前新茶",
+          "req": {
+            "attr": "mind",
+            "dc": 11
+          },
+          "success": {
+            "text": "一路清茶相伴灵台舒爽，你赶路时顺带运转内息，修为颇有进益。",
+            "silver": 20,
+            "practice": 4,
+            "karma": 0
+          },
+          "fail": {
+            "text": "新茶清香怡人，喝罢只觉神清气爽。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "拱手赞美山歌借道前行",
+          "success": {
+            "text": "茶山歌声悠扬，洗去你半日旅途疲惫。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "jd_12",
+      "isOriginal": true,
+      "region": "zone_jiangdong",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "画舫歌伎遗帕",
+      "body": "一座雕花画舫掠过船侧，一阵江风吹落一方绣着梅花的素绢手帕，正好飘落在你肩头，帕角似裹着一枚沉甸甸的小玉坠。烟波浩渺间过往客商络绎不绝，你驻足片刻，细细衡量眼前得失。",
+      "conditions": {
+        "regions": [
+          "zone_jiangdong"
+        ],
+        "routeTypes": [
+          "river_waterway"
+        ]
+      },
+      "choices": [
+        {
+          "label": "运劲将手帕玉坠稳稳抛回画舫",
+          "req": {
+            "attr": "agi",
+            "dc": 12
+          },
+          "success": {
+            "text": "你手法轻巧精准，手帕稳稳落回窗台，画舫内传来一声轻笑，随从抛来二十两赏银致谢。",
+            "silver": 20,
+            "practice": 4,
+            "karma": 0
+          },
+          "fail": {
+            "text": "江风忽转吹偏了手帕，幸好船夫撑篙帮着捞回。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "高声呼喊请画舫靠拢取回",
+          "success": {
+            "text": "画舫主人感念君子风度，隔江拱手致意。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "jd_13",
+      "isOriginal": true,
+      "region": "zone_jiangdong",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "石板街武馆踢馆",
+      "body": "路过江东小镇，一家小武馆门前围满看客，一名嚣张外乡拳师正踩着门匾挑衅，年迈馆主气得脸色涨红却无力应战。江东水汽氤氲，远处画舫灯影与市声交织，这桩插曲看似寻常却暗藏门道。",
+      "conditions": {
+        "regions": [
+          "zone_jiangdong"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ]
+      },
+      "choices": [
+        {
+          "label": "上台三招击败嚣张拳师解围",
+          "req": {
+            "attr": "str",
+            "dc": 13
+          },
+          "success": {
+            "text": "你拳脚利落三招将踢馆拳师逼下石阶，满街叫好，馆主感激奉上二十五两谢银与药酒。",
+            "silver": 20,
+            "practice": 4,
+            "karma": 0
+          },
+          "fail": {
+            "text": "那拳师下盘甚稳，你苦战十余合才将其逼退，略耗气血。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "劝散围观人群替老馆主保住体面",
+          "success": {
+            "text": "你沉声几句化解冲突，老馆主连声道谢。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "jd_14",
+      "isOriginal": true,
+      "region": "zone_jiangdong",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "古刹听雨借宿",
+      "body": "雷雨突至，你避入江东一座临湖小庵檐下，老尼慈悲端来一碗姜汤，顺口谈起湖中近来常有黑衣人夜间划舟出入。细雨微风掠过青石与江面，江东地界人情世故最重分寸，你从容思量对策。",
+      "conditions": {
+        "regions": [
+          "zone_jiangdong"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "喝罢姜汤细问黑衣人去向",
+          "req": {
+            "attr": "per",
+            "dc": 12
+          },
+          "success": {
+            "text": "你记下黑衣人常去的荒洲方位，顺路排查竟拾得遗落赃银二十二两。",
+            "silver": 20,
+            "practice": 4,
+            "karma": 0
+          },
+          "fail": {
+            "text": "老尼所知不多，喝完暖姜汤待雨停便安心上路。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "留下五两香火钱合十辞别",
+          "success": {
+            "text": "姜汤驱寒，你精神饱满地重新启程。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "jd_15",
+      "isOriginal": true,
+      "region": "zone_jiangdong",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "浮萍断桨救人",
+      "body": "运河急弯处一叶小渔舟撞上桥墩侧翻，不会水性的货郎抱着半截断桨在激流里挣扎呼救。烟波浩渺间过往客商络绎不绝，你驻足片刻，细细衡量眼前得失。",
+      "conditions": {
+        "regions": [
+          "zone_jiangdong"
+        ],
+        "routeTypes": [
+          "river_waterway"
+        ]
+      },
+      "choices": [
+        {
+          "label": "纵身入水将货郎托举上岸",
+          "req": {
+            "attr": "body",
+            "dc": 12
+          },
+          "success": {
+            "text": "你水性娴熟一把揪住货郎衣领游回岸边，货郎跪地磕头奉上二十两救命谢银。",
+            "silver": 20,
+            "practice": 4,
+            "karma": 0
+          },
+          "fail": {
+            "text": "水流太急你呛了两口江水，好在成功把人救了上来。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "抛下船头救生竹排拉人上船",
+          "success": {
+            "text": "众人合力扯回竹排，货郎平安脱险连声称谢。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "jd_16",
+      "isOriginal": true,
+      "region": "zone_jiangdong",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "江东捕快暗哨",
+      "body": "江东水镇牌坊茶楼二层，两名伪装成茶客的六扇门暗哨频频打量你腰间兵刃，显然已将你的行踪记入簿册。江东水汽氤氲，远处画舫灯影与市声交织，这桩插曲看似寻常却暗藏门道。",
+      "conditions": {
+        "regions": [
+          "zone_jiangdong"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ],
+        "minKarma": 30
+      },
+      "choices": [
+        {
+          "label": "从容结账借人群掩护脱身",
+          "req": {
+            "attr": "agi",
+            "dc": 13
+          },
+          "success": {
+            "text": "你借着街市喧闹拐入水巷搭上乌篷船，轻松甩脱暗哨追踪。",
+            "silver": 20,
+            "practice": 4,
+            "karma": 0
+          },
+          "fail": {
+            "text": "暗哨紧追不舍，你绕了半个镇子耗去不少气力才脱身。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "改走城外田埂绕开繁华水镇",
+          "success": {
+            "text": "虽多沾了一脚泥巴，却稳稳避开官府耳目。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "jd_17",
+      "isOriginal": true,
+      "region": "zone_jiangdong",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "紫竹林采笋",
+      "body": "雨后江东竹林冒出大片肥嫩春笋，山民正背着竹篓忙碌采挖，清香弥漫山谷。细雨微风掠过青石与江面，江东地界人情世故最重分寸，你从容思量对策。",
+      "conditions": {
+        "regions": [
+          "zone_jiangdong"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "帮忙采挖半篓春笋换取干粮",
+          "req": {
+            "attr": "con",
+            "dc": 11
+          },
+          "success": {
+            "text": "你手脚麻利挖了满满一筐，山民大喜分你两份油焖笋干与十两工钱。",
+            "silver": 20,
+            "practice": 4,
+            "karma": 0
+          },
+          "fail": {
+            "text": "竹根盘错难挖，忙活半刻弄得满手泥巴。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "买几根鲜嫩竹笋路上烤食",
+          "success": {
+            "text": "清甜脆嫩的烤竹笋让你胃口大开。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "jd_18",
+      "isOriginal": true,
+      "region": "zone_jiangdong",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "运河闸口候船",
+      "body": "运河石闸正在蓄水调节水位，十余艘船只排起长队等候开闸，船客们聚在堤岸石墩上闲聊江湖奇闻。烟波浩渺间过往客商络绎不绝，你驻足片刻，细细衡量眼前得失。",
+      "conditions": {
+        "regions": [
+          "zone_jiangdong"
+        ],
+        "routeTypes": [
+          "river_waterway"
+        ]
+      },
+      "choices": [
+        {
+          "label": "凑上前听客商闲谈收集情报",
+          "req": {
+            "attr": "int",
+            "dc": 11
+          },
+          "success": {
+            "text": "你从闲谈里拼凑出一条颇有价值的商路涨价风声，心里有了盘算。",
+            "silver": 20,
+            "practice": 4,
+            "karma": 0
+          },
+          "fail": {
+            "text": "多是些真假难辨的市井八卦，权当打发等船时辰。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "趁候船间隙在堤岸打坐调息",
+          "success": {
+            "text": "半个时辰静坐让你内息圆融，疲惫尽消。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "jd_19",
+      "isOriginal": true,
+      "region": "zone_jiangdong",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "桑林救火护蚕",
+      "body": "江东大片桑园边缘不知被谁遗落火种引燃枯草，浓烟滚滚逼近蚕房，几名蚕农急得哭喊救火。江东水汽氤氲，远处画舫灯影与市声交织，这桩插曲看似寻常却暗藏门道。",
+      "conditions": {
+        "regions": [
+          "zone_jiangdong"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ]
+      },
+      "choices": [
+        {
+          "label": "运起掌风卷土扑灭枯草火势",
+          "req": {
+            "attr": "qi",
+            "dc": 12
+          },
+          "success": {
+            "text": "你连拍数掌扬起沙土瞬间压灭火舌，保住整片桑园，蚕农凑出二十两谢银与丝帕。",
+            "silver": 20,
+            "practice": 4,
+            "karma": 0
+          },
+          "fail": {
+            "text": "浓烟呛得你连咳不止，忙活一阵总算扑灭明火。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "帮忙提水浇湿蚕房木墙隔离火源",
+          "success": {
+            "text": "火势被成功阻断在蚕房之外，蚕农对你感激不尽。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "jd_20",
+      "isOriginal": true,
+      "region": "zone_jiangdong",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "碧水夕照渔歌",
+      "body": "晚霞将江东河面染成一片碎金，渔舟唱晚，微风拂面令人心旷神怡。细雨微风掠过青石与江面，江东地界人情世故最重分寸，你从容思量对策。",
+      "conditions": {
+        "regions": [
+          "zone_jiangdong"
+        ],
+        "routeTypes": [
+          "river_waterway"
+        ],
+        "weathers": [
+          "clear"
+        ]
+      },
+      "choices": [
+        {
+          "label": "立于船头迎风练剑舒展筋骨",
+          "req": {
+            "attr": "agi",
+            "dc": 11
+          },
+          "success": {
+            "text": "清风伴剑意，你一气呵成演练完套路，只觉身法更加灵动自如。",
+            "silver": 20,
+            "practice": 4,
+            "karma": 0
+          },
+          "fail": {
+            "text": "船身微晃你收势略显仓促，倒也活动开了筋骨。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "斜倚船舷静赏落日余晖",
+          "success": {
+            "text": "难得的清闲片刻让你气血与心神尽数舒缓。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "es_01",
+      "isOriginal": true,
+      "region": "zone_east_sea",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "东海浓雾礁影",
+      "body": "东海骤起伸手不见五指的白茫茫海雾，船头瞭望手忽惊呼前方水面隐现锯齿状黑礁，海船惯性极大眼看就要撞上。海鸥盘旋于桅杆之上，你迎风而立稳住身形，心里迅速权衡起利弊。",
+      "conditions": {
+        "regions": [
+          "zone_east_sea"
+        ],
+        "routeTypes": [
+          "sea_route"
+        ],
+        "weathers": [
+          "sea_fog",
+          "fog"
+        ]
+      },
+      "choices": [
+        {
+          "label": "跃上桅杆听浪声指挥舵手避礁",
+          "req": {
+            "attr": "per",
+            "dc": 13
+          },
+          "success": {
+            "text": "你耳力绝佳辨明暗礁回浪方位，指挥海船惊险擦礁而过，船东重谢二十五两银。",
+            "silver": 20,
+            "practice": 4,
+            "karma": 0
+          },
+          "fail": {
+            "text": "雾气太厚船底仍蹭掉一块木板，众人忙活半晌才堵住渗水。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "立刻下锚停船等待海雾散去",
+          "success": {
+            "text": "虽耽搁了半日航程，全船却安然无恙。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "es_02",
+      "isOriginal": true,
+      "region": "zone_east_sea",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "狂风怒涛护帆",
+      "body": "东海黑云压海，巨浪拍打甲板高过船舷，主帆缆绳被狂风扯得吱嘎作响眼看就要绷断，水手们被浪打得站立不稳。海风带着咸湿水汽拍打船舷，茫茫东海瞬息万变，容不得半点大意疏忽。",
+      "conditions": {
+        "regions": [
+          "zone_east_sea"
+        ],
+        "routeTypes": [
+          "sea_route"
+        ],
+        "weathers": [
+          "storm"
+        ]
+      },
+      "choices": [
+        {
+          "label": "运足千斤坠稳住船身拉紧主帆缆",
+          "req": {
+            "attr": "body",
+            "dc": 14
+          },
+          "success": {
+            "text": "你双脚如生根般钉在甲板，生生拉稳主帆助海船劈浪而出，全船水手奉你为恩人，凑出三十两谢银。",
+            "silver": 20,
+            "practice": 4,
+            "karma": 0
+          },
+          "fail": {
+            "text": "一个大浪拍来将你掀翻在甲板，呛了几口咸海水却仍死死攥住缆绳。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "协助水手降下半帆顺浪漂航",
+          "success": {
+            "text": "海船虽偏离航线些许，好在平安度过风暴。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "es_03",
+      "isOriginal": true,
+      "region": "zone_east_sea",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "海盗快舟截航",
+      "body": "晴朗海面忽从礁岛后窜出两艘挂着骷髅黑旗的快舟，海盗挥舞弯刀怪叫着抛来飞爪，企图勾住商船抢劫。浪涛翻涌间天水一色，远航路上每一回抉择都关乎全船安危与机缘。",
+      "conditions": {
+        "regions": [
+          "zone_east_sea"
+        ],
+        "routeTypes": [
+          "sea_route"
+        ]
+      },
+      "choices": [
+        {
+          "label": "斩断飞爪并掷石击沉一艘快舟",
+          "req": {
+            "attr": "str",
+            "dc": 13
+          },
+          "success": {
+            "text": "你力贯兵刃连斩三根铁链，又震碎敌舟船头木板，海盗吓得调头狂逃，船主奉上二十八两赏银。",
+            "silver": 20,
+            "practice": 4,
+            "karma": 0
+          },
+          "fail": {
+            "text": "海盗箭矢齐发划破你衣袖，一番激战总算将敌舟逼退。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "配合船长张满风帆全速甩开海盗",
+          "success": {
+            "text": "商船借着顺风疾驰十里，将海盗快舟远远甩在身后。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "es_04",
+      "isOriginal": true,
+      "region": "zone_east_sea",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "海市蜃楼幻景",
+      "body": "风平浪静的东海远方海天交接处，竟浮现出一座云雾缭绕的仙山楼阁倒影，似真似幻，令水手们纷纷跪拜惊叹。海鸥盘旋于桅杆之上，你迎风而立稳住身形，心里迅速权衡起利弊。",
+      "conditions": {
+        "regions": [
+          "zone_east_sea"
+        ],
+        "routeTypes": [
+          "sea_route"
+        ]
+      },
+      "choices": [
+        {
+          "label": "凝神观摩幻景稳守灵台心境",
+          "req": {
+            "attr": "wil",
+            "dc": 13
+          },
+          "success": {
+            "text": "你看透虚妄而不为所动，反从海天壮阔中悟出一丝心境豁达，修为精进。",
+            "silver": 20,
+            "practice": 4,
+            "karma": 0
+          },
+          "fail": {
+            "text": "凝视过久眼眶酸涩，险些心神晃动，急忙移开目光。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "收起好奇心低头清点随身干粮",
+          "success": {
+            "text": "踏实赶路不受海市奇景干扰。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "es_05",
+      "isOriginal": true,
+      "region": "zone_east_sea",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "海外番商易珍",
+      "body": "海船停靠东海补给小岛时，一艘深目高鼻的海外番商船主动靠拢，愿以东海珍珠与香料高价换取你船上的中原丝瓷。海风带着咸湿水汽拍打船舷，茫茫东海瞬息万变，容不得半点大意疏忽。",
+      "conditions": {
+        "regions": [
+          "zone_east_sea"
+        ],
+        "routeTypes": [
+          "sea_route"
+        ],
+        "hasCargo": true
+      },
+      "choices": [
+        {
+          "label": "细辨珍珠成色敲定一笔厚利交易",
+          "req": {
+            "attr": "int",
+            "dc": 13
+          },
+          "success": {
+            "text": "你识破假珠挑走上等南珠，净赚三十两银子。",
+            "silver": 20,
+            "practice": 4,
+            "karma": 0
+          },
+          "fail": {
+            "text": "番商言语不通闹出些许价码误会，最后只微赚八两。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "只换取几桶新鲜淡水与海鱼干",
+          "success": {
+            "text": "船上淡水干粮补足，远航更加安心。",
+            "silver": 5,
+            "ration": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "es_06",
+      "isOriginal": true,
+      "region": "zone_east_sea",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "巨鲸跃海奇观",
+      "body": "船侧百丈外深蓝海面轰然破开，一头庞大如小山般的巨鲸腾空跃起又重重砸落，激起冲天白浪，船身剧烈摇晃。浪涛翻涌间天水一色，远航路上每一回抉择都关乎全船安危与机缘。",
+      "conditions": {
+        "regions": [
+          "zone_east_sea"
+        ],
+        "routeTypes": [
+          "sea_route"
+        ]
+      },
+      "choices": [
+        {
+          "label": "借船身颠簸练习下盘桩功",
+          "req": {
+            "attr": "body",
+            "dc": 12
+          },
+          "success": {
+            "text": "你在起伏甲板上稳如泰山，反倒借此练透了几分重心转移之妙，武学修为精进。",
+            "silver": 20,
+            "practice": 4,
+            "karma": 0
+          },
+          "fail": {
+            "text": "浪头太猛你没站稳撞在船栏上，揉着腰直咧嘴。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "抓紧缆绳静观巨鲸游远",
+          "success": {
+            "text": "天地造化之壮阔令你心胸开阔，倦意全消。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "es_07",
+      "isOriginal": true,
+      "region": "zone_east_sea",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "漂流木筏救水手",
+      "body": "海面漂浮着一具简陋木筏，上面躺着一名晒得脱皮的落难水手，气息微弱，怀里却死死抱着一只防水油布袋。海鸥盘旋于桅杆之上，你迎风而立稳住身形，心里迅速权衡起利弊。",
+      "conditions": {
+        "regions": [
+          "zone_east_sea"
+        ],
+        "routeTypes": [
+          "sea_route"
+        ]
+      },
+      "choices": [
+        {
+          "label": "放下小艇救起水手并喂水施救",
+          "req": {
+            "attr": "con",
+            "dc": 11
+          },
+          "success": {
+            "text": "水手苏醒后感激涕零，从油布袋里掏出二十两碎银与一张东海海流图相赠。",
+            "silver": 20,
+            "practice": 4,
+            "karma": 0
+          },
+          "fail": {
+            "text": "海浪起伏拉人费了不少力气，好在成功将水手救上甲板。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "将淡水与干粮抛下并通知前方港船救援",
+          "success": {
+            "text": "水手得水保命，朝你挥手致谢。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "es_08",
+      "isOriginal": true,
+      "region": "zone_east_sea",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "离华岛外奇香",
+      "body": "航船途经离华岛外围海域，海雾里隐约飘来一阵沁人心脾却又令人昏沉的淡雅花香，几名水手开始眼神迷离。海风带着咸湿水汽拍打船舷，茫茫东海瞬息万变，容不得半点大意疏忽。",
+      "conditions": {
+        "regions": [
+          "zone_east_sea"
+        ],
+        "routeTypes": [
+          "sea_route"
+        ],
+        "weathers": [
+          "sea_fog"
+        ]
+      },
+      "choices": [
+        {
+          "label": "运起清心内息喝醒迷茫水手",
+          "req": {
+            "attr": "wil",
+            "dc": 13
+          },
+          "success": {
+            "text": "你一声清喝如晨钟暮鼓震散迷香，保住海船未偏航触礁，船长重谢二十两银。",
+            "silver": 20,
+            "practice": 4,
+            "karma": 0
+          },
+          "fail": {
+            "text": "花香颇为诡异，你也略觉头晕，赶紧用湿布捂住口鼻。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "立刻命船转向远离奇香海域",
+          "success": {
+            "text": "海船迅速驶出雾区，众人很快恢复清明。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "es_09",
+      "isOriginal": true,
+      "region": "zone_east_sea",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "三霄岛外巡舟",
+      "body": "远望三霄岛轮廓隐现，两艘挂着罗教白莲旗帜的快舟在航道外游弋，虽未主动挑衅，船上武人目光却充满审视。浪涛翻涌间天水一色，远航路上每一回抉择都关乎全船安危与机缘。",
+      "conditions": {
+        "regions": [
+          "zone_east_sea"
+        ],
+        "routeTypes": [
+          "sea_route"
+        ]
+      },
+      "choices": [
+        {
+          "label": "不动声色展露沉稳气机威慑",
+          "req": {
+            "attr": "qi",
+            "dc": 13
+          },
+          "success": {
+            "text": "你负手立于船头气机内敛而厚重，罗教巡舟不敢轻举妄动，悄然退去。",
+            "silver": 20,
+            "practice": 4,
+            "karma": 0
+          },
+          "fail": {
+            "text": "对方船头高声盘问来意，气氛紧张，折腾半刻才互相错船。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "嘱咐船夫挂出普通商旗低速通过",
+          "success": {
+            "text": "海船平安驶离敏感海域，未生事端。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "es_10",
+      "isOriginal": true,
+      "region": "zone_east_sea",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "海鸟筑巢桅杆",
+      "body": "两只洁白海鸥落到桅杆横木上久久不飞，老水手笑说这是前方百里内必有避风良港或鱼群的吉兆。海鸥盘旋于桅杆之上，你迎风而立稳住身形，心里迅速权衡起利弊。",
+      "conditions": {
+        "regions": [
+          "zone_east_sea"
+        ],
+        "routeTypes": [
+          "sea_route"
+        ]
+      },
+      "choices": [
+        {
+          "label": "顺着海鸟飞向撒网捕捞海鱼",
+          "req": {
+            "attr": "per",
+            "dc": 11
+          },
+          "success": {
+            "text": "一网下去竟捞起半舱银亮海鱼，全船大快朵颐还多出两份晒干鱼干。",
+            "silver": 20,
+            "practice": 4,
+            "karma": 0
+          },
+          "fail": {
+            "text": "撒网时机慢了半拍只捞起几条小杂鱼，引得水手善意哄笑。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "分给海鸟几粒饼屑讨个吉利",
+          "success": {
+            "text": "海鸥欢鸣绕船三圈飞去，航程顺风顺水。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "es_11",
+      "isOriginal": true,
+      "region": "zone_east_sea",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "沉船浮木拾宝",
+      "body": "退潮浅海处漂浮着一艘旧年沉船的朽木残骸，缠绕在海藻间的铜扣木箱若隐若现。海风带着咸湿水汽拍打船舷，茫茫东海瞬息万变，容不得半点大意疏忽。",
+      "conditions": {
+        "regions": [
+          "zone_east_sea"
+        ],
+        "routeTypes": [
+          "sea_route"
+        ]
+      },
+      "choices": [
+        {
+          "label": "潜入浅海捞起铜扣木箱",
+          "req": {
+            "attr": "agi",
+            "dc": 13
+          },
+          "success": {
+            "text": "你一口气潜下海底捞起木箱，撬开后得二十五两前朝金银碎块。",
+            "silver": 20,
+            "practice": 4,
+            "karma": 0
+          },
+          "fail": {
+            "text": "海底暗流汹涌且海藻缠脚，你险些呛水只得空手浮上水面。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "海下凶险莫测不贪横财",
+          "success": {
+            "text": "你稳坐甲板继续航行，平安为上。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "es_12",
+      "isOriginal": true,
+      "region": "zone_east_sea",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "渔村晒盐争执",
+      "body": "海船靠岸买水时，村口盐田边两名盐户正为引潮水渠被堵争吵不休，眼看就要拿铁锹动武。浪涛翻涌间天水一色，远航路上每一回抉择都关乎全船安危与机缘。",
+      "conditions": {
+        "regions": [
+          "zone_east_sea"
+        ],
+        "routeTypes": [
+          "sea_route"
+        ]
+      },
+      "choices": [
+        {
+          "label": "上前调解并帮手疏通潮渠",
+          "req": {
+            "attr": "str",
+            "dc": 12
+          },
+          "success": {
+            "text": "你三下五除二搬开堵渠大石，两家盐户化干戈为玉帛，送你两包雪白海盐值十五两银。",
+            "silver": 20,
+            "practice": 4,
+            "karma": 0
+          },
+          "fail": {
+            "text": "渠底淤泥太深弄脏靴子，总算平息了争吵。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "打满淡水默默离村登船",
+          "success": {
+            "text": "不沾渔村琐事，按时扬帆起航。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "es_13",
+      "isOriginal": true,
+      "region": "zone_east_sea",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "海夜荧光浪潮",
+      "body": "深夜东海无风，船尾划开的水道竟泛起大片幽蓝荧光，犹如星河坠海，美得令人屏息。海鸥盘旋于桅杆之上，你迎风而立稳住身形，心里迅速权衡起利弊。",
+      "conditions": {
+        "regions": [
+          "zone_east_sea"
+        ],
+        "routeTypes": [
+          "sea_route"
+        ],
+        "periods": [
+          "night"
+        ]
+      },
+      "choices": [
+        {
+          "label": "借夜海静谧打坐观想星海",
+          "req": {
+            "attr": "mind",
+            "dc": 12
+          },
+          "success": {
+            "text": "心神融入漫天星斗与幽蓝海波，你只觉经脉通透，内功修为有所精进。",
+            "silver": 20,
+            "practice": 4,
+            "karma": 0
+          },
+          "fail": {
+            "text": "夜风微凉吹得你打了个寒颤，只得回舱歇息。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "安稳入舱睡眠养足精神",
+          "success": {
+            "text": "一夜好眠让你气血恢复饱满。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "es_14",
+      "isOriginal": true,
+      "region": "zone_east_sea",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "老船长讲海怪",
+      "body": "甲板夜话，缺了颗门牙的老船长呷一口烈酒，绘声绘色讲起东海深处大妖与上古沉岛的传说，听得水手们鸦雀无声。海风带着咸湿水汽拍打船舷，茫茫东海瞬息万变，容不得半点大意疏忽。",
+      "conditions": {
+        "regions": [
+          "zone_east_sea"
+        ],
+        "routeTypes": [
+          "sea_route"
+        ]
+      },
+      "choices": [
+        {
+          "label": "细心追问海图暗流与旧闻细节",
+          "req": {
+            "attr": "int",
+            "dc": 12
+          },
+          "success": {
+            "text": "老船长见你懂行，私下把几处东海避风暗港画在你的地图上，又赠十两赌酒彩头。",
+            "silver": 20,
+            "practice": 4,
+            "karma": 0
+          },
+          "fail": {
+            "text": "多是醉后吹牛之言，不过听得倒也解闷。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "回敬老船长一碗烈酒同乐",
+          "success": {
+            "text": "全船气氛融洽，水手们划桨格外卖力。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "es_15",
+      "isOriginal": true,
+      "region": "zone_east_sea",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "海岛采摘椰果",
+      "body": "航船停靠无名小岛补充淡水，沙滩椰林硕果累累，树干高耸光滑却不易攀爬。浪涛翻涌间天水一色，远航路上每一回抉择都关乎全船安危与机缘。",
+      "conditions": {
+        "regions": [
+          "zone_east_sea"
+        ],
+        "routeTypes": [
+          "sea_route"
+        ]
+      },
+      "choices": [
+        {
+          "label": "施展轻功蹬树摘下数枚鲜椰",
+          "req": {
+            "attr": "agi",
+            "dc": 12
+          },
+          "success": {
+            "text": "你三两下跃上树梢摘下满满一袋清甜椰果，既解渴又充作干粮，还分润水手换了十五两银。",
+            "silver": 20,
+            "practice": 4,
+            "karma": 0
+          },
+          "fail": {
+            "text": "树干太滑你溜了下来擦破掌心，只捡到两颗落果。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "在树下捡拾完好落果充饥",
+          "success": {
+            "text": "清凉椰汁下肚，暑气顿消。",
+            "silver": 5,
+            "ration": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "es_16",
+      "isOriginal": true,
+      "region": "zone_east_sea",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "走私海船避检",
+      "body": "傍晚海面上一艘无灯黑船贴着礁石疾驶，船上人见你所乘商船靠得太近，竟抛来一袋碎银示意你装作没看见。海鸥盘旋于桅杆之上，你迎风而立稳住身形，心里迅速权衡起利弊。",
+      "conditions": {
+        "regions": [
+          "zone_east_sea"
+        ],
+        "routeTypes": [
+          "sea_route"
+        ]
+      },
+      "choices": [
+        {
+          "label": "收下二十两封口银默不作声",
+          "req": {
+            "attr": "wil",
+            "dc": 11
+          },
+          "success": {
+            "text": "黑船迅速没入夜色，你白得二十两银，却也不免沾染些许灰色因果。",
+            "silver": 20,
+            "practice": 4,
+            "karma": 5
+          },
+          "fail": {
+            "text": "你犹豫片刻黑船已远去，银袋落海没捞着。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "严词拒绝并记下船型特征",
+          "success": {
+            "text": "你守住江湖正气，船长赞你刚正不阿。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "es_17",
+      "isOriginal": true,
+      "region": "zone_east_sea",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "海龟搁浅沙滩",
+      "body": "停船补给时，沙滩上一只背甲宽如石磨的老海龟被渔网缠住动弹不得，正艰难拍打沙地。海风带着咸湿水汽拍打船舷，茫茫东海瞬息万变，容不得半点大意疏忽。",
+      "conditions": {
+        "regions": [
+          "zone_east_sea"
+        ],
+        "routeTypes": [
+          "sea_route"
+        ]
+      },
+      "choices": [
+        {
+          "label": "挥刃割断渔网护送老海龟入海",
+          "req": {
+            "attr": "per",
+            "dc": 11
+          },
+          "success": {
+            "text": "老海龟重归大海后浮出水面三点头，你在它方才躺过的沙坑里捡到一枚圆润海珠值二十两银。",
+            "silver": 20,
+            "practice": 4,
+            "karma": 0
+          },
+          "fail": {
+            "text": "渔网缠得太紧割了半天划破指尖，好在顺利放生海龟。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "叫来水手合力将其抬回深水",
+          "success": {
+            "text": "众人齐心放生海龟，船上氛围喜气洋洋。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "es_18",
+      "isOriginal": true,
+      "region": "zone_east_sea",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "船舱鼠患护粮",
+      "body": "远航数日，船舱底不知何时钻进一窝大老鼠，正啃咬货袋与干粮木箱，厨子急得挥勺乱打却抓不住。浪涛翻涌间天水一色，远航路上每一回抉择都关乎全船安危与机缘。",
+      "conditions": {
+        "regions": [
+          "zone_east_sea"
+        ],
+        "routeTypes": [
+          "sea_route"
+        ]
+      },
+      "choices": [
+        {
+          "label": "耳听八方精准点杀舱底硕鼠",
+          "req": {
+            "attr": "per",
+            "dc": 12
+          },
+          "success": {
+            "text": "你听声辨位眨眼清光鼠患，保住整船口粮，船主感激奉上十八两银与双份干粮。",
+            "silver": 20,
+            "practice": 4,
+            "karma": 0
+          },
+          "fail": {
+            "text": "船舱阴暗狭窄你扑空两次撞疼脑门，勉强赶跑老鼠。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "帮忙把干粮箱全部吊高封严",
+          "success": {
+            "text": "保住了剩余口粮不受损失。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "es_19",
+      "isOriginal": true,
+      "region": "zone_east_sea",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "海港老翁售旧锚",
+      "body": "东海渔港栈桥旁，老船匠正售卖一把海底捞出的玄铁旧船锚钩，虽锈迹斑斑却隐约透着沉重灵性。海鸥盘旋于桅杆之上，你迎风而立稳住身形，心里迅速权衡起利弊。",
+      "conditions": {
+        "regions": [
+          "zone_east_sea"
+        ],
+        "routeTypes": [
+          "sea_route"
+        ]
+      },
+      "choices": [
+        {
+          "label": "细察铁质辨出内藏精铁",
+          "req": {
+            "attr": "int",
+            "dc": 12
+          },
+          "success": {
+            "text": "你花十两买下敲去外锈，竟是一块难得的精铁坯料，转手卖给铁铺净赚二十两。",
+            "silver": 20,
+            "practice": 4,
+            "karma": 0
+          },
+          "fail": {
+            "text": "外强中干只是寻常生铁，权当买个教训。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "婉拒兜售径直登船",
+          "success": {
+            "text": "省下盘缠稳步前行，收拾行囊从容继续赶路。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "es_20",
+      "isOriginal": true,
+      "region": "zone_east_sea",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "顺风满帆疾航",
+      "body": "东海晴空万里，东南信风强劲而平稳，海船张满大帆破浪疾行，海鸥伴飞左右。海风带着咸湿水汽拍打船舷，茫茫东海瞬息万变，容不得半点大意疏忽。",
+      "conditions": {
+        "regions": [
+          "zone_east_sea"
+        ],
+        "routeTypes": [
+          "sea_route"
+        ],
+        "weathers": [
+          "clear"
+        ]
+      },
+      "choices": [
+        {
+          "label": "帮水手调整偏帆借足风势",
+          "req": {
+            "attr": "int",
+            "dc": 11
+          },
+          "success": {
+            "text": "船速陡增三成，提前半日抵达下处海港，船长高兴地免了你船资还赠十两茶钱。",
+            "silver": 20,
+            "practice": 4,
+            "karma": 0
+          },
+          "fail": {
+            "text": "你对海帆不甚精通，调整反倒慢了一丝，水手笑着接回缆绳。",
+            "hpPct": -0.06
+          }
+        },
+        {
+          "label": "盘坐船头迎着海风调息练气",
+          "success": {
+            "text": "清新海风令你心旷神怡，气血内息皆复。",
+            "silver": 5,
+            "ration": 0
+          }
+        }
+      ]
+    }
+  ]
+}
