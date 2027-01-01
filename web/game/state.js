@@ -150,6 +150,7 @@
     audio: { muted: false, volume: 0.65 },
     battle: makeBattle(partyIds[0], partyIds[1] || partyIds[0]),
     silver: 120,
+    hungry: false,
     inventory: [
       { id: "food:军中干粮", qty: 3 },
       { id: "medicine:普通疗伤丹药", qty: 2 },
@@ -191,14 +192,15 @@
     { id: "zuqiao", name: "眉心祖窍", x: 117, y: 44, cost: 50, parent: "yuzhen", stat: "wuxing" },
     { id: "baihui", name: "百会", x: 120, y: 22, cost: 55, parent: "zuqiao", stat: "zhenqi" }
   ];
-  var BREAKTHROUGH_POINTS = [2, 4, 6, 8, 9, 10];
+  var REALM_STAT_CAPS = { 蓄气: 100, 开窍: 160, 外景: 260, 法身: 420, 传说: 650, 造化: 950, 彼岸: 1400 };
+  var BREAKTHROUGH_POINTS = [5, 10, 10, 10, 10, 10];
   var BREAKTHROUGH_COST = {
-    蓄气: { merit: 80, shichen: 2 },
-    开窍: { merit: 200, shichen: 3 },
-    外景: { merit: 600, shichen: 4 },
-    法身: { merit: 1500, shichen: 6 },
-    传说: { merit: 4000, shichen: 8 },
-    造化: { merit: 10000, shichen: 12 }
+    蓄气: { merit: 200, shichen: 2, acupoints: 5, wins: 0, halfInner: 1, halfOuter: 1, fullArts: 0 },
+    开窍: { merit: 1200, shichen: 3, acupoints: 10, wins: 2, halfInner: 0, halfOuter: 0, fullArts: 2 },
+    外景: { merit: 6000, shichen: 4, acupoints: 10, wins: 6, halfInner: 0, halfOuter: 0, fullArts: 4 },
+    法身: { merit: 18000, shichen: 6, acupoints: 10, wins: 10, halfInner: 0, halfOuter: 0, fullArts: 6 },
+    传说: { merit: 48000, shichen: 8, acupoints: 10, wins: 16, halfInner: 0, halfOuter: 0, fullArts: 8 },
+    造化: { merit: 120000, shichen: 12, acupoints: 10, wins: 24, halfInner: 0, halfOuter: 0, fullArts: 10 }
   };
   var EQUIP_SLOTS = ["weaponShort", "weaponMid", "weaponLong", "armor", "treasure", "accessory", "mask"];
   var TECH_SLOTS = ["neigong", "cuipo1", "cuipo2", "huti", "qingling", "tiaoxi"];
@@ -535,6 +537,10 @@
       timelineMode: profile.timelineMode === "free_wanderer" ? "free_wanderer" : "main_shaolin"
     } : resolveLegacyProfile(profile);
     if (cfg.currentPoiId === "poi_shaolin") {
+      if (!cfg.activeQuest && window.GameMissions?.getRealWorldQuests) {
+        var starterQ = window.GameMissions.getRealWorldQuests().find(function (q) { return q.id === "m_shaolin_01"; });
+        if (starterQ) { cfg.activeQuest = starterQ; cfg.missionProgress = { id: starterQ.id, status: "arrived" }; }
+      }
       cfg.activeL2Id = cfg.currentPoiId;
       cfg.realm = "蓄气";
     }
@@ -573,7 +579,7 @@
     )));
     state.companions = Object.fromEntries(state.partyIds.slice(1).map(function (id) {
       var member = state.companions?.[id];
-      return [id, { ...member, equipment: Object.assign(emptyEquipment(), member?.equipment),
+      return [id, { ...member, equipment: hydrateCompanionEquipment(id, member?.equipment),
         equippedTechniques: Object.assign(emptyTechniques(), member?.equippedTechniques) }];
     }));
     state.techniquePractice = Object.fromEntries(Object.entries(state.techniquePractice || {}).map(function ([id, value]) {
@@ -722,6 +728,45 @@
       realm: snapshot.realm, faction: canon?.faction || "江湖散修", portrait: snapshot.portrait || canon?.portrait };
   }
 
+
+  function defaultCompanionEquipment(charId) {
+    var eq = emptyEquipment();
+    var ch = findChar(charId) || {};
+    var name = String(ch.name || "");
+    if (charId === "char_015" || /真慧/.test(name)) {
+      eq.weaponLong = "wp_ex_074";
+      eq.armor = "orig_cotton_robe";
+      return eq;
+    }
+    if (charId === "char_002" || /江芷微/.test(name)) {
+      eq.weaponMid = "wp_ex_068";
+      eq.armor = "orig_reed_armor";
+      return eq;
+    }
+    if (charId === "char_001" || /孟奇/.test(name)) {
+      eq.weaponMid = "wp_ex_069";
+      eq.armor = "orig_reed_armor";
+      return eq;
+    }
+    var blob = name + " " + ((ch.signatures || []).join(" ")) + " " + (ch.faction || "");
+    if (/棍|杖|少林|佛/.test(blob)) eq.weaponLong = "wp_ex_074";
+    else if (/剑/.test(blob)) eq.weaponMid = "wp_ex_068";
+    else if (/刀/.test(blob)) eq.weaponMid = "wp_ex_069";
+    else eq.weaponShort = "orig_river_blade";
+    eq.armor = /少林|僧|佛/.test(blob) ? "orig_cotton_robe" : "orig_reed_armor";
+    return eq;
+  }
+
+  function hydrateCompanionEquipment(charId, rawEq) {
+    var eq = Object.assign(emptyEquipment(), rawEq || {});
+    var hasWeapon = Boolean(eq.weaponShort || eq.weaponMid || eq.weaponLong);
+    var hasArmor = Boolean(eq.armor);
+    if (!hasWeapon && !hasArmor) {
+      return Object.assign(eq, defaultCompanionEquipment(charId));
+    }
+    return eq;
+  }
+
   function getMember(id) {
     if (!id || id === state.protagonistId) return state;
     if (!state.partyIds.includes(id)) return null;
@@ -731,7 +776,7 @@
     var eraRealm = getCanonEraRealm(ch);
     var safeRealm = (saved.realm && !/彼岸|造化|元始|道果/.test(saved.realm)) ? saved.realm : eraRealm;
     return {
-      attrs: ch.attrs, equipment: emptyEquipment(), equippedTechniques: emptyTechniques(),
+      attrs: ch.attrs, equipment: hydrateCompanionEquipment(id, saved.equipment), equippedTechniques: emptyTechniques(),
       ...saved,
       realm: safeRealm
     };
@@ -752,7 +797,7 @@
   function inviteShaolinCompanion() {
     if (shaolinInviteStatus() || !findChar("char_015")) return false;
     set({ partyIds: state.partyIds.concat("char_015"),
-      companions: { ...state.companions, char_015: { equipment: emptyEquipment(), equippedTechniques: emptyTechniques() } } });
+      companions: { ...state.companions, char_015: { equipment: defaultCompanionEquipment("char_015"), equippedTechniques: emptyTechniques() } } });
     emit("party", state.partyIds);
     return true;
   }
@@ -808,6 +853,7 @@
     else inv.push({ id: id, qty: qty });
     rememberOwned(id);
     set({ inventory: inv, ownedIds: state.ownedIds });
+    if (state.hungry && /干粮|food:/i.test(id)) set({ hungry: false });
     emit("inventory", { id: id, qty: getItemQty(id), delta: qty });
     return getItemQty(id);
   }
@@ -1095,26 +1141,53 @@
       addBonuses(art, manual ? manual.stats : entry.stats);
     });
 
-    (member === state ? listPracticeTechniques() : []).forEach(function (art) {
-      var practice = getTechniquePractice(art.id || art.name);
-      if (practice < 25) return;
-      var tier = practice >= 100 ? 4 : practice >= 75 ? 3 : practice >= 50 ? 2 : 1;
-      var name = String(art.name || "");
-      var kind = art.techniqueKind || "";
-      var bonus = {};
-      if (/腿|步|身法/.test(name) || kind === "qingling") bonus.shenfa = tier;
-      else if (/钟|护体|金身/.test(name) || kind === "huti") bonus.gengu = tier;
-      else if (/调息|吐纳|易筋|心法|内功/.test(name) || kind === "tiaoxi") bonus.zhenqi = tier;
-      else bonus.bili = tier;
-      addBonuses(art, bonus);
-    });
+    // M1 P0 Fix: practice stat bonuses apply ONLY to equipped techniques + capped heritage bonus (<= 15) for mastered unequipped manuals
+    if (member === state) {
+      var equippedSet = new Set();
+      TECH_SLOTS.forEach(function (slot) {
+        var entry = techniques[slot];
+        if (!entry) return;
+        var manual = getTechnique(entry);
+        var key = manual ? manual.id : (typeof entry === "object" ? entry.id || entry.name : entry);
+        if (!key || equippedSet.has(key)) return;
+        equippedSet.add(key);
+        var practice = getTechniquePractice(key);
+        if (practice < 25) return;
+        var tier = practice >= 100 ? 4 : practice >= 75 ? 3 : practice >= 50 ? 2 : 1;
+        var tName = String((manual && manual.name) || (typeof entry === "object" ? entry.name : entry) || "");
+        var tKind = (manual && manual.techniqueKind) || slot;
+        var bonus = {};
+        if (/腿|步|身法/.test(tName) || tKind === "qingling") bonus.shenfa = tier;
+        else if (/钟|护体|金身/.test(tName) || tKind === "huti") bonus.gengu = tier;
+        else if (/调息|吐纳|易筋|心法|内功/.test(tName) || tKind === "tiaoxi" || tKind === "neigong") bonus.zhenqi = tier;
+        else bonus.bili = tier;
+        addBonuses(art, bonus);
+      });
+      var heritageUsed = 0;
+      listPracticeTechniques().forEach(function (tech) {
+        if (heritageUsed >= 15) return;
+        var tid = tech.id || tech.name;
+        if (equippedSet.has(tid)) return;
+        if (getTechniquePractice(tid) < 100) return;
+        var hName = String(tech.name || "");
+        var hKind = tech.techniqueKind || "";
+        var statKey = (/腿|步|身法/.test(hName) || hKind === "qingling") ? "shenfa"
+          : (/钟|护体|金身/.test(hName) || hKind === "huti") ? "gengu"
+          : (/调息|吐纳|易筋|心法|内功/.test(hName) || hKind === "tiaoxi" || hKind === "neigong") ? "zhenqi"
+          : "bili";
+        art[statKey] = (art[statKey] || 0) + 1;
+        heritageUsed += 1;
+      });
+    }
 
+    var realmName = REALM_ORDER[realmIndex(member.realm)] || "蓄气";
+    var statCap = REALM_STAT_CAPS[realmName] || 160;
     ATTR_META.forEach(function (meta) {
       var key = meta.key;
       realm[key] = level * (key === "gengu" || key === "zhenqi" ? 2 : 1) + (points[key] || 0);
       gear[key] = gear[key] || 0;
       art[key] = art[key] || 0;
-      attrs[key] = base[key] + realm[key] + gear[key] + art[key];
+      attrs[key] = Math.min(statCap, base[key] + realm[key] + gear[key] + art[key]);
     });
     var result = {
       attrs: attrs,
@@ -1243,45 +1316,25 @@
     var current = realm || state.realm || "蓄气";
     var idx = realmIndex(current);
     if (idx >= REALM_ORDER.length - 1) return { ok: false, missing: ["已至彼岸"], checks: [] };
+    var cfg = BREAKTHROUGH_COST[REALM_ORDER[idx]] || { merit: 200, acupoints: 5, wins: 0, halfInner: 0, halfOuter: 0, fullArts: 0 };
     var wins = Number(state.combatWins) || 0;
     var checks = [];
     function need(label, have, req) {
-      checks.push({ label: label, have: have, req: req, ok: have >= req });
+      if (req > 0) checks.push({ label: label, have: have, req: req, ok: have >= req });
     }
     var half = masteryCount(50);
     var full = masteryCount(100);
-    if (idx === 0) {
-      need("内功心法修至 50%", half.filter(isInnerArt).length, 1);
-      need("武学招式修至 50%", half.filter(function (a) { return !isInnerArt(a); }).length, 1);
-      need("点亮窍穴", state.acupoints.length, 5);
-      need("善功", state.merit, 200);
-    } else if (idx === 1) {
-      need("点亮窍穴", state.acupoints.length, 10);
-      need("功法修至圆满", full.length, 2);
-      need("善功", state.merit, 1500);
-      need("江湖胜绩", wins, 2);
-    } else if (idx === 2) {
-      need("功法修至圆满", full.length, 4);
-      need("善功", state.merit, 8000);
-      need("江湖胜绩", wins, 6);
-    } else if (idx === 3) {
-      need("功法修至圆满", full.length, 6);
-      need("善功", state.merit, 20000);
-      need("江湖胜绩", wins, 10);
-    } else if (idx === 4) {
-      need("功法修至圆满", full.length, 8);
-      need("善功", state.merit, 40000);
-      need("江湖胜绩", wins, 16);
-    } else {
-      need("功法修至圆满", full.length, 10);
-      need("善功", state.merit, 80000);
-      need("江湖胜绩", wins, 24);
-    }
+    need("内功心法修至 50%", half.filter(isInnerArt).length, cfg.halfInner || 0);
+    need("武学招式修至 50%", half.filter(function (a) { return !isInnerArt(a); }).length, cfg.halfOuter || 0);
+    need("点亮窍穴", state.acupoints.length, cfg.acupoints || 0);
+    need("功法修至圆满", full.length, cfg.fullArts || 0);
+    need("善功", state.merit, cfg.merit || 0);
+    need("江湖胜绩", wins, cfg.wins || 0);
     var missing = checks.filter(function (c) { return !c.ok; }).map(function (c) {
       return c.label + " " + c.have + "/" + c.req;
     });
-    var points = (checks.find(function (c) { return c.label === "点亮窍穴"; }) || {}).req || 0;
-    return { ok: missing.length === 0, missing: missing, checks: checks, points: points, next: REALM_ORDER[idx + 1] };
+    var points = cfg.acupoints || 0;
+    return { ok: missing.length === 0, missing: missing, checks: checks, points: points, next: REALM_ORDER[idx + 1], cost: cfg };
   }
 
   function attemptBreakthrough() {
@@ -1292,17 +1345,14 @@
     var cost = BREAKTHROUGH_COST[REALM_ORDER[idx]];
     var gate = breakthroughGate(current);
     if (!gate.ok) return { ok: false, message: "突破条件未足：" + gate.missing.join("；") };
-    var required = gate.points;
     var battle = state.battle ? { ...state.battle, realmKey: realmKeyFor(next) } : makeBattle(state.protagonistId, state.protagonistId);
     battle.realmKey = realmKeyFor(next);
-    var attrs = normalizeAttrs(state.attrs, state.origin, state.originLabel);
-    ATTR_META.forEach(function (meta) {
-      attrs[meta.key] += meta.key === "gengu" || meta.key === "zhenqi" ? 2 : 1;
-    });
-    var elapsed = advanceTime(cost.shichen, "breakthrough", { realm: next, battle: battle, attrs: attrs,
-      merit: state.merit - cost.merit });
+    // M1 P0 Fix: no double stat addition; realm bonus & stat ceiling are computed from state.realm in getComputedStats()
+    var elapsed = advanceTime(cost.shichen, "breakthrough", { realm: next, battle: battle, merit: state.merit - cost.merit });
+    var fresh = getComputedStats();
+    set({ outerMax: fresh.maxHp, innerMax: fresh.maxHp, outerHp: fresh.maxHp, innerHp: fresh.maxHp, guardHp: fresh.maxGuard });
     emit("breakthrough", { from: current, to: next, ...cost });
-    return { ok: true, from: current, to: next, ...elapsed, message: "突破成功，踏入「" + next + "」" };
+    return { ok: true, from: current, to: next, ...elapsed, message: "突破成功，踏入「" + next + "」，属性上限跃升至 " + (REALM_STAT_CAPS[next] || 160) };
   }
 
   function equipmentEmpty() {
@@ -1436,6 +1486,8 @@
     equipTechnique: equipTechnique,
     attemptBreakthrough: attemptBreakthrough,
     breakthroughGate: breakthroughGate,
+    realmStatCaps: REALM_STAT_CAPS,
+    defaultCompanionEquipment: defaultCompanionEquipment,
     DESTINY_PERKS: DESTINY_PERKS,
     getDestinyPerk: getDestinyPerk,
     getCanonEraRealm: getCanonEraRealm,

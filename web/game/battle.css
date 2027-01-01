@@ -593,3 +593,69 @@
   25% { filter: brightness(.65) invert(.82) sepia(.35) drop-shadow(0 0 4px #fff2b7); }
   100% { filter: none; }
 }
+
+/* T-14: Defeated ink-silhouette collapse & Scheme A matte verdict banner */
+.battle-fighter.is-defeated .fighter-art,
+.fighter-art.is-defeated {
+  animation: fighterCollapse 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+  filter: saturate(0.28) brightness(0.76);
+  opacity: 0.84;
+}
+.fighter-art.is-defeated .fighter-sil {
+  animation: none !important;
+}
+@keyframes fighterCollapse {
+  0% { transform: translateX(0) translateY(0) rotate(0deg); }
+  35% { transform: translateX(-10px) translateY(4px) rotate(-5deg); }
+  100% { transform: translateX(-16px) translateY(14px) rotate(0deg); }
+}
+.battle-fighter[data-side="right"].is-defeated .fighter-art,
+.battle-fighter.is-right.is-defeated .fighter-art {
+  animation: fighterCollapseRight 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+}
+@keyframes fighterCollapseRight {
+  0% { transform: translateX(0) translateY(0) rotate(0deg); }
+  35% { transform: translateX(10px) translateY(4px) rotate(5deg); }
+  100% { transform: translateX(16px) translateY(14px) rotate(0deg); }
+}
+.battle-verdict-banner {
+  position: absolute;
+  top: 48px;
+  left: 50%;
+  transform: translate(-50%, -8px);
+  z-index: 12;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 18px;
+  background: rgba(18, 22, 20, 0.94);
+  border: 1px solid rgba(196, 168, 114, 0.52);
+  color: #e6d6b4;
+  font-family: var(--font-serif);
+  letter-spacing: 0.12em;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+.battle-verdict-banner.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.battle-verdict-banner .verdict-seal {
+  display: inline-block;
+  padding: 2px 7px;
+  background: #7f2a24;
+  border: 1px solid rgba(212, 116, 102, 0.55);
+  color: #f3dfd3;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+.battle-verdict-banner .verdict-main {
+  font-size: 14px;
+  font-weight: 700;
+  color: #e7d5ad;
+}
+
+.fighter-position.is-defeated .fighter-art, .fighter-motion.is-defeated .fighter-art { animation: fighterCollapse 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards !important; filter: saturate(0.28) brightness(0.76); opacity: 0.84; }
+.fighter-position[data-side='right'].is-defeated .fighter-art { animation: fighterCollapseRight 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards !important; }

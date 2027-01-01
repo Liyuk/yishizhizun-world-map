@@ -227,7 +227,7 @@
       <div><dt>预计抵达</dt><dd>${clock.estimateArrival(calendar, trip.totalShichen).formatted}</dd></div>
       <div><dt>路网类型</dt><dd>${types.join(" · ") || `${icons.svg("compass")}${trip.estimated ? "距离估算" : "未知路网"}`} · ${trip.li} 里</dd></div>
       <div><dt>消耗</dt><dd>银两 ${trip.silver} 两 · 干粮 ${trip.rations} 份</dd></div>
-      ${food < trip.rations ? `<div><dt>缺粮</dt><dd class="delta-down">尚缺 ${trip.rations - food} 份，空腹赶路会损伤气血</dd></div>` : ""}
+      ${food < trip.rations ? `<div><dt>缺粮</dt><dd class="delta-down">尚缺 ${trip.rations - food} 份，断粮将陷入「饥疲」（脚程变慢、暂停回血）</dd></div>` : ""}
     </dl>`;
   }
 
@@ -635,11 +635,15 @@
     const foodId = window.GameEvents.FOOD_ID;
     const packed = Math.min(trip.rations, gameState.getItemQty(foodId));
     if (packed > 0) gameState.removeItem(foodId, packed);
+    let actualShichen = trip.totalShichen;
     if (packed < trip.rations) {
-      gameState.set({ outerHp: Math.max(1, s.outerHp - 10 * (trip.rations - packed)) });
-      toast("干粮不足，空腹赶路，气血受损");
+      actualShichen = Math.max(trip.totalShichen + 1, Math.round(trip.totalShichen * 1.35));
+      gameState.set({ hungry: true });
+      toast("干粮耗尽，陷入「饥疲」（脚程变慢、行旅禁回血，请就近据点补给）");
+    } else if (s.hungry) {
+      gameState.set({ hungry: false });
     }
-    const elapsed = gameState.advanceTime(trip.totalShichen, "travel");
+    const elapsed = gameState.advanceTime(actualShichen, "travel");
     gameState.set({ currentPoiId: poi.id });
     window.GameMissions.arrive(poi.id);
     toast("抵达「" + poi.name + "」 · " + window.GameCalendar.formatDuration(trip.totalShichen));

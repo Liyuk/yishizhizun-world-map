@@ -2,13 +2,13 @@
   "use strict";
 
   var REALMS = [
-    { id: 0, name: "蓄气", key: "xuqi_kaiqiao", mul: 0.82 },
-    { id: 1, name: "开窍", key: "xuqi_kaiqiao", mul: 0.96 },
-    { id: 2, name: "外景", key: "waijing", mul: 1.28 },
-    { id: 3, name: "法身", key: "fashen", mul: 1.76 },
-    { id: 4, name: "传说", key: "chuanshuo_zaohua_bian", mul: 2.34 },
-    { id: 5, name: "造化", key: "chuanshuo_zaohua_bian", mul: 2.95 },
-    { id: 6, name: "彼岸", key: "chuanshuo_zaohua_bian", mul: 3.60 }
+    { id: 0, name: "蓄气", key: "xuqi_kaiqiao", mul: 1.00, statMul: 1.00, hpMul: 1.00 },
+    { id: 1, name: "开窍", key: "xuqi_kaiqiao", mul: 1.45, statMul: 1.45, hpMul: 1.60 },
+    { id: 2, name: "外景", key: "waijing", mul: 2.35, statMul: 2.35, hpMul: 2.80 },
+    { id: 3, name: "法身", key: "fashen", mul: 3.90, statMul: 3.90, hpMul: 5.00 },
+    { id: 4, name: "传说", key: "chuanshuo_zaohua_bian", mul: 6.60, statMul: 6.60, hpMul: 9.20 },
+    { id: 5, name: "造化", key: "chuanshuo_zaohua_bian", mul: 11.20, statMul: 11.20, hpMul: 16.80 },
+    { id: 6, name: "彼岸", key: "chuanshuo_zaohua_bian", mul: 19.50, statMul: 19.50, hpMul: 31.00 }
   ];
 
   const BATTLEFIELDS = [
@@ -333,14 +333,20 @@
     const tier = (ch.tier === "core" ? 1.07 : ch.tier === "major" ? 1.03 : 1) * (cfg.boss ? 0.98 : 1) * (Number(cfg.sparScale) > 0 ? Math.pow(Number(cfg.sparScale), 0.5) : 1);
     const favored = field?.bonusCamp === ch.camp && field?.bonusCamp;
     const campBoost = favored ? 1.06 : 1;
-    const rank = realm.mul * tier;
+    const statMul = realm.statMul || realm.mul || 1;
+    const hpMul = realm.hpMul || realm.mul || 1;
+    const rank = statMul * tier;
+    const hpRank = hpMul * tier;
     const poolScale = 1;
     const equipment = cfg.equipment || {};
     const { gengu = 52, bili = 52, shenfa = 52, zhenqi = 52, wuxing = 50, dingli = 50 } = stats?.attrs || {};
     const sparScale = Number(cfg.sparScale) > 0 ? Number(cfg.sparScale) : 1;
-    const maxOuter = Math.max(1, Math.round((cfg.maxOuter ?? stats?.maxHp ?? 920 * rank * poolScale) * sparScale));
-    const maxInner = Math.max(1, Math.round((cfg.maxInner ?? stats?.maxHp ?? 860 * rank * poolScale) * sparScale));
-    const maxGuard = Math.max(1, Math.round(cfg.maxGuard ?? stats?.maxGuard ?? 240 * rank * poolScale));
+    const baseOuterPool = cfg.maxOuter != null ? Number(cfg.maxOuter) : ((stats?.maxHp ?? 280) * 2.6 * hpRank * poolScale);
+    const baseInnerPool = cfg.maxInner != null ? Number(cfg.maxInner) : ((stats?.maxHp ?? 260) * 2.5 * hpRank * poolScale);
+    const baseGuardPool = cfg.maxGuard != null ? Number(cfg.maxGuard) : ((stats?.maxGuard ?? 220) * 1.4 * hpRank * poolScale);
+    const maxOuter = Math.max(1, Math.round(baseOuterPool * sparScale));
+    const maxInner = Math.max(1, Math.round(baseInnerPool * sparScale));
+    const maxGuard = Math.max(1, Math.round(baseGuardPool));
     const skills = cfg.skills || getSkillsForRealm(ch, wk, realmIdx);
     return {
       side, char: ch, id: cfg.id || ch.id || "", name, camp: ch.camp || "世家江湖",
@@ -349,7 +355,7 @@
       techniques: makeTechniques(cfg, wk, skills, wuxing), skillCdMs: Object.fromEntries(SLOTS.map(slot => [slot, 0])),
       atkProgress: clamp(cfg.atkProgress ?? 0, 0, 100), moveProgress: 0, strideRemaining: 0,
       moveIntent: Object.hasOwn(INTENTS, cfg.moveIntent) ? cfg.moveIntent : "hold",
-      qi: clamp(cfg.qi ?? cfg.breath ?? 48, 0, 100), stance: clamp(cfg.stance ?? 48, 0, 100),
+      qi: clamp((cfg.qi ?? cfg.breath ?? 48) - (cfg.hungry ? 15 : 0), 0, 100), stance: clamp(cfg.stance ?? 48, 0, 100),
       stanceOrbs: (cfg.stanceOrbs || ORBS.slice(0, clamp(cfg.orbs ?? 0, 0, 6))).filter(orb => ORBS.includes(orb)).slice(-6),
       casting: null, ...Object.fromEntries(TIMERS.map(key => [key, 0])), aiThinkMs: 0,
       maxOuter, maxInner, maxGuard, guard: maxGuard,
@@ -369,7 +375,7 @@
       guardInner: (31 + zhenqi * 0.82 + (Number(equipment.defInner) || 0) * 1.3) * rank * campBoost,
       outerPower: (stats?.outerAtk ?? 104) / 104,
       innerPower: (stats?.innerAtk ?? 129) / 129,
-      attackPower: 104 * rank * poolScale * campBoost,
+      attackPower: 86 * rank * poolScale * campBoost,
       reflect: Number(equipment.reflect) || 0,
       qiRate: 3.4 + (stats?.qiRate ?? 25) * 0.08
     };
@@ -642,7 +648,9 @@
     const innerDefense = defender.guardInner * shield / Math.max(1, pierceInner);
     const guardLoss = Math.min(defender.guard, raw * 0.55);
     defender.guard -= guardLoss;
-    const power = raw - guardLoss * 0.53;
+    const realmGap = (defender.realmIdx || 0) - (attacker.realmIdx || 0);
+    const realmPressure = realmGap <= 0 ? 1 : (realmGap === 1 ? (skill ? 0.88 : 0.78) : Math.max(0.16, 0.38 / realmGap));
+    const power = (raw - guardLoss * 0.53) * realmPressure;
     const outer = power * form.outerRatio * attacker.outerPower * partPenalty(attacker, "hand", 0.29);
     const inner = power * form.innerRatio * attacker.innerPower * part.innerMul;
     const rebounds = ratio => ratio >= 1.65 || (defender.guardBuffMs > 0 && ratio > 1);

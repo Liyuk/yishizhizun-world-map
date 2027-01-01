@@ -5,7 +5,8 @@
     inventory: "行囊装备",
     techniques: "功法突破",
     arsenal: "神兵典籍",
-    factions: "势力门派"
+    factions: "势力门派",
+    quests: "任务志"
   };
   const realms = {
     xuqi_kaiqiao: "蓄气·开窍", waijing: "外景", fashen: "法身",
@@ -953,6 +954,35 @@
   }
 
   function handleAction(btn) {
+    if (btn.dataset.questFilter) {
+      questFilter = btn.dataset.questFilter;
+      return true;
+    }
+    if (btn.dataset.pinQuest && window.GameMissions?.pinQuest) {
+      const res = window.GameMissions.pinQuest(btn.dataset.pinQuest);
+      if (res.ok) {
+        toast("已追踪任务「" + res.mission.title + "」");
+        if (window.GameHUD?.render) window.GameHUD.render();
+      } else toast(res.message || "无法追踪");
+      return true;
+    }
+    if (btn.dataset.enterSmallWorld && window.GameMissions?.openSmallWorld) {
+      const dlg = document.getElementById("gameScroll");
+      if (dlg && dlg.open) dlg.close();
+      window.GameMissions.openSmallWorld(btn.dataset.enterSmallWorld);
+      return false;
+    }
+    if (btn.dataset.gotoQuestPoi) {
+      if (btn.dataset.gotoQuestId && window.GameMissions?.pinQuest) {
+        window.GameMissions.pinQuest(btn.dataset.gotoQuestId);
+      }
+      const dlg = document.getElementById("gameScroll");
+      if (dlg && dlg.open) dlg.close();
+      const poiId = btn.dataset.gotoQuestPoi;
+      window.GameRouter.go("map", { poiId, openDrawer: true, enterL2: window.GameState.get().activeL2Id === poiId || poiId === "poi_shaolin" });
+      return false;
+    }
+
     const s = window.GameState.get();
     if (btn.dataset.tab) {
       tab = btn.dataset.tab;
@@ -1102,7 +1132,108 @@
     if (tab === "techniques") showTechniques(target, ch);
     if (tab === "arsenal") showArsenal(s);
     if (tab === "factions") showFactions(s);
+    if (tab === "quests") showQuests(s);
     if (focusAttr) content.querySelector(`[${focusAttr}="${CSS.escape(focusValue)}"]`)?.focus({ preventScroll: true });
+  }
+
+
+  let questFilter = "all";
+
+  function showQuests(s) {
+    const gm = window.GameMissions;
+    const all = gm && gm.listAllQuests ? gm.listAllQuests() : [];
+    const wrap = node("div", "quest-journal-wrap");
+
+    // Category filter bar
+    const filters = [
+      { id: "all", label: "全部任务" },
+      { id: "sect", label: "门派与主线" },
+      { id: "samsara", label: "六道轮回" },
+      { id: "side", label: "江湖奇遇 · 支线" }
+    ];
+    const bar = node("div", "bag-filters quest-filters");
+    filters.forEach(f => {
+      const btn = node("button", "tab-chip" + (questFilter === f.id ? " is-active" : ""), f.label);
+      btn.type = "button";
+      btn.dataset.questFilter = f.id;
+      bar.append(btn);
+    });
+    wrap.append(bar);
+
+    const visible = all.filter(q => questFilter === "all" || q.category === questFilter);
+    const activeAndOpen = visible.filter(q => q.status !== "completed");
+    const completed = visible.filter(q => q.status === "completed");
+
+    // Active / Available section
+    const secActive = node("section", "quest-section");
+    secActive.append(node("h4", "quest-section-title", "进行中与可接取（" + activeAndOpen.length + "）"));
+    if (!activeAndOpen.length) {
+      secActive.append(node("p", "party-card-sub", "此分类暂无未了任务。"));
+    } else {
+      const listEl = node("div", "quest-list");
+      activeAndOpen.forEach(q => {
+        const card = node("article", "quest-card" + (q.isPinned ? " is-pinned" : ""));
+        const head = node("div", "quest-card-head");
+        const titleWrap = node("div", "quest-card-title-wrap");
+        titleWrap.append(node("span", "quest-cat-tag is-" + q.category, q.categoryLabel));
+        titleWrap.append(node("h5", "quest-card-title", q.title));
+        head.append(titleWrap);
+        head.append(node("span", "quest-status-pill" + (q.isPinned ? " is-pinned" : ""), q.isPinned ? "当前追踪" : q.difficulty));
+        card.append(head);
+
+        card.append(node("p", "quest-card-desc", q.desc));
+        card.append(node("p", "quest-card-meta", "目标：" + q.objective + " · 状态：" + q.progressText));
+        card.append(node("p", "quest-card-reward", "赏格：善功 " + (q.meritReward || 0) + " · 银两 " + (q.silverReward || 0) + " · 地点：" + (q.worldName || q.poiName || "")));
+
+        const actions = node("div", "quest-card-actions");
+        if (!q.isPinned) {
+          const pinBtn = node("button", "btn-ink", "设为追踪");
+          pinBtn.type = "button";
+          pinBtn.dataset.pinQuest = q.id;
+          actions.append(pinBtn);
+        }
+        if (q.isSmallWorld) {
+          const goBtn = node("button", "btn-crimson", "踏入小世界");
+          goBtn.type = "button";
+          goBtn.dataset.enterSmallWorld = q.id;
+          actions.append(goBtn);
+        } else if (q.poiId) {
+          const goBtn = node("button", "btn-gold", "前往据点");
+          goBtn.type = "button";
+          goBtn.dataset.gotoQuestPoi = q.poiId;
+          goBtn.dataset.gotoQuestId = q.id;
+          actions.append(goBtn);
+        }
+        card.append(actions);
+        listEl.append(card);
+      });
+      secActive.append(listEl);
+    }
+    wrap.append(secActive);
+
+    // Completed history section
+    const secDone = node("section", "quest-section quest-section-done");
+    secDone.append(node("h4", "quest-section-title", "已了履历（" + completed.length + "）"));
+    if (!completed.length) {
+      secDone.append(node("p", "party-card-sub", "尚未有已了结的任务记录。"));
+    } else {
+      const doneList = node("div", "quest-list");
+      completed.forEach(q => {
+        const card = node("article", "quest-card is-done");
+        const head = node("div", "quest-card-head");
+        const titleWrap = node("div", "quest-card-title-wrap");
+        titleWrap.append(node("span", "quest-cat-tag is-" + q.category, q.categoryLabel));
+        titleWrap.append(node("h5", "quest-card-title", q.title));
+        head.append(titleWrap);
+        head.append(node("span", "quest-status-pill is-done", "已了结"));
+        card.append(head);
+        card.append(node("p", "quest-card-meta", q.worldName || q.poiName || ""));
+        doneList.append(card);
+      });
+      secDone.append(doneList);
+    }
+    wrap.append(secDone);
+    content.append(wrap);
   }
 
   function init() {
@@ -1193,6 +1324,9 @@
 
   function onEnter(opts = {}) {
     if (Object.hasOwn(tabs, opts.tab)) tab = opts.tab;
+    if (opts.memberId && window.GameState?.get().partyIds?.includes(opts.memberId)) {
+      memberId = opts.memberId;
+    }
     render();
   }
 

@@ -108,9 +108,20 @@
             ${vital("guard", "护体", Math.round(fighter?.guardHp ?? guardMax), guardMax, "guard")}
           </div>
         </div>
-        ${quest?.poiId ? `<button type="button" class="hud-quest" data-act="track" title="追踪 · ${esc(quest.title)}">
-          ${icon("quest")}<span>${esc(quest.title || "当前敕令")}</span>
-        </button>` : ""}
+        ${Array.isArray(s.partyIds) && s.partyIds.length > 1 ? `<div class="hud-companions" aria-label="同行队友">${s.partyIds.slice(1).map((cid) => {
+          const ch = charOf(cid) || { id: cid, name: "同伴" };
+          const cStats = window.GameState.getComputedStats ? window.GameState.getComputedStats(null, null, cid) : { maxHp: 100 };
+          const cRec = (s.companions && s.companions[cid]) || {};
+          const cMax = Number(cRec.outerMax) || cStats.maxHp || 100;
+          const cHp = cRec.outerHp != null ? Number(cRec.outerHp) : cMax;
+          return `<button type="button" class="hud-comp-btn" data-act="companion" data-member-id="${esc(cid)}" title="${esc(ch.name)} · 点击查看命格装备" aria-label="查看队友 ${esc(ch.name)}">
+            <span class="hud-comp-ring"><img src="${esc(portraitOf(ch))}" alt="${esc(ch.name)}" /></span>
+            <span class="hud-comp-hp"><i style="width:${pct(cHp, cMax)}%"></i></span>
+          </button>`;
+        }).join("")}</div>` : ""}
+        <button type="button" class="hud-quest" id="hudQuestPill" data-act="track" title="${quest ? ("任务志 · " + esc(quest.title)) : "打开任务志"}">
+          ${icon("quest")}<span>${esc(quest ? (quest.title || "当前敕令") : "任务志 · 查看敕令")}</span>
+        </button>
       </div>
       <div class="hud-cluster hud-calendar">
         ${icon(period.icon)}
@@ -119,7 +130,7 @@
       <div class="hud-cluster hud-purse">
         <div class="tb-resources">
           ${resource("silver", "银两", s.silver ?? 0)}
-          ${resource("rations", "干粮", rations)}
+          ${resource("rations", "干粮", rations)}${s.hungry ? '<span class="hud-hungry-tag" title="干粮耗尽：脚程变慢、暂停行旅回血">饥疲</span>' : ""}
           ${resource("merit", "善功", s.merit)}
         </div>
         <div class="tb-actions">
@@ -130,7 +141,7 @@
         </div>
       </div>
       <nav class="hud-cluster hud-strip" aria-label="江湖行止">
-        <button type="button" class="hud-strip-btn" data-act="inventory" title="卷册（行囊 · 功法 · 典籍 · 势力）">${icon("codex")}<span>卷册</span></button>
+        <button type="button" class="hud-strip-btn" data-act="inventory" title="卷册（行囊 · 功法 · 典籍 · 势力 · 任务志）">${icon("codex")}<span>卷册</span></button>
         <i class="hud-strip-sep" aria-hidden="true"></i>
         <button type="button" class="hud-strip-btn is-crimson" data-act="hub" title="六道轮回广场">${icon("samsara")}<span>六道</span></button>
         <i class="hud-strip-sep" aria-hidden="true"></i>
@@ -301,7 +312,11 @@
       if (action === "save") return window.GameSave.openSaveLoadModal();
       if (action === "title") return window.GameTitle.open();
       if (action === "location") return window.GameMap.openCurrent();
-      if (action === "track") return window.GameMap.trackQuest();
+      if (action === "track") return window.GameRouter.go("codex", { tab: "quests" });
+      if (action === "companion") {
+        const cid = ev.target.closest("button[data-act]")?.dataset.memberId;
+        return window.GameRouter.go("codex", { tab: "inventory", memberId: cid });
+      }
       if (action === "hub") return window.GameRouter.go("hub");
       window.GameRouter.go("codex", { tab: action === "techniques" ? "techniques" : "inventory" });
       return;

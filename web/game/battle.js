@@ -119,14 +119,46 @@
   }
 
   function inkSilhouetteSvg(f, weapon, ko) {
-    const kind = silhouetteKind(f);
-    const type = weaponSilhouetteType(weapon);
-    const [hx, hy] = SIL_HAND[kind.age];
-    const pose = ko ? ' transform="rotate(78 70 160)" opacity="0.82"' : "";
-    return `<svg viewBox="0 0 140 180" aria-hidden="true" class="battle-puppet-svg ink-silhouette" data-silhouette="${kind.key}" data-weapon-type="${type}">
-      <ellipse cx="70" cy="170" rx="40" ry="6" fill="rgba(0,0,0,0.45)"/>
-      <g class="ink-figure"${pose}>${silhouetteBody(kind)}${ko ? "" : weaponShape(type, hx, hy)}</g>
-    </svg>`;
+    const kind = (weapon && weapon.kind) || f.wk || "palm";
+    const tint = f.side === "left" ? "#c9b385" : "#c8786a";
+    if (ko) {
+      const droppedWep = kind === "staff"
+        ? '<line x1="18" y1="158" x2="108" y2="165" stroke="' + tint + '" stroke-width="3.2" stroke-linecap="round" opacity="0.65"/>'
+        : kind === "sword"
+          ? '<path d="M22 159 L94 164 L100 162 L94 160 L22 157 Z" fill="' + tint + '" opacity="0.65"/>'
+          : kind === "blade"
+            ? '<path d="M24 158 Q62 153 96 164 L24 162 Z" fill="' + tint + '" opacity="0.65"/>'
+            : kind === "qin"
+              ? '<rect x="30" y="156" width="52" height="8" rx="3" fill="' + tint + '" opacity="0.58"/>'
+              : "";
+      return '<svg viewBox="0 0 120 176" class="fighter-sil is-ko-pose" aria-hidden="true">' +
+        '<ellipse cx="62" cy="164" rx="44" ry="8" fill="#050706" opacity="0.72"/>' +
+        droppedWep +
+        '<g opacity="0.82">' +
+        '<path d="M36 158 C34 140 42 126 56 120 L76 116 C88 118 95 130 96 146 L102 158 L78 160 L72 142 L56 146 L52 160 Z" fill="#0f1210" stroke="' + tint + '" stroke-opacity="0.45" stroke-width="1.4"/>' +
+        '<path d="M44 126 C40 112 46 98 60 95 C72 93 84 102 86 118 L70 126 L52 128 Z" fill="#131715" stroke="' + tint + '" stroke-opacity="0.48" stroke-width="1.4"/>' +
+        '<path d="M52 108 L34 126 L38 148 L48 148 L48 128 L60 116 Z" fill="#101412" stroke="' + tint + '" stroke-opacity="0.38" stroke-width="1.2"/>' +
+        '<circle cx="78" cy="96" r="11" fill="#141816" stroke="' + tint + '" stroke-opacity="0.52" stroke-width="1.4"/>' +
+        '<path d="M68 88 Q78 82 88 90" fill="none" stroke="' + tint + '" stroke-opacity="0.35" stroke-width="1.2"/>' +
+        '</g></svg>';
+    }
+    const weaponSvg = kind === "sword"
+      ? '<line x1="78" y1="84" x2="112" y2="28" stroke="' + tint + '" stroke-width="2.6" stroke-linecap="round"/><line x1="74" y1="80" x2="86" y2="88" stroke="' + tint + '" stroke-width="2.4"/>'
+      : kind === "blade"
+        ? '<path d="M76 88 Q104 60 112 24 Q99 54 70 84 Z" fill="' + tint + '"/>'
+        : kind === "staff"
+          ? '<line x1="42" y1="154" x2="108" y2="22" stroke="' + tint + '" stroke-width="3.6" stroke-linecap="round"/>'
+          : kind === "qin"
+            ? '<rect x="34" y="84" width="54" height="10" rx="4" fill="#191d1a" stroke="' + tint + '" stroke-width="1.8"/>'
+            : '<circle cx="88" cy="76" r="6" fill="none" stroke="' + tint + '" stroke-width="1.8" opacity="0.72"/>';
+    return '<svg viewBox="0 0 120 176" class="fighter-sil" aria-hidden="true">' +
+      '<ellipse cx="60" cy="164" rx="34" ry="7" fill="#050706" opacity="0.62"/>' +
+      '<path d="M44 158 L49 116 L60 112 L71 116 L76 158 L66 158 L60 128 L54 158 Z" fill="#101412" stroke="' + tint + '" stroke-opacity="0.45" stroke-width="1.3"/>' +
+      '<path d="M40 118 L44 68 C46 58 74 58 76 68 L80 118 Z" fill="#131715" stroke="' + tint + '" stroke-opacity="0.55" stroke-width="1.5"/>' +
+      '<path d="M44 74 L26 98 L34 104 L48 86" fill="#101412" stroke="' + tint + '" stroke-opacity="0.42" stroke-width="1.3"/>' +
+      '<path d="M74 74 L90 92 L82 98 L70 84" fill="#101412" stroke="' + tint + '" stroke-opacity="0.42" stroke-width="1.3"/>' +
+      '<circle cx="60" cy="44" r="12" fill="#141816" stroke="' + tint + '" stroke-opacity="0.6" stroke-width="1.5"/>' +
+      weaponSvg + '</svg>';
   }
 
 
@@ -363,6 +395,9 @@
       view.ko = ko;
     }
     view.position.dataset.weaponType = weaponSilhouetteType(weapon);
+    view.position.classList.toggle("is-defeated", Boolean(ko));
+    view.motion.classList.toggle("is-defeated", Boolean(ko));
+    view.art.classList.toggle("is-defeated", Boolean(ko));
     view.motion.classList.toggle("is-guarding", f.guardBuffMs > 0);
     view.motion.classList.toggle("is-recovering", Boolean(f.casting && f.casting.kind === "tiaoxi"));
     view.motion.classList.toggle("is-casting", Boolean(f.casting));
@@ -461,6 +496,28 @@
       ? (match.winner === "draw" ? "平局" : match.endReason === "retreat" ? "收势" : match[match.winner].name + " 胜出")
       : waitingArena ? "候战" : match.paused ? "已暂停" : "交锋中";
     status.title = status.textContent;
+    let banner = stage.querySelector("[data-verdict-banner]");
+    if (!banner) {
+      banner = document.createElement("div");
+      banner.className = "battle-verdict-banner";
+      banner.setAttribute("data-verdict-banner", "1");
+      stage.appendChild(banner);
+    }
+    if (ended) {
+      const winnerName = match.winner === "draw" ? "双雄平手" : (match[match.winner]?.name || "");
+      const sealTxt = match.winner === "draw" ? "平局" : match.endReason === "retreat" ? "收势" : "胜负已分";
+      const subTxt = mode === "free" && !arenaMode
+        ? "点到为止 · 气血已复"
+        : match.winner === "draw"
+          ? "时限已至 · 各自收招"
+          : match.endReason === "retreat"
+            ? "鸣金收势 · 退出战圈"
+            : winnerName + " 胜出";
+      banner.innerHTML = '<span class="verdict-seal">' + window.GameHUD.escapeHtml(sealTxt) + '</span><span class="verdict-main">' + window.GameHUD.escapeHtml(subTxt) + '</span>';
+      banner.classList.add("is-visible");
+    } else {
+      banner.classList.remove("is-visible");
+    }
 
     const left = match.left;
     // Move intent buttons (usable even while paused!)
@@ -599,14 +656,30 @@
   }
 
   function writeBackCampaign() {
-    if (arenaMode || mode === "free" || !match) return;
-    const left = engine().publicFighter(match.left);
-    // Campaign saves store parts in legacy 0..3 scale
-    const legacyParts = {};
-    for (const { id } of engine().PARTS) {
-      legacyParts[id] = Math.round(((left.parts[id] || 0) / 100) * 3 * 10) / 10;
+    if (arenaMode || !match || !state()) return;
+    const f = match.left;
+    const pf = engine().publicFighter(f);
+    if (mode === "free") {
+      const s = state().get();
+      state().set({ outerHp: s.outerMax, innerHp: s.innerMax });
+      if (window.GameHUD?.render) window.GameHUD.render();
+      return;
     }
-    state().set({ outerHp: left.outer, innerHp: left.inner, parts: legacyParts });
+    const s = state().get();
+    const outerHp = Math.max(1, Math.min(s.outerMax, Math.round(s.outerMax * (pf.outer / 100))));
+    const innerHp = Math.max(1, Math.min(s.innerMax, Math.round(s.innerMax * (pf.inner / 100))));
+    const guardHp = Math.max(0, Math.round(pf.guardHp || 0));
+    const qi = Math.max(0, Math.min(100, Math.round(pf.qi || 0)));
+    const nextBattle = Object.assign({}, s.battle || {}, {
+      left: Object.assign({}, (s.battle && s.battle.left) || {}, {
+        outerHp: pf.outerHp, maxOuter: pf.maxOuter,
+        innerHp: pf.innerHp, maxInner: pf.maxInner,
+        guardHp: guardHp, maxGuard: pf.maxGuard,
+        qi: qi, parts: Object.assign({}, pf.parts || {})
+      })
+    });
+    state().set({ outerHp: outerHp, innerHp: innerHp, guardHp: guardHp, qi: qi, parts: Object.assign({}, pf.parts || {}), battle: nextBattle });
+    if (window.GameHUD?.render) window.GameHUD.render();
   }
 
   function campaignField(poiId) {
@@ -752,13 +825,21 @@
       const candidate = opts.rightId ? window.GameState.getChar(opts.rightId) : null;
       if (candidate && foeAllowed(candidate, s.protagonistId) && !opts.foeName) chosen = candidate;
     }
-    const cfg = { realmIdx, boss: !!opts.boss && !spar };
+    const rOpt = opts.right || {};
+    const cfg = {
+      realmIdx: rOpt.realm != null ? engine().realmIndexOf(rOpt.realm) : realmIdx,
+      boss: Boolean(rOpt.boss || opts.boss) && !spar,
+      ...(rOpt.weaponKind ? { weaponKind: rOpt.weaponKind } : {}),
+      ...(rOpt.maxOuter != null ? { maxOuter: rOpt.maxOuter } : {}),
+      ...(rOpt.maxInner != null ? { maxInner: rOpt.maxInner } : {}),
+      ...(rOpt.sparScale != null ? { sparScale: rOpt.sparScale } : {})
+    };
     if (chosen) {
       cfg.id = chosen.id;
       cfg.char = chosen;
     } else {
       cfg.id = "foe_local";
-      cfg.char = { id: "foe_local", name: opts.foeName || genericFoeName(poi, spar), faction: poi?.faction || "江湖", camp: "世家江湖" };
+      cfg.char = { id: "foe_local", name: rOpt.name || opts.foeName || genericFoeName(poi, spar), faction: poi?.faction || "江湖", camp: "世家江湖" };
       cfg.name = cfg.char.name;
     }
     if (opts.foeName) cfg.name = opts.foeName;
@@ -840,11 +921,15 @@
         if (missionContext?.type === "sect_spar") {
           state().set({ sectContrib: state().get().sectContrib + 10 });
           toast("切磋得胜 · 门派贡献 +10");
-        } else toast("演武得胜，点到为止");
+        } else toast("演武得胜 · 点到为止，气血已复");
         return;
       }
       const loot = grantVictoryLoot();
       const quest = state().get().activeQuest;
+      if (missionContext && missionContext.type === "small_world_boss" && window.GameMissions?.completeSmallWorld) {
+        window.GameMissions.completeSmallWorld(missionContext.missionId, loot);
+        return;
+      }
       const bossWin = missionContext && missionContext.type === "quest_boss" && quest &&
         (!missionContext.questId || missionContext.questId === quest.id);
       if (bossWin) {

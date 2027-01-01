@@ -146,7 +146,7 @@
       <p>${esc(window.GameMissions.statusLabel(s))}</p>
       <div class="mission-foot">
         <span>${esc(quest.poiName || quest.poiId)}</span>
-        <button type="button" class="btn-gold" data-act="${ready ? "claim" : "track"}">${ready ? "领取赏格" : "追踪敕令"}</button>
+        <button type="button" class="btn-gold" data-act="${ready ? "claim" : "track"}">${ready ? "领取赏格" : quest.isSmallWorld ? "踏入小世界" : "追踪敕令"}</button>
       </div>
     </article>`;
   }
@@ -315,6 +315,10 @@
     if (action === "claim") return window.GameMissions.claim();
     if (action === "track") {
       const s = window.GameState.get();
+      if (s.activeQuest?.isSmallWorld && window.GameMissions?.openSmallWorld) {
+        window.GameMissions.openSmallWorld(s.activeQuest.id);
+        return;
+      }
       const poiId = s.activeQuest?.poiId;
       if (poiId) window.GameRouter.go("map", { poiId, openDrawer: true, enterL2: s.activeL2Id === poiId });
       return;
