@@ -305,3 +305,15 @@
 .bag-capacity-text strong {
   color: var(--paper);
 }
+
+.bag-expansion-hint {
+  align-self: center;
+  font-size: 12px;
+  color: var(--paper-soft);
+}
+
+.trade-cap-track { box-sizing: border-box; }
+.trade-summary-bar { gap: 20px; }
+.trade-summary-bar > .trade-stat { min-width: 0; }
+.trade-summary-bar > .trade-stat:first-child,
+.trade-summary-bar > .trade-stat:last-child { white-space: nowrap; }

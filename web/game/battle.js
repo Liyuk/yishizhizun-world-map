@@ -867,7 +867,7 @@
     state().addMerit(merit, "战斗胜利");
     state().addSilver(silver, "战斗缴获");
     const lootId = Math.random() < 0.5 ? "medicine:普通疗伤丹药" : "food:军中干粮";
-    state().addItem(lootId, 1);
+    state().addItem(lootId, 1, "战斗缴获", { preserve: true });
     if (window.GameFX) window.GameFX.play("merit", { delta: merit, text: "战胜缴获" });
     return { merit, silver, lootId };
   }

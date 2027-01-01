@@ -433,6 +433,7 @@
       label: "购金创药（8 两）",
       tag: "丹药",
       onClick: function () {
+        if (window.GameTrade && !window.GameTrade.checkFit(JINCHUANG_ID, 1)) return;
         if (!spendOrToast(8, "购金创药")) return;
         window.GameState.addItem(JINCHUANG_ID, 1);
         toast("购得「" + itemName(JINCHUANG_ID) + "」");
@@ -442,6 +443,7 @@
       label: "购解毒散（10 两）",
       tag: "丹药",
       onClick: function () {
+        if (window.GameTrade && !window.GameTrade.checkFit(ANTIDOTE_ID, 1)) return;
         if (!spendOrToast(10, "购解毒散")) return;
         window.GameState.addItem(ANTIDOTE_ID, 1);
         toast("购得解毒散");
@@ -466,6 +468,7 @@
           label: "购军中干粮（3 两）",
           tag: "干粮",
           onClick: function () {
+            if (window.GameTrade && !window.GameTrade.checkFit(FOOD_ID, 2)) return;
             if (!spendOrToast(3, "商行干粮")) return;
             window.GameState.addItem(FOOD_ID, 2);
             toast("购得干粮两份");
@@ -475,6 +478,7 @@
           label: "购江湖制式长剑（36 两）",
           tag: "中兵",
           onClick: function () {
+            if (window.GameTrade && !window.GameTrade.checkFit(SWORD_ID, 1)) return;
             if (!spendOrToast(36, "商行兵器")) return;
             window.GameState.addItem(SWORD_ID, 1);
             toast("购得江湖制式长剑");
@@ -484,6 +488,7 @@
           label: "购江湖制式长刀（36 两）",
           tag: "短兵",
           onClick: function () {
+            if (window.GameTrade && !window.GameTrade.checkFit(BLADE_ID, 1)) return;
             if (!spendOrToast(36, "商行兵器")) return;
             window.GameState.addItem(BLADE_ID, 1);
             toast("购得江湖制式长刀");
@@ -493,6 +498,7 @@
           label: "购少林棍棒（32 两）",
           tag: "中兵",
           onClick: function () {
+            if (window.GameTrade && !window.GameTrade.checkFit(STAFF_ID, 1)) return;
             if (!spendOrToast(32, "商行兵器")) return;
             window.GameState.addItem(STAFF_ID, 1);
             toast("购得少林棍棒");

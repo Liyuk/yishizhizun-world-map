@@ -41,12 +41,33 @@
     return Math.max(1, Math.floor((Number(s.timeShichen) || 0) / 12) + 1);
   }
 
+  var BAG_DEFAULT = {
+    baseSlots: 24, slotsPerExpansion: 4, maxExpansions: 18,
+    item: { id: "orig_bag_mending_kit", name: "行囊缝补包", isOriginal: true, label: "同人原创", desc: "当场替客官添缝一层暗袋。" },
+    basePrice: 100, priceGrowth: 1.3,
+    stacks: { equipment: 1, food: 20, medicine: 20, trade: 10, item: 20 },
+    legacyCapacities: [30, 50, 80, 120, 180, 260]
+  };
+  function bagConfig() { return (DATA && DATA.bag) || BAG_DEFAULT; }
+
+  function expansionCount(st) {
+    var cfg = bagConfig();
+    st = st || {};
+    var n;
+    if (st.bagExpansions != null && Number.isFinite(Number(st.bagExpansions))) n = Number(st.bagExpansions);
+    else if (st.bagTier != null && Number.isFinite(Number(st.bagTier))) {
+      var old = Math.max(0, Math.min(cfg.legacyCapacities.length - 1, Math.floor(Number(st.bagTier))));
+      n = Math.floor((cfg.legacyCapacities[old] - cfg.baseSlots) / cfg.slotsPerExpansion);
+    } else n = 0;
+    return Math.max(0, Math.min(cfg.maxExpansions, Math.floor(n)));
+  }
+
   function ensureTradeState(s) {
     var st = s || (gs() ? gs().get() : null);
-    if (!st) return { bagTier: 0, tradeCargo: {}, tradeMarket: { lastDecayDay: 1, saturation: {}, stockUsed: {}, swVisit: {} } };
+    if (!st) return { bagExpansions: 0, tradeCargo: {}, tradeMarket: { lastDecayDay: 1, saturation: {}, stockUsed: {}, swVisit: {} } };
     var changed = false;
-    var bagTier = Number(st.bagTier);
-    if (!Number.isFinite(bagTier) || bagTier < 0) { bagTier = 0; changed = true; }
+    var bagExpansions = expansionCount(st);
+    if (st.bagExpansions !== bagExpansions || Object.prototype.hasOwnProperty.call(st, "bagTier")) changed = true;
     var tradeCargo = (st.tradeCargo && typeof st.tradeCargo === "object" && !Array.isArray(st.tradeCargo)) ? st.tradeCargo : {};
     if (!st.tradeCargo) changed = true;
     var tm = (st.tradeMarket && typeof st.tradeMarket === "object") ? st.tradeMarket : null;
@@ -59,13 +80,19 @@
       if (!tm.swVisit) { tm.swVisit = {}; changed = true; }
       if (!Number.isFinite(Number(tm.lastDecayDay))) { tm.lastDecayDay = currentDay(st); changed = true; }
     }
-    if (changed && gs() && !s) {
-      gs().set({ bagTier: bagTier, tradeCargo: tradeCargo, tradeMarket: tm });
+    if (changed) {
+      if (!s && gs()) gs().set({ bagExpansions: bagExpansions, tradeCargo: tradeCargo, tradeMarket: tm });
+      else {
+        st.bagExpansions = bagExpansions;
+        st.tradeCargo = tradeCargo;
+        st.tradeMarket = tm;
+        delete st.bagTier;
+      }
     }
-    return { bagTier: bagTier, tradeCargo: tradeCargo, tradeMarket: tm };
+    return { bagExpansions: bagExpansions, tradeCargo: tradeCargo, tradeMarket: tm };
   }
 
-  function decayMarketIfNeeded(stateObj) {
+    function decayMarketIfNeeded(stateObj) {
     var s = stateObj || (gs() ? gs().get() : null);
     if (!s || !DATA) return;
     var ts = ensureTradeState(s);
@@ -85,93 +112,184 @@
     else if (gs()) gs().set({ tradeMarket: nextTm });
   }
 
-  function getBagTierInfo(tier) {
-    var tiers = (DATA && DATA.bagTiers) || [{ tier: 0, id: "bag_tier_0", name: "粗布包袱", capacity: 30, price: 0, minRealmIdx: 0, minRealm: "蓄气", desc: "默认行囊" }];
-    var idx = Math.max(0, Math.min(tiers.length - 1, Number(tier) || 0));
-    return tiers[idx];
-  }
-
-  function getNextBagTier(s) {
-    var st = s || (gs() ? gs().get() : {});
-    var tiers = (DATA && DATA.bagTiers) || [];
-    var cur = Math.max(0, Number(st.bagTier) || 0);
-    return cur + 1 < tiers.length ? tiers[cur + 1] : null;
-  }
-
   function getCapacity(s) {
     var st = s || (gs() ? gs().get() : {});
-    return getBagTierInfo(st.bagTier).capacity;
+    var cfg = bagConfig();
+    return cfg.baseSlots + expansionCount(st) * cfg.slotsPerExpansion;
   }
 
-  function getItemWeight(itemId) {
-    var rules = (DATA && DATA.weightRules) || { weapon: 2, armor: 2, treasure: 1, accessory: 1, mask: 1, medicine: 0.5, food: 0.5, manual: 0, quest: 0, item: 1 };
+  function expansionPrice(n) {
+    var cfg = bagConfig();
+    n = Number(n);
+    if (!Number.isInteger(n) || n < 1 || n > cfg.maxExpansions) return null;
+    return Math.round(cfg.basePrice * Math.pow(cfg.priceGrowth, n - 1) / 10) * 10;
+  }
+
+  function getNextExpansion(s) {
+    var st = s || (gs() ? gs().get() : {});
+    var cfg = bagConfig();
+    var cur = expansionCount(st);
+    if (cur >= cfg.maxExpansions) return null;
+    return {
+      id: cfg.item.id, name: cfg.item.name, isOriginal: true,
+      purchaseNumber: cur + 1, maxExpansions: cfg.maxExpansions,
+      price: expansionPrice(cur + 1),
+      capacity: cfg.baseSlots + (cur + 1) * cfg.slotsPerExpansion,
+      desc: cfg.item.desc
+    };
+  }
+
+  function resolveId(id) {
+    if (!id || getGood(id)) return id;
+    var api = itemsApi();
+    return api && api.resolveId ? (api.resolveId(id) || id) : id;
+  }
+
+  // Maximum quantity per slot; zero means the item does not occupy a slot.
+  function getStackLimit(itemId) {
     if (!itemId) return 0;
-    var good = getGood(itemId);
-    if (good) return Number(good.weight) || 1;
+    var stacks = bagConfig().stacks;
+    if (getGood(itemId) || /^trade_/.test(itemId)) return stacks.trade;
     var item = itemsApi() && itemsApi().getItem ? itemsApi().getItem(itemId) : null;
     if (!item) {
-      if (/^food:|干粮/.test(itemId)) return rules.food;
-      if (/^medicine:/.test(itemId)) return rules.medicine;
-      return 1;
+      if (/^food:|干粮/.test(itemId)) return stacks.food;
+      if (/^medicine:/.test(itemId)) return stacks.medicine;
+      if (/^(manual|quest):|通识符|敕令|密信/.test(itemId)) return 0;
+      return stacks.item;
     }
-    if (item.category === "manual" || /通识符|敕令|密信/.test(item.name || "")) return 0;
-    if (rules[item.category] != null) return rules[item.category];
-    if (item.slot && rules[item.slot] != null) return rules[item.slot];
-    return rules.item != null ? rules.item : 1;
+    if (item.category === "manual" || item.category === "quest" || /通识符|敕令|密信/.test(item.name || "")) return 0;
+    if (item.category === "food") return stacks.food;
+    if (item.category === "medicine") return stacks.medicine;
+    if (["weapon", "armor", "treasure", "accessory", "mask"].indexOf(item.category) >= 0) return stacks.equipment;
+    if (item.slot && /^(weaponShort|weaponMid|weaponLong|armor|treasure|accessory|mask)$/.test(item.slot)) return stacks.equipment;
+    return stacks.item;
   }
 
-  function equippedCountMap(s) {
-    var counts = {};
-    var addEq = function (eq) {
+  function storedInventory(s) {
+    var stored = {};
+    (s.inventory || []).forEach(function (row) {
+      if (!row || !row.id) return;
+      var k = resolveId(row.id);
+      stored[k] = (stored[k] || 0) + Math.max(0, Number(row.qty) || 0);
+    });
+    var subtract = function (eq) {
       if (!eq) return;
       Object.values(eq).forEach(function (id) {
-        if (id) counts[id] = (counts[id] || 0) + 1;
+        if (!id) return;
+        var k = resolveId(id);
+        if (stored[k] > 0) stored[k] -= 1;
       });
     };
-    addEq(s.equipment);
-    if (s.companions) {
-      Object.values(s.companions).forEach(function (c) { if (c && c.equipment) addEq(c.equipment); });
-    }
-    return counts;
+    subtract(s.equipment);
+    if (s.companions) Object.values(s.companions).forEach(function (c) { if (c && c.equipment) subtract(c.equipment); });
+    return stored;
+  }
+
+  function slotsFor(itemId, qty) {
+    var limit = getStackLimit(itemId);
+    return limit > 0 ? Math.ceil(Math.max(0, Number(qty) || 0) / limit) : 0;
   }
 
   function getUsedCapacity(s) {
     var st = s || (gs() ? gs().get() : {});
     var used = 0;
-    var eqCounts = equippedCountMap(st);
-    (st.inventory || []).forEach(function (row) {
-      if (!row || !row.id) return;
-      var qty = Math.max(0, Number(row.qty) || 0);
-      var eq = eqCounts[row.id] || 0;
-      var stored = Math.max(0, qty - eq);
-      if (stored > 0) used += stored * getItemWeight(row.id);
-    });
+    var stored = storedInventory(st);
+    Object.keys(stored).forEach(function (id) { used += slotsFor(id, stored[id]); });
     var cargo = st.tradeCargo || {};
     Object.keys(cargo).forEach(function (gid) {
       var entry = cargo[gid];
-      var qty = Math.max(0, Number(entry && entry.qty) || 0);
-      if (qty > 0) used += qty * getItemWeight(gid);
+      used += slotsFor(gid, Number(entry && entry.qty) || 0);
     });
-    return Math.round(used * 10) / 10;
+    return used;
   }
 
   function getFreeCapacity(s) {
     var st = s || (gs() ? gs().get() : {});
-    return Math.round((getCapacity(st) - getUsedCapacity(st)) * 10) / 10;
+    return Math.max(0, getCapacity(st) - getUsedCapacity(st));
   }
 
-  function canFitWeight(addWeight, s) {
-    var w = Math.max(0, Number(addWeight) || 0);
-    if (w === 0) return true;
-    return getFreeCapacity(s) + 1e-6 >= w;
+  function capacityText(s) {
+    var st = s || (gs() ? gs().get() : {});
+    return getUsedCapacity(st) + " / " + getCapacity(st) + " 格";
+  }
+
+  function storedQty(itemId, st) {
+    if (getGood(itemId) || /^trade_/.test(itemId)) {
+      return Math.max(0, Number(st.tradeCargo && st.tradeCargo[itemId] && st.tradeCargo[itemId].qty) || 0);
+    }
+    return storedInventory(st)[resolveId(itemId)] || 0;
+  }
+
+  function getMaxAddable(itemId, s) {
+    var st = s || (gs() ? gs().get() : {});
+    var limit = getStackLimit(itemId);
+    if (limit === 0) return Infinity;
+    var used = getUsedCapacity(st), cap = getCapacity(st);
+    if (used > cap) return 0;
+    var held = storedQty(itemId, st);
+    var remainder = held % limit;
+    var partial = remainder === 0 ? 0 : limit - remainder;
+    return partial + (cap - used) * limit;
   }
 
   function canFitItem(itemId, qty, s) {
-    var w = getItemWeight(itemId) * Math.max(0, Number(qty) || 0);
-    return canFitWeight(w, s);
+    qty = qty == null ? 1 : Math.max(0, Number(qty) || 0);
+    if (qty === 0 || getStackLimit(itemId) === 0) return true;
+    return getMaxAddable(itemId, s) >= qty;
   }
 
-  function getGood(id) {
+  function capacityMessage(itemId, qty, s) {
+    var st = s || (gs() ? gs().get() : {});
+    var held = storedQty(itemId, st);
+    var extra = slotsFor(itemId, held + Math.max(1, Number(qty) || 1)) - slotsFor(itemId, held);
+    return "行囊已满（已用 " + capacityText(st) + "），" +
+      (getUsedCapacity(st) > getCapacity(st)
+        ? "已超出上限，请先清出空位再放入物品。"
+        : "本次新增需 " + extra + " 格；请出售、丢弃物品或到城镇杂货铺扩充行囊。");
+  }
+
+  function checkFit(itemId, qty) {
+    if (canFitItem(itemId, qty)) return true;
+    if (hud() && hud().toast) hud().toast(capacityMessage(itemId, qty));
+    return false;
+  }
+
+  function preserveOverflow(itemId, qty) {
+    if (!gs()) return;
+    var st = gs().get();
+    var pending = (Array.isArray(st.bagPending) ? st.bagPending : []).map(function (r) { return { id: r.id, qty: r.qty }; });
+    var existing = pending.find(function (r) { return r.id === itemId; });
+    if (existing) existing.qty += qty;
+    else pending.push({ id: itemId, qty: qty });
+    gs().set({ bagPending: pending });
+    if (hud() && hud().toast) {
+      var item = itemsApi() && itemsApi().getItem(itemId);
+      hud().toast("行囊已满（已用 " + capacityText() + "），奖励「" + ((item && item.name) || itemId) + "」×" + qty + " 已暂存，清出空位后可在行囊领取。");
+    }
+  }
+
+  function claimPending() {
+    if (!gs()) return { ok: false, message: "数据未就绪" };
+    var initial = gs().get().bagPending || [];
+    var claimed = 0;
+    var remaining = [];
+    for (var i = 0; i < initial.length; i++) {
+      var row = initial[i];
+      var qty = Math.min(row.qty, getMaxAddable(row.id));
+      if (qty > 0) {
+        var before = gs().getItemQty(row.id);
+        var after = gs().addItem(row.id, qty);
+        var added = Math.max(0, after - before);
+        claimed += added;
+        row = { id: row.id, qty: row.qty - added };
+      }
+      if (row.qty > 0) remaining.push({ id: row.id, qty: row.qty });
+    }
+    gs().set({ bagPending: remaining });
+    return { ok: claimed > 0, message: "已领取 " + claimed + " 件暂存奖励 · 行囊已用 " + capacityText() };
+  }
+
+    function getGood(id) {
     if (!DATA || !Array.isArray(DATA.goods)) return null;
     for (var i = 0; i < DATA.goods.length; i++) {
       if (DATA.goods[i].id === id) return DATA.goods[i];
@@ -393,9 +511,8 @@
     var q = getQuote(goodId, poiId, opts);
     if (!q || !q.canBuyHere) return { ok: false, message: "此地并无该特产货源" };
     if (q.remainingStock < qty) return { ok: false, message: "商行余货不足（仅余 " + q.remainingStock + " 份）" };
-    var needW = q.good.weight * qty;
-    if (!canFitWeight(needW, st)) {
-      return { ok: false, code: "OVER_CAPACITY", message: "行囊空间不足！需 " + needW + " 格，当前仅余 " + getFreeCapacity(st) + " 格（可先出货或扩容行囊）" };
+    if (!canFitItem(goodId, qty, st)) {
+      return { ok: false, code: "OVER_CAPACITY", message: capacityMessage(goodId, qty, st) };
     }
     var totalCost = q.buyPrice * qty;
     if ((Number(st.silver) || 0) < totalCost) {
@@ -430,6 +547,47 @@
     return { ok: true, good: q.good, qty: qty, unitPrice: q.buyPrice, totalCost: totalCost, message: "已购入「" + q.good.name + "」×" + qty + "（花费 " + totalCost + " 两）" };
   }
 
+  // Progressive levy on profitable sales; shared by city markets and small-world merchants.
+  function getProfitLevy(st, profit, opts) {
+    st = st || (gs() ? gs().get() : {}) || {};
+    opts = opts || {};
+    var cfg = DATA && DATA.pricing && DATA.pricing.profitLevy;
+    if (!cfg) return { tax: 0, ledger: null };
+    var realms = Object.keys(cfg.allowances);
+    var realm = realms.find(function (r) { return String(st.realm || "蓄气").indexOf(r) >= 0; }) || realms[0];
+    var allowance = cfg.allowances[realm];
+    var day = currentDay(st);
+    var period = Math.floor((Math.max(1, day) - 1) / cfg.periodDays);
+    var prev = st.tradeMarket && st.tradeMarket.profitLevy;
+    var gross = prev && prev.period === period ? Math.max(0, Number(prev.gross) || 0) : 0;
+    var gain = Math.max(0, Number(profit) || 0);
+    function total(g) {
+      var mid = Math.min(Math.max(0, g - allowance), allowance);
+      var high = Math.max(0, g - 2 * allowance);
+      return Math.floor(mid * cfg.middleRate + high * cfg.highRate + 1e-9);
+    }
+    return {
+      realm: realm,
+      allowance: allowance,
+      gross: gross,
+      remaining: Math.max(0, allowance - gross),
+      middleRate: cfg.middleRate,
+      highRate: cfg.highRate,
+      periodDays: cfg.periodDays,
+      refreshIn: (period + 1) * cfg.periodDays - Math.max(1, day) + 1,
+      tax: Math.max(0, total(gross + gain) - total(gross)),
+      ledger: { period: period, gross: gross + gain }
+    };
+  }
+
+  function levyInfoText(st) {
+    var l = getProfitLevy(st, 0);
+    if (!l.ledger) return "";
+    return "行商盈税：本期剩余免征额度 " + l.remaining + " / " + l.allowance + " 两，" + l.refreshIn + " 日内刷新（每 " + l.periodDays +
+      " 日，各地与小世界共用）。超出后的下一段 " + l.allowance + " 两征收 " + Math.round(l.middleRate * 100) +
+      "%，再超出征收 " + Math.round(l.highRate * 100) + "%。";
+  }
+
   function sellGood(poiId, goodId, qty, opts) {
     opts = opts || {};
     qty = Math.max(1, Math.floor(Number(qty) || 1));
@@ -456,6 +614,8 @@
     }
 
     var costBasis = Math.round(cur.avgCost * qty);
+    var levy = getProfitLevy(st, totalRevenue - costBasis, opts);
+    totalRevenue = Math.max(0, totalRevenue - levy.tax);
     var profit = totalRevenue - costBasis;
 
     var cargo = Object.assign({}, ts.tradeCargo);
@@ -465,6 +625,7 @@
     var tm = Object.assign({}, ts.tradeMarket);
     tm.saturation = Object.assign({}, tm.saturation);
     tm.saturation[satKey] = Math.round((sat + qty) * 100) / 100;
+    if (levy.ledger) tm.profitLevy = levy.ledger;
 
     if (opts.state) {
       opts.state.silver = (Number(opts.state.silver) || 0) + totalRevenue;
@@ -481,37 +642,68 @@
       good: q.good,
       qty: qty,
       totalRevenue: totalRevenue,
+      levy: levy.tax,
       profit: profit,
-      message: "售出「" + q.good.name + "」×" + qty + "，得银 " + totalRevenue + " 两（盈亏 " + sign + profit + " 两）"
+      message: "售出「" + q.good.name + "」×" + qty + "，得银 " + totalRevenue + " 两（盈亏 " + sign + profit + " 两" + (levy.tax ? "，已扣盈税 " + levy.tax + " 两" : "") + "）"
     };
+  }
+
+  function isExpansionShop(poiId) {
+    var wd = worldData();
+    var poi = wd && (wd.pois || []).find(function (p) { return p.id === poiId; });
+    return !!(poi && (poi.plane || "real") === "real" && ["city", "clan", "imperial_city"].indexOf(poi.category) >= 0);
   }
 
   function upgradeBag(opts) {
     opts = opts || {};
     var st = opts.state || (gs() ? gs().get() : null);
     if (!st || !DATA) return { ok: false, message: "数据未就绪" };
-    var next = getNextBagTier(st);
-    if (!next) return { ok: false, message: "行囊已达最高阶「诸天须弥纳戒」" };
-    var realms = (gs() && gs().realmOrder) || ["蓄气", "开窍", "外景", "法身", "传说", "造化", "彼岸"];
-    var rIdx = Math.max(0, realms.indexOf(st.realm || "蓄气"));
-    if (rIdx < next.minRealmIdx) {
-      return { ok: false, message: "需达「" + next.minRealm + "」境方可驾驭「" + next.name + "」" };
+    var next = getNextExpansion(st);
+    if (!next) return { ok: false, message: "行囊已扩满（已用 " + capacityText(st) + "），无法继续购买" };
+    if (!opts.state && (!isExpansionShop(st.currentPoiId) || (opts.poiId && opts.poiId !== st.currentPoiId))) {
+      return { ok: false, message: "请到有坊市的城镇杂货铺购买「" + next.name + "」" };
     }
     if ((Number(st.silver) || 0) < next.price) {
-      return { ok: false, message: "银两不足（需 " + next.price + " 两）" };
+      return { ok: false, message: "银两不足（需 " + next.price + " 两） · 行囊已用 " + capacityText(st) };
     }
     if (opts.state) {
+      ensureTradeState(opts.state);
       opts.state.silver -= next.price;
-      opts.state.bagTier = next.tier;
+      opts.state.bagExpansions = next.purchaseNumber;
     } else if (gs()) {
-      gs().spendSilver(next.price, "扩容行囊 · " + next.name);
-      gs().set({ bagTier: next.tier });
-      gs().emit("inventory", { id: next.id, qty: 1, delta: 1 });
+      ensureTradeState();
+      gs().spendSilver(next.price, "购置 " + next.name);
+      gs().set({ bagExpansions: next.purchaseNumber });
+      gs().emit("inventory", { id: next.id, qty: 0, delta: 0 });
     }
-    return { ok: true, tier: next, message: "已购置「" + next.name + "」，行囊容量提升至 " + next.capacity + " 格！" };
+    return { ok: true, expansion: next, price: next.price,
+      message: "已购置「" + next.name + "」并立即生效 · 行囊已用 " + capacityText(opts.state || gs().get()) };
   }
 
-  // ---- Small World Merchant ----
+  function expansionShop(poiId) {
+    var st = gs().get();
+    var next = getNextExpansion(st);
+    var cfg = bagConfig();
+    return {
+      html: '<div class="trade-upgrade-card trade-expansion-shop"><div><strong>' + esc(cfg.item.name) + '</strong> <span class="orig-badge">同人原创</span>' +
+        '<p>' + esc(cfg.item.desc) + '每次增加 ' + cfg.slotsPerExpansion + ' 格，购买后立即生效，不占格子，与境界无关。</p>' +
+        '<p>行囊已用 <strong data-capacity>' + capacityText(st) + '</strong> · 已扩充 ' + expansionCount(st) + ' / ' + cfg.maxExpansions + ' 次</p></div></div>',
+      choice: {
+        expansionPurchase: true,
+        label: "购置 · " + cfg.item.name + (next ? "" : "（行囊已达上限）"),
+        icon: "shop",
+        tag: next ? next.price + " 两 · +" + cfg.slotsPerExpansion + " 格" : "已达上限",
+        disabled: !next || (Number(st.silver) || 0) < next.price,
+        customRun: function () {
+          var result = upgradeBag({ poiId: poiId });
+          hud().toast(result.message);
+          return result;
+        }
+      }
+    };
+  }
+
+    // ---- Small World Merchant ----
   function getSmallWorldMerchant(missionId) {
     if (!DATA || !DATA.smallWorldMerchants) return null;
     return DATA.smallWorldMerchants[missionId] || null;
@@ -560,9 +752,8 @@
     var bought = Number(visit.boughtMap[goodId]) || 0;
     var left = Math.max(0, offer.stock - bought);
     if (left < qty) return { ok: false, message: "此界本周期余货已空（每 " + cfg.cooldownDays + " 日刷新）" };
-    var needW = good.weight * qty;
-    if (!canFitWeight(needW, st)) {
-      return { ok: false, code: "OVER_CAPACITY", message: "行囊空间不足！需 " + needW + " 格，剩余 " + getFreeCapacity(st) + " 格" };
+    if (!canFitItem(goodId, qty, st)) {
+      return { ok: false, code: "OVER_CAPACITY", message: capacityMessage(goodId, qty, st) };
     }
     var cost = offer.price * qty;
     if ((Number(st.silver) || 0) < cost) return { ok: false, message: "银两不足（需 " + cost + " 两）" };
@@ -606,12 +797,19 @@
 
     var unitPrice = Math.max(2, Math.floor(good.basePrice * cfg.buyPremiumMul));
     var rev = unitPrice * qty;
+    var levy = getProfitLevy(st, rev - Math.round(cur.avgCost * qty), opts);
+    rev = Math.max(0, rev - levy.tax);
     var profit = rev - Math.round(cur.avgCost * qty);
 
     var cargo = Object.assign({}, ts.tradeCargo);
     if (cur.qty - qty <= 0) delete cargo[goodId];
     else cargo[goodId] = { qty: cur.qty - qty, avgCost: cur.avgCost };
     visit.soldCount += qty;
+    if (levy.ledger) {
+      var levyMarket = Object.assign({}, ts.tradeMarket, { profitLevy: levy.ledger });
+      if (opts.state) opts.state.tradeMarket = levyMarket;
+      else if (gs()) gs().set({ tradeMarket: levyMarket });
+    }
 
     if (opts.state) {
       opts.state.silver += rev;
@@ -623,7 +821,7 @@
       saveSmallWorldVisitState(missionId, visit);
     }
     var sign = profit >= 0 ? "+" : "";
-    return { ok: true, good: good, qty: qty, revenue: rev, profit: profit, message: "以跨界高价售予「" + cfg.name + "」" + good.name + "×" + qty + "，得银 " + rev + " 两（盈亏 " + sign + profit + " 两）" };
+    return { ok: true, good: good, qty: qty, revenue: rev, levy: levy.tax, profit: profit, message: "以跨界高价售予「" + cfg.name + "」" + good.name + "×" + qty + "，得银 " + rev + " 两（盈亏 " + sign + profit + " 两" + (levy.tax ? "，已扣盈税 " + levy.tax + " 两" : "") + "）" };
   }
 
   // ---- Road Cargo Bandit Risk ----
@@ -667,7 +865,6 @@
     var zone = String((poi && poi.region_id) || "");
     var wildZone = /hanhai|steppe|south_wildlands|lingshan|east_sea|kunlun/.test(zone);
     var baseProb = /险|危/.test(safety) ? 0.18 : wildZone ? 0.14 : /安全/.test(safety) ? 0.05 : 0.09;
-    if ((Number(st.bagTier) || 0) >= 3) baseProb *= 0.65;
     if (Math.random() >= baseProb) return false;
 
     var val = getTotalCargoValue(st);
@@ -675,7 +872,7 @@
     hud().openEventModal({
       badge: "商路截道 · 押货遇险",
       title: "绿林劫道，窥伺商货",
-      body: "<p>行至「" + esc(poi.name) + "」近郊，一伙山匪窥见你行囊沉重、满载特产，挥刀拦住去路。</p>" +
+      body: "<p>行至「" + esc(poi.name) + "」近郊，一伙山匪窥见你随身满载特产，挥刀拦住去路。</p>" +
         "<p class='party-card-sub'>当前载货估值约 <strong>" + val + "</strong> 两 · 破财买路需 <strong>" + toll + "</strong> 两</p>",
       choices: [
         {
@@ -730,8 +927,8 @@
       var used = getUsedCapacity(st);
       var cap = getCapacity(st);
       var pct = Math.min(100, Math.round((used / Math.max(1, cap)) * 100));
-      var tierInfo = getBagTierInfo(st.bagTier);
-      var nextTier = getNextBagTier(st);
+
+      var nextExpansion = getNextExpansion(st);
       var day = currentDay(st);
       var evts = getActiveEvents(day);
       var cargo = st.tradeCargo || {};
@@ -752,7 +949,7 @@
           '<div class="trade-summary-bar">' +
             '<div class="trade-stat"><span>银两</span><strong>' + (st.silver || 0) + ' 两</strong></div>' +
             '<div class="trade-stat trade-cap-stat">' +
-              '<div class="trade-cap-row"><span>行囊 · ' + esc(tierInfo.name) + '</span><strong>' + used + ' / ' + cap + ' 格</strong></div>' +
+              '<div class="trade-cap-row"><span>行囊已用</span><strong>' + used + ' / ' + cap + ' 格</strong></div>' +
               '<div class="trade-cap-track"><div class="trade-cap-fill' + (pct >= 90 ? " is-full" : "") + '" style="width:' + pct + '%"></div></div>' +
             '</div>' +
             '<div class="trade-stat"><span>行商周期</span><strong>第 ' + day + ' 日</strong></div>' +
@@ -760,10 +957,11 @@
           '<div class="trade-event-strip">' +
             evts.map(function (ev) { return '<span class="trade-evt-pill">【行情】' + esc(ev.title) + '：' + esc(ev.desc) + '</span>'; }).join("") +
           '</div>' +
+          '<p class="trade-sw-note" data-profit-levy>' + esc(levyInfoText(st)) + '</p>' +
           '<div class="trade-tabs" role="tablist">' +
             '<button type="button" class="trade-tab' + (tab === "buy" ? " is-active" : "") + '" data-trade-tab="buy">本地进货（' + localBuyQuotes.length + '）</button>' +
             '<button type="button" class="trade-tab' + (tab === "sell" ? " is-active" : "") + '" data-trade-tab="sell">行囊出货（' + cargoKeys.length + '）</button>' +
-            '<button type="button" class="trade-tab' + (tab === "bag" ? " is-active" : "") + '" data-trade-tab="bag">行囊扩容与行情</button>' +
+            '<button type="button" class="trade-tab' + (tab === "bag" ? " is-active" : "") + '" data-trade-tab="bag">行囊说明与行情</button>' +
           '</div>';
 
       var bodyHtml = "";
@@ -773,9 +971,9 @@
         } else {
           bodyHtml = '<div class="trade-list">' + localBuyQuotes.map(function (q) {
             var holdQty = (cargo[q.good.id] && cargo[q.good.id].qty) || 0;
-            var free = getFreeCapacity(st);
+
             var maxAfford = Math.floor((st.silver || 0) / q.buyPrice);
-            var maxFit = Math.floor((free + 1e-6) / q.good.weight);
+            var maxFit = getMaxAddable(q.good.id, st);
             var maxBuy = Math.max(0, Math.min(q.remainingStock, maxAfford, maxFit));
             var overCap = q.remainingStock > 0 && maxAfford > 0 && maxFit <= 0;
             return '<article class="trade-row" data-good-id="' + esc(q.good.id) + '">' +
@@ -783,15 +981,15 @@
                 '<div class="trade-row-head">' +
                   '<strong>' + esc(q.good.name) + '</strong>' +
                   '<span class="trade-badge">' + esc(q.good.rarity) + '</span>' +
-                  '<span class="trade-badge mute">' + q.good.weight + ' 格/份</span>' +
+                  '<span class="trade-badge mute">' + '每格叠 ' + getStackLimit(q.good.id) + ' 份</span>' +
                   '<span class="trade-trend is-' + q.trend + '">' + q.trendLabel + '</span>' +
                   (q.isDirectOrigin ? '<span class="trade-badge origin">直产低价</span>' : '') +
                 '</div>' +
                 '<p class="trade-row-desc">' + esc(q.good.desc) + '</p>' +
-                '<div class="trade-row-meta">本地进价 <b>' + q.buyPrice + ' 两</b> · 余货 ' + q.remainingStock + ' · 已持 ' + holdQty + '</div>' +
+                '<div class="trade-row-meta">本地进价 <b>' + q.buyPrice + ' 两</b> · 余货 ' + q.remainingStock + ' · 已持 ' + holdQty + ' · 行囊已用 ' + capacityText(st) + '</div>' +
               '</div>' +
               '<div class="trade-row-actions">' +
-                '<button type="button" class="btn-gold trade-btn" data-trade-buy="' + esc(q.good.id) + '" data-qty="1"' + (q.remainingStock < 1 || (st.silver || 0) < q.buyPrice ? " disabled" : "") + '>' + (overCap ? "空间不足" : "买 1") + '</button>' +
+                '<button type="button" class="btn-gold trade-btn" data-trade-buy="' + esc(q.good.id) + '" data-qty="1"' + (q.remainingStock < 1 || (st.silver || 0) < q.buyPrice ? " disabled" : "") + '>' + (overCap ? "已满" : "买 1") + '</button>' +
                 '<button type="button" class="btn-ink trade-btn" data-trade-buy="' + esc(q.good.id) + '" data-qty="5"' + (maxBuy < 2 ? " disabled" : "") + '>买 5</button>' +
               '</div>' +
             '</article>';
@@ -810,7 +1008,8 @@
               '<div class="trade-row-main">' +
                 '<div class="trade-row-head">' +
                   '<strong>' + esc(q.good.name) + '</strong>' +
-                  '<span class="trade-badge">持仓 ×' + hold.qty + '</span>' +
+                  '<span class="trade-badge">持仓 ×' + hold.qty + ' · 本品 ' + slotsFor(q.good.id, hold.qty) + ' 格</span>' +
+                  '<span class="trade-badge mute">行囊已用 ' + capacityText(st) + '</span>' +
                   '<span class="trade-trend is-' + q.trend + '">' + q.trendLabel + '</span>' +
                   (q.isDemand ? '<span class="trade-badge demand">需求高价</span>' : '') +
                   (q.good.smallWorldOnly ? '<span class="trade-badge sw">小世界奇珍</span>' : '') +
@@ -825,17 +1024,15 @@
           }).join("") + '</div>';
         }
       } else {
-        var upgradeHtml = nextTier
-          ? '<div class="trade-upgrade-card">' +
-              '<div><strong>下一档行囊：' + esc(nextTier.name) + '</strong><p>' + esc(nextTier.desc) + '（境界要求：' + esc(nextTier.minRealm) + ' · 价格 ' + nextTier.price + ' 两）</p></div>' +
-              '<button type="button" class="btn-gold" data-trade-upgrade="1">扩容至 ' + nextTier.capacity + ' 格</button>' +
-            '</div>'
-          : '<div class="trade-upgrade-card"><strong>行囊已达最高阶「诸天须弥纳戒（260 格）」</strong></div>';
+        var upgradeHtml = '<div class="trade-upgrade-card"><div><strong>行囊已用 ' + capacityText(st) + '</strong>' +
+          '<p>' + (nextExpansion
+            ? '有坊市的城镇杂货铺出售「' + esc(nextExpansion.name) + '」<span class="orig-badge">同人原创</span>，' + nextExpansion.price + ' 两，购买后增加 ' + bagConfig().slotsPerExpansion + ' 格。'
+            : '行囊已扩充至上限。') + '</p></div></div>';
         var zoneNames = {};
         ((worldData() && worldData().regions) || []).forEach(function (r) { zoneNames[r.id] = r.name; });
         var guideHtml = '<div class="trade-guide-list">' + DATA.goods.slice(0, 14).map(function (item) {
           var dz = item.demandZones.map(function (z) { return zoneNames[z] || z; }).join("、");
-          return '<div class="trade-guide-item"><span>' + esc(item.name) + '（基价 ' + item.basePrice + ' 两 · ' + item.weight + ' 格）</span><small>高收地：' + esc(dz) + '</small></div>';
+          return '<div class="trade-guide-item"><span>' + esc(item.name) + '（基价 ' + item.basePrice + ' 两 · 每格叠 ' + getStackLimit(item.id) + ' 份）</span><small>高收地：' + esc(dz) + '</small></div>';
         }).join("") + '</div>';
         bodyHtml = upgradeHtml + '<h4 class="trade-subhead">江湖商路参考（跑商仅产银两，不产善功）</h4>' + guideHtml;
       }
@@ -870,14 +1067,6 @@
           openMarketModal(poi.id, onBack, "sell");
         });
       });
-      var upBtn = modal.querySelector("[data-trade-upgrade]");
-      if (upBtn) {
-        upBtn.addEventListener("click", function () {
-          var res = upgradeBag();
-          hud().toast(res.message);
-          openMarketModal(poi.id, onBack, "bag");
-        });
-      }
     });
   }
 
@@ -908,7 +1097,7 @@
         var left = Math.max(0, offer.stock - (Number(visit.boughtMap[offer.id]) || 0));
         return '<article class="trade-row">' +
           '<div class="trade-row-main">' +
-            '<div class="trade-row-head"><strong>' + esc(g.name) + '</strong><span class="trade-badge sw">小世界奇珍</span><span class="trade-badge mute">' + g.weight + ' 格/份</span></div>' +
+            '<div class="trade-row-head"><strong>' + esc(g.name) + '</strong><span class="trade-badge sw">小世界奇珍</span><span class="trade-badge mute">' + '每格叠 ' + getStackLimit(g.id) + ' 份 · 行囊已用 ' + capacityText(st) + '</span></div>' +
             '<p class="trade-row-desc">' + esc(g.desc) + '</p>' +
             '<div class="trade-row-meta">售价 <b>' + offer.price + ' 两</b> · 本周期余货 ' + left + ' / ' + offer.stock + '</div>' +
           '</div>' +
@@ -947,11 +1136,11 @@
           '<p class="trade-sw-greet">「' + esc(cfg.greeting) + '」</p>' +
           '<div class="trade-summary-bar">' +
             '<div class="trade-stat"><span>银两</span><strong>' + (st.silver || 0) + ' 两</strong></div>' +
-            '<div class="trade-stat"><span>行囊</span><strong>' + used + ' / ' + cap + ' 格</strong></div>' +
+            '<div class="trade-stat"><span>行囊已用</span><strong>' + used + ' / ' + cap + ' 格</strong></div>' +
             '<div class="trade-stat"><span>本周期收购额度</span><strong>余 ' + capLeft + ' / ' + cfg.maxBuyUnitsPerVisit + ' 份</strong></div>' +
           '</div>' +
           '<h4 class="trade-subhead">此界奇珍（可带回真实界高价变现）</h4><div class="trade-list">' + sellsHtml + '</div>' +
-          '<h4 class="trade-subhead">高价收购真实界特产</h4><div class="trade-list">' + buybackHtml + '</div>' +
+          '<h4 class="trade-subhead">高价收购真实界特产</h4><p class="trade-sw-note" data-profit-levy>' + esc(levyInfoText(st)) + '</p><div class="trade-list">' + buybackHtml + '</div>' +
           '<p class="trade-sw-note">※ ' + esc(cfg.cantBringOutNote || "非商货类法则禁物不可带出小世界。") + '</p>' +
         '</div>',
         choices: [{ label: "返回小世界探索", icon: "back", onClick: onBack }]
@@ -982,13 +1171,22 @@
     getData: getData,
     ensureTradeState: ensureTradeState,
     decayMarketIfNeeded: decayMarketIfNeeded,
-    getBagTierInfo: getBagTierInfo,
-    getNextBagTier: getNextBagTier,
+    expansionPrice: expansionPrice,
+    getNextExpansion: getNextExpansion,
+    getExpansionCount: expansionCount,
+    expansionShop: expansionShop,
+    isExpansionShop: isExpansionShop,
     getCapacity: getCapacity,
-    getItemWeight: getItemWeight,
+    getStackLimit: getStackLimit,
+    slotsFor: slotsFor,
+    capacityText: capacityText,
+    capacityMessage: capacityMessage,
+    checkFit: checkFit,
+    getMaxAddable: getMaxAddable,
+    preserveOverflow: preserveOverflow,
+    claimPending: claimPending,
     getUsedCapacity: getUsedCapacity,
     getFreeCapacity: getFreeCapacity,
-    canFitWeight: canFitWeight,
     canFitItem: canFitItem,
     getGood: getGood,
     getGoods: getGoods,
@@ -999,6 +1197,7 @@
     getQuote: getQuote,
     buyGood: buyGood,
     sellGood: sellGood,
+    getProfitLevy: getProfitLevy,
     upgradeBag: upgradeBag,
     getSmallWorldMerchant: getSmallWorldMerchant,
     getSmallWorldVisitState: getSmallWorldVisitState,

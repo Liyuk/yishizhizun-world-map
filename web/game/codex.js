@@ -353,26 +353,31 @@
     if (!memberId && window.GameTrade) {
       const used = window.GameTrade.getUsedCapacity(s);
       const cap = window.GameTrade.getCapacity(s);
-      const tier = window.GameTrade.getBagTierInfo(s.bagTier);
-      const nextTier = window.GameTrade.getNextBagTier(s);
       const pct = Math.min(100, Math.round((used / Math.max(1, cap)) * 100));
       const bar = node("div", "bag-capacity-bar");
       const info = node("div", "bag-capacity-info");
       const textRow = node("div", "bag-capacity-text");
-      textRow.innerHTML = "<span>行囊 · " + escapeHtml(tier.name) + "（已装备与秘籍不占空间）</span><strong>" + used + " / " + cap + " 格</strong>";
+      textRow.innerHTML = "<span>行囊已用（已穿戴装备、功法秘籍与任务信物不占格子）" + (used > cap ? " · 已超出上限，请先清出空位" : "") + "</span><strong data-capacity>" + used + " / " + cap + " 格</strong>";
       const track = node("div", "trade-cap-track");
       const fill = node("div", "trade-cap-fill" + (pct >= 90 ? " is-full" : ""));
       fill.style.width = pct + "%";
       track.append(fill);
       info.append(textRow, track);
       bar.append(info);
-      if (nextTier) {
-        const up = node("button", "btn-gold", "扩容至 " + nextTier.capacity + " 格（" + nextTier.price + "两）");
-        up.type = "button";
-        up.addEventListener("click", () => { const r = window.GameTrade.upgradeBag(); toast(r.message); render(); });
-        bar.append(up);
-      }
+      const hint = node("small", "bag-expansion-hint", used >= 0 && window.GameTrade.getNextExpansion(s) ? "城镇杂货铺可购「行囊缝补包」" : "行囊已扩充至上限");
+      bar.append(hint);
       right.append(bar);
+      const pending = Array.isArray(s.bagPending) ? s.bagPending : [];
+      if (pending.length) {
+        const pendingBar = node("div", "bag-capacity-bar bag-pending-bar");
+        pendingBar.append(node("span", "", "暂存奖励 " + pending.reduce((sum, p) => sum + p.qty, 0) + " 件 · 行囊已用 " + window.GameTrade.capacityText(s)));
+        const claim = node("button", "btn-gold", "领取暂存奖励");
+        claim.type = "button";
+        claim.dataset.claimPending = "1";
+        claim.addEventListener("click", () => { const res = window.GameTrade.claimPending(); toast(res.message); render(); });
+        pendingBar.append(claim);
+        right.append(pendingBar);
+      }
     }
     const filters = node("div", "panel-tabs bag-filters");
     BAG_FILTERS.forEach(f => {
@@ -397,7 +402,8 @@
       meta.append(node("span", "bag-item-title", g.name));
       const tags = node("span", "bag-item-tags");
       tags.append(node("span", "seal-tag gold", "×" + hold.qty));
-      tags.append(node("span", "seal-tag", (g.weight * hold.qty) + " 格"));
+      tags.append(node("span", "seal-tag", "本品 " + window.GameTrade.slotsFor(gid, hold.qty) + " 格 · 每格叠 " + window.GameTrade.getStackLimit(gid) + " 份"));
+      tags.append(node("span", "seal-tag", "行囊已用 " + window.GameTrade.capacityText(s)));
       if (g.smallWorldOnly) tags.append(node("span", "seal-tag crimson", "小世界奇珍"));
       meta.append(tags); head.append(meta);
       card.append(head, node("div", "shop-item-desc", "商货特产 · 均价 " + hold.avgCost + " 两 · " + (g.desc || "")));
@@ -410,7 +416,7 @@
         if (nextCargo[gid].qty <= 1) delete nextCargo[gid];
         else nextCargo[gid] = { ...nextCargo[gid], qty: nextCargo[gid].qty - 1 };
         window.GameState.set({ tradeCargo: nextCargo });
-        toast("已丢弃 1 份「" + g.name + "」"); render();
+        toast("已丢弃 1 份「" + g.name + "」 · 行囊已用 " + window.GameTrade.capacityText()); render();
       });
       actions.append(drop); card.append(actions); grid.append(card);
     });
@@ -430,6 +436,10 @@
       const tags = node("span", "bag-item-tags");
       appendOriginal(tags, item);
       tags.append(node("span", "seal-tag gold", "×" + row.qty));
+      if (window.GameTrade) {
+        const stackLimit = window.GameTrade.getStackLimit(row.id);
+        tags.append(node("span", "seal-tag", stackLimit === 0 ? "不占格子" : stackLimit === 1 ? "每件 1 格" : "每格叠 " + stackLimit + " 份"));
+      }
       meta.append(title, tags);
       label.append(thumb, meta);
       if (canEquip(item)) {
@@ -1133,7 +1143,7 @@
     if (btn.dataset.dropItem) {
       const item = itemOf(btn.dataset.dropItem);
       const ok = window.GameState.removeItem(btn.dataset.dropItem, 1);
-      toast(ok ? "已丢弃「" + ((item && item.name) || "物品") + "」" : "丢弃失败");
+      toast(ok ? "已丢弃「" + ((item && item.name) || "物品") + "」" + (window.GameTrade ? " · 行囊已用 " + window.GameTrade.capacityText() : "") : "丢弃失败");
       return false;
     }
     if (btn.dataset.quickClear != null) {

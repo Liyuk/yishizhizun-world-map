@@ -471,7 +471,15 @@
     TECH_SLOTS.forEach(function (slot) {
       if (state.equippedTechniques[slot] == null) state.equippedTechniques[slot] = null;
     });
-    if (state.bagTier == null || !isFinite(Number(state.bagTier))) state.bagTier = 0;
+    if (state.bagExpansions == null || !isFinite(Number(state.bagExpansions))) {
+      if (state.bagTier != null && isFinite(Number(state.bagTier))) {
+        var legacyCaps = [30, 50, 80, 120, 180, 260];
+        var legacyTier = Math.max(0, Math.min(legacyCaps.length - 1, Math.floor(Number(state.bagTier))));
+        state.bagExpansions = Math.floor((legacyCaps[legacyTier] - 24) / 4);
+      } else state.bagExpansions = 0;
+    }
+    state.bagExpansions = Math.max(0, Math.min(18, Math.floor(Number(state.bagExpansions))));
+    delete state.bagTier;
     if (!state.tradeCargo || typeof state.tradeCargo !== "object" || Array.isArray(state.tradeCargo)) state.tradeCargo = {};
     if (!state.tradeMarket || typeof state.tradeMarket !== "object") state.tradeMarket = { lastDecayDay: 1, saturation: {}, stockUsed: {}, swVisit: {} };
     if (!state.questStats || typeof state.questStats !== "object") {
@@ -822,6 +830,7 @@
   function spendMerit(cost, itemId, label) {
     cost = Number(cost) || 0;
     if ((Number(state.merit) || 0) < cost) return false;
+    if (itemId && window.GameTrade && !window.GameTrade.checkFit(itemId, 1)) return false;
     var owned = Array.isArray(state.ownedIds) ? state.ownedIds.slice() : [];
     if (itemId && owned.indexOf(itemId) < 0) owned.push(itemId);
     set({ merit: state.merit - cost, ownedIds: owned });
@@ -845,10 +854,15 @@
     return true;
   }
 
-  function addItem(id, qty) {
+  function addItem(id, qty, reason, options) {
     id = resolveItemId(id);
     qty = qty == null ? 1 : Number(qty) || 0;
     if (!id || qty <= 0) return getItemQty(id);
+    if (window.GameTrade && !window.GameTrade.canFitItem(id, qty, state)) {
+      if (options && options.preserve) window.GameTrade.preserveOverflow(id, qty);
+      else window.GameTrade.checkFit(id, qty);
+      return getItemQty(id);
+    }
     ensurePackFields();
     var inv = cloneInv(state.inventory);
     var idx = findInvIndex(inv, id);
@@ -961,6 +975,7 @@
     var equipment = Object.assign(emptyEquipment(), member.equipment || {});
     var prev = equipment[slot];
     if (!prev) return false;
+    if (window.GameTrade && !window.GameTrade.checkFit(prev, 1)) return false;
     equipment[slot] = null;
     updateMember(memberId, { equipment: equipment });
     emit("unequip", { slot: slot, itemId: prev });
@@ -1437,6 +1452,8 @@
     var day = Math.floor((Number(state.timeShichen) || 0) / 12);
     var flags = Object.assign({}, state.storyFlags || {});
     if (flags.lastRationDay === day) return { ok: false, message: "今日已领过斋粮，明日再来" };
+    var rationId = (window.GameEventEngine && window.GameEventEngine.FOOD_ID) || "food:军中干粮";
+    if (window.GameTrade && !window.GameTrade.canFitItem(rationId, 2)) return { ok: false, message: window.GameTrade.capacityMessage(rationId, 2) };
     flags.lastRationDay = day;
     set({ storyFlags: flags });
     addItem((window.GameEventEngine && window.GameEventEngine.FOOD_ID) || "food:军中干粮", 2, "少林伙房斋粮");
@@ -1523,6 +1540,7 @@
       var cur = getItemQty(foodId);
       if (cur >= cap) return { ok: false, added: 0, total: cur, message: "行囊干粮已满 " + cur + " 份，足敷远行" };
       var diff = cap - cur;
+      if (window.GameTrade && !window.GameTrade.canFitItem(foodId, diff)) return { ok: false, added: 0, total: cur, message: window.GameTrade.capacityMessage(foodId, diff) };
       addItem(foodId, diff, "大斋堂免费补满干粮");
       return { ok: true, added: diff, total: cap, message: "大斋堂已为你免费补足 " + diff + " 份干粮（现存 " + cap + " 份）" };
     },

@@ -125,7 +125,7 @@
     hud().openEventModal({
       variant: "services", title: poi.name,
       body: here ? "" : "<p class='service-lock-hint'>抵达后方可使用</p>",
-      choices: (here ? [{ label: "地域特产商行（跑商买卖·行囊扩容）", icon: "silver", tag: "低买高卖", onClick: () => window.GameTrade && window.GameTrade.openMarketModal(poi.id, () => openPoiServices(poi.id)) }].concat(hanhaiChoicesFor(poi, null)) : []).concat(services.map(service => ({
+      choices: (here ? [{ label: "地域特产商行（跑商买卖）", icon: "silver", tag: "低买高卖", onClick: () => window.GameTrade && window.GameTrade.openMarketModal(poi.id, () => openPoiServices(poi.id)) }].concat(hanhaiChoicesFor(poi, null)) : []).concat(services.map(service => ({
         ...service, disabled: !here, onClick: () => openService(poi, service.id)
       })).concat(here ? [] : [{
         label: "启程前往", icon: "compass",
@@ -239,12 +239,18 @@
         effects: [{ type: "setFlag", id: "postHorse" }, { type: "toast", value: "下段陆路行程缩短四分之一。" }] });
     }
 
+    if (id === "goods" && window.GameTrade && window.GameTrade.isExpansionShop(poi.id)) {
+      const expansion = window.GameTrade.expansionShop(poi.id);
+      body = expansion.html + body;
+      choices.unshift(expansion.choice);
+    }
+
     hud().openEventModal({
       variant: "services", badge: service.label, title: poi.name, body, npc,
       choices: choices.map(choice => {
         const check = engine.checkChoice(choice, { poi });
         return {
-          ...choice, disabled: !!choice.owned || !check.ok,
+          ...choice, disabled: !!choice.owned || (choice.expansionPurchase && choice.disabled) || !check.ok,
           tag: check.ok ? choice.tag : check.message,
           onClick() {
             if (gs().get().currentPoiId !== poi.id) return;
@@ -502,7 +508,7 @@
         label: "购置 · " + item.name, icon: item.category === "armor" ? "guard" : "blade",
         tag: price + " 两", disabled: (s.silver || 0) < price,
         onClick() {
-          if (window.GameTrade && !window.GameTrade.canFitItem(item.id, 1)) return hud().toast("行囊空间不足，请先出货或扩容行囊");
+          if (window.GameTrade && !window.GameTrade.checkFit(item.id, 1)) return;
           if (!gs().spendSilver(price, anchor.name + "购置 " + item.name)) return hud().toast("银两不足");
           gs().addItem(item.id, 1, anchor.name);
           hud().toast("已购置「" + item.name + "」");
@@ -510,7 +516,7 @@
         }
       }));
       choices.push({
-        label: "地域特产商行（跑商买卖·行囊扩容）", icon: "silver", tag: "低买高卖",
+        label: "地域特产商行（跑商买卖）", icon: "silver", tag: "低买高卖",
         onClick() { window.GameTrade && window.GameTrade.openMarketModal(poi.id, () => openCustomAnchor(poi, anchor)); }
       });
       choices.push({
@@ -558,6 +564,7 @@
           disabled: missing <= 0 || (!isFriendlySect && (s.silver || 0) < refillCost),
           onClick() {
             if (!isFriendlySect) {
+              if (window.GameTrade && !window.GameTrade.checkFit(food, missing)) return;
               if (!gs().spendSilver(refillCost, anchor.name + "一键补满干粮")) return hud().toast("银两不足");
               gs().addItem(food, missing, anchor.name);
               hud().toast("已一键补满干粮至 10 份（花费 " + refillCost + " 两）");
@@ -585,6 +592,7 @@
           disabled: (s.silver || 0) < discountPrice(10),
           onClick() {
             const p = discountPrice(10);
+            if (window.GameTrade && !window.GameTrade.checkFit(food, 5)) return;
             if (!gs().spendSilver(p, anchor.name + "打包干粮")) return hud().toast("银两不足");
             gs().addItem(food, 5, "打包干粮");
             hud().toast("已额外打包干粮 ×5（现存 " + gs().getItemQty(food) + " 份）");
@@ -1149,6 +1157,7 @@
         label: "购置 · " + item.name, icon: "pill", tag: price + " 两",
         disabled: (s.silver || 0) < price,
         onClick() {
+          if (window.GameTrade && !window.GameTrade.checkFit(item.id, 1)) return;
           if (!gs().spendSilver(price, "药王院购药")) return hud().toast("银两不足");
           gs().addItem(item.id, 1, "药王院");
           hud().toast("已购得「" + item.name + "」");
@@ -1246,6 +1255,7 @@
             label: "购置江湖干粮包（+4 份）", icon: "rations", tag: "8 两",
             disabled: (s.silver || 0) < 8,
             onClick() {
+              if (window.GameTrade && !window.GameTrade.checkFit(food, 4)) return;
               if (!gs().spendSilver(8, "不仁楼买干粮")) return hud().toast("银两不足");
               gs().addItem(food, 4, "不仁楼杂货");
               hud().toast("已购得江湖干粮 ×4");
@@ -1351,7 +1361,7 @@
         icon: "scroll",
         tag: "主线推进",
         onClick() {
-          gs().addItem(food, 2, "瀚海补给");
+          gs().addItem(food, 2, "瀚海补给", { preserve: true });
           gs().addFactionRep?.("fac_yuhai", 8, "鱼海打听风声");
           window.GameMissions?.completeRealQuest?.("m_hanhai_01", {
             summary: "你在鱼海驿肆与胡商口中探明：赤沙马贼近来盘踞落日海一带，专劫往来商队，背后隐约有草原金帐与魔门暗线牵连。干粮水囊已然备足，下一站直指落日海马匪哨！",
@@ -1644,6 +1654,7 @@
         label: "购置上等金疮药（×2）", icon: "silver",
         tag: pillPrice + " 两", disabled: (s.silver || 0) < pillPrice,
         onClick() {
+          if (window.GameTrade && !window.GameTrade.checkFit("jinchuang_powder", 2)) return;
           if (!gs().spendSilver(pillPrice, building.name + "购药")) return hud().toast("银两不足");
           gs().addItem("jinchuang_powder", 2, building.name);
           hud().toast("已购置「金疮药」×2");
@@ -1708,6 +1719,7 @@
         label: "叫一桌酒菜歇脚（回满状态 + 干粮 ×3）", icon: "rations",
         tag: drinkCost + " 两", disabled: (s.silver || 0) < drinkCost,
         onClick() {
+          if (window.GameTrade && !window.GameTrade.checkFit(food, 3)) return;
           if (!gs().spendSilver(drinkCost, building.name + "小酌")) return hud().toast("银两不足");
           gs().applyHeal({ healOuter: 9999, healInner: 9999, restoreBreath: 100 });
           gs().addItem(food, 3, building.name);
@@ -1732,6 +1744,7 @@
         label: "采买远行干粮包（×5 份）", icon: "rations",
         tag: packPrice + " 两", disabled: (s.silver || 0) < packPrice,
         onClick() {
+          if (window.GameTrade && !window.GameTrade.checkFit(food, 5)) return;
           if (!gs().spendSilver(packPrice, building.name + "买干粮")) return hud().toast("银两不足");
           gs().addItem(food, 5, building.name);
           hud().toast("已购置干粮 ×5");
@@ -1739,7 +1752,7 @@
         }
       });
       choices.push({
-        label: "地域特产商行（跑商买卖·行囊扩容）", icon: "silver", tag: "低买高卖",
+        label: "地域特产商行（跑商买卖）", icon: "silver", tag: "低买高卖",
         onClick() { window.GameTrade && window.GameTrade.openMarketModal(poi.id, () => openUniversalL2Building(poi, building)); }
       });
       choices.push({
@@ -1754,6 +1767,7 @@
         label: "坊市淘宝（15 两碰运气）", icon: "scroll",
         tag: "15 两 · 奇物/丹药", disabled: (s.silver || 0) < 15,
         onClick() {
+          if (window.GameTrade && !window.GameTrade.checkFit("jinchuang_powder", 2)) return;
           if (!gs().spendSilver(15, building.name + "淘宝")) return hud().toast("银两不足");
           const roll = Math.random();
           if (roll < 0.4) {
@@ -1817,6 +1831,7 @@
         tag: discountPrice(10) + " 两", disabled: (s.silver || 0) < discountPrice(10),
         onClick() {
           const p = discountPrice(10);
+          if (window.GameTrade && !window.GameTrade.checkFit(food, 5)) return;
           if (!gs().spendSilver(p, building.name + "干粮")) return hud().toast("银两不足");
           gs().addItem(food, 5, building.name);
           hud().toast("已备齐水路干粮 ×5");

@@ -487,7 +487,7 @@
     if (merit) gs().addMerit(merit, "任务结算 · " + mission.title);
     if (silver) gs().addSilver(silver, "任务赏银");
     const items = (mission.itemRewards || []).slice();
-    items.forEach(({ id, qty }) => gs().addItem(id, qty));
+    items.forEach(({ id, qty }) => gs().addItem(id, qty, "任务奖励", { preserve: true }));
     gs().set({
       activeQuest: null,
       missionProgress: null,
@@ -530,7 +530,7 @@
     if (merit + extraMerit) gs().addMerit(merit + extraMerit, "任务结算 · " + quest.title);
     if (silver + extraSilver) gs().addSilver(silver + extraSilver, "任务赏银 · " + quest.title);
     const items = alreadyDone ? [] : (quest.itemRewards || []).slice();
-    items.forEach(({ id, qty }) => gs().addItem(id, qty));
+    items.forEach(({ id, qty }) => gs().addItem(id, qty, "任务奖励", { preserve: true }));
 
     const nextFlags = { ...(gs().get().storyFlags || {}), ["mission:" + quest.id + ":done"]: true };
     if (quest.id === "m_hanhai_01") nextFlags["hanhai:act1"] = true;
@@ -687,7 +687,7 @@
     if (merit) gs().addMerit(merit, "六道小世界结算 · " + mission.title);
     if (silver) gs().addSilver(silver, "六道小世界赏银");
     const items = (mission.itemRewards || []).slice();
-    items.forEach(({ id, qty }) => gs().addItem(id, qty));
+    items.forEach(({ id, qty }) => gs().addItem(id, qty, "任务奖励", { preserve: true }));
     gs().set({
       activeQuest: null,
       missionProgress: null,
