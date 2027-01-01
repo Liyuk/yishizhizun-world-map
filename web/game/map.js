@@ -9,6 +9,14 @@
     dimensional_portal: { color: "#a82e24", weight: 1.8, opacity: 0.56, dash: "5,8" },
   };
 
+  const ROUTE_TYPES = {
+    imperial_road: ["官道", "road"],
+    mountain_trail: ["山径", "footwork"],
+    river_waterway: ["水路", "water"],
+    sea_route: ["海路", "water"],
+    dimensional_portal: ["跨界光脉", "portal"],
+  };
+
   let root = null;
   let map = null;
   let overlayLayer = null;
@@ -92,17 +100,18 @@
   }
 
   function routeBetween(a, b) {
-    return realRoutes().find((rt) =>
+    return (DATA().routes || []).find((rt) =>
       (rt.from === a && rt.to === b) || (rt.bidirectional !== false && rt.from === b && rt.to === a)
     ) || null;
   }
 
   function hopCost(rt) {
-    const days = Math.max(1, Math.round(Number(rt.travel_days) || 1));
+    const days = Number(rt.travel_days);
+    const totalShichen = Number.isFinite(days) && days > 0 ? Math.max(1, Math.round(days * 12)) : 4;
     const silver = rt.travel_cost_silver != null
       ? Math.max(0, Math.round(Number(rt.travel_cost_silver) || 0))
       : Math.max(0, Math.round((rt.distance_li || 0) / 120));
-    return { days, silver, li: Number(rt.distance_li) || 0 };
+    return { totalShichen, silver, li: Number(rt.distance_li) || 0 };
   }
 
   function shortestPath(fromId, toId) {
@@ -133,55 +142,72 @@
       if (cur === toId) break;
       (adj[cur] || []).forEach((rt) => {
         const cost = hopCost(rt);
-        const next = (dist[cur] || 0) + cost.days;
+        const next = (dist[cur] || 0) + cost.totalShichen;
         if (dist[rt.to] == null || next < dist[rt.to]) {
           dist[rt.to] = next;
           prev[rt.to] = cur;
-          hops[rt.to] = { cost, label: rt.label || rt.type };
+          hops[rt.to] = { cost, type: rt.type };
           if (queue.indexOf(rt.to) < 0) queue.push(rt.to);
         }
       });
     }
     if (dist[toId] == null) return null;
-    let days = 0;
+    let totalShichen = 0;
     let silver = 0;
     let li = 0;
     let node = toId;
-    const labels = [];
+    const types = [];
     while (node !== fromId) {
       const hop = hops[node];
       if (!hop) break;
-      days += hop.cost.days;
+      totalShichen += hop.cost.totalShichen;
       silver += hop.cost.silver;
       li += hop.cost.li;
-      labels.unshift(hop.label);
+      types.unshift(hop.type);
       node = prev[node];
     }
-    return { days: Math.max(1, days), silver, li, via: labels.join(" → ") || "官道路网" };
+    return { totalShichen, silver, li, types: [...new Set(types)] };
   }
 
-  function estimateTravel(fromId, toId) {
+  function routeCost(fromId, toId) {
     const from = poiById(fromId);
     const to = poiById(toId);
     const liPerPx = (DATA().meta && DATA().meta.li_per_px) || 2.1;
-    if (!from || !to) return { days: 1, silver: 0, li: 0, via: "未知" };
+    if (!from || !to) return { totalShichen: 4, silver: 0, li: 0, types: [] };
     const direct = routeBetween(fromId, toId);
     if (direct) {
       const hop = hopCost(direct);
-      return { days: hop.days, silver: hop.silver, li: hop.li, via: direct.label || direct.type, route: direct };
+      return { ...hop, types: [direct.type] };
     }
     const path = shortestPath(fromId, toId);
     if (path) return path;
     const distPx = Math.hypot((to.x || 0) - (from.x || 0), (to.y || 0) - (from.y || 0));
     const li = Math.round(distPx * liPerPx);
-    const days = Math.max(1, Math.round(li / 260));
+    const totalShichen = Math.max(4, Math.round(li / 260 * 12));
     const silver = Math.max(0, Math.round(li / 140));
-    return { days, silver, li, via: "距离估算" };
+    return { totalShichen, silver, li, types: [], estimated: true };
   }
 
-  function foodQty() {
-    if (!window.GameState || !window.GameState.getItemQty) return 0;
-    return window.GameState.getItemQty("food:军中干粮") || window.GameState.getItemQty("干粮") || 0;
+  function estimateTravel(fromId, toId) {
+    const trip = routeCost(fromId, toId);
+    return { ...trip, rations: Math.max(1, Math.ceil(trip.totalShichen / 12)) };
+  }
+
+  function tripPreview(trip, calendar) {
+    const icons = window.GameIcons;
+    const clock = window.GameCalendar;
+    const types = trip.types.map((type) => {
+      const [label, icon] = ROUTE_TYPES[type] || ["官道", "road"];
+      return `<span>${icons.svg(icon)}${label}</span>`;
+    });
+    const food = window.GameState.getItemQty(window.GameEvents.FOOD_ID);
+    return `<dl class="map-trip">
+      <div><dt>总耗时</dt><dd>${clock.formatDuration(trip.totalShichen)}</dd></div>
+      <div><dt>预计抵达</dt><dd>${clock.estimateArrival(calendar, trip.totalShichen).formatted}</dd></div>
+      <div><dt>路网类型</dt><dd>${types.join(" · ") || `${icons.svg("compass")}${trip.estimated ? "距离估算" : "未知路网"}`} · ${trip.li} 里</dd></div>
+      <div><dt>消耗</dt><dd>银两 ${trip.silver} 两 · 干粮 ${trip.rations} 份</dd></div>
+      ${food < trip.rations ? `<div><dt>缺粮</dt><dd class="delta-down">尚缺 ${trip.rations - food} 份，空腹赶路会损伤气血</dd></div>` : ""}
+    </dl>`;
   }
 
   function portraitOf(ch) {
@@ -298,12 +324,13 @@
     realPois().forEach((p) => {
       const hasL2 = !!(p.has_interior && interiorOf(p.id));
       const isQuest = questPoi === p.id;
-      const showLabel = hasL2 || isQuest || p.id === selectedPoiId;
+      const isHere = p.id === state().currentPoiId;
+      const showLabel = hasL2 || isQuest || isHere || p.id === selectedPoiId;
       const marker = L.marker(pxToLL(p.x, p.y), {
         riseOnHover: true,
         icon: L.divIcon({
           className: "game-poi-icon",
-          html: `<div class="game-poi-marker${hasL2 ? " has-l2" : ""}${isQuest ? " is-quest" : ""}">
+          html: `<div class="game-poi-marker${hasL2 ? " has-l2" : ""}${isQuest ? " is-quest" : ""}${isHere ? " is-here" : ""}">
             <div class="game-poi-dot"></div>
             ${showLabel ? `<div class="game-poi-label">${esc(p.name)}</div>` : ""}
           </div>`,
@@ -404,7 +431,7 @@
     const here = s.currentPoiId === poi.id;
     const hasL2 = !!interiorOf(poi.id);
     const trip = here ? null : estimateTravel(s.currentPoiId, poi.id);
-    const travelLabel = here ? "已在此地" : `赶赴此地（${trip.days} 时辰 · ${trip.silver} 两 · 干粮×1）`;
+    const travelLabel = here ? "已在此地" : "启程";
     el.innerHTML = `
       <div class="panel-head">
         <h3>${esc(poi.name)}</h3>
@@ -418,10 +445,10 @@
         </div>
         <p class="mission-desc">${esc(poi.canon_note || "真实界一处可踏足之地。")}</p>
         <div class="party-card-sub">服务：${esc((poi.services || []).join(" · ") || "无")}</div>
-        ${trip ? `<div class="party-card-sub">路程：${esc(trip.via)} · ${esc(trip.li)} 里</div>` : ""}
+        ${trip ? tripPreview(trip, s.calendar) : ""}
         <div class="map-poi-figures">${figureChips(poi.key_figures)}</div>
-        <button type="button" class="btn-gold" data-act="travel" ${here ? "disabled" : ""}>${travelLabel}</button>
-        ${hasL2 ? `<button type="button" class="btn-crimson" data-act="enter-l2">步入城内 / L2 探索</button>` : ""}
+        <button type="button" class="btn-gold" data-act="travel" ${here ? "disabled" : ""}>${window.GameIcons.svg("compass")} ${travelLabel}</button>
+        ${hasL2 && here ? `<button type="button" class="btn-crimson" data-act="enter-l2">${window.GameIcons.svg("portal")} 步入内城</button>` : ""}
       </div>
     `;
   }
@@ -491,39 +518,38 @@
       return;
     }
     const trip = estimateTravel(s.currentPoiId, poi.id);
-    if ((s.shichen || 0) < trip.days) {
-      toast("时辰不足，此程需 " + trip.days + " 时辰");
-      return;
-    }
-    if ((s.silver || 0) < trip.silver) {
+    const gameState = window.GameState;
+    if (trip.silver > 0 && !gameState.spendSilver(trip.silver, "赶路盘缠")) {
       toast("银两不足，此程需 " + trip.silver + " 两");
       return;
     }
-    if (trip.silver > 0 && !window.GameState.spendSilver(trip.silver, "赶路盘缠")) {
-      toast("银两不足，无法启程");
-      return;
+    const foodId = window.GameEvents.FOOD_ID;
+    const packed = Math.min(trip.rations, gameState.getItemQty(foodId));
+    if (packed > 0) gameState.removeItem(foodId, packed);
+    if (packed < trip.rations) {
+      gameState.set({ outerHp: Math.max(1, s.outerHp - 10 * (trip.rations - packed)) });
+      toast("干粮不足，空腹赶路，气血受损");
     }
-    window.GameState.consumeShichen(trip.days);
-    if (foodQty() > 0) {
-      window.GameState.removeItem("food:军中干粮", 1);
-    } else {
-      const hp = Math.max(1, (state().outerHp || 100) - 10);
-      window.GameState.set({ outerHp: hp });
-      toast("干粮已尽，空腹赶路，气血受损");
-    }
-    window.GameState.set({ currentPoiId: poi.id });
-    toast("抵达「" + poi.name + "」，耗 " + trip.days + " 时辰、" + trip.silver + " 两");
+    const elapsed = gameState.advanceTime(trip.totalShichen, "travel");
+    gameState.set({ currentPoiId: poi.id });
+    toast("抵达「" + poi.name + "」 · " + window.GameCalendar.formatDuration(trip.totalShichen));
     flyToPoi(poi.id, true);
-    if (window.GameEvents && window.GameEvents.rollRoadEncounter) {
-      const enc = window.GameEvents.rollRoadEncounter(poi, poi.zone_safety);
-      if (window.GameEvents.presentRoadEncounter) window.GameEvents.presentRoadEncounter(enc, poi);
-    }
+    const encounter = () => {
+      const events = window.GameEvents;
+      events.presentRoadEncounter(events.rollRoadEncounter(poi, poi.zone_safety), poi);
+    };
+    if (elapsed.samsaraTrigger) window.GameEvents.presentSamsara(encounter);
+    else encounter();
   }
 
   function enterL2(poiId) {
     const id = poiId || selectedPoiId;
     if (!interiorOf(id)) {
       toast("此地暂无内城图");
+      return;
+    }
+    if (id !== state().currentPoiId) {
+      toast("请先赶赴此地");
       return;
     }
     ensureDom();

@@ -82,7 +82,7 @@
       merit: Number(state.merit) || 0,
       origin: state.originLabel || state.origin || "",
       weapon: state.weapon || "",
-      scene: state.scene || "hub"
+      scene: state.scene || "map"
     };
   }
 
@@ -175,7 +175,15 @@
     var rec = localRecord || readLocalRecord();
     if (!rec) return null;
     var summary = rec.summary && typeof rec.summary === "object" ? rec.summary : buildSummary(rec.state);
+    var saved = rec.state || {};
+    var calendar = window.GameCalendar;
+    var legacyDay = Math.max(1, Math.trunc(Number(saved.day)) || 1);
+    var remaining = saved.shichen == null ? 12 - calendar.DEFAULT_START.shichen : Number(saved.shichen);
+    var legacyHour = Number.isFinite(remaining) ? Math.min(11, Math.max(0, 12 - Math.trunc(remaining))) : calendar.DEFAULT_START.shichen;
     return {
+      calendar: saved.calendar ? calendar.normalize(saved.calendar) : calendar.fromTotalShichen((legacyDay - 1) * 12 + legacyHour),
+      currentPoiId: saved.currentPoiId || "poi_shaolin",
+      silver: saved.silver == null ? (summary.silver || 0) : saved.silver,
       uid: rec.uid || uid,
       rev: Number(rec.rev) || 0,
       ts: Number(rec.ts) || 0,
@@ -184,7 +192,7 @@
       merit: summary.merit != null ? summary.merit : (rec.state && rec.state.merit) || 0,
       origin: summary.origin || "",
       weapon: summary.weapon || "",
-      scene: summary.scene || (rec.state && rec.state.scene) || "hub"
+      scene: summary.scene || (rec.state && rec.state.scene) || "map"
     };
   }
 
@@ -192,11 +200,11 @@
     return cloudStatus;
   }
 
-  function applyState(state) {
-    if (!window.GameState || !window.GameState.set || !state || typeof state !== "object") return false;
+  function applyState(state, fresh) {
+    if (!window.GameState || !state || typeof state !== "object" || Array.isArray(state)) return false;
     restoring = true;
     try {
-      window.GameState.set(clone(state));
+      window.GameState.restore(clone(state), fresh);
     } finally {
       restoring = false;
     }
@@ -292,6 +300,7 @@
     syncing = true;
     setStatus("syncing");
     return ensureCloudUid().then(function (currentUid) {
+      if (localRecord !== rec) return { superseded: true };
       rec.uid = currentUid;
       persistRecord(rec);
       return request("/api/save/" + encodeURIComponent(currentUid), {
@@ -307,6 +316,14 @@
       });
     }).then(function (res) {
       syncing = false;
+      if (res.superseded || localRecord !== rec) {
+        if (!res.superseded && res.ok && res.data?.rev && localRecord?.uid === rec.uid) {
+          localRecord.rev = Math.max(Number(localRecord.rev) || 0, Number(res.data.rev) || 0);
+          persistRecord(localRecord);
+        }
+        if (cloudStatus === "syncing" && uid === rec.uid) setStatus("idle");
+        return { ok: false, superseded: true };
+      }
       if (res.status === 409 || (res.data && res.data.conflict)) {
         openConflictModal(res.data && res.data.remote);
         return { ok: false, conflict: true, remote: res.data && res.data.remote };
@@ -353,6 +370,10 @@
   function switchUid(newUid) {
     newUid = String(newUid || "").trim();
     if (!isValidUid(newUid)) return Promise.resolve({ ok: false, error: "invalid_uid" });
+    if (cloudTimer) {
+      window.clearTimeout(cloudTimer);
+      cloudTimer = 0;
+    }
     setUid(newUid);
     return pullCloud(newUid).then(function (save) {
       return { ok: true, uid: uid, save: save };
@@ -431,6 +452,8 @@
       protagonistId = "char_004";
       originLabel = "散修剑客";
       poi = "poi_maoling";
+    } else if (origin === "sect") {
+      originLabel = "宗门外门";
     } else if (origin === "canon") {
       protagonistId = canonId || "char_001";
       originLabel = "原著角色直扮";
@@ -451,7 +474,7 @@
     var prev = window.GameState && window.GameState.get ? window.GameState.get() : {};
     var partyIds = partyFor(cfg.protagonistId);
     var next = {
-      scene: "hub",
+      scene: "map",
       protagonistId: cfg.protagonistId,
       realm: "开窍",
       outerHp: 100,
@@ -459,8 +482,10 @@
       innerHp: 100,
       innerMax: 100,
       merit: 1200,
-      shichen: 12,
+      calendar: window.GameCalendar.normalize(window.GameCalendar.DEFAULT_START),
       shichenMax: 12,
+      lastSamsaraDay: 0,
+      samsaraPromptedDay: 0,
       partyIds: partyIds,
       activeQuest: null,
       currentPoiId: cfg.currentPoiId,
@@ -480,7 +505,7 @@
       weapon: cfg.weapon,
       started: true
     };
-    applyState(next);
+    applyState(next, true);
     armed = true;
     return saveLocal(false);
   }

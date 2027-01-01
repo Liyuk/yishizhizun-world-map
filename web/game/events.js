@@ -157,15 +157,29 @@
     return enc;
   }
 
-  function closeModal() {
-    var modal = document.getElementById("eventModal");
-    if (!modal) return;
-    modal.classList.remove("is-open");
-    modal.setAttribute("aria-hidden", "true");
-  }
-
   function openModal(opts) {
     if (window.GameHUD && window.GameHUD.openEventModal) window.GameHUD.openEventModal(opts);
+  }
+
+  function presentSamsara(onDecline) {
+    openModal({
+      variant: "samsara",
+      badge: "轮回召令",
+      title: "六道传音骤响",
+      body: '<div class="samsara-omen">' + window.GameIcons.svg("samsara") +
+        '<p>六道低鸣直入识海。眼前浮起一道金色光柱，长阶尽头隐约可见轮回广场。</p></div>',
+      onDismiss: onDecline,
+      choices: [
+        { icon: "portal", label: "应召步入六道光柱", onClick: function () { window.GameRouter.go("hub"); } },
+        { icon: "map", label: "暂且压下感应，继续游历", onClick: onDecline }
+      ]
+    });
+  }
+
+  function passTime(shichen, reason, next) {
+    var result = window.GameState.advanceTime(shichen, reason);
+    if (result.samsaraTrigger) presentSamsara(next);
+    else if (next) next();
   }
 
   function spendOrToast(cost, reason) {
@@ -178,7 +192,7 @@
   }
 
   function goBattle(opts) {
-    closeModal();
+    window.GameHUD.closeEventModal();
     if (window.GameRouter && window.GameRouter.go) window.GameRouter.go("battle", opts || {});
   }
 
@@ -305,11 +319,15 @@
         }
       ];
     }
-    openModal({
-      badge: "路遇",
-      title: enc.title,
-      body: "<p>" + esc(enc.body) + "</p><p class='party-card-sub'>地界安危：" + esc(enc.safety) + "</p>",
-      choices: choices
+    var duration = enc.kind === "cave" ? 2 : 1;
+    passTime(duration, "encounter", function () {
+      openModal({
+        badge: "路遇",
+        title: enc.title,
+        body: "<p>" + esc(enc.body) + "</p><p class='party-card-sub'>地界安危：" + esc(enc.safety) +
+          " · 耗时 " + window.GameCalendar.formatDuration(duration) + "</p>",
+        choices: choices
+      });
     });
     return enc;
   }
@@ -342,13 +360,14 @@
       body: "<p>" + esc((bldg && bldg.desc) || "店家招呼入座，可过夜歇脚、点菜补气，或向跑堂打探线索。") + "</p>",
       choices: [
         {
-          label: "花 12 两过夜",
-          tag: "回满时辰",
+          label: "过夜歇脚（12 两）",
+          tag: "6 时辰",
           onClick: function () {
             if (!spendOrToast(12, "客栈过夜")) return;
             var s = state();
-            window.GameState.set({ shichen: s.shichenMax || 12 });
-            toast("一觉醒来，时辰已复");
+            window.GameState.set({ outerHp: s.outerMax, innerHp: s.innerMax });
+            passTime(6, "rest");
+            toast("歇足六时辰，气血与真气已复");
           }
         },
         {
@@ -544,7 +563,7 @@
         },
         {
           label: "休整调息",
-          tag: "恢复",
+          tag: "2 时辰",
           onClick: function () {
             var s = state();
             window.GameState.set({
@@ -552,6 +571,7 @@
               innerHp: Math.min(s.innerMax || 100, (s.innerHp || 0) + 18)
             });
             if (window.GameFX) window.GameFX.play("guard", { text: "调息" });
+            passTime(2, "meditation");
             toast("稍作休整，气血回升");
           }
         },
@@ -585,6 +605,7 @@
     FOOD_ID: FOOD_ID,
     rollRoadEncounter: rollRoadEncounter,
     presentRoadEncounter: presentRoadEncounter,
+    presentSamsara: presentSamsara,
     openServiceModal: openServiceModal,
     classifyService: classifyService,
     safetyBand: safetyBand,

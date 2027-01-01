@@ -187,35 +187,6 @@
     return window.GameState && id ? window.GameState.getChar(id) : null;
   }
 
-  function wheelSvg() {
-    const cx = 160;
-    const cy = 160;
-    const r = 148;
-    const inner = 62;
-    const slices = PATHS.map((p, i) => {
-      const a0 = (Math.PI * 2 * i) / 6 - Math.PI / 2;
-      const a1 = (Math.PI * 2 * (i + 1)) / 6 - Math.PI / 2;
-      const x0 = cx + r * Math.cos(a0);
-      const y0 = cy + r * Math.sin(a0);
-      const x1 = cx + r * Math.cos(a1);
-      const y1 = cy + r * Math.sin(a1);
-      const mid = (a0 + a1) / 2;
-      const lx = cx + 108 * Math.cos(mid);
-      const ly = cy + 108 * Math.sin(mid);
-      return `
-        <path d="M${cx} ${cy} L${x0} ${y0} A${r} ${r} 0 0 1 ${x1} ${y1} Z" fill="${p.fill}" stroke="#f2d590" stroke-width="1.4" opacity="0.92"/>
-        <text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle" fill="#fff2cf" font-size="16" font-family="Songti SC, STSong, serif">${p.name}</text>
-      `;
-    }).join("");
-    return `
-      <svg class="sixpaths-svg" viewBox="0 0 320 320" aria-hidden="true">
-        <circle cx="${cx}" cy="${cy}" r="${r + 6}" fill="none" stroke="#d4af67" stroke-width="3"/>
-        ${slices}
-        <circle cx="${cx}" cy="${cy}" r="${inner}" fill="#17120c" stroke="#f2d590" stroke-width="2"/>
-      </svg>
-    `;
-  }
-
   function partyCards(s) {
     const ids = Array.isArray(s.partyIds) ? s.partyIds : [];
     const hero = charOf(s.protagonistId);
@@ -309,18 +280,18 @@
           <div class="wheel-stage">
             <div class="wheel-halo"></div>
             <div aria-hidden="true" style="position:absolute;left:50%;bottom:-8px;width:18px;height:78px;transform:translateX(-50%);border-radius:10px;background:linear-gradient(180deg,#f2d590,#b83a2d 55%,#3a2014);box-shadow:0 0 28px rgba(242,213,144,.55),0 0 48px rgba(184,58,45,.35);opacity:.9"></div>
-            ${wheelSvg()}
-            <div class="wheel-core"><strong>六道</strong><span>轮回柱</span></div>
+            ${window.GameIcons.logo("hub-crest")}
+            <div class="wheel-core"><strong>六道</strong><span>轮回圣所</span></div>
           </div>
           <div class="decree-banner">
-            <h2>六道敕令</h2>
+            <h2>六道光柱</h2>
             <p>${quest ? esc(quest.title) + " · 目标 " + esc(quest.poiName || quest.poiId || "") + (quest.bossName ? " · 首领 " + esc(quest.bossName) : "") : "玉柱垂光，候轮回者领取此世任务。已了 " + esc((s.questStats && s.questStats.completed) || 0) + " 桩。"}</p>
           </div>
           <div class="hub-actions">
-            <button type="button" class="btn-gold" data-go="map">降临真实界</button>
-            <button type="button" class="btn-crimson" data-go="battle">演武切磋</button>
-            <button type="button" class="btn-ink" data-go="codex">命格功法</button>
-            <button type="button" class="btn-ink" data-act="party">查看队伍</button>
+            <button type="button" class="btn-gold" data-go="map">${window.GameIcons.svg("back")} 返回真实界</button>
+            <button type="button" class="btn-crimson" data-go="battle">${window.GameIcons.svg("battle")} 演武切磋</button>
+            <button type="button" class="btn-ink" data-go="codex">${window.GameIcons.svg("codex")} 命格功法</button>
+            <button type="button" class="btn-ink" data-act="party">${window.GameIcons.svg("party")} 查看队伍</button>
           </div>
         </section>
         <section class="scroll-panel">

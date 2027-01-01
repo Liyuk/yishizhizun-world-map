@@ -2,17 +2,19 @@
   "use strict";
 
   const NAV = [
-    { scene: "hub", icon: "☯", label: "轮回广场" },
-    { scene: "map", icon: "🗺", label: "真实界" },
-    { scene: "battle", icon: "⚔", label: "演武台" },
-    { scene: "codex", icon: "📜", label: "命格功法" },
+    { scene: "map", icon: "map", label: "真实界大地图" },
+    { scene: "codex", icon: "codex", label: "命格行囊" },
+    { scene: "battle", icon: "battle", label: "演武战斗" },
+    { scene: "hub", icon: "samsara", label: "六道光柱" },
   ];
 
   let inited = false;
-  let unsub = null;
   let toastSeq = 0;
   let modalChoices = [];
+  let modalDismiss = null;
+  let modalTrigger = null;
 
+  const icon = window.GameIcons.svg;
   const $ = (id) => document.getElementById(id);
 
   function esc(s) {
@@ -51,11 +53,6 @@
     return Math.max(0, Math.min(100, (Number(cur) || 0) / m * 100));
   }
 
-  function questLabel(quest) {
-    if (!quest) return "尚无六道敕令";
-    return quest.title || quest.name || "进行中的敕令";
-  }
-
   function unlockAudio() {
     if (window.GameAudio && window.GameAudio.unlockBgm) window.GameAudio.unlockBgm();
   }
@@ -85,37 +82,44 @@
     const hero = charOf(s.protagonistId) || { name: "轮回者", realm: s.realm };
     const muted = audioMuted();
     const vol = audioVolume();
+    const calendar = window.GameCalendar.normalize(s.calendar);
+    const period = window.GameCalendar.getPeriod(calendar.shichen);
+    const date = window.GameCalendar.format(calendar).split(" ").join(" · ");
+    const rations = window.GameState.getItemQty(window.GameEvents.FOOD_ID);
+    const resource = (name, label, value, id = "") =>
+      `<div class="tb-stat" ${id ? `id="${id}"` : ""}>${icon(name)}<span>${label}</span><strong>${esc(value)}</strong></div>`;
+    const action = (name, label, glyph, extra = "") =>
+      `<button type="button" class="btn-ink" data-act="${name}" title="${label}" aria-label="${label}" ${extra}>${icon(glyph)}<span>${label}</span></button>`;
+    const vital = (glyph, label, cur, max, cls) =>
+      `<span class="tb-vital" title="${label} ${esc(cur)}/${esc(max)}">${icon(glyph)}
+        <span class="mini-bar ${cls}" role="meter" aria-label="${label}" aria-valuenow="${pct(cur, max)}"><i style="width:${pct(cur, max)}%"></i></span>
+      </span>`;
     bar.innerHTML = `
       <div class="tb-player">
-        <img class="tb-avatar" src="${esc(portraitOf(hero))}" alt="${esc(hero.name)}" />
-        <div class="tb-pinfo">
-          <div class="tb-pname">
-            <span>${esc(hero.name)}</span>
-            <span class="seal-tag gold">${esc(s.realm || hero.realm || "开窍")}</span>
-          </div>
-          <div class="tb-bars" title="气血 / 真气">
-            <div class="mini-bar hp"><i style="width:${pct(s.outerHp, s.outerMax)}%"></i></div>
-            <div class="mini-bar qi"><i style="width:${pct(s.innerHp, s.innerMax)}%"></i></div>
-          </div>
+        <button type="button" class="tb-identity" data-act="character" title="查看命格">
+          ${window.GameIcons.logo("hud-crest")}
+          <span class="tb-pname">${esc(hero.name)} <span class="seal-tag gold">${esc(s.realm || hero.realm || "开窍")}</span></span>
+        </button>
+        <div class="tb-bars">
+          ${vital("hp", "气血", s.outerHp, s.outerMax, "hp")}
+          ${vital("guard", "护体真气", s.innerHp, s.innerMax, "qi")}
         </div>
       </div>
-      <div class="tb-center">
-        <span class="seal-tag">敕令</span>
-        <span class="tb-quest-text">${esc(questLabel(s.activeQuest))}</span>
+      <div class="hud-calendar">
+        ${icon(period.icon)}
+        <div><strong>大晋江湖历</strong><time>${esc(date)} · ${esc(period.label)}</time></div>
       </div>
-      <div class="tb-right">
-        <div class="tb-stat" id="tbMerit">善功 <strong>${esc(s.merit)}</strong></div>
-        <div class="tb-stat tb-silver" id="tbSilver">银两 <strong>${esc(s.silver != null ? s.silver : 0)}</strong></div>
-        <div class="tb-stat">时辰 <strong>${esc(s.shichen)}</strong>/${esc(s.shichenMax)}</div>
-        <div class="tb-audio">
-          <button type="button" data-act="mute" title="${muted ? "取消静音" : "静音"}">${muted ? "🔇" : "🔊"}</button>
-          <input type="range" min="0" max="1" step="0.01" value="${vol}" data-act="volume" aria-label="音量" />
-        </div>
-        <div class="tb-links">
-          <button type="button" data-act="title">主菜单</button>
-          <a href="index.html">舆图志</a>
-          <a href="wiki.html">典籍百科</a>
-        </div>
+      <div class="tb-resources">
+        ${resource("silver", "银两", s.silver ?? 0, "tbSilver")}
+        ${resource("rations", "干粮", rations)}
+        ${resource("merit", "善功", s.merit, "tbMerit")}
+      </div>
+      <div class="tb-actions">
+        ${action("hub", "六道光柱", "samsara")}
+        ${action("party", "队伍", "party")}
+        ${action("mute", muted ? "开启音效" : "关闭音效", muted ? "soundOff" : "soundOn")}
+        <input type="range" min="0" max="1" step="0.01" value="${vol}" data-act="volume" aria-label="音量" />
+        ${action("title", "回到主菜单", "exit")}
       </div>
     `;
   }
@@ -124,19 +128,14 @@
     const nav = $("gameBottomNav");
     const s = st();
     if (!nav || !s) return;
-    const scene = s.scene || "hub";
+    const scene = s.scene || "map";
     nav.innerHTML = NAV.map((item) => `
-      <button type="button" class="nav-btn${scene === item.scene ? " is-active" : ""}" data-scene="${item.scene}">
-        <span class="nav-icon">${item.icon}</span>
+      <button type="button" class="nav-btn${scene === item.scene ? " is-active" : ""}" data-scene="${item.scene}"
+        ${scene === item.scene ? 'aria-current="page"' : ""}>
+        ${icon(item.icon, "nav-icon")}
         <span class="nav-label">${item.label}</span>
       </button>
-    `).join("") + `
-      <span class="nav-divider" aria-hidden="true"></span>
-      <button type="button" class="nav-btn" data-act="party">
-        <span class="nav-icon">👥</span>
-        <span class="nav-label">队伍</span>
-      </button>
-    `;
+    `).join("");
   }
 
   function renderPartyDrawer() {
@@ -196,67 +195,24 @@
     modal.setAttribute("aria-hidden", "true");
     modal.innerHTML = "";
     modalChoices = [];
-  }
-
-  function playPage() {
-    if (window.GameAudio && window.GameAudio.play) window.GameAudio.play("page");
-  }
-
-  function isCodexHref(href) {
-    if (!href) return false;
-    try {
-      const path = new URL(href, window.location.href).pathname.replace(/\\/g, "/");
-      return /\/(index|wiki)\.html$/i.test(path);
-    } catch (err) {
-      return /(^|\/)(index|wiki)\.html([?#]|$)/i.test(String(href));
-    }
-  }
-
-  function closeCodexOverlay() {
-    const overlay = $("codexOverlay");
-    if (!overlay || !overlay.classList.contains("is-open")) return;
-    overlay.classList.remove("is-open");
-    overlay.setAttribute("aria-hidden", "true");
-    overlay.innerHTML = "";
-    playPage();
-  }
-
-  function openCodexOverlay(url, title) {
-    const overlay = $("codexOverlay");
-    if (!overlay || !url) return;
-    const safeUrl = String(url);
-    const safeTitle = title || "典籍";
-    overlay.innerHTML = `
-      <div class="codex-overlay-frame" role="dialog" aria-modal="true" aria-label="${esc(safeTitle)}">
-        <div class="codex-overlay-bar">
-          <div class="codex-overlay-lead">
-            <span class="codex-overlay-seal" aria-hidden="true">卷</span>
-            <h3 class="codex-overlay-title">${esc(safeTitle)}</h3>
-          </div>
-          <div class="codex-overlay-actions">
-            <a class="codex-overlay-newtab" href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer">新标签页打开</a>
-            <button type="button" class="btn-gold" data-act="close-codex">返回轮回</button>
-          </div>
-        </div>
-        <iframe class="codex-overlay-iframe" src="${esc(safeUrl)}" title="${esc(safeTitle)}"></iframe>
-      </div>
-    `;
-    overlay.classList.add("is-open");
-    overlay.setAttribute("aria-hidden", "false");
-    playPage();
+    modalDismiss = null;
+    modalTrigger?.focus();
+    modalTrigger = null;
   }
 
   function openEventModal(opts) {
     const modal = $("eventModal");
     if (!modal) return;
     const cfg = opts || {};
+    if (!modal.classList.contains("is-open")) modalTrigger = document.activeElement;
     modalChoices = Array.isArray(cfg.choices) ? cfg.choices : [];
+    modalDismiss = cfg.onDismiss;
     modal.innerHTML = `
-      <div class="modal-scroll" role="dialog" aria-modal="true">
+      <div class="modal-scroll${cfg.variant === "samsara" ? " modal-samsara" : ""}" role="dialog" aria-modal="true" aria-labelledby="eventTitle">
         <div class="modal-head">
           <div style="display:flex;align-items:center;gap:8px;min-width:0">
             ${cfg.badge ? `<span class="seal-tag">${esc(cfg.badge)}</span>` : ""}
-            <h3>${esc(cfg.title || "江湖际遇")}</h3>
+            <h3 id="eventTitle">${esc(cfg.title || "江湖际遇")}</h3>
           </div>
           <button type="button" class="btn-ink" data-act="close-modal">收卷</button>
         </div>
@@ -264,7 +220,7 @@
         <div class="modal-choices">
           ${modalChoices.map((c, i) => `
             <button type="button" class="modal-choice-btn" data-choice="${i}">
-              <span>${esc(c.label || "继续")}</span>
+              <span>${c.icon ? icon(c.icon) : ""}${esc(c.label || "继续")}</span>
               ${c.tag ? `<span class="seal-tag gold">${esc(c.tag)}</span>` : ""}
             </button>
           `).join("")}
@@ -273,6 +229,7 @@
     `;
     modal.classList.add("is-open");
     modal.setAttribute("aria-hidden", "false");
+    (modal.querySelector("[data-choice]") || modal.querySelector("[data-act=close-modal]")).focus();
     playUi();
   }
 
@@ -303,22 +260,16 @@
   }
 
   function onTopbarClick(ev) {
-    const link = ev.target.closest(".tb-links a");
-    if (link && isCodexHref(link.getAttribute("href"))) {
-      ev.preventDefault();
-      const href = link.getAttribute("href");
-      const title = (link.textContent || "").trim() || (/wiki\.html/i.test(href) ? "典籍百科" : "舆图志");
-      openCodexOverlay(href, title);
-      return;
-    }
-    const titleBtn = ev.target.closest("[data-act='title']");
-    if (titleBtn) {
+    const action = ev.target.closest("button[data-act]")?.dataset.act;
+    if (!action) return;
+    if (action !== "mute") {
       playUi();
-      if (window.GameTitle && window.GameTitle.open) window.GameTitle.open();
+      if (action === "party") return togglePartyDrawer();
+      togglePartyDrawer(false);
+      if (action === "title") return window.GameTitle.open();
+      window.GameRouter.go(action === "character" ? "codex" : "hub");
       return;
     }
-    const muteBtn = ev.target.closest("[data-act='mute']");
-    if (!muteBtn) return;
     unlockAudio();
     if (window.GameAudio && window.GameAudio.toggleMute) {
       const muted = window.GameAudio.toggleMute();
@@ -327,7 +278,7 @@
     renderTopbar();
   }
 
-  function onTopbarInput(ev) {
+  function onTopbarVolumeChange(ev) {
     const slider = ev.target.closest("[data-act='volume']");
     if (!slider) return;
     unlockAudio();
@@ -340,12 +291,6 @@
   }
 
   function onNavClick(ev) {
-    const partyBtn = ev.target.closest("[data-act='party']");
-    if (partyBtn) {
-      playUi();
-      togglePartyDrawer();
-      return;
-    }
     const btn = ev.target.closest(".nav-btn[data-scene]");
     if (!btn) return;
     playUi();
@@ -364,7 +309,7 @@
     const modal = $("eventModal");
     if (!modal) return;
     if (ev.target === modal || ev.target.closest("[data-act='close-modal']")) {
-      closeEventModal();
+      dismissEventModal();
       return;
     }
     const choiceBtn = ev.target.closest("[data-choice]");
@@ -375,22 +320,24 @@
     if (choice && typeof choice.onClick === "function") choice.onClick();
   }
 
-  function onCodexOverlayClick(ev) {
-    const overlay = $("codexOverlay");
-    if (!overlay) return;
-    if (ev.target === overlay || ev.target.closest("[data-act='close-codex']")) {
-      closeCodexOverlay();
-    }
+  function dismissEventModal() {
+    const onDismiss = modalDismiss;
+    closeEventModal();
+    onDismiss?.();
   }
 
   function onKey(ev) {
-    if (ev.key === "Escape") {
-      const overlay = $("codexOverlay");
-      if (overlay && overlay.classList.contains("is-open")) {
-        closeCodexOverlay();
-        return;
+    if (ev.key === "Tab" && $("eventModal").classList.contains("is-open")) {
+      const buttons = $("eventModal").querySelectorAll("button");
+      const first = buttons[0];
+      const last = buttons[buttons.length - 1];
+      if ((!ev.shiftKey && document.activeElement === last) || (ev.shiftKey && document.activeElement === first)) {
+        ev.preventDefault();
+        (ev.shiftKey ? last : first).focus();
       }
-      closeEventModal();
+    }
+    if (ev.key === "Escape") {
+      dismissEventModal();
       togglePartyDrawer(false);
     }
   }
@@ -406,20 +353,18 @@
     const drawer = $("partyDrawer");
     const backdrop = $("drawerBackdrop");
     const modal = $("eventModal");
-    const overlay = $("codexOverlay");
     if (topbar) {
       topbar.addEventListener("click", onTopbarClick);
-      topbar.addEventListener("input", onTopbarInput);
+      topbar.addEventListener("change", onTopbarVolumeChange);
     }
     if (nav) nav.addEventListener("click", onNavClick);
     if (drawer) drawer.addEventListener("click", onDrawerClick);
     if (backdrop) backdrop.addEventListener("click", () => togglePartyDrawer(false));
     if (modal) modal.addEventListener("click", onModalClick);
-    if (overlay) overlay.addEventListener("click", onCodexOverlayClick);
     document.addEventListener("keydown", onKey);
     document.addEventListener("pointerdown", unlockAudio, { once: true });
     if (window.GameState && window.GameState.subscribe) {
-      unsub = window.GameState.subscribe(() => render());
+      window.GameState.subscribe(() => render());
     }
     if (window.GameState && window.GameState.on) {
       window.GameState.on("merit", (payload) => {
@@ -443,8 +388,6 @@
     togglePartyDrawer,
     openEventModal,
     closeEventModal,
-    openCodexOverlay,
-    closeCodexOverlay,
     toast,
   };
 })();

@@ -24,6 +24,108 @@
     long: "weaponLong"
   };
 
+  var STAT_LABELS = {
+    gengu: "根骨", bili: "臂力", shenfa: "身法", zhenqi: "真气", wuxing: "悟性", dingli: "定力",
+    maxHp: "气血上限", maxGuard: "护体上限", outerAtk: "外功", innerAtk: "内功", pierce: "破防",
+    dodge: "闪避", speed: "速度", qiRate: "提气", resistSeal: "抗封脉"
+  };
+
+  var WEAPON_PROFILES = {
+    blade: { range: [1.0, 2.9], stances: ["劈", "撩", "崩"], attrs: { bili: 1, pierce: 2 } },
+    sword: { range: [2.2, 5.2], stances: ["刺", "撩", "点"], attrs: { shenfa: 1, speed: 2 } },
+    palm: { range: [0.6, 2.1], stances: ["拿", "崩", "点"], attrs: { gengu: 1, dodge: 2 } },
+    staff: { range: [1.9, 5.5], stances: ["崩", "劈", "点"], attrs: { gengu: 1, pierce: 2 } },
+    axe: { range: [1.2, 3.2], stances: ["劈", "崩", "撩"], attrs: { bili: 1, pierce: 3 } },
+    whip: { range: [1.6, 3.8], stances: ["撩", "拿", "点"], attrs: { shenfa: 1, dodge: 2 } },
+    spear: { range: [3.3, 7.0], stances: ["刺", "点", "崩"], attrs: { bili: 1, pierce: 3 } },
+    bow: { range: [4.4, 9.2], stances: ["点", "刺", "崩"], attrs: { dingli: 1, pierce: 2 } },
+    thrown: { range: [2.8, 7.4], stances: ["点", "刺", "撩"], attrs: { shenfa: 1, speed: 3 } },
+    qin: { range: [4.4, 8.6], stances: ["音", "点", "崩"], attrs: { zhenqi: 1, qiRate: 2 } }
+  };
+
+  function weaponProfile(item) {
+    if (/飞刀|袖箭|暗器|梨花针/.test(item.name)) return WEAPON_PROFILES.thrown;
+    if (/弓|矢/.test(item.name)) return WEAPON_PROFILES.bow;
+    if (/枪|矛/.test(item.name)) return WEAPON_PROFILES.spear;
+    if (/斧/.test(item.name)) return WEAPON_PROFILES.axe;
+    if (/鞭/.test(item.name)) return WEAPON_PROFILES.whip;
+    return WEAPON_PROFILES[item.weaponType] || WEAPON_PROFILES.staff;
+  }
+
+  function statBonuses(item) {
+    var stats = {};
+    Object.keys(STAT_LABELS).forEach(function (key) { stats[key] = 0; });
+    var power = tierPower(item.tier);
+    var scale = Math.max(1, Math.round(power / 6));
+    var lore = textOf(item.raw);
+    var effect = item.effect;
+    if (WEAPON_SLOTS[item.rangeBand] === item.slot && item.slot) {
+      var profile = weaponProfile(item);
+      item.range = profile.range.slice();
+      item.stanceTypes = profile.stances.slice();
+      Object.keys(profile.attrs).forEach(function (key) {
+        stats[key] = profile.attrs[key] * scale;
+      });
+      stats.outerAtk = Math.round(item.atkBonus * item.outerRatio);
+      stats.innerAtk = item.atkBonus - stats.outerAtk;
+    } else if (item.slot === "armor") {
+      stats.gengu = scale + 1;
+      stats.maxHp = power + item.defOuter * 2;
+      stats.maxGuard = power + item.defInner;
+      stats.resistSeal = scale;
+    } else if (item.slot === "treasure") {
+      stats.zhenqi = scale;
+      stats.maxGuard = item.defInner * 2;
+      stats.innerAtk = item.atkBonus;
+      stats.qiRate = scale;
+      stats.resistSeal = scale + item.reflect;
+    } else if (item.slot === "accessory") {
+      stats.wuxing = scale;
+      stats.shenfa = scale;
+      stats.qiRate = scale + item.defInner;
+    } else if (item.slot === "mask") {
+      stats.dingli = scale;
+      stats.dodge = scale + item.defInner;
+      stats.resistSeal = scale;
+    } else if (item.category === "manual") {
+      scale = /彼岸|至高|无上/.test(lore) ? 3 : /基础|筑基/.test(lore) ? 1 : 2;
+      stats.wuxing = scale;
+      if (/身法|神行|遁术/.test(lore)) stats.shenfa = scale;
+      else if (/护体|横练|炼体|锻体|金身/.test(lore)) stats.gengu = scale;
+      else if (/刀法|拳法|剑法|刚猛/.test(lore)) stats.bili = scale;
+      else if (/禅|神魂|心境/.test(lore)) stats.dingli = scale;
+      else stats.zhenqi = scale;
+    } else {
+      // Describe the existing use effect in the stat vocabulary without making it passive.
+      stats.maxHp = effect.healOuter;
+      stats.maxGuard = effect.healInner;
+      stats.qiRate = effect.restoreBreath;
+      stats.gengu = effect.ration;
+      stats.wuxing = effect.breakthrough;
+      stats.pierce = Math.ceil(effect.combatThrow / 4);
+      if (/清神|解药|抵御迷乱/.test(lore)) stats.resistSeal = scale;
+      if (/天视|天聪|感知/.test(lore)) stats.wuxing = scale;
+      if (/传承道具/.test(item.tier)) stats.wuxing = scale;
+      if (/阵图|阵盘/.test(item.name)) {
+        stats.innerAtk = power;
+        stats.maxGuard = power;
+      }
+      if (item.tier === "脚力") stats.speed = item.name === "马匹" ? 4 : 2;
+      if (/渡世宝筏/.test(item.name)) stats.maxGuard = power * 2;
+    }
+    return stats;
+  }
+
+  function formatStats(item) {
+    var stats = item && item.stats;
+    if (!stats) return [];
+    return Object.keys(STAT_LABELS).filter(function (key) {
+      return stats[key];
+    }).map(function (key) {
+      return { key: key, label: STAT_LABELS[key], value: stats[key] };
+    });
+  }
+
   function arsenal() {
     return (window.CODEX_DATA && window.CODEX_DATA.arsenal) || {};
   }
@@ -433,6 +535,7 @@
   }
 
   function pushItem(item) {
+    item.stats = statBonuses(item);
     CATALOG[item.id] = item;
     BY_CAT.all.push(item);
     if (BY_CAT[item.category]) BY_CAT[item.category].push(item);
@@ -735,6 +838,7 @@
     listByCategory: listByCategory,
     getStarterKit: getStarterKit,
     getEquipStats: getEquipStats,
+    formatStats: formatStats,
     parsePriceMerit: parsePriceMerit,
     parsePriceSilver: parsePriceSilver,
     slotForItem: slotForItem,

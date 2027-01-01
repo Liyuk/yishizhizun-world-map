@@ -37,6 +37,16 @@
     { id: "qingling", label: "轻灵" },
     { id: "tiaoxi", label: "调息" }
   ];
+  const COMBAT_STATS = [
+    ["maxHp", "气血上限", "hp"], ["maxGuard", "护体真气", "guard"], ["outerAtk", "外功威力", "blade"],
+    ["innerAtk", "内功威力", "qi"], ["pierce", "破防", "weaponShort"], ["dodge", "闪避", "footwork"],
+    ["speed", "身法速率", "stance"], ["qiRate", "提气速率", "meditate"], ["resistSeal", "抗封脉", "shield"]
+  ];
+  const MERIDIANS = [
+    ["head", "头", "user"], ["chest", "胸", "guard"], ["belly", "腹", "qi"],
+    ["hand", "手", "spark"], ["foot", "足", "footwork"]
+  ];
+  const icon = window.GameIcons.svg;
   const REALM_ORDER = ["蓄气", "开窍", "外景", "法身", "传说", "造化", "彼岸"];
 
   let root, profile, content;
@@ -45,7 +55,8 @@
   let bagFilter = "all";
   let selectedItemId = null;
   let selectedTechSlot = "neigong";
-  let selectedEquipSlot = null;
+  let hoveredItemId = null;
+  let preview;
 
   function node(tag, className, text) {
     const el = document.createElement(tag);
@@ -57,7 +68,7 @@
   function portrait(ch) {
     const img = node("img", "");
     img.src = window.GameState.getPortraitUrl(ch);
-    img.alt = ch.name;
+    img.alt = ch?.name || "轮回者";
     img.loading = "lazy";
     return img;
   }
@@ -91,24 +102,119 @@
     return keys;
   }
 
+  function rarity(item) {
+    if (!item) return "";
+    if (/彼岸|造化|绝世|天仙/.test(item.tier)) return " rarity-legendary";
+    if (/宝兵|法器|法衣|外景/.test(item.tier)) return " rarity-rare";
+    return " rarity-common";
+  }
+
   function showProfile(s, ch) {
+    const doll = node("div", "paper-doll");
     const box = node("div", "codex-portrait-box");
-    box.style.flexShrink = "0";
     box.append(portrait(ch));
-    const name = node("div", "party-card-name", ch.name);
+    const name = node("div", "doll-name", ch?.name || "轮回者");
     name.append(node("span", "seal-tag gold", s.realm));
-    const stats = node("div", "stat-grid");
-    for (const [label, value] of [
-      ["善功", s.merit], ["银两", s.silver != null ? s.silver : 0],
-      ["剩余时辰", `${s.shichen} / ${s.shichenMax}`],
-      ["气血", `${s.outerHp} / ${s.outerMax}`], ["内息", `${s.innerHp} / ${s.innerMax}`],
-      ["门派", ch.faction || "无门无派"], ["阵营", ch.camp || "江湖"]
-    ]) {
-      const cell = node("div", "stat-cell", label);
-      cell.append(node("strong", "", value));
-      stats.append(cell);
+    const body = node("div", "meridian-body");
+    body.setAttribute("aria-label", "五部经络与伤势");
+    body.setAttribute("role", "group");
+    const parts = s.parts || s.battle?.left?.parts || {};
+    for (const [id, label, glyph] of MERIDIANS) {
+      const injury = Number(parts[id]) || 0;
+      const point = node("span", "meridian-point" + (injury ? " is-hurt" : ""));
+      point.dataset.part = id;
+      point.title = label + (injury ? "部伤势 " + injury : "部经络通畅");
+      point.innerHTML = icon(glyph);
+      point.append(node("span", "", label + (injury ? " " + injury : "")));
+      body.append(point);
     }
-    profile.replaceChildren(box, name, stats, node("div", "mission-desc", ch.summary || ch.bio));
+    const grid = node("div", "paper-doll-slots");
+    grid.append(body);
+    for (const { id, label } of EQUIP_SLOTS) {
+      const item = itemOf(s.equipment?.[id]);
+      const btn = node("button", "equip-slot" + (item ? " is-filled" : "") + rarity(item));
+      btn.type = "button";
+      btn.dataset.unequip = id;
+      btn.disabled = !item;
+      btn.title = item ? [item.tier, "点击卸下" + item.name].filter(Boolean).join(" · ") : label;
+      const slotLabel = node("span", "equip-slot-label");
+      slotLabel.innerHTML = icon(id);
+      slotLabel.append(label);
+      btn.append(slotLabel, node("strong", "equip-slot-name", item ? item.name : "空"));
+      grid.append(btn);
+    }
+    doll.append(box, name, grid);
+    profile.replaceChildren(doll);
+  }
+
+  function showStats() {
+    const api = window.GameState;
+    const base = api.getComputedStats();
+    const panel = node("section", "character-stats");
+    const title = node("h4", "mission-title", "六项属性");
+    const previewLabel = node("span", "preview-label");
+    title.append(previewLabel);
+    const attributes = node("div", "attr-grid");
+    const derived = node("div", "derived-grid");
+    const deltas = [];
+
+    function statValue(key, value, isAttribute) {
+      const number = node("strong", "sheet-value", value);
+      const badge = node("span", "stat-delta");
+      badge.hidden = true;
+      deltas.push({ key, value, badge, isAttribute });
+      number.append(badge);
+      return number;
+    }
+
+    const scale = Math.max(36, ...Object.values(base.attrs));
+    for (const { key, name, desc } of api.ATTR_META) {
+      const value = base.attrs[key];
+      const { breakdown } = base;
+      const cell = node("div", "attr-cell");
+      cell.tabIndex = 0;
+      const label = node("span", "attr-label", name);
+      const details = `基础 ${breakdown.base[key]} · 境界 ${breakdown.realm[key]} · 装备 ${breakdown.gear[key]} · 功法 ${breakdown.art[key]}`;
+      const tip = node("span", "attr-tooltip", details + " · " + desc);
+      cell.setAttribute("aria-label", name + " " + value + " · " + tip.textContent);
+      const meter = node("meter", "attr-meter");
+      meter.max = scale;
+      meter.value = value;
+      meter.setAttribute("aria-label", name);
+      cell.append(label, statValue(key, value, true), meter, tip);
+      attributes.append(cell);
+    }
+    for (const [key, label, glyph] of COMBAT_STATS) {
+      const cell = node("div", "stat-cell");
+      cell.innerHTML = icon(glyph);
+      cell.append(label, statValue(key, base[key], false));
+      derived.append(cell);
+    }
+    panel.append(title, attributes, node("h4", "mission-title", "战斗数值"), derived);
+    content.append(panel);
+    preview = { base, deltas, label: previewLabel };
+  }
+
+  function updatePreview() {
+    if (!preview) return;
+    const id = hoveredItemId || selectedItemId;
+    const item = itemOf(id);
+    const candidate = canEquip(item) && qtyOf(id) > 0 ? item : null;
+    const simulatedEquip = candidate ? { [candidate.slot]: candidate.id } : null;
+    const compared = simulatedEquip ? window.GameState.getComputedStats(simulatedEquip) : preview.base;
+    preview.label.textContent = candidate ? "试装 · " + candidate.name : "";
+    for (const { key, value, badge, isAttribute } of preview.deltas) {
+      const delta = (isAttribute ? compared.attrs[key] : compared[key]) - value;
+      badge.hidden = !delta;
+      badge.classList.toggle("delta-up", delta > 0);
+      badge.classList.toggle("delta-down", delta < 0);
+      badge.textContent = delta ? (delta > 0 ? "+" : "") + delta : "";
+    }
+    for (const card of content.querySelectorAll("[data-item-card]")) {
+      const selected = card.dataset.itemCard === selectedItemId;
+      card.classList.toggle("is-selected", selected);
+      card.querySelector("[data-select-item]")?.setAttribute("aria-pressed", String(selected));
+    }
   }
 
   function bagRows(s) {
@@ -139,30 +245,6 @@
   }
 
   function showInventory(s) {
-    const wrap = node("div", "inv-layout");
-    const left = node("div", "paper-doll");
-    left.append(node("div", "mission-title", "七槽纸娃娃"));
-    const doll = node("div", "paper-doll-slots");
-    EQUIP_SLOTS.forEach(slotInfo => {
-      const equippedId = s.equipment && s.equipment[slotInfo.id];
-      const item = itemOf(equippedId);
-      const btn = node("button", "equip-slot" + (selectedEquipSlot === slotInfo.id ? " is-active" : "") + (item ? " is-filled" : ""));
-      btn.type = "button";
-      btn.dataset.unequip = slotInfo.id;
-      btn.append(node("span", "equip-slot-label", slotInfo.label));
-      btn.append(node("strong", "equip-slot-name", item ? item.name : "空"));
-      doll.append(btn);
-    });
-    left.append(doll);
-    const stats = window.GameItems ? window.GameItems.getEquipStats(s.equipment) : { atkBonus: 0, defOuter: 0, defInner: 0, reflect: 0, rangeBonus: 0 };
-    const sum = node("div", "equip-summary");
-    [["攻击", stats.atkBonus], ["外防", stats.defOuter], ["内防", stats.defInner], ["反震", stats.reflect], ["距离", stats.rangeBonus]].forEach(([label, value]) => {
-      const cell = node("div", "stat-cell", label);
-      cell.append(node("strong", "", value));
-      sum.append(cell);
-    });
-    left.append(sum);
-
     const right = node("div", "bag-panel");
     const filters = node("div", "panel-tabs bag-filters");
     BAG_FILTERS.forEach(f => {
@@ -177,10 +259,19 @@
     const rows = bagRows(s);
     if (!rows.length) grid.append(node("div", "mission-desc", "此栏暂无物品。"));
     rows.forEach(({ row, item }) => {
-      const card = node("article", "bag-card" + (selectedItemId === row.id ? " is-selected" : ""));
-      card.dataset.selectItem = row.id;
+      const card = node("article", "bag-card" + rarity(item));
+      card.dataset.itemCard = row.id;
+      if (canEquip(item)) card.dataset.previewItem = row.id;
       const head = node("div", "shop-item-head");
-      head.append(node("span", "shop-item-name", item.name), node("span", "seal-tag gold", "×" + row.qty));
+      const label = node(canEquip(item) ? "button" : "span", "shop-item-name item-preview");
+      label.innerHTML = icon(item.slot || (item.category === "food" ? "rations" : item.category === "medicine" ? "pill" : "scroll"));
+      label.append(item.name);
+      if (canEquip(item)) {
+        label.type = "button";
+        label.dataset.selectItem = row.id;
+        label.title = "选择此物试装";
+      }
+      head.append(label, node("span", "seal-tag gold", "×" + row.qty));
       card.append(head, node("div", "shop-item-desc", item.desc || item.tier || ""));
       const actions = node("div", "bag-actions");
       if (canEquip(item)) {
@@ -220,17 +311,21 @@
       btn.dataset.quickUse = String(i);
       btn.append(node("span", "equip-slot-label", "快捷 " + (i + 1)));
       btn.append(node("strong", "", item ? item.name + " ×" + qtyOf(id) : "空"));
+      btn.disabled = !item;
+      const cell = node("div", "quick-cell");
+      cell.append(btn);
       if (item) {
-        const clear = node("span", "quick-clear", "卸下");
+        const clear = node("button", "btn-ink quick-clear", "卸下");
+        clear.type = "button";
         clear.dataset.quickClear = String(i);
-        btn.append(clear);
+        clear.setAttribute("aria-label", "卸下快捷栏 " + (i + 1) + " 的" + item.name);
+        cell.append(clear);
       }
-      slots.append(btn);
+      slots.append(cell);
     });
     quick.append(slots);
 
-    wrap.append(left, right);
-    content.append(wrap, quick);
+    content.append(right, quick);
   }
 
   function ownedManuals(s) {
@@ -249,7 +344,7 @@
       names.push({ name, group });
     }
     unlockedRealmKeys(s.realm).forEach(key => {
-      const pack = ch.techniques_by_realm?.[key] || {};
+      const pack = ch?.techniques_by_realm?.[key] || {};
       Object.keys(categories).forEach(group => {
         (pack[group] || []).forEach(name => add(name, group));
       });
@@ -278,6 +373,7 @@
 
   function showTechniques(s, ch) {
     const slots = node("div", "tech-slots");
+    const strikes = node("div", "tech-strikes");
     TECH_SLOTS.forEach(info => {
       const current = s.equippedTechniques && s.equippedTechniques[info.id];
       const btn = node("button", "tech-slot" + (selectedTechSlot === info.id ? " is-active" : "") + (current ? " is-filled" : ""));
@@ -285,9 +381,10 @@
       btn.dataset.techSlot = info.id;
       btn.append(node("span", "equip-slot-label", info.label));
       btn.append(node("strong", "", current || "未装配"));
-      slots.append(btn);
+      if (info.id === "cuipo1") slots.append(strikes);
+      (info.id.startsWith("cuipo") ? strikes : slots).append(btn);
     });
-    content.append(node("div", "mission-title", "功法装配 · 5+1"), slots);
+    content.append(node("div", "mission-title", "功法装配 · 4+1"), slots);
 
     const candWrap = node("div", "tech-candidates");
     const list = techniqueCandidates(s, ch).filter(row => slotAccepts(selectedTechSlot, row.group) || row.group === "neigong");
@@ -323,7 +420,7 @@
 
     const lore = node("div", "codex-grid");
     for (const [key, label] of Object.entries(realms)) {
-      const techniques = ch.techniques_by_realm?.[key];
+      const techniques = ch?.techniques_by_realm?.[key];
       const card = node("article", "mission-slip");
       card.append(node("span", "seal-tag gold", label));
       for (const [group, title] of Object.entries(categories)) {
@@ -416,6 +513,7 @@
     }
     if (btn.dataset.bag) {
       bagFilter = btn.dataset.bag;
+      selectedItemId = null;
       return true;
     }
     if (btn.dataset.slot != null) {
@@ -438,23 +536,22 @@
     if (btn.dataset.breakthrough) {
       const result = window.GameState.attemptBreakthrough();
       toast(result && result.message ? result.message : "突破未成");
+      if (result?.samsaraTrigger) window.GameEvents.presentSamsara();
       return false;
     }
     if (btn.dataset.unequip) {
-      selectedEquipSlot = btn.dataset.unequip;
-      if (s.equipment && s.equipment[selectedEquipSlot]) {
-        window.GameState.unequipItem(selectedEquipSlot);
-        toast("已卸下" + (EQUIP_SLOTS.find(x => x.id === selectedEquipSlot) || {}).label);
-        return false;
+      const id = btn.dataset.unequip;
+      if (window.GameState.unequipItem(id)) {
+        toast("已卸下" + EQUIP_SLOTS.find(item => item.id === id).label);
       }
-      return true;
+      return false;
     }
     if (btn.dataset.equipItem) {
       const item = itemOf(btn.dataset.equipItem);
-      const target = (item && item.slot) || selectedEquipSlot;
+      const target = item?.slot;
       if (!target) {
         toast("此物无法装备");
-        return true;
+        return false;
       }
       const ok = window.GameState.equipItem(target, btn.dataset.equipItem);
       toast(ok ? "已装备「" + (item && item.name) + "」" : "无法装备此物");
@@ -503,7 +600,14 @@
       btn.setAttribute("aria-pressed", active);
     });
     content.replaceChildren();
-    if (tab === "inventory") showInventory(s);
+    content.classList.toggle("is-inventory", tab === "inventory");
+    hoveredItemId = null;
+    preview = null;
+    if (tab === "inventory") {
+      showStats();
+      showInventory(s);
+      updatePreview();
+    }
     if (tab === "techniques") showTechniques(s, ch);
     if (tab === "arsenal") showArsenal(s);
     if (tab === "party") showParty(s);
@@ -514,13 +618,13 @@
     if (window.GameItems && window.GameItems.init) window.GameItems.init();
     root = document.getElementById("scene-codex");
     root.innerHTML = `<div class="codex-layout">
-      <aside class="scroll-panel" style="min-height:320px">
+      <aside class="scroll-panel">
         <div class="panel-head"><h3>轮回者命格</h3></div>
         <div class="panel-body" data-profile></div>
       </aside>
-      <section class="scroll-panel" style="min-height:360px">
+      <section class="scroll-panel">
         <div class="panel-head" style="flex-wrap:wrap;gap:8px">
-          <h3>命格功法</h3>
+          <h3>命格行囊</h3>
           <div class="panel-tabs" style="flex-wrap:wrap"></div>
         </div>
         <div class="panel-body" data-content></div>
@@ -534,11 +638,24 @@
       btn.dataset.tab = key;
       nav.append(btn);
     }
+    function updateHover(event, leaving) {
+      const from = event.target.closest("[data-preview-item]");
+      const to = event.relatedTarget?.closest?.("[data-preview-item]");
+      if (from === to || !from) return;
+      hoveredItemId = (leaving ? to : from)?.dataset.previewItem || null;
+      updatePreview();
+    }
+    content.addEventListener("pointerover", event => updateHover(event, false));
+    content.addEventListener("pointerout", event => updateHover(event, true));
+    content.addEventListener("focusin", event => updateHover(event, false));
+    content.addEventListener("focusout", event => updateHover(event, true));
     root.addEventListener("click", event => {
-      const select = event.target.closest("[data-select-item]");
-      if (select && !event.target.closest("button")) {
-        selectedItemId = select.dataset.selectItem;
-        render();
+      const select = event.target.closest("[data-select-item]") ||
+        (!event.target.closest("button") && event.target.closest("[data-preview-item]"));
+      if (select) {
+        const id = select.dataset.selectItem || select.dataset.previewItem;
+        selectedItemId = selectedItemId === id ? null : id;
+        updatePreview();
         return;
       }
       const btn = event.target.closest("button");

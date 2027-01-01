@@ -3,15 +3,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>一世之尊 · 六道轮回（网页游戏壳）</title>
+  <title>一世之尊 · 大晋江湖志</title>
   <meta name="description" content="《一世之尊》六道轮回任务制 Roguelite + 真实界大地图成长 · 混合架构（DOM + Leaflet + PixiJS + GSAP + Howler）游戏化界面。" />
   <meta name="theme-color" content="#0f1215" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%238f2319' stroke='%23d4af67' stroke-width='4'/%3E%3Ctext x='32' y='24' font-size='18' font-family='serif' font-weight='bold' fill='%23fff2cf' text-anchor='middle' dominant-baseline='middle'%3E%E5%85%AD%3C/text%3E%3Ctext x='32' y='44' font-size='18' font-family='serif' font-weight='bold' fill='%23fff2cf' text-anchor='middle' dominant-baseline='middle'%3E%E9%81%93%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="vendor/leaflet.css" />
-  <link rel="stylesheet" href="game/tokens.css?v=1" />
-  <link rel="stylesheet" href="game/shell.css?v=5" />
-  <link rel="stylesheet" href="game/battle.css?v=2" />
-  <link rel="stylesheet" href="game/title.css?v=1" />
+  <link rel="stylesheet" href="game/tokens.css?v=2" />
+  <link rel="stylesheet" href="game/shell.css?v=7" />
+  <link rel="stylesheet" href="game/battle.css?v=3" />
+  <link rel="stylesheet" href="game/title.css?v=2" />
 </head>
 <body>
   <div id="gameRoot" class="game-root">
@@ -26,8 +25,8 @@
 
     <!-- Full-viewport Scene Host -->
     <main id="sceneHost" class="scene-host">
-      <section id="scene-hub" class="game-scene is-active" data-scene="hub" aria-label="六道轮回广场"></section>
-      <section id="scene-map" class="game-scene" data-scene="map" aria-label="真实界大地图探索"></section>
+      <section id="scene-hub" class="game-scene" data-scene="hub" aria-label="六道轮回广场"></section>
+      <section id="scene-map" class="game-scene is-active" data-scene="map" aria-label="真实界大地图探索"></section>
       <section id="scene-battle" class="game-scene" data-scene="battle" aria-label="演武战斗舞台"></section>
       <section id="scene-codex" class="game-scene" data-scene="codex" aria-label="轮回者命格与功法"></section>
     </main>
@@ -41,9 +40,6 @@
 
     <!-- Centered Song-Scroll Event Modal -->
     <div id="eventModal" class="event-modal" aria-hidden="true"></div>
-
-    <!-- In-game Codex / Atlas Overlay -->
-    <div id="codexOverlay" class="codex-overlay" aria-hidden="true"></div>
 
     <!-- Toast Notification Stack -->
     <div id="gameToastHost" class="toast-host" aria-live="polite"></div>
@@ -69,19 +65,21 @@
   <script src="codex_data.js"></script>
 
   <!-- Hybrid Game Shell Modules -->
+  <script src="game/icons.js?v=1"></script>
+  <script src="game/calendar.js?v=1"></script>
   <script src="game/audio.js?v=1"></script>
-  <script src="game/fx.js?v=1"></script>
-  <script src="game/items.js?v=1"></script>
-  <script src="game/state.js?v=2"></script>
-  <script src="game/save.js?v=1"></script>
-  <script src="game/hud.js?v=4"></script>
-  <script src="game/hub.js?v=3"></script>
-  <script src="game/map.js?v=2"></script>
-  <script src="game/combat_engine.js?v=1"></script>
-  <script src="game/events.js?v=1"></script>
-  <script src="game/battle.js?v=2"></script>
-  <script src="game/codex.js?v=2"></script>
-  <script src="game/title.js?v=1"></script>
-  <script src="game/main.js?v=2"></script>
+  <script src="game/fx.js?v=2"></script>
+  <script src="game/items.js?v=2"></script>
+  <script src="game/state.js?v=4"></script>
+  <script src="game/save.js?v=3"></script>
+  <script src="game/hud.js?v=5"></script>
+  <script src="game/hub.js?v=4"></script>
+  <script src="game/map.js?v=3"></script>
+  <script src="game/combat_engine.js?v=3"></script>
+  <script src="game/events.js?v=2"></script>
+  <script src="game/battle.js?v=4"></script>
+  <script src="game/codex.js?v=3"></script>
+  <script src="game/title.js?v=2"></script>
+  <script src="game/main.js?v=4"></script>
 </body>
 </html>

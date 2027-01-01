@@ -3,7 +3,7 @@
 
   var ORIGINS = [
     { id: "shaolin", name: "少林杂役", desc: "自少林下院起手，根基扎实，先求活命。" },
-    { id: "clan", name: "世家子弟", desc: "出身名门，见多识广，起步更近神都。" },
+    { id: "clan", name: "世家子弟", desc: "出身名门，见多识广，此行先访少林。" },
     { id: "wanderer", name: "散修剑客", desc: "无门无派，行走江湖，剑走偏锋。" },
     { id: "canon", name: "原著角色直扮", desc: "直接扮演孟奇、江芷微、齐正言或顾小桑。" }
   ];
@@ -22,7 +22,10 @@
   var inited = false;
   var root = null;
   var modal = null;
-  var sessionActive = false;
+  var backdrop = null;
+  var modalTrigger = null;
+  var cloudBusy = false;
+  var icon = window.GameIcons.svg;
   var createStep = 1;
   var draft = { origin: "shaolin", canonId: "char_001", weapon: "刀" };
 
@@ -47,14 +50,6 @@
 
   function saveApi() { return window.GameSave || null; }
 
-  function formatTs(ts) {
-    ts = Number(ts) || 0;
-    if (!ts) return "尚未保存";
-    var d = new Date(ts);
-    var pad = function (n) { return n < 10 ? "0" + n : String(n); };
-    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
-  }
-
   function statusLabel(status) {
     if (status === "syncing") return "同步中";
     if (status === "synced") return "已同步";
@@ -63,105 +58,138 @@
     return "待命";
   }
 
-  function wheelSvg() {
-    var paths = ["天人", "阿修罗", "人间", "畜生", "饿鬼", "地狱"];
-    var slices = paths.map(function (name, i) {
-      var a0 = (i * 60 - 90) * Math.PI / 180;
-      var a1 = ((i + 1) * 60 - 90) * Math.PI / 180;
-      var x0 = 200 + Math.cos(a0) * 168;
-      var y0 = 200 + Math.sin(a0) * 168;
-      var x1 = 200 + Math.cos(a1) * 168;
-      var y1 = 200 + Math.sin(a1) * 168;
-      var tx = 200 + Math.cos((a0 + a1) / 2) * 108;
-      var ty = 200 + Math.sin((a0 + a1) / 2) * 108;
-      return (
-        '<path d="M200 200 L' + x0.toFixed(1) + " " + y0.toFixed(1) +
-        " A168 168 0 0 1 " + x1.toFixed(1) + " " + y1.toFixed(1) +
-        ' Z" fill="none" stroke="#d4af67" stroke-width="1.4"/>' +
-        '<text x="' + tx.toFixed(1) + '" y="' + ty.toFixed(1) +
-        '" text-anchor="middle" dominant-baseline="middle" fill="#d4af67" font-size="18" font-family="Songti SC, STSong, serif">' +
-        name + "</text>"
-      );
-    }).join("");
-    return (
-      '<svg viewBox="0 0 400 400" aria-hidden="true">' +
-      '<circle cx="200" cy="200" r="186" fill="none" stroke="#d4af67" stroke-width="2"/>' +
-      '<circle cx="200" cy="200" r="168" fill="none" stroke="#d4af67" stroke-width="1"/>' +
-      '<circle cx="200" cy="200" r="42" fill="none" stroke="#d4af67" stroke-width="1.4"/>' +
-      slices +
-      "</svg>"
-    );
+  function mountBackdrop() {
+    var Pixi = window.PIXI;
+    if (backdrop || !Pixi || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var app;
+    var texture;
+    try {
+      app = new Pixi.Application({
+        resizeTo: root, backgroundAlpha: 0, antialias: true,
+        resolution: Math.min(1.5, window.devicePixelRatio || 1)
+      });
+      app.ticker.maxFPS = 30;
+      var stamp = document.createElement("canvas");
+      stamp.width = 512;
+      stamp.height = 256;
+      var brush = stamp.getContext("2d");
+      for (var i = 0; i < 32; i++) {
+        var x = 110 + Math.random() * 292;
+        var y = 80 + Math.random() * 96;
+        var r = 22 + Math.random() * 51;
+        var wash = brush.createRadialGradient(x, y, 0, x, y, r);
+        wash.addColorStop(0, "rgba(204, 197, 163, .24)");
+        wash.addColorStop(.45, "rgba(128, 133, 113, .16)");
+        wash.addColorStop(1, "rgba(72, 84, 73, 0)");
+        brush.fillStyle = wash;
+        brush.fillRect(x - r, y - r, r * 2, r * 2);
+      }
+      texture = Pixi.Texture.from(stamp);
+      var clouds = Array.from({ length: 10 }, function (_, i) {
+        var sprite = new Pixi.Sprite(texture);
+        sprite.anchor.set(.5);
+        sprite.rotation = Math.sin(i * 2) * .22;
+        sprite.alpha = .23 + i % 3 * .08;
+        app.stage.addChild(sprite);
+        return { sprite: sprite, x: i / 10, y: .22 + (i % 4) * .22, speed: .0015 + i % 3 * .001 };
+      });
+      var motes = new Pixi.Graphics();
+      app.stage.addChild(motes);
+      var sparks = Array.from({ length: 64 }, function () {
+        return { x: Math.random(), y: Math.random(), size: .65 + Math.random() * 1.45, phase: Math.random() * 7 };
+      });
+      var time = 0;
+      app.ticker.add(function (delta) {
+        time += Math.min(delta, 4) / 60;
+        var width = app.screen.width;
+        var height = app.screen.height;
+        clouds.forEach(function (cloud) {
+          var x = ((cloud.x + time * cloud.speed) % 1) * 1.6 - .3;
+          cloud.sprite.position.set(x * width, (cloud.y + Math.sin(time * .14 + cloud.x * 9) * .06) * height);
+          cloud.sprite.scale.set(Math.max(.9, width / 950), Math.max(.7, height / 720));
+        });
+        motes.clear();
+        sparks.forEach(function (spark) {
+          var x = ((spark.x + time * .006) % 1) * width;
+          var y = (1 + (spark.y - time * (.009 + spark.size * .003)) % 1) % 1 * height;
+          var alpha = .18 + (.5 + .5 * Math.sin(time * 1.5 + spark.phase)) * .6;
+          motes.beginFill(0xc89749, alpha * .18).drawCircle(x, y, spark.size * 2.9).endFill();
+          motes.beginFill(0xf7d795, alpha).drawCircle(x, y, spark.size).endFill();
+        });
+      });
+      app.view.className = "title-backdrop";
+      app.view.setAttribute("aria-hidden", "true");
+      root.prepend(app.view);
+      backdrop = { app: app, texture: texture };
+    } catch (err) {
+      if (app) app.destroy(true, { children: true });
+      texture?.destroy(true);
+    }
   }
 
-  function continueSub() {
-    var save = saveApi();
-    if (!save || !save.hasSave()) return "尚无存档，需先新开一世";
-    var sum = save.getSummary() || {};
-    return (sum.name || "轮回者") + " · " + (sum.realm || "开窍") + " · 善功 " + (sum.merit != null ? sum.merit : 0) + " · " + formatTs(sum.ts);
+  function destroyBackdrop() {
+    if (!backdrop) return;
+    backdrop.app.destroy(true, { children: true });
+    backdrop.texture.destroy(true);
+    backdrop = null;
   }
 
   function renderMenu() {
-    var save = saveApi();
-    var has = !!(save && save.hasSave());
-    var uid = (save && save.getUid()) || "尚未分配";
-    var status = (save && save.getCloudStatus()) || "idle";
+    var buttons = [
+      ["new", "spark", "新的游戏"],
+      ["load", "load", "读取存档"],
+      ["arena", "arena", "诸天竞技场"],
+      ["atlas", "map", "舆图与百科"],
+      ["credits", "credits", "感谢名单"],
+      ["exit", "exit", "离开游戏"]
+    ];
     root.innerHTML =
-      '<div class="title-wheel">' + wheelSvg() + "</div>" +
-      '<div class="title-seal" aria-hidden="true"><span>六</span><span>道</span></div>' +
-      '<div class="title-hero">' +
-        '<div class="title-kicker">六道轮回司</div>' +
-        '<h1 class="title-name">一世之尊 · 六道轮回</h1>' +
-        '<p class="title-sub">轮回任务制 Roguelite · 真实界大地图成长</p>' +
-        '<div class="title-menu">' +
-          '<button type="button" class="title-btn' + (has ? " is-primary" : "") + '" data-act="continue"' + (has ? "" : " disabled") + ">" +
-            '<span class="title-btn-label">继续修行</span>' +
-            '<span class="title-btn-sub">' + esc(continueSub()) + "</span>" +
-          "</button>" +
-          '<button type="button" class="title-btn' + (has ? "" : " is-primary") + '" data-act="new">' +
-            '<span class="title-btn-label">新开一世</span>' +
-            '<span class="title-btn-sub">择出身、选兵刃，再入六道广场</span>' +
-          "</button>" +
-          '<button type="button" class="title-btn" data-act="cloud">' +
-            '<span class="title-btn-label">读档与云同步</span>' +
-            '<span class="title-btn-sub">UID、跨设备拉取、导入导出 JSON</span>' +
-          "</button>" +
-          '<button type="button" class="title-btn" data-act="free">' +
-            '<span class="title-btn-label">自由演武 / 诸天典籍</span>' +
-            '<span class="title-btn-sub">免开局直达演武台，或打开舆图志与百科</span>' +
-          "</button>" +
-          '<button type="button" class="title-btn" data-act="settings">' +
-            '<span class="title-btn-label">设置</span>' +
-            '<span class="title-btn-sub">古琴、音量与云同步开关</span>' +
-          "</button>" +
-        "</div>" +
-      "</div>" +
-      '<button type="button" class="title-uid" data-act="copy-uid" title="点击复制 UID">' +
-        '<i class="title-uid-dot is-' + esc(status) + '"></i>' +
-        "<span>" + esc(uid) + " · " + esc(statusLabel(status)) + "</span>" +
-      "</button>" +
-      '<div class="title-modal" id="titleModal"></div>';
+      '<div class="title-frame" aria-hidden="true"></div>' +
+      '<div class="title-content">' +
+        '<div class="title-hero">' + window.GameIcons.logo("title-crest") +
+          '<h1 class="title-name">一世之尊</h1>' +
+          '<p class="title-sub">非官方非营利开源同人 · 大晋江湖志</p>' +
+          '<nav class="title-menu" aria-label="主菜单">' +
+            buttons.map(function ([act, glyph, label]) {
+              return '<button type="button" class="title-btn" data-act="' + act + '">' + icon(glyph) + '<span>' + label + '</span></button>';
+            }).join("") +
+          '</nav>' +
+        '</div>' +
+        '<footer class="title-notice">' +
+          '<small>非官方非营利同人作品 · 原著《一世之尊》版权归爱潜水的乌贼及阅文集团所有</small>' +
+          '<button type="button" class="title-uid" data-act="cloud">' + icon("cloud") +
+            '<span>云档</span><span data-cloud-status></span></button>' +
+        '</footer>' +
+      '</div><div class="title-modal" id="titleModal"></div>';
     modal = $("titleModal");
   }
 
-  function closeModal() {
-    if (!modal) return;
+  function closeModal(restoreFocus = true) {
+    if (!modal?.classList.contains("is-open")) return;
     modal.classList.remove("is-open");
     modal.innerHTML = "";
+    root.querySelector(".title-content").inert = false;
+    if (restoreFocus) modalTrigger?.focus();
+    modalTrigger = null;
   }
 
   function openModal(html) {
-    if (!modal) modal = $("titleModal");
-    if (!modal) return;
+    if (!modal.classList.contains("is-open")) modalTrigger = document.activeElement;
+    var oldAction = modal.contains(document.activeElement) ? document.activeElement.dataset.act : "";
     modal.innerHTML = html;
     modal.classList.add("is-open");
-    playUi();
+    root.querySelector(".title-content").inert = true;
+    var focus = Array.from(modal.querySelectorAll("button")).find(function (button) {
+      return oldAction && button.dataset.act === oldAction && !button.disabled;
+    });
+    (focus || modal.querySelector("[data-act=close-modal]")).focus();
   }
 
   function scrollShell(title, body, foot) {
     return (
-      '<div class="title-scroll" role="dialog" aria-modal="true">' +
+      '<div class="title-scroll" role="dialog" aria-modal="true" aria-labelledby="titleModalHeading">' +
         '<div class="title-scroll-head">' +
-          "<h3>" + esc(title) + "</h3>" +
+          '<h2 id="titleModalHeading">' + esc(title) + "</h2>" +
           '<button type="button" class="btn-ink" data-act="close-modal">收卷</button>' +
         "</div>" +
         '<div class="title-scroll-body">' + body + "</div>" +
@@ -171,35 +199,33 @@
   }
 
   function copyUid() {
-    var save = saveApi();
-    var uid = save && save.getUid();
-    if (!uid) {
-      toast("UID 尚未分配");
-      return;
-    }
-    var done = function () { toast("已复制 UID · " + uid); };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(uid).then(done).catch(function () {
-        window.prompt("复制 UID", uid);
-      });
-    } else {
-      window.prompt("复制 UID", uid);
-    }
+    var uid = saveApi()?.getUid();
+    if (!uid) return toast("UID 尚未分配");
+    $("titleCurrentUid")?.select();
+    navigator.clipboard?.writeText(uid).then(function () {
+      toast("已复制 UID");
+    }).catch(function () {
+      $("titleCurrentUid")?.select();
+    });
   }
 
   function enterGame(sceneName) {
-    sessionActive = true;
-    if (saveApi() && saveApi().armAutoSave) saveApi().armAutoSave(true);
+    saveApi()?.armAutoSave(true);
     close();
-    if (window.GameRouter && window.GameRouter.go) window.GameRouter.go(sceneName || "hub", {});
+    var state = window.GameState.get();
+    if (!["map", "hub", "battle", "codex"].includes(sceneName)) sceneName = "map";
+    var opts = sceneName === "map" ? {
+      poiId: state.currentPoiId,
+      enterL2: state.activeL2Id === state.currentPoiId,
+      openDrawer: true
+    } : {};
+    window.GameRouter.go(sceneName, opts);
   }
 
   function onContinue() {
     var save = saveApi();
-    if (!save || !save.hasSave()) return;
-    playUi();
-    if (!sessionActive) save.loadLocal();
-    enterGame((window.GameState && window.GameState.get().scene) || "hub");
+    if (!save?.loadLocal()) return toast("无法读取本地存档");
+    enterGame(window.GameState.get().scene);
   }
 
   function originButtons() {
@@ -261,62 +287,107 @@
           "<div>出身：<em>" + esc(originName()) + "</em></div>" +
           (draft.origin === "canon" ? "<div>角色：<em>" + esc(canonName()) + "</em></div>" : "") +
           "<div>主兵刃：<em>" + esc(draft.weapon) + "</em></div>" +
-          "<div>确认后将重置本世进度，并以墨幕进入六道广场。</div>" +
+          "<div>启程 · 少林寺 · " + esc(window.GameCalendar.format(window.GameCalendar.DEFAULT_START)) + "</div>" +
+          (saveApi()?.hasSave() ? "<div>此举将覆盖本地存档。</div>" : "") +
         "</div>";
       foot = '<button type="button" class="btn-ink" data-act="create-back">上一步</button><button type="button" class="btn-crimson" data-act="create-confirm">确认开局</button>';
     }
-    openModal(scrollShell("新开一世", body, foot));
+    openModal(scrollShell("新的游戏", body, foot));
   }
 
-  function confirmCreate() {
+  function startNewGame() {
     var save = saveApi();
     if (!save) return;
     save.resetSave({
       origin: draft.origin,
       canonId: draft.canonId,
-      weapon: draft.weapon
+      weapon: draft.weapon,
+      currentPoiId: "poi_shaolin"
     });
-    closeModal();
-    enterGame("hub");
+    enterGame("map");
     toast("新一世已开 · " + originName() + " · " + draft.weapon);
   }
 
   function renderCloud() {
     var save = saveApi();
-    var uid = (save && save.getUid()) || "";
-    var body =
-      '<div class="title-uid-line"><span>' + esc(uid || "尚未分配") + '</span><button type="button" class="btn-ink" data-act="copy-uid">复制 UID</button></div>' +
-      '<div class="title-field"><label for="titlePullUid">输入其他设备 UID 并拉取云档</label><input id="titlePullUid" type="text" placeholder="YS-XXXX-XXXX" /></div>' +
+    var uid = save?.getUid() || "";
+    var sum = save?.hasSave() ? save.getSummary() : null;
+    var location = sum && window.WORLD_DATA?.pois?.find(function (poi) { return poi.id === sum.currentPoiId; });
+    var local = sum ? `<dl class="title-save-summary">
+      <div><dt>轮回者</dt><dd>${esc(sum.name)} · ${esc(sum.realm)}</dd></div>
+      <div><dt>日期</dt><dd>${esc(window.GameCalendar.format(sum.calendar))}</dd></div>
+      <div><dt>所在</dt><dd>${esc(location?.name || sum.currentPoiId)}</dd></div>
+      <div><dt>盘缠与功德</dt><dd>${icon("silver")} 银两 ${esc(sum.silver)} 两 · ${icon("merit")} 善功 ${esc(sum.merit)}</dd></div>
+      </dl>` : '<p class="title-step">尚无本地存档。可输入 UID 取回云档。</p>';
+    var body = local +
+      '<div class="title-field"><label for="titleCurrentUid">本机 UID</label><div class="title-row">' +
+      '<input id="titleCurrentUid" type="text" readonly value="' + esc(uid) + '" />' +
+      '<button type="button" class="btn-ink" data-act="copy-uid">复制 UID</button></div></div>' +
+      '<div class="title-field"><label for="titlePullUid">云档 UID</label><input id="titlePullUid" type="text" value="' + esc(uid) + '" placeholder="YS-XXXX-XXXX" /></div>' +
       '<div class="title-row">' +
-        '<button type="button" class="btn-gold" data-act="pull-uid">拉取云档</button>' +
-        '<button type="button" class="btn-ink" data-act="push-cloud">立即上传云端</button>' +
-        '<button type="button" class="btn-ink" data-act="export-save">导出 JSON</button>' +
-      "</div>" +
-      '<div class="title-field"><label for="titleImportJson">导入 JSON 存档</label><textarea id="titleImportJson" placeholder="粘贴导出的存档 JSON"></textarea></div>' +
-      '<div class="title-row"><button type="button" class="btn-crimson" data-act="import-save">导入存档</button></div>';
-    openModal(scrollShell("读档与云同步", body, ""));
+        '<button type="button" class="btn-gold" data-act="pull-uid">' + icon("cloud") + ' 拉取云档</button>' +
+        '<button type="button" class="btn-ink" data-act="push-cloud"' + (sum ? "" : " disabled") + '>同步本地存档</button>' +
+        '<button type="button" class="btn-ink" data-act="toggle-cloud">自动云同步 · ' + (save?.isCloudEnabled() ? "开启" : "关闭") + '</button>' +
+      '</div><p class="title-cloud-feedback" data-cloud-feedback role="status"></p>' +
+      '<details class="title-field"><summary>导入导出 JSON 存档</summary>' +
+      '<label for="titleImportJson">粘贴存档 JSON</label><textarea id="titleImportJson"></textarea>' +
+      '<div class="title-row"><button type="button" class="btn-ink" data-act="export-save"' + (sum ? "" : " disabled") + '>导出 JSON</button>' +
+      '<button type="button" class="btn-crimson" data-act="import-save">导入存档</button></div></details>';
+    var foot = sum ? '<button type="button" class="btn-gold" data-act="continue">' + icon("map") + ' 继续游历</button>' : "";
+    openModal(scrollShell("读取存档与云同步", body, foot));
   }
 
-  function renderFree() {
-    var body =
-      '<p class="title-step">免开局也可先演武或翻阅典籍。</p>' +
-      '<div class="title-choice-grid">' +
-        '<button type="button" class="title-choice" data-act="free-battle"><strong>自由演武</strong><span>直达演武台，不覆盖现有存档</span></button>' +
-        '<button type="button" class="title-choice" data-act="open-wiki"><strong>典籍百科</strong><span>打开 wiki.html</span></button>' +
-        '<button type="button" class="title-choice" data-act="open-atlas"><strong>舆图志</strong><span>打开 index.html</span></button>' +
-      "</div>";
-    openModal(scrollShell("自由演武 / 诸天典籍", body, ""));
+  function renderCredits() {
+    var repo = "https://github.com/Liyuk/yishizhizun-world-map";
+    openModal(scrollShell("感谢名单", `
+      <div class="title-credits">
+        <p>本作由《一世之尊》爱好者制作，是<strong>非官方、非营利开源同人作品</strong>。无付费、无广告、无打赏、无任何商业用途。</p>
+        <p>原著《一世之尊》版权归原作者爱潜水的乌贼及阅文集团、起点中文网等相关版权方所有。敬请支持起点中文网正版阅读。</p>
+        <p>零原著正文声明：全部数据为结构化元数据与原创二创梗概，不含任何原著正文段落。</p>
+        <p>项目源码采用 <a href="${repo}/blob/feat/web-game/LICENSE" target="_blank" rel="noopener">MIT 协议</a>。感谢 Leaflet、PixiJS、GSAP、Howler.js，以及开源字体与合成音效的贡献者。第三方项目及素材遵循各自适用的许可。</p>
+        <p>通知与下架（Notice &amp; Takedown）：如原作者或版权方认为有侵权之处，请通过 <a href="${repo}/issues" target="_blank" rel="noopener">GitHub Issue</a> 或仓库联系方式通知我们。收到通知后，我们将立即修改或下架相关内容。</p>
+      </div>`, ""));
   }
 
-  function renderSettings() {
-    var muted = window.GameAudio && window.GameAudio.isMuted ? window.GameAudio.isMuted() : false;
-    var vol = window.GameAudio && window.GameAudio.getVolume ? window.GameAudio.getVolume() : 0.65;
-    var cloudOn = saveApi() && saveApi().isCloudEnabled ? saveApi().isCloudEnabled() : true;
-    var body =
-      '<div class="title-setting"><span>古琴</span><button type="button" class="btn-ink" data-act="toggle-bgm">' + (muted ? "已静音 · 开启" : "演奏中 · 关闭") + "</button></div>" +
-      '<div class="title-setting"><span>音量</span><input type="range" min="0" max="1" step="0.01" value="' + vol + '" data-act="title-volume" /></div>' +
-      '<div class="title-setting"><span>云同步</span><button type="button" class="btn-ink" data-act="toggle-cloud">' + (cloudOn ? "已开启" : "已关闭") + "</button></div>";
-    openModal(scrollShell("设置", body, ""));
+  function renderExit() {
+    openModal(scrollShell("离开游戏", '<p>确认暂离大晋江湖，返回封面？</p>',
+      '<button type="button" class="btn-ink" data-act="close-modal">取消</button>' +
+      '<button type="button" class="btn-gold" data-act="confirm-exit">返回封面</button>'));
+  }
+
+  async function transferCloud(pull) {
+    var save = saveApi();
+    var uid = $("titlePullUid").value.trim();
+    var result;
+    var message;
+    cloudBusy = true;
+    var dialog = modal.querySelector(".title-scroll");
+    var enabledButtons = Array.from(dialog.querySelectorAll("button:enabled"));
+    enabledButtons.forEach(function (button) { button.disabled = true; });
+    dialog.setAttribute("aria-busy", "true");
+    modal.querySelector("[data-cloud-feedback]").textContent = "同步中";
+    try {
+      if (pull) result = await save.switchUid(uid);
+      else if (save.isCloudEnabled()) result = await save.syncNow(false);
+      else result = { skipped: true };
+      if (pull) {
+        message = !result.ok ? "UID 无效" : result.save ? "已取回云档" :
+          save.getCloudStatus() === "offline" ? "云端暂不可用" : "云端暂无此 UID 存档";
+      } else {
+        message = result.ok ? "云端同步完成" : result.conflict ? "发现云档冲突" : result.skipped ? "云同步已关闭" : "云端暂不可用";
+      }
+    } catch (err) {
+      message = "云端暂不可用";
+    } finally {
+      cloudBusy = false;
+    }
+    if (pull && result?.save) renderCloud();
+    else {
+      enabledButtons.forEach(function (button) { button.disabled = false; });
+      dialog.removeAttribute("aria-busy");
+      if (!result?.conflict) dialog.querySelector(pull ? "[data-act=pull-uid]" : "[data-act=push-cloud]").focus();
+    }
+    modal.querySelector("[data-cloud-feedback]").textContent = message;
   }
 
   function downloadExport() {
@@ -335,6 +406,7 @@
   }
 
   function onRootClick(ev) {
+    if (cloudBusy) return;
     var modalOpen = modal && modal.classList.contains("is-open");
     if (modalOpen && ev.target === modal) {
       closeModal();
@@ -361,83 +433,54 @@
     }
     if (!actEl) return;
     var act = actEl.getAttribute("data-act");
+    playUi();
     if (act === "continue") onContinue();
     else if (act === "new") { createStep = 1; renderCreate(); }
-    else if (act === "cloud") renderCloud();
-    else if (act === "free") renderFree();
-    else if (act === "settings") renderSettings();
+    else if (act === "load" || act === "cloud") renderCloud();
+    else if (act === "arena") { close(); window.GameBattle.openArena(); }
+    else if (act === "atlas") window.open("index.html", "_blank", "noopener");
+    else if (act === "credits") renderCredits();
+    else if (act === "exit") renderExit();
+    else if (act === "confirm-exit") {
+      draft = { origin: "shaolin", canonId: "char_001", weapon: "刀" };
+      createStep = 1;
+      closeModal(false);
+      root.querySelector("[data-act=new]").focus();
+    }
     else if (act === "copy-uid") copyUid();
     else if (act === "close-modal") closeModal();
     else if (act === "create-next") { createStep = Math.min(3, createStep + 1); renderCreate(); }
     else if (act === "create-back") { createStep = Math.max(1, createStep - 1); renderCreate(); }
-    else if (act === "create-confirm") confirmCreate();
-    else if (act === "pull-uid") {
-      var input = $("titlePullUid");
-      var nextUid = input ? input.value.trim() : "";
-      if (!saveApi()) return;
-      saveApi().switchUid(nextUid).then(function (res) {
-        if (!res || !res.ok) { toast("UID 无效"); return; }
-        if (!res.save) { toast("云端暂无此 UID 存档"); refresh(); return; }
-        toast("已拉取云档，可点继续修行");
-        refresh();
-        renderCloud();
-      });
-    } else if (act === "push-cloud") {
-      if (!saveApi()) return;
-      if (!saveApi().hasSave()) { toast("尚无本地存档可上传"); return; }
-      saveApi().syncNow(true).then(function (res) {
-        toast(res && res.ok ? "云端上传完成" : (res && res.conflict ? "发现云档冲突" : "云端暂不可用，已保留本地档"));
-        refresh();
-      });
-    } else if (act === "export-save") downloadExport();
-    else if (act === "import-save") {
-      var area = $("titleImportJson");
-      var result = saveApi() && saveApi().importJson(area ? area.value : "");
-      if (!result || !result.ok) { toast("导入失败，请检查 JSON"); return; }
-      toast("存档已导入，可点继续修行");
-      refresh();
-    } else if (act === "free-battle") {
-      closeModal();
-      close();
-      if (window.GameRouter && window.GameRouter.go) window.GameRouter.go("battle", {});
-    } else if (act === "open-wiki") {
-      closeModal();
-      if (window.GameHUD && window.GameHUD.openCodexOverlay) window.GameHUD.openCodexOverlay("wiki.html", "典籍百科");
-    } else if (act === "open-atlas") {
-      closeModal();
-      if (window.GameHUD && window.GameHUD.openCodexOverlay) window.GameHUD.openCodexOverlay("index.html", "舆图志");
-    } else if (act === "toggle-bgm") {
-      if (window.GameAudio && window.GameAudio.toggleMute) {
-        var muted = window.GameAudio.toggleMute();
-        if (window.GameState) {
-          var s = window.GameState.get();
-          window.GameState.set({ audio: { muted: muted, volume: window.GameAudio.getVolume() } });
-        }
-      }
-      renderSettings();
-    } else if (act === "toggle-cloud") {
-      if (saveApi() && saveApi().setCloudEnabled) saveApi().setCloudEnabled(!saveApi().isCloudEnabled());
-      renderSettings();
-      refresh();
+    else if (act === "create-confirm") startNewGame();
+    else if (act === "pull-uid" || act === "push-cloud") transferCloud(act === "pull-uid");
+    else if (act === "toggle-cloud") {
+      saveApi().setCloudEnabled(!saveApi().isCloudEnabled());
+      renderCloud();
     }
-  }
-
-  function onRootInput(ev) {
-    var slider = ev.target.closest("[data-act='title-volume']");
-    if (!slider) return;
-    var v = Math.max(0, Math.min(1, Number(slider.value) || 0));
-    if (window.GameAudio && window.GameAudio.setVolume) window.GameAudio.setVolume(v);
-    if (window.GameState) {
-      var s = window.GameState.get();
-      window.GameState.set({ audio: { muted: window.GameAudio && window.GameAudio.isMuted ? window.GameAudio.isMuted() : false, volume: v } });
+    else if (act === "export-save") downloadExport();
+    else if (act === "import-save") {
+      var result = saveApi()?.importJson($("titleImportJson").value);
+      if (result?.ok) renderCloud();
+      modal.querySelector("[data-cloud-feedback]").textContent = result?.ok ? "存档已导入" : "导入失败，请检查 JSON";
     }
   }
 
   function onKey(ev) {
-    if (ev.key !== "Escape") return;
-    if (modal && modal.classList.contains("is-open")) {
-      closeModal();
+    if (!root?.classList.contains("is-open") || $("eventModal")?.classList.contains("is-open")) return;
+    if (ev.key === "Escape" && modal.classList.contains("is-open")) {
       ev.stopPropagation();
+      if (!cloudBusy) closeModal();
+    }
+    if (ev.key !== "Tab") return;
+    var area = modal.classList.contains("is-open") ? modal : root.querySelector(".title-content");
+    var controls = Array.from(area.querySelectorAll("button:enabled, a[href], input, textarea, summary")).filter(function (el) {
+      return el.getClientRects().length;
+    });
+    var first = controls[0];
+    var last = controls[controls.length - 1];
+    if ((!ev.shiftKey && document.activeElement === last) || (ev.shiftKey && document.activeElement === first)) {
+      ev.preventDefault();
+      (ev.shiftKey ? last : first)?.focus();
     }
   }
 
@@ -452,47 +495,51 @@
     return root;
   }
 
-  function refreshBadge() {
+  function refresh() {
     if (!root) return;
-    var badge = root.querySelector(".title-uid");
-    if (!badge) return;
     var save = saveApi();
-    var uid = (save && save.getUid()) || "尚未分配";
-    var status = (save && save.getCloudStatus()) || "idle";
-    badge.innerHTML =
-      '<i class="title-uid-dot is-' + esc(status) + '"></i>' +
-      "<span>" + esc(uid) + " · " + esc(statusLabel(status)) + "</span>";
-    var cont = root.querySelector("[data-act='continue']");
-    if (cont) {
-      var has = !!(save && save.hasSave());
-      cont.disabled = !has;
-      cont.classList.toggle("is-primary", has);
-      var sub = cont.querySelector(".title-btn-sub");
-      if (sub) sub.textContent = continueSub();
+    var load = root.querySelector("[data-act=load]");
+    if (load) load.disabled = !save?.hasSave();
+    var status = root.querySelector("[data-cloud-status]");
+    if (status) {
+      var state = save?.getCloudStatus() || "idle";
+      status.textContent = statusLabel(state);
+      status.dataset.state = state;
     }
   }
 
-  function refresh() {
-    if (!root) return;
-    if (modal && modal.classList.contains("is-open")) {
-      refreshBadge();
-      return;
-    }
-    renderMenu();
+  function setGameInert(inert) {
+    ["gameTopbar", "sceneHost", "gameBottomNav", "partyDrawer"].forEach(function (id) {
+      $(id).inert = inert;
+    });
   }
 
   function open() {
     ensureRoot();
+    closeModal(false);
+    var tc = root.querySelector(".title-content");
+    if (tc) tc.inert = false;
+    if (saveApi()?.isArmed()) {
+      saveApi().saveLocal(false);
+      saveApi().armAutoSave(false);
+    }
+    window.GameHUD.closeEventModal();
+    window.GameHUD.togglePartyDrawer(false);
     refresh();
     root.classList.add("is-open");
     root.setAttribute("aria-hidden", "false");
+    setGameInert(true);
+    mountBackdrop();
+    root.querySelector("[data-act=new]").focus();
   }
 
   function close() {
     if (!root) return;
-    closeModal();
+    closeModal(false);
     root.classList.remove("is-open");
     root.setAttribute("aria-hidden", "true");
+    setGameInert(false);
+    destroyBackdrop();
   }
 
   function init() {
@@ -502,8 +549,8 @@
     }
     inited = true;
     ensureRoot();
+    renderMenu();
     root.addEventListener("click", onRootClick);
-    root.addEventListener("input", onRootInput);
     document.addEventListener("keydown", onKey, true);
     if (saveApi() && saveApi().onStatus) saveApi().onStatus(function () { refresh(); });
     if (saveApi() && saveApi().ensureCloudUid) {

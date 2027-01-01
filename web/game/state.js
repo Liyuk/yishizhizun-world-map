@@ -3,6 +3,22 @@
 
   var listeners = [];
   var events = {};
+  var calendarApi = window.GameCalendar;
+  var packInitialized = false;
+  var ATTR_META = [
+    { key: "gengu", name: "根骨", desc: "气血上限与外伤抗性" },
+    { key: "bili", name: "臂力", desc: "外功威力与破防刚猛" },
+    { key: "shenfa", name: "身法", desc: "出手速度、闪避与位移拉距" },
+    { key: "zhenqi", name: "真气", desc: "护体真气、内功威力与提气速度" },
+    { key: "wuxing", name: "悟性", desc: "功法运功增益与暴击洞察" },
+    { key: "dingli", name: "定力", desc: "抗封脉、抗打断与内伤减免" }
+  ];
+  var ORIGIN_ATTRS = {
+    shaolin: { gengu: 3, dingli: 2 },
+    clan: { wuxing: 3, shenfa: 2 },
+    wanderer: { bili: 2, shenfa: 3 },
+    sect: { zhenqi: 3, wuxing: 2 }
+  };
 
   function wikiChars() {
     var data = window.WIKI_DATA;
@@ -111,8 +127,8 @@
   var protagonistId = pickProtagonistId();
   var partyIds = pickPartyIds(protagonistId);
 
-  var state = {
-    scene: "hub",
+  var defaults = {
+    scene: "map",
     protagonistId: protagonistId,
     realm: "开窍",
     outerHp: 100,
@@ -120,8 +136,12 @@
     innerHp: 100,
     innerMax: 100,
     merit: 1200,
-    shichen: 12,
+    calendar: calendarApi.normalize(calendarApi.DEFAULT_START),
+    day: 1,
+    shichen: 9,
     shichenMax: 12,
+    lastSamsaraDay: 0,
+    samsaraPromptedDay: 0,
     partyIds: partyIds,
     activeQuest: null,
     currentPoiId: "poi_shaolin",
@@ -155,6 +175,7 @@
     },
     questStats: { completed: 0, failed: 0 }
   };
+  var state = JSON.parse(JSON.stringify(defaults));
 
   var REALM_ORDER = ["蓄气", "开窍", "外景", "法身", "传说", "造化", "彼岸"];
   var BREAKTHROUGH_COST = {
@@ -167,6 +188,49 @@
   };
   var EQUIP_SLOTS = ["weaponShort", "weaponMid", "weaponLong", "armor", "treasure", "accessory", "mask"];
   var TECH_SLOTS = ["neigong", "cuipo1", "cuipo2", "huti", "qingling", "tiaoxi"];
+  var TECH_BONUSES = {
+    neigong: { zhenqi: 2, qiRate: 2 },
+    cuipo1: { bili: 1, outerAtk: 3 },
+    cuipo2: { wuxing: 1, pierce: 2 },
+    huti: { gengu: 1, maxGuard: 6 },
+    qingling: { shenfa: 2, dodge: 2, speed: 1 },
+    tiaoxi: { dingli: 1, qiRate: 2, resistSeal: 2 }
+  };
+
+  function normalizeAttrs(attrs, origin, originLabel) {
+    var bonus = ORIGIN_ATTRS[origin];
+    if (!bonus && /宗门外门/.test(originLabel || origin || "")) bonus = ORIGIN_ATTRS.sect;
+    if (!bonus && /少林/.test(originLabel || origin || "")) bonus = ORIGIN_ATTRS.shaolin;
+    if (!bonus && /世家/.test(originLabel || origin || "")) bonus = ORIGIN_ATTRS.clan;
+    if (!bonus && /散修/.test(originLabel || origin || "")) bonus = ORIGIN_ATTRS.wanderer;
+    attrs = attrs || {};
+    var result = {};
+    ATTR_META.forEach(function (meta) {
+      var value = Number(attrs[meta.key]);
+      result[meta.key] = Number.isFinite(value) && value > 0
+        ? Math.trunc(Math.max(1, value))
+        : 14 + (bonus && bonus[meta.key] || 0);
+    });
+    return result;
+  }
+
+  function legacyCalendar(day, remaining) {
+    day = Math.max(1, Math.trunc(Number(day) || 1));
+    var shichen = remaining == null ? calendarApi.DEFAULT_START.shichen : 12 - Math.trunc(Number(remaining));
+    shichen = Number.isFinite(shichen) ? Math.min(11, Math.max(0, shichen)) : calendarApi.DEFAULT_START.shichen;
+    return calendarApi.fromTotalShichen((day - 1) * 12 + shichen);
+  }
+
+  function syncCalendar(cal) {
+    state.calendar = calendarApi.normalize(cal);
+    state.day = calendarApi.dayNumber(state.calendar);
+    state.shichen = 12 - state.calendar.shichen;
+  }
+
+  function milestone(value) {
+    var day = Number(value);
+    return Number.isSafeInteger(day) && day > 0 ? day : 0;
+  }
 
   function emptyEquipment() {
     return {
@@ -192,7 +256,7 @@
   }
 
   function cloneInv(list) {
-    return (Array.isArray(list) ? list : []).map(function (row) {
+    return (Array.isArray(list) ? list : []).filter(Boolean).map(function (row) {
       return { id: row.id, qty: Math.max(0, Number(row.qty) || 0) };
     }).filter(function (row) { return row.id && row.qty > 0; });
   }
@@ -241,13 +305,15 @@
     if (state.inventory[1]) state.quickSlots[1] = state.inventory[1].id;
     state.equippedTechniques = emptyTechniques();
     state.questStats = { completed: 0, failed: 0 };
+    state.attrs = normalizeAttrs(null, origin || "shaolin", state.originLabel);
     state.inventory.forEach(function (row) { rememberOwned(row.id); });
   }
 
   function migrateOwnedIntoInventory() {
     var owned = Array.isArray(state.ownedIds) ? state.ownedIds : [];
     var inv = cloneInv(state.inventory);
-    owned.forEach(function (id) {
+    var equipped = EQUIP_SLOTS.map(function (slot) { return state.equipment[slot]; });
+    owned.concat(equipped).forEach(function (id) {
       if (!id) return;
       if (findInvIndex(inv, id) < 0) inv.push({ id: id, qty: 1 });
     });
@@ -287,18 +353,29 @@
     return !!(patch && patch.protagonistId && patch.battle && Object.prototype.hasOwnProperty.call(patch, "ownedIds"));
   }
 
-  function hydrateAfterSet(patch) {
-    var missingPack = !patch || !Object.prototype.hasOwnProperty.call(patch, "inventory");
-    if (looksLikeFullState(patch) && missingPack) {
-      if (Array.isArray(patch.ownedIds) && patch.ownedIds.length) {
-        ensurePackFields();
-        migrateOwnedIntoInventory();
-        if (!state.inventory.length) applyStarterKit(state.origin, state.weapon);
-      } else {
+  function restore(snapshot, fresh) {
+    state = Object.assign(JSON.parse(JSON.stringify(defaults)), snapshot);
+    ensurePackFields();
+    if (fresh) {
+      applyStarterKit(state.origin, state.weapon);
+    } else if (!Array.isArray(snapshot.inventory)) {
+      state.inventory = [];
+      if (equipmentEmpty() && !(Array.isArray(state.ownedIds) && state.ownedIds.length)) {
         applyStarterKit(state.origin, state.weapon);
+        var starterInventory = state.inventory;
+        Object.assign(state, snapshot);
+        state.inventory = starterInventory;
+      } else {
+        migrateOwnedIntoInventory();
       }
     }
     ensurePackFields();
+    packInitialized = true;
+    syncCalendar(snapshot.calendar || legacyCalendar(snapshot.day, snapshot.shichen));
+    state.attrs = normalizeAttrs(snapshot.attrs, state.origin, state.originLabel);
+    state.lastSamsaraDay = milestone(snapshot.lastSamsaraDay);
+    state.samsaraPromptedDay = Math.max(milestone(snapshot.samsaraPromptedDay), state.lastSamsaraDay);
+    return publish();
   }
 
   function notify() {
@@ -314,15 +391,33 @@
     return state;
   }
 
-  function set(patch) {
-    if (!patch || typeof patch !== "object") return state;
-    Object.keys(patch).forEach(function (key) {
-      state[key] = patch[key];
-    });
-    hydrateAfterSet(patch);
+  function publish() {
     notify();
     emit("change", state);
     return state;
+  }
+
+  function set(patch) {
+    if (!patch || typeof patch !== "object") return state;
+    if (looksLikeFullState(patch)) return restore(patch);
+    var previous = state.calendar;
+    Object.assign(state, patch);
+    if (patch.calendar) {
+      syncCalendar(patch.calendar);
+    } else if (patch.day != null || patch.shichen != null) {
+      var legacy = legacyCalendar(patch.day == null ? state.day : patch.day,
+        patch.shichen == null ? state.shichen : patch.shichen);
+      if (patch.day == null && legacy.shichen < previous.shichen) {
+        advanceTime(12 - previous.shichen + legacy.shichen, "休整");
+        return state;
+      }
+      syncCalendar(legacy);
+    } else {
+      syncCalendar(previous);
+    }
+    state.attrs = normalizeAttrs(state.attrs, state.origin, state.originLabel);
+    ensurePackFields();
+    return publish();
   }
 
   function subscribe(fn) {
@@ -606,6 +701,85 @@
     return "chuanshuo_zaohua_bian";
   }
 
+  function resolveGear(entry) {
+    var api = itemsApi();
+    if (!entry) return null;
+    if (typeof entry === "object" && entry.stats) return entry;
+    return api ? api.getItem(typeof entry === "object" ? entry.id : entry) : null;
+  }
+
+  function getComputedStats(overrideEquipment, overrideTechniques) {
+    var base = normalizeAttrs(state.attrs, state.origin, state.originLabel);
+    var realm = {};
+    var gear = {};
+    var art = {};
+    var attrs = {};
+    var weapons = { weaponShort: null, weaponMid: null, weaponLong: null };
+    var equipment = Object.assign({}, state.equipment, overrideEquipment);
+    var techniques = Object.assign({}, state.equippedTechniques, overrideTechniques);
+    var level = Math.max(0, realmIndex(state.realm) - 1);
+    var countedGear = new Set();
+    var countedArt = new Set();
+    var manuals = itemsApi() ? itemsApi().listByCategory("manual") : [];
+
+    function addBonuses(target, bonuses) {
+      Object.keys(bonuses || {}).forEach(function (key) {
+        target[key] = (target[key] || 0) + (Number(bonuses[key]) || 0);
+      });
+    }
+
+    // Prefer the preview slot when an item is moved from an existing slot.
+    var slots = EQUIP_SLOTS.filter(function (slot) {
+      return overrideEquipment && Object.prototype.hasOwnProperty.call(overrideEquipment, slot);
+    });
+    slots.concat(EQUIP_SLOTS.filter(function (slot) { return slots.indexOf(slot) < 0; })).forEach(function (slot) {
+      var item = resolveGear(equipment[slot]);
+      var weaponSlot = Object.prototype.hasOwnProperty.call(weapons, slot);
+      if (!item || (weaponSlot ? !item.range : item.slot !== slot) || countedGear.has(item.id)) return;
+      countedGear.add(item.id);
+      addBonuses(gear, item.stats);
+      if (weaponSlot) weapons[slot] = item;
+    });
+
+    TECH_SLOTS.forEach(function (slot) {
+      var entry = techniques[slot];
+      var name = typeof entry === "object" && entry ? entry.name || entry.id : entry;
+      if (!name) return;
+      var manual = manuals.find(function (item) { return item.id === name || item.name === name; });
+      var key = manual ? manual.id : name;
+      if (countedArt.has(key)) return;
+      countedArt.add(key);
+      addBonuses(art, TECH_BONUSES[slot]);
+      addBonuses(art, manual ? manual.stats : entry.stats);
+    });
+
+    ATTR_META.forEach(function (meta) {
+      var key = meta.key;
+      realm[key] = level * (key === "gengu" || key === "zhenqi" ? 2 : 1);
+      gear[key] = gear[key] || 0;
+      art[key] = art[key] || 0;
+      attrs[key] = base[key] + realm[key] + gear[key] + art[key];
+    });
+    var result = {
+      attrs: attrs,
+      breakdown: { base: base, realm: realm, gear: gear, art: art },
+      maxHp: 30 + attrs.gengu * 5,
+      maxGuard: 30 + attrs.zhenqi * 5,
+      outerAtk: attrs.bili * 2,
+      innerAtk: attrs.zhenqi * 2 + Math.floor(attrs.wuxing / 2),
+      pierce: Math.floor(attrs.bili / 2),
+      dodge: Math.floor(attrs.shenfa / 2),
+      speed: 20 + attrs.shenfa * 2,
+      qiRate: Math.floor((attrs.zhenqi + attrs.wuxing) / 4),
+      resistSeal: attrs.dingli,
+      weapons: weapons
+    };
+    Object.keys(result).forEach(function (key) {
+      if (typeof result[key] === "number") result[key] += (gear[key] || 0) + (art[key] || 0);
+    });
+    return result;
+  }
+
   function findBreakthroughPill() {
     var api = itemsApi();
     var inv = Array.isArray(state.inventory) ? state.inventory : [];
@@ -633,11 +807,15 @@
     }
     var pillId = findBreakthroughPill();
     set({ merit: state.merit - cost.merit });
-    consumeShichen(cost.shichen);
     if (pillId) removeItem(pillId, 1);
     var battle = state.battle ? JSON.parse(JSON.stringify(state.battle)) : makeBattle(state.protagonistId, state.protagonistId);
     battle.realmKey = realmKeyFor(next);
-    set({ realm: next, battle: battle });
+    var attrs = normalizeAttrs(state.attrs, state.origin, state.originLabel);
+    ATTR_META.forEach(function (meta) {
+      attrs[meta.key] += meta.key === "gengu" || meta.key === "zhenqi" ? 2 : 1;
+    });
+    set({ realm: next, battle: battle, attrs: attrs });
+    var elapsed = advanceTime(cost.shichen, "breakthrough");
     emit("breakthrough", {
       from: current,
       to: next,
@@ -650,6 +828,7 @@
       from: current,
       to: next,
       pillId: pillId,
+      samsaraTrigger: elapsed.samsaraTrigger,
       message: "突破成功，踏入「" + next + "」"
     };
   }
@@ -661,9 +840,11 @@
 
   function init() {
     if (window.GameItems && window.GameItems.init) window.GameItems.init();
-    hydrateAfterSet(null);
     ensurePackFields();
-    if (!state.inventory.length || equipmentEmpty()) applyStarterKit(state.origin, state.weapon);
+    if (!packInitialized) {
+      if (!state.inventory.length || equipmentEmpty()) applyStarterKit(state.origin, state.weapon);
+      packInitialized = true;
+    }
   }
 
   function setActiveQuest(quest) {
@@ -684,11 +865,28 @@
   }
 
   function consumeShichen(n) {
-    n = n == null ? 1 : Number(n) || 0;
-    var next = Math.max(0, (Number(state.shichen) || 0) - n);
-    set({ shichen: next });
-    emit("shichen", next);
-    return next;
+    advanceTime(n == null ? 1 : n);
+    return state.shichen;
+  }
+
+  function advanceTime(shichenDelta, reason) {
+    var prev = calendarApi.normalize(state.calendar);
+    var next = calendarApi.advance(prev, shichenDelta);
+    var prevDay = calendarApi.dayNumber(prev);
+    var nextDay = calendarApi.dayNumber(next);
+    var crossed = Math.floor(nextDay / 15) * 15;
+    var samsaraTrigger = crossed > prevDay && crossed > milestone(state.samsaraPromptedDay) &&
+      crossed > milestone(state.lastSamsaraDay);
+    var patch = { calendar: next };
+    if (samsaraTrigger) {
+      patch.lastSamsaraDay = crossed;
+      patch.samsaraPromptedDay = crossed;
+    }
+    set(patch);
+    var result = { prev: prev, next: next, daysPassed: nextDay - prevDay, samsaraTrigger: samsaraTrigger };
+    emit("shichen", state.shichen);
+    emit("time", Object.assign({ reason: reason || "" }, result));
+    return result;
   }
 
   function resetBattle() {
@@ -708,6 +906,7 @@
   window.GameState = {
     get: get,
     set: set,
+    restore: restore,
     subscribe: subscribe,
     on: on,
     emit: emit,
@@ -719,6 +918,9 @@
     setActiveQuest: setActiveQuest,
     setPartySlot: setPartySlot,
     consumeShichen: consumeShichen,
+    advanceTime: advanceTime,
+    ATTR_META: ATTR_META,
+    getComputedStats: getComputedStats,
     resetBattle: resetBattle,
     init: init,
     addSilver: addSilver,
@@ -740,4 +942,5 @@
   };
 
   ensurePackFields();
+  state.attrs = normalizeAttrs(null);
 })();
