@@ -1222,9 +1222,10 @@ def main():
     # Final bespoke L2 building override pass
     for pid, im in interiors.items():
         for b in im.get("buildings", []):
-            bp = ROOT / "assets" / "v6_bespoke" / "sprites" / f"bespoke_l2_{b['id']}.png"
+            bp_scoped = ROOT / "assets" / "v6_bespoke" / "sprites" / f"bespoke_l2_{pid}_{b['id']}.png"
+            bp = bp_scoped if bp_scoped.exists() else (ROOT / "assets" / "v6_bespoke" / "sprites" / f"bespoke_l2_{b['id']}.png")
             if bp.exists():
-                b["sprite"] = f"../assets/v6_bespoke/sprites/bespoke_l2_{b['id']}.png"
+                b["sprite"] = f"../assets/v6_bespoke/sprites/{bp.name}"
 
     props = build_v5_plane_props()
     sw_props = build_sw_props(regions)
