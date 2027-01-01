@@ -180,6 +180,47 @@ function normalizeV3Containers(state) {
     const rawCommCount = Number(state.taiko.commissionCount);
     state.taiko.commissionCount = Number.isFinite(rawCommCount) && rawCommCount >= 0 ? Math.floor(rawCommCount) : 0;
   }
+  if (!isRecord(state.timeline)) {
+    const cal = isRecord(state.calendar) ? state.calendar : null;
+    const yr = cal && Number.isFinite(Number(cal.year)) ? Math.max(1, Math.floor(Number(cal.year))) : 1;
+    const mo = cal && Number.isFinite(Number(cal.month)) ? Math.max(1, Math.min(12, Math.floor(Number(cal.month)))) : 1;
+    const dy = cal && Number.isFinite(Number(cal.day)) ? Math.max(1, Math.min(30, Math.floor(Number(cal.day)))) : 1;
+    const curDay = (yr - 1) * 360 + (mo - 1) * 30 + dy;
+    const stg = Number.isFinite(Number(state.storyStage)) ? Math.max(0, Math.floor(Number(state.storyStage))) : 0;
+    const inferredChapter = stg <= 1 ? 0 : Math.min(7, stg - 1);
+    const prepByChapter = [90, 90, 100, 105, 120, 120, 120, 90];
+    const prepDays = prepByChapter[inferredChapter] || 90;
+    state.timeline = {
+      chapterIndex: inferredChapter,
+      chapterStartDay: curDay,
+      deadlineDay: curDay + prepDays,
+      nextNormalEventDay: curDay + 30,
+      deathEventsDone: {},
+      deathWarningsShown: {},
+      chapterResults: {},
+      skippedTotalDays: 0,
+      activeDeathMission: null,
+      lastCheckedDay: curDay
+    };
+  } else {
+    const tl = state.timeline;
+    const ci = Number(tl.chapterIndex);
+    tl.chapterIndex = Number.isFinite(ci) && ci >= 0 ? Math.min(7, Math.floor(ci)) : 0;
+    const cs = Number(tl.chapterStartDay);
+    tl.chapterStartDay = Number.isFinite(cs) && cs >= 1 ? Math.floor(cs) : 1;
+    const dl = Number(tl.deadlineDay);
+    tl.deadlineDay = Number.isFinite(dl) && dl >= tl.chapterStartDay ? Math.floor(dl) : tl.chapterStartDay + 90;
+    const nn = Number(tl.nextNormalEventDay);
+    tl.nextNormalEventDay = Number.isFinite(nn) && nn >= 1 ? Math.floor(nn) : tl.chapterStartDay + 30;
+    if (!isRecord(tl.deathEventsDone)) tl.deathEventsDone = {};
+    if (!isRecord(tl.deathWarningsShown)) tl.deathWarningsShown = {};
+    if (!isRecord(tl.chapterResults)) tl.chapterResults = {};
+    const sk = Number(tl.skippedTotalDays);
+    tl.skippedTotalDays = Number.isFinite(sk) && sk >= 0 ? Math.floor(sk) : 0;
+    if (tl.activeDeathMission !== null && !isRecord(tl.activeDeathMission)) tl.activeDeathMission = null;
+    const lc = Number(tl.lastCheckedDay);
+    tl.lastCheckedDay = Number.isFinite(lc) && lc >= 1 ? Math.floor(lc) : tl.chapterStartDay;
+  }
   return state;
 }
 

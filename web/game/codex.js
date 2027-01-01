@@ -1389,6 +1389,11 @@
     });
     wrap.append(bar);
 
+    if ((questFilter === "long_term" || questFilter === "all") && window.GameTimeline && window.GameTimeline.renderLongTermCard) {
+      const tlCard = window.GameTimeline.renderLongTermCard(s);
+      if (tlCard) wrap.append(tlCard);
+    }
+
     const visible = all.filter(q => questFilter === "all" || q.category === questFilter);
     const activeAndOpen = visible.filter(q => q.status !== "completed");
     const completed = visible.filter(q => q.status === "completed");

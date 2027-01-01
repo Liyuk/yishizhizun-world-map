@@ -8,7 +8,7 @@ import { createSignalBus } from "./signal_bus.js";
 
 /**
  * Standard lifecycle hooks supported by the engine plugin host.
- * @typedef {"onTick" | "onDayPass" | "onTravel" | "onEnterPoi" | "onBattleStart" | "onBattleEnd" | "onQuestEvent"} StandardHookName
+ * @typedef {"onTick" | "onDayPass" | "onTravel" | "onEnterPoi" | "onBattleStart" | "onBattleEnd" | "onQuestEvent" | "onTimeSkip"} StandardHookName
  */
 
 /** @type {readonly StandardHookName[]} */
@@ -20,6 +20,7 @@ export const STANDARD_HOOKS = Object.freeze([
   "onBattleStart",
   "onBattleEnd",
   "onQuestEvent",
+  "onTimeSkip",
 ]);
 
 /**
