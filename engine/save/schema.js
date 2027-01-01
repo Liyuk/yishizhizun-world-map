@@ -150,6 +150,36 @@ function normalizeV3Containers(state) {
   if (!isRecord(state.npcRoam)) {
     state.npcRoam = {};
   }
+  if (!isRecord(state.sect)) {
+    state.sect = {
+      id: typeof state.sectId === "string" ? state.sectId : null,
+      rank: Number.isFinite(Number(state.sectRank)) ? Math.max(0, Math.floor(Number(state.sectRank))) : 0,
+      contrib: Number.isFinite(Number(state.sectContrib)) ? Math.max(0, Math.floor(Number(state.sectContrib))) : 0,
+    };
+  }
+  if (!isRecord(state.professions)) {
+    state.professions = {};
+  }
+  if (!isRecord(state.commissions)) {
+    state.commissions = { active: [], completed: {}, count: 0 };
+  } else {
+    if (!Array.isArray(state.commissions.active)) state.commissions.active = [];
+    if (!isRecord(state.commissions.completed)) state.commissions.completed = {};
+    const rawCount = Number(state.commissions.count);
+    state.commissions.count = Number.isFinite(rawCount) && rawCount >= 0 ? Math.floor(rawCount) : 0;
+  }
+  if (!isRecord(state.curios)) {
+    state.curios = {};
+  }
+  if (isRecord(state.taiko)) {
+    if (!isRecord(state.taiko.professions)) state.taiko.professions = {};
+    if (!isRecord(state.taiko.betrayedSects)) state.taiko.betrayedSects = {};
+    if (!Array.isArray(state.taiko.activeCommissions)) state.taiko.activeCommissions = [];
+    if (!isRecord(state.taiko.completedCommissions)) state.taiko.completedCommissions = {};
+    if (!isRecord(state.taiko.curios)) state.taiko.curios = {};
+    const rawCommCount = Number(state.taiko.commissionCount);
+    state.taiko.commissionCount = Number.isFinite(rawCommCount) && rawCommCount >= 0 ? Math.floor(rawCommCount) : 0;
+  }
   return state;
 }
 

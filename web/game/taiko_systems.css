@@ -1,0 +1,348 @@
+/* Taiko Trio Systems (T-32 Identity/Professions, T-31 Town Commissions, T-33 Curios)
+ * Matte "青烟墨玉" aesthetic — zero native selects/checkboxes, zero neon, zero emoji.
+ */
+
+.taiko-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: var(--text, #e8e0cf);
+}
+
+.taiko-section {
+  background: rgba(20, 25, 27, 0.86);
+  border: 1px solid rgba(212, 175, 103, 0.24);
+  border-radius: 6px;
+  padding: 14px 16px;
+}
+
+.taiko-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(212, 175, 103, 0.16);
+}
+
+.taiko-section-head h4 {
+  margin: 0;
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  color: var(--gold, #d4af67);
+}
+
+.taiko-sub {
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--muted, #9ca8a4);
+}
+
+.taiko-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.taiko-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  font-size: 11px;
+  border-radius: 3px;
+  border: 1px solid rgba(212, 175, 103, 0.32);
+  background: rgba(34, 42, 45, 0.85);
+  color: #e6dcc6;
+  letter-spacing: 0.04em;
+}
+
+.taiko-pill.is-gold {
+  border-color: rgba(212, 175, 103, 0.62);
+  background: rgba(212, 175, 103, 0.14);
+  color: #e9c983;
+}
+
+.taiko-pill.is-jade {
+  border-color: rgba(111, 168, 155, 0.55);
+  background: rgba(111, 168, 155, 0.14);
+  color: #9ad1c4;
+}
+
+.taiko-pill.is-crimson {
+  border-color: rgba(176, 68, 56, 0.62);
+  background: rgba(156, 50, 40, 0.18);
+  color: #e69d94;
+}
+
+.taiko-pill.is-muted {
+  border-color: rgba(156, 168, 164, 0.25);
+  background: rgba(28, 35, 38, 0.72);
+  color: #9ca8a4;
+}
+
+.taiko-hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.taiko-hero-main {
+  flex: 1 1 300px;
+}
+
+.taiko-hero-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 16px;
+  font-weight: 600;
+  color: #f0e6d2;
+}
+
+.taiko-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.taiko-confirm-bar {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px solid rgba(176, 68, 56, 0.55);
+  background: rgba(88, 28, 22, 0.26);
+  border-radius: 5px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  color: #ecc6c0;
+}
+
+.taiko-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+}
+
+.taiko-grid.is-prof {
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+.taiko-card {
+  background: rgba(26, 33, 36, 0.88);
+  border: 1px solid rgba(212, 175, 103, 0.2);
+  border-radius: 5px;
+  padding: 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.taiko-card.is-current {
+  border-color: rgba(212, 175, 103, 0.65);
+  background: rgba(34, 42, 42, 0.94);
+}
+
+.taiko-card.is-locked {
+  opacity: 0.72;
+  border-color: rgba(156, 168, 164, 0.18);
+}
+
+.taiko-card.is-warning {
+  border-color: rgba(176, 68, 56, 0.5);
+}
+
+.taiko-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.taiko-card-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #efe5d1;
+}
+
+.taiko-card-desc {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #b7c0bc;
+}
+
+.taiko-bar-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.taiko-bar-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #9ca8a4;
+}
+
+.taiko-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(12, 16, 18, 0.85);
+  border: 1px solid rgba(212, 175, 103, 0.22);
+  overflow: hidden;
+}
+
+.taiko-bar > i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #7e9c8c, #d4af67);
+}
+
+.taiko-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 6px;
+  border-top: 1px solid rgba(212, 175, 103, 0.12);
+}
+
+.taiko-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.taiko-btn {
+  appearance: none;
+  border: 1px solid rgba(212, 175, 103, 0.42);
+  background: rgba(34, 42, 44, 0.92);
+  color: #efe5d1;
+  padding: 5px 11px;
+  font-size: 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.taiko-btn:hover:not(:disabled) {
+  background: rgba(48, 59, 61, 0.98);
+  border-color: rgba(212, 175, 103, 0.78);
+}
+
+.taiko-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.taiko-btn.is-primary {
+  border-color: rgba(212, 175, 103, 0.75);
+  background: rgba(112, 88, 42, 0.42);
+  color: #f6e7c1;
+}
+
+.taiko-btn.is-danger {
+  border-color: rgba(176, 68, 56, 0.65);
+  background: rgba(118, 36, 28, 0.36);
+  color: #f2c3bc;
+}
+
+.taiko-btn.is-jade {
+  border-color: rgba(111, 168, 155, 0.65);
+  background: rgba(45, 86, 78, 0.38);
+  color: #c5ebe2;
+}
+
+.taiko-board-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.taiko-comm-row {
+  background: rgba(22, 28, 30, 0.92);
+  border: 1px solid rgba(212, 175, 103, 0.24);
+  border-radius: 5px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.taiko-comm-row.is-active {
+  border-color: rgba(111, 168, 155, 0.58);
+}
+
+.taiko-comm-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.taiko-comm-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 11px;
+  color: #a6b2ae;
+}
+
+.taiko-milestone-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.taiko-milestone {
+  padding: 8px 10px;
+  border-radius: 4px;
+  border: 1px solid rgba(156, 168, 164, 0.22);
+  background: rgba(18, 23, 25, 0.8);
+  font-size: 11px;
+}
+
+.taiko-milestone.is-reached {
+  border-color: rgba(212, 175, 103, 0.65);
+  background: rgba(112, 88, 42, 0.2);
+}
+
+.taiko-milestone strong {
+  display: block;
+  font-size: 12px;
+  color: #efe5d1;
+  margin-bottom: 2px;
+}
+
+.taiko-provenance {
+  font-size: 11px;
+  color: #8f9e99;
+  font-style: italic;
+}
+
+.taiko-empty {
+  padding: 16px;
+  text-align: center;
+  font-size: 12px;
+  color: #9ca8a4;
+  border: 1px dashed rgba(212, 175, 103, 0.22);
+  border-radius: 5px;
+}

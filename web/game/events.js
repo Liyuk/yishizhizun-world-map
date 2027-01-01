@@ -425,7 +425,7 @@
   Object.entries(roadChoices).forEach(([kind, choices]) => {
     const duration = kind === "cave" ? 2 : 1;
     engine.register({
-      id: "road:" + kind, trigger: "road", choices,
+      id: "road:" + kind, trigger: "road", choices: (ctx) => choices.concat(window.GameTaiko && window.GameTaiko.getRoadChoicesFor ? window.GameTaiko.getRoadChoicesFor(kind, ctx) : []), 
       effects: kind === "peace" ? [say(({ encounter }) => encounter.body)] :
         [{ type: "advanceShichen", value: duration, reason: "encounter" }],
       dialog: kind === "peace" ? null : ({ encounter }) => ({

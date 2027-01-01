@@ -950,6 +950,13 @@
       }
       const loot = grantVictoryLoot();
       const quest = state().get().activeQuest;
+      if (missionContext && missionContext.type === "taiko_commission_hunt" && window.GameTaiko?.onHuntBattleVictory) {
+        window.GameTaiko.onHuntBattleVictory(missionContext);
+      }
+      if (missionContext && missionContext.type === "taiko_sect_pursuit" && window.GameTaiko?.onPursuitBattleVictory) {
+        window.GameTaiko.onPursuitBattleVictory(missionContext);
+      }
+      if (window.GameTaiko?.tryGrantCombatCurio) window.GameTaiko.tryGrantCombatCurio(missionContext);
       if (missionContext && missionContext.type === "small_world_boss" && window.GameMissions?.completeSmallWorld) {
         window.GameMissions.completeSmallWorld(missionContext.missionId, loot);
         return;

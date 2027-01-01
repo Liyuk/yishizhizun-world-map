@@ -1,0 +1,305 @@
+{
+  "version": 1,
+  "refreshDays": 3,
+  "maxActive": 3,
+  "boardSizeMin": 3,
+  "boardSizeMax": 5,
+  "actions": [
+    "deliver",
+    "procure",
+    "hunt",
+    "mediate"
+  ],
+  "note": "「职业模板 + 门派模板 + 城镇通用模板」并列池 × 当地据点/特产/NPC/路网，所有自动生成委托均标 isOriginal: true。",
+  "pools": {
+    "profession": [
+      {
+        "id": "prof_escort_deliver",
+        "pool": "profession",
+        "professionId": "escort",
+        "action": "deliver",
+        "titleTpl": "加急走镖：护送秘匣赴{targetPoi}",
+        "descTpl": "当地镖局有一只封蜡秘匣须速送至{targetPoi}交予接应人，沿途或有宵小觊觎。",
+        "baseSilver": 55,
+        "baseMerit": 18,
+        "profXp": 42,
+        "sectContrib": 0,
+        "tier": 2,
+        "isOriginal": true
+      },
+      {
+        "id": "prof_merchant_procure",
+        "pool": "profession",
+        "professionId": "merchant",
+        "action": "procure",
+        "titleTpl": "商行急购：筹办{qty}份「{itemName}」",
+        "descTpl": "{originPoi}南北商行缺货急用，请设法筹齐 {qty} 份「{itemName}」交差，按市价之上结清货款与辛苦费。",
+        "baseSilver": 68,
+        "baseMerit": 15,
+        "profXp": 45,
+        "sectContrib": 0,
+        "tier": 2,
+        "isOriginal": true
+      },
+      {
+        "id": "prof_constable_hunt",
+        "pool": "profession",
+        "professionId": "constable",
+        "action": "hunt",
+        "titleTpl": "六扇门海捕：缉拿{foeName}",
+        "descTpl": "衙门悬红通缉悍匪「{foeName}」，据报近日出没于{targetPoi}外围，请前往将其擒拿归案。",
+        "baseSilver": 72,
+        "baseMerit": 32,
+        "profXp": 48,
+        "sectContrib": 10,
+        "tier": 2,
+        "isOriginal": true
+      },
+      {
+        "id": "prof_merchant_mediate",
+        "pool": "profession",
+        "professionId": "merchant",
+        "action": "mediate",
+        "titleTpl": "商行调解：{originPoi}货栈契约纠纷",
+        "descTpl": "两家商号因盐茶成色与牙行抽成争执不下，行会请你出面公断。",
+        "baseSilver": 52,
+        "baseMerit": 16,
+        "profXp": 40,
+        "sectContrib": 0,
+        "tier": 1,
+        "isOriginal": true,
+        "choices": [
+          {
+            "label": "细核账簿按行规折中分摊",
+            "check": {
+              "profession": "merchant",
+              "minRank": 1
+            },
+            "fallbackAttr": "wuxing",
+            "attrMin": 12,
+            "successText": "你一眼点破账册虚报之处，两家掌柜心服口服，各让三成签字画押。",
+            "failText": "账目繁杂一时难断，勉强劝散双方，只得一半酬劳。",
+            "bonusSilver": 20,
+            "bonusXp": 15
+          },
+          {
+            "label": "请官府牙纪见证重订契约",
+            "check": {
+              "profession": "constable",
+              "minRank": 1
+            },
+            "fallbackAttr": "dingli",
+            "attrMin": 12,
+            "successText": "借官府公信压阵，双方不敢造次，纠纷立解。",
+            "failText": "牙纪推诿拖延，耗去半日方才了结。",
+            "bonusSilver": 12,
+            "bonusXp": 10
+          },
+          {
+            "label": "各打五十大板劝和了事",
+            "alwaysSuccess": true,
+            "successText": "双方虽仍有微词，但看在江湖颜面上暂且罢休。",
+            "bonusSilver": 0,
+            "bonusXp": 0
+          }
+        ]
+      }
+    ],
+    "sect": [
+      {
+        "id": "sect_deliver_letter",
+        "pool": "sect",
+        "professionId": "escort",
+        "action": "deliver",
+        "titleTpl": "宗门密函：呈递长老手书至{targetPoi}",
+        "descTpl": "门中执事托你将一封火漆密函送往{targetPoi}暗桩，切忌落入外人手中。",
+        "baseSilver": 40,
+        "baseMerit": 24,
+        "profXp": 30,
+        "sectContrib": 35,
+        "tier": 2,
+        "isOriginal": true
+      },
+      {
+        "id": "sect_hunt_foe",
+        "pool": "sect",
+        "professionId": "constable",
+        "action": "hunt",
+        "titleTpl": "门派清剿：驱逐{targetPoi}滋事恶徒{foeName}",
+        "descTpl": "有不知天高地厚的散修恶徒「{foeName}」在{targetPoi}一带败坏声名，门中命你前去料理。",
+        "baseSilver": 58,
+        "baseMerit": 34,
+        "profXp": 36,
+        "sectContrib": 45,
+        "tier": 3,
+        "isOriginal": true
+      },
+      {
+        "id": "sect_mediate_elder",
+        "pool": "sect",
+        "professionId": "constable",
+        "action": "mediate",
+        "titleTpl": "堂口禀报：核查{originPoi}弟子风评",
+        "descTpl": "长老听闻近来{originPoi}周边有冒名弟子招摇撞骗，命你查明虚实并禀报处置方案。",
+        "baseSilver": 36,
+        "baseMerit": 26,
+        "profXp": 28,
+        "sectContrib": 40,
+        "tier": 2,
+        "isOriginal": true,
+        "choices": [
+          {
+            "label": "暗访市井搜齐实证后严办",
+            "check": {
+              "profession": "constable",
+              "minRank": 1
+            },
+            "fallbackAttr": "wuxing",
+            "attrMin": 13,
+            "successText": "你顺藤摸瓜查明真相，将假冒之徒连根拔起，长老大加赞赏。",
+            "failText": "线索断于酒肆，仅驱散了几名地痞交差。",
+            "bonusSilver": 15,
+            "bonusXp": 15
+          },
+          {
+            "label": "晓以大义令其退赃悔过",
+            "alwaysSuccess": true,
+            "successText": "对方畏惧宗门威名，连夜退还银两远遁他乡。",
+            "bonusSilver": 5,
+            "bonusXp": 8
+          }
+        ]
+      }
+    ],
+    "town": [
+      {
+        "id": "town_deliver_parcel",
+        "pool": "town",
+        "professionId": "escort",
+        "action": "deliver",
+        "titleTpl": "脚夫急件：捎带家书药包赴{targetPoi}",
+        "descTpl": "{originPoi}客栈掌柜受托将一份家书与草药包裹送往{targetPoi}，顺路即可交差。",
+        "baseSilver": 38,
+        "baseMerit": 12,
+        "profXp": 26,
+        "sectContrib": 0,
+        "tier": 1,
+        "isOriginal": true
+      },
+      {
+        "id": "town_procure_supply",
+        "pool": "town",
+        "professionId": "merchant",
+        "action": "procure",
+        "titleTpl": "城坊采买：收购{qty}份「{itemName}」",
+        "descTpl": "{originPoi}市集坊主急需 {qty} 份「{itemName}」以备节庆与行脚补给。",
+        "baseSilver": 48,
+        "baseMerit": 14,
+        "profXp": 28,
+        "sectContrib": 0,
+        "tier": 1,
+        "isOriginal": true
+      },
+      {
+        "id": "town_hunt_bandit",
+        "pool": "town",
+        "professionId": "constable",
+        "action": "hunt",
+        "titleTpl": "乡里除害：清剿{targetPoi}外围{foeName}",
+        "descTpl": "近日「{foeName}」在{targetPoi}近郊拦路勒索行旅，城坊集资悬赏请侠士出手教训。",
+        "baseSilver": 56,
+        "baseMerit": 24,
+        "profXp": 34,
+        "sectContrib": 0,
+        "tier": 2,
+        "isOriginal": true
+      },
+      {
+        "id": "town_mediate_case",
+        "pool": "town",
+        "professionId": "constable",
+        "action": "mediate",
+        "titleTpl": "市井断案：{originPoi}客栈失窃风波",
+        "descTpl": "客栈住客失落一囊盘缠，众说纷纭，掌柜请你帮忙查清真相免生事端。",
+        "baseSilver": 42,
+        "baseMerit": 18,
+        "profXp": 30,
+        "sectContrib": 0,
+        "tier": 1,
+        "isOriginal": true,
+        "choices": [
+          {
+            "label": "勘察门窗脚印锁定真贼",
+            "check": {
+              "profession": "constable",
+              "minRank": 1
+            },
+            "fallbackAttr": "shenfa",
+            "attrMin": 12,
+            "successText": "你从后窗泥印识破内鬼，当场追回原银，满堂喝彩。",
+            "failText": "线索已被杂役扫净，只能劝双方各退一步。",
+            "bonusSilver": 18,
+            "bonusXp": 14
+          },
+          {
+            "label": "借走镖经验盘查可疑脚夫",
+            "check": {
+              "profession": "escort",
+              "minRank": 1
+            },
+            "fallbackAttr": "bili",
+            "attrMin": 12,
+            "successText": "你一眼识出混入脚夫中的惯偷，吓得对方乖乖交出银袋。",
+            "failText": "盘问无果，所幸贼人畏惧风声将银袋悄悄丢回院中。",
+            "bonusSilver": 14,
+            "bonusXp": 12
+          },
+          {
+            "label": "劝掌柜略作赔补息事宁人",
+            "alwaysSuccess": true,
+            "successText": "虽未捉到窃贼，但客栈风波总算平息。",
+            "bonusSilver": 0,
+            "bonusXp": 5
+          }
+        ]
+      }
+    ]
+  },
+  "foeNames": [
+    "黑风寨悍匪",
+    "赤眉江洋盗",
+    "独眼铁刀客",
+    "血手采花贼",
+    "流窜马贼头目",
+    "青面鬼影贼",
+    "假冒名门恶徒",
+    "断魂坡劫镖贼"
+  ],
+  "fallbackProcureItems": [
+    {
+      "id": "food:军中干粮",
+      "name": "军中干粮",
+      "qty": 2
+    },
+    {
+      "id": "medicine:普通疗伤丹药",
+      "name": "普通疗伤丹药",
+      "qty": 2
+    },
+    {
+      "id": "trade_shaolin_tea",
+      "name": "莲台禅茶",
+      "qty": 2
+    },
+    {
+      "id": "trade_luoyang_porcelain",
+      "name": "洛水青瓷",
+      "qty": 2
+    },
+    {
+      "id": "trade_shendu_brocade",
+      "name": "神都云锦",
+      "qty": 1
+    }
+  ]
+}
