@@ -133,7 +133,7 @@
         ${action("inventory", "命格行囊", "codex", "hud-seal")}
         ${action("techniques", "功法突破", "breakthrough", "hud-seal")}
         ${action("hub", "六道光柱", "samsara", "hud-seal is-crimson")}
-        ${action("location", "当前据点", "map", "hud-seal")}
+        ${action("location", window.GameMap?.hasInteriorServices?.() ? "据点服务" : "当前据点", "map", "hud-seal")}
       </nav>
     `;
     if (bar.renderedHud === html) return;
@@ -488,6 +488,7 @@
   window.GameHUD = {
     init,
     render,
+    renderTopbar,
     togglePartyDrawer,
     openEventModal,
     closeEventModal,

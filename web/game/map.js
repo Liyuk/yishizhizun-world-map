@@ -537,14 +537,27 @@
       <button type="button" class="btn-ink" data-act="exit-l2">真实界</button>
       <span>/</span>
       <span>${esc((im && im.title) || (poi && poi.name) || "城池内图")}</span>
-      ${window.GameServices.getServicesForPoi(poi).length ?
-        `<button type="button" class="btn-gold" data-act="poi-services">据点服务</button>` : ""}
     `;
   }
 
+  let breadcrumbMode = null;
   function renderChrome() {
     renderDrawer();
     renderBreadcrumb();
+    syncLocationHud();
+  }
+
+  function interiorServicesPoi() {
+    if (viewMode !== "L2") return null;
+    const id = selectedPoiId || state().currentPoiId;
+    return id && id === state().currentPoiId && window.GameServices.getServicesForPoi(poiById(id)).length ? id : null;
+  }
+
+  function syncLocationHud() {
+    const current = viewMode + ":" + (interiorServicesPoi() || "");
+    if (breadcrumbMode === current) return;
+    breadcrumbMode = current;
+    if (window.GameHUD && window.GameHUD.renderTopbar) window.GameHUD.renderTopbar();
   }
 
   function selectPoi(poiId, open) {
@@ -688,6 +701,8 @@
   function openCurrent() {
     const { scene, currentPoiId } = state();
     if (scene === "battle" || !currentPoiId) return;
+    const servicePoi = interiorServicesPoi();
+    if (servicePoi && window.GameServices.openPoiServices(servicePoi)) return;
     if (interiorOf(currentPoiId) && viewMode !== "L2") {
       window.GameAudio.play("scroll");
       enterL2(currentPoiId);
@@ -761,6 +776,7 @@
     onEnter,
     flyToPoi,
     openCurrent,
+    hasInteriorServices: () => Boolean(interiorServicesPoi()),
     trackQuest,
     enterL2,
     exitL2,

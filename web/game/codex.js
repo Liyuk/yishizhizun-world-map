@@ -340,14 +340,20 @@
       thumb.alt = "";
       thumb.loading = "lazy";
       const label = node(canEquip(item) ? "button" : "span", "shop-item-name item-preview");
-      label.append(thumb, item.name);
-      appendOriginal(label, item);
+      const meta = node("span", "bag-item-meta");
+      const title = node("span", "bag-item-title", item.name);
+      title.title = item.name;
+      const tags = node("span", "bag-item-tags");
+      appendOriginal(tags, item);
+      tags.append(node("span", "seal-tag gold", "×" + row.qty));
+      meta.append(title, tags);
+      label.append(thumb, meta);
       if (canEquip(item)) {
         label.type = "button";
         label.dataset.selectItem = row.id;
         label.title = "选择此物试装";
       }
-      head.append(label, node("span", "seal-tag gold", "×" + row.qty));
+      head.append(label);
       card.append(head, node("div", "shop-item-desc", item.desc || item.tier || ""));
       const actions = node("div", "bag-actions");
       if (canEquip(item)) {
@@ -367,6 +373,12 @@
         q.type = "button";
         q.dataset.quickItem = row.id;
         actions.append(q);
+      }
+      if (item.category === "manual") {
+        const go = node("button", "btn-ink bag-manual-go", "去功法装配");
+        go.type = "button";
+        go.dataset.manualGo = "1";
+        actions.append(go);
       }
       const drop = node("button", "btn-ink", "丢弃");
       drop.type = "button";
@@ -774,6 +786,21 @@
     const s = window.GameState.get();
     if (btn.dataset.tab) {
       tab = btn.dataset.tab;
+      content.scrollTop = 0;
+      return true;
+    }
+    if (btn.dataset.manualGo) {
+      tab = "techniques";
+      content.scrollTop = 0;
+      return true;
+    }
+    if (btn.dataset.arsenal) {
+      arsenalFilter = btn.dataset.arsenal;
+      content.scrollTop = 0;
+      return true;
+    }
+    if (btn.hasAttribute("data-arsenal-owned")) {
+      arsenalOwnedOnly = !arsenalOwnedOnly;
       content.scrollTop = 0;
       return true;
     }

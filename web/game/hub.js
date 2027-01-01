@@ -192,10 +192,65 @@
         </section>
         <section class="hub-center">
           <div class="wheel-stage">
-            <div class="wheel-halo"></div>
-            <div aria-hidden="true" style="position:absolute;left:50%;bottom:-8px;width:18px;height:78px;transform:translateX(-50%);border-radius:10px;background:linear-gradient(180deg,#f2d590,#b83a2d 55%,#3a2014);box-shadow:0 0 28px rgba(242,213,144,.55),0 0 48px rgba(184,58,45,.35);opacity:.9"></div>
-            ${window.GameIcons.logo("hub-crest")}
-            <div class="wheel-core"><strong>六道</strong><span>轮回圣所</span></div>
+<svg class="hub-crest samsara-wheel" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="六道轮回：天、人、修罗、畜生、饿鬼、地狱">
+<title>六道轮回：天、人、修罗、畜生、饿鬼、地狱</title>
+<circle cx="200" cy="200" r="158" fill="#121918" stroke="#7f806d" stroke-width=".8"/>
+<g class="samsara-realm" data-realm="天">
+ <g transform="rotate(0 200 200)">
+ <path d="M170.00,148.04 C150.00,113.40 130.67,74.93 126.29,61.38 C130.84,37.07 163.75,13.49 200.00,2.00 C236.25,13.49 269.16,37.07 273.71,61.38 C269.33,74.93 250.00,113.40 230.00,148.04 A60 60 0 0 0 170.00,148.04 Z" fill="#202b28" stroke="#c5b793" stroke-width="1.3" stroke-linejoin="round"/>
+ <path d="M172.26,134.64 C157.29,104.08 146.47,73.89 143.43,60.00 C151.47,41.25 175.37,24.72 200.00,16.00 C224.63,24.72 248.53,41.25 256.57,60.00 C253.53,73.89 242.71,104.08 227.74,134.64" fill="none" stroke="#728778" stroke-width=".85"/>
+ <path d="M200 104 L197 98 L200 92 L203 98 Z" fill="none" stroke="#a99d7e" stroke-width="1"/>
+ </g>
+ <text x="200.00" y="76.00" text-anchor="middle" dominant-baseline="central" fill="#f2ede2">天</text>
+</g>
+<g class="samsara-realm" data-realm="人">
+ <g transform="rotate(60 200 200)">
+ <path d="M170.00,148.04 C150.00,113.40 130.67,74.93 126.29,61.38 C130.84,37.07 163.75,13.49 200.00,2.00 C236.25,13.49 269.16,37.07 273.71,61.38 C269.33,74.93 250.00,113.40 230.00,148.04 A60 60 0 0 0 170.00,148.04 Z" fill="#17211f" stroke="#c5b793" stroke-width="1.3" stroke-linejoin="round"/>
+ <path d="M172.26,134.64 C157.29,104.08 146.47,73.89 143.43,60.00 C151.47,41.25 175.37,24.72 200.00,16.00 C224.63,24.72 248.53,41.25 256.57,60.00 C253.53,73.89 242.71,104.08 227.74,134.64" fill="none" stroke="#728778" stroke-width=".85"/>
+ <path d="M200 104 L197 98 L200 92 L203 98 Z" fill="none" stroke="#a99d7e" stroke-width="1"/>
+ </g>
+ <text x="307.39" y="138.00" text-anchor="middle" dominant-baseline="central" fill="#f2ede2">人</text>
+</g>
+<g class="samsara-realm" data-realm="修罗">
+ <g transform="rotate(120 200 200)">
+ <path d="M170.00,148.04 C150.00,113.40 130.67,74.93 126.29,61.38 C130.84,37.07 163.75,13.49 200.00,2.00 C236.25,13.49 269.16,37.07 273.71,61.38 C269.33,74.93 250.00,113.40 230.00,148.04 A60 60 0 0 0 170.00,148.04 Z" fill="#202b28" stroke="#c5b793" stroke-width="1.3" stroke-linejoin="round"/>
+ <path d="M172.26,134.64 C157.29,104.08 146.47,73.89 143.43,60.00 C151.47,41.25 175.37,24.72 200.00,16.00 C224.63,24.72 248.53,41.25 256.57,60.00 C253.53,73.89 242.71,104.08 227.74,134.64" fill="none" stroke="#728778" stroke-width=".85"/>
+ <path d="M200 104 L197 98 L200 92 L203 98 Z" fill="none" stroke="#a99d7e" stroke-width="1"/>
+ </g>
+ <text x="307.39" y="262.00" text-anchor="middle" dominant-baseline="central" fill="#f2ede2">修罗</text>
+</g>
+<g class="samsara-realm" data-realm="畜生">
+ <g transform="rotate(180 200 200)">
+ <path d="M170.00,148.04 C150.00,113.40 130.67,74.93 126.29,61.38 C130.84,37.07 163.75,13.49 200.00,2.00 C236.25,13.49 269.16,37.07 273.71,61.38 C269.33,74.93 250.00,113.40 230.00,148.04 A60 60 0 0 0 170.00,148.04 Z" fill="#17211f" stroke="#c5b793" stroke-width="1.3" stroke-linejoin="round"/>
+ <path d="M172.26,134.64 C157.29,104.08 146.47,73.89 143.43,60.00 C151.47,41.25 175.37,24.72 200.00,16.00 C224.63,24.72 248.53,41.25 256.57,60.00 C253.53,73.89 242.71,104.08 227.74,134.64" fill="none" stroke="#728778" stroke-width=".85"/>
+ <path d="M200 104 L197 98 L200 92 L203 98 Z" fill="none" stroke="#a99d7e" stroke-width="1"/>
+ </g>
+ <text x="200.00" y="324.00" text-anchor="middle" dominant-baseline="central" fill="#f2ede2">畜生</text>
+</g>
+<g class="samsara-realm" data-realm="饿鬼">
+ <g transform="rotate(240 200 200)">
+ <path d="M170.00,148.04 C150.00,113.40 130.67,74.93 126.29,61.38 C130.84,37.07 163.75,13.49 200.00,2.00 C236.25,13.49 269.16,37.07 273.71,61.38 C269.33,74.93 250.00,113.40 230.00,148.04 A60 60 0 0 0 170.00,148.04 Z" fill="#202b28" stroke="#c5b793" stroke-width="1.3" stroke-linejoin="round"/>
+ <path d="M172.26,134.64 C157.29,104.08 146.47,73.89 143.43,60.00 C151.47,41.25 175.37,24.72 200.00,16.00 C224.63,24.72 248.53,41.25 256.57,60.00 C253.53,73.89 242.71,104.08 227.74,134.64" fill="none" stroke="#728778" stroke-width=".85"/>
+ <path d="M200 104 L197 98 L200 92 L203 98 Z" fill="none" stroke="#a99d7e" stroke-width="1"/>
+ </g>
+ <text x="92.61" y="262.00" text-anchor="middle" dominant-baseline="central" fill="#f2ede2">饿鬼</text>
+</g>
+<g class="samsara-realm" data-realm="地狱">
+ <g transform="rotate(300 200 200)">
+ <path d="M170.00,148.04 C150.00,113.40 130.67,74.93 126.29,61.38 C130.84,37.07 163.75,13.49 200.00,2.00 C236.25,13.49 269.16,37.07 273.71,61.38 C269.33,74.93 250.00,113.40 230.00,148.04 A60 60 0 0 0 170.00,148.04 Z" fill="#17211f" stroke="#c5b793" stroke-width="1.3" stroke-linejoin="round"/>
+ <path d="M172.26,134.64 C157.29,104.08 146.47,73.89 143.43,60.00 C151.47,41.25 175.37,24.72 200.00,16.00 C224.63,24.72 248.53,41.25 256.57,60.00 C253.53,73.89 242.71,104.08 227.74,134.64" fill="none" stroke="#728778" stroke-width=".85"/>
+ <path d="M200 104 L197 98 L200 92 L203 98 Z" fill="none" stroke="#a99d7e" stroke-width="1"/>
+ </g>
+ <text x="92.61" y="138.00" text-anchor="middle" dominant-baseline="central" fill="#f2ede2">地狱</text>
+</g>
+
+<circle cx="200" cy="200" r="61" fill="#101615" stroke="#c5b793" stroke-width="1.5"/>
+<circle cx="200" cy="200" r="55" fill="none" stroke="#5d776d" stroke-width="1"/>
+<g fill="none" stroke="#c5b793" stroke-width="1.4" stroke-linejoin="round">
+<path transform="rotate(0 200 200)" d="M200 202 C184 188 188 174 200 164 C212 174 216 188 200 202 Z"/><path transform="rotate(60 200 200)" d="M200 202 C184 188 188 174 200 164 C212 174 216 188 200 202 Z"/><path transform="rotate(120 200 200)" d="M200 202 C184 188 188 174 200 164 C212 174 216 188 200 202 Z"/><path transform="rotate(180 200 200)" d="M200 202 C184 188 188 174 200 164 C212 174 216 188 200 202 Z"/><path transform="rotate(240 200 200)" d="M200 202 C184 188 188 174 200 164 C212 174 216 188 200 202 Z"/><path transform="rotate(300 200 200)" d="M200 202 C184 188 188 174 200 164 C212 174 216 188 200 202 Z"/>
+</g>
+<circle cx="200" cy="200" r="9" fill="#a83228" stroke="#c5b793" stroke-width="1"/>
+</svg>
           </div>
           <div class="decree-banner">
             <h2>六道光柱</h2>
@@ -204,9 +259,6 @@
           </div>
           <div class="hub-actions">
             <button type="button" class="btn-gold" data-go="map">${window.GameIcons.svg("back")} 返回真实界</button>
-            ${window.GameServices.getServicesForPoi(window.WORLD_DATA?.pois?.find(poi => poi.id === s.currentPoiId)).length
-              ? `<button type="button" class="btn-ink" data-act="local-services">${window.GameIcons.svg("map")} 当前据点服务</button>` : ""}
-            <button type="button" class="btn-crimson" data-go="battle">${window.GameIcons.svg("battle")} 演武切磋</button>
             <button type="button" class="btn-ink" data-go="codex">${window.GameIcons.svg("codex")} 命格功法</button>
             <button type="button" class="btn-ink" data-act="party">${window.GameIcons.svg("party")} 查看队伍</button>
           </div>
@@ -266,9 +318,6 @@
       const poiId = s.activeQuest?.poiId;
       if (poiId) window.GameRouter.go("map", { poiId, openDrawer: true, enterL2: s.activeL2Id === poiId });
       return;
-    }
-    if (action === "local-services") {
-      return window.GameServices.openPoiServices(window.GameState.get().currentPoiId);
     }
     const buy = ev.target.closest("[data-buy]");
     if (buy && !buy.disabled) {
