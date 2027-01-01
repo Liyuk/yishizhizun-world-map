@@ -1,0 +1,2327 @@
+{
+  "孟奇": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "玉虚主角团"
+  },
+  "江芷微": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "玉虚主角团"
+  },
+  "顾小桑": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "玉虚主角团"
+  },
+  "齐正言": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "玉虚主角团"
+  },
+  "阮玉书": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "玉虚主角团"
+  },
+  "元始天尊": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "太古彼岸"
+  },
+  "魔佛": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "太古彼岸"
+  },
+  "六道轮回之主": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "太古彼岸"
+  },
+  "高览": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "大晋大周"
+  },
+  "韩广": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "大晋大周"
+  },
+  "赵恒": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "玉虚主角团"
+  },
+  "金皇": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "太古彼岸"
+  },
+  "陆大先生": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "道门昆仑"
+  },
+  "王思远": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "张远山": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "玉虚主角团"
+  },
+  "天帝": {
+    "world_type": "主世界",
+    "world_name": "真实界 · 九重天",
+    "world_camp": "太古彼岸"
+  },
+  "苏无名": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "大晋大周"
+  },
+  "灵宝天尊": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "太古彼岸"
+  },
+  "真武大帝": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "道门昆仑"
+  },
+  "阿弥陀佛": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "太古彼岸"
+  },
+  "如来": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "太古彼岸"
+  },
+  "菩提古佛": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "太古彼岸"
+  },
+  "孙悟空": {
+    "world_type": "小世界",
+    "world_name": "西游世界",
+    "world_camp": "取经团队"
+  },
+  "道德天尊": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "太古彼岸"
+  },
+  "真慧": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "佛门圣地"
+  },
+  "青帝": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "太古彼岸"
+  },
+  "符真真": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "玉虚主角团"
+  },
+  "玄悲": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "佛门圣地"
+  },
+  "古尔多": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "大晋大周"
+  },
+  "王载": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "空闻": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "佛门圣地"
+  },
+  "冲和": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "道门昆仑"
+  },
+  "妖圣": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "太古彼岸"
+  },
+  "杨戬": {
+    "world_type": "小世界",
+    "world_name": "西游世界",
+    "world_camp": "西游天庭"
+  },
+  "无生老母": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "太古彼岸"
+  },
+  "魔主": {
+    "world_type": "主世界",
+    "world_name": "真实界 · 九幽",
+    "world_camp": "太古彼岸"
+  },
+  "碧霞元君": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "道门昆仑"
+  },
+  "杜怀伤": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "冥皇": {
+    "world_type": "主世界",
+    "world_name": "真实界 · 九幽",
+    "world_camp": "魔门九幽"
+  },
+  "斗姆元君": {
+    "world_type": "主世界",
+    "world_name": "真实界 · 九重天",
+    "world_camp": "太古彼岸"
+  },
+  "渡世法王": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "佛门圣地"
+  },
+  "太乙救苦天尊": {
+    "world_type": "主世界",
+    "world_name": "真实界 · 九重天",
+    "world_camp": "太古彼岸"
+  },
+  "清景": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "玉虚主角团"
+  },
+  "霸王": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "云鹤真人": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "道门昆仑"
+  },
+  "何暮": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "魔皇": {
+    "world_type": "主世界",
+    "world_name": "真实界 · 九幽",
+    "world_camp": "魔门九幽"
+  },
+  "雷神": {
+    "world_type": "小世界",
+    "world_name": "圣火山 · 魔坟世界",
+    "world_camp": "轮回正道"
+  },
+  "穆云乐": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "蒋横川": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "罗胜衣": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "东皇太一": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "太古彼岸"
+  },
+  "苏妲己": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "道门昆仑"
+  },
+  "弥勒": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "佛门圣地"
+  },
+  "素女道主": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "太古彼岸"
+  },
+  "顾长青": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "玉虚主角团"
+  },
+  "南宫冲": {
+    "world_type": "小世界",
+    "world_name": "兰若寺 · 现代世界",
+    "world_camp": "现代地球"
+  },
+  "叶玉琦": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "何九": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "大青根": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "太古彼岸"
+  },
+  "妖皇": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "妖族西域"
+  },
+  "燃灯古佛": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "太古彼岸"
+  },
+  "何七": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "楚庄王": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "太古彼岸"
+  },
+  "吴道明": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "魔门九幽"
+  },
+  "文殊": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "佛门圣地"
+  },
+  "药师王佛": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "佛门圣地"
+  },
+  "陆压": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "太古彼岸"
+  },
+  "欢喜菩萨": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "魔门九幽"
+  },
+  "流罗": {
+    "world_type": "主世界",
+    "world_name": "真实界 · 九重天",
+    "world_camp": "太古彼岸"
+  },
+  "小紫": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "太古彼岸"
+  },
+  "真永": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "佛门圣地"
+  },
+  "三霄": {
+    "world_type": "小世界",
+    "world_name": "封神世界",
+    "world_camp": "截教 · 大商"
+  },
+  "顾良": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "齐桓公": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "道门昆仑"
+  },
+  "魔后": {
+    "world_type": "小世界",
+    "world_name": "大安朝 · 剑皇世界",
+    "world_camp": "大安江湖"
+  },
+  "清余": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "道门昆仑"
+  },
+  "严冲": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "毒手魔君": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "魔门九幽"
+  },
+  "谭平": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "甘若虚": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "剑皇": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "黑山老妖": {
+    "world_type": "小世界",
+    "world_name": "兰若寺 · 现代世界",
+    "world_camp": "兰若鬼魅"
+  },
+  "广成子": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "道门昆仑"
+  },
+  "酆都大帝": {
+    "world_type": "主世界",
+    "world_name": "真实界 · 九幽",
+    "world_camp": "太古彼岸"
+  },
+  "地藏王": {
+    "world_type": "主世界",
+    "world_name": "真实界 · 九幽",
+    "world_camp": "佛门圣地"
+  },
+  "朵儿察": {
+    "world_type": "小世界",
+    "world_name": "少华山少林世界",
+    "world_camp": "轮回邪魔"
+  },
+  "玄心": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "佛门圣地"
+  },
+  "司马石": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "大晋大周"
+  },
+  "愚僧": {
+    "world_type": "小世界",
+    "world_name": "兰若寺 · 现代世界",
+    "world_camp": "正道除魔"
+  },
+  "柳生明": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "大晋大周"
+  },
+  "任秋水": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "尹冷辉": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "于半山": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "大晋大周"
+  },
+  "月光菩萨": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "佛门圣地"
+  },
+  "方华吟": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "玉虚主角团"
+  },
+  "崔栩": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "达摩": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "佛门圣地"
+  },
+  "牛魔王": {
+    "world_type": "小世界",
+    "world_name": "西游世界",
+    "world_camp": "西游妖魔"
+  },
+  "元央": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "玉虚主角团"
+  },
+  "血衣教主": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "魔门九幽"
+  },
+  "陆观": {
+    "world_type": "小世界",
+    "world_name": "大安朝 · 剑皇世界",
+    "world_camp": "大安朝廷"
+  },
+  "无上真佛": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "佛门圣地"
+  },
+  "赵谦": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "大晋大周"
+  },
+  "观音": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "佛门圣地"
+  },
+  "迦叶": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "佛门圣地"
+  },
+  "多宝天尊": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "道门昆仑"
+  },
+  "哪吒": {
+    "world_type": "小世界",
+    "world_name": "西游世界",
+    "world_camp": "西游天庭"
+  },
+  "哮天犬": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "道门昆仑"
+  },
+  "流苏": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "齐锦绣": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "戚夏": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "洛青": {
+    "world_type": "小世界",
+    "world_name": "天定城世界",
+    "world_camp": "小世界朝廷"
+  },
+  "黑天帝": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "太古彼岸"
+  },
+  "孔昱": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "大晋大周"
+  },
+  "弘能": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "佛门圣地"
+  },
+  "洗月真人": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "道门昆仑"
+  },
+  "乌横剑": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "西王母": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "太古彼岸"
+  },
+  "田括": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "洗月先生": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "沙悟净": {
+    "world_type": "小世界",
+    "world_name": "西游世界",
+    "world_camp": "取经团队"
+  },
+  "心寂": {
+    "world_type": "小世界",
+    "world_name": "隐皇堡世界",
+    "world_camp": "小世界宗门"
+  },
+  "真常": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "佛门圣地"
+  },
+  "崔清河": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "九天玄女": {
+    "world_type": "主世界",
+    "world_name": "真实界 · 九重天",
+    "world_camp": "太古彼岸"
+  },
+  "苏离": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "玄苦": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "佛门圣地"
+  },
+  "清源道长": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "道门昆仑"
+  },
+  "宁采臣": {
+    "world_type": "小世界",
+    "world_name": "兰若寺 · 现代世界",
+    "world_camp": "正道除魔"
+  },
+  "玄冥": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "太古彼岸"
+  },
+  "沈醉": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "独孤世": {
+    "world_type": "小世界",
+    "world_name": "诸天异界",
+    "world_camp": "诸天群雄"
+  },
+  "燕赤霞": {
+    "world_type": "小世界",
+    "world_name": "兰若寺 · 现代世界",
+    "world_camp": "正道除魔"
+  },
+  "崔清羽": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "顽石真人": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "道门昆仑"
+  },
+  "曹献之": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "大晋大周"
+  },
+  "卓潮生": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "葛怀恩": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "玉虚主角团"
+  },
+  "商水仙子": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "萧坤": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "大晋大周"
+  },
+  "祝奎": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "晏然": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "玄真": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "佛门圣地"
+  },
+  "九乱天尊": {
+    "world_type": "主世界",
+    "world_name": "真实界 · 九幽",
+    "world_camp": "魔门九幽"
+  },
+  "凌跃": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "冯元静": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "闻横水": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "钱楷": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "追魂魔君": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "魔门九幽"
+  },
+  "赵毅": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "大晋大周"
+  },
+  "翁灵玉": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "怜欲菩萨": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "魔门九幽"
+  },
+  "万虫尊者": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "魔门九幽"
+  },
+  "端木北": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "黑帝": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "太古彼岸"
+  },
+  "猪八戒": {
+    "world_type": "小世界",
+    "world_name": "西游世界",
+    "world_camp": "取经团队"
+  },
+  "赤精子": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "道门昆仑"
+  },
+  "云中子": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "道门昆仑"
+  },
+  "寒冰仙子": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "混元仙子": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "道门昆仑"
+  },
+  "蒙南": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "赤帝": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "太古彼岸"
+  },
+  "玉鼎真人": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "道门昆仑"
+  },
+  "镇元子": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "道门昆仑"
+  },
+  "普贤": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "佛门圣地"
+  },
+  "陆中齐": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "樊长苗": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "秦霜华": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "大晋大周"
+  },
+  "沈岳": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "魔门九幽"
+  },
+  "宋全略": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "云飞扬": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "隐皇": {
+    "world_type": "小世界",
+    "world_name": "隐皇堡世界",
+    "world_camp": "轮回邪魔"
+  },
+  "范离双": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "曲白眉": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "雪冷钊": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "朱吾": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "太古彼岸"
+  },
+  "空见": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "佛门圣地"
+  },
+  "后土": {
+    "world_type": "主世界",
+    "world_name": "真实界 · 九幽",
+    "world_camp": "太古彼岸"
+  },
+  "盘古": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "太古彼岸"
+  },
+  "百变书生": {
+    "world_type": "小世界",
+    "world_name": "少华山少林世界",
+    "world_camp": "小世界宗门"
+  },
+  "姥姥": {
+    "world_type": "小世界",
+    "world_name": "兰若寺 · 现代世界",
+    "world_camp": "兰若鬼魅"
+  },
+  "许飞翎": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "道门昆仑"
+  },
+  "血婴尊者": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "魔门九幽"
+  },
+  "高浮沉": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "孔雀妖王": {
+    "world_type": "小世界",
+    "world_name": "诸天异界",
+    "world_camp": "小世界妖魔"
+  },
+  "镜言菩萨": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "魔门九幽"
+  },
+  "令狐涛": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "魔门九幽"
+  },
+  "高通": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "太乙真人": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "道门昆仑"
+  },
+  "鲲鹏": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "太古彼岸"
+  },
+  "金鳞仙子": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "邱万生": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "大妙相菩萨": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "佛门圣地"
+  },
+  "唐僧": {
+    "world_type": "小世界",
+    "world_name": "西游世界",
+    "world_camp": "取经团队"
+  },
+  "女娲": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "太古彼岸"
+  },
+  "聂小倩": {
+    "world_type": "小世界",
+    "world_name": "兰若寺 · 现代世界",
+    "world_camp": "兰若鬼魅"
+  },
+  "白泽": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "太古彼岸"
+  },
+  "法华林": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "佛门圣地"
+  },
+  "楚云羽": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "大日如来": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "佛门圣地"
+  },
+  "毗卢遮那佛": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "佛门圣地"
+  },
+  "申公豹": {
+    "world_type": "小世界",
+    "world_name": "封神世界",
+    "world_camp": "截教 · 大商"
+  },
+  "冰雪仙尊": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "华严": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "佛门圣地"
+  },
+  "唐景": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "空慧": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "佛门圣地"
+  },
+  "玄元子": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "道门昆仑"
+  },
+  "王怀恩": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "嫦娥": {
+    "world_type": "主世界",
+    "world_name": "真实界 · 九重天",
+    "world_camp": "太古彼岸"
+  },
+  "九头虫": {
+    "world_type": "小世界",
+    "world_name": "西游世界",
+    "world_camp": "西游妖魔"
+  },
+  "降龙罗汉": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "佛门圣地"
+  },
+  "敖广": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "太古彼岸"
+  },
+  "言无疆": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "月摩尼光王菩萨": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "佛门圣地"
+  },
+  "铁衣楼主": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "东王公": {
+    "world_type": "主世界",
+    "world_name": "真实界 · 九重天",
+    "world_camp": "太古彼岸"
+  },
+  "烛九阴": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "太古彼岸"
+  },
+  "邪欲菩萨": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "魔门九幽"
+  },
+  "小青": {
+    "world_type": "小世界",
+    "world_name": "白蛇世界",
+    "world_camp": "白蛇妖族"
+  },
+  "法海": {
+    "world_type": "小世界",
+    "world_name": "白蛇世界",
+    "world_camp": "金山寺佛门"
+  },
+  "黄龙真人": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "道门昆仑"
+  },
+  "转轮王": {
+    "world_type": "主世界",
+    "world_name": "真实界 · 九幽",
+    "world_camp": "太古彼岸"
+  },
+  "黄帝": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "太古彼岸"
+  },
+  "孔宣": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "太古彼岸"
+  },
+  "姜子牙": {
+    "world_type": "小世界",
+    "world_name": "封神世界",
+    "world_camp": "阐教 · 西岐"
+  },
+  "白宁": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "恨天大帝": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "魔门九幽"
+  },
+  "钱千": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "刑天": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "太古彼岸"
+  },
+  "女魃": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "太古彼岸"
+  },
+  "孟婆": {
+    "world_type": "主世界",
+    "world_name": "真实界 · 九幽",
+    "world_camp": "魔门九幽"
+  },
+  "不动明王": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "佛门圣地"
+  },
+  "轮空法王": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "佛门圣地"
+  },
+  "阎罗王": {
+    "world_type": "主世界",
+    "world_name": "真实界 · 九幽",
+    "world_camp": "太古彼岸"
+  },
+  "罗教教主": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "魔门九幽"
+  },
+  "纣王": {
+    "world_type": "小世界",
+    "world_name": "封神世界",
+    "world_camp": "截教 · 大商"
+  },
+  "夏侯燕": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "相柳": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "太古彼岸"
+  },
+  "白帝": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "太古彼岸"
+  },
+  "郭胜": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "银角大王": {
+    "world_type": "小世界",
+    "world_name": "西游世界",
+    "world_camp": "西游妖魔"
+  },
+  "大势至菩萨": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "佛门圣地"
+  },
+  "钱允": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "柯碧君": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "玉虚主角团"
+  },
+  "黄眉大王": {
+    "world_type": "小世界",
+    "world_name": "西游世界",
+    "world_camp": "西游妖魔"
+  },
+  "鸿钧": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "太古彼岸"
+  },
+  "赵公明": {
+    "world_type": "小世界",
+    "world_name": "封神世界",
+    "world_camp": "截教 · 大商"
+  },
+  "王秉宁": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "土行孙": {
+    "world_type": "小世界",
+    "world_name": "封神世界",
+    "world_camp": "阐教 · 西岐"
+  },
+  "道行天尊": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "道门昆仑"
+  },
+  "许仙": {
+    "world_type": "小世界",
+    "world_name": "白蛇世界",
+    "world_camp": "人间凡俗"
+  },
+  "雷震子": {
+    "world_type": "小世界",
+    "world_name": "封神世界",
+    "world_camp": "阐教 · 西岐"
+  },
+  "清虚道德真君": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "道门昆仑"
+  },
+  "羲和": {
+    "world_type": "主世界",
+    "world_name": "真实界 · 九重天",
+    "world_camp": "太古彼岸"
+  },
+  "白骨夫人": {
+    "world_type": "小世界",
+    "world_name": "西游世界",
+    "world_camp": "西游妖魔"
+  },
+  "真明": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "佛门圣地"
+  },
+  "炎帝": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "太古彼岸"
+  },
+  "帝俊": {
+    "world_type": "主世界",
+    "world_name": "真实界 · 九重天",
+    "world_camp": "太古彼岸"
+  },
+  "铁扇公主": {
+    "world_type": "小世界",
+    "world_name": "西游世界",
+    "world_camp": "西游妖魔"
+  },
+  "吕洞宾": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "道门昆仑"
+  },
+  "司马冲": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "大晋大周"
+  },
+  "严无咎": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "卢大": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "卓飞扬": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "伏羲": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "太古彼岸"
+  },
+  "蚩尤": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "太古彼岸"
+  },
+  "后羿": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "太古彼岸"
+  },
+  "闻仲": {
+    "world_type": "小世界",
+    "world_name": "封神世界",
+    "world_camp": "截教 · 大商"
+  },
+  "李靖": {
+    "world_type": "小世界",
+    "world_name": "西游世界",
+    "world_camp": "西游天庭"
+  },
+  "紫微大帝": {
+    "world_type": "主世界",
+    "world_name": "真实界 · 九重天",
+    "world_camp": "太古彼岸"
+  },
+  "勾陈大帝": {
+    "world_type": "主世界",
+    "world_name": "真实界 · 九重天",
+    "world_camp": "太古彼岸"
+  },
+  "长生大帝": {
+    "world_type": "主世界",
+    "world_name": "真实界 · 九重天",
+    "world_camp": "太古彼岸"
+  },
+  "太阴星君": {
+    "world_type": "主世界",
+    "world_name": "真实界 · 九重天",
+    "world_camp": "太古彼岸"
+  },
+  "太阳星君": {
+    "world_type": "主世界",
+    "world_name": "真实界 · 九重天",
+    "world_camp": "太古彼岸"
+  },
+  "白素贞": {
+    "world_type": "小世界",
+    "world_name": "白蛇世界",
+    "world_camp": "白蛇妖族"
+  },
+  "铁狂徒": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "霍离殇": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "段瑞": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "魔门九幽"
+  },
+  "徐悲": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "魔门九幽"
+  },
+  "九璃": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "黄太冲": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "皇甫菲": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "王道临": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "袁离火": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "道门昆仑"
+  },
+  "叶三": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "真妙": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "佛门圣地"
+  },
+  "袁洪": {
+    "world_type": "小世界",
+    "world_name": "封神世界",
+    "world_camp": "截教 · 大商"
+  },
+  "十心上人": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "陈钊": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "李充": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "陈王": {
+    "world_type": "小世界",
+    "world_name": "春秋诸子世界",
+    "world_camp": "春秋诸侯"
+  },
+  "婴宁": {
+    "world_type": "小世界",
+    "world_name": "诸天异界",
+    "world_camp": "小世界妖魔"
+  },
+  "阎晓": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "白七姑": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "云月": {
+    "world_type": "小世界",
+    "world_name": "诸天异界",
+    "world_camp": "诸天群雄"
+  },
+  "司空图": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "高乾元": {
+    "world_type": "小世界",
+    "world_name": "诸天异界",
+    "world_camp": "轮回邪魔"
+  },
+  "戒杀": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "金安成": {
+    "world_type": "小世界",
+    "world_name": "天定城世界",
+    "world_camp": "小世界朝廷"
+  },
+  "赵警世": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "大晋大周"
+  },
+  "公子羽": {
+    "world_type": "小世界",
+    "world_name": "诸天异界",
+    "world_camp": "诸天群雄"
+  },
+  "唐明月": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "皇甫涛": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "道门昆仑"
+  },
+  "李蒹葭": {
+    "world_type": "小世界",
+    "world_name": "诸天异界",
+    "world_camp": "诸天群雄"
+  },
+  "王策": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "李重康": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "大晋大周"
+  },
+  "苏子悦": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "姚星流": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "秦霜莲": {
+    "world_type": "小世界",
+    "world_name": "诸天异界",
+    "world_camp": "小世界宗门"
+  },
+  "李聃": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "玉虚主角团"
+  },
+  "唐忍": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "宋缺": {
+    "world_type": "小世界",
+    "world_name": "诸天异界",
+    "world_camp": "诸天群雄"
+  },
+  "段明诚": {
+    "world_type": "小世界",
+    "world_name": "天定城世界",
+    "world_camp": "小世界朝廷"
+  },
+  "宋炳德": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "秦跃": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "道门昆仑"
+  },
+  "殷飞龙": {
+    "world_type": "小世界",
+    "world_name": "诸天异界",
+    "world_camp": "诸天群雄"
+  },
+  "纪陶": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "大晋大周"
+  },
+  "萧月": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "蒋盛洪": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "大晋大周"
+  },
+  "尤还多": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "吴钜": {
+    "world_type": "小世界",
+    "world_name": "西游世界",
+    "world_camp": "西游天庭"
+  },
+  "崔锦绣": {
+    "world_type": "小世界",
+    "world_name": "天定城世界",
+    "world_camp": "小世界朝廷"
+  },
+  "杨真禅": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "钟太平": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "苏越": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "大晋大周"
+  },
+  "圆蒙": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "佛门圣地"
+  },
+  "金进贤": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "黄子师": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "何休": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "灵感大王": {
+    "world_type": "小世界",
+    "world_name": "西游世界",
+    "world_camp": "西游妖魔"
+  },
+  "陆之平": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "顾横": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "道门昆仑"
+  },
+  "康支": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "真德": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "佛门圣地"
+  },
+  "崔辙": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "赵柏": {
+    "world_type": "小世界",
+    "world_name": "封神世界",
+    "world_camp": "截教 · 大商"
+  },
+  "茅劲": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "朱寿": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "大晋大周"
+  },
+  "方白": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "孙越秀": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "闻景": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "道门昆仑"
+  },
+  "黄允": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "阮摇光": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "白冲": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "胡斗": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "大晋大周"
+  },
+  "任平生": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "刘顺水": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "李遂": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "杜青青": {
+    "world_type": "小世界",
+    "world_name": "兰若寺 · 现代世界",
+    "world_camp": "正道除魔"
+  },
+  "孔昭": {
+    "world_type": "小世界",
+    "world_name": "春秋诸子世界",
+    "world_camp": "春秋诸侯"
+  },
+  "李容": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "玉虚主角团"
+  },
+  "张宗宪": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "周永": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "魔门九幽"
+  },
+  "林碧玉": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "魔门九幽"
+  },
+  "周管家": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "崔浩": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "真量": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "佛门圣地"
+  },
+  "张玉泉": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "道门昆仑"
+  },
+  "童瑶": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "张不周": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "太古彼岸"
+  },
+  "武王": {
+    "world_type": "小世界",
+    "world_name": "封神世界",
+    "world_camp": "阐教 · 西岐"
+  },
+  "季兴": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "白松": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "玉虚主角团"
+  },
+  "陈文登": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "真本": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "佛门圣地"
+  },
+  "曹娥": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "秦卿": {
+    "world_type": "小世界",
+    "world_name": "诸天异界",
+    "world_camp": "小世界妖魔"
+  },
+  "王文宪": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "李心瑜": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "明法": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "道门昆仑"
+  },
+  "玄空": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "佛门圣地"
+  },
+  "念雪": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "沙六": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "邵长歌": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "钟离昧": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "太古彼岸"
+  },
+  "王不迟": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "田广": {
+    "world_type": "小世界",
+    "world_name": "封神世界",
+    "world_camp": "截教 · 大商"
+  },
+  "于子恒": {
+    "world_type": "小世界",
+    "world_name": "封神世界",
+    "world_camp": "阐教 · 西岐"
+  },
+  "钟维": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "蔡杨": {
+    "world_type": "小世界",
+    "world_name": "兰若寺 · 现代世界",
+    "world_camp": "现代地球"
+  },
+  "陈潇": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "符错": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "玉虚主角团"
+  },
+  "朱子升": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "道门昆仑"
+  },
+  "许静虚": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "道门昆仑"
+  },
+  "玄藏": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "佛门圣地"
+  },
+  "张元礼": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "吴成": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "魔门九幽"
+  },
+  "孙科": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "法证": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "佛门圣地"
+  },
+  "伍修贤": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "明通": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "佛门圣地"
+  },
+  "田简": {
+    "world_type": "小世界",
+    "world_name": "封神世界",
+    "world_camp": "截教 · 大商"
+  },
+  "李思浓": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "郭喜": {
+    "world_type": "小世界",
+    "world_name": "诸天异界",
+    "world_camp": "诸天群雄"
+  },
+  "文伯": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "罗友": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "聂直": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "祝天铭": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "唐破尘": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "张知返": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "道门昆仑"
+  },
+  "王晋": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "玉虚主角团"
+  },
+  "殷未央": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "道门昆仑"
+  },
+  "玄痴": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "佛门圣地"
+  },
+  "文成": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "大晋大周"
+  },
+  "苏子华": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "徐进": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "大晋大周"
+  },
+  "曹飞月": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "崔清流": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "道门昆仑"
+  },
+  "赵明澈": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "大晋大周"
+  },
+  "刘祖斌": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "佛门圣地"
+  },
+  "曹蛮子": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "宋明": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "道门昆仑"
+  },
+  "马游": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "王纳言": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "玄恩": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "佛门圣地"
+  },
+  "林别雪": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "玉兔": {
+    "world_type": "主世界",
+    "world_name": "真实界 · 九重天",
+    "world_camp": "太古彼岸"
+  },
+  "牛头": {
+    "world_type": "主世界",
+    "world_name": "真实界 · 九幽",
+    "world_camp": "太古彼岸"
+  },
+  "阮伯高": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "高翠兰": {
+    "world_type": "小世界",
+    "world_name": "西游世界",
+    "world_camp": "西游妖魔"
+  },
+  "黑无常": {
+    "world_type": "主世界",
+    "world_name": "真实界 · 九幽",
+    "world_camp": "太古彼岸"
+  },
+  "马面": {
+    "world_type": "主世界",
+    "world_name": "真实界 · 九幽",
+    "world_camp": "太古彼岸"
+  },
+  "萧梁": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "罗耀坤": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "大晋大周"
+  },
+  "明碧空": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "大晋大周"
+  },
+  "千里眼": {
+    "world_type": "主世界",
+    "world_name": "真实界 · 九重天",
+    "world_camp": "太古彼岸"
+  },
+  "唐九": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "明霞": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "道门昆仑"
+  },
+  "汤顺周": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "玉虚主角团"
+  },
+  "李文定": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "魔门九幽"
+  },
+  "心禅": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "佛门圣地"
+  },
+  "白无常": {
+    "world_type": "主世界",
+    "world_name": "真实界 · 九幽",
+    "world_camp": "太古彼岸"
+  },
+  "杨通天": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "魔门九幽"
+  },
+  "杜少白": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "吕火": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "陈宇": {
+    "world_type": "小世界",
+    "world_name": "兰若寺 · 现代世界",
+    "world_camp": "现代地球"
+  },
+  "熊城主": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "大晋大周"
+  },
+  "叶韬光": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "吕见双": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "莫静安": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "叶玉颜": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "林怡": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "方邱": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "顺风耳": {
+    "world_type": "主世界",
+    "world_name": "真实界 · 九重天",
+    "world_camp": "太古彼岸"
+  },
+  "余元": {
+    "world_type": "小世界",
+    "world_name": "封神世界",
+    "world_camp": "截教 · 大商"
+  },
+  "龙女": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "佛门圣地"
+  },
+  "柯长乐": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "薛廉": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "道门昆仑"
+  },
+  "明溪": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "道门昆仑"
+  },
+  "神魔乱舞": {
+    "world_type": "小世界",
+    "world_name": "兰若寺 · 现代世界",
+    "world_camp": "现代地球"
+  },
+  "姑射山人": {
+    "world_type": "小世界",
+    "world_name": "兰若寺 · 现代世界",
+    "world_camp": "现代地球"
+  },
+  "曹斐": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "王行空": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "大晋大周"
+  },
+  "董书理": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "曲甜荷": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "顾苏同": {
+    "world_type": "小世界",
+    "world_name": "兰若寺 · 现代世界",
+    "world_camp": "现代地球"
+  },
+  "鹤童": {
+    "world_type": "小世界",
+    "world_name": "白蛇世界",
+    "world_camp": "人间凡俗"
+  },
+  "雷公": {
+    "world_type": "主世界",
+    "world_name": "真实界 · 九重天",
+    "world_camp": "太古彼岸"
+  },
+  "守劫": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "道门昆仑"
+  },
+  "王德钟": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "郭全心": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  },
+  "赵静月": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "大晋大周"
+  },
+  "日光菩萨": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "佛门圣地"
+  },
+  "盛敬玄": {
+    "world_type": "主世界",
+    "world_name": "真实界",
+    "world_camp": "世家江湖"
+  }
+}

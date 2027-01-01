@@ -17,6 +17,7 @@ NOVEL_DIR = ROOT / "data" / "novel"
 DATA_JS = ROOT / "web" / "data.js"
 OUT_JSON = ROOT / "data" / "character_wiki.json"
 OUT_JS = ROOT / "web" / "wiki_data.js"
+WORLD_TAGS_JSON = ROOT / "data" / "character_world_tags.json"
 
 VOL_FILES = [
     (1, "vol1.txt"),
@@ -578,6 +579,177 @@ CURATED_CHARS = [
 
 # Authoritative per-realm canon techniques for Top 24 core/major characters (zero co-occurrence pollution!)
 # Schema: { xuqi_kaiqiao|waijing|fashen|chuanshuo_zaohua_bian: { cuipo, huti, qingling, tiaoxi } }
+
+# Grok-verified expansion roster (166 mid/low-frequency characters verified >= 2 hits in data/novel/*.txt)
+GROK_EXPANDED_CHARS = [
+    {"name": "流罗", "aliases": [], "camp": "太古彼岸", "faction": "九重天", "realm": "未知", "tier": "supporting", "bio": "九重天相关的古老人物，身负命定之劫，并有应身行走世间。", "curated_relations": []},
+    {"name": "小紫", "aliases": [], "camp": "太古彼岸", "faction": "神兵器灵", "realm": "未知", "tier": "supporting", "bio": "古旧神兵相关的器灵少女，认孟奇为主，熟悉残躯山峰秘径。", "curated_relations": []},
+    {"name": "齐桓公", "aliases": ["齐小白"], "camp": "道门昆仑", "faction": "玉虚宫", "realm": "法身", "tier": "supporting", "bio": "玉虚门下齐小白，六霸之首，杀兄夺位后证得法身开创大业。", "curated_relations": []},
+    {"name": "愚僧", "aliases": [], "camp": "诸天小世界", "faction": "三大宗师", "realm": "法身", "tier": "supporting", "bio": "与天师女帝并称三大宗师，曾联手天师围杀黑山老妖而未果。", "curated_relations": []},
+    {"name": "柳生明", "aliases": ["紫鹏神捕"], "camp": "大晋大周", "faction": "六扇门", "realm": "外景", "tier": "supporting", "bio": "六扇门八大神捕之一，号紫鹏神捕，柳漱玉之父，外景高手。", "curated_relations": []},
+    {"name": "楚庄王", "aliases": ["楚庄"], "camp": "太古彼岸", "faction": "六霸", "realm": "法身", "tier": "supporting", "bio": "六霸之一，曾与玉虚宫有所牵连，传说至今仍可能在世。", "curated_relations": []},
+    {"name": "黑天帝", "aliases": [], "camp": "太古彼岸", "faction": "伪彼岸", "realm": "传说", "tier": "supporting", "bio": "三位伪彼岸之一，掌凋零末日之意，极难缠，地位仅次魔主天帝。", "curated_relations": []},
+    {"name": "吴道明", "aliases": ["太上天魔"], "camp": "魔门九幽", "faction": "魔道", "realm": "传说", "tier": "supporting", "bio": "魔道巨擘太上天魔，精通魔皇爪，与霸王时代恩怨相关。", "curated_relations": []},
+    {"name": "闻横水", "aliases": ["花间公子"], "camp": "世家江湖", "faction": "地方镇将一脉", "realm": "未知", "tier": "supporting", "bio": "人称花间公子，世家联姻中的新郎，身边有镇场高手随行。", "curated_relations": []},
+    {"name": "流苏", "aliases": ["青莲公子"], "camp": "世家江湖", "faction": "浣花剑派", "realm": "人榜", "tier": "supporting", "bio": "浣花剑派青莲公子，人榜成名较早，剑术风流名传江东。", "curated_relations": []},
+    {"name": "赵毅", "aliases": ["晋亲王"], "camp": "大晋大周", "faction": "大晋皇室", "realm": "未知", "tier": "supporting", "bio": "大晋三皇子，封晋亲王，赵恒之兄，待人表面礼贤下士。", "curated_relations": []},
+    {"name": "端木北", "aliases": ["海纳百川"], "camp": "世家江湖", "faction": "铁衣楼江东楼", "realm": "外景", "tier": "supporting", "bio": "铁衣楼江东楼之主，号海纳百川，江湖上颇有名望的一方强者。", "curated_relations": []},
+    {"name": "玄真", "aliases": ["佛心掌"], "camp": "佛门圣地", "faction": "佛门", "realm": "人榜", "tier": "supporting", "bio": "人榜高手，绰号佛心掌，与当世人榜群雄同列。", "curated_relations": []},
+    {"name": "独孤世", "aliases": ["武皇"], "camp": "诸天小世界", "faction": "江湖宗师", "realm": "法身", "tier": "supporting", "bio": "号为武皇，百晓堂所评一品高手，曾与老道江上大战。", "curated_relations": []},
+    {"name": "陆中齐", "aliases": [], "camp": "世家江湖", "faction": "陆府", "realm": "未知", "tier": "supporting", "bio": "陆府家生子，熟悉府中内外事务，曾向外来者说明高通暴毙传闻。", "curated_relations": []},
+    {"name": "樊长苗", "aliases": [], "camp": "世家江湖", "faction": "江湖人榜", "realm": "人榜", "tier": "supporting", "bio": "人榜有名的年轻高手，一度升至人榜前列，为同辈所关注议论。", "curated_relations": []},
+    {"name": "秦霜华", "aliases": [], "camp": "大晋大周", "faction": "六扇门", "realm": "未知", "tier": "supporting", "bio": "六扇门女捕头，办案时情绪外露，后在缉拿邪教中崭露头角。", "curated_relations": []},
+    {"name": "宋全略", "aliases": [], "camp": "世家江湖", "faction": "宋家", "realm": "开窍", "tier": "supporting", "bio": "宋家子弟，修后土生死剑，曾与同辈联手对敌却难展剑法。", "curated_relations": []},
+    {"name": "曲白眉", "aliases": [], "camp": "世家江湖", "faction": "长华岛", "realm": "未知", "tier": "supporting", "bio": "长华岛岛主，宴请天道盟使者，被卷入岛上神秘强者相关风波。", "curated_relations": []},
+    {"name": "范离双", "aliases": ["大日使者"], "camp": "世家江湖", "faction": "金乌派", "realm": "未知", "tier": "supporting", "bio": "金乌派掌门，号大日使者，曾恭迎夜帝并请教炼兵之事。", "curated_relations": []},
+    {"name": "盘古", "aliases": [], "camp": "太古彼岸", "faction": "上古开天", "realm": "传说", "tier": "supporting", "bio": "上古盘古开天辟地，身化万物，是洪荒宇宙开辟的源头人物，诸天神话共同追溯的古神。", "curated_relations": []},
+    {"name": "许飞翎", "aliases": [], "camp": "道门昆仑", "faction": "护国观", "realm": "开窍", "tier": "supporting", "bio": "护国观嫡传，曾交感嫦娥仙子，向来客介绍观中典故轶闻。", "curated_relations": []},
+    {"name": "高浮沉", "aliases": ["神目剑"], "camp": "世家江湖", "faction": "越西剑客", "realm": "未知", "tier": "supporting", "bio": "越西剑客，号神目剑，自恃剑法曾主动挑战，江湖上小有名气。", "curated_relations": []},
+    {"name": "邱万生", "aliases": [], "camp": "世家江湖", "faction": "藏剑楼", "realm": "外景", "tier": "supporting", "bio": "藏剑楼楼主，性如烈火，与阮氏老爷子同辈，出剑狠辣闻名。", "curated_relations": []},
+    {"name": "萧坤", "aliases": ["九王"], "camp": "大晋大周", "faction": "皇室", "realm": "未知", "tier": "supporting", "bio": "当朝九王，曾入京议事，面对直呼父皇名讳的场面颇为尴尬。", "curated_relations": []},
+    {"name": "白泽", "aliases": [], "camp": "太古彼岸", "faction": "妖族上古", "realm": "传说", "tier": "supporting", "bio": "上古神兽白泽，通晓天下精怪名目与应对之法，曾授黄帝《白泽图》，是妖族智圣象征。", "curated_relations": []},
+    {"name": "法华林", "aliases": ["法华林菩萨"], "camp": "佛门圣地", "faction": "弥勒一脉", "realm": "菩萨", "tier": "supporting", "bio": "弥勒座下侍者菩萨，随佛降世重修，于诸天争锋中承受重压。", "curated_relations": []},
+    {"name": "冰雪仙尊", "aliases": [], "camp": "世家江湖", "faction": "冰雪仙宫", "realm": "法身", "tier": "supporting", "bio": "冰雪仙宫之主，气息清寒，曾现身于韩广等人所涉的高阶冲突。", "curated_relations": []},
+    {"name": "空慧", "aliases": [], "camp": "佛门圣地", "faction": "少林藏经阁", "realm": "外景", "tier": "supporting", "bio": "少林守阁高僧，与空闻同辈，身负暗伤，镇守藏经阁多年。", "curated_relations": []},
+    {"name": "玄元子", "aliases": [], "camp": "道门昆仑", "faction": "真武派", "realm": "地榜", "tier": "supporting", "bio": "真武派庶务首座，地榜有名，曾参与少林相关的各派交涉。", "curated_relations": []},
+    {"name": "王怀恩", "aliases": [], "camp": "世家江湖", "faction": "王家隐脉", "realm": "未知", "tier": "supporting", "bio": "王家隐脉长老，曾拜会当时掌教，坦言族中多数人更为自私。", "curated_relations": []},
+    {"name": "九头虫", "aliases": ["九头驸马"], "camp": "诸天小世界", "faction": "西游碧波潭", "realm": "未知", "tier": "supporting", "bio": "碧波潭九头虫，盗取祭赛国舍利，又搅乱取经队伍，神通不凡，是西游中少见的多首妖王。", "curated_relations": []},
+    {"name": "降龙罗汉", "aliases": [], "camp": "佛门圣地", "faction": "灵山雷音寺", "realm": "传说", "tier": "supporting", "bio": "灵山降龙罗汉，佛门十八罗汉中的著名尊者，西游与诸天佛事中常作为护法罗汉出场。", "curated_relations": []},
+    {"name": "大日如来", "aliases": ["毗卢遮那"], "camp": "佛门圣地", "faction": "密教佛门", "realm": "传说", "tier": "supporting", "bio": "大日如来为密教至高佛陀，象征法界本体光明，与显教如来并立，是佛门高位存在。", "curated_relations": []},
+    {"name": "楚云羽", "aliases": ["挪星移月"], "camp": "世家江湖", "faction": "江湖人榜", "realm": "人榜", "tier": "supporting", "bio": "人榜前二十高手，号挪星移月，曾与王载交手战成平局。", "curated_relations": []},
+    {"name": "朱吾", "aliases": ["白泽妖王"], "camp": "太古彼岸", "faction": "妖族", "realm": "人仙", "tier": "supporting", "bio": "白泽妖王，昔年最强之妖，曾达人仙顶峰，后被少林祖师镇压。", "curated_relations": []},
+    {"name": "东王公", "aliases": [], "camp": "太古彼岸", "faction": "天庭仙界", "realm": "传说", "tier": "supporting", "bio": "上古东王公，与西王母相对的男仙之首，掌东方仙真名录，是天庭仙界高位古神。", "curated_relations": []},
+    {"name": "烛九阴", "aliases": [], "camp": "太古彼岸", "faction": "十二祖巫", "realm": "传说", "tier": "supporting", "bio": "十二祖巫之烛九阴，掌昼夜四时，睁眼为昼闭眼为夜，是巫族时间与幽冥相关的祖巫。", "curated_relations": []},
+    {"name": "镜言菩萨", "aliases": ["镜言"], "camp": "魔门九幽", "faction": "欢喜一脉", "realm": "法身", "tier": "supporting", "bio": "欢喜一脉菩萨级人物，江湖传闻中常与霸王绝刀等并提。", "curated_relations": []},
+    {"name": "邪欲菩萨", "aliases": [], "camp": "魔门九幽", "faction": "素女道", "realm": "未知", "tier": "supporting", "bio": "素女道高人，座下有天女行走江湖，与欢喜一脉往来密切。", "curated_relations": []},
+    {"name": "华严", "aliases": ["华严神僧"], "camp": "佛门圣地", "faction": "普贤斋", "realm": "未知", "tier": "supporting", "bio": "普贤斋主持，人称华严神僧，笑口常开，曾接见往来的年轻俊杰。", "curated_relations": []},
+    {"name": "转轮王", "aliases": [], "camp": "太古彼岸", "faction": "地府十殿", "realm": "传说", "tier": "supporting", "bio": "地府第十殿转轮王，专司亡魂投胎转世，决定六道去向，是轮回秩序的关键执行者。", "curated_relations": []},
+    {"name": "恨天大帝", "aliases": [], "camp": "魔门九幽", "faction": "原始魔道", "realm": "传说", "tier": "supporting", "bio": "魔皇爪第三代主人，承原始魔道余绪，恨意深重名动一方。", "curated_relations": []},
+    {"name": "钱千", "aliases": [], "camp": "世家江湖", "faction": "神都会武馆", "realm": "外景", "tier": "supporting", "bio": "神都会武馆高手，四十岁便达天人合一，曾当众向苏少侠邀战。", "curated_relations": []},
+    {"name": "刑天", "aliases": [], "camp": "太古彼岸", "faction": "上古巫族", "realm": "传说", "tier": "supporting", "bio": "上古刑天与天帝争神，被断首后以乳为目以脐为口，操干戚而舞，是不屈战神象征。", "curated_relations": []},
+    {"name": "不动明王", "aliases": [], "camp": "佛门圣地", "faction": "密教佛门", "realm": "传说", "tier": "supporting", "bio": "不动明王为佛门忿怒尊，以智慧火焚尽魔障，镇守道场，是佛门降魔体系中的高位明王。", "curated_relations": []},
+    {"name": "毗卢遮那佛", "aliases": ["大日如来"], "camp": "佛门圣地", "faction": "华严佛门", "realm": "传说", "tier": "supporting", "bio": "毗卢遮那佛为华严教主，象征法身遍一切处，是佛门法身佛的最高代表之一。", "curated_relations": []},
+    {"name": "相柳", "aliases": ["相繇"], "camp": "太古彼岸", "faction": "上古妖神", "realm": "传说", "tier": "supporting", "bio": "共工之臣相柳，九首蛇身，所到之处化为泽国，后被大禹诛杀，是上古著名凶神。", "curated_relations": []},
+    {"name": "银角大王", "aliases": [], "camp": "诸天小世界", "faction": "西游平顶山", "realm": "未知", "tier": "supporting", "bio": "平顶山莲花洞银角大王，与兄金角大王同为老君童子下界，持玉净瓶等宝，参与擒拿唐僧。", "curated_relations": []},
+    {"name": "大势至菩萨", "aliases": [], "camp": "佛门圣地", "faction": "西方极乐", "realm": "传说", "tier": "supporting", "bio": "西方三圣之一大势至菩萨，与阿弥陀佛、观音并立，以智慧光摄受众生，是佛门高位菩萨。", "curated_relations": []},
+    {"name": "洗月真人", "aliases": ["洗月"], "camp": "道门昆仑", "faction": "道门", "realm": "法身", "tier": "supporting", "bio": "人间巅峰强者之一，与邪君鬼王如意僧等并列，属道门高人。", "curated_relations": []},
+    {"name": "大妙相菩萨", "aliases": ["大妙相"], "camp": "佛门圣地", "faction": "弥勒一脉", "realm": "法身", "tier": "supporting", "bio": "弥勒座下侍者，与法华林菩萨一同降世，重修以迎本尊降临。", "curated_relations": []},
+    {"name": "黄眉大王", "aliases": ["黄眉老佛"], "camp": "诸天小世界", "faction": "西游小雷音寺", "realm": "未知", "tier": "supporting", "bio": "弥勒座下童子黄眉大王，假扮佛祖设小雷音寺，以金铙困住悟空，是西游中极难缠的妖王。", "curated_relations": []},
+    {"name": "阎罗王", "aliases": ["阎罗天子"], "camp": "太古彼岸", "faction": "地府十殿", "realm": "传说", "tier": "supporting", "bio": "地府阎罗王，十殿阎罗中最著名的一位，掌审判亡魂善恶，是阴司秩序的核心执行者。", "curated_relations": []},
+    {"name": "鸿钧", "aliases": ["鸿钧道祖"], "camp": "太古彼岸", "faction": "道门源头", "realm": "传说", "tier": "supporting", "bio": "鸿钧道祖为道门至高源头，曾讲道紫霄，分宝诸圣，是仙道秩序与封神大势的幕后奠定者。", "curated_relations": []},
+    {"name": "云飞扬", "aliases": ["云九爷"], "camp": "世家江湖", "faction": "云家", "realm": "未知", "tier": "supporting", "bio": "江湖人称云九爷，豪爽重义，暗中收拢地方势力为其效力。", "curated_relations": []},
+    {"name": "王秉宁", "aliases": [], "camp": "世家江湖", "faction": "王氏", "realm": "未知", "tier": "supporting", "bio": "王氏前辈，白发持卦盘，曾与王思远等人共御外魔幻化之敌。", "curated_relations": []},
+    {"name": "土行孙", "aliases": [], "camp": "诸天小世界", "faction": "封神西岐", "realm": "未知", "tier": "supporting", "bio": "惧留孙弟子土行孙，精通土遁，先为商军所用后归西岐，娶邓婵玉，是封神战中奇兵人物。", "curated_relations": []},
+    {"name": "道行天尊", "aliases": [], "camp": "道门昆仑", "faction": "玉虚宫阐教", "realm": "传说", "tier": "supporting", "bio": "玉虚十二金仙之一道行天尊，韦护之师，封神战中坐镇阐教，参与破商军大阵。", "curated_relations": []},
+    {"name": "雷震子", "aliases": [], "camp": "诸天小世界", "faction": "封神西岐", "realm": "未知", "tier": "supporting", "bio": "云中子弟子雷震子，生有风雷双翅，为文王义子，封神战中屡建奇功，是西岐空中战力。", "curated_relations": []},
+    {"name": "清虚道德真君", "aliases": [], "camp": "道门昆仑", "faction": "玉虚宫阐教", "realm": "传说", "tier": "supporting", "bio": "玉虚十二金仙之一清虚道德真君，黄天化之师，封神战中遣徒下山并亲自参与关键战事。", "curated_relations": []},
+    {"name": "羲和", "aliases": [], "camp": "太古彼岸", "faction": "上古日神", "realm": "传说", "tier": "supporting", "bio": "上古羲和为帝俊之妻，生十日并御日车，是太阳运行与上古天庭日神体系的核心女神。", "curated_relations": []},
+    {"name": "白骨夫人", "aliases": ["白骨精"], "camp": "诸天小世界", "faction": "西游白虎岭", "realm": "未知", "tier": "supporting", "bio": "白虎岭白骨夫人，善变化之术，三戏唐僧欲食其肉，终被孙悟空识破击杀，是西游著名妖魔。", "curated_relations": []},
+    {"name": "敖广", "aliases": ["东海龙王"], "camp": "太古彼岸", "faction": "四海龙族", "realm": "传说", "tier": "supporting", "bio": "东海龙王敖广，四海龙族之首，曾因悟空索取定海神针与天庭交涉，是龙族代表人物。", "curated_relations": []},
+    {"name": "女魃", "aliases": ["旱魃"], "camp": "太古彼岸", "faction": "上古天女", "realm": "传说", "tier": "supporting", "bio": "黄帝之女女魃，又称旱魃，曾助黄帝破蚩尤风伯雨师，所到之处大旱，是上古灾异女神。", "curated_relations": []},
+    {"name": "九璃", "aliases": [], "camp": "世家江湖", "faction": "江湖散人", "realm": "未知", "tier": "minor", "bio": "出身寒微却偶得神兵的江湖人物，因气息与来历遭人当面指摘。", "curated_relations": []},
+    {"name": "皇甫菲", "aliases": [], "camp": "世家江湖", "faction": "聚神庄", "realm": "未知", "tier": "minor", "bio": "聚神庄小姐，曾被安排与月之乡联姻，牵动庄中传承之争。", "curated_relations": []},
+    {"name": "叶三", "aliases": [], "camp": "世家江湖", "faction": "江湖散修", "realm": "未知", "tier": "minor", "bio": "江湖年轻高手，曾击败同龄对手，令对方多年无颜归乡。", "curated_relations": []},
+    {"name": "真妙", "aliases": [], "camp": "佛门圣地", "faction": "少林", "realm": "蓄气", "tier": "minor", "bio": "少林真字辈弟子，与真常真本同辈，曾参与寺内年轻一代比试。", "curated_relations": []},
+    {"name": "陈钊", "aliases": [], "camp": "诸天小世界", "faction": "极北宗门", "realm": "外景", "tier": "minor", "bio": "极北之地奇才，未满三十便晋升宗师，行事沉稳寡言。", "curated_relations": []},
+    {"name": "陈王", "aliases": [], "camp": "诸天小世界", "faction": "陈国", "realm": "未知", "tier": "minor", "bio": "一方诸侯君主，曾召见竹林讲学者，令门客震动不已。", "curated_relations": []},
+    {"name": "婴宁", "aliases": [], "camp": "诸天小世界", "faction": "百花夫人一脉", "realm": "未知", "tier": "minor", "bio": "百花夫人之女，性情天真烂漫，随母现身于聊斋相关世界。", "curated_relations": []},
+    {"name": "白七姑", "aliases": [], "camp": "世家江湖", "faction": "白家", "realm": "未知", "tier": "minor", "bio": "白家出身的女子，与米家常有联姻，性情直爽不让须眉。", "curated_relations": []},
+    {"name": "云月", "aliases": [], "camp": "诸天小世界", "faction": "夜帝一脉", "realm": "未知", "tier": "minor", "bio": "甜美少女，与多名姐妹同处一处，常卷入彼此算计之中。", "curated_relations": []},
+    {"name": "戒杀", "aliases": [], "camp": "世家江湖", "faction": "江湖散修", "realm": "未知", "tier": "minor", "bio": "孟奇曾专程寻访的人物，与天命道人一线牵连，身份隐秘。", "curated_relations": []},
+    {"name": "金安成", "aliases": [], "camp": "诸天小世界", "faction": "天定城", "realm": "未知", "tier": "minor", "bio": "天定城中人物，与段明诚失踪案有所牵连，常出入天香楼。", "curated_relations": []},
+    {"name": "公子羽", "aliases": [], "camp": "诸天小世界", "faction": "江湖访客", "realm": "未知", "tier": "minor", "bio": "曾递上拜帖求见的人物，在李聃相关风波前后现身。", "curated_relations": []},
+    {"name": "唐明月", "aliases": ["唐九小姐"], "camp": "世家江湖", "faction": "邑城唐家", "realm": "未知", "tier": "minor", "bio": "邑城唐家九小姐，曾以唐氏身份拜见孟奇，卷入家主之争。", "curated_relations": []},
+    {"name": "李重康", "aliases": [], "camp": "大晋大周", "faction": "江湖人士", "realm": "未知", "tier": "minor", "bio": "曾多次欲向朝廷自首却又止步的人物，被孟奇看破隐秘。", "curated_relations": []},
+    {"name": "姚星流", "aliases": [], "camp": "世家江湖", "faction": "姚家", "realm": "开窍", "tier": "minor", "bio": "姚家少年剑修，十七岁已开四窍，剑道天赋名动一方。", "curated_relations": []},
+    {"name": "秦霜莲", "aliases": [], "camp": "诸天小世界", "faction": "天师府相关", "realm": "未知", "tier": "minor", "bio": "与史天高同行的修行者，曾入天师府大殿，行事谨慎。", "curated_relations": []},
+    {"name": "高乾元", "aliases": ["九指蓝血"], "camp": "诸天小世界", "faction": "无相剑蛊一脉", "realm": "未知", "tier": "minor", "bio": "九指蓝血高手，与无相剑蛊一脉气息相关，行事狠辣果决。", "curated_relations": []},
+    {"name": "唐忍", "aliases": [], "camp": "世家江湖", "faction": "邑城唐家", "realm": "开窍", "tier": "minor", "bio": "邑城唐家长老，曾是族中最有望踏入半步外景的高手。", "curated_relations": []},
+    {"name": "段明诚", "aliases": [], "camp": "诸天小世界", "faction": "天定城段家", "realm": "未知", "tier": "minor", "bio": "段向非之子，于天定城失踪，成为首个轮回任务追查核心。", "curated_relations": []},
+    {"name": "宋炳德", "aliases": [], "camp": "世家江湖", "faction": "南荒散修", "realm": "外景", "tier": "minor", "bio": "流落南荒的外景高手，自称背井离乡多年，终得外景修为。", "curated_relations": []},
+    {"name": "殷飞龙", "aliases": [], "camp": "诸天小世界", "faction": "天道盟", "realm": "未知", "tier": "minor", "bio": "天道盟巡查使者，曾赴宴并要求岛主配合追查线索。", "curated_relations": []},
+    {"name": "纪陶", "aliases": [], "camp": "大晋大周", "faction": "反晋势力", "realm": "开窍", "tier": "minor", "bio": "参与针对赵恒的截杀布置，拳劲带有青电，行事狠厉。", "curated_relations": []},
+    {"name": "吴钜", "aliases": [], "camp": "诸天小世界", "faction": "星辰试炼同伴", "realm": "未知", "tier": "minor", "bio": "圆脸小胖子，能感应天上星辰，在同伴试炼中表现突出。", "curated_relations": []},
+    {"name": "蒋盛洪", "aliases": [], "camp": "大晋大周", "faction": "军中亲兵", "realm": "未知", "tier": "minor", "bio": "军中亲兵统领，信重本地副将，与三教九流多有往来。", "curated_relations": []},
+    {"name": "崔锦绣", "aliases": [], "camp": "诸天小世界", "faction": "天定城崔家", "realm": "未知", "tier": "minor", "bio": "天定城中女剑手，曾迎接心瑜夫妇，并与真定切磋刀剑。", "curated_relations": []},
+    {"name": "十心上人", "aliases": ["十心"], "camp": "世家江湖", "faction": "鱼海江湖", "realm": "未知", "tier": "minor", "bio": "活跃于鱼海一带的江湖上人，当地号称小江东，与其相关情节展开。", "curated_relations": []},
+    {"name": "尤还多", "aliases": ["立地阎罗"], "camp": "世家江湖", "faction": "赫连山七十二匪", "realm": "开窍", "tier": "minor", "bio": "赫连山七十二匪之首，绰号立地阎罗，开窍有成的凶悍匪首。", "curated_relations": []},
+    {"name": "灵感大王", "aliases": [], "camp": "诸天小世界", "faction": "西游通天河", "realm": "未知", "tier": "minor", "bio": "通天河灵感大王，本是观音莲花池金鱼，下界兴风作浪，强索童男童女，后被观音收回。", "curated_relations": []},
+    {"name": "顾横", "aliases": [], "camp": "道门昆仑", "faction": "道门同门", "realm": "未知", "tier": "minor", "bio": "道门弟子，修炼广成图录，与主修道德天鉴的杨兮之同门。", "curated_relations": []},
+    {"name": "真德", "aliases": [], "camp": "佛门圣地", "faction": "少林", "realm": "蓄气", "tier": "minor", "bio": "少林弟子，法号真德，由杂役安排转入武僧院修行。", "curated_relations": []},
+    {"name": "赵柏", "aliases": [], "camp": "诸天小世界", "faction": "博乐君府", "realm": "未知", "tier": "minor", "bio": "博乐君府上门客，面黄无须，热心引荐经历相仿的好友。", "curated_relations": []},
+    {"name": "孙越秀", "aliases": [], "camp": "世家江湖", "faction": "碧月剑派", "realm": "未知", "tier": "minor", "bio": "碧月剑派女弟子，负伤求援并请人清除血迹，事后许诺厚报。", "curated_relations": []},
+    {"name": "胡斗", "aliases": [], "camp": "大晋大周", "faction": "魏王府", "realm": "未知", "tier": "minor", "bio": "魏王赵恒身边宦官，随主微服出行，深谙宫廷城府与进退。", "curated_relations": []},
+    {"name": "杜青青", "aliases": [], "camp": "诸天小世界", "faction": "兰若寺副本", "realm": "未知", "tier": "minor", "bio": "南宫冲未婚妻，随其赴兰若寺一带斩妖，卷入佛门古刹相关事件。", "curated_relations": []},
+    {"name": "孔昭", "aliases": [], "camp": "诸天小世界", "faction": "洛邑守藏室副本", "realm": "未知", "tier": "minor", "bio": "鲁地士人，慕名前往洛邑守藏室，求教周礼与道德之学。", "curated_relations": []},
+    {"name": "张宗宪", "aliases": [], "camp": "世家江湖", "faction": "天定城张家", "realm": "未知", "tier": "minor", "bio": "携妻李心瑜出行遇险，得少林僧人搭救，后与天定城线索相连。", "curated_relations": []},
+    {"name": "周永", "aliases": [], "camp": "魔门九幽", "faction": "尹冷辉所属教门", "realm": "未知", "tier": "minor", "bio": "一方教主，与尹冷辉同行，卷入巫蛊与魔道争斗的漩涡。", "curated_relations": []},
+    {"name": "崔浩", "aliases": [], "camp": "世家江湖", "faction": "东市世家少年", "realm": "未知", "tier": "minor", "bio": "东市游荡的世家少年，与狐朋狗友同行，初入江湖见闻浅薄。", "curated_relations": []},
+    {"name": "真量", "aliases": [], "camp": "佛门圣地", "faction": "少林", "realm": "蓄气", "tier": "minor", "bio": "少林武僧，蓄气小成，好借对练之名欺凌与己有隙的同门。", "curated_relations": []},
+    {"name": "武王", "aliases": [], "camp": "诸天小世界", "faction": "封神周室", "realm": "未知", "tier": "minor", "bio": "周室之主，伐纣吊民，其功业与封神敕封神灵密切相关。", "curated_relations": []},
+    {"name": "季兴", "aliases": [], "camp": "世家江湖", "faction": "海外岛屿", "realm": "未知", "tier": "minor", "bio": "乘楼船返回出生之地，前呼后拥，途中忆及授业恩师。", "curated_relations": []},
+    {"name": "陈文登", "aliases": [], "camp": "世家江湖", "faction": "江湖护卫", "realm": "未知", "tier": "minor", "bio": "精于护卫布置的江湖人士，曾整编护卫队并多方收集情报。", "curated_relations": []},
+    {"name": "真本", "aliases": [], "camp": "佛门圣地", "faction": "少林", "realm": "未知", "tier": "minor", "bio": "少林真字辈弟子，与真常、真妙同辈，被视为寺中后起之秀。", "curated_relations": []},
+    {"name": "圆蒙", "aliases": ["圆蒙大师"], "camp": "佛门圣地", "faction": "长华寺", "realm": "未知", "tier": "minor", "bio": "长华寺方丈，曾赠护身符予香客，后与寺中隐秘及圆寂之事相关。", "curated_relations": []},
+    {"name": "秦卿", "aliases": [], "camp": "诸天小世界", "faction": "九乡副本", "realm": "未知", "tier": "minor", "bio": "九乡事件中被禁锢的女子化名，因天之乡主人倾心而牵动局势。", "curated_relations": []},
+    {"name": "李心瑜", "aliases": [], "camp": "世家江湖", "faction": "天定城张家", "realm": "未知", "tier": "minor", "bio": "张宗宪之妻，与夫君一同遇险获救，事后恭谨致谢并询问法号。", "curated_relations": []},
+    {"name": "玄空", "aliases": [], "camp": "佛门圣地", "faction": "少林", "realm": "未知", "tier": "minor", "bio": "少林僧人，常被师弟以小事相扰，于寺中戒律与人情间周旋。", "curated_relations": []},
+    {"name": "念雪", "aliases": [], "camp": "世家江湖", "faction": "风月场所", "realm": "未知", "tier": "minor", "bio": "风月场所四姐妹之一，与念风等一同迎客，属市井江湖人物。", "curated_relations": []},
+    {"name": "田广", "aliases": [], "camp": "诸天小世界", "faction": "司寇田横府", "realm": "未知", "tier": "minor", "bio": "司寇田横长子，对朝中任命极为不满，主张尽早铲除政敌。", "curated_relations": []},
+    {"name": "钟维", "aliases": [], "camp": "世家江湖", "faction": "钟家", "realm": "未知", "tier": "minor", "bio": "钟太平之子，自认学医无天赋，在严父面前仍小声辩解。", "curated_relations": []},
+    {"name": "蔡杨", "aliases": [], "camp": "世家江湖", "faction": "江湖故人", "realm": "未知", "tier": "minor", "bio": "孟奇早年相识之人，多年后重逢，旧日心思已淡如过眼云烟。", "curated_relations": []},
+    {"name": "李蒹葭", "aliases": ["蒹葭"], "camp": "诸天小世界", "faction": "李氏", "realm": "未知", "tier": "minor", "bio": "少女李蒹葭，曾为李聃取名，出现在相关奇遇场景之中。", "curated_relations": []},
+    {"name": "陈潇", "aliases": [], "camp": "世家江湖", "faction": "风云庄", "realm": "未知", "tier": "minor", "bio": "风云庄女弟子，途中遇沙暴，提议入破庙暂避，同行者应允。", "curated_relations": []},
+    {"name": "玄藏", "aliases": [], "camp": "佛门圣地", "faction": "少林", "realm": "未知", "tier": "minor", "bio": "少林僧人，手持戒尺神情严肃，曾当面询问寺中往来之事。", "curated_relations": []},
+    {"name": "张元礼", "aliases": [], "camp": "世家江湖", "faction": "陇南张氏", "realm": "未知", "tier": "minor", "bio": "陇南张氏嫡子，家学渊源，曾率同伴在狭窄之地围攻强敌。", "curated_relations": []},
+    {"name": "吴成", "aliases": [], "camp": "魔门九幽", "faction": "雪神宫余孽", "realm": "未知", "tier": "minor", "bio": "雪神宫余孽，以北货铺东家身份潜伏，深居简出暗中行事。", "curated_relations": []},
+    {"name": "法证", "aliases": [], "camp": "佛门圣地", "faction": "万年庙", "realm": "未知", "tier": "minor", "bio": "万年庙挂单僧人，擅长超度法事，受岛上主人延请查验异状。", "curated_relations": []},
+    {"name": "伍修贤", "aliases": [], "camp": "诸天小世界", "faction": "六道轮回", "realm": "开窍", "tier": "minor", "bio": "中州小派嫡传，欲考武进士为捕头，后入轮回并已开眼窍。", "curated_relations": []},
+    {"name": "明通", "aliases": [], "camp": "佛门圣地", "faction": "水月庵", "realm": "未知", "tier": "minor", "bio": "水月庵僧人，活在前任庵主阴影中，自信不足而武道难进。", "curated_relations": []},
+    {"name": "田简", "aliases": [], "camp": "诸天小世界", "faction": "司寇田横府", "realm": "未知", "tier": "minor", "bio": "司寇田横亲信家仆，奉命赴城西竹林探察，街头颇受敬畏。", "curated_relations": []},
+    {"name": "郭喜", "aliases": [], "camp": "诸天小世界", "faction": "轮回副本", "realm": "未知", "tier": "minor", "bio": "某次轮回中孟奇所据肉身原主，胆小却常夸口，后被单独留下。", "curated_relations": []},
+    {"name": "文伯", "aliases": [], "camp": "世家江湖", "faction": "江湖随从", "realm": "未知", "tier": "minor", "bio": "随行老者，劝同行少女尽客人之道，行事谨慎不愿多言。", "curated_relations": []},
+    {"name": "玄痴", "aliases": [], "camp": "佛门圣地", "faction": "少林", "realm": "未知", "tier": "minor", "bio": "少林黄衣僧人，与玄苦同辈，对晚辈弟子的反应并不意外。", "curated_relations": []},
+    {"name": "文成", "aliases": [], "camp": "大晋大周", "faction": "军中", "realm": "未知", "tier": "minor", "bio": "军中副将，与同僚纪陶不睦，常借公事之便故意刁难对方。", "curated_relations": []},
+    {"name": "苏子华", "aliases": [], "camp": "世家江湖", "faction": "苏家", "realm": "未知", "tier": "minor", "bio": "苏离庶出长子，生母为陪嫁丫鬟，性情柔和寡言，身有隐患。", "curated_relations": []},
+    {"name": "王晋", "aliases": ["王大侠"], "camp": "诸天小世界", "faction": "六道轮回", "realm": "开窍", "tier": "minor", "bio": "早期轮回者，开眼窍高手，在首个轮回任务中遭追杀身亡。", "curated_relations": []},
+    {"name": "曹飞月", "aliases": [], "camp": "世家江湖", "faction": "曹家", "realm": "外景", "tier": "minor", "bio": "曹家嫡系宗师，曾负责看守地仙湖，知晓族中隐秘往来。", "curated_relations": []},
+    {"name": "沙六", "aliases": ["沙六小姐"], "camp": "世家江湖", "faction": "江湖民女", "realm": "未知", "tier": "minor", "bio": "江湖弱女子，曾遭恶徒欺凌，危难中仍欲以死保全名节。", "curated_relations": []},
+    {"name": "于子恒", "aliases": ["子恒"], "camp": "世家江湖", "faction": "金光洞", "realm": "外景", "tier": "minor", "bio": "金光洞绝顶高手，常捧剑侍立议事之所，似神游却保持警觉。", "curated_relations": []},
+    {"name": "玉兔", "aliases": [], "camp": "太古彼岸", "faction": "月宫", "realm": "未知", "tier": "minor", "bio": "月宫玉兔，伴随嫦娥居于广寒，负责捣药，是天庭月府传说中的灵兽与侍从。", "curated_relations": []},
+    {"name": "牛头", "aliases": [], "camp": "太古彼岸", "faction": "地府阴司", "realm": "未知", "tier": "minor", "bio": "地府牛头，与马面同为阴司差役，负责押解、看守地狱门户，是地府最常见的鬼卒形象。", "curated_relations": []},
+    {"name": "阮伯高", "aliases": [], "camp": "世家江湖", "faction": "琅琊阮家", "realm": "外景", "tier": "minor", "bio": "琅琊阮家留守宗师，危急时欲动用家族底牌与雪山派相关后手。", "curated_relations": []},
+    {"name": "玄恩", "aliases": ["玄恩师兄"], "camp": "佛门圣地", "faction": "少林杂役院", "realm": "未知", "tier": "minor", "bio": "少林杂役院师兄，负责管束新进沙弥，曾接引孟奇等人入寺修行。", "curated_relations": []},
+    {"name": "高翠兰", "aliases": [], "camp": "诸天小世界", "faction": "西游副本", "realm": "未知", "tier": "minor", "bio": "西游相关事件中的女子，被顺手灭口以伪造凶手、误导追查。", "curated_relations": []},
+    {"name": "黑无常", "aliases": ["范无救"], "camp": "太古彼岸", "faction": "地府阴司", "realm": "未知", "tier": "minor", "bio": "地府黑无常，与白无常搭档勾魂索魄，押解亡魂入阴司，是民间与地府最常见的鬼使。", "curated_relations": []},
+    {"name": "马面", "aliases": [], "camp": "太古彼岸", "faction": "地府阴司", "realm": "未知", "tier": "minor", "bio": "地府马面，与牛头搭档执役，押送亡魂、维持阴司秩序，是地府鬼卒中的标志人物。", "curated_relations": []},
+    {"name": "千里眼", "aliases": [], "camp": "太古彼岸", "faction": "天庭", "realm": "未知", "tier": "minor", "bio": "天庭千里眼，目力极远，常与顺风耳一并监察下界动静，是天庭耳目神将。", "curated_relations": []},
+    {"name": "心禅", "aliases": [], "camp": "佛门圣地", "faction": "佛寺", "realm": "未知", "tier": "minor", "bio": "白眉老僧，与心寂同辈，主张保全寺中香火，行事沉稳。", "curated_relations": []},
+    {"name": "萧梁", "aliases": ["大师兄萧梁"], "camp": "世家江湖", "faction": "江湖宗门", "realm": "未知", "tier": "minor", "bio": "某派大师兄，与掌门嫡子黄华枫同门，曾因门中纠纷与苏孟等人对质。", "curated_relations": []},
+    {"name": "白无常", "aliases": ["谢必安"], "camp": "太古彼岸", "faction": "地府阴司", "realm": "未知", "tier": "minor", "bio": "地府白无常，与黑无常一并执行勾魂，负责接引亡魂上路，是阴司鬼使中的代表。", "curated_relations": []},
+    {"name": "吕火", "aliases": [], "camp": "世家江湖", "faction": "江湖世家", "realm": "未知", "tier": "minor", "bio": "江湖少年，正值憧憬侠义之年，随长辈行走时对江湖旧事不以为意。", "curated_relations": []},
+    {"name": "陈宇", "aliases": [], "camp": "诸天小世界", "faction": "苏格兰场", "realm": "未知", "tier": "minor", "bio": "顾良警察学校同窗，后入苏格兰场见习，与顾良再度重逢叙旧。", "curated_relations": []},
+    {"name": "熊城主", "aliases": [], "camp": "世家江湖", "faction": "地方城池", "realm": "未知", "tier": "minor", "bio": "一方城主，见闻广博，曾因惊天动地之名而恍然，亦为局势突变所惊。", "curated_relations": []},
+    {"name": "叶玉颜", "aliases": [], "camp": "世家江湖", "faction": "画眉山庄", "realm": "未知", "tier": "minor", "bio": "画眉山庄庄主陆之平之妻，陆之平常于坟前追忆，情深不忘。", "curated_relations": []},
+    {"name": "林怡", "aliases": [], "camp": "世家江湖", "faction": "大慧剑门", "realm": "未知", "tier": "minor", "bio": "大慧剑门中人，曾率弟子拜见苏先生，对蕴含时光奥妙的剑法心生震动。", "curated_relations": []},
+    {"name": "方邱", "aliases": [], "camp": "世家江湖", "faction": "洗剑阁", "realm": "未知", "tier": "minor", "bio": "洗剑阁弟子，曾与同门姜蓝同行，惊叹对手剑法并辨认古旧留字。", "curated_relations": []},
+    {"name": "顺风耳", "aliases": [], "camp": "太古彼岸", "faction": "天庭", "realm": "未知", "tier": "minor", "bio": "天庭顺风耳，耳听极远，与千里眼配合探查三界异动，是天庭监察体系中的神将。", "curated_relations": []},
+    {"name": "余元", "aliases": [], "camp": "诸天小世界", "faction": "封神截教", "realm": "未知", "tier": "minor", "bio": "截教余元，善炼奇宝与旁门法术，封神战中下山助商，是截教外门战力之一。", "curated_relations": []},
+    {"name": "龙女", "aliases": [], "camp": "佛门圣地", "faction": "南海普陀", "realm": "未知", "tier": "minor", "bio": "观音座下龙女，常与善财童子一并侍奉左右，是南海普陀佛门眷属中的常见人物。", "curated_relations": []},
+    {"name": "柯长乐", "aliases": [], "camp": "世家江湖", "faction": "柯家", "realm": "未知", "tier": "minor", "bio": "柯家子弟，比试失利后谨慎前行，力求挽回家族颜面。", "curated_relations": []},
+    {"name": "唐九", "aliases": ["唐九小姐"], "camp": "世家江湖", "faction": "唐家", "realm": "未知", "tier": "minor", "bio": "唐家小姐，幼年家变后与兄长唐二公子相依，曾与孟奇偶遇见礼。", "curated_relations": []},
+    {"name": "神魔乱舞", "aliases": [], "camp": "诸天小世界", "faction": "神话论坛", "realm": "未知", "tier": "minor", "bio": "神话论坛中的活跃用户，佩有诸多勋章，曾发帖议论苍天宗相关隐秘。", "curated_relations": []},
+    {"name": "姑射山人", "aliases": [], "camp": "诸天小世界", "faction": "神话论坛", "realm": "未知", "tier": "minor", "bio": "论坛管理者，熟悉古旧文字，曾应何暮之请协助辨认古老字形。", "curated_relations": []},
+    {"name": "曹斐", "aliases": [], "camp": "世家江湖", "faction": "曹家", "realm": "外景", "tier": "minor", "bio": "曹家绝顶高手，被禁于炼兵重地，由族中子弟看守。", "curated_relations": []},
+    {"name": "徐进", "aliases": ["征西将军"], "camp": "大晋大周", "faction": "征西军", "realm": "未知", "tier": "minor", "bio": "征西将军，曾亲至探问谈判底线，与地方神捕各有算计。", "curated_relations": []},
+    {"name": "曲甜荷", "aliases": [], "camp": "世家江湖", "faction": "武馆", "realm": "未知", "tier": "minor", "bio": "武馆女弟子，性情爽朗，曾与苏先生笑谈馆中比试胜负之事。", "curated_relations": []},
+    {"name": "顾苏同", "aliases": [], "camp": "诸天小世界", "faction": "顾家", "realm": "未知", "tier": "minor", "bio": "顾家长子，年幼聪慧好问，常依偎在母亲身边打听家中琐事。", "curated_relations": []},
+    {"name": "鹤童", "aliases": [], "camp": "诸天小世界", "faction": "白蛇仙府", "realm": "未知", "tier": "minor", "bio": "南极仙翁座下鹤童，白蛇故事中常随仙翁下界，参与赐药、点化与调解仙凡因果。", "curated_relations": []},
+    {"name": "雷公", "aliases": [], "camp": "太古彼岸", "faction": "天庭雷部", "realm": "未知", "tier": "minor", "bio": "天庭雷部雷公，掌行雷刑罚，与电母配合行云布雨，是天庭气象与刑律体系中的神祇。", "curated_relations": []},
+    {"name": "守劫", "aliases": [], "camp": "道门昆仑", "faction": "玄天宗", "realm": "法身", "tier": "minor", "bio": "玄天宗太上长老，现身玉皇山一带，受晚辈以师叔祖之礼参拜。", "curated_relations": []},
+    {"name": "日光菩萨", "aliases": [], "camp": "佛门圣地", "faction": "药师佛土", "realm": "传说", "tier": "minor", "bio": "药师佛座下日光菩萨，与月光菩萨并侍左右，掌光明破暗，是东方净土的重要菩萨。", "curated_relations": []},
+]
+
 CURATED_REALM_TECHNIQUES = {
     "孟奇": {
         "xuqi_kaiqiao": {"cuipo": ["燃木刀法", "阿难破戒刀法"], "huti": ["金钟罩"], "qingling": ["如影随形腿"], "tiaoxi": ["少林易筋调息"]},
@@ -1077,8 +1249,9 @@ def main():
     chapters = load_chapters()
     print(f"Loaded {len(pois)} POIs and {len(chapters)} chapters.")
 
+    base_chars = CURATED_CHARS + GROK_EXPANDED_CHARS
     known_names = set()
-    for ch in CURATED_CHARS:
+    for ch in base_chars:
         known_names.add(ch["name"])
         for al in ch["aliases"]:
             known_names.add(al)
@@ -1087,7 +1260,7 @@ def main():
     print(f"Discovered {len(minor_list)} recurring minor characters.")
 
     roster = []
-    for idx, ch in enumerate(CURATED_CHARS):
+    for idx, ch in enumerate(base_chars):
         roster.append({
             "id": f"char_{idx+1:03d}",
             "name": ch["name"],
@@ -1101,7 +1274,7 @@ def main():
         })
     for j, (mname, _, meps) in enumerate(minor_list):
         roster.append({
-            "id": f"char_{len(CURATED_CHARS)+j+1:03d}",
+            "id": f"char_{len(base_chars)+j+1:03d}",
             "name": mname,
             "aliases": meps,
             "camp": None,  # inferred after co-occurrence pass
@@ -1249,6 +1422,7 @@ def main():
 
     # Build final character list (only keep characters with >= 2 mentions if minor)
     REALM_ORDER = {"彼岸": 7, "造化": 6, "传说": 5, "法身": 4, "外景": 3, "开窍": 2}
+    world_tags = json.loads(WORLD_TAGS_JSON.read_text("utf-8")) if WORLD_TAGS_JSON.is_file() else {}
     characters_out = []
     for c in roster:
         cid = c["id"]
@@ -1418,11 +1592,18 @@ def main():
             for lo, hi, lbl, stem in STAGE_DEFS.get(cid, [])
             if (portrait_dir / f"{stem}.webp").is_file()
         ]
+        wt_info = world_tags.get(c["name"]) or {}
+        wt = wt_info.get("world_type") or ("小世界" if c["camp"] == "诸天小世界" else "主世界")
+        wn = wt_info.get("world_name") or ("诸天异界" if wt == "小世界" else "真实界")
+        wc = wt_info.get("world_camp") or (c["camp"] if c["camp"] != "诸天小世界" else "诸天群雄")
         characters_out.append({
             "id": cid,
             "name": c["name"],
             "aliases": c["aliases"],
             "camp": c["camp"],
+            "world_type": wt,
+            "world_name": wn,
+            "world_camp": wc,
             "faction": c["faction"],
             "realm": realm_val,
             "tier": c["tier"],
@@ -1501,6 +1682,9 @@ def main():
             "id": c["id"],
             "name": c["name"],
             "camp": c["camp"],
+            "world_type": c["world_type"],
+            "world_name": c["world_name"],
+            "world_camp": c["world_camp"],
             "tier": c["tier"],
             "mentions": c["mentions"],
             "faction": c["faction"],
@@ -1531,6 +1715,10 @@ def main():
         "世家江湖", "魔门九幽", "太古彼岸", "诸天小世界",
     ]))
 
+    world_counts = dict(Counter(c["world_type"] for c in characters_out))
+    sw_counts = Counter(c["world_name"] for c in characters_out if c["world_type"] == "小世界")
+    small_worlds = [{"name": k, "count": v} for k, v in sw_counts.most_common()]
+
     payload = {
         "meta": {
             "version": "7.2",
@@ -1541,6 +1729,9 @@ def main():
             "discovered_count": sum(1 for c in characters_out if c["tier"] == "minor"),
             "total_graph_edges": len(g_edges),
             "camps": camps,
+            "world_types": ["主世界", "小世界"],
+            "world_counts": world_counts,
+            "small_worlds": small_worlds,
         },
         "characters": characters_out,
         "graph": {"nodes": g_nodes, "edges": g_edges},

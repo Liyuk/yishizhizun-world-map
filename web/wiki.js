@@ -26,6 +26,8 @@
 
   let activeView = "wiki";
   let activeCharId = DATA.characters[0]?.id || "";
+  let sideWorld = "all";
+  let sideSmallWorld = "all";
   let sideCamp = "all";
   let sideTier = "all";
   let sideQuery = "";
@@ -203,10 +205,15 @@
     const hits = DATA.characters.filter((c) =>
       c.name.toLowerCase().includes(q) ||
       (c.aliases || []).some((a) => a.toLowerCase().includes(q)) ||
-      (c.faction || "").toLowerCase().includes(q)
+      (c.faction || "").toLowerCase().includes(q) ||
+      (c.world_name || "").toLowerCase().includes(q) ||
+      (c.world_camp || "").toLowerCase().includes(q)
     ).slice(0, 18);
     gRes.innerHTML = hits.length
-      ? hits.map((c) => `<div class="wt-sr-item" data-cid="${c.id}"><span>${c.name}</span><small>${c.camp} · ${c.mentions}次</small></div>`).join("")
+      ? hits.map((c) => {
+          const wLbl = c.world_type === "小世界" ? `小世界 · ${c.world_name}` : "主世界";
+          return `<div class="wt-sr-item" data-cid="${c.id}"><span>${escapeHtml(c.name)}</span><small>[${escapeHtml(wLbl)}] ${escapeHtml(c.world_camp || c.camp)} · ${c.mentions}次</small></div>`;
+        }).join("")
       : `<div class="wt-sr-item">无匹配人物</div>`;
     gRes.classList.remove("hidden");
     gRes.querySelectorAll("[data-cid]").forEach((el) => {
@@ -229,17 +236,64 @@
   }
 
   // ---------- 1. Character Wiki Sidebar & Profile ----------
+  const worldTabsEl = document.getElementById("worldTabs");
+  const swSelectEl = document.getElementById("smallWorldSelect");
   const campChipsEl = document.getElementById("campChips");
-  campChipsEl.innerHTML = [`<button class="camp-chip active" data-camp="all" type="button">全部</button>`]
-    .concat(DATA.meta.camps.map((cm) => `<button class="camp-chip" data-camp="${cm}" type="button">${cm}</button>`))
-    .join("");
-  campChipsEl.querySelectorAll("[data-camp]").forEach((b) => {
-    b.onclick = () => {
-      sideCamp = b.dataset.camp;
-      campChipsEl.querySelectorAll(".camp-chip").forEach((x) => x.classList.toggle("active", x === b));
+  const wc = (DATA.meta && DATA.meta.world_counts) || {};
+  const mainCnt = wc["主世界"] ?? DATA.characters.filter((c) => c.world_type !== "小世界").length;
+  const swCnt = wc["小世界"] ?? DATA.characters.filter((c) => c.world_type === "小世界").length;
+  if (worldTabsEl) {
+    worldTabsEl.innerHTML = [
+      `<button class="world-tab active" data-world="all" type="button">全部 (${DATA.characters.length})</button>`,
+      `<button class="world-tab" data-world="主世界" type="button">主世界 (${mainCnt})</button>`,
+      `<button class="world-tab" data-world="小世界" type="button">小世界 (${swCnt})</button>`,
+    ].join("");
+    worldTabsEl.querySelectorAll("[data-world]").forEach((b) => {
+      b.onclick = () => {
+        sideWorld = b.dataset.world;
+        sideSmallWorld = "all";
+        sideCamp = "all";
+        worldTabsEl.querySelectorAll(".world-tab").forEach((x) => x.classList.toggle("active", x === b));
+        if (swSelectEl) {
+          swSelectEl.classList.toggle("hidden", sideWorld !== "小世界");
+          swSelectEl.value = "all";
+        }
+        renderCampChips();
+        renderSidebarList();
+      };
+    });
+  }
+  if (swSelectEl) {
+    const swList = (DATA.meta && DATA.meta.small_worlds) || [];
+    swSelectEl.innerHTML = [`<option value="all">全部小世界 (${swCnt})</option>`]
+      .concat(swList.map((s) => `<option value="${escapeHtml(s.name)}">${escapeHtml(s.name)} (${s.count})</option>`))
+      .join("");
+    swSelectEl.onchange = () => {
+      sideSmallWorld = swSelectEl.value;
+      sideCamp = "all";
+      renderCampChips();
       renderSidebarList();
     };
-  });
+  }
+  function renderCampChips() {
+    let pool = DATA.characters;
+    if (sideWorld !== "all") pool = pool.filter((c) => c.world_type === sideWorld);
+    if (sideWorld === "小世界" && sideSmallWorld !== "all") pool = pool.filter((c) => c.world_name === sideSmallWorld);
+    const campOrder = sideWorld === "小世界"
+      ? Array.from(new Set(pool.map((c) => c.world_camp).filter(Boolean)))
+      : Array.from(new Set(pool.map((c) => c.world_camp || c.camp).filter((x) => x && x !== "诸天小世界")));
+    campChipsEl.innerHTML = [`<button class="camp-chip${sideCamp === "all" ? " active" : ""}" data-camp="all" type="button">全部</button>`]
+      .concat(campOrder.map((cm) => `<button class="camp-chip${sideCamp === cm ? " active" : ""}" data-camp="${escapeHtml(cm)}" type="button">${escapeHtml(cm)}</button>`))
+      .join("");
+    campChipsEl.querySelectorAll("[data-camp]").forEach((b) => {
+      b.onclick = () => {
+        sideCamp = b.dataset.camp;
+        campChipsEl.querySelectorAll(".camp-chip").forEach((x) => x.classList.toggle("active", x === b));
+        renderSidebarList();
+      };
+    });
+  }
+  renderCampChips();
   document.querySelectorAll(".tier-btn").forEach((b) => {
     b.onclick = () => {
       sideTier = b.dataset.tier;
@@ -254,28 +308,40 @@
 
   function renderSidebarList() {
     const filtered = DATA.characters.filter((c) => {
-      if (sideCamp !== "all" && c.camp !== sideCamp) return false;
+      if (sideWorld !== "all" && c.world_type !== sideWorld) return false;
+      if (sideWorld === "小世界" && sideSmallWorld !== "all" && c.world_name !== sideSmallWorld) return false;
+      if (sideCamp !== "all") {
+        const cc = c.world_camp || c.camp;
+        if (cc !== sideCamp) return false;
+      }
       if (sideTier !== "all" && c.tier !== sideTier) return false;
       if (sideQuery) {
-        const hay = `${c.name} ${(c.aliases || []).join(" ")} ${c.faction} ${c.camp}`.toLowerCase();
+        const hay = `${c.name} ${(c.aliases || []).join(" ")} ${c.faction} ${c.camp} ${c.world_type || ""} ${c.world_name || ""} ${c.world_camp || ""}`.toLowerCase();
         if (!hay.includes(sideQuery)) return false;
       }
       return true;
     });
     document.getElementById("sideCount").textContent = `当前显示 ${filtered.length} / ${DATA.characters.length} 位`;
     const listEl = document.getElementById("charList");
-    listEl.innerHTML = filtered.map((c) => `
+    listEl.innerHTML = filtered.map((c) => {
+      const isSw = c.world_type === "小世界";
+      const wTag = isSw
+        ? `<span class="ci-world-tag small">${escapeHtml(c.world_name || "小世界")}</span>`
+        : `<span class="ci-world-tag main">主世界</span>`;
+      const dispCamp = escapeHtml(c.world_camp || c.camp);
+      return `
       <div class="char-item${c.id === activeCharId ? " active" : ""}" data-cid="${c.id}">
         <div style="display:flex;align-items:center;min-width:0;flex:1;">
           ${c.portrait ? `<img class="char-list-avatar" src="${escapeHtml(c.portrait)}?v=794" alt="" loading="lazy" decoding="async" />` : ""}
           <div style="min-width:0;">
-            <div class="ci-name">${c.name}</div>
-            <div class="ci-sub">${c.camp} · ${c.faction}</div>
+            <div class="ci-name">${escapeHtml(c.name)}</div>
+            <div class="ci-sub">${wTag}${dispCamp} · ${escapeHtml(c.faction)}</div>
           </div>
         </div>
         <div class="ci-hits">${c.mentions} 次</div>
       </div>
-    `).join("");
+    `;
+    }).join("");
     listEl.querySelectorAll("[data-cid]").forEach((el) => {
       el.onclick = () => openChar(el.dataset.cid);
     });
@@ -363,9 +429,11 @@
             <h1 class="profile-name">${c.name}</h1>
             ${c.aliases && c.aliases.length ? `<div class="profile-aliases">别号 / 化身：${c.aliases.join(" · ")}</div>` : ""}
             <div class="profile-badges">
-              <span class="p-badge camp">${c.camp} · ${c.faction}</span>
-              <span class="p-badge realm">${c.realm}</span>
+              <span class="p-badge ${c.world_type === "小世界" ? "world-small" : "world-main"}">${c.world_type === "小世界" ? `小世界 · ${escapeHtml(c.world_name || "诸天异界")}` : `主世界 · ${escapeHtml(c.world_name || "真实界")}`}</span>
+              <span class="p-badge camp">${escapeHtml(c.world_camp || c.camp)} · ${escapeHtml(c.faction)}</span>
+              <span class="p-badge realm">${escapeHtml(c.realm)}</span>
               <span class="p-badge stat">全书 ${c.mentions} 次提及 · ${c.chapter_count} 章登场</span>
+              <a class="p-badge arena-jump-btn" href="#/arena?a=${encodeURIComponent(c.name)}" title="将 ${escapeHtml(c.name)} 带入诸天竞技场切磋">⚔ 带入竞技场</a>
             </div>
           </div>
           <div class="profile-seal">${tierLabel}</div>
@@ -377,7 +445,34 @@
       <div class="section-card">
         <h2>生平履历（详细 · 分卷阶段档案）</h2>
         <p style="font-size:13.8px;line-height:1.8;margin:0 0 12px;color:#3a2212;">${c.career_summary || c.bio}</p>
-        ${(c.signatures && c.signatures.length) ? `<div class="sig-row"><strong style="font-size:12px;color:#5a3c20;">代表功法 / 神兵：</strong>${c.signatures.map((sg) => `<span class="sig-chip">${sg}</span>`).join("")}</div>` : ""}
+        ${(() => {
+          const tbr = c.techniques_by_realm || {};
+          const stageDefs = [
+            { key: "xuqi_kaiqiao", label: "蓄气 / 开窍", minVol: 1 },
+            { key: "waijing", label: "外景", minVol: 2 },
+            { key: "fashen", label: "法身", minVol: 5 },
+            { key: "chuanshuo_zaohua_bian", label: "传说 / 造化 / 彼岸", minVol: 6 },
+          ];
+          const hasAny = stageDefs.some((sd) => tbr[sd.key]);
+          if (!hasAny) {
+            return (c.signatures && c.signatures.length)
+              ? `<div class="sig-row"><strong style="font-size:12px;color:#5a3c20;">代表功法（主语实证提取）：</strong>${c.signatures.map((sg) => `<span class="sig-chip">${escapeHtml(sg)}</span>`).join("")}</div>`
+              : "";
+          }
+          const catLabels = { cuipo: ["催破", "atk"], huti: ["护体", "def"], qingling: ["轻灵", "mov"], tiaoxi: ["调息", "heal"] };
+          return `<div class="tbr-wrap"><h3>分境界本命功法（已同步竞技场卡境界限制）</h3><div class="tbr-grid">` + stageDefs.map((sd) => {
+            if (wikiVolume < sd.minVol) {
+              return `<div class="tbr-card is-locked"><div class="tbr-head">${sd.label}</div><div class="tbr-lock">天机未显（卷${sd.minVol}启封）</div></div>`;
+            }
+            const st = tbr[sd.key] || {};
+            const rows = Object.entries(catLabels).map(([ck, [cn, cls]]) => {
+              const items = st[ck] || [];
+              if (!items.length) return "";
+              return `<div class="tbr-row"><span class="tbr-cat ${cls}">${cn}</span><span class="tbr-skills">${items.map((x) => `<em>${escapeHtml(x)}</em>`).join("")}</span></div>`;
+            }).join("");
+            return `<div class="tbr-card"><div class="tbr-head">${sd.label}</div>${rows || `<div class="tbr-lock">—</div>`}</div>`;
+          }).join("") + `</div></div>`;
+        })()}
         <div class="stage-grid">
           ${(c.career_stages || []).filter((st) => wikiVolume >= 8 || !st.volume || st.volume <= wikiVolume).map((st) => `
             <div class="stage-card">
@@ -658,9 +753,9 @@
       const c = charById.get(cid);
       if (!c) return;
       const card = document.getElementById("graphCard");
-      card.innerHTML = `<h3>${c.name}</h3>
-        <div style="font-size:11px;color:#d6b064;">${c.camp} · ${c.faction} · ${c.mentions} 次</div>
-        <p>${c.bio}</p>
+      card.innerHTML = `<h3>${escapeHtml(c.name)}</h3>
+        <div style="font-size:11px;color:#d6b064;">[${c.world_type === "小世界" ? `小世界 · ${escapeHtml(c.world_name)}` : "主世界"}] ${escapeHtml(c.world_camp || c.camp)} · ${escapeHtml(c.faction)} · ${c.mentions} 次</div>
+        <p>${escapeHtml(c.bio)}</p>
         <a class="gc-btn" href="#/char/${encodeURIComponent(c.name)}">打开完整 Wiki 档案 →</a>`;
       card.classList.remove("hidden");
     }
@@ -714,7 +809,8 @@
       const nextHover = pickNode(pt.x, pt.y);
       const tip = document.getElementById("graphTooltip");
       if (nextHover) {
-        tip.textContent = `${nextHover.name}（${nextHover.camp} · ${nextHover.mentions}次）`;
+        const wLbl = nextHover.world_type === "小世界" ? `小世界·${nextHover.world_name}` : "主世界";
+        tip.textContent = `${nextHover.name}（${wLbl} · ${nextHover.world_camp || nextHover.camp} · ${nextHover.mentions}次）`;
         tip.style.left = `${e.clientX - r.left + 14}px`;
         tip.style.top = `${e.clientY - r.top - 10}px`;
         tip.classList.remove("hidden");
