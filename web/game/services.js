@@ -125,12 +125,12 @@
     hud().openEventModal({
       variant: "services", title: poi.name,
       body: here ? "" : "<p class='service-lock-hint'>抵达后方可使用</p>",
-      choices: services.map(service => ({
+      choices: (here ? hanhaiChoicesFor(poi, null) : []).concat(services.map(service => ({
         ...service, disabled: !here, onClick: () => openService(poi, service.id)
       })).concat(here ? [] : [{
         label: "启程前往", icon: "compass",
         onClick: () => window.GameRouter.go("map", { poiId, openDrawer: true, travel: true })
-      }])
+      }]))
     });
     return true;
   }
@@ -1330,6 +1330,165 @@
     return npcOf(fallbackTitle, fallbackGreeting, icon || "scroll");
   }
 
+
+  function hanhaiChoicesFor(poi, building) {
+    if (!poi) return [];
+    const s = gs().get();
+    const hist = s.missionHistory || {};
+    const bId = building?.id || "";
+    const out = [];
+    const food = window.GameEvents?.FOOD_ID || "food:军中干粮";
+
+    // Act 1: 西出玉门 · 瀚海风声 (poi_yumenguan or poi_yuhai inn/market/gate/general)
+    if (!hist["m_hanhai_01"] && (poi.id === "poi_yumenguan" || (poi.id === "poi_yuhai" && (!bId || ["yh_inn", "yh_market", "yh_gate", "yh_lord"].includes(bId))))) {
+      out.push({
+        label: "【瀚海主线 · 幕一】补给干粮并打听沙盗与草原异动",
+        icon: "scroll",
+        tag: "主线推进",
+        onClick() {
+          gs().addItem(food, 2, "瀚海补给");
+          gs().addFactionRep?.("fac_yuhai", 8, "鱼海打听风声");
+          window.GameMissions?.completeRealQuest?.("m_hanhai_01", {
+            summary: "你在鱼海驿肆与胡商口中探明：赤沙马贼近来盘踞落日海一带，专劫往来商队，背后隐约有草原金帐与魔门暗线牵连。干粮水囊已然备足，下一站直指落日海马匪哨！",
+            returnPoiId: poi.id
+          });
+        }
+      });
+    }
+
+    // Act 2: 沙海马贼 · 血战黄沙 (poi_luorihai or poi_yuhai yh_pass/yh_gate)
+    if (!hist["m_hanhai_02"] && (poi.id === "poi_luorihai" || (poi.id === "poi_yuhai" && (!bId || ["yh_pass", "yh_gate"].includes(bId))))) {
+      out.push({
+        label: "【瀚海主线 · 幕二】迎战赤沙马贼伏兵（实战）",
+        icon: "blade",
+        tag: "主线首领战",
+        onClick() {
+          window.GameMissions?.pinQuest?.("m_hanhai_02");
+          window.GameHUD.closeEventModal();
+          window.GameRouter.go("battle", {
+            mode: "campaign",
+            poiId: poi.id,
+            fieldId: "hanhai",
+            foeName: "赤沙马贼首领",
+            boss: true,
+            right: { name: "赤沙马贼首领", realm: "蓄气", weaponKind: "blade", boss: true, sparScale: 0.94 },
+            missionContext: {
+              type: "quest_boss",
+              questId: "m_hanhai_02",
+              poiId: poi.id,
+              bossName: "赤沙马贼首领",
+              victorySummary: "赤沙马贼首领伏诛！从其怀中搜出一封用火漆封口的密信，信中约定于鱼海湖心岛与西域密宗客院接头。"
+            }
+          });
+        }
+      });
+    }
+
+    // Act 3: 绿洲密探 · 魔门踪迹 (poi_yuhai yh_island / yh_temple / yh_lord)
+    if (!hist["m_hanhai_03"] && poi.id === "poi_yuhai" && (!bId || ["yh_island", "yh_temple", "yh_lord"].includes(bId))) {
+      out.push({
+        label: "【瀚海主线 · 幕三】潜察魔门密使线索（智取破局）",
+        icon: "scroll",
+        tag: "智取 · 正道声望 +12",
+        onClick() {
+          gs().addFactionRep?.("fac_shaolin", 6, "瀚海除魔情报");
+          gs().addFactionRep?.("fac_yuhai", 12, "鱼海清查暗桩");
+          window.GameMissions?.completeRealQuest?.("m_hanhai_03", {
+            summary: "你借夜色潜入水榭客院，未惊动城中百姓便截获密信副本并暗通知鱼海城主府，查明黑沙教护法沙罗陀已藏身城西绿洲清泉与北出贪汗古碑！",
+            returnPoiId: "poi_yuhai"
+          });
+        }
+      });
+      out.push({
+        label: "【瀚海主线 · 幕三】当场擒杀魔门暗桩（武力破局）",
+        icon: "sword",
+        tag: "实战 · 额外赏银",
+        onClick() {
+          window.GameMissions?.pinQuest?.("m_hanhai_03");
+          gs().addFactionRep?.("fac_shaolin", 8, "鱼海斩魔");
+          window.GameHUD.closeEventModal();
+          window.GameRouter.go("battle", {
+            mode: "campaign",
+            poiId: "poi_yuhai",
+            fieldId: "hanhai",
+            foeName: "魔门暗桩首领",
+            boss: true,
+            right: { name: "魔门暗桩首领", realm: "蓄气", weaponKind: "sword", boss: true, sparScale: 0.96 },
+            missionContext: {
+              type: "quest_boss",
+              questId: "m_hanhai_03",
+              poiId: "poi_yuhai",
+              bossName: "魔门暗桩首领",
+              victorySummary: "魔门暗桩被你当场击溃！审问余党得知：黑沙教护法沙罗陀正在城西绿洲清泉与贪汗古碑处主持秘境血祭。"
+            }
+          });
+        }
+      });
+    }
+
+    // Act 4: 瀚海古碑 · 开窍破关 (poi_yuhai yh_lvzhou / yh_pass or poi_tanhan)
+    if (!hist["m_hanhai_04"] && (poi.id === "poi_tanhan" || (poi.id === "poi_yuhai" && (!bId || ["yh_lvzhou", "yh_pass"].includes(bId))))) {
+      out.push({
+        label: "【瀚海主线 · 幕四】直面黑沙教护法 · 沙罗陀（开窍首领战）",
+        icon: "blade",
+        tag: "开窍破关",
+        onClick() {
+          window.GameMissions?.pinQuest?.("m_hanhai_04");
+          window.GameHUD.closeEventModal();
+          window.GameRouter.go("battle", {
+            mode: "campaign",
+            poiId: poi.id,
+            fieldId: "hanhai",
+            foeName: "黑沙教护法 · 沙罗陀",
+            boss: true,
+            right: { name: "黑沙教护法 · 沙罗陀", realm: "开窍", weaponKind: "blade", boss: true, sparScale: 0.88 },
+            missionContext: {
+              type: "quest_boss",
+              questId: "m_hanhai_04",
+              poiId: poi.id,
+              bossName: "黑沙教护法 · 沙罗陀",
+              victorySummary: "一番惊心动魄的大漠苦战，开窍强敌「黑沙教护法 · 沙罗陀」终被斩落马下！古碑阴煞尽散，瀚海西域危机暂平。"
+            }
+          });
+        }
+      });
+    }
+
+    // Side Quest 1: 驼铃暗契 · 胡商失货 (poi_yuhai yh_market)
+    if (!hist["m_hanhai_side_caravan"] && poi.id === "poi_yuhai" && (!bId || bId === "yh_market")) {
+      out.push({
+        label: "【瀚海支线】助胡商追回失落的西域药匣",
+        icon: "silver",
+        tag: "支线 · 赠骆驼",
+        onClick() {
+          gs().addFactionRep?.("fac_yuhai", 8, "护商追货");
+          window.GameMissions?.completeRealQuest?.("m_hanhai_side_caravan", {
+            summary: "你顺着驼队留下的记号截住流沙黑道，顺利夺回冰心雪莲药匣。胡商感激涕零，当场赠你一匹健硕沙驼与丰厚赏银！",
+            returnPoiId: "poi_yuhai"
+          });
+        }
+      });
+    }
+
+    // Side Quest 2: 金裟古井 · 顾堡旧闻 (poi_jinsha)
+    if (!hist["m_hanhai_side_gu"] && poi.id === "poi_jinsha") {
+      out.push({
+        label: "【瀚海支线】探查顾家堡古井异响并破除阴阵",
+        icon: "meditate",
+        tag: "支线 · 避水秘宝",
+        onClick() {
+          gs().addFactionRep?.("fac_yuhai", 10, "金裟绿洲解围");
+          window.GameMissions?.completeRealQuest?.("m_hanhai_side_gu", {
+            summary: "你跃入古井勘破邪修埋下的聚阴阵眼，以真气震碎阵盘。顾家堡长老大喜，奉上清脉解毒散与传家避水秘宝相谢！",
+            returnPoiId: "poi_jinsha"
+          });
+        }
+      });
+    }
+
+    return out;
+  }
+
   function openUniversalL2Building(poi, building) {
     if (!poi || !building) return false;
     const s = gs().get();
@@ -1345,7 +1504,7 @@
     const statusLine = '<p class="party-card-sub">' + esc(facLabel) + '声望 <strong>' + curRep + '</strong> · 银两 <strong>' + (s.silver ?? 0) + '</strong> 两 · 气血 <strong>' + s.outerHp + "/" + (s.outerMax || 100) + '</strong> · 内息 <strong>' + s.innerHp + "/" + (s.innerMax || 100) + '</strong></p>';
     const body = "<p>" + esc(desc) + "</p>" + statusLine + (chapterNote ? '<p class="party-card-sub">' + esc(poi.name + chapterNote) + "</p>" : "");
     const returnChoice = { label: "返回" + (poi.name || "内城") + "全图", icon: "back", onClick: () => window.GameHUD.closeEventModal() };
-    const choices = [];
+    const choices = hanhaiChoicesFor(poi, building);
     let npcTitle = facLabel + "管事";
     let npcGreeting = "欢迎来到" + building.name + "，阁下有何指教？";
 

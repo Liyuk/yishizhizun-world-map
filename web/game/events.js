@@ -13,6 +13,9 @@
     m_shaolin_01: { buildingId: "sl_cave", bossName: "邪派细作", hint: "后山禁地" },
     m_maoling_01: { buildingId: "ml_baigu", bossName: "邪修渡船主", hint: "白骨教暗宅" },
     m_shendu_01: { buildingId: "sd_antai", bossName: "东市密使", hint: "安泰楼" },
+    m_hanhai_02: { poiId: "poi_luorihai", bossName: "赤沙马贼首领" },
+    m_hanhai_03: { poiId: "poi_yuhai", buildingId: "yh_island", bossName: "魔门暗桩首领" },
+    m_hanhai_04: { poiId: "poi_yuhai", buildingId: "yh_lvzhou", bossName: "黑沙教护法 · 沙罗陀" },
     m_changle_01: { buildingId: "cl_feiyan", bossName: "飞雁湖伏兵", hint: "飞雁湖水榭" }
   };
 
@@ -95,7 +98,31 @@
   }
 
   function rollRoadEncounter(poi, safety) {
+    var isHanhai = poi && (poi.region_id === "zone_hanhai" || poi.region_id === "zone_gezhou_hexi" || /瀚海|鱼海|玉门|落日海|金裟|贪汗|流沙|车裂|播密/.test(poi.name || ""));
     var band = safetyBand(safety || (poi && poi.zone_safety));
+    if (isHanhai) {
+      var hTable = [
+        { id: "peace", w: 28 },
+        { id: "hanhai_sandstorm", w: 20 },
+        { id: "hanhai_caravan", w: 20 },
+        { id: "hanhai_oasis", w: 16 },
+        { id: "hanhai_raider", w: 16 }
+      ];
+      var hKind = weightedPick(hTable);
+      var hPlace = (poi && poi.name) || "瀚海沙道";
+      var hCat = {
+        peace: { kind: "peace", title: "大漠安行", body: "风沙暂歇，驼铃悠远，你平安抵达「" + hPlace + "」。" },
+        hanhai_sandstorm: { kind: "hanhai_sandstorm", title: "沙暴避风", body: "黄沙蔽日，黑风卷地而来！前往「" + hPlace + "」的沙道瞬间能见度不足三步。" },
+        hanhai_caravan: { kind: "hanhai_caravan", title: "驼队护镖", body: "一支满载西域药材与香料的胡商驼队正结阵前行，领队抱拳邀你顺路护行一程。" },
+        hanhai_oasis: { kind: "hanhai_oasis", title: "绿洲寻泉", body: "连绵沙丘之后忽现一片胡杨清泉，泉畔隐约立着半截残破古碑。" },
+        hanhai_raider: { kind: "hanhai_raider", title: "马贼截道", body: "沙梁两侧蹄声如雷，一伙手持弯刀的瀚海马贼策马包抄而来，喝令留下银两与干粮！" }
+      };
+      var hEnc = hCat[hKind] || hCat.peace;
+      hEnc.safety = band;
+      hEnc.poiId = poi && poi.id;
+      hEnc.poiName = hPlace;
+      return hEnc;
+    }
     var table;
     if (band === "安全") {
       table = [
@@ -233,6 +260,42 @@
         mode: "free", poiId: poi?.id, rightId: pickFoeId(window.GameMap.resolveCanonResidents(poi), false)
       }))] },
       { label: "问路讨教", tag: "情报", effects: [effect("merit", 12), say("豪侠指点前路，善功 +12")] }
+    ],
+    hanhai_sandstorm: [
+      { label: "寻红砂岩洞避风（稳妥）", tag: "1 时辰", effects: [
+        effect("advanceShichen", 1), say("躲入避风岩洞待风沙过去，安然无恙")
+      ] },
+      { label: "运起护体真气逆风强渡", tag: "历练", effects: [
+        effect("heal", { healOuter: -8, nonlethal: true }), effect("merit", 22), say("顶风破沙强渡成功，筋骨与护体皆有精进，善功 +22")
+      ] }
+    ],
+    hanhai_caravan: [
+      { label: "顺路护送驼队一程", tag: "+36 两 · 干粮×2", effects: [
+        { type: "silver", value: 36 }, { type: "addItem", id: FOOD_ID, qty: 2 },
+        say("护送胡商驼队平安出沙谷，获酬银 36 两、干粮 ×2")
+      ] },
+      buy("市价补购军中干粮（3 两）", "干粮", 3, FOOD_ID),
+      { label: "拱手互道珍重", tag: "离开" }
+    ],
+    hanhai_oasis: [
+      { label: "畅饮清泉并灌满水囊干粮", tag: "回血 + 干粮×2", effects: [
+        effect("heal", { healOuter: 35, healInner: 35 }), { type: "addItem", id: FOOD_ID, qty: 2 },
+        say("清泉润肺，气血内息大复，顺手补齐干粮 ×2")
+      ] },
+      { label: "参悟泉畔瀚海残碑", tag: "+24 善功", effects: [
+        effect("merit", 24), say("从残碑刻痕中悟得一缕大漠刀意，善功 +24")
+      ] }
+    ],
+    hanhai_raider: [
+      { label: "拔兵迎战瀚海马贼", tag: "实战", effects: [effect("startBattle", ({ poi }) => ({
+        mode: "campaign", encounter: true, poiId: poi?.id, foeName: "瀚海马贼",
+        right: { name: "瀚海马贼", realm: "蓄气", weaponKind: "blade", sparScale: 0.92 },
+        missionContext: { type: "road", kind: "hanhai_raider", poiId: poi?.id }
+      }))] },
+      { label: "掷银脱身（16 两）", tag: "银两", cost: { silver: 16 }, effects: [say("抛下银两趁乱策马冲出包围")] },
+      { label: "借沙丘地势甩开追兵", tag: "轻伤", effects: [
+        effect("heal", { healOuter: -10, nonlethal: true }), say("借流沙坡甩开马贼，擦伤皮肉")
+      ] }
     ]
   };
 

@@ -930,9 +930,16 @@
         window.GameMissions.completeSmallWorld(missionContext.missionId, loot);
         return;
       }
-      const bossWin = missionContext && missionContext.type === "quest_boss" && quest &&
-        (!missionContext.questId || missionContext.questId === quest.id);
-      if (bossWin) {
+      const targetQuestId = missionContext && missionContext.type === "quest_boss"
+        ? (missionContext.questId || (quest && quest.id))
+        : null;
+      if (targetQuestId && window.GameMissions?.completeRealQuest) {
+        window.GameMissions.completeRealQuest(targetQuestId, {
+          combatLoot: loot,
+          summary: missionContext.victorySummary || ("强敌「" + (missionContext.bossName || "目标首领") + "」伏诛，此战已定！"),
+          returnPoiId: missionContext.poiId || (quest && quest.poiId)
+        });
+      } else if (missionContext && missionContext.type === "quest_boss" && quest) {
         const extraMerit = Number(quest.meritReward) || 0;
         const extraSilver = Number(quest.silverReward) || 0;
         if (extraMerit) state().addMerit(extraMerit, "敕令赏格");

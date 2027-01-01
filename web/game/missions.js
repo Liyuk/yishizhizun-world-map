@@ -109,6 +109,103 @@
       itemRewards: [{ id: "food:军中干粮", qty: 3 }]
     },
     {
+      id: "m_hanhai_01",
+      category: "sect",
+      categoryLabel: "门派与主线",
+      chapter: "瀚海篇 · 第一幕",
+      title: "西出玉门 · 瀚海风声",
+      poiId: "poi_yuhai",
+      worldName: "真实界 · 鱼海（小江东）",
+      difficulty: "开窍 · 入门",
+      desc: "离少林西出玉门关，穿越黄沙抵达瀚海明珠「鱼海」，在客栈驿站与胡商总集补给干粮，打听沙盗横行与草原密使异动。",
+      objective: "前往鱼海（小江东）天海源驿站或胡商驼队总集补给干粮并打听西域风声",
+      bossName: "",
+      nextQuestId: "m_hanhai_02",
+      meritReward: 260,
+      silverReward: 55,
+      itemRewards: [{ id: "orig_waterskin", qty: 1 }, { id: "food:军中干粮", qty: 3 }]
+    },
+    {
+      id: "m_hanhai_02",
+      category: "sect",
+      categoryLabel: "门派与主线",
+      chapter: "瀚海篇 · 第二幕",
+      title: "沙海马贼 · 血战黄沙",
+      poiId: "poi_luorihai",
+      worldName: "真实界 · 落日海（马匪哨）",
+      difficulty: "开窍 · 普通",
+      desc: "沿线商队频遭赤沙马贼劫掠，传闻其背后有草原铁骑暗中接济。前往落日海马匪哨或鱼海北关迎击马贼伏兵。",
+      objective: "击败「赤沙马贼首领」，夺回商路补给与密信",
+      bossName: "赤沙马贼首领",
+      nextQuestId: "m_hanhai_03",
+      meritReward: 380,
+      silverReward: 88,
+      itemRewards: [{ id: "orig_river_blade", qty: 1 }, { id: "orig_med_bruise", qty: 2 }, { id: "food:军中干粮", qty: 2 }]
+    },
+    {
+      id: "m_hanhai_03",
+      category: "sect",
+      categoryLabel: "门派与主线",
+      chapter: "瀚海篇 · 第三幕",
+      title: "绿洲密探 · 魔门踪迹",
+      poiId: "poi_yuhai",
+      worldName: "真实界 · 鱼海（小江东）",
+      difficulty: "开窍 · 进阶",
+      desc: "从马贼身上搜出的密信直指鱼海湖心岛与西域密宗客院。魔门暗桩正与草原密使接头，可选择潜查智取或当场武力破局。",
+      objective: "在鱼海内城（湖心岛水榭 / 密宗客院 / 城主府）查明魔门踪迹并破局",
+      bossName: "魔门暗桩首领",
+      nextQuestId: "m_hanhai_04",
+      meritReward: 460,
+      silverReward: 95,
+      itemRewards: [{ id: "orig_med_inner", qty: 2 }]
+    },
+    {
+      id: "m_hanhai_04",
+      category: "sect",
+      categoryLabel: "门派与主线",
+      chapter: "瀚海篇 · 第四幕",
+      title: "瀚海古碑 · 开窍破关",
+      poiId: "poi_yuhai",
+      worldName: "真实界 · 鱼海绿洲 / 贪汗古碑",
+      difficulty: "开窍 · 首领",
+      desc: "魔门黑沙教护法沙罗陀已潜入城西绿洲清泉与北出贪汗古碑，欲借地脉阴煞强开秘境。此战关乎西域安危，亦是破入外景前的大考。",
+      objective: "在鱼海城西绿洲清泉 / 北出贪汗哨关或贪汗秘境击败「黑沙教护法 · 沙罗陀」",
+      bossName: "黑沙教护法 · 沙罗陀",
+      meritReward: 680,
+      silverReward: 150,
+      itemRewards: [{ id: "orig_tide_sword", qty: 1 }, { id: "orig_tech_ridge_step", qty: 1 }, { id: "orig_med_qi", qty: 2 }]
+    },
+    {
+      id: "m_hanhai_side_caravan",
+      category: "side",
+      categoryLabel: "江湖奇遇 · 支线",
+      title: "驼铃暗契 · 胡商失货",
+      poiId: "poi_yuhai",
+      worldName: "真实界 · 鱼海胡商总集",
+      difficulty: "开窍 · 支线",
+      desc: "鱼海胡商驼队总集的西域药商遗失一匣冰心雪莲，疑被流沙集黑道截胡，愿以骏驼与重金酬谢追回之人。",
+      objective: "于鱼海胡商驼队总集接洽胡商，追回失落的西域药匣",
+      bossName: "流沙劫货匪",
+      meritReward: 240,
+      silverReward: 90,
+      itemRewards: [{ id: "orig_camel", qty: 1 }, { id: "food:军中干粮", qty: 3 }]
+    },
+    {
+      id: "m_hanhai_side_gu",
+      category: "side",
+      categoryLabel: "江湖奇遇 · 支线",
+      title: "金裟古井 · 顾堡旧闻",
+      poiId: "poi_jinsha",
+      worldName: "真实界 · 金裟绿洲（顾家堡）",
+      difficulty: "开窍 · 支线",
+      desc: "金裟绿洲顾家堡后院古井连夜传出金铁交鸣，堡中长老怀疑有邪修暗布阴阵，广邀路过俊彦相助勘破。",
+      objective: "前往金裟绿洲（顾家堡）探查古井异响并化解阴阵危机",
+      bossName: "古井邪修",
+      meritReward: 300,
+      silverReward: 78,
+      itemRewards: [{ id: "orig_med_detox", qty: 2 }, { id: "orig_water_charm", qty: 1 }]
+    },
+    {
       id: "m_side_herb_01",
       category: "side",
       categoryLabel: "江湖奇遇 · 支线",
@@ -242,6 +339,35 @@
         { label: "顺手收拢祭坛古兵碎金（银两 +90）", bonusQi: 0, bonusSilver: 90, note: "你收起祭坛边散落的玄铁金锭，战将已怒吼扑来。" }
       ],
       itemRewards: [{ id: "orig_med_detox", qty: 2 }]
+    },
+    {
+      id: "sw_hanhai_ruin",
+      category: "samsara",
+      categoryLabel: "六道轮回",
+      isSmallWorld: true,
+      title: "大漠魔坟残界 · 血月伏魔",
+      worldName: "诸天小世界 · 大漠魔坟",
+      poiId: "poi_yuhai",
+      poiName: "大漠魔坟残界",
+      path: "修罗道 · 开窍敕令",
+      difficulty: "开窍 · 困难",
+      minRealmIdx: 1,
+      bg: "../assets/regions/west_hanhai_kunlun.jpg",
+      desc: "血月悬于黑沙荒漠之上，中古魔主神庙残界裂缝重开。六道敕令命你踏入大漠魔坟，斩杀苏醒的血月沙魔。",
+      objective: "破除黑沙魔阵并斩杀守关首领「血月沙魔」",
+      bossName: "血月沙魔",
+      bossRealm: "开窍",
+      bossWeapon: "blade",
+      sparScale: 0.92,
+      meritReward: 620,
+      silverReward: 120,
+      deathMission: false,
+      step1Intro: "黑沙如潮，血月倒映在残破魔坛之上。残碑四周游荡着煞气凝成的沙影，魔坛深处传来沉闷鼓声。",
+      step1Choices: [
+        { label: "借风沙掩形，先毁血月阵眼（战初提气 +22）", bonusQi: 22, bonusSilver: 0, note: "阵眼崩裂，血月煞气骤减，你乘势直逼魔坛主座。" },
+        { label: "强闯魔坛偏殿，搜刮中古秘藏（银两 +55）", bonusQi: 0, bonusSilver: 55, note: "你震开残殿石匣，收起一囊西域古金币，惊动了坛中魔影。" }
+      ],
+      itemRewards: [{ id: "orig_med_inner", qty: 2 }, { id: "orig_med_qi", qty: 1 }]
     }
   ];
 
@@ -388,6 +514,90 @@
       body: '<p>善功 +' + reward.merit + ' · 银两 +' + reward.silver + '</p><p>' + rewardsHtml(reward.items) + '</p>',
       choices: [{ label: "继续", icon: "scroll" }]
     });
+  }
+
+
+  function completeRealQuest(questId, extra) {
+    const s = gs().get();
+    const quest = getRealWorldQuests().find(q => q.id === questId) || (s.activeQuest && s.activeQuest.id === questId ? s.activeQuest : null);
+    if (!quest) return fail("未找到该任务");
+    const hist = s.missionHistory || {};
+    const alreadyDone = Object.hasOwn(hist, quest.id);
+    const merit = alreadyDone ? 0 : (Number(quest.meritReward) || 0);
+    const silver = alreadyDone ? 0 : (Number(quest.silverReward) || 0);
+    const extraMerit = Number(extra?.bonusMerit) || 0;
+    const extraSilver = Number(extra?.bonusSilver) || 0;
+    if (merit + extraMerit) gs().addMerit(merit + extraMerit, "任务结算 · " + quest.title);
+    if (silver + extraSilver) gs().addSilver(silver + extraSilver, "任务赏银 · " + quest.title);
+    const items = alreadyDone ? [] : (quest.itemRewards || []).slice();
+    items.forEach(({ id, qty }) => gs().addItem(id, qty));
+
+    const nextFlags = { ...(gs().get().storyFlags || {}), ["mission:" + quest.id + ":done"]: true };
+    if (quest.id === "m_hanhai_01") nextFlags["hanhai:act1"] = true;
+    if (quest.id === "m_hanhai_02") nextFlags["hanhai:act2"] = true;
+    if (quest.id === "m_hanhai_03") nextFlags["hanhai:act3"] = true;
+    if (quest.id === "m_hanhai_04") nextFlags["hanhai:completed"] = true;
+
+    const nextQuest = quest.nextQuestId ? getRealWorldQuests().find(q => q.id === quest.nextQuestId && !Object.hasOwn(hist, q.id)) : null;
+    const patch = {
+      storyFlags: nextFlags,
+      missionHistory: {
+        ...hist,
+        [quest.id]: { id: quest.id, title: quest.title, category: quest.category, worldName: quest.worldName, at: Date.now() }
+      },
+      questStats: {
+        completed: (s.questStats?.completed || 0) + (alreadyDone ? 0 : 1),
+        failed: s.questStats?.failed || 0
+      }
+    };
+    if (nextQuest) {
+      patch.activeQuest = nextQuest;
+      patch.missionProgress = { id: nextQuest.id, status: gs().get().currentPoiId === nextQuest.poiId ? "arrived" : "accepted" };
+    } else if (s.activeQuest?.id === quest.id) {
+      patch.activeQuest = null;
+      patch.missionProgress = null;
+    }
+    gs().set(patch);
+    if (nextQuest) gs().emit("quest", nextQuest);
+
+    const hud = window.GameHUD;
+    const esc = hud.escapeHtml;
+    const combatLoot = extra?.combatLoot || {};
+    const totalMerit = merit + extraMerit + (Number(combatLoot.merit) || 0);
+    const totalSilver = silver + extraSilver + (Number(combatLoot.silver) || 0);
+    const hookHtml = quest.id === "m_hanhai_04"
+      ? '<p class="party-card-sub" style="margin-top:8px">【外景篇引子】瀚海古碑既破，天海源秘境异光直冲霄汉。传闻中原与西域外景宗师俱已动身，通往外景宗师之路已然洞开！</p>'
+      : (nextQuest ? '<p class="party-card-sub" style="margin-top:8px">后续主线已自动追踪：<strong>' + esc(nextQuest.title) + '</strong>（' + esc(nextQuest.objective) + '）</p>' : '');
+    const customSummary = extra?.summary ? '<p>' + esc(extra.summary) + '</p>' : '<p>任务「' + esc(quest.title) + '」已圆满了结。</p>';
+    const returnPoi = extra?.returnPoiId || quest.poiId || gs().get().currentPoiId;
+
+    hud.openEventModal({
+      badge: quest.chapter || quest.categoryLabel || "任务结算",
+      title: quest.title + " · 已了结",
+      body: customSummary +
+        '<p>结算收益：善功 +' + totalMerit + ' · 银两 +' + totalSilver + '</p>' +
+        (items.length ? '<p>获赠宝物：' + rewardsHtml(items) + '</p>' : '') +
+        hookHtml,
+      choices: [
+        {
+          label: nextQuest ? "继续推进「" + nextQuest.title + "」" : "返回江湖",
+          icon: "map",
+          onClick() {
+            const targetPoi = nextQuest ? nextQuest.poiId : returnPoi;
+            const hasL2 = !!window.WORLD_DATA?.interior_maps?.[targetPoi];
+            if (window.GameRouter) window.GameRouter.go("map", { poiId: targetPoi, enterL2: hasL2 && gs().get().currentPoiId === targetPoi });
+          }
+        },
+        {
+          label: "打开任务志查看",
+          icon: "scroll",
+          onClick() {
+            if (window.GameRouter) window.GameRouter.go("codex", { tab: "quests" });
+          }
+        }
+      ]
+    });
+    return { ok: true, quest, nextQuest };
   }
 
   function openSmallWorld(missionId) {
@@ -546,6 +756,7 @@
     openCard,
     openSmallWorld,
     completeSmallWorld,
+    completeRealQuest,
     claim
   };
 })();
