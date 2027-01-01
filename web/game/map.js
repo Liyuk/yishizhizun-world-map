@@ -451,6 +451,7 @@
     if (!map) return;
     viewMode = "real";
     if (root) root.classList.remove("is-l2-mode");
+    window.GameTownView?.close?.();
     clearPlayLayers();
     const bounds = fullBounds();
     const { MAX_ZOOM } = meta();
@@ -729,6 +730,11 @@
     const s = state();
     const here = s.currentPoiId === poi.id;
     const hasL2 = !!interiorOf(poi.id);
+    const gt = window.GameTowns;
+    if (gt && !gt.isLoaded()) gt.ensureLoaded().then(() => renderDrawer());
+    const townInfo = gt && gt.isLoaded() ? gt.getTown(poi.id, s) : null;
+    const hasTownPage = Boolean(!hasL2 && townInfo && townInfo.tier === "town_page");
+    const isWildPoi = Boolean(!hasL2 && townInfo && townInfo.tier === "wild_menu");
     const services = window.GameServices.getServicesForPoi(poi);
     const trip = here ? null : estimateTravel(s.currentPoiId, poi.id);
     const travelLabel = here ? "已在此地" : "启程前往";
@@ -743,6 +749,8 @@
           ${poi.zone_safety ? `<span class="seal-tag jade">${esc(poi.zone_safety)}</span>` : ""}
           ${poi.recommended_realm ? `<span class="seal-tag">${esc(poi.recommended_realm)}</span>` : ""}
           ${hasL2 ? `<span class="seal-tag jade">含内城 · ${(interiorOf(poi.id)?.buildings?.length || 0)} 处</span>` : ""}
+          ${hasTownPage ? `<span class="seal-tag jade">${esc(townInfo.archetype.label)} · 城镇页</span>` : ""}
+          ${isWildPoi ? `<span class="seal-tag">${esc(townInfo.archetype.label)} · 遭遇 ${(townInfo.events || []).length} 处</span>` : ""}
         </div>
         <p class="mission-desc">${esc(cleanDescription(poi.canon_note) || "真实界一处可踏足之地。")}</p>
         <div class="party-card-sub">服务：${esc(services.map(service => service.label).join(" · ") || "无")}</div>
@@ -750,7 +758,9 @@
         <div class="map-poi-figures">${figureChips(resolveCanonResidents(poi))}</div>
         <button type="button" class="btn-gold" data-act="travel" ${here ? "disabled" : ""}>${window.GameIcons.svg("compass")} ${travelLabel}</button>
         ${!here && trip?.weather?.hazardous ? `<button type="button" class="btn-wait-weather" data-act="wait-weather">${window.GameWeather.svg(trip.weather.id)} 候天色转缓（4时辰）</button>` : ""}
-        ${services.length ? `<button type="button" class="btn-gold" data-act="poi-services">${window.GameIcons.svg("scroll")} 据点服务</button>${here ? "" : ' <small class="service-lock-hint">抵达后方可使用</small>'}` : ""}
+        ${isWildPoi && townInfo.rumors?.[0] ? `<p class="town-wild-rumor-box"><span class="town-rumor-tag">${esc(townInfo.rumors[0].tag || "见闻")}</span>${esc(townInfo.rumors[0].text)}</p>` : ""}
+        ${((services.length || isWildPoi) && !(hasTownPage && here)) ? `<button type="button" class="btn-gold" data-act="poi-services">${window.GameIcons.svg("scroll")} ${isWildPoi ? "探查与服务" : "据点服务"}</button>${here ? "" : ' <small class="service-lock-hint">抵达后方可使用</small>'}` : ""}
+        ${hasTownPage ? (here ? `<button type="button" class="btn-crimson" data-act="enter-town">${window.GameIcons.svg("portal")} 步入城镇</button>` : `<button type="button" class="btn-ink is-l2-locked" disabled title="先启程抵达此地，方可步入城镇">${window.GameIcons.svg("portal")} 抵达后可入城镇</button>`) : ""}
         ${hasL2 ? (here ? `<button type="button" class="btn-crimson" data-act="enter-l2">${window.GameIcons.svg("portal")} 步入内城</button>` : `<button type="button" class="btn-ink is-l2-locked" disabled title="先启程抵达此地，方可步入内城">${window.GameIcons.svg("portal")} 抵达后可入内城</button>`) : ""}
       </div>
     `;
@@ -771,6 +781,7 @@
       <button type="button" class="btn-ink" data-act="exit-l2">真实界</button>
       <span>/</span>
       <span>${esc((im && im.title) || (poi && poi.name) || "城池内图")}</span>
+      <button type="button" class="btn-ink" data-act="open-gazetteer" style="margin-left:8px">风物志</button>
     `;
   }
 
@@ -973,6 +984,16 @@
       enterL2(selectedPoiId);
       return;
     }
+    if (ev.target.closest("[data-act='enter-town']")) {
+      window.GameAudio?.play?.("scroll");
+      window.GameTownView?.open?.(selectedPoiId);
+      return;
+    }
+    if (ev.target.closest("[data-act='open-gazetteer']")) {
+      window.GameAudio?.play?.("click");
+      window.GameTownView?.openGazetteer?.(selectedPoiId);
+      return;
+    }
     if (ev.target.closest("[data-act='exit-l2']")) {
       exitL2();
       return;
@@ -987,6 +1008,9 @@
     if (interiorOf(currentPoiId) && viewMode !== "L2") {
       window.GameAudio.play("scroll");
       enterL2(currentPoiId);
+    } else if (window.GameTowns?.hasTownPage?.(currentPoiId) && !window.GameTownView?.isOpen?.()) {
+      window.GameAudio.play("scroll");
+      window.GameTownView.open(currentPoiId);
     } else if (!window.GameServices.openPoiServices(currentPoiId)) {
       flyToPoi(currentPoiId, true);
     }
