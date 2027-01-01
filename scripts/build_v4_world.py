@@ -1016,9 +1016,11 @@ def main():
         # --- 11 Real-World Sects / Estates / Ruins ---
         ("poi_xueshengong", "雪神宫", "zone_steppe", "real", "sect", "sect", "bldg_daoist_palace", 0.38, 0.14, None, "第1卷第58章", "北地古老宫观势力，关联十二相神与雪神掌（64次/21章）。", "外景—法身", "北地"),
         ("poi_jinguangdong", "金光洞", "zone_kunlun_snow", "real", "dungeon", "ruin", "l2_secret_cave", 0.21, 0.20, None, "第4卷第91章", "玉虚一脉洞府遗迹（57次/21章）。", "外景—法身", "道门"),
-        ("poi_jushenzhuang", "聚神庄", "zone_jiangdong", "real", "clan", "clan", "l2_courtyard_quarters", 0.705, 0.635, None, "第3卷第145章", "江东腹地重要庄院（52次/16章）。", "外景", "世家"),
+        ("poi_jushenzhuang", "聚神庄", "sw_zhenwu_tomb", "cosmos", "clan", "clan", "l2_courtyard_quarters", None, None, (0.14, 0.18), "第3卷第145章", "九乡世界外围核心庄院，皇甫庄主与皇甫夫人坐镇，第3卷「再入九乡」与第4卷「重返九乡」主舞台（52次/16章）。", "外景—法身", "九乡"),
         ("poi_xingyunzhuang", "兴云庄", "zone_jiangdong", "real", "clan", "clan", "l2_courtyard_quarters", 0.708, 0.508, None, "第3卷第237章", "兴云之宴与十里天秀发生地，位于越湖烟雨山左近（38次/19章）。", "外景", "世家"),
-        ("poi_huangfuzhuang", "皇甫庄", "zone_beizhou", "real", "clan", "clan", "l2_courtyard_quarters", 0.67, 0.28, None, "第3卷第223章", "皇甫庄主与皇甫夫人坐镇，雪夜一线舞台（22次/7章）。", "外景—法身", "北周"),
+        ("poi_huangfuzhuang", "皇甫庄", "sw_zhenwu_tomb", "cosmos", "clan", "clan", "l2_courtyard_quarters", None, None, (0.36, 0.18), "第3卷第223章", "九乡世界皇甫家外院，第3卷雪夜与神宵矛法一线舞台（22次/7章）。", "外景—法身", "九乡"),
+        ("poi_sw_zhenwu_tomb_yuexiang", "月之乡·洗月居", "sw_zhenwu_tomb", "cosmos", "sect", "sect", "bldg_langya_lake", None, None, (0.48, 0.84), "第3卷第222章", "九乡之一，洗月先生与洗月真人一脉所在，牵动聚神庄联姻与玄武佩之争。", "外景—法身", "九乡"),
+        ("poi_sw_zhenwu_tomb_tianxiang", "天之乡·九乡仙地", "sw_zhenwu_tomb", "cosmos", "sect", "sect", "bldg_daoist_palace", None, None, (0.62, 0.16), "第3卷第224章", "九乡仙乡之首，天之乡主人与秦卿一线所在，遥应真武疑冢秘境。", "外景—法身", "九乡"),
         ("poi_yuanjuesi", "圆觉寺", "zone_zhongzhou", "real", "sect", "sect", "bldg_liuli_pagoda", 0.538, 0.445, None, "第3卷第110章", "神都京畿佛门古刹（11次/3章）。", "外景", "佛门"),
         ("poi_huguoguan", "护国观", "zone_zhongzhou", "real", "sect", "sect", "bldg_daoist_palace", 0.565, 0.468, None, "第6卷第180章", "大晋皇朝护国道观，位于神都正东郊（原文「京城东面的护国观」）。", "法身—传说", "大晋"),
         ("poi_dasheng_yifu", "大圣遗府", "zone_south_wildlands", "real", "dungeon", "ruin", "bldg_ancient_ruin", 0.545, 0.775, None, "第7卷第55章", "九头大圣一线之古老妖族遗府，南州北缘。", "传说—造化", "妖族"),
@@ -1112,11 +1114,13 @@ def main():
         ("poi_hongrizhen", "poi_xijiange", "imperial_road", "红日镇洗剑道"),
         ("poi_hongrizhen", "poi_zhenwu", "imperial_road", "红日镇真武道"),
         ("poi_huamei", "poi_lulong", "imperial_road", "画眉卢龙道"),
-        ("poi_huangfuzhuang", "poi_lulong", "imperial_road", "皇甫庄卢龙道"),
         ("poi_huguoguan", "poi_shendu", "imperial_road", "神都东郊护国道"),
         ("poi_jinguangdong", "poi_weishan", "mountain_trail", "金光洞山径"),
         ("poi_jiutouchong_dong", "poi_xueyijiao", "mountain_trail", "九头虫荒山径"),
-        ("poi_jushenzhuang", "poi_longtai", "imperial_road", "聚神庄龙台道"),
+        ("poi_jushenzhuang", "poi_huangfuzhuang", "mountain_trail", "九乡雪夜山道"),
+        ("poi_jushenzhuang", "poi_sw_zhenwu_tomb_valley", "mountain_trail", "聚神庄红河谷径"),
+        ("poi_sw_zhenwu_tomb_yuexiang", "poi_sw_zhenwu_tomb_valley", "mountain_trail", "月之乡山道"),
+        ("poi_sw_zhenwu_tomb_tianxiang", "poi_huangfuzhuang", "mountain_trail", "天之乡仙道"),
         ("poi_luocheng", "poi_shendu", "imperial_road", "罗城神都官道"),
         ("poi_meishan", "poi_chunyang", "mountain_trail", "梅山纯阳径"),
         ("poi_nujiang", "poi_nanzhou", "mountain_trail", "怒江南州古道"),
@@ -1215,6 +1219,12 @@ def main():
             p["sprite_key"] = f"bespoke_{p['id']}"
             p["sprite"] = f"../assets/v6_bespoke/sprites/bespoke_{p['id']}.png"
             p["sprite_scale"] = max(p.get("sprite_scale", 1.0), 1.12)
+    # Final bespoke L2 building override pass
+    for pid, im in interiors.items():
+        for b in im.get("buildings", []):
+            bp = ROOT / "assets" / "v6_bespoke" / "sprites" / f"bespoke_l2_{b['id']}.png"
+            if bp.exists():
+                b["sprite"] = f"../assets/v6_bespoke/sprites/bespoke_l2_{b['id']}.png"
 
     props = build_v5_plane_props()
     sw_props = build_sw_props(regions)

@@ -7286,9 +7286,9 @@
       "region_id": "multiverse_dungeons",
       "category": "sect",
       "building_layer": "ruin",
-      "sprite": "../assets/v3/sprites/bldg_ancient_ruin.png",
-      "sprite_key": "bldg_ancient_ruin",
-      "sprite_scale": 0.82,
+      "sprite": "../assets/v6_bespoke/sprites/bespoke_poi_md_hub.png",
+      "sprite_key": "bespoke_poi_md_hub",
+      "sprite_scale": 1.12,
       "local_x": 0.5,
       "local_y": 0.5,
       "x": 3748,
@@ -8234,9 +8234,9 @@
       "region_id": "sw_shenghuoshan",
       "category": "dungeon",
       "building_layer": "ruin",
-      "sprite": "../assets/v3/sprites/bldg_ancient_ruin.png",
-      "sprite_key": "bldg_ancient_ruin",
-      "sprite_scale": 0.72,
+      "sprite": "../assets/v6_bespoke/sprites/bespoke_poi_sw_shenghuoshan_desert_temple.png",
+      "sprite_key": "bespoke_poi_sw_shenghuoshan_desert_temple",
+      "sprite_scale": 1.12,
       "local_x": 0.22,
       "local_y": 0.39,
       "x": 1324,
@@ -8923,9 +8923,9 @@
       "region_id": "sw_xiyou_lingshan",
       "category": "dungeon",
       "building_layer": "ruin",
-      "sprite": "../assets/v3/sprites/bldg_ancient_ruin.png",
-      "sprite_key": "bldg_ancient_ruin",
-      "sprite_scale": 0.72,
+      "sprite": "../assets/v6_bespoke/sprites/bespoke_poi_sw_xiyou_lingshan_golden_staff.png",
+      "sprite_key": "bespoke_poi_sw_xiyou_lingshan_golden_staff",
+      "sprite_scale": 1.12,
       "local_x": 0.8,
       "local_y": 0.74,
       "x": 1698,
@@ -9173,9 +9173,9 @@
       "region_id": "sw_zhenwu_tomb",
       "category": "dungeon",
       "building_layer": "ruin",
-      "sprite": "../assets/v3/sprites/bldg_ancient_ruin.png",
-      "sprite_key": "bldg_ancient_ruin",
-      "sprite_scale": 0.72,
+      "sprite": "../assets/v6_bespoke/sprites/bespoke_poi_sw_zhenwu_tomb_chambers.png",
+      "sprite_key": "bespoke_poi_sw_zhenwu_tomb_chambers",
+      "sprite_scale": 1.12,
       "local_x": 0.52,
       "local_y": 0.44,
       "x": 2284,
@@ -9757,9 +9757,9 @@
       "region_id": "sw_shenmo_nujiang",
       "category": "port",
       "building_layer": "ruin",
-      "sprite": "../assets/v3/sprites/bldg_ancient_ruin.png",
-      "sprite_key": "bldg_ancient_ruin",
-      "sprite_scale": 0.72,
+      "sprite": "../assets/v6_bespoke/sprites/bespoke_poi_sw_shenmo_nujiang_river.png",
+      "sprite_key": "bespoke_poi_sw_shenmo_nujiang_river",
+      "sprite_scale": 1.12,
       "local_x": 0.66,
       "local_y": 0.56,
       "x": 3895,
@@ -10357,9 +10357,9 @@
       "region_id": "sw_xiyou_tianting",
       "category": "pass",
       "building_layer": "ruin",
-      "sprite": "../assets/v3/sprites/bldg_ancient_ruin.png",
-      "sprite_key": "bldg_ancient_ruin",
-      "sprite_scale": 0.72,
+      "sprite": "../assets/v6_bespoke/sprites/bespoke_poi_sw_xiyou_tianting_south_gate.png",
+      "sprite_key": "bespoke_poi_sw_xiyou_tianting_south_gate",
+      "sprite_scale": 1.12,
       "local_x": 0.24,
       "local_y": 0.36,
       "x": 2195,
@@ -10803,9 +10803,9 @@
       "region_id": "sw_zhixu_qingwei",
       "category": "dungeon",
       "building_layer": "ruin",
-      "sprite": "../assets/v3/sprites/bldg_ancient_ruin.png",
-      "sprite_key": "bldg_ancient_ruin",
-      "sprite_scale": 0.72,
+      "sprite": "../assets/v6_bespoke/sprites/bespoke_poi_sw_zhixu_qingwei_ice_wall.png",
+      "sprite_key": "bespoke_poi_sw_zhixu_qingwei_ice_wall",
+      "sprite_scale": 1.12,
       "local_x": 0.22,
       "local_y": 0.38,
       "x": 5133,
@@ -11045,9 +11045,9 @@
       "region_id": "sw_zhenkong",
       "category": "dungeon",
       "building_layer": "ruin",
-      "sprite": "../assets/v3/sprites/bldg_ancient_ruin.png",
-      "sprite_key": "bldg_ancient_ruin",
-      "sprite_scale": 0.72,
+      "sprite": "../assets/v6_bespoke/sprites/bespoke_poi_sw_zhenkong_liuhun.png",
+      "sprite_key": "bespoke_poi_sw_zhenkong_liuhun",
+      "sprite_scale": 1.12,
       "local_x": 0.84,
       "local_y": 0.25,
       "x": 5591,
@@ -11246,9 +11246,9 @@
       "region_id": "sw_wanxiang_longtai",
       "category": "dungeon",
       "building_layer": "ruin",
-      "sprite": "../assets/v3/sprites/bldg_ancient_ruin.png",
-      "sprite_key": "bldg_ancient_ruin",
-      "sprite_scale": 0.72,
+      "sprite": "../assets/v6_bespoke/sprites/bespoke_poi_sw_wanxiang_longtai_yongsheng.png",
+      "sprite_key": "bespoke_poi_sw_wanxiang_longtai_yongsheng",
+      "sprite_scale": 1.12,
       "local_x": 0.82,
       "local_y": 0.31,
       "x": 4044,
@@ -11388,9 +11388,9 @@
       "plane": "cosmos",
       "category": "dungeon",
       "building_layer": "ruin",
-      "sprite_key": "bldg_ancient_ruin",
-      "sprite": "../assets/v3/sprites/bldg_ancient_ruin.png",
-      "sprite_scale": 0.92,
+      "sprite_key": "bespoke_poi_sw_sunv_peak",
+      "sprite": "../assets/v6_bespoke/sprites/bespoke_poi_sw_sunv_peak.png",
+      "sprite_scale": 1.12,
       "local_x": 0.75,
       "local_y": 0.22,
       "x": 4620,
@@ -11966,21 +11966,23 @@
     {
       "id": "poi_jushenzhuang",
       "name": "聚神庄",
-      "region_id": "zone_jiangdong",
-      "plane": "real",
+      "region_id": "sw_zhenwu_tomb",
+      "plane": "cosmos",
       "category": "clan",
       "building_layer": "clan",
       "sprite_key": "l2_courtyard_quarters",
       "sprite": "../assets/v3/sprites/l2_courtyard_quarters.png",
-      "sprite_scale": 0.84,
-      "x": 4332,
-      "y": 2195,
+      "sprite_scale": 0.9,
+      "x": 2079,
+      "y": 2542,
       "first_chapter": "第3卷第145章",
-      "canon_note": "江东腹地重要庄院（52次/16章）。",
-      "realm_tier": "外景",
-      "faction": "世家",
+      "canon_note": "九乡世界外围核心庄院，皇甫庄主与皇甫夫人坐镇，第3卷「再入九乡」与第4卷「重返九乡」主舞台（52次/16章）。",
+      "realm_tier": "外景—法身",
+      "faction": "九乡",
       "tier": 2,
-      "has_interior": false
+      "has_interior": false,
+      "local_x": 0.14,
+      "local_y": 0.18
     },
     {
       "id": "poi_xingyunzhuang",
@@ -12004,21 +12006,65 @@
     {
       "id": "poi_huangfuzhuang",
       "name": "皇甫庄",
-      "region_id": "zone_beizhou",
-      "plane": "real",
+      "region_id": "sw_zhenwu_tomb",
+      "plane": "cosmos",
       "category": "clan",
       "building_layer": "clan",
       "sprite_key": "l2_courtyard_quarters",
       "sprite": "../assets/v3/sprites/l2_courtyard_quarters.png",
-      "sprite_scale": 0.84,
-      "x": 4116,
-      "y": 968,
+      "sprite_scale": 0.9,
+      "x": 2197,
+      "y": 2542,
       "first_chapter": "第3卷第223章",
-      "canon_note": "皇甫庄主与皇甫夫人坐镇，雪夜一线舞台（22次/7章）。",
+      "canon_note": "九乡世界皇甫家外院，第3卷雪夜与神宵矛法一线舞台（22次/7章）。",
       "realm_tier": "外景—法身",
-      "faction": "北周",
+      "faction": "九乡",
       "tier": 2,
-      "has_interior": false
+      "has_interior": false,
+      "local_x": 0.36,
+      "local_y": 0.18
+    },
+    {
+      "id": "poi_sw_zhenwu_tomb_yuexiang",
+      "name": "月之乡·洗月居",
+      "region_id": "sw_zhenwu_tomb",
+      "plane": "cosmos",
+      "category": "sect",
+      "building_layer": "sect",
+      "sprite_key": "bldg_langya_lake",
+      "sprite": "../assets/v3/sprites/bldg_langya_lake.png",
+      "sprite_scale": 0.9,
+      "x": 2262,
+      "y": 2859,
+      "first_chapter": "第3卷第222章",
+      "canon_note": "九乡之一，洗月先生与洗月真人一脉所在，牵动聚神庄联姻与玄武佩之争。",
+      "realm_tier": "外景—法身",
+      "faction": "九乡",
+      "tier": 2,
+      "has_interior": false,
+      "local_x": 0.48,
+      "local_y": 0.84
+    },
+    {
+      "id": "poi_sw_zhenwu_tomb_tianxiang",
+      "name": "天之乡·九乡仙地",
+      "region_id": "sw_zhenwu_tomb",
+      "plane": "cosmos",
+      "category": "sect",
+      "building_layer": "sect",
+      "sprite_key": "bldg_daoist_palace",
+      "sprite": "../assets/v3/sprites/bldg_daoist_palace.png",
+      "sprite_scale": 0.9,
+      "x": 2338,
+      "y": 2533,
+      "first_chapter": "第3卷第224章",
+      "canon_note": "九乡仙乡之首，天之乡主人与秦卿一线所在，遥应真武疑冢秘境。",
+      "realm_tier": "外景—法身",
+      "faction": "九乡",
+      "tier": 2,
+      "has_interior": false,
+      "local_x": 0.62,
+      "local_y": 0.16
     },
     {
       "id": "poi_yuanjuesi",
@@ -12162,9 +12208,9 @@
       "plane": "cosmos",
       "category": "dungeon",
       "building_layer": "ruin",
-      "sprite_key": "bldg_ancient_ruin",
-      "sprite": "../assets/v3/sprites/bldg_ancient_ruin.png",
-      "sprite_scale": 0.9,
+      "sprite_key": "bespoke_poi_mw_28realms",
+      "sprite": "../assets/v6_bespoke/sprites/bespoke_poi_mw_28realms.png",
+      "sprite_scale": 1.12,
       "x": 4965,
       "y": 1622,
       "first_chapter": "第6卷第40章",
@@ -29838,27 +29884,6 @@
     },
     {
       "id": "rt_geo_full_32",
-      "from": "poi_huangfuzhuang",
-      "to": "poi_lulong",
-      "from_plane": "real",
-      "to_plane": "real",
-      "type": "imperial_road",
-      "label": "皇甫庄卢龙道",
-      "waypoints": [
-        [
-          4116,
-          968
-        ],
-        [
-          3994,
-          898
-        ]
-      ],
-      "distance_li": 0,
-      "travel_days": 0.0
-    },
-    {
-      "id": "rt_geo_full_33",
       "from": "poi_huguoguan",
       "to": "poi_shendu",
       "from_plane": "real",
@@ -29879,7 +29904,7 @@
       "travel_days": 0.0
     },
     {
-      "id": "rt_geo_full_34",
+      "id": "rt_geo_full_33",
       "from": "poi_jinguangdong",
       "to": "poi_weishan",
       "from_plane": "real",
@@ -29900,7 +29925,7 @@
       "travel_days": 0.0
     },
     {
-      "id": "rt_geo_full_35",
+      "id": "rt_geo_full_34",
       "from": "poi_jiutouchong_dong",
       "to": "poi_xueyijiao",
       "from_plane": "real",
@@ -29921,21 +29946,42 @@
       "travel_days": 0.0
     },
     {
-      "id": "rt_geo_full_36",
+      "id": "rt_geo_full_35",
       "from": "poi_jushenzhuang",
-      "to": "poi_longtai",
-      "from_plane": "real",
-      "to_plane": "real",
-      "type": "imperial_road",
-      "label": "聚神庄龙台道",
+      "to": "poi_huangfuzhuang",
+      "from_plane": "cosmos",
+      "to_plane": "cosmos",
+      "type": "mountain_trail",
+      "label": "九乡雪夜山道",
       "waypoints": [
         [
-          4332,
-          2195
+          2079,
+          2542
         ],
         [
-          4485,
-          2143
+          2197,
+          2542
+        ]
+      ],
+      "distance_li": 0,
+      "travel_days": 0.0
+    },
+    {
+      "id": "rt_geo_full_36",
+      "from": "poi_jushenzhuang",
+      "to": "poi_sw_zhenwu_tomb_valley",
+      "from_plane": "cosmos",
+      "to_plane": "cosmos",
+      "type": "mountain_trail",
+      "label": "聚神庄红河谷径",
+      "waypoints": [
+        [
+          2079,
+          2542
+        ],
+        [
+          2111,
+          2840
         ]
       ],
       "distance_li": 0,
@@ -29943,6 +29989,48 @@
     },
     {
       "id": "rt_geo_full_37",
+      "from": "poi_sw_zhenwu_tomb_yuexiang",
+      "to": "poi_sw_zhenwu_tomb_valley",
+      "from_plane": "cosmos",
+      "to_plane": "cosmos",
+      "type": "mountain_trail",
+      "label": "月之乡山道",
+      "waypoints": [
+        [
+          2262,
+          2859
+        ],
+        [
+          2111,
+          2840
+        ]
+      ],
+      "distance_li": 0,
+      "travel_days": 0.0
+    },
+    {
+      "id": "rt_geo_full_38",
+      "from": "poi_sw_zhenwu_tomb_tianxiang",
+      "to": "poi_huangfuzhuang",
+      "from_plane": "cosmos",
+      "to_plane": "cosmos",
+      "type": "mountain_trail",
+      "label": "天之乡仙道",
+      "waypoints": [
+        [
+          2338,
+          2533
+        ],
+        [
+          2197,
+          2542
+        ]
+      ],
+      "distance_li": 0,
+      "travel_days": 0.0
+    },
+    {
+      "id": "rt_geo_full_39",
       "from": "poi_luocheng",
       "to": "poi_shendu",
       "from_plane": "real",
@@ -29963,7 +30051,7 @@
       "travel_days": 0.0
     },
     {
-      "id": "rt_geo_full_38",
+      "id": "rt_geo_full_40",
       "from": "poi_meishan",
       "to": "poi_chunyang",
       "from_plane": "real",
@@ -29984,7 +30072,7 @@
       "travel_days": 0.0
     },
     {
-      "id": "rt_geo_full_39",
+      "id": "rt_geo_full_41",
       "from": "poi_nujiang",
       "to": "poi_nanzhou",
       "from_plane": "real",
@@ -30005,7 +30093,7 @@
       "travel_days": 0.0
     },
     {
-      "id": "rt_geo_full_40",
+      "id": "rt_geo_full_42",
       "from": "poi_qinghui_shimiao",
       "to": "poi_tanhan",
       "from_plane": "real",
@@ -30026,7 +30114,7 @@
       "travel_days": 0.0
     },
     {
-      "id": "rt_geo_full_41",
+      "id": "rt_geo_full_43",
       "from": "poi_shangying",
       "to": "poi_changle",
       "from_plane": "real",
@@ -30047,7 +30135,7 @@
       "travel_days": 0.0
     },
     {
-      "id": "rt_geo_full_42",
+      "id": "rt_geo_full_44",
       "from": "poi_tianzhushan",
       "to": "poi_shuiyue",
       "from_plane": "real",
@@ -30068,7 +30156,7 @@
       "travel_days": 0.0
     },
     {
-      "id": "rt_geo_full_43",
+      "id": "rt_geo_full_45",
       "from": "poi_xingyunzhuang",
       "to": "poi_yanyushan",
       "from_plane": "real",
@@ -30089,7 +30177,7 @@
       "travel_days": 0.0
     },
     {
-      "id": "rt_geo_full_44",
+      "id": "rt_geo_full_46",
       "from": "poi_xingyunzhuang",
       "to": "poi_yingcheng",
       "from_plane": "real",
@@ -30110,7 +30198,7 @@
       "travel_days": 0.0
     },
     {
-      "id": "rt_geo_full_45",
+      "id": "rt_geo_full_47",
       "from": "poi_xueshengong",
       "to": "poi_bayangu",
       "from_plane": "real",
@@ -30131,7 +30219,7 @@
       "travel_days": 0.0
     },
     {
-      "id": "rt_geo_full_46",
+      "id": "rt_geo_full_48",
       "from": "poi_yanyushan",
       "to": "poi_yingcheng",
       "from_plane": "real",
@@ -30152,7 +30240,7 @@
       "travel_days": 0.0
     },
     {
-      "id": "rt_geo_full_47",
+      "id": "rt_geo_full_49",
       "from": "poi_yuanjuesi",
       "to": "poi_shendu",
       "from_plane": "real",
@@ -30173,7 +30261,7 @@
       "travel_days": 0.0
     },
     {
-      "id": "rt_geo_full_48",
+      "id": "rt_geo_full_50",
       "from": "poi_yuqinggong",
       "to": "poi_yuxugong",
       "from_plane": "real",
