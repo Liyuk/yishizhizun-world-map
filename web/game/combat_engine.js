@@ -3,8 +3,8 @@
 
   var REALMS = [
     { id: 0, name: "蓄气", key: "xuqi_kaiqiao", mul: 1.00, statMul: 1.00, hpMul: 1.00 },
-    { id: 1, name: "开窍", key: "xuqi_kaiqiao", mul: 1.45, statMul: 1.45, hpMul: 1.60 },
-    { id: 2, name: "外景", key: "waijing", mul: 2.35, statMul: 2.35, hpMul: 2.80 },
+    { id: 1, name: "开窍", key: "xuqi_kaiqiao", mul: 1.042, statMul: 1.042, hpMul: 1.085 },
+    { id: 2, name: "外景", key: "waijing", mul: 1.75, statMul: 1.75, hpMul: 2.15 },
     { id: 3, name: "法身", key: "fashen", mul: 3.90, statMul: 3.90, hpMul: 5.00 },
     { id: 4, name: "传说", key: "chuanshuo_zaohua_bian", mul: 6.60, statMul: 6.60, hpMul: 9.20 },
     { id: 5, name: "造化", key: "chuanshuo_zaohua_bian", mul: 11.20, statMul: 11.20, hpMul: 16.80 },
@@ -355,8 +355,8 @@
       techniques: makeTechniques(cfg, wk, skills, wuxing), skillCdMs: Object.fromEntries(SLOTS.map(slot => [slot, 0])),
       atkProgress: clamp(cfg.atkProgress ?? 0, 0, 100), moveProgress: 0, strideRemaining: 0,
       moveIntent: Object.hasOwn(INTENTS, cfg.moveIntent) ? cfg.moveIntent : "hold",
-      qi: clamp((cfg.qi ?? cfg.breath ?? 48) - (cfg.hungry ? 15 : 0), 0, 100), stance: clamp(cfg.stance ?? 48, 0, 100),
-      stanceOrbs: (cfg.stanceOrbs || ORBS.slice(0, clamp(cfg.orbs ?? 0, 0, 6))).filter(orb => ORBS.includes(orb)).slice(-6),
+      qi: clamp((cfg.qi ?? cfg.breath ?? 48) + (Number(cfg.talentMods?.openingQiBonus ?? stats?.talentMods?.combat?.openingQiBonus) || 0) - (cfg.hungry ? 15 : 0), 0, 100), stance: clamp(cfg.stance ?? 48, 0, 100),
+      stanceOrbs: (cfg.stanceOrbs || ORBS.slice(0, clamp((cfg.orbs ?? 0) + Math.round(Number(cfg.talentMods?.openingStanceOrbs ?? stats?.talentMods?.combat?.openingStanceOrbs) || 0), 0, 6))).filter(orb => ORBS.includes(orb)).slice(-6),
       casting: null, ...Object.fromEntries(TIMERS.map(key => [key, 0])), aiThinkMs: 0,
       maxOuter, maxInner, maxGuard, guard: maxGuard,
       outerDamage: Math.round(clamp(cfg.outerDamage ?? maxOuter * (1 - clamp(cfg.outer ?? 100, 0, 100) / 100), 0, maxOuter)),
@@ -384,7 +384,12 @@
       guardIgnore: Number(cfg.talentMods?.guardIgnorePct ?? stats?.talentMods?.combat?.guardIgnorePct) || 0,
       reflectBonus: Number(cfg.talentMods?.reflectPct ?? stats?.talentMods?.combat?.reflectPct) || 0,
       dmgReduce: Number(cfg.talentMods?.dmgReducePct ?? stats?.talentMods?.combat?.dmgReducePct) || 0,
-      healBonus: Number(cfg.talentMods?.healMul ?? stats?.talentMods?.combat?.healMul) || 0
+      healBonus: Number(cfg.talentMods?.healMul ?? stats?.talentMods?.combat?.healMul) || 0,
+      guardBreakBonus: Number(cfg.talentMods?.guardBreakBonus ?? stats?.talentMods?.combat?.guardBreakBonus) || 0,
+      atkSpeedBonus: Number(cfg.talentMods?.atkSpeedBonus ?? stats?.talentMods?.combat?.atkSpeedBonus) || 0,
+      skillCdReducePct: Number(cfg.talentMods?.skillCdReducePct ?? stats?.talentMods?.combat?.skillCdReducePct) || 0,
+      skillSealBonus: Number(cfg.talentMods?.skillSealBonus ?? stats?.talentMods?.combat?.skillSealBonus) || 0,
+      critExtraOrbChance: Number(cfg.talentMods?.critExtraOrbChance ?? stats?.talentMods?.combat?.critExtraOrbChance) || 0
     };
   }
 
@@ -434,11 +439,11 @@
 
   // Player-only balance for the three Shaolin martial-art archetypes.
   const MARTIAL_BALANCE = {
-    "燃木刀法": { damage: 0.91, hp: 0.90 },
-    "阿难破戒刀法": { damage: 0.91, hp: 0.90 },
+    "燃木刀法": { damage: 0.90, hp: 0.90 },
+    "阿难破戒刀法": { damage: 0.90, hp: 0.90 },
     "罗汉拳": { damage: 0.95, hp: 0.91 },
-    "韦陀杵": { damage: 0.80, hp: 0.75 },
-    "伏魔杖法": { damage: 0.80, hp: 0.75 }
+    "韦陀杵": { damage: 0.81, hp: 0.76 },
+    "伏魔杖法": { damage: 0.81, hp: 0.76 }
   };
 
   function applyMartialBalance(f, cfg) {
@@ -682,10 +687,10 @@
     const pierceInner = attacker.pierceInner * (skill ? 1.27 : 1) * (bonus ? 1.12 : 1);
     const outerDefense = defender.guardOuter * shield / Math.max(1, pierceOuter);
     const innerDefense = defender.guardInner * shield / Math.max(1, pierceInner);
-    const guardLoss = Math.min(defender.guard, raw * 0.55);
+    const guardLoss = Math.min(defender.guard, raw * 0.55 * (1 + clamp(attacker.guardBreakBonus || 0, 0, 0.35)));
     defender.guard -= guardLoss;
     const realmGap = (defender.realmIdx || 0) - (attacker.realmIdx || 0);
-    const realmPressure = realmGap <= 0 ? 1 : (realmGap === 1 ? (skill ? 0.88 : 0.78) : Math.max(0.16, 0.38 / realmGap));
+    const realmPressure = realmGap <= 0 ? 1 : (realmGap === 1 ? (skill ? 1.0 : 0.94) : Math.max(0.16, 0.38 / realmGap));
     const dmgMit = 1 - clamp(defender.dmgReduce || 0, -0.12, 0.15);
     const power = (raw - guardLoss * 0.53) * realmPressure * dmgMit;
     const outer = power * form.outerRatio * attacker.outerPower * partPenalty(attacker, "hand", 0.29);
@@ -698,12 +703,12 @@
       outer * scale(outerDefense) * (outerRebound ? (perfectGuard ? 0.56 : 0.78) : 1), inner * scale(innerDefense) * (innerRebound ? (perfectGuard ? 0.56 : 0.78) : 1));
     if (!skill) {
       attacker.stanceOrbs.push(orb);
-      if (crit) attacker.stanceOrbs.push(weapon.stances[(weapon.stances.indexOf(orb) + 1) % weapon.stances.length]);
+      if (crit || (attacker.critExtraOrbChance > 0 && rand() < attacker.critExtraOrbChance)) attacker.stanceOrbs.push(weapon.stances[(weapon.stances.indexOf(orb) + 1) % weapon.stances.length]);
       if (attacker.stanceOrbs.length > 6) attacker.stanceOrbs.splice(0, attacker.stanceOrbs.length - 6);
       recover(attacker, 10, 12);
     }
     const penetration = Math.max(form.outerRatio > 0 ? 1 / outerDefense : 0, form.innerRatio > 0 ? 1 / innerDefense : 0);
-    const seal = orb === "点" && rand() < clamp((skill ? 0.62 : 0.23) + (hitRatio - 1) * 0.15 -
+    const seal = (orb === "点" || (skill && attacker.skillSealBonus > 0)) && rand() < clamp((skill ? 0.62 : 0.23) + (skill ? (attacker.skillSealBonus || 0) : 0) + (hitRatio - 1) * 0.15 -
       defender.dingli * partPenalty(defender, "head", 0.35) * 0.002, 0.03, 0.82);
     const parried = outerRebound || innerRebound;
     const blocked = parried || (defender.guardBuffMs > 0 && guardLoss > 0);
@@ -735,7 +740,7 @@
   function completeCast(match, events, f) {
     const skill = f.casting;
     f.casting = null;
-    f.skillCdMs[skill.slot] = skill.cooldownMs;
+    f.skillCdMs[skill.slot] = Math.round(skill.cooldownMs * (1 - clamp(f.skillCdReducePct || 0, 0, 0.25)));
     if (skill.kind === "cuipo") {
       strike(match, events, f, match[opponent(f.side)], skill);
       return;
@@ -776,7 +781,7 @@
       const castSpeed = (f.casting.kind === "cuipo" && f.footworkBuffMs > 0) ? 1.28 : 1;
       f.casting.progress = clamp(f.casting.progress + 100 * dt * castSpeed / f.casting.durationMs, 0, 100);
     } else {
-      const speed = weaponOf(f).speed * (35 + f.shenfa * 0.44 + f.swift * 0.05);
+      const speed = weaponOf(f).speed * (35 + f.shenfa * 0.44 + f.swift * 0.05) * (1 + clamp(f.atkSpeedBonus || 0, -0.15, 0.20));
       f.atkProgress = Math.min(100, f.atkProgress + seconds * speed * (f.footworkBuffMs > 0 ? 1.28 : 1) *
         partPenalty(f, "hand", 0.32) * (f.sealTimerMs > 0 ? 0.70 : 1));
     }
@@ -801,9 +806,9 @@
     if (f.aiThinkMs > 0 || f.casting || f.stunMs > 0) return;
     const tier = profile || (f.side === "left" ? (match.aiLeftProfile || "optimal") : (match.aiRightProfile || "enemy"));
     if (tier === "casual") {
-      f.aiThinkMs = 920 + Math.round(rand() * 380);
+      f.aiThinkMs = 700 + Math.round(rand() * 240);
     } else if (tier === "optimal") {
-      f.aiThinkMs = 100;
+      f.aiThinkMs = 320;
     } else {
       f.aiThinkMs = 680;
     }

@@ -479,7 +479,7 @@ console.log("Cap violations:", capViolations.length);
 console.log("Capped pctStats:", maxComboMod.pctStats);
 console.log("Capped combat:", maxComboMod.combat);
 
-console.log("\n=== 4. LEGACY SYNTHETIC SHAOLIN XUQI 3 BUILDS WIN RATES (N=" + TRIALS + " fights each) ===");
+console.log("\n=== 4. [参考用/非真实配装] SYNTHETIC HARNESS (以第5节真实少林配装为准) (N=" + TRIALS + " fights each) ===");
 console.log(JSON.stringify(battleReport, null, 2));
 
 const campaignReport = runCampaignBenchmark(TRIALS);
@@ -494,6 +494,10 @@ for (const [name, rows] of Object.entries(campaignReport)) {
   check(parseFloat(rows.normal.boss) >= 60, "normal boss (>=60%)", rows.normal.boss);
   check(parseFloat(rows.strongest.boss) <= 95, "strongest boss (<=95%)", rows.strongest.boss);
   check(parseFloat(rows.negative.boss) >= 35, "negative boss (>=35%)", rows.negative.boss);
+  const hiC = parseFloat(rows.normal.higherCasual);
+  check(hiC >= 20 && hiC <= 45, "normal higherCasual (20-45%)", rows.normal.higherCasual);
+  const hiO = parseFloat(rows.normal.higherOptimal);
+  check(hiO >= 55 && hiO <= 80, "normal higherOptimal (55-80%)", rows.normal.higherOptimal);
 }
 console.log("\n=== CAMPAIGN TARGET CHECK ===");
 if (failures.length) { console.error(failures.join("\n")); process.exitCode = 1; }

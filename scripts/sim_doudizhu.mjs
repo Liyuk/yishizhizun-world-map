@@ -128,3 +128,17 @@ if (N < 500) { console.log("FAIL 自对弈不足 500 场"); process.exit(1); }
 if (game < 0.55 || game > 0.75) { console.log("FAIL 玩家方胜率不在 55–75%"); process.exit(1); }
 console.log("自对弈 " + N + " 场无死循环，胜率在休闲区间");
 if (failures) { console.log("存在失败: " + failures); process.exit(1); }
+
+// STRICT AIRPLANE TESTS
+{
+  const mk = (ranks) => ranks.map((r, i) => ({ id: i + 1, rank: r, suit: r >= 16 ? "joker" : ["spade","heart","club","diamond"][i % 4] }));
+  const assertEq = (a, b, msg) => { if (a !== b) throw new Error(msg + ": got " + a + " expected " + b); };
+  assertEq(R.classify(mk([3,3,3,4,4,4]))?.type, "plane", "pure plane");
+  assertEq(R.classify(mk([3,3,3,4,4,4,5,6]))?.type, "plane1", "valid plane1");
+  assertEq(R.classify(mk([3,3,3,4,4,4,5,5,6,6]))?.type, "plane2", "valid plane2");
+  assertEq(R.classify(mk([3,3,3,4,4,4,16,17])), null, "plane1 with rocket must be rejected");
+  assertEq(R.classify(mk([3,3,3,3,4,4,4,5])), null, "plane1 using 4th body card must be rejected");
+  assertEq(R.classify(mk([3,3,3,4,4,4,5,5,5,5])), null, "plane2 with quad as 2 pairs must be rejected");
+  assertEq(R.classify(mk([3,3,3,4,4,4,5,5,6,6,7,7])), null, "wrong wing count must be rejected");
+  console.log("Strict airplane validation: PASS");
+}

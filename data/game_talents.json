@@ -246,7 +246,35 @@
       "min": -0.55,
       "max": 0.35
     },
-    "combinedOuterAtkCap": 0.16
+    "combinedOuterAtkCap": 0.16,
+    "guardBreakBonus": {
+      "min": 0,
+      "max": 0.35
+    },
+    "openingStanceOrbs": {
+      "min": 0,
+      "max": 2
+    },
+    "atkSpeedBonus": {
+      "min": -0.1,
+      "max": 0.16
+    },
+    "openingQiBonus": {
+      "min": 0,
+      "max": 30
+    },
+    "skillCdReducePct": {
+      "min": 0,
+      "max": 0.18
+    },
+    "skillSealBonus": {
+      "min": 0,
+      "max": 0.2
+    },
+    "critExtraOrbChance": {
+      "min": 0,
+      "max": 0.65
+    }
   },
   "diminishingRule": {
     "sameStatOnItemAllowed": false,
@@ -274,11 +302,11 @@
       "acquirable": false,
       "removable": false,
       "legacyName": "天生神力",
-      "desc": "自幼筋骨雄健，举鼎扛石如常，拳刀所至势大力沉。",
+      "desc": "自幼筋骨雄健，举鼎扛石如常；普攻与摧破额外削减敌方 22% 护体。",
       "effects": {
         "bili": 2,
         "maxHpPct": 0.035,
-        "outerAtkPct": 0.035
+        "guardBreakBonus": 0.22
       },
       "acquireHint": "先天命格"
     },
@@ -429,12 +457,12 @@
       "rollable": true,
       "acquirable": false,
       "removable": false,
-      "desc": "隐合太古缩地成寸之理，进退只在一瞬之间。",
+      "desc": "隐合太古缩地成寸之理；开战自带 1 枚式珠，出招读条加快 8%。",
       "effects": {
         "shenfa": 3,
         "speedPct": 0.042,
-        "dodgePct": 0.035,
-        "critChance": 0.01
+        "openingStanceOrbs": 1,
+        "atkSpeedBonus": 0.08
       },
       "acquireHint": "先天异数"
     },
@@ -500,11 +528,12 @@
       "rollable": true,
       "acquirable": false,
       "removable": false,
-      "desc": "胎中自带一缕纯阳先天炁，内功威力与回气俱属上乘。",
+      "desc": "胎中自带一缕纯阳先天炁；开战初始提气 +18，招式回息缩短 8%。",
       "effects": {
         "zhenqi": 3,
         "innerAtkPct": 0.039,
-        "qiRatePct": 0.042
+        "openingQiBonus": 18,
+        "skillCdReducePct": 0.08
       },
       "acquireHint": "先天异数"
     },
@@ -1576,13 +1605,14 @@
         "type": "art_master",
         "artRegex": "刀"
       },
-      "desc": "刀势如破戒狂澜，斩击无视部分护体。",
+      "desc": "刀势如破戒狂澜；催破无视 8% 护体，命中时破绽封穴率额外 +10%。",
       "effects": {
         "weaponKinds": [
           "blade"
         ],
         "weaponAtkPct": 0.028,
-        "guardIgnorePct": 0.028,
+        "guardIgnorePct": 0.08,
+        "skillSealBonus": 0.1,
         "pierce": 2
       }
     },
@@ -1618,14 +1648,15 @@
         "artRegex": "剑",
         "practice": 50
       },
-      "desc": "手腕灵动，持剑刺撩精准更胜从前。",
+      "desc": "手腕灵动，持剑出招加快 5%，普攻命中时有半数机会额外蓄 1 枚式珠。",
       "effects": {
         "weaponKinds": [
           "sword",
           "dagger"
         ],
         "weaponAtkPct": 0.021,
-        "critChance": 0.007
+        "atkSpeedBonus": 0.05,
+        "critExtraOrbChance": 0.5
       }
     },
     {

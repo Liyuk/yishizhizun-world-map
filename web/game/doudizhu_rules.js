@@ -65,21 +65,24 @@
         const seq = tripleRanks.slice(i, i + k);
         if (!isConsecutive(seq)) continue;
         const body = new Set(seq);
-        const rest = cards.filter(c => !(body.has(c.rank) && cnt.get(c.rank) >= 3));
-        // 主体若有 4 张，多出的一张算翼
         let extra = 0;
         for (const r of seq) extra += cnt.get(r) - 3;
+        const rest = cards.filter(c => !body.has(c.rank));
         const wings = rest.length;
-        if (wings === 0 && n === 3 * k) return { type: "plane", rank: seq[0], len: k };
-        if (n === 4 * k) {
-          // 带单：翼不能是王炸两张之外的限制，允许任意单牌（含拆对）
-          return { type: "plane1", rank: seq[0], len: k };
-        }
-        if (n === 5 * k) {
+        if (extra === 0 && wings === 0 && n === 3 * k) return { type: "plane", rank: seq[0], len: k };
+        if (extra === 0 && n === 4 * k && wings === k) {
+          // 严格飞机带单：翼不可含主体同点数、不可含王炸、不可含炸弹（四张同点数）
           const rc = countRanks(rest);
-          const allPairs = [...rc.values()].every(v => v % 2 === 0) && extra % 2 === 0;
-          const wingPairs = wings / 2;
-          if (allPairs && wingPairs === k) return { type: "plane2", rank: seq[0], len: k };
+          const hasRocket = Boolean(rc.get(16) && rc.get(17));
+          const hasQuad = [...rc.values()].some(v => v >= 4);
+          if (!hasRocket && !hasQuad) return { type: "plane1", rank: seq[0], len: k };
+        }
+        if (extra === 0 && n === 5 * k && wings === 2 * k) {
+          // 严格飞机带对：翼必须为 k 个不同对子（不可含大小王或四张拆两对）
+          const rc = countRanks(rest);
+          const hasJoker = Boolean(rc.get(16) || rc.get(17));
+          const allStrictPairs = [...rc.values()].every(v => v === 2);
+          if (!hasJoker && allStrictPairs && rc.size === k) return { type: "plane2", rank: seq[0], len: k };
         }
       }
     }

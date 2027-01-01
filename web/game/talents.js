@@ -44,7 +44,7 @@ var EMBEDDED_TALENTS_DATA = {"version":2,"maxActiveTalents":6,"creationRoll":{"t
   var ATTR_KEYS = ["bili", "gengu", "shenfa", "zhenqi", "wuxing", "dingli"];
   var FLAT_STAT_KEYS = ["maxHp", "maxGuard", "outerAtk", "innerAtk", "pierce", "dodge", "speed", "qiRate", "resistSeal"];
   var PCT_STAT_KEYS = ["maxHpPct", "maxGuardPct", "outerAtkPct", "innerAtkPct", "piercePct", "dodgePct", "speedPct", "qiRatePct", "resistSealPct", "weaponAtkPct"];
-  var COMBAT_KEYS = ["critChance", "critDmgPct", "skillPowerPct", "guardIgnorePct", "reflectPct", "dmgReducePct", "healMul"];
+  var COMBAT_KEYS = ["critChance", "critDmgPct", "skillPowerPct", "guardIgnorePct", "reflectPct", "dmgReducePct", "healMul", "guardBreakBonus", "openingStanceOrbs", "atkSpeedBonus", "openingQiBonus", "skillCdReducePct", "skillSealBonus", "critExtraOrbChance"];
   var ECON_KEYS = ["meritMul", "practiceMul", "shopDiscountDelta", "rationMulDelta", "startSilver"];
   var SPECIAL_DIMINISH_KEYS = { critChance: true, critDmgPct: true, skillPowerPct: true, guardIgnorePct: true, reflectPct: true, dmgReducePct: true };
 

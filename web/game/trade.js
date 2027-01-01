@@ -547,47 +547,6 @@
     return { ok: true, good: q.good, qty: qty, unitPrice: q.buyPrice, totalCost: totalCost, message: "已购入「" + q.good.name + "」×" + qty + "（花费 " + totalCost + " 两）" };
   }
 
-  // Progressive levy on profitable sales; shared by city markets and small-world merchants.
-  function getProfitLevy(st, profit, opts) {
-    st = st || (gs() ? gs().get() : {}) || {};
-    opts = opts || {};
-    var cfg = DATA && DATA.pricing && DATA.pricing.profitLevy;
-    if (!cfg) return { tax: 0, ledger: null };
-    var realms = Object.keys(cfg.allowances);
-    var realm = realms.find(function (r) { return String(st.realm || "蓄气").indexOf(r) >= 0; }) || realms[0];
-    var allowance = cfg.allowances[realm];
-    var day = currentDay(st);
-    var period = Math.floor((Math.max(1, day) - 1) / cfg.periodDays);
-    var prev = st.tradeMarket && st.tradeMarket.profitLevy;
-    var gross = prev && prev.period === period ? Math.max(0, Number(prev.gross) || 0) : 0;
-    var gain = Math.max(0, Number(profit) || 0);
-    function total(g) {
-      var mid = Math.min(Math.max(0, g - allowance), allowance);
-      var high = Math.max(0, g - 2 * allowance);
-      return Math.floor(mid * cfg.middleRate + high * cfg.highRate + 1e-9);
-    }
-    return {
-      realm: realm,
-      allowance: allowance,
-      gross: gross,
-      remaining: Math.max(0, allowance - gross),
-      middleRate: cfg.middleRate,
-      highRate: cfg.highRate,
-      periodDays: cfg.periodDays,
-      refreshIn: (period + 1) * cfg.periodDays - Math.max(1, day) + 1,
-      tax: Math.max(0, total(gross + gain) - total(gross)),
-      ledger: { period: period, gross: gross + gain }
-    };
-  }
-
-  function levyInfoText(st) {
-    var l = getProfitLevy(st, 0);
-    if (!l.ledger) return "";
-    return "行商盈税：本期剩余免征额度 " + l.remaining + " / " + l.allowance + " 两，" + l.refreshIn + " 日内刷新（每 " + l.periodDays +
-      " 日，各地与小世界共用）。超出后的下一段 " + l.allowance + " 两征收 " + Math.round(l.middleRate * 100) +
-      "%，再超出征收 " + Math.round(l.highRate * 100) + "%。";
-  }
-
   function sellGood(poiId, goodId, qty, opts) {
     opts = opts || {};
     qty = Math.max(1, Math.floor(Number(qty) || 1));
@@ -614,8 +573,6 @@
     }
 
     var costBasis = Math.round(cur.avgCost * qty);
-    var levy = getProfitLevy(st, totalRevenue - costBasis, opts);
-    totalRevenue = Math.max(0, totalRevenue - levy.tax);
     var profit = totalRevenue - costBasis;
 
     var cargo = Object.assign({}, ts.tradeCargo);
@@ -625,7 +582,6 @@
     var tm = Object.assign({}, ts.tradeMarket);
     tm.saturation = Object.assign({}, tm.saturation);
     tm.saturation[satKey] = Math.round((sat + qty) * 100) / 100;
-    if (levy.ledger) tm.profitLevy = levy.ledger;
 
     if (opts.state) {
       opts.state.silver = (Number(opts.state.silver) || 0) + totalRevenue;
@@ -642,9 +598,8 @@
       good: q.good,
       qty: qty,
       totalRevenue: totalRevenue,
-      levy: levy.tax,
       profit: profit,
-      message: "售出「" + q.good.name + "」×" + qty + "，得银 " + totalRevenue + " 两（盈亏 " + sign + profit + " 两" + (levy.tax ? "，已扣盈税 " + levy.tax + " 两" : "") + "）"
+      message: "售出「" + q.good.name + "」×" + qty + "，得银 " + totalRevenue + " 两（盈亏 " + sign + profit + " 两" + "）"
     };
   }
 
@@ -797,19 +752,12 @@
 
     var unitPrice = Math.max(2, Math.floor(good.basePrice * cfg.buyPremiumMul));
     var rev = unitPrice * qty;
-    var levy = getProfitLevy(st, rev - Math.round(cur.avgCost * qty), opts);
-    rev = Math.max(0, rev - levy.tax);
     var profit = rev - Math.round(cur.avgCost * qty);
 
     var cargo = Object.assign({}, ts.tradeCargo);
     if (cur.qty - qty <= 0) delete cargo[goodId];
     else cargo[goodId] = { qty: cur.qty - qty, avgCost: cur.avgCost };
     visit.soldCount += qty;
-    if (levy.ledger) {
-      var levyMarket = Object.assign({}, ts.tradeMarket, { profitLevy: levy.ledger });
-      if (opts.state) opts.state.tradeMarket = levyMarket;
-      else if (gs()) gs().set({ tradeMarket: levyMarket });
-    }
 
     if (opts.state) {
       opts.state.silver += rev;
@@ -821,7 +769,7 @@
       saveSmallWorldVisitState(missionId, visit);
     }
     var sign = profit >= 0 ? "+" : "";
-    return { ok: true, good: good, qty: qty, revenue: rev, levy: levy.tax, profit: profit, message: "以跨界高价售予「" + cfg.name + "」" + good.name + "×" + qty + "，得银 " + rev + " 两（盈亏 " + sign + profit + " 两" + (levy.tax ? "，已扣盈税 " + levy.tax + " 两" : "") + "）" };
+    return { ok: true, good: good, qty: qty, revenue: rev, profit: profit, message: "以跨界高价售予「" + cfg.name + "」" + good.name + "×" + qty + "，得银 " + rev + " 两（盈亏 " + sign + profit + " 两" + "）" };
   }
 
   // ---- Road Cargo Bandit Risk ----
@@ -957,7 +905,6 @@
           '<div class="trade-event-strip">' +
             evts.map(function (ev) { return '<span class="trade-evt-pill">【行情】' + esc(ev.title) + '：' + esc(ev.desc) + '</span>'; }).join("") +
           '</div>' +
-          '<p class="trade-sw-note" data-profit-levy>' + esc(levyInfoText(st)) + '</p>' +
           '<div class="trade-tabs" role="tablist">' +
             '<button type="button" class="trade-tab' + (tab === "buy" ? " is-active" : "") + '" data-trade-tab="buy">本地进货（' + localBuyQuotes.length + '）</button>' +
             '<button type="button" class="trade-tab' + (tab === "sell" ? " is-active" : "") + '" data-trade-tab="sell">行囊出货（' + cargoKeys.length + '）</button>' +
@@ -1140,7 +1087,7 @@
             '<div class="trade-stat"><span>本周期收购额度</span><strong>余 ' + capLeft + ' / ' + cfg.maxBuyUnitsPerVisit + ' 份</strong></div>' +
           '</div>' +
           '<h4 class="trade-subhead">此界奇珍（可带回真实界高价变现）</h4><div class="trade-list">' + sellsHtml + '</div>' +
-          '<h4 class="trade-subhead">高价收购真实界特产</h4><p class="trade-sw-note" data-profit-levy>' + esc(levyInfoText(st)) + '</p><div class="trade-list">' + buybackHtml + '</div>' +
+          '<h4 class="trade-subhead">高价收购真实界特产</h4><div class="trade-list">' + buybackHtml + '</div>' +
           '<p class="trade-sw-note">※ ' + esc(cfg.cantBringOutNote || "非商货类法则禁物不可带出小世界。") + '</p>' +
         '</div>',
         choices: [{ label: "返回小世界探索", icon: "back", onClick: onBack }]
@@ -1197,7 +1144,6 @@
     getQuote: getQuote,
     buyGood: buyGood,
     sellGood: sellGood,
-    getProfitLevy: getProfitLevy,
     upgradeBag: upgradeBag,
     getSmallWorldMerchant: getSmallWorldMerchant,
     getSmallWorldVisitState: getSmallWorldVisitState,

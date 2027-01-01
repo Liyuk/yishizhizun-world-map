@@ -327,9 +327,9 @@
       "combat": {
         "moveSpeedMul": 0.9,
         "hitMul": 0.96,
-        "evadeMul": 1.06,
+        "evadeMul": 1.04,
         "qiRateMul": 0.92,
-        "rangedHitMul": 0.88,
+        "rangedHitMul": 0.92,
         "shortHitMul": 1.04,
         "elements": {
           "fierce": 1.06,

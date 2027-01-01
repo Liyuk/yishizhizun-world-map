@@ -1250,7 +1250,7 @@
     } else startCampaign(opts);
     fx()?.resize();
     if (window.GameBattleModes) {
-      window.GameBattleModes.afterEnter({ arena: arenaMode, resumed: canResume(opts.resume) });
+      window.GameBattleModes.afterEnter({ arena: arenaMode, resumed: canResume(opts.resume), doudizhuState: opts.resume?.doudizhu || null });
     }
   }
 
@@ -1291,8 +1291,9 @@
       const { id, name, portrait, faction, realm, aliases, bio } = fighter.char || {};
       return { ...fighter, char: { id, name, portrait, faction, realm, aliases, bio: bio?.slice(0, 80) } };
     };
+    const doudizhu = window.GameDoudizhu?.captureState ? window.GameDoudizhu.captureState() : null;
     return { match: { ...match, left: toSavedFighter(match.left), right: toSavedFighter(match.right) },
-      mode, missionContext, lastCampaignOpts, sparIntensity };
+      mode, missionContext, lastCampaignOpts, sparIntensity, doudizhu };
   }
 
   function canResume(saved) {

@@ -30,11 +30,11 @@
     ]
   },
   "pricing": {
-    "originPoiMul": 0.78,
-    "originZoneMul": 0.9,
-    "demandZoneMul": 1.28,
+    "originPoiMul": 0.8,
+    "originZoneMul": 0.91,
+    "demandZoneMul": 1.26,
     "neutralZoneMul": 1.02,
-    "hubBonus": 0.08,
+    "hubBonus": 0.07,
     "hubPois": [
       "poi_shendu",
       "poi_guangling",
@@ -43,31 +43,17 @@
       "poi_wangchaoshi",
       "poi_nanzhou"
     ],
-    "maxDistBonus": 0.45,
+    "maxDistBonus": 0.38,
     "distScaleLi": 4200,
-    "hazardRouteBonus": 0.08,
+    "hazardRouteBonus": 0.07,
     "spreadRate": 0.07,
     "baseTaxRate": 0.03,
     "minSpreadAndTax": 0.08,
-    "saturationStep": 0.045,
-    "saturationMin": 0.65,
-    "saturationMax": 1.22,
-    "saturationDailyDecay": 0.18,
-    "smallWorldGoodsRealWorldDemandMul": 1.28,
-    "profitLevy": {
-      "periodDays": 15,
-      "allowances": {
-        "蓄气": 160,
-        "开窍": 360,
-        "外景": 600,
-        "法身": 1600,
-        "传说": 1600,
-        "造化": 1600,
-        "彼岸": 1600
-      },
-      "middleRate": 0.5,
-      "highRate": 0.9
-    }
+    "saturationStep": 0.068,
+    "saturationMin": 0.46,
+    "saturationMax": 1.2,
+    "saturationDailyDecay": 0.13,
+    "smallWorldGoodsRealWorldDemandMul": 1.25
   },
   "marketEvents": [
     {
@@ -81,7 +67,7 @@
         "tea",
         "incense"
       ],
-      "mul": 1.22
+      "mul": 1.2
     },
     {
       "id": "evt_hanhai_storm",
@@ -95,7 +81,7 @@
         "porcelain",
         "tea"
       ],
-      "mul": 1.26
+      "mul": 1.2
     },
     {
       "id": "evt_beizhou_iron",
@@ -107,7 +93,7 @@
       "tags": [
         "metal"
       ],
-      "mul": 0.84
+      "mul": 1.2
     },
     {
       "id": "evt_jiangdong_flood",
@@ -120,7 +106,7 @@
         "wine",
         "herb"
       ],
-      "mul": 1.21
+      "mul": 1.2
     },
     {
       "id": "evt_eastsea_auction",
@@ -134,7 +120,7 @@
         "smallworld",
         "luxury"
       ],
-      "mul": 1.25
+      "mul": 1.2
     },
     {
       "id": "evt_steppe_winter",
@@ -148,7 +134,7 @@
         "salt",
         "silk"
       ],
-      "mul": 1.24
+      "mul": 1.2
     },
     {
       "id": "evt_nanzhou_miasma",
@@ -162,7 +148,7 @@
         "herb",
         "medicine"
       ],
-      "mul": 1.22
+      "mul": 1.2
     },
     {
       "id": "evt_huanzhou_sword",
@@ -758,7 +744,7 @@
       "title": "雪山残界 · 避雪行商",
       "greeting": "暴雪封山，老僧困守山脚石屋。若施主携有中原禅茶、官盐或丝绸，愿以高价收购；手头尚有几匣古刹雪莲酥可换盘缠。",
       "cooldownDays": 7,
-      "buyPremiumMul": 1.38,
+      "buyPremiumMul": 1.28,
       "acceptedTags": [
         "tea",
         "salt",
@@ -781,7 +767,7 @@
       "title": "浣花剑冢 · 残界剑匠",
       "greeting": "剑冢荒寒，几十年不见一壶中原烈酒。你有好酒、精铁或砥石？老夫加价收！这几块寒星剑铁带回真实界，洗剑阁必定抢着要。",
       "cooldownDays": 7,
-      "buyPremiumMul": 1.42,
+      "buyPremiumMul": 1.28,
       "acceptedTags": [
         "wine",
         "metal",
@@ -804,7 +790,7 @@
       "title": "飞雁夜雾界 · 黑雾行商",
       "greeting": "嘿嘿，藏宝楼将塌，只有真金白银靠得住。真实界的中原丝瓷、药草、沉香在这里值大钱；夜雾灵珠也只卖给有缘人。",
       "cooldownDays": 7,
-      "buyPremiumMul": 1.46,
+      "buyPremiumMul": 1.28,
       "acceptedTags": [
         "silk",
         "porcelain",
@@ -832,7 +818,7 @@
       "title": "大漠魔坟 · 黑市驼客",
       "greeting": "魔坛外围凶险万分，我等商队失散于此，急需真实界丝瓷、官盐与药草续命。这几匣血月砂你若肯带回中原，定能大赚一笔！",
       "cooldownDays": 7,
-      "buyPremiumMul": 1.5,
+      "buyPremiumMul": 1.28,
       "acceptedTags": [
         "silk",
         "porcelain",

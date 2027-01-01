@@ -8,6 +8,8 @@
   const DMG = 0.34;
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
+  const SILHOUETTE_SVG = '<svg class="ddz-silhouette" viewBox="0 0 64 80" fill="currentColor" aria-hidden="true"><circle cx="32" cy="22" r="13"/><path d="M12 74c0-15 8-25 20-25s20 10 20 25z"/></svg>';
+
   let S = null;
 
   function cardHtml(c, opts = {}) {
@@ -21,15 +23,52 @@
   }
   const cardsHtml = (cards, small) => R.sortCards(cards).map(c => cardHtml(c, { small })).join("");
 
-  function companionName() {
+  function cardBacksHtml(count) {
+    const n = Math.max(0, Number(count) || 0);
+    if (n === 0) return '<span class="ddz-backs-empty">已出完</span>';
+    const shown = Math.min(n, 10);
+    let out = "";
+    for (let i = 0; i < shown; i++) out += '<span class="ddz-card-back" aria-hidden="true"></span>';
+    return out;
+  }
+
+  function portraitUrlFor(ch) {
+    if (!ch) return "";
+    if (window.GameState && window.GameState.getPortraitUrl) {
+      return window.GameState.getPortraitUrl(ch) || "";
+    }
+    return ch.portrait || "";
+  }
+
+  function portraitBoxHtml(url, alt, extraCls = "") {
+    if (!url) {
+      return `<div class="ddz-portrait-box ${extraCls}" aria-label="${esc(alt)}">${SILHOUETTE_SVG}</div>`;
+    }
+    return `<div class="ddz-portrait-box ${extraCls}" aria-label="${esc(alt)}">
+      <img class="ddz-portrait-img" src="${esc(url)}" alt="${esc(alt)}" onerror="this.remove();this.parentNode.innerHTML=window.GameDoudizhu._silhouette">
+    </div>`;
+  }
+
+  function resolveSeats(match) {
     const st = window.GameState;
     const s = st && st.get();
-    if (!s) return "路人";
-    const id = (s.partyIds || []).find(x => x !== s.protagonistId && st.getMember(x));
-    if (!id) return "路人";
-    const ch = st.getChar ? st.getChar(id) : null;
-    const m = st.getMember(id);
-    return (ch && ch.name) || (m && m.name) || "路人";
+    const heroChar = (s && st.getChar && st.getChar(s.protagonistId)) || match.left.char || { name: match.left.name || "你" };
+    const foeChar = match.right.char || (st && st.getChar && st.getChar(match.right.id)) || { name: match.right.name || "敌人" };
+    let mateName = "路人";
+    let mateUrl = "";
+    if (s && Array.isArray(s.partyIds)) {
+      const cid = s.partyIds.find(x => x !== s.protagonistId && st.getMember && st.getMember(x));
+      if (cid) {
+        const ch = (st.getChar && st.getChar(cid)) || null;
+        const m = st.getMember(cid);
+        mateName = (ch && ch.name) || (m && m.name) || "路人";
+        mateUrl = portraitUrlFor(ch || m);
+      }
+    }
+    return {
+      names: [match.left.name || heroChar.name || "你", match.right.name || foeChar.name || "敌人", mateName],
+      portraits: [portraitUrlFor(heroChar), portraitUrlFor(foeChar), mateUrl]
+    };
   }
 
   function hpRatio(f) {
@@ -38,25 +77,70 @@
     return Math.max(0, Math.min(1, (o + i) / 2));
   }
 
+  function syncHudClearance() {
+    if (!S || !S.el) return;
+    const hud = document.querySelector("#gameTopbar .hud-hero") || document.querySelector("#gameTopbar");
+    if (hud) {
+      const rect = hud.getBoundingClientRect();
+      if (rect.height > 0) {
+        S.el.style.paddingTop = Math.ceil(rect.bottom + 10) + "px";
+      }
+    }
+  }
+
+  function isValidResume(rs) {
+    return Boolean(
+      rs &&
+      rs.round &&
+      Array.isArray(rs.round.hands) &&
+      rs.round.hands.length === 3 &&
+      Array.isArray(rs.round.bottom) &&
+      typeof rs.roundNo === "number"
+    );
+  }
+
   function start(ctx) {
     return new Promise(resolve => {
       const bridge = ctx.bridge;
       const match = bridge.getMatch();
       const root = bridge.root();
+      const seats = resolveSeats(match);
+      const rs = isValidResume(ctx.resumeState) ? JSON.parse(JSON.stringify(ctx.resumeState)) : null;
+      const gap = (match.right.realmIdx || 0) - (match.left.realmIdx || 0);
       S = {
         ctx, bridge, match, root, resolve,
-        names: [match.left.name || "你", match.right.name || "敌人", companionName()],
-        php: hpRatio(match.left), ehp: hpRatio(match.right),
-        fw: 0, lw: 0, roundNo: 0,
-        round: null, selected: new Set(), hintIdx: -1, hintKey: "",
-        auto: false, busy: false, over: false, timer: 0
+        names: rs && Array.isArray(rs.names) && rs.names.length === 3 ? rs.names : seats.names,
+        portraits: seats.portraits,
+        php: rs ? rs.php : hpRatio(match.left),
+        ehp: rs ? rs.ehp : hpRatio(match.right),
+        fw: rs ? rs.fw : 0,
+        lw: rs ? rs.lw : 0,
+        roundNo: rs ? rs.roundNo : 0,
+        round: rs ? rs.round : null,
+        selected: new Set(),
+        hintIdx: -1,
+        hintKey: "",
+        auto: rs ? Boolean(rs.auto) : false,
+        busy: false,
+        over: false,
+        roundDone: false,
+        timer: 0,
+        slack: rs && typeof rs.slack === "number" ? rs.slack : Math.max(0.12, Math.min(0.4, 0.27 - gap * 0.05)),
+        onResize: () => syncHudClearance()
       };
-      const gap = (match.right.realmIdx || 0) - (match.left.realmIdx || 0);
-      S.slack = Math.max(0.12, Math.min(0.4, 0.27 - gap * 0.05));
       buildDom();
       root.classList.add("is-ddz");
       bridge.pauseTaiwu();
-      nextRound();
+      window.addEventListener("resize", S.onResize);
+      syncHudClearance();
+      if (rs && S.round) {
+        msg("已恢复第 " + S.roundNo + " 局斗牌进度");
+        render();
+        if (S.round.winner != null) endRound();
+        else scheduleAI();
+      } else {
+        nextRound();
+      }
     });
   }
 
@@ -86,11 +170,43 @@
         </div>
       </header>
       <div class="ddz-table">
-        <div class="ddz-seat is-mate"><div class="ddz-seat-name"><span data-ddz-mname></span><small>队友 · 余 <b data-ddz-mcount></b> 张</small></div><div class="ddz-played" data-ddz-played="2"></div></div>
-        <div class="ddz-center"><div class="ddz-bottom" data-ddz-bottom></div><div class="ddz-msg" data-ddz-msg role="status"></div></div>
-        <div class="ddz-seat is-lord"><div class="ddz-played" data-ddz-played="1"></div><div class="ddz-seat-name"><span data-ddz-lname></span><small>地主 · 余 <b data-ddz-lcount></b> 张</small></div></div>
+        <div class="ddz-seat is-mate" data-ddz-seat="2">
+          <div class="ddz-seat-head">
+            ${portraitBoxHtml(S.portraits[2], S.names[2])}
+            <div class="ddz-seat-info">
+              <div class="ddz-seat-name"><span data-ddz-mname></span></div>
+              <div class="ddz-seat-meta">农民队友 · 暗牌余 <b data-ddz-mcount></b> 张</div>
+              <div class="ddz-card-backs" data-ddz-mbacks aria-label="队友暗牌"></div>
+            </div>
+          </div>
+          <div class="ddz-played" data-ddz-played="2"></div>
+        </div>
+        <div class="ddz-center">
+          <div class="ddz-bottom" data-ddz-bottom></div>
+          <div class="ddz-msg" data-ddz-msg role="status"></div>
+        </div>
+        <div class="ddz-seat is-lord" data-ddz-seat="1">
+          <div class="ddz-seat-head">
+            ${portraitBoxHtml(S.portraits[1], S.names[1])}
+            <div class="ddz-seat-info">
+              <div class="ddz-seat-name"><span data-ddz-lname></span></div>
+              <div class="ddz-seat-meta">地主 · 暗牌余 <b data-ddz-lcount></b> 张</div>
+              <div class="ddz-card-backs" data-ddz-lbacks aria-label="地主暗牌"></div>
+            </div>
+          </div>
+          <div class="ddz-played" data-ddz-played="1"></div>
+        </div>
       </div>
-      <div class="ddz-mine"><div class="ddz-played is-mine" data-ddz-played="0"></div></div>
+      <div class="ddz-mine" data-ddz-seat="0">
+        <div class="ddz-mine-head">
+          ${portraitBoxHtml(S.portraits[0], S.names[0], "is-player")}
+          <div class="ddz-mine-meta">
+            <strong data-ddz-myname></strong>
+            <small>农民 · 手牌 <b data-ddz-mycount></b> 张</small>
+          </div>
+        </div>
+        <div class="ddz-played is-mine" data-ddz-played="0"></div>
+      </div>
       <div class="ddz-hand" data-ddz-hand aria-label="你的手牌"></div>
       <div class="ddz-actions">
         <button type="button" class="btn-ink" data-ddz-act="hint">${icon("spark")} 提示</button>
@@ -103,6 +219,7 @@
     S.root.querySelector(".battle-shell").appendChild(el);
     S.el = el;
     el.querySelector("[data-ddz-pname]").textContent = S.names[0];
+    el.querySelector("[data-ddz-myname]").textContent = S.names[0];
     el.querySelector("[data-ddz-ename]").textContent = S.names[1];
     el.querySelector("[data-ddz-lname]").textContent = S.names[1];
     el.querySelector("[data-ddz-mname]").textContent = S.names[2];
@@ -137,36 +254,40 @@
     $("[data-ddz-ehn]").textContent = ehp + "%";
     $("[data-ddz-mcount]").textContent = r.hands[2].length;
     $("[data-ddz-lcount]").textContent = r.hands[1].length;
+    $("[data-ddz-mycount]").textContent = r.hands[0].length;
+    $("[data-ddz-mbacks]").innerHTML = cardBacksHtml(r.hands[2].length);
+    $("[data-ddz-lbacks]").innerHTML = cardBacksHtml(r.hands[1].length);
     $("[data-ddz-bottom]").innerHTML = "<small>底牌</small>" + cardsHtml(r.bottom, true);
+
     for (const seat of [0, 1, 2]) {
+      const seatEl = $(`[data-ddz-seat="${seat}"]`);
+      if (seatEl) seatEl.classList.toggle("is-turn", r.winner == null && r.turn === seat);
       const lp = r.lastPlay[seat];
       const box = $(`[data-ddz-played="${seat}"]`);
-      box.innerHTML = !lp ? "" : lp.pass ? '<span class="ddz-pass">不出</span>' : cardsHtml(lp.cards, true) + `<span class="ddz-ptype">${TYPE_NAME[lp.pattern.type] || ""}</span>`;
+      if (!lp) box.innerHTML = "";
+      else if (lp.pass) box.innerHTML = '<span class="ddz-pass">不出</span>';
+      else box.innerHTML = cardsHtml(lp.cards, true);
     }
-    const myTurn = r.turn === 0 && r.winner == null && !S.busy && !S.over && !S.roundDone && !S.auto;
+
+    const myTurn = r.turn === 0 && !S.busy && r.winner == null && !S.roundDone && !S.over;
     const legal = myTurn ? R.legalMoves(r.hands[0], r.prev) : [];
-    const playable = new Set();
-    legal.forEach(m => m.cards.forEach(c => playable.add(c.id)));
-    const hinted = S.hintCards || null;
+    const playableIds = new Set();
+    for (const m of legal) for (const c of m.cards) playableIds.add(c.id);
     $("[data-ddz-hand]").innerHTML = R.sortCards(r.hands[0]).map(c => {
-      let cls = "";
-      if (S.selected.has(c.id)) cls += " is-selected";
-      if (myTurn && playable.has(c.id)) cls += " is-playable";
-      if (myTurn && !playable.has(c.id)) cls += " is-dim";
-      if (hinted && hinted.has(c.id)) cls += " is-hint";
-      return cardHtml(c, { cls });
+      const cls = [];
+      if (S.selected.has(c.id)) cls.push("is-selected");
+      if (S.hintCards && S.hintCards.has(c.id)) cls.push("is-hint");
+      if (myTurn) cls.push(playableIds.has(c.id) ? "is-playable" : "is-dim");
+      return cardHtml(c, { cls: cls.join(" ") });
     }).join("");
-    S.el.classList.toggle("is-myturn", myTurn);
-    $('[data-ddz-act="pass"]').disabled = !(myTurn && r.prev);
-    $('[data-ddz-act="play"]').disabled = !myTurn;
-    $('[data-ddz-act="hint"]').disabled = !myTurn;
-    $('[data-ddz-act="auto1"]').disabled = !myTurn;
-    const mb = $('[data-ddz-act="master"]');
-    mb.setAttribute("aria-pressed", String(S.auto));
-    mb.classList.toggle("is-on", S.auto);
-    mb.innerHTML = icon("spark") + (S.auto ? " 宗师代打·开" : " 宗师代打");
-    if (myTurn && !legal.length && r.prev) msg("要不起：没有能压过上家的牌，点「不出」");
-    else if (myTurn && !S.hintCards) msg(r.prev ? "轮到你 · 选牌压过上家，或点「不出」" : "轮到你先出");
+
+    $("[data-ddz-act='hint']").disabled = !myTurn || S.auto;
+    $("[data-ddz-act='play']").disabled = !myTurn || S.auto || S.selected.size === 0;
+    $("[data-ddz-act='pass']").disabled = !myTurn || S.auto || !r.prev;
+    $("[data-ddz-act='auto1']").disabled = !myTurn || S.auto;
+    const mbtn = $("[data-ddz-act='master']");
+    mbtn.classList.toggle("is-on", S.auto);
+    mbtn.setAttribute("aria-pressed", String(S.auto));
   }
 
   function selectedCards() {
@@ -174,9 +295,9 @@
   }
 
   function onClick(ev) {
-    const card = ev.target.closest(".ddz-card[data-card]");
-    if (card && card.closest("[data-ddz-hand]")) {
-      if (S.over || S.round.turn !== 0 || S.busy || S.auto || S.round.winner != null || S.roundDone) return;
+    if (!S) return;
+    const card = ev.target.closest(".ddz-hand .ddz-card");
+    if (card && !S.auto && !S.over) {
       const id = Number(card.dataset.card);
       if (S.selected.has(id)) S.selected.delete(id); else S.selected.add(id);
       S.hintCards = null;
@@ -258,7 +379,7 @@
     if (seat === 0 && !S.auto) { render(); return; }
     S.busy = true;
     render();
-    S.timer = setTimeout(() => aiStep(seat), S.auto ? 380 : 650);
+    S.timer = setTimeout(() => aiStep(seat), S.auto ? 360 : 620);
   }
 
   function aiStep(seat) {
@@ -308,7 +429,7 @@
     S.timer = setTimeout(() => {
       if (!S || S.over) return;
       if (done) finish(); else nextRound();
-    }, S.auto ? 900 : 1600);
+    }, S.auto ? 850 : 1500);
   }
 
   function finish() {
@@ -321,7 +442,7 @@
       const resolve = S.resolve;
       cleanup();
       resolve(res);
-    }, 900);
+    }, 850);
   }
 
   function quit() {
@@ -334,9 +455,25 @@
     resolve(res);
   }
 
+  function captureState() {
+    if (!S || S.over || !S.round) return null;
+    return JSON.parse(JSON.stringify({
+      names: S.names,
+      php: S.php,
+      ehp: S.ehp,
+      fw: S.fw,
+      lw: S.lw,
+      roundNo: S.roundNo,
+      round: S.round,
+      auto: S.auto,
+      slack: S.slack
+    }));
+  }
+
   function cleanup() {
     if (!S) return;
     clearTimeout(S.timer);
+    if (S.onResize) window.removeEventListener("resize", S.onResize);
     if (S.el) S.el.remove();
     S.root.classList.remove("is-ddz");
     S = null;
@@ -349,5 +486,11 @@
     resolve({ aborted: true });
   }
 
-  window.GameDoudizhu = { start, abort, isActive: () => Boolean(S) };
+  window.GameDoudizhu = {
+    start,
+    abort,
+    captureState,
+    isActive: () => Boolean(S),
+    _silhouette: SILHOUETTE_SVG
+  };
 })();

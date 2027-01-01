@@ -62,20 +62,21 @@
   async function afterEnter(info) {
     const bridge = window.GameBattle && window.GameBattle.modeBridge;
     if (!bridge || info.arena || !bridge.getMatch()) return;
-    if (info.resumed) return;
+    if (info.resumed && !info.doudizhuState) return;
     if (pending) return;
     pending = true;
     try {
       const pref = settings();
       let id;
-      if (info.restart && sessionChoice) id = sessionChoice;
+      if (info.resumed && info.doudizhuState) id = "doudizhu";
+      else if (info.restart && sessionChoice) id = sessionChoice;
       else if (pref.rememberBattleMode) id = pref.battleMode;
       else id = await choose(bridge.root());
       sessionChoice = id;
       if (!bridge.getMatch()) return;
       const mode = modes.get(id);
       if (!mode || id === "taiwu") return;
-      const result = await mode.start({ bridge, mode: bridge.getMode(), missionContext: bridge.getMissionContext() });
+      const result = await mode.start({ bridge, mode: bridge.getMode(), missionContext: bridge.getMissionContext(), resumeState: info.doudizhuState || null });
       if (!result || result.aborted) return;
       bridge.settleExternal(result);
     } finally {

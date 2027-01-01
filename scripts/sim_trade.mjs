@@ -163,33 +163,6 @@ assert.equal(sameCityViolations, 0, "same-city arbitrage");
   console.log("Expansion price/cap invariant: PASS", prices.join(","), "total=" + total);
 }
 
-// Progressive trade levy: shared by markets, independent of sale splitting.
-{
-  function make() {
-    return { silver: 0, realm: "蓄气", bagExpansions: 0, inventory: [], equipment: {},
-      tradeCargo: { trade_shaolin_tea: { qty: 6, avgCost: 1 } },
-      tradeMarket: { lastDecayDay: 1, saturation: {}, stockUsed: {}, swVisit: {}, profitLevy: { period: 0, gross: 150 } }, timeShichen: 12 };
-  }
-  const a = make(), b = make();
-  const whole = GameTrade.sellGood("poi_guangling", "trade_shaolin_tea", 6, { worldData: WORLD_DATA, state: a, ignoreDiscount: true });
-  assert(whole.ok);
-  let taxes = 0;
-  for (let i = 0; i < 6; i++) {
-    const sold = GameTrade.sellGood("poi_guangling", "trade_shaolin_tea", 1, { worldData: WORLD_DATA, state: b, ignoreDiscount: true });
-    assert(sold.ok);
-    taxes += sold.levy;
-  }
-  assert.equal(whole.levy, taxes);
-  assert(whole.levy > 0);
-  a.tradeCargo = { trade_shaolin_tea: { qty: 1, avgCost: 1 } };
-  const small = GameTrade.sellToSmallWorld("sw_snow_temple", "trade_shaolin_tea", 1, { state: a });
-  assert(small.ok && small.levy > 0, "small world shares levy");
-  assert.equal(GameTrade.getProfitLevy(a, -10).tax, 0, "loss sales are not taxed");
-  a.timeShichen = 16 * 12;
-  assert.equal(GameTrade.getProfitLevy(a, 100).tax, 0, "levy resets in next period");
-  console.log("Progressive profit levy: PASS");
-}
-
 // Test small world merchant cooldown anti-exploit
 {
   const st = { silver: 2000, bagExpansions: 1, inventory: [], equipment: {}, tradeCargo: { trade_shaolin_tea: { qty: 10, avgCost: 14 } }, tradeMarket: { lastDecayDay: 1, saturation: {}, stockUsed: {}, swVisit: {} }, timeShichen: 12 };
@@ -431,7 +404,6 @@ function runStrategy(name, opts) {
             grossPlan += profit;
           }
         }
-        estProfit -= GameTrade.getProfitLevy(st, grossPlan).tax;
 
         const score = estProfit / Math.max(1, trip.days);
         if (score > bestScore) {
