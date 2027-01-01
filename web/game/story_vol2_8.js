@@ -260,6 +260,95 @@
    * 数据驱动动作解释器：根据当前 POI、L2 建筑和游戏状态返回可执行的卷二至卷八任务动作规格
    * @param {{ poiId: string, buildingId?: string | null, state?: any, scenarioId?: string }} ctx
    */
+  /**
+   * 写入剧情选择的持久化后果（state.storyConsequences）并结算即时声望/银两/物品
+   * @param {any} stateApi
+   * @param {any} consequence
+   * @param {string} questId
+   */
+  function applyChoiceConsequence(stateApi, consequence, questId) {
+    if (!stateApi || !consequence || !consequence.flag) return null;
+    var s = typeof stateApi.get === "function" ? stateApi.get() : stateApi;
+    var prev = (s && s.storyConsequences && typeof s.storyConsequences === "object") ? s.storyConsequences : {};
+    if (prev[consequence.flag]) return prev[consequence.flag];
+    var entry = {
+      flag: consequence.flag,
+      questId: questId || "",
+      label: consequence.label || "",
+      nextQuestEffect: consequence.nextQuestEffect ? { ...consequence.nextQuestEffect } : null,
+      endingTag: consequence.endingTag || null,
+      endingTitle: consequence.endingTitle || null,
+      endingNote: consequence.endingNote || null,
+      at: Date.now()
+    };
+    var nextMap = { ...prev, [consequence.flag]: entry };
+    if (typeof stateApi.set === "function") stateApi.set({ storyConsequences: nextMap });
+    var silverDelta = Number(consequence.silverDelta) || 0;
+    if (silverDelta < 0 && typeof stateApi.spendSilver === "function") {
+      stateApi.spendSilver(Math.min(Number(s.silver) || 0, Math.abs(silverDelta)), consequence.label || "剧情抉择");
+    } else if (silverDelta > 0 && typeof stateApi.addSilver === "function") {
+      stateApi.addSilver(silverDelta, consequence.label || "剧情抉择");
+    }
+    var meritDelta = Number(consequence.meritDelta) || 0;
+    if (meritDelta > 0 && typeof stateApi.addMerit === "function") {
+      stateApi.addMerit(meritDelta, consequence.label || "剧情抉择");
+    }
+    if (consequence.factionRep && consequence.factionRep.id && typeof stateApi.addFactionRep === "function") {
+      stateApi.addFactionRep(consequence.factionRep.id, consequence.factionRep.delta || 0, consequence.factionRep.reason || consequence.label || "剧情抉择");
+    }
+    if (consequence.itemReward && consequence.itemReward.id && typeof stateApi.addItem === "function") {
+      stateApi.addItem(consequence.itemReward.id, consequence.itemReward.qty || 1, "剧情抉择馈赠", { preserve: true });
+    }
+    return entry;
+  }
+
+  /**
+   * 汇总先前剧情选择对目标主线幕次（尤其是终幕首领战）的影响
+   * @param {string} questId
+   * @param {any} state
+   */
+  function getBossModifiersForQuest(questId, state) {
+    var out = { bossScaleDelta: 0, playerBonusQi: 0, meritBonus: 0, silverBonus: 0, notes: [] };
+    if (!questId || !state || !state.storyConsequences || typeof state.storyConsequences !== "object") return out;
+    var keys = Object.keys(state.storyConsequences);
+    for (var i = 0; i < keys.length; i++) {
+      var entry = state.storyConsequences[keys[i]];
+      var eff = entry && entry.nextQuestEffect;
+      if (!eff || eff.targetQuestId !== questId) continue;
+      out.bossScaleDelta += Number(eff.bossScaleDelta) || 0;
+      out.playerBonusQi += Number(eff.playerBonusQi) || 0;
+      out.meritBonus += Number(eff.meritBonus) || 0;
+      out.silverBonus += Number(eff.silverBonus) || 0;
+      if (eff.note) out.notes.push(eff.note);
+    }
+    out.bossScaleDelta = Math.max(-0.12, Math.min(0.10, Number(out.bossScaleDelta.toFixed(3))));
+    return out;
+  }
+
+  /**
+   * 根据卷八选择标记返回结局评语分支
+   * @param {any} state
+   */
+  function getEndingSummaryBranch(state) {
+    var cons = (state && state.storyConsequences && typeof state.storyConsequences === "object") ? state.storyConsequences : {};
+    var keys = Object.keys(cons);
+    for (var i = 0; i < keys.length; i++) {
+      var entry = cons[keys[i]];
+      if (entry && entry.endingTag) {
+        return {
+          tag: entry.endingTag,
+          title: entry.endingTitle || "元始天尊 · 一世为尊",
+          note: entry.endingNote || ""
+        };
+      }
+    }
+    return {
+      tag: "default",
+      title: "元始天尊 · 一世为尊",
+      note: "诸果之因归于一念，你于紫霄彼岸证得一世之尊。"
+    };
+  }
+
   function getActionsForContext(ctx) {
     var out = [];
     if (!ctx || !ctx.poiId || !DATA.quests.length) return out;
@@ -281,8 +370,13 @@
 
       var sText = getScenarioText(q, scenarioId);
       var actions = Array.isArray(q.actions) ? q.actions : [];
+      var mods = getBossModifiersForQuest(q.id, state);
       for (var j = 0; j < actions.length; j++) {
         var act = actions[j];
+        var bossSpec = act.kind === "battle" && q.boss ? { ...q.boss } : null;
+        if (bossSpec && mods.bossScaleDelta) {
+          bossSpec.sparScale = Number(Math.max(0.55, (Number(bossSpec.sparScale) || 0.82) + mods.bossScaleDelta).toFixed(3));
+        }
         out.push({
           questId: q.id,
           volume: q.volume,
@@ -292,7 +386,9 @@
           icon: act.icon || (act.kind === "battle" ? "sword" : "scroll"),
           tag: act.tag || q.difficulty,
           kind: act.kind,
-          boss: act.kind === "battle" && q.boss ? { ...q.boss } : null,
+          boss: bossSpec,
+          bossModifiers: mods,
+          consequence: act.consequence ? { ...act.consequence } : null,
           summary: sText.summary,
           openingLine: sText.openingLine,
           victoryLine: sText.victoryLine,
@@ -335,6 +431,9 @@
     getScenarioText: getScenarioText,
     getQuestGuide: getQuestGuide,
     getStageFlagsForCompletion: getStageFlagsForCompletion,
+    applyChoiceConsequence: applyChoiceConsequence,
+    getBossModifiersForQuest: getBossModifiersForQuest,
+    getEndingSummaryBranch: getEndingSummaryBranch,
     getActionsForContext: getActionsForContext
   };
 

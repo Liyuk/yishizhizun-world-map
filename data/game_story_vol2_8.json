@@ -501,18 +501,76 @@
       },
       "actions": [
         {
-          "id": "act_hanhai_03_stealth",
-          "label": "【卷二 · 幕四】潜查水榭 · 截获魔门密令（智取）",
-          "icon": "scroll",
-          "tag": "开窍主线 · 智取",
-          "kind": "complete"
+          "id": "v2_altar_broken",
+          "label": "【智取】耗银 25 两买通驼队，暗毁黑沙祭坛",
+          "icon": "spark",
+          "tag": "削弱卷二首领 · 声望+",
+          "kind": "complete",
+          "factionRep": {
+            "id": "fac_huanhua",
+            "delta": 10,
+            "reason": "暗毁黑沙教祭坛"
+          },
+          "consequence": {
+            "flag": "v2_altar_broken",
+            "label": "暗毁黑沙祭坛，提前破除沙罗陀护身阵",
+            "silverDelta": -25,
+            "nextQuestEffect": {
+              "targetQuestId": "m_hanhai_04",
+              "bossScaleDelta": -0.08,
+              "playerBonusQi": 18,
+              "meritBonus": 0,
+              "silverBonus": 0,
+              "note": "先前暗毁黑沙祭坛，沙罗陀护身阵已破（首领战力 -8%，战初提气 +18）"
+            }
+          }
         },
         {
-          "id": "act_hanhai_03_battle",
-          "label": "【卷二 · 幕四】直闯密院 · 斩杀魔门暗桩首领（实战）",
+          "id": "v2_bold_assault",
+          "label": "【强攻】正面突袭绿洲魔门暗桩",
           "icon": "sword",
-          "tag": "开窍主线 · 实战 · 同人原创",
-          "kind": "battle"
+          "tag": "硬仗 · 终幕高赏",
+          "kind": "battle",
+          "consequence": {
+            "flag": "v2_bold_assault",
+            "label": "正面惊动黑沙教，终幕赏格加码",
+            "nextQuestEffect": {
+              "targetQuestId": "m_hanhai_04",
+              "bossScaleDelta": 0.06,
+              "playerBonusQi": 0,
+              "meritBonus": 180,
+              "silverBonus": 45,
+              "note": "强闯绿洲已惊动沙罗陀（首领战力 +6%），斩杀后额外悬赏善功 +180、银两 +45"
+            }
+          }
+        },
+        {
+          "id": "v2_intel_allied",
+          "label": "【合纵】暗递密信联络六扇门截断退路",
+          "icon": "scroll",
+          "tag": "非战斗 · 六扇门声望+",
+          "kind": "complete",
+          "factionRep": {
+            "id": "fac_liushanmen",
+            "delta": 14,
+            "reason": "传递魔门暗桩情报"
+          },
+          "consequence": {
+            "flag": "v2_intel_allied",
+            "label": "联络六扇门外围布网，获赠养息丹",
+            "itemReward": {
+              "id": "orig_med_inner",
+              "qty": 1
+            },
+            "nextQuestEffect": {
+              "targetQuestId": "m_hanhai_04",
+              "bossScaleDelta": -0.05,
+              "playerBonusQi": 8,
+              "meritBonus": 90,
+              "silverBonus": 0,
+              "note": "六扇门在外围牵制残党，沙罗陀战力 -5%、战后额外善功 +90"
+            }
+          }
         }
       ]
     },
@@ -1025,11 +1083,76 @@
       },
       "actions": [
         {
-          "id": "act_vol3_03_battle",
-          "label": "【卷三 · 幕四】联手高览破陪京暗局 · 斩罗教密使",
+          "id": "v3_cut_supply",
+          "label": "【断粮】联手洗剑阁截断雪山魔宗秘药",
+          "icon": "spark",
+          "tag": "削弱卷三首领 · 洗剑阁+",
+          "kind": "complete",
+          "factionRep": {
+            "id": "fac_xijiange",
+            "delta": 14,
+            "reason": "联手截断魔宗补给"
+          },
+          "consequence": {
+            "flag": "v3_cut_supply",
+            "label": "截断雪山魔宗秘药补给",
+            "nextQuestEffect": {
+              "targetQuestId": "m_vol3_04",
+              "bossScaleDelta": -0.08,
+              "playerBonusQi": 15,
+              "meritBonus": 0,
+              "silverBonus": 0,
+              "note": "补给已断，巴图尔战力 -8%、战初提气 +15"
+            }
+          }
+        },
+        {
+          "id": "v3_solo_storm",
+          "label": "【硬闯】孤身迎战罗教外景密使",
           "icon": "sword",
-          "tag": "外景主线 · 实战",
-          "kind": "battle"
+          "tag": "硬仗 · 终幕高赏",
+          "kind": "battle",
+          "consequence": {
+            "flag": "v3_solo_storm",
+            "label": "孤身闯阵扬名北周",
+            "nextQuestEffect": {
+              "targetQuestId": "m_vol3_04",
+              "bossScaleDelta": 0.05,
+              "playerBonusQi": 0,
+              "meritBonus": 220,
+              "silverBonus": 60,
+              "note": "巴图尔严阵以待（战力 +5%），破敌后额外善功 +220、银两 +60"
+            }
+          }
+        },
+        {
+          "id": "v3_secret_path",
+          "label": "【暗道】耗银 40 两换取大雪山古道舆图",
+          "icon": "scroll",
+          "tag": "非战斗 · 战初提气+",
+          "kind": "complete",
+          "factionRep": {
+            "id": "fac_dajin",
+            "delta": 12,
+            "reason": "暗结陪京耳目"
+          },
+          "consequence": {
+            "flag": "v3_secret_path",
+            "label": "掌握雪山暗道先机，获回气丸",
+            "silverDelta": -40,
+            "itemReward": {
+              "id": "orig_med_qi",
+              "qty": 1
+            },
+            "nextQuestEffect": {
+              "targetQuestId": "m_vol3_04",
+              "bossScaleDelta": -0.04,
+              "playerBonusQi": 24,
+              "meritBonus": 60,
+              "silverBonus": 0,
+              "note": "借雪山暗道夺得先手，战初提气 +24、巴图尔战力 -4%"
+            }
+          }
         }
       ]
     },
@@ -1082,7 +1205,7 @@
         "name": "雪山魔宗护法 · 巴图尔",
         "realm": "外景",
         "weaponKind": "blade",
-        "sparScale": 1.38,
+        "sparScale": 1.35,
         "fieldId": "hanhai",
         "isOriginal": true,
         "mechanics": [
@@ -1447,11 +1570,72 @@
       },
       "actions": [
         {
-          "id": "act_vol4_02b_battle",
-          "label": "【卷四 · 幕三】肃清宣武官道 · 斩血衣教斥候头领",
+          "id": "v4_burn_array",
+          "label": "【破阵】绕道南荒焚毁血衣毒阵",
+          "icon": "spark",
+          "tag": "削弱卷四首领 · 真武+",
+          "kind": "complete",
+          "factionRep": {
+            "id": "fac_zhenwu",
+            "delta": 14,
+            "reason": "焚毁血衣教毒阵"
+          },
+          "consequence": {
+            "flag": "v4_burn_array",
+            "label": "焚毁血衣教南荒血阵",
+            "nextQuestEffect": {
+              "targetQuestId": "m_vol4_04",
+              "bossScaleDelta": -0.07,
+              "playerBonusQi": 15,
+              "meritBonus": 0,
+              "silverBonus": 0,
+              "note": "毒阵已焚，神话黑衣宗师少一重外援（战力 -7%、提气 +15）"
+            }
+          }
+        },
+        {
+          "id": "v4_direct_charge",
+          "label": "【斩将】正面迎战血衣教斥候头领",
           "icon": "sword",
-          "tag": "外景主线 · 实战 · 同人原创",
-          "kind": "battle"
+          "tag": "硬仗 · 终幕高赏",
+          "kind": "battle",
+          "consequence": {
+            "flag": "v4_direct_charge",
+            "label": "正面斩杀斥候、声震南荒",
+            "nextQuestEffect": {
+              "targetQuestId": "m_vol4_04",
+              "bossScaleDelta": 0.05,
+              "playerBonusQi": 0,
+              "meritBonus": 260,
+              "silverBonus": 75,
+              "note": "黑衣宗师亲设杀局（战力 +5%），破关额外善功 +260、银两 +75"
+            }
+          }
+        },
+        {
+          "id": "v4_save_civilians",
+          "label": "【救伤】舍银 50 两分药救治沿途义士",
+          "icon": "scroll",
+          "tag": "非战斗 · 少林声望+",
+          "kind": "complete",
+          "factionRep": {
+            "id": "fac_shaolin",
+            "delta": 15,
+            "reason": "南荒施药救民"
+          },
+          "consequence": {
+            "flag": "v4_save_civilians",
+            "label": "救治江湖义士，获绝刀遗迹秘径情报",
+            "silverDelta": -50,
+            "nextQuestEffect": {
+              "targetQuestId": "m_vol4_04",
+              "bossScaleDelta": -0.04,
+              "playerBonusQi": 22,
+              "meritBonus": 120,
+              "silverBonus": 0,
+              "note": "获救义士引路相助，战初提气 +22、额外善功 +120"
+            }
+          }
         }
       ]
     },
@@ -1940,11 +2124,71 @@
       },
       "actions": [
         {
-          "id": "act_vol5_02b_battle",
-          "label": "【卷五 · 幕三】血战凌云渡 · 超度灵山堕魔罗汉",
+          "id": "v5_purify_arhat",
+          "label": "【度化】置香火 60 两，诵经化解罗汉魔念",
+          "icon": "spark",
+          "tag": "非战斗 · 削弱阿难投影",
+          "kind": "complete",
+          "factionRep": {
+            "id": "fac_shaolin",
+            "delta": 18,
+            "reason": "凌云渡口度化堕魔罗汉"
+          },
+          "consequence": {
+            "flag": "v5_purify_arhat",
+            "label": "禅意度化堕魔罗汉，削去灵山一缕魔息",
+            "silverDelta": -60,
+            "itemReward": {
+              "id": "orig_med_inner",
+              "qty": 1
+            },
+            "nextQuestEffect": {
+              "targetQuestId": "m_vol5_04",
+              "bossScaleDelta": -0.08,
+              "playerBonusQi": 16,
+              "meritBonus": 0,
+              "silverBonus": 0,
+              "note": "罗汉伏诛归禅，魔佛阿难因果投影战力 -8%、战初提气 +16"
+            }
+          }
+        },
+        {
+          "id": "v5_slay_arhat",
+          "label": "【斩魔】以杀止杀，正面力战堕魔罗汉",
           "icon": "sword",
-          "tag": "法身主线 · 实战 · 同人原创",
-          "kind": "battle"
+          "tag": "硬仗 · 终幕高赏",
+          "kind": "battle",
+          "consequence": {
+            "flag": "v5_slay_arhat",
+            "label": "血战渡口，杀意惊动魔佛投影",
+            "nextQuestEffect": {
+              "targetQuestId": "m_vol5_04",
+              "bossScaleDelta": 0.06,
+              "playerBonusQi": 0,
+              "meritBonus": 320,
+              "silverBonus": 90,
+              "note": "阿难魔念因杀意暴涨（战力 +6%），斩灭后额外善功 +320、银两 +90"
+            }
+          }
+        },
+        {
+          "id": "v5_relic_seal",
+          "label": "【封禁】截留佛骨舍利，镇压渡口魔气",
+          "icon": "scroll",
+          "tag": "非战斗 · 提气+善功+",
+          "kind": "complete",
+          "consequence": {
+            "flag": "v5_relic_seal",
+            "label": "借佛骨舍利压制灵山魔息",
+            "nextQuestEffect": {
+              "targetQuestId": "m_vol5_04",
+              "bossScaleDelta": -0.04,
+              "playerBonusQi": 25,
+              "meritBonus": 140,
+              "silverBonus": 0,
+              "note": "佛骨舍利护持灵台，战初提气 +25、额外善功 +140"
+            }
+          }
         }
       ]
     },
@@ -2436,11 +2680,67 @@
       },
       "actions": [
         {
-          "id": "act_vol6_02b_battle",
-          "label": "【卷六 · 幕四】镇守五方祭台 · 斩妖庭潜袭大圣",
+          "id": "v6_invert_array",
+          "label": "【反制】暗中调转祭台阵纹，先破妖庭潜阵",
+          "icon": "spark",
+          "tag": "非战斗 · 削弱联手化身",
+          "kind": "complete",
+          "factionRep": {
+            "id": "fac_dajin",
+            "delta": 15,
+            "reason": "护持长乐祭台反制妖阵"
+          },
+          "consequence": {
+            "flag": "v6_invert_array",
+            "label": "反制长乐祭台妖阵",
+            "nextQuestEffect": {
+              "targetQuestId": "m_vol6_03",
+              "bossScaleDelta": -0.08,
+              "playerBonusQi": 16,
+              "meritBonus": 0,
+              "silverBonus": 0,
+              "note": "祭台阵纹反噬妖庭，妖圣魔尊联手化身战力 -8%、战初提气 +16"
+            }
+          }
+        },
+        {
+          "id": "v6_clash_sage",
+          "label": "【死战】正面迎击妖庭潜袭大圣",
           "icon": "sword",
-          "tag": "传说主线 · 实战 · 同人原创",
-          "kind": "battle"
+          "tag": "硬仗 · 终幕高赏",
+          "kind": "battle",
+          "consequence": {
+            "flag": "v6_clash_sage",
+            "label": "正面硬撼潜袭大圣，名震诸界",
+            "nextQuestEffect": {
+              "targetQuestId": "m_vol6_03",
+              "bossScaleDelta": 0.05,
+              "playerBonusQi": 0,
+              "meritBonus": 420,
+              "silverBonus": 120,
+              "note": "妖圣魔尊联手加压（战力 +5%），胜后额外善功 +420、银两 +120"
+            }
+          }
+        },
+        {
+          "id": "v6_dragon_ward",
+          "label": "【借势】耗银 80 两布龙气灯阵稳固祭台",
+          "icon": "scroll",
+          "tag": "非战斗 · 提气+善功+",
+          "kind": "complete",
+          "consequence": {
+            "flag": "v6_dragon_ward",
+            "label": "借人皇龙气分担诸界劫数",
+            "silverDelta": -80,
+            "nextQuestEffect": {
+              "targetQuestId": "m_vol6_03",
+              "bossScaleDelta": -0.04,
+              "playerBonusQi": 26,
+              "meritBonus": 180,
+              "silverBonus": 0,
+              "note": "人皇龙气护体，战初提气 +26、额外善功 +180"
+            }
+          }
         }
       ]
     },
@@ -2707,11 +3007,70 @@
       },
       "actions": [
         {
-          "id": "act_vol7_02_battle",
-          "label": "【卷七 · 幕二】赤色山脉破幻 · 碎白莲无生法相",
+          "id": "v7_debate_lotus",
+          "label": "【论道】以真空法理辩倒白莲妄相，不战屈敌",
+          "icon": "spark",
+          "tag": "非战斗 · 削弱太古劫煞",
+          "kind": "complete",
+          "factionRep": {
+            "id": "fac_xuantian",
+            "delta": 16,
+            "reason": "赤色山脉法理破妄"
+          },
+          "consequence": {
+            "flag": "v7_debate_lotus",
+            "label": "辩破白莲妄相，省去血战损耗",
+            "nextQuestEffect": {
+              "targetQuestId": "m_vol7_03",
+              "bossScaleDelta": -0.08,
+              "playerBonusQi": 18,
+              "meritBonus": 0,
+              "silverBonus": 0,
+              "note": "道心澄澈无瑕，太古天庭劫煞战力 -8%、战初提气 +18"
+            }
+          }
+        },
+        {
+          "id": "v7_shatter_lotus",
+          "label": "【破妄】正面拔兵斩碎白莲无生法相",
           "icon": "sword",
-          "tag": "造化主线 · 实战",
-          "kind": "battle"
+          "tag": "硬仗 · 终幕高赏",
+          "kind": "battle",
+          "consequence": {
+            "flag": "v7_shatter_lotus",
+            "label": "一战斩碎无生法相",
+            "nextQuestEffect": {
+              "targetQuestId": "m_vol7_03",
+              "bossScaleDelta": 0.05,
+              "playerBonusQi": 0,
+              "meritBonus": 520,
+              "silverBonus": 150,
+              "note": "天庭劫煞感应杀机（战力 +5%），斩破后额外善功 +520、银两 +150"
+            }
+          }
+        },
+        {
+          "id": "v7_absorb_glow",
+          "label": "【收摄】化净土愿力为护体清光",
+          "icon": "scroll",
+          "tag": "非战斗 · 提气+丹药",
+          "kind": "complete",
+          "consequence": {
+            "flag": "v7_absorb_glow",
+            "label": "收摄净土余晖护持肉身",
+            "itemReward": {
+              "id": "orig_med_inner",
+              "qty": 1
+            },
+            "nextQuestEffect": {
+              "targetQuestId": "m_vol7_03",
+              "bossScaleDelta": -0.04,
+              "playerBonusQi": 28,
+              "meritBonus": 160,
+              "silverBonus": 0,
+              "note": "净土清光随行，战初提气 +28、额外善功 +160"
+            }
+          }
         }
       ]
     },
@@ -3053,11 +3412,75 @@
       },
       "actions": [
         {
-          "id": "act_vol8_01b_battle",
-          "label": "【卷八 · 幕二】血战九重天建木 · 斩末劫归墟魔影",
+          "id": "v8_guard_mortals",
+          "label": "【仁道】以身镇建木，分担末劫护持众生",
+          "icon": "spark",
+          "tag": "非战斗 · 仁者彼岸分支",
+          "kind": "complete",
+          "consequence": {
+            "flag": "v8_guard_mortals",
+            "label": "护持众生愿力汇身",
+            "endingTag": "benevolent",
+            "endingTitle": "元始天尊 · 仁者彼岸",
+            "endingNote": "建木之下你甘受末劫反噬护持万民，诸界愿力化作不灭灯火，照彻终局。",
+            "nextQuestEffect": {
+              "targetQuestId": "m_vol8_02",
+              "bossScaleDelta": -0.08,
+              "playerBonusQi": 22,
+              "meritBonus": 0,
+              "silverBonus": 0,
+              "note": "众生愿力汇聚，终局阿难法身战力 -8%、战初提气 +22"
+            }
+          }
+        },
+        {
+          "id": "v8_cut_void",
+          "label": "【霸道】正面斩断末劫归墟魔影，独断万古",
           "icon": "sword",
-          "tag": "彼岸主线 · 实战 · 同人原创",
-          "kind": "battle"
+          "tag": "硬仗 · 霸道彼岸分支",
+          "kind": "battle",
+          "consequence": {
+            "flag": "v8_cut_void",
+            "label": "独断归墟魔影，以力证道",
+            "endingTag": "dominion",
+            "endingTitle": "元始天尊 · 独断彼岸",
+            "endingNote": "你以绝世刀意硬撼归墟末劫，不借外力、唯我独尊，证得霸道彼岸。",
+            "nextQuestEffect": {
+              "targetQuestId": "m_vol8_02",
+              "bossScaleDelta": 0.05,
+              "playerBonusQi": 0,
+              "meritBonus": 680,
+              "silverBonus": 200,
+              "note": "归墟煞气激荡终战（阿难战力 +5%），斩佛后额外善功 +680、银两 +200"
+            }
+          }
+        },
+        {
+          "id": "v8_dao_fire",
+          "label": "【合道】借兜率道火协同诸圣重铸建木",
+          "icon": "scroll",
+          "tag": "非战斗 · 宗师彼岸分支",
+          "kind": "complete",
+          "factionRep": {
+            "id": "fac_xuantian",
+            "delta": 20,
+            "reason": "协同道门重铸建木"
+          },
+          "consequence": {
+            "flag": "v8_dao_fire",
+            "label": "借兜率道火合阵重铸建木",
+            "endingTag": "sage",
+            "endingTitle": "元始天尊 · 道火彼岸",
+            "endingNote": "你与兜率诸圣合燃道火重续建木，道统长明不绝，证得宗师彼岸。",
+            "nextQuestEffect": {
+              "targetQuestId": "m_vol8_02",
+              "bossScaleDelta": -0.05,
+              "playerBonusQi": 28,
+              "meritBonus": 240,
+              "silverBonus": 0,
+              "note": "兜率道火助阵，战初提气 +28、额外善功 +240"
+            }
+          }
         }
       ]
     },

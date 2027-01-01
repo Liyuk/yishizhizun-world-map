@@ -1566,6 +1566,11 @@
 
     const startStoryBoss = (spec) => {
       const boss = spec.boss || {};
+      const mods = spec.bossModifiers || sv28.getBossModifiersForQuest?.(spec.questId, gs().get()) || { bossScaleDelta: 0, playerBonusQi: 0, meritBonus: 0, silverBonus: 0, notes: [] };
+      if (spec.consequence && sv28.applyChoiceConsequence) {
+        sv28.applyChoiceConsequence(gs(), spec.consequence, spec.questId);
+      }
+      const extraNote = mods.notes && mods.notes.length ? ("\n【前因后果】" + mods.notes.join("；")) : "";
       window.GameMissions?.pinQuest?.(spec.questId);
       window.GameHUD.closeEventModal();
       window.GameRouter.go("battle", {
@@ -1574,6 +1579,7 @@
         fieldId: boss.fieldId || "default",
         foeName: boss.name || "强敌",
         boss: true,
+        left: mods.playerBonusQi ? { qi: 48 + mods.playerBonusQi } : undefined,
         right: {
           name: boss.name || "强敌",
           realm: boss.realm || "开窍",
@@ -1587,7 +1593,9 @@
           questId: spec.questId,
           poiId: poi.id,
           bossName: boss.name || "强敌",
-          victorySummary: spec.victoryLine || spec.summary
+          consequenceBonusMerit: mods.meritBonus || 0,
+          consequenceBonusSilver: mods.silverBonus || 0,
+          victorySummary: (spec.victoryLine || spec.summary) + extraNote
         }
       });
     };
@@ -1604,11 +1612,21 @@
         if (spec.factionRep && spec.factionRep.id) {
           gs().addFactionRep?.(spec.factionRep.id, spec.factionRep.delta || 0, spec.factionRep.reason || spec.label);
         }
+        let consNote = "";
+        if (spec.consequence && sv28.applyChoiceConsequence) {
+          const applied = sv28.applyChoiceConsequence(gs(), spec.consequence, spec.questId);
+          if (applied && applied.nextQuestEffect && applied.nextQuestEffect.note) {
+            consNote = "（后续影响：" + applied.nextQuestEffect.note + "）";
+          }
+        }
+        let finalSummary = (spec.summary || spec.victoryLine || "") + consNote;
         if (spec.questId === "m_vol8_03") {
-          gs().set({ originLabel: "元始天尊 · 一世为尊" });
+          const branch = sv28.getEndingSummaryBranch ? sv28.getEndingSummaryBranch(gs().get()) : { title: "元始天尊 · 一世为尊", note: "" };
+          gs().set({ originLabel: branch.title });
+          if (branch.note) finalSummary = finalSummary + " " + branch.note;
         }
         window.GameMissions?.completeRealQuest?.(spec.questId, {
-          summary: spec.summary || spec.victoryLine,
+          summary: finalSummary,
           returnPoiId: spec.returnPoiId || poi.id
         });
       }

@@ -965,6 +965,14 @@
         ? (missionContext.questId || (quest && quest.id))
         : null;
       if (targetQuestId && window.GameMissions?.completeRealQuest) {
+        if (missionContext.consequenceBonusMerit > 0) {
+          state().addMerit(missionContext.consequenceBonusMerit, "前因后果额外赏功");
+          loot.merit += missionContext.consequenceBonusMerit;
+        }
+        if (missionContext.consequenceBonusSilver > 0) {
+          state().addSilver(missionContext.consequenceBonusSilver, "前因后果额外赏银");
+          loot.silver += missionContext.consequenceBonusSilver;
+        }
         window.GameMissions.completeRealQuest(targetQuestId, {
           combatLoot: loot,
           summary: missionContext.victorySummary || ("强敌「" + (missionContext.bossName || "目标首领") + "」伏诛，此战已定！"),

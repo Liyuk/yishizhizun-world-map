@@ -181,12 +181,35 @@ const gs = ctx.GameState;
 const ce = ctx.GameCombatEngine;
 gs.init();
 
-// Validate all item rewards exist in GameItems
+// Validate all item rewards & P1-2 consequential choices across Vol 2-8
+const allQuestIds = new Set(storyData.quests.map(q => q.id));
+const seenConsequenceFlags = new Set();
+const volConsequenceCounts = new Map();
 for (const q of storyData.quests) {
   for (const it of q.itemRewards || []) {
     if (!ctx.GameItems.getItem(it.id)) {
       errors.push("UNKNOWN_ITEM_REWARD: " + q.id + " -> " + it.id);
     }
+  }
+  const consActions = (q.actions || []).filter(a => a && a.consequence && a.consequence.flag);
+  if (consActions.length >= 2 && q.category === "sect") {
+    volConsequenceCounts.set(q.volume, (volConsequenceCounts.get(q.volume) || 0) + 1);
+  }
+  for (const a of consActions) {
+    const c = a.consequence;
+    if (seenConsequenceFlags.has(c.flag)) errors.push("DUPLICATE_CONSEQUENCE_FLAG: " + c.flag);
+    seenConsequenceFlags.add(c.flag);
+    if (c.itemReward && c.itemReward.id && !ctx.GameItems.getItem(c.itemReward.id)) {
+      errors.push("UNKNOWN_CONSEQUENCE_ITEM: " + q.id + "/" + c.flag + " -> " + c.itemReward.id);
+    }
+    if (c.nextQuestEffect && c.nextQuestEffect.targetQuestId && !allQuestIds.has(c.nextQuestEffect.targetQuestId)) {
+      errors.push("UNKNOWN_CONSEQUENCE_TARGET: " + q.id + "/" + c.flag + " -> " + c.nextQuestEffect.targetQuestId);
+    }
+  }
+}
+for (let v = 2; v <= 8; v++) {
+  if (!volConsequenceCounts.get(v)) {
+    errors.push("MISSING_CONSEQUENTIAL_CHOICE_ACT_IN_VOL_" + v);
   }
 }
 

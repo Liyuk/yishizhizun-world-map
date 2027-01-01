@@ -204,4 +204,47 @@ const TIER_IDX = { fan: 0, liang: 1, jing: 2, zhen: 3, jue: 4, shen: 5 };
   console.log("[PASS] 3. 退回/战败防刷与返界恢复：10 次重进 +28 两，通关后完整恢复 poi_shendu + " + realQ.id);
 }
 
-console.log("\n=== M3 P1-1 SAMSARA LOOT LOOP TESTS ALL PASSED ===");
+// 4. 验证 P1-2 后七卷剧情选择后果（state.storyConsequences 持久化 + 影响后续首领难度/提气/悬赏 + 卷八结局分支）
+{
+  const storyCode = fs.readFileSync(path.join(ROOT, "web/game/story_vol2_8.js"), "utf8");
+  const storyData = JSON.parse(fs.readFileSync(path.join(ROOT, "data/game_story_vol2_8.json"), "utf8"));
+  const { win: w3 } = makeSandbox();
+  await new Promise(r => setTimeout(r, 30));
+  vm.runInContext(storyCode, vm.createContext(Object.assign(w3, {
+    console, Date, Math, JSON, Object, Array, Number, String, Boolean, Set, Map, RegExp, Promise, setTimeout, clearTimeout,
+    fetch: async () => ({ ok: true, json: async () => storyData })
+  })), { filename: "web/game/story_vol2_8.js" });
+  w3.GameStoryVol28.setData(storyData);
+  const gs3 = w3.GameState;
+  const sv28 = w3.GameStoryVol28;
+
+  // 卷二选择「暗毁祭坛」 -> 影响 m_hanhai_04 首领战力 -0.08、提气 +18
+  const qV2 = sv28.getQuest("m_hanhai_03");
+  const actBreak = qV2.actions.find(a => a.id === "v2_altar_broken");
+  assert.ok(actBreak && actBreak.consequence, "卷二应存在暗毁祭坛选择");
+  sv28.applyChoiceConsequence(gs3, actBreak.consequence, "m_hanhai_03");
+  assert.ok(gs3.get().storyConsequences.v2_altar_broken, "选择标记应持久化到 state.storyConsequences");
+  const modsV2 = sv28.getBossModifiersForQuest("m_hanhai_04", gs3.get());
+  assert.equal(modsV2.bossScaleDelta, -0.08, "暗毁祭坛应使卷二终幕首领战力 -0.08");
+  assert.equal(modsV2.playerBonusQi, 18, "暗毁祭坛应提供战初提气 +18");
+
+  // 卷七选择「论道破妄」 -> 不再全打架，且削弱卷七终幕首领
+  const qV7 = sv28.getQuest("m_vol7_02");
+  const nonBattleV7 = qV7.actions.filter(a => a.kind !== "battle");
+  assert.ok(nonBattleV7.length >= 2, "卷七 m_vol7_02 应包含至少 2 个非纯战斗选择");
+  sv28.applyChoiceConsequence(gs3, nonBattleV7[0].consequence, "m_vol7_02");
+  const modsV7 = sv28.getBossModifiersForQuest("m_vol7_03", gs3.get());
+  assert.ok(modsV7.bossScaleDelta < 0, "卷七论道破妄应削弱太古天庭劫煞");
+
+  // 卷八选择「仁道护持」 -> 写入结局分支评语
+  const qV8 = sv28.getQuest("m_vol8_01b");
+  const actGuard = qV8.actions.find(a => a.id === "v8_guard_mortals");
+  sv28.applyChoiceConsequence(gs3, actGuard.consequence, "m_vol8_01b");
+  const ending = sv28.getEndingSummaryBranch(gs3.get());
+  assert.equal(ending.tag, "benevolent", "卷八选择应写入对应结局评语分支");
+  assert.ok(ending.title.includes("仁者彼岸"), "结局称号应包含仁者彼岸");
+
+  console.log("[PASS] 4. P1-2 后七卷剧情选择后果：卷二/卷七/卷八标记持久化、首领修正与结局分支全部生效");
+}
+
+console.log("\n=== M3 P1-1 & P1-2 TESTS ALL PASSED ===");
