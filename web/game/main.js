@@ -135,9 +135,17 @@
   }
 
   window.GameRouter = { go, closeScroll };
+  function boot() {
+    const ready = window.GameStoryVol28 && window.GameStoryVol28.ready;
+    if (ready && typeof ready.then === "function") {
+      ready.catch(() => null).then(init);
+    } else {
+      init();
+    }
+  }
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init, { once: true });
+    document.addEventListener("DOMContentLoaded", boot, { once: true });
   } else {
-    init();
+    boot();
   }
 })();

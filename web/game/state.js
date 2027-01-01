@@ -189,7 +189,8 @@
     relations: {},
     karma: 0,
     bounty: 0,
-    npcRoam: {}
+    npcRoam: {},
+    timeline: null
   };
   var state = JSON.parse(JSON.stringify(defaults));
   var pendingEvents = null;

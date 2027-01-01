@@ -1,0 +1,432 @@
+{
+  "version": 1,
+  "isOriginal": true,
+  "normalSamsaraIntervalDays": 30,
+  "normalDeclineMeritPenalty": 30,
+  "deathWarningDays": [
+    15,
+    7,
+    1
+  ],
+  "karmaDecayPer90Days": 5,
+  "chapters": [
+    {
+      "index": 0,
+      "id": "ch_vol1_shaolin",
+      "stage": 1,
+      "volumeLabel": "卷一 · 少年侠气",
+      "nodeTitle": "莲台出山 · 蓄气圆满",
+      "prepDays": 90,
+      "requiredQuestId": "m_shaolin_05",
+      "recommendedRealmIdx": 0,
+      "recommendedRealmLabel": "蓄气圆满（开脉四窍以上）",
+      "recommendedAcupoints": 4,
+      "targetDesc": "完成少林主线「蓄气圆满 · 拜别下山」（m_shaolin_05），或在期限前打通至少四处经脉窍穴。",
+      "normalSamsaraPool": [
+        "sw_snow_temple",
+        "sw_sword_tomb"
+      ],
+      "deathMissions": [
+        {
+          "id": "dm_vol1_01",
+          "dayOffset": 60,
+          "smallWorldId": "sw_snow_temple",
+          "title": "六道死亡任务 · 雪山古刹血劫",
+          "bonusMerit": 420,
+          "failPenalty": {
+            "hpRatio": 0.45,
+            "meritLoss": 80,
+            "silverLoss": 60
+          }
+        }
+      ],
+      "onMet": {
+        "merit": 320,
+        "silver": 150,
+        "summary": "你按期夯实少林根基，从容辞别莲台山，携初代小队踏入真实界风云。"
+      },
+      "onDegraded": {
+        "merit": 120,
+        "silver": 50,
+        "hpRatio": 0.72,
+        "reputationLoss": 5,
+        "summary": "大限已至，你根基尚欠火候，只能仓促下山应劫。虽侥幸脱身，仍受了些许内伤，所得机缘亦不及圆满。"
+      },
+      "timeSkipToNext": {
+        "skipDays": 450,
+        "durationLabel": "一载三月后",
+        "title": "光阴流转 · 西风渐起",
+        "subtitle": "距瀚海古碑大劫尚余九十日",
+        "narrative": "少林一别转瞬一载有余。你在中原历练奔波，江湖传闻西域瀚海魔门暗动，距玉门关外风云大起还有三个月筹备之期。"
+      }
+    },
+    {
+      "index": 1,
+      "id": "ch_vol2_hanhai",
+      "stage": 2,
+      "volumeLabel": "卷二 · 平沙茫茫黄入天",
+      "nodeTitle": "瀚海古碑 · 沙罗陀决战",
+      "prepDays": 90,
+      "requiredQuestId": "m_hanhai_04",
+      "recommendedRealmIdx": 1,
+      "recommendedRealmLabel": "开窍境",
+      "recommendedAcupoints": 7,
+      "targetDesc": "踏破开窍境并完成瀚海主线「瀚海古碑 · 开窍破关」（m_hanhai_04）。",
+      "normalSamsaraPool": [
+        "sw_hanhai_ruin",
+        "sw_goose_mist"
+      ],
+      "deathMissions": [
+        {
+          "id": "dm_vol2_01",
+          "dayOffset": 55,
+          "smallWorldId": "sw_hanhai_ruin",
+          "title": "六道死亡任务 · 大漠血月魔坟",
+          "bonusMerit": 650,
+          "failPenalty": {
+            "hpRatio": 0.45,
+            "meritLoss": 140,
+            "silverLoss": 120
+          }
+        }
+      ],
+      "onMet": {
+        "merit": 580,
+        "silver": 260,
+        "summary": "你力挫黑沙教护法沙罗陀，威震西域瀚海，顺势开启中原人榜之路。"
+      },
+      "onDegraded": {
+        "merit": 220,
+        "silver": 90,
+        "hpRatio": 0.68,
+        "reputationLoss": 8,
+        "summary": "瀚海风沙骤起，你修为未及预期，借旁人掩护勉强突围。虽保住性命，却损了些声望与真元。"
+      },
+      "timeSkipToNext": {
+        "skipDays": 900,
+        "durationLabel": "两载半后",
+        "title": "光阴流转 · 神都风雷",
+        "subtitle": "距神都人榜与大雪山秘局尚余百日",
+        "narrative": "瀚海余波散尽，两载半寒暑匆匆而过。神都人榜风云再起，各方天骄齐聚大晋中枢，距北周与大雪山大变只余百日。"
+      }
+    },
+    {
+      "index": 2,
+      "id": "ch_vol3_shendu",
+      "stage": 3,
+      "volumeLabel": "卷三 · 满堂花醉三千客",
+      "nodeTitle": "大雪山秘 · 仙迹元皇",
+      "prepDays": 100,
+      "requiredQuestId": "m_vol3_04",
+      "recommendedRealmIdx": 2,
+      "recommendedRealmLabel": "外景境",
+      "recommendedAcupoints": 10,
+      "targetDesc": "晋入外景境并完成卷三主线「大雪山秘 · 仙迹元皇」（m_vol3_04）。",
+      "normalSamsaraPool": [
+        "sw_zhenwu_tomb",
+        "sw_goose_mist"
+      ],
+      "deathMissions": [
+        {
+          "id": "dm_vol3_01",
+          "dayOffset": 45,
+          "smallWorldId": "sw_asura_ruin",
+          "title": "六道死亡任务 · 阿修罗血海镇魔",
+          "bonusMerit": 1200,
+          "failPenalty": {
+            "hpRatio": 0.4,
+            "meritLoss": 260,
+            "silverLoss": 200
+          }
+        },
+        {
+          "id": "dm_vol3_02",
+          "dayOffset": 85,
+          "smallWorldId": "sw_zhenwu_tomb",
+          "title": "六道死亡任务 · 真武疑冢异变",
+          "bonusMerit": 1400,
+          "failPenalty": {
+            "hpRatio": 0.4,
+            "meritLoss": 300,
+            "silverLoss": 240
+          }
+        }
+      ],
+      "onMet": {
+        "merit": 1100,
+        "silver": 420,
+        "summary": "你扬名神都人榜，力破大雪山魔宗暗局，得仙迹引子，声威震动天下。"
+      },
+      "onDegraded": {
+        "merit": 420,
+        "silver": 160,
+        "hpRatio": 0.65,
+        "reputationLoss": 10,
+        "summary": "北周与大雪山风波爆发，你勉力周旋保住局势，却未能独占先机，元气受损。"
+      },
+      "timeSkipToNext": {
+        "skipDays": 1800,
+        "durationLabel": "五载后",
+        "title": "光阴流转 · 东海潮鸣",
+        "subtitle": "距东海海眼与十万大山劫变尚余百零五日",
+        "narrative": "神都扬名之后五载如梭。东海仙山开启，南荒血衣教暗潮汹涌，距绝刀遗迹出世尚余百零五日。"
+      }
+    },
+    {
+      "index": 3,
+      "id": "ch_vol4_donghai",
+      "stage": 4,
+      "volumeLabel": "卷四 · 二十年纵横间",
+      "nodeTitle": "绝刀遗迹 · 半步破关",
+      "prepDays": 105,
+      "requiredQuestId": "m_vol4_04",
+      "recommendedRealmIdx": 2,
+      "recommendedRealmLabel": "外景圆满 / 半步法身",
+      "recommendedAcupoints": 10,
+      "targetDesc": "稳固外景圆满并完成卷四主线「绝刀遗迹 · 半步破关」（m_vol4_04）。",
+      "normalSamsaraPool": [
+        "sw_juedao_ruins",
+        "sw_asura_ruin"
+      ],
+      "deathMissions": [
+        {
+          "id": "dm_vol4_01",
+          "dayOffset": 65,
+          "smallWorldId": "sw_juedao_ruins",
+          "title": "六道死亡任务 · 霸王绝刀残意",
+          "bonusMerit": 2000,
+          "failPenalty": {
+            "hpRatio": 0.4,
+            "meritLoss": 400,
+            "silverLoss": 320
+          }
+        }
+      ],
+      "onMet": {
+        "merit": 1800,
+        "silver": 680,
+        "summary": "你纵横东海与十万大山，感应绝刀残韵，破开宗师死局，法身之路已然在望。"
+      },
+      "onDegraded": {
+        "merit": 650,
+        "silver": 240,
+        "hpRatio": 0.62,
+        "reputationLoss": 12,
+        "summary": "绝刀遗迹启闭之际你力有未逮，勉强冲出重围，虽未陨落却错失诸多上古遗泽。"
+      },
+      "timeSkipToNext": {
+        "skipDays": 3600,
+        "durationLabel": "十载后",
+        "title": "光阴流转 · 十年一梦",
+        "subtitle": "昆仑玉虚重开 · 距西极灵山大劫尚余百二十日",
+        "narrative": "十载春秋弹指而过，昔日青衫少年已成一方巨擘。昆仑玉虚宫道统重开，西极灵山因果暗涌，距法身大劫还有四月。"
+      }
+    },
+    {
+      "index": 4,
+      "id": "ch_vol5_kunlun",
+      "stage": 5,
+      "volumeLabel": "卷五 · 人有病，天知否？",
+      "nodeTitle": "诸果之因 · 法身圆满",
+      "prepDays": 120,
+      "requiredQuestId": "m_vol5_04",
+      "recommendedRealmIdx": 3,
+      "recommendedRealmLabel": "法身境",
+      "recommendedAcupoints": 10,
+      "targetDesc": "证就法身并完成卷五主线「诸果之因 · 法身圆满」（m_vol5_04）。",
+      "normalSamsaraPool": [
+        "sw_lingshan_trial",
+        "sw_juedao_ruins"
+      ],
+      "deathMissions": [
+        {
+          "id": "dm_vol5_01",
+          "dayOffset": 55,
+          "smallWorldId": "sw_lingshan_trial",
+          "title": "六道死亡任务 · 西游残境凌云渡",
+          "bonusMerit": 3500,
+          "failPenalty": {
+            "hpRatio": 0.38,
+            "meritLoss": 650,
+            "silverLoss": 500
+          }
+        },
+        {
+          "id": "dm_vol5_02",
+          "dayOffset": 100,
+          "smallWorldId": "sw_asura_ruin",
+          "title": "六道死亡任务 · 魔佛血海投影",
+          "bonusMerit": 4000,
+          "failPenalty": {
+            "hpRatio": 0.38,
+            "meritLoss": 750,
+            "silverLoss": 600
+          }
+        }
+      ],
+      "onMet": {
+        "merit": 3600,
+        "silver": 1100,
+        "summary": "你重开玉虚道统，逆斩魔佛因果投影，稳固法身根基，名列真实界顶尖大能。"
+      },
+      "onDegraded": {
+        "merit": 1200,
+        "silver": 400,
+        "hpRatio": 0.6,
+        "reputationLoss": 15,
+        "summary": "灵山因果反噬汹涌，你勉力撑过法身劫数，道基微损，尚需时日调养。"
+      },
+      "timeSkipToNext": {
+        "skipDays": 2880,
+        "durationLabel": "八载后",
+        "title": "光阴流转 · 诸界投影",
+        "subtitle": "距封神残阵与传说登极尚余百二十日",
+        "narrative": "八载潜修，法身渐趋圆满。诸天投影交错，传说境界之门已在眼前，距诸界唯一大劫尚余百二十日。"
+      }
+    },
+    {
+      "index": 5,
+      "id": "ch_vol6_legend",
+      "stage": 6,
+      "volumeLabel": "卷六 · 诸界唯一",
+      "nodeTitle": "诸界唯一 · 传说登极",
+      "prepDays": 120,
+      "requiredQuestId": "m_vol6_03",
+      "recommendedRealmIdx": 4,
+      "recommendedRealmLabel": "传说境",
+      "recommendedAcupoints": 10,
+      "targetDesc": "晋入传说境并完成卷六主线「诸界唯一 · 传说登极」（m_vol6_03）。",
+      "normalSamsaraPool": [
+        "sw_fengshen_fragment",
+        "sw_lingshan_trial"
+      ],
+      "deathMissions": [
+        {
+          "id": "dm_vol6_01",
+          "dayOffset": 70,
+          "smallWorldId": "sw_fengshen_fragment",
+          "title": "六道死亡任务 · 封神宙光诛仙阵",
+          "bonusMerit": 6500,
+          "failPenalty": {
+            "hpRatio": 0.35,
+            "meritLoss": 1200,
+            "silverLoss": 800
+          }
+        }
+      ],
+      "onMet": {
+        "merit": 7200,
+        "silver": 1800,
+        "summary": "你收束他我投影，登临诸界唯一传说境，威压万界。"
+      },
+      "onDegraded": {
+        "merit": 2400,
+        "silver": 650,
+        "hpRatio": 0.58,
+        "reputationLoss": 15,
+        "summary": "诸界投影震荡，你勉强稳住真灵未曾溃散，虽踏入下一纪元却失了几分先手。"
+      },
+      "timeSkipToNext": {
+        "skipDays": 4320,
+        "durationLabel": "十二载后",
+        "title": "光阴流转 · 苦海潮生",
+        "subtitle": "真空家乡异动 · 距造化大劫尚余百二十日",
+        "narrative": "十二载悠悠而逝，真实界天地灵机剧变。真空家乡暗潮涌动，苦海彼岸的终局序幕已然拉开，距大劫尚余百二十日。"
+      }
+    },
+    {
+      "index": 6,
+      "id": "ch_vol7_zaohua",
+      "stage": 7,
+      "volumeLabel": "卷七 · 造化苦海",
+      "nodeTitle": "真空家乡 · 造化破局",
+      "prepDays": 120,
+      "requiredQuestId": "m_vol7_03",
+      "recommendedRealmIdx": 5,
+      "recommendedRealmLabel": "造化境",
+      "recommendedAcupoints": 10,
+      "targetDesc": "证道造化并完成卷七主线「真空家乡 · 造化破局」（m_vol7_03）。",
+      "normalSamsaraPool": [
+        "sw_zhenkong_trial",
+        "sw_fengshen_fragment"
+      ],
+      "deathMissions": [
+        {
+          "id": "dm_vol7_01",
+          "dayOffset": 70,
+          "smallWorldId": "sw_zhenkong_trial",
+          "title": "六道死亡任务 · 真空六魂幡",
+          "bonusMerit": 12000,
+          "failPenalty": {
+            "hpRatio": 0.35,
+            "meritLoss": 2200,
+            "silverLoss": 1200
+          }
+        }
+      ],
+      "onMet": {
+        "merit": 14000,
+        "silver": 3200,
+        "summary": "你踏破真空家乡大阵，执掌造化权柄，直面纪元末劫。"
+      },
+      "onDegraded": {
+        "merit": 4500,
+        "silver": 1100,
+        "hpRatio": 0.55,
+        "reputationLoss": 18,
+        "summary": "真空大阵反扑凶险，你以重伤为代价勉强破局，踉跄迈向最终纪元。"
+      },
+      "timeSkipToNext": {
+        "skipDays": 5400,
+        "durationLabel": "十五载后",
+        "title": "光阴流转 · 末劫将临",
+        "subtitle": "距清微止虚彼岸之争尚余九十日",
+        "narrative": "十五载宙光如梦。纪元终结之兆笼罩诸天万界，清微止虚之道近在咫尺，距末劫终局只余九十日。"
+      }
+    },
+    {
+      "index": 7,
+      "id": "ch_vol8_bian",
+      "stage": 7,
+      "volumeLabel": "卷八 · 一世之尊",
+      "nodeTitle": "清微止虚 · 彼岸成道",
+      "prepDays": 90,
+      "requiredQuestId": "m_vol8_03",
+      "recommendedRealmIdx": 6,
+      "recommendedRealmLabel": "彼岸境",
+      "recommendedAcupoints": 10,
+      "targetDesc": "踏足彼岸并完成卷八终局主线「清微止虚 · 彼岸成道」（m_vol8_03）。",
+      "normalSamsaraPool": [
+        "sw_zhixu_endgame",
+        "sw_zhenkong_trial"
+      ],
+      "deathMissions": [
+        {
+          "id": "dm_vol8_01",
+          "dayOffset": 55,
+          "smallWorldId": "sw_zhixu_endgame",
+          "title": "六道死亡任务 · 清微止虚彼岸演法",
+          "bonusMerit": 20000,
+          "failPenalty": {
+            "hpRatio": 0.35,
+            "meritLoss": 3500,
+            "silverLoss": 2000
+          }
+        }
+      ],
+      "onMet": {
+        "merit": 30000,
+        "silver": 6000,
+        "summary": "你超脱苦海，登临彼岸，成就一世之尊。此后诸天万界任你自由游历。"
+      },
+      "onDegraded": {
+        "merit": 10000,
+        "silver": 2000,
+        "hpRatio": 0.6,
+        "reputationLoss": 10,
+        "summary": "末劫终局风云激荡，你虽未能独占彼岸先机，仍护住了真实界火种，得以继续游历诸天。"
+      },
+      "timeSkipToNext": null
+    }
+  ]
+}

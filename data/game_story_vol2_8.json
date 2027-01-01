@@ -1,0 +1,3232 @@
+{
+  "version": 2,
+  "isOriginal": false,
+  "note": "卷二至卷八原著顺序主线与关键支线数据包（概括性原创文本，严禁包含小说正文段落；同人原创支线与首领显式标注 isOriginal: true）。",
+  "volumes": [
+    {
+      "vol": 2,
+      "stage": 2,
+      "title": "卷二 · 平沙茫茫黄入天",
+      "realm": "开窍",
+      "finalQuestId": "m_hanhai_04",
+      "completionFlag": "hanhai:completed"
+    },
+    {
+      "vol": 3,
+      "stage": 3,
+      "title": "卷三 · 满堂花醉三千客",
+      "realm": "外景",
+      "finalQuestId": "m_vol3_04",
+      "completionFlag": "vol3:completed"
+    },
+    {
+      "vol": 4,
+      "stage": 4,
+      "title": "卷四 · 二十年纵横间",
+      "realm": "外景",
+      "finalQuestId": "m_vol4_04",
+      "completionFlag": "vol4:completed"
+    },
+    {
+      "vol": 5,
+      "stage": 5,
+      "title": "卷五 · 人间有味是清欢",
+      "realm": "法身",
+      "finalQuestId": "m_vol5_04",
+      "completionFlag": "vol5:completed"
+    },
+    {
+      "vol": 6,
+      "stage": 6,
+      "title": "卷六 · 诸界唯一",
+      "realm": "传说",
+      "finalQuestId": "m_vol6_03",
+      "completionFlag": "vol6:completed"
+    },
+    {
+      "vol": 7,
+      "stage": 7,
+      "title": "卷七 · 造化光阴",
+      "realm": "造化",
+      "finalQuestId": "m_vol7_03",
+      "completionFlag": "vol7:completed"
+    },
+    {
+      "vol": 8,
+      "stage": 7,
+      "title": "卷八 · 苦海彼岸",
+      "realm": "彼岸",
+      "finalQuestId": "m_vol8_03",
+      "completionFlag": "vol8:completed"
+    }
+  ],
+  "canonRealmOverrides": {
+    "孟奇": [
+      "蓄气",
+      "蓄气",
+      "开窍",
+      "外景",
+      "外景",
+      "法身",
+      "传说",
+      "造化"
+    ],
+    "江芷微": [
+      "蓄气",
+      "蓄气",
+      "开窍",
+      "外景",
+      "外景",
+      "法身",
+      "传说",
+      "造化"
+    ],
+    "齐正言": [
+      "蓄气",
+      "蓄气",
+      "开窍",
+      "外景",
+      "外景",
+      "法身",
+      "传说",
+      "造化"
+    ],
+    "阮玉书": [
+      "蓄气",
+      "蓄气",
+      "开窍",
+      "外景",
+      "外景",
+      "法身",
+      "传说",
+      "传说"
+    ],
+    "顾小桑": [
+      "蓄气",
+      "蓄气",
+      "开窍",
+      "外景",
+      "外景",
+      "法身",
+      "传说",
+      "造化"
+    ],
+    "真慧": [
+      "蓄气",
+      "蓄气",
+      "开窍",
+      "外景",
+      "外景",
+      "外景",
+      "法身",
+      "法身"
+    ],
+    "高览": [
+      "开窍",
+      "开窍",
+      "开窍",
+      "外景",
+      "法身",
+      "法身",
+      "传说",
+      "造化"
+    ],
+    "王思远": [
+      "开窍",
+      "开窍",
+      "开窍",
+      "外景",
+      "外景",
+      "法身",
+      "传说",
+      "造化"
+    ],
+    "何七": [
+      "外景",
+      "外景",
+      "外景",
+      "外景",
+      "法身",
+      "法身",
+      "传说",
+      "传说"
+    ],
+    "冲和": [
+      "法身",
+      "法身",
+      "法身",
+      "法身",
+      "法身",
+      "法身",
+      "法身",
+      "法身"
+    ],
+    "陆大先生": [
+      "法身",
+      "法身",
+      "法身",
+      "法身",
+      "法身",
+      "传说",
+      "造化",
+      "造化"
+    ],
+    "苏无名": [
+      "法身",
+      "法身",
+      "法身",
+      "法身",
+      "法身",
+      "传说",
+      "造化",
+      "造化"
+    ],
+    "玄悲": [
+      "外景",
+      "外景",
+      "外景",
+      "法身",
+      "法身",
+      "法身",
+      "传说",
+      "造化"
+    ],
+    "杜怀伤": [
+      "外景",
+      "外景",
+      "外景",
+      "外景",
+      "法身",
+      "法身",
+      "传说",
+      "传说"
+    ]
+  },
+  "quests": [
+    {
+      "id": "m_hanhai_01",
+      "volume": 2,
+      "stage": 2,
+      "act": 1,
+      "category": "sect",
+      "categoryLabel": "门派与主线",
+      "chapter": "卷二 · 第一幕",
+      "title": "西出玉门 · 瀚海风声",
+      "prereqQuestIds": [
+        "m_shaolin_05"
+      ],
+      "nextQuestId": "m_hanhai_01b",
+      "poiId": "poi_yuhai",
+      "triggerPoiIds": [
+        "poi_yumenguan",
+        "poi_yuhai"
+      ],
+      "buildingIds": [
+        "yh_inn",
+        "yh_market",
+        "yh_gate"
+      ],
+      "worldName": "真实界 · 玉门关 / 鱼海（小江东）",
+      "difficulty": "开窍 · 入门",
+      "keyNpcs": [
+        "孟奇",
+        "江芷微",
+        "真慧"
+      ],
+      "desc": "辞别莲台少林西出玉门关，穿越黄沙抵达瀚海明珠「鱼海」，在驿站与胡商总集筹措干粮水囊，打听沙盗横行与草原密使异动。",
+      "objective": "前往玉门关或鱼海（天海源驿站 / 胡商总集）补给并打听西域风声",
+      "guideText": "前往玉门关或鱼海（天海源驿站 / 胡商总集）触发【卷二 · 幕一】整顿补给并探听情报。",
+      "bossName": "",
+      "meritReward": 260,
+      "silverReward": 55,
+      "itemRewards": [
+        {
+          "id": "orig_waterskin",
+          "qty": 1
+        },
+        {
+          "id": "food:军中干粮",
+          "qty": 3
+        }
+      ],
+      "isOriginal": false,
+      "scenarioVariants": {
+        "reincarnator": {
+          "summary": "你随商队西出玉门，在鱼海驿站摸清马贼与魔门流言，并约好在流沙集再探虚实。",
+          "openingLine": "胡商低声提醒：近日流沙集一带多了不少操中原口音的黑衣人。",
+          "victoryLine": "干粮水囊俱已备齐，瀚海之路的暗流正指向流沙集。"
+        },
+        "mengqi": {
+          "summary": "既出少林山门，你化名「苏孟」西行至鱼海，与真慧稍作安顿，敏锐察觉流沙集必有蹊跷。",
+          "openingLine": "真慧挠头道：师兄，这鱼海集市的胡商怎都神色慌张？",
+          "victoryLine": "你按住腰间戒刀，决定先去流沙集看看究竟是何方宵小作祟。"
+        }
+      },
+      "actions": [
+        {
+          "id": "act_hanhai_01_intel",
+          "label": "【卷二 · 幕一】整顿干粮水囊 · 探听瀚海风声",
+          "icon": "scroll",
+          "tag": "开窍主线 · 情报",
+          "kind": "complete",
+          "factionRep": {
+            "id": "fac_hanhai",
+            "delta": 8,
+            "reason": "鱼海打听商路风声"
+          }
+        }
+      ]
+    },
+    {
+      "id": "m_hanhai_01b",
+      "volume": 2,
+      "stage": 2,
+      "act": 2,
+      "category": "sect",
+      "categoryLabel": "门派与主线",
+      "chapter": "卷二 · 第二幕",
+      "title": "流沙暗流 · 妖女试探",
+      "prereqQuestIds": [
+        "m_hanhai_01"
+      ],
+      "nextQuestId": "m_hanhai_02",
+      "poiId": "poi_liushaji",
+      "triggerPoiIds": [
+        "poi_liushaji",
+        "poi_yuhai"
+      ],
+      "buildingIds": [
+        "yh_market",
+        "yh_inn"
+      ],
+      "worldName": "真实界 · 流沙集",
+      "difficulty": "开窍 · 进阶",
+      "keyNpcs": [
+        "顾小桑",
+        "江芷微"
+      ],
+      "desc": "流沙集市井喧嚣，暗地里却有罗教余孽与沙匪暗通款曲。一名青衣少女似笑非笑地递来半张商路密图，引出潜伏在集市外的黑衣探子。",
+      "objective": "前往流沙集（或鱼海集市）击退「流沙黑衣探子」或与顾小桑周旋套出线索",
+      "guideText": "前往流沙集触发【卷二 · 幕二】，可选择迎战流沙黑衣探子，或以机敏周旋换取落日海匪巢位置。",
+      "bossName": "流沙黑衣探子",
+      "meritReward": 320,
+      "silverReward": 70,
+      "itemRewards": [
+        {
+          "id": "orig_med_bruise",
+          "qty": 2
+        }
+      ],
+      "isOriginal": true,
+      "originalNote": "同人原创过渡幕与首领，用于串联玉门关至落日海剿匪剧情。",
+      "boss": {
+        "name": "流沙黑衣探子",
+        "realm": "开窍",
+        "weaponKind": "sword",
+        "sparScale": 0.92,
+        "fieldId": "hanhai",
+        "isOriginal": true
+      },
+      "scenarioVariants": {
+        "reincarnator": {
+          "summary": "你识破流沙集暗桩布局，从探子身上搜出落日海马贼哨的联络暗记。",
+          "openingLine": "顾小桑掩唇轻笑：公子若能接住这几名探子，落日海的路我便指给你看。",
+          "victoryLine": "黑衣探子溃逃，落日海马贼与魔门勾结的铁证已落入囊中。"
+        },
+        "mengqi": {
+          "summary": "你与顾小桑言语交锋数合，顺势揪出潜伏的流沙黑衣探子，顺藤摸瓜直指落日海马贼。",
+          "openingLine": "顾小桑眼波流转：小和尚既还了俗，这流沙集的风沙可挡不住你的刀吧？",
+          "victoryLine": "你收刀入鞘，心中暗忖顾小桑所图甚大，但眼下先清落日海马贼要紧。"
+        }
+      },
+      "actions": [
+        {
+          "id": "act_hanhai_01b_battle",
+          "label": "【卷二 · 幕二】截杀流沙黑衣探子（实战）",
+          "icon": "sword",
+          "tag": "开窍主线 · 实战 · 同人原创",
+          "kind": "battle"
+        },
+        {
+          "id": "act_hanhai_01b_wit",
+          "label": "【卷二 · 幕二】与顾小桑虚与委蛇套出匪巢（智取）",
+          "icon": "scroll",
+          "tag": "开窍主线 · 智取",
+          "kind": "complete"
+        }
+      ]
+    },
+    {
+      "id": "m_hanhai_02",
+      "volume": 2,
+      "stage": 2,
+      "act": 3,
+      "category": "sect",
+      "categoryLabel": "门派与主线",
+      "chapter": "卷二 · 第三幕",
+      "title": "沙海马贼 · 血战黄沙",
+      "prereqQuestIds": [
+        "m_hanhai_01b"
+      ],
+      "nextQuestId": "m_hanhai_03",
+      "poiId": "poi_luorihai",
+      "triggerPoiIds": [
+        "poi_luorihai",
+        "poi_yuhai"
+      ],
+      "buildingIds": [
+        "yh_pass",
+        "yh_gate"
+      ],
+      "worldName": "真实界 · 落日海（马匪哨）",
+      "difficulty": "开窍 · 普通",
+      "keyNpcs": [
+        "孟奇",
+        "齐正言"
+      ],
+      "desc": "沿线商队频遭赤沙马贼劫掠，背后有草原铁骑与魔门暗中接济。前往落日海马匪哨或鱼海北关迎击马贼主力。",
+      "objective": "击败「赤沙马贼首领」，夺回商路补给与密信",
+      "guideText": "前往落日海（或鱼海北出贪汗哨关）触发【卷二 · 幕三】，迎战赤沙马贼首领。",
+      "bossName": "赤沙马贼首领",
+      "meritReward": 380,
+      "silverReward": 88,
+      "itemRewards": [
+        {
+          "id": "orig_river_blade",
+          "qty": 1
+        },
+        {
+          "id": "orig_med_bruise",
+          "qty": 2
+        },
+        {
+          "id": "food:军中干粮",
+          "qty": 2
+        }
+      ],
+      "isOriginal": true,
+      "originalNote": "同人原创马贼首领战，承接瀚海商路危局。",
+      "boss": {
+        "name": "赤沙马贼首领",
+        "realm": "开窍",
+        "weaponKind": "blade",
+        "sparScale": 0.92,
+        "fieldId": "hanhai",
+        "isOriginal": true
+      },
+      "scenarioVariants": {
+        "reincarnator": {
+          "summary": "你斩落赤沙马贼首领，夺回被劫商货与一封指向鱼海湖心岛的密信。",
+          "openingLine": "漫天黄沙中马蹄如雷，赤沙马贼首领挥舞弯刀扑面而来。",
+          "victoryLine": "匪众作鸟兽散，密信上盖着黑沙教与鱼海内应的印记。"
+        },
+        "mengqi": {
+          "summary": "刀光起落间赤沙马贼首领伏诛，你从其怀中搜出密信，暗流直指鱼海湖心岛与密宗客院。",
+          "openingLine": "狂沙卷面，你沉肩蓄势，正好拿这群悍匪试一试新悟的刀法。",
+          "victoryLine": "齐正言收剑颔首：商路暂安，但鱼海城内的内应必须尽快拔除。"
+        }
+      },
+      "actions": [
+        {
+          "id": "act_hanhai_02_battle",
+          "label": "【卷二 · 幕三】血战落日海 · 迎击赤沙马贼首领",
+          "icon": "sword",
+          "tag": "开窍主线 · 实战 · 同人原创",
+          "kind": "battle"
+        }
+      ]
+    },
+    {
+      "id": "m_hanhai_03",
+      "volume": 2,
+      "stage": 2,
+      "act": 4,
+      "category": "sect",
+      "categoryLabel": "门派与主线",
+      "chapter": "卷二 · 第四幕",
+      "title": "绿洲密探 · 魔门踪迹",
+      "prereqQuestIds": [
+        "m_hanhai_02"
+      ],
+      "nextQuestId": "m_hanhai_04",
+      "poiId": "poi_yuhai",
+      "triggerPoiIds": [
+        "poi_yuhai"
+      ],
+      "buildingIds": [
+        "yh_island",
+        "yh_temple",
+        "yh_lord"
+      ],
+      "worldName": "真实界 · 鱼海（小江东）",
+      "difficulty": "开窍 · 进阶",
+      "keyNpcs": [
+        "顾小桑",
+        "江芷微",
+        "真慧"
+      ],
+      "desc": "密信直指鱼海湖心岛水榭与西域密宗客院。魔门暗桩正与草原密使接头，可选择潜查智取或当场武力破局。",
+      "objective": "在鱼海内城（湖心岛水榭 / 密宗客院 / 城主府）查明魔门踪迹并破局",
+      "guideText": "前往鱼海内城的湖心岛水榭、密宗客院或城主府触发【卷二 · 幕四】，可智取或硬闯。",
+      "bossName": "魔门暗桩首领",
+      "meritReward": 460,
+      "silverReward": 95,
+      "itemRewards": [
+        {
+          "id": "orig_med_inner",
+          "qty": 2
+        }
+      ],
+      "isOriginal": true,
+      "originalNote": "同人原创鱼海谍战桥段与暗桩首领。",
+      "boss": {
+        "name": "魔门暗桩首领",
+        "realm": "开窍",
+        "weaponKind": "sword",
+        "sparScale": 0.94,
+        "fieldId": "hanhai",
+        "isOriginal": true
+      },
+      "scenarioVariants": {
+        "reincarnator": {
+          "summary": "你一举端掉鱼海魔门暗桩，查明黑沙教护法沙罗陀已直奔贪汗古碑。",
+          "openingLine": "湖心岛灯影幢幢，数名黑沙教暗桩正在清点秘境法器。",
+          "victoryLine": "暗桩既除，真正的幕后黑手沙罗陀正在贪汗古碑候你决战。"
+        },
+        "mengqi": {
+          "summary": "你与江芷微配合破除鱼海暗桩，证实黑沙教正欲借贪汗古碑地脉阴煞强开秘境。",
+          "openingLine": "江芷微轻按剑柄：暗桩已露马脚，是潜入套话还是直接动手，你拿主意。",
+          "victoryLine": "线索彻底明朗：贪汗古碑一战，既是西域大局，也是你踏入外景前的试金石。"
+        }
+      },
+      "actions": [
+        {
+          "id": "act_hanhai_03_stealth",
+          "label": "【卷二 · 幕四】潜查水榭 · 截获魔门密令（智取）",
+          "icon": "scroll",
+          "tag": "开窍主线 · 智取",
+          "kind": "complete"
+        },
+        {
+          "id": "act_hanhai_03_battle",
+          "label": "【卷二 · 幕四】直闯密院 · 斩杀魔门暗桩首领（实战）",
+          "icon": "sword",
+          "tag": "开窍主线 · 实战 · 同人原创",
+          "kind": "battle"
+        }
+      ]
+    },
+    {
+      "id": "m_hanhai_04",
+      "volume": 2,
+      "stage": 2,
+      "act": 5,
+      "isVolumeFinal": true,
+      "category": "sect",
+      "categoryLabel": "门派与主线",
+      "chapter": "卷二 · 终幕",
+      "title": "瀚海古碑 · 开窍破关",
+      "prereqQuestIds": [
+        "m_hanhai_03"
+      ],
+      "nextQuestId": "m_vol3_01",
+      "poiId": "poi_tanhan",
+      "triggerPoiIds": [
+        "poi_tanhan",
+        "poi_yuhai"
+      ],
+      "buildingIds": [
+        "yh_pass",
+        "yh_bridge"
+      ],
+      "worldName": "真实界 · 贪汗（天海源秘境）",
+      "difficulty": "开窍 · 首领",
+      "keyNpcs": [
+        "孟奇",
+        "顾小桑",
+        "真慧"
+      ],
+      "desc": "魔门黑沙教护法沙罗陀已潜入贪汗古碑与天海源秘境，欲借地脉阴煞强开秘境。此战关乎西域安危，亦是破入外景前的大考。",
+      "objective": "在贪汗（或鱼海北出贪汗哨关）击败「黑沙教护法 · 沙罗陀」",
+      "guideText": "前往贪汗天海源秘境（或鱼海北出哨关）触发【卷二 · 终幕】，击败黑沙教护法沙罗陀开启卷三。",
+      "bossName": "黑沙教护法 · 沙罗陀",
+      "meritReward": 680,
+      "silverReward": 150,
+      "itemRewards": [
+        {
+          "id": "orig_tide_sword",
+          "qty": 1
+        },
+        {
+          "id": "orig_tech_ridge_step",
+          "qty": 1
+        },
+        {
+          "id": "orig_med_qi",
+          "qty": 2
+        }
+      ],
+      "isOriginal": true,
+      "originalNote": "卷二终幕首领「沙罗陀」为同人原创考校首领，用于衔接外景篇。",
+      "boss": {
+        "name": "黑沙教护法 · 沙罗陀",
+        "realm": "开窍",
+        "weaponKind": "blade",
+        "sparScale": 1,
+        "fieldId": "hanhai",
+        "isOriginal": true
+      },
+      "scenarioVariants": {
+        "reincarnator": {
+          "summary": "古碑震颤间沙罗陀伏诛，瀚海魔局告破！你气机圆融，中原神都人榜风云已在前方召唤。",
+          "openingLine": "黑沙卷天，沙罗陀森然冷笑：就凭你这毛头小子，也敢坏我黑沙教大事？",
+          "victoryLine": "黑沙散尽，天海源秘境异光冲霄，你已具备踏足神都人榜的底气。"
+        },
+        "mengqi": {
+          "summary": "你以刚猛刀意震碎沙罗陀黑沙罡气，于生死激斗中窥得外景契机，决意东归中原赴神都人榜。",
+          "openingLine": "真慧合十护持后方，你横刀立于古碑前：少林俗家弟子苏孟，请护法赐教！",
+          "victoryLine": "古碑风平，你隐觉眉心窍穴微热——外景之门已然在望，下一站便是大晋神都。"
+        }
+      },
+      "actions": [
+        {
+          "id": "act_hanhai_04_boss",
+          "label": "【卷二 · 终幕】贪汗古碑决战 · 沙罗陀",
+          "icon": "sword",
+          "tag": "开窍终幕 · 首领 · 同人原创",
+          "kind": "battle"
+        }
+      ]
+    },
+    {
+      "id": "m_hanhai_side_caravan",
+      "volume": 2,
+      "stage": 2,
+      "category": "side",
+      "categoryLabel": "江湖奇遇 · 支线",
+      "chapter": "瀚海奇遇",
+      "title": "胡商护镖 · 驼铃千里",
+      "prereqQuestIds": [],
+      "poiId": "poi_yuhai",
+      "triggerPoiIds": [
+        "poi_yuhai"
+      ],
+      "buildingIds": [
+        "yh_market"
+      ],
+      "worldName": "真实界 · 鱼海胡商总集",
+      "difficulty": "开窍 · 支线",
+      "keyNpcs": [
+        "真慧"
+      ],
+      "desc": "胡商驼队愿出重金聘请高手护送药材与良驼穿越流沙带，报酬丰厚且赠西域良驼。",
+      "objective": "在鱼海胡商驼队总集承接并完成护镖差事",
+      "guideText": "前往鱼海胡商驼队总集即可承接【瀚海支线】胡商护镖。",
+      "bossName": "",
+      "meritReward": 180,
+      "silverReward": 120,
+      "itemRewards": [
+        {
+          "id": "orig_camel",
+          "qty": 1
+        },
+        {
+          "id": "food:军中干粮",
+          "qty": 2
+        }
+      ],
+      "isOriginal": true,
+      "originalNote": "同人原创瀚海商路支线。",
+      "scenarioVariants": {
+        "reincarnator": {
+          "summary": "你护送胡商驼队安抵绿洲，获赠西域良驼与丰厚银两。",
+          "openingLine": "胡商掌柜拱手相请：若蒙少侠护送，良驼与赏银绝不吝啬。",
+          "victoryLine": "驼铃悠扬，商队平安入集。"
+        },
+        "mengqi": {
+          "summary": "你顺路护持驼队避过沙暴，胡商感念大恩，赠你健驼代步。",
+          "openingLine": "掌柜见你气度不凡，连忙奉上重酬相托。",
+          "victoryLine": "得此良驼，往来瀚海省力不少。"
+        }
+      },
+      "actions": [
+        {
+          "id": "act_hanhai_side_caravan",
+          "label": "【瀚海支线】护送胡商驼队穿越流沙带",
+          "icon": "camel",
+          "tag": "支线 · 赠西域良驼 · 同人原创",
+          "kind": "complete"
+        }
+      ]
+    },
+    {
+      "id": "m_hanhai_side_gu",
+      "volume": 2,
+      "stage": 2,
+      "category": "side",
+      "categoryLabel": "江湖奇遇 · 支线",
+      "chapter": "瀚海奇遇",
+      "title": "金裟旧事 · 顾家堡谜影",
+      "prereqQuestIds": [],
+      "poiId": "poi_jinsha",
+      "triggerPoiIds": [
+        "poi_jinsha"
+      ],
+      "buildingIds": [],
+      "worldName": "真实界 · 金裟绿洲（顾家堡）",
+      "difficulty": "开窍 · 支线",
+      "keyNpcs": [
+        "顾小桑"
+      ],
+      "desc": "金裟绿洲顾家堡深藏大漠旧秘，传闻与神秘妖女顾小桑颇有渊源，探访古井可觅得异宝。",
+      "objective": "前往金裟绿洲探查顾家堡旧闻",
+      "guideText": "前往金裟绿洲触发【瀚海支线】探访顾家堡。",
+      "bossName": "",
+      "meritReward": 220,
+      "silverReward": 80,
+      "itemRewards": [
+        {
+          "id": "orig_water_charm",
+          "qty": 1
+        },
+        {
+          "id": "orig_med_detox",
+          "qty": 2
+        }
+      ],
+      "isOriginal": true,
+      "originalNote": "同人原创金裟绿洲探索支线。",
+      "scenarioVariants": {
+        "reincarnator": {
+          "summary": "你在顾家堡枯井旁寻得避水符与解毒散，也窥见顾小桑行踪的一鳞半爪。",
+          "openingLine": "绿洲静谧无声，顾家堡残垣间犹留淡淡兰香。",
+          "victoryLine": "旧秘虽未尽解，却得了几件实用异宝。"
+        },
+        "mengqi": {
+          "summary": "你在顾家堡旧址查探良久，捡得顾小桑刻意留下的避水符与字条，啼笑皆非。",
+          "openingLine": "荒废的堡门前似乎刚有人驻足过，留下几缕熟悉气息。",
+          "victoryLine": "你摇摇头收起避水符：这妖女当真神出鬼没。"
+        }
+      },
+      "actions": [
+        {
+          "id": "act_hanhai_side_gu",
+          "label": "【瀚海支线】探访顾家堡古井旧秘",
+          "icon": "scroll",
+          "tag": "支线 · 奇遇 · 同人原创",
+          "kind": "complete"
+        }
+      ]
+    },
+    {
+      "id": "m_vol3_01",
+      "volume": 3,
+      "stage": 3,
+      "act": 1,
+      "category": "sect",
+      "categoryLabel": "门派与主线",
+      "chapter": "卷三 · 第一幕",
+      "title": "神都风云 · 人榜初临",
+      "prereqQuestIds": [
+        "m_hanhai_04"
+      ],
+      "nextQuestId": "m_vol3_01b",
+      "poiId": "poi_shendu",
+      "triggerPoiIds": [
+        "poi_shendu"
+      ],
+      "buildingIds": [
+        "sd_gate",
+        "sd_zhuyilou",
+        "sd_sufuji"
+      ],
+      "worldName": "真实界 · 神都（大晋皇城）",
+      "difficulty": "外景 · 入门",
+      "keyNpcs": [
+        "孟奇",
+        "苏无名",
+        "江芷微"
+      ],
+      "desc": "东归中原踏入大晋神都，人榜天骄云集。既可凭狂刀之名直闯人榜擂台一战成名，亦可借苏氏旧帖拜会六扇门朱衣楼摸清世家暗流。",
+      "objective": "在神都皇城（望天门 / 朱衣楼 / 苏氏府邸）扬名人榜或拜会六扇门",
+      "guideText": "前往神都（大晋皇城）触发【卷三 · 幕一】，可选擂台实战或智取拜会。",
+      "bossName": "人榜挑战者",
+      "meritReward": 520,
+      "silverReward": 140,
+      "itemRewards": [
+        {
+          "id": "orig_med_qi",
+          "qty": 2
+        }
+      ],
+      "isOriginal": false,
+      "boss": {
+        "name": "人榜挑战者",
+        "realm": "外景",
+        "weaponKind": "sword",
+        "sparScale": 0.92,
+        "fieldId": "shendu",
+        "isOriginal": false
+      },
+      "scenarioVariants": {
+        "reincarnator": {
+          "summary": "你在神都初露锋芒，站稳脚跟的同时打听到茂陵东阳别府暗藏杀机。",
+          "openingLine": "神都朱雀街车水马龙，人榜风云榜前已聚满四方剑客。",
+          "victoryLine": "一战名动神都！六扇门暗报随即传来：茂陵方向似有世家暗桩异动。"
+        },
+        "mengqi": {
+          "summary": "「狂刀苏孟」之名响彻神都，苏无名暗中提点几句，而茂陵东阳别府的密信已递到案头。",
+          "openingLine": "望天门下风声猎猎，你轻抚刀柄，神都这一局总算正式开场。",
+          "victoryLine": "擂台掌声未歇，江芷微飞鸽传书，邀你先探茂陵再赴华洲洗剑阁。"
+        }
+      },
+      "actions": [
+        {
+          "id": "act_vol3_01_battle",
+          "label": "【卷三 · 幕一】直闯神都人榜擂台论武（实战）",
+          "icon": "sword",
+          "tag": "外景主线 · 实战",
+          "kind": "battle"
+        },
+        {
+          "id": "act_vol3_01_wit",
+          "label": "【卷三 · 幕一】凭苏氏旧帖拜会朱衣楼（智取）",
+          "icon": "scroll",
+          "tag": "外景主线 · 声望 +15",
+          "kind": "complete",
+          "factionRep": {
+            "id": "fac_dajin",
+            "delta": 15,
+            "reason": "神都拜会朱衣楼"
+          }
+        }
+      ]
+    },
+    {
+      "id": "m_vol3_01b",
+      "volume": 3,
+      "stage": 3,
+      "act": 2,
+      "category": "sect",
+      "categoryLabel": "门派与主线",
+      "chapter": "卷三 · 第二幕",
+      "title": "茂陵夜雨 · 世家暗流",
+      "prereqQuestIds": [
+        "m_vol3_01"
+      ],
+      "nextQuestId": "m_vol3_02",
+      "poiId": "poi_maoling",
+      "triggerPoiIds": [
+        "poi_maoling",
+        "poi_shendu"
+      ],
+      "buildingIds": [
+        "sd_yulin",
+        "sd_prince"
+      ],
+      "worldName": "真实界 · 茂陵（东阳别府）",
+      "difficulty": "外景 · 进阶",
+      "keyNpcs": [
+        "江芷微",
+        "王思远",
+        "罗胜衣"
+      ],
+      "desc": "神都风波未平，茂陵东阳别府暗夜伏兵四起。追查世家与魔门勾结的账册，挫败半路截杀的外景杀手。",
+      "objective": "前往茂陵（或神都玉林苑 / 皇太弟府）挫败「东阳府截杀客」并查明账册",
+      "guideText": "前往茂陵（东阳别府）触发【卷三 · 幕二】，击退截杀客或借江东王氏传信破局。",
+      "bossName": "东阳府截杀客",
+      "meritReward": 580,
+      "silverReward": 160,
+      "itemRewards": [
+        {
+          "id": "orig_med_inner",
+          "qty": 2
+        }
+      ],
+      "isOriginal": true,
+      "originalNote": "同人原创茂陵夜战过渡幕，衔接神都人榜与洗剑阁论剑。",
+      "boss": {
+        "name": "东阳府截杀客",
+        "realm": "外景",
+        "weaponKind": "blade",
+        "sparScale": 0.93,
+        "fieldId": "shendu",
+        "isOriginal": true
+      },
+      "scenarioVariants": {
+        "reincarnator": {
+          "summary": "你击退茂陵夜雨中的外景杀手，保住世家密账，动身赴华洲洗剑阁赴约。",
+          "openingLine": "雨打芭蕉，数道黑影自东阳别府檐角疾掠而下。",
+          "victoryLine": "杀手遁走，账册上的线索已交给六扇门，华洲洗剑阁的论剑帖正待你赴约。"
+        },
+        "mengqi": {
+          "summary": "你与罗胜衣并肩击退东阳府截杀客，王思远遥传一纸评语，江芷微已在华洲洗剑阁相候。",
+          "openingLine": "夜雨微寒，你冷笑一声：神都的水果然比瀚海还深。",
+          "victoryLine": "风波暂歇，正好趁机去洗剑阁见识一番江芷微的太上剑意。"
+        }
+      },
+      "actions": [
+        {
+          "id": "act_vol3_01b_battle",
+          "label": "【卷三 · 幕二】茂陵夜雨迎战截杀客（实战）",
+          "icon": "sword",
+          "tag": "外景主线 · 实战 · 同人原创",
+          "kind": "battle"
+        },
+        {
+          "id": "act_vol3_01b_wit",
+          "label": "【卷三 · 幕二】借江东王氏密函借力打力（智取）",
+          "icon": "scroll",
+          "tag": "外景主线 · 智取",
+          "kind": "complete"
+        }
+      ]
+    },
+    {
+      "id": "m_vol3_02",
+      "volume": 3,
+      "stage": 3,
+      "act": 3,
+      "category": "sect",
+      "categoryLabel": "门派与主线",
+      "chapter": "卷三 · 第三幕",
+      "title": "洗剑寒潭 · 剑意印心",
+      "prereqQuestIds": [
+        "m_vol3_01b"
+      ],
+      "nextQuestId": "m_vol3_03",
+      "poiId": "poi_xijiange",
+      "triggerPoiIds": [
+        "poi_xijiange"
+      ],
+      "buildingIds": [
+        "xj_pool",
+        "xj_court",
+        "xj_main"
+      ],
+      "worldName": "真实界 · 华洲北·洗剑阁",
+      "difficulty": "外景 · 进阶",
+      "keyNpcs": [
+        "江芷微",
+        "冲和"
+      ],
+      "desc": "受江芷微之邀赴华洲北洗剑阁，于洗剑寒潭与试剑演武台印证外景剑意，切磋洗剑阁执剑长老，探知北周长乐风云骤变。",
+      "objective": "在洗剑阁（洗剑寒潭 / 试剑演武台 / 洗剑主阁）切磋「洗剑阁执剑长老」",
+      "guideText": "前往华洲北·洗剑阁触发【卷三 · 幕三】，与执剑长老论剑印心。",
+      "bossName": "洗剑阁执剑长老",
+      "meritReward": 650,
+      "silverReward": 180,
+      "itemRewards": [
+        {
+          "id": "orig_tide_sword",
+          "qty": 1
+        },
+        {
+          "id": "orig_med_qi",
+          "qty": 2
+        }
+      ],
+      "isOriginal": false,
+      "boss": {
+        "name": "洗剑阁执剑长老",
+        "realm": "外景",
+        "weaponKind": "sword",
+        "sparScale": 0.94,
+        "fieldId": "default",
+        "isOriginal": false
+      },
+      "scenarioVariants": {
+        "reincarnator": {
+          "summary": "寒潭试剑赢得洗剑阁满门敬重，你与江芷微得知北周长乐与陪京曹氏暗潮涌动，遂联袂北上。",
+          "openingLine": "执剑长老长剑出鞘如秋水寒霜：能接老夫十剑，便算你过了洗剑阁这道门。",
+          "victoryLine": "剑气散入寒潭，执剑长老抚须赞叹，赠你北上长乐的密报。"
+        },
+        "mengqi": {
+          "summary": "你以刚猛刀意印证太上剑经，与江芷微相视一笑，随即北上长乐赴疯王高览之约。",
+          "openingLine": "江芷微抱剑立于寒潭边：执剑长老的剑势极稳，正好磨一磨你的刀锋。",
+          "victoryLine": "一战酣畅淋漓，北周长乐飞雁湖的请柬已然在手。"
+        }
+      },
+      "actions": [
+        {
+          "id": "act_vol3_02_battle",
+          "label": "【卷三 · 幕三】寒潭论剑 · 切磋洗剑阁执剑长老",
+          "icon": "sword",
+          "tag": "外景主线 · 实战",
+          "kind": "battle"
+        }
+      ]
+    },
+    {
+      "id": "m_vol3_03",
+      "volume": 3,
+      "stage": 3,
+      "act": 4,
+      "category": "sect",
+      "categoryLabel": "门派与主线",
+      "chapter": "卷三 · 第四幕",
+      "title": "北周风雷 · 陪京破局",
+      "prereqQuestIds": [
+        "m_vol3_02"
+      ],
+      "nextQuestId": "m_vol3_04",
+      "poiId": "poi_changle",
+      "triggerPoiIds": [
+        "poi_changle",
+        "poi_peijing"
+      ],
+      "buildingIds": [
+        "cl_feiyan",
+        "pj_hall",
+        "pj_array"
+      ],
+      "worldName": "真实界 · 长乐 / 陪京（曹氏祖宅）",
+      "difficulty": "外景 · 困难",
+      "keyNpcs": [
+        "高览",
+        "韩广",
+        "顾小桑"
+      ],
+      "desc": "北上长乐飞雁湖义结疯王高览，随其夜探陪京曹氏祖宅禁地，识破罗教与魔师韩广一脉的借尸还魂暗局，正面迎击罗教外景密使。",
+      "objective": "前往长乐或陪京曹氏祖宅击败「罗教外景密使」",
+      "guideText": "前往北周长乐或陪京（曹氏祖宅）触发【卷三 · 幕四】，联手高览破除罗教暗局。",
+      "bossName": "罗教外景密使",
+      "meritReward": 780,
+      "silverReward": 210,
+      "itemRewards": [
+        {
+          "id": "orig_med_inner",
+          "qty": 3
+        }
+      ],
+      "isOriginal": false,
+      "boss": {
+        "name": "罗教外景密使",
+        "realm": "外景",
+        "weaponKind": "blade",
+        "sparScale": 0.95,
+        "fieldId": "default",
+        "isOriginal": false
+      },
+      "scenarioVariants": {
+        "reincarnator": {
+          "summary": "你与高览联手破除陪京禁地暗局，斩杀罗教密使，线索直指大雪山九古墓与古纳河金帐。",
+          "openingLine": "高览大笑横枪：来得正好！这罗教密使藏头露尾，咱俩今日一并收拾了！",
+          "victoryLine": "罗教密使伏诛，阵眼残符指向西域大雪山九古墓。"
+        },
+        "mengqi": {
+          "summary": "陪京禁地血战告捷，高览与你把酒言欢，而顾小桑留下的暗语已将目光引向大雪山九古墓。",
+          "openingLine": "高览拍案而起：苏兄弟，陪京曹氏这潭浑水，今日便由我等搅个天翻地覆！",
+          "victoryLine": "密使毙命，北周局势暂稳，大雪山九古墓的秘密已近在咫尺。"
+        }
+      },
+      "actions": [
+        {
+          "id": "act_vol3_03_battle",
+          "label": "【卷三 · 幕四】联手高览破陪京暗局 · 斩罗教密使",
+          "icon": "sword",
+          "tag": "外景主线 · 实战",
+          "kind": "battle"
+        }
+      ]
+    },
+    {
+      "id": "m_vol3_04",
+      "volume": 3,
+      "stage": 3,
+      "act": 5,
+      "isVolumeFinal": true,
+      "category": "sect",
+      "categoryLabel": "门派与主线",
+      "chapter": "卷三 · 终幕",
+      "title": "大雪山秘 · 仙迹元皇",
+      "prereqQuestIds": [
+        "m_vol3_03"
+      ],
+      "nextQuestId": "m_vol4_01",
+      "poiId": "poi_xueshan",
+      "triggerPoiIds": [
+        "poi_xueshan",
+        "poi_jinzhang"
+      ],
+      "buildingIds": [],
+      "worldName": "真实界 · 大雪山 / 古纳河金帐",
+      "difficulty": "外景 · 首领",
+      "keyNpcs": [
+        "孟奇",
+        "顾小桑",
+        "高览"
+      ],
+      "desc": "深入大雪山九古墓与古纳河金帐外围，挫败雪山魔宗护法巴图尔的阴谋，在风雪绝巅得到神秘组织「仙迹」的元皇引子。",
+      "objective": "在大雪山或古纳河金帐击败「雪山魔宗护法 · 巴图尔」",
+      "guideText": "前往大雪山（雪山派与九古墓）或古纳河金帐触发【卷三 · 终幕】，击败巴图尔开启卷四。",
+      "bossName": "雪山魔宗护法 · 巴图尔",
+      "meritReward": 980,
+      "silverReward": 280,
+      "itemRewards": [
+        {
+          "id": "orig_tech_ridge_step",
+          "qty": 1
+        },
+        {
+          "id": "orig_med_qi",
+          "qty": 3
+        }
+      ],
+      "isOriginal": true,
+      "originalNote": "卷三终幕首领「巴图尔」为同人原创外景大考首领。",
+      "boss": {
+        "name": "雪山魔宗护法 · 巴图尔",
+        "realm": "外景",
+        "weaponKind": "blade",
+        "sparScale": 1.01,
+        "fieldId": "hanhai",
+        "isOriginal": true
+      },
+      "scenarioVariants": {
+        "reincarnator": {
+          "summary": "巴图尔伏诛，大雪山九古墓秘辛水落石出！神秘玉佩微光闪烁，东海望潮石的盛会正待你启程。",
+          "openingLine": "暴雪呼啸，巴图尔双掌魔气翻涌，封住九古墓出口。",
+          "victoryLine": "雪霁天晴，仙迹引子入手，下一程直指东海望潮石与十万大山。"
+        },
+        "mengqi": {
+          "summary": "你一刀劈开漫天魔雪斩杀巴图尔，于九古墓深处接下「仙迹」元皇引子，江湖声名更盛，东海之行随之展开。",
+          "openingLine": "大雪纷飞间，你凝神运起元始九印雏形，直面魔宗护法。",
+          "victoryLine": "「元皇」之名初现仙迹，而东海望潮石拍卖会的请帖已随海风而至。"
+        }
+      },
+      "actions": [
+        {
+          "id": "act_vol3_04_boss",
+          "label": "【卷三 · 终幕】大雪山绝巅决战 · 巴图尔",
+          "icon": "sword",
+          "tag": "外景终幕 · 首领 · 同人原创",
+          "kind": "battle"
+        }
+      ]
+    },
+    {
+      "id": "m_vol3_side_guangling",
+      "volume": 3,
+      "stage": 3,
+      "category": "side",
+      "categoryLabel": "江湖奇遇 · 支线",
+      "chapter": "神都奇遇",
+      "title": "广陵棋局 · 江东王氏",
+      "prereqQuestIds": [],
+      "poiId": "poi_guangling",
+      "triggerPoiIds": [
+        "poi_guangling"
+      ],
+      "buildingIds": [
+        "gl_wang",
+        "gl_academy"
+      ],
+      "worldName": "真实界 · 广陵（江东王氏）",
+      "difficulty": "外景 · 支线",
+      "keyNpcs": [
+        "王思远"
+      ],
+      "desc": "江东王氏广陵祖宅摆下珍珑棋局，白骨教刺客暗中窥伺。助王思远击退刺客可得世家重谢。",
+      "objective": "前往广陵击退「白骨教刺客」",
+      "guideText": "前往广陵（江东王氏）触发【卷三支线】广陵棋局。",
+      "bossName": "白骨教刺客",
+      "meritReward": 380,
+      "silverReward": 130,
+      "itemRewards": [
+        {
+          "id": "orig_med_inner",
+          "qty": 2
+        }
+      ],
+      "isOriginal": true,
+      "originalNote": "同人原创江东王氏支线。",
+      "boss": {
+        "name": "白骨教刺客",
+        "realm": "外景",
+        "weaponKind": "sword",
+        "sparScale": 0.9,
+        "fieldId": "default",
+        "isOriginal": true
+      },
+      "scenarioVariants": {
+        "reincarnator": {
+          "summary": "你识破棋局暗机击退白骨教刺客，王思远含笑相谢，江东王氏对你刮目相看。",
+          "openingLine": "黑白棋子落盘瞬间，窗外寒芒暴起。",
+          "victoryLine": "王思远轻摇折扇：少侠好身手，江东王氏记下这份情谊了。"
+        },
+        "mengqi": {
+          "summary": "你反手震退白骨教刺客，与王思远相视一笑，各自心照不宣。",
+          "openingLine": "王思远含笑落子：苏兄既在此间，门外那位不速之客便劳烦代为打发了。",
+          "victoryLine": "刺客遁走，你暗叹这位江东王氏奇才果然算无遗策。"
+        }
+      },
+      "actions": [
+        {
+          "id": "act_vol3_side_guangling",
+          "label": "【卷三支线】助王思远击退白骨教刺客",
+          "icon": "sword",
+          "tag": "支线 · 实战 · 同人原创",
+          "kind": "battle"
+        }
+      ]
+    },
+    {
+      "id": "m_vol3_side_chunyang",
+      "volume": 3,
+      "stage": 3,
+      "category": "side",
+      "categoryLabel": "江湖奇遇 · 支线",
+      "chapter": "神都奇遇",
+      "title": "纯阳问道 · 丹鼎玄机",
+      "prereqQuestIds": [],
+      "poiId": "poi_chunyang",
+      "triggerPoiIds": [
+        "poi_chunyang"
+      ],
+      "buildingIds": [],
+      "worldName": "真实界 · 纯阳宗",
+      "difficulty": "外景 · 支线",
+      "keyNpcs": [
+        "冲和"
+      ],
+      "desc": "拜访纯阳宗论道采气，聆听道门前辈讲解外景天地交感之理，增益修为与丹药储备。",
+      "objective": "前往纯阳宗听道悟剑",
+      "guideText": "前往纯阳宗触发【卷三支线】纯阳问道。",
+      "bossName": "",
+      "meritReward": 320,
+      "silverReward": 90,
+      "itemRewards": [
+        {
+          "id": "orig_med_qi",
+          "qty": 2
+        }
+      ],
+      "isOriginal": true,
+      "originalNote": "同人原创纯阳宗问道支线。",
+      "scenarioVariants": {
+        "reincarnator": {
+          "summary": "你在纯阳宗聆听天地交感之理，只觉真气通透，获赠养气灵丹。",
+          "openingLine": "纯阳宗道钟悠扬，松风阵阵令人心神澄明。",
+          "victoryLine": "一番论道下来，你对外景法则的体悟深了一层。"
+        },
+        "mengqi": {
+          "summary": "你于纯阳宗与道门高人论道，以佛门禅意互证道家清净，颇有所得。",
+          "openingLine": "纯阳道长见你佛道兼修，兴致勃勃邀你共谈天地交感。",
+          "victoryLine": "道钟余韵未绝，你拱手辞别纯阳宗。"
+        }
+      },
+      "actions": [
+        {
+          "id": "act_vol3_side_chunyang",
+          "label": "【卷三支线】纯阳宗论道采气",
+          "icon": "scroll",
+          "tag": "支线 · 悟道 · 同人原创",
+          "kind": "complete"
+        }
+      ]
+    },
+    {
+      "id": "m_vol4_01",
+      "volume": 4,
+      "stage": 4,
+      "act": 1,
+      "category": "sect",
+      "categoryLabel": "门派与主线",
+      "chapter": "卷四 · 第一幕",
+      "title": "东海望潮 · 剑庄风云",
+      "prereqQuestIds": [
+        "m_vol3_04"
+      ],
+      "nextQuestId": "m_vol4_02",
+      "poiId": "poi_wangchaoshi",
+      "triggerPoiIds": [
+        "poi_wangchaoshi",
+        "poi_donghai_jianzhuang"
+      ],
+      "buildingIds": [
+        "dh_pier",
+        "dh_main",
+        "dh_test_terrace"
+      ],
+      "worldName": "真实界 · 望潮石 / 东海剑庄",
+      "difficulty": "外景 · 进阶",
+      "keyNpcs": [
+        "何七",
+        "阮玉书"
+      ],
+      "desc": "东海望潮石拍卖盛会风云际会，悍寇趁机截杀剑庄商船。前往望潮石或东海剑庄击退悍寇，或以智谋竞得海眼秘图玉简。",
+      "objective": "在望潮石或东海剑庄击败「东海悍寇头目」或智取海图玉简",
+      "guideText": "前往望潮石或东海剑庄触发【卷四 · 幕一】，可选截寇实战或竞拍智取。",
+      "bossName": "东海悍寇头目",
+      "meritReward": 780,
+      "silverReward": 220,
+      "itemRewards": [
+        {
+          "id": "orig_water_charm",
+          "qty": 1
+        },
+        {
+          "id": "orig_med_qi",
+          "qty": 2
+        }
+      ],
+      "isOriginal": false,
+      "boss": {
+        "name": "东海悍寇头目",
+        "realm": "外景",
+        "weaponKind": "blade",
+        "sparScale": 0.93,
+        "fieldId": "default",
+        "isOriginal": false
+      },
+      "scenarioVariants": {
+        "reincarnator": {
+          "summary": "东海悍寇溃败，你夺得标注海眼妖皇殿与龙台古路的玉简，东海剑庄设宴相谢。",
+          "openingLine": "怒涛拍岸，东海悍寇驾着铁甲楼船截住望潮石航道。",
+          "victoryLine": "海图玉简在手，东海海眼与龙台古墓界的入口已然清晰。"
+        },
+        "mengqi": {
+          "summary": "你助何七击退东海悍寇，又与阮玉书在剑庄小叙，顺势拿到海眼妖皇殿秘图。",
+          "openingLine": "何七大笑道：苏小友刀法凌厉，这帮海上毛贼咱们一人一半如何？",
+          "victoryLine": "玉简光华流转，海眼深处似有妖圣遗迹与龙台异动。"
+        }
+      },
+      "actions": [
+        {
+          "id": "act_vol4_01_battle",
+          "label": "【卷四 · 幕一】望潮石截寇 · 击退东海悍寇头目（实战）",
+          "icon": "sword",
+          "tag": "外景主线 · 实战",
+          "kind": "battle"
+        },
+        {
+          "id": "act_vol4_01_wit",
+          "label": "【卷四 · 幕一】拍卖会智竞海眼秘图玉简（智取）",
+          "icon": "scroll",
+          "tag": "外景主线 · 智取",
+          "kind": "complete"
+        }
+      ]
+    },
+    {
+      "id": "m_vol4_02",
+      "volume": 4,
+      "stage": 4,
+      "act": 2,
+      "category": "sect",
+      "categoryLabel": "门派与主线",
+      "chapter": "卷四 · 第二幕",
+      "title": "海眼妖殿 · 龙台斩邪",
+      "prereqQuestIds": [
+        "m_vol4_01"
+      ],
+      "nextQuestId": "m_vol4_02b",
+      "poiId": "poi_haiyan",
+      "triggerPoiIds": [
+        "poi_haiyan",
+        "poi_longtai"
+      ],
+      "buildingIds": [],
+      "worldName": "真实界 · 东海海眼 / 龙台",
+      "difficulty": "外景 · 困难",
+      "keyNpcs": [
+        "齐正言",
+        "江芷微",
+        "何七"
+      ],
+      "desc": "循玉简深入东海海眼妖皇殿外围与龙台古墓界，震碎护殿妖圣残卫，却在秘殿深处查出南荒血衣教与神话组织合围齐正言的毒计。",
+      "objective": "在东海海眼或龙台击败「海眼妖圣残卫」",
+      "guideText": "前往东海海眼·妖皇殿或龙台触发【卷四 · 幕二】，击碎妖圣残卫获取南荒急报。",
+      "bossName": "海眼妖圣残卫",
+      "meritReward": 880,
+      "silverReward": 250,
+      "itemRewards": [
+        {
+          "id": "orig_med_inner",
+          "qty": 3
+        }
+      ],
+      "isOriginal": false,
+      "boss": {
+        "name": "海眼妖圣残卫",
+        "realm": "外景",
+        "weaponKind": "staff",
+        "sparScale": 0.94,
+        "fieldId": "default",
+        "isOriginal": false
+      },
+      "scenarioVariants": {
+        "reincarnator": {
+          "summary": "海眼妖圣残卫崩碎，你在秘殿石碑上发现南荒血衣教围攻齐正言的密信，急需经宣武城南下驰援。",
+          "openingLine": "海眼漩涡轰鸣，一尊披覆鳞甲的妖圣残卫持戟拦路。",
+          "victoryLine": "秘殿密信触目惊心：血衣教正联合神话组织在南荒设伏！"
+        },
+        "mengqi": {
+          "summary": "你一刀震散妖圣残卫，得知齐正言在南荒身陷重围，当即决意经宣武城联络正道急赴十万大山。",
+          "openingLine": "江芷微剑指残卫：速战速决，秘殿里的动静不对劲！",
+          "victoryLine": "得知老齐遇险，你片刻不敢耽搁，立刻启程奔赴宣武城。"
+        }
+      },
+      "actions": [
+        {
+          "id": "act_vol4_02_battle",
+          "label": "【卷四 · 幕二】闯海眼妖皇殿 · 破妖圣残卫",
+          "icon": "sword",
+          "tag": "外景主线 · 实战",
+          "kind": "battle"
+        }
+      ]
+    },
+    {
+      "id": "m_vol4_02b",
+      "volume": 4,
+      "stage": 4,
+      "act": 3,
+      "category": "sect",
+      "categoryLabel": "门派与主线",
+      "chapter": "卷四 · 第三幕",
+      "title": "宣武传警 · 急援南荒",
+      "prereqQuestIds": [
+        "m_vol4_02"
+      ],
+      "nextQuestId": "m_vol4_03",
+      "poiId": "poi_xuanwu",
+      "triggerPoiIds": [
+        "poi_xuanwu",
+        "poi_nanzhou"
+      ],
+      "buildingIds": [],
+      "worldName": "真实界 · 宣武城 / 南州州城",
+      "difficulty": "外景 · 困难",
+      "keyNpcs": [
+        "冲和",
+        "张远山",
+        "符真真"
+      ],
+      "desc": "南荒十万大山烽烟四起，血衣教斥候封锁了宣武城至南州的官道。清除沿途斥候头领，将急报送抵真武门户并打通驰援通道。",
+      "objective": "在宣武城或南州州城击败「血衣教斥候头领」打通南下通道",
+      "guideText": "前往宣武城或南州州城触发【卷四 · 幕三】，清除血衣教斥候头领。",
+      "bossName": "血衣教斥候头领",
+      "meritReward": 920,
+      "silverReward": 260,
+      "itemRewards": [
+        {
+          "id": "orig_med_detox",
+          "qty": 3
+        }
+      ],
+      "isOriginal": true,
+      "originalNote": "同人原创南下传警过渡幕，强化十万大山驰援紧迫感。",
+      "boss": {
+        "name": "血衣教斥候头领",
+        "realm": "外景",
+        "weaponKind": "blade",
+        "sparScale": 0.95,
+        "fieldId": "default",
+        "isOriginal": true
+      },
+      "scenarioVariants": {
+        "reincarnator": {
+          "summary": "血衣教斥候全数肃清，正道援军已集结完毕，直扑荒荡山血衣教总坛！",
+          "openingLine": "宣武城外瘴雾弥漫，血衣教斥候头领率众截断桥头。",
+          "victoryLine": "官道畅通，张远山与符真真为你指明荒荡山密径。"
+        },
+        "mengqi": {
+          "summary": "你斩杀血衣教斥候头领，与张远山、符真真汇合商定破敌之策，全速杀向荒荡山。",
+          "openingLine": "张远山神色凝重：血衣教封死了南下驿路，师弟小心毒瘴！",
+          "victoryLine": "既已打通南下之门，便让血衣教尝尝狂刀的厉害。"
+        }
+      },
+      "actions": [
+        {
+          "id": "act_vol4_02b_battle",
+          "label": "【卷四 · 幕三】肃清宣武官道 · 斩血衣教斥候头领",
+          "icon": "sword",
+          "tag": "外景主线 · 实战 · 同人原创",
+          "kind": "battle"
+        }
+      ]
+    },
+    {
+      "id": "m_vol4_03",
+      "volume": 4,
+      "stage": 4,
+      "act": 4,
+      "category": "sect",
+      "categoryLabel": "门派与主线",
+      "chapter": "卷四 · 第四幕",
+      "title": "十万大山 · 血衣围杀",
+      "prereqQuestIds": [
+        "m_vol4_02b"
+      ],
+      "nextQuestId": "m_vol4_04",
+      "poiId": "poi_xueyijiao",
+      "triggerPoiIds": [
+        "poi_xueyijiao",
+        "poi_luyang"
+      ],
+      "buildingIds": [],
+      "worldName": "真实界 · 荒荡山·血衣教 / 庐阳",
+      "difficulty": "外景 · 困难",
+      "keyNpcs": [
+        "齐正言",
+        "阮玉书",
+        "孟奇"
+      ],
+      "desc": "孤身杀入南荒荒荡山血衣教与庐阳外围，破除血煞围杀阵，力斩血衣教宗师血手罗刹解救齐正言，并于血战中感应到霸王绝刀残韵。",
+      "objective": "在荒荡山血衣教或南州庐阳击败「血衣教宗师 · 血手罗刹」",
+      "guideText": "前往荒荡山·血衣教或南州·庐阳触发【卷四 · 幕四】，力斩血手罗刹营救齐正言。",
+      "bossName": "血衣教宗师 · 血手罗刹",
+      "meritReward": 1050,
+      "silverReward": 300,
+      "itemRewards": [
+        {
+          "id": "orig_med_qi",
+          "qty": 3
+        }
+      ],
+      "isOriginal": true,
+      "originalNote": "同人原创首领「血手罗刹」，呈现南荒十万大山血战。",
+      "boss": {
+        "name": "血衣教宗师 · 血手罗刹",
+        "realm": "外景",
+        "weaponKind": "blade",
+        "sparScale": 0.96,
+        "fieldId": "default",
+        "isOriginal": true
+      },
+      "scenarioVariants": {
+        "reincarnator": {
+          "summary": "血手罗刹伏诛，齐正言脱困！你于绝境激战中感应霸王绝刀残韵，神话黑衣宗师却已在真武山门设下死局。",
+          "openingLine": "荒荡山血云压顶，血手罗刹狞笑着祭出百鬼血刀。",
+          "victoryLine": "血阵崩裂，齐正言抹去嘴角血迹：多谢相援，但神话组织的宗师已逼近真武派！"
+        },
+        "mengqi": {
+          "summary": "你一刀斩破血煞大阵救出齐正言，胸中霸王绝刀残韵轰然共鸣，旋即急赴华洲真武派应对神话组织死局。",
+          "openingLine": "齐正言长剑拄地仍寸步不退，你纵身落阵：老齐，这笔血债我来替你讨！",
+          "victoryLine": "阮玉书琴音镇住余煞，众人火速赶往真武派迎击神话宗师。"
+        }
+      },
+      "actions": [
+        {
+          "id": "act_vol4_03_battle",
+          "label": "【卷四 · 幕四】破荒荡山血阵 · 斩血手罗刹",
+          "icon": "sword",
+          "tag": "外景主线 · 实战 · 同人原创",
+          "kind": "battle"
+        }
+      ]
+    },
+    {
+      "id": "m_vol4_04",
+      "volume": 4,
+      "stage": 4,
+      "act": 5,
+      "isVolumeFinal": true,
+      "category": "sect",
+      "categoryLabel": "门派与主线",
+      "chapter": "卷四 · 终幕",
+      "title": "绝刀遗迹 · 半步破关",
+      "prereqQuestIds": [
+        "m_vol4_03"
+      ],
+      "nextQuestId": "m_vol5_01",
+      "poiId": "poi_zhenwu",
+      "triggerPoiIds": [
+        "poi_zhenwu",
+        "poi_nanzhou"
+      ],
+      "buildingIds": [
+        "zw_main",
+        "zw_cliff_arena"
+      ],
+      "worldName": "真实界 · 华洲南·真武派",
+      "difficulty": "外景 · 首领",
+      "keyNpcs": [
+        "冲和",
+        "顾小桑",
+        "霸王"
+      ],
+      "desc": "神话组织黑衣宗师亲临真武大殿布下绝杀之局。借霸王绝刀残韵与元始真意破死局而出，半步踏入法身门槛，听见昆仑玉虚宫的遥远呼唤。",
+      "objective": "在华洲真武派（真武大殿 / 悬崖演武台）击败「神话黑衣宗师」",
+      "guideText": "前往华洲南·真武派（或南州州城）触发【卷四 · 终幕】，击败神话黑衣宗师开启卷五昆仑玉虚篇。",
+      "bossName": "神话黑衣宗师",
+      "meritReward": 1350,
+      "silverReward": 380,
+      "itemRewards": [
+        {
+          "id": "orig_river_blade",
+          "qty": 1
+        },
+        {
+          "id": "orig_med_qi",
+          "qty": 4
+        }
+      ],
+      "isOriginal": true,
+      "originalNote": "卷四终幕首领「神话黑衣宗师」为同人原创外景圆满大考。",
+      "boss": {
+        "name": "神话黑衣宗师",
+        "realm": "外景",
+        "weaponKind": "sword",
+        "sparScale": 1.01,
+        "fieldId": "default",
+        "isOriginal": true
+      },
+      "scenarioVariants": {
+        "reincarnator": {
+          "summary": "神话黑衣宗师败走！生死一线间你悟透元始真意，识海深处响起昆仑玉虚宫的宏大呼唤。",
+          "openingLine": "悬崖演武台风云变色，神话黑衣宗师负手而立，杀意锁死四方退路。",
+          "victoryLine": "死局已破，法身之路在脚下展开——昆仑玉虚宫正待你开启。"
+        },
+        "mengqi": {
+          "summary": "霸王绝刀残韵与元始九印轰然融合，你震退神话黑衣宗师，冲和道长抚须赞叹，昆仑玉虚宫的古井呼唤已直抵心神。",
+          "openingLine": "冲和拂尘轻摆护住真武山门，你提刀迎上黑衣宗师：二十年纵横，今日便拿你试刀！",
+          "victoryLine": "黑衣宗师遁入云海，你遥望西极昆仑，知道真正的大争之世即将到来。"
+        }
+      },
+      "actions": [
+        {
+          "id": "act_vol4_04_boss",
+          "label": "【卷四 · 终幕】真武悬崖破死局 · 战神话黑衣宗师",
+          "icon": "sword",
+          "tag": "外景终幕 · 首领 · 同人原创",
+          "kind": "battle"
+        }
+      ]
+    },
+    {
+      "id": "m_vol4_side_langya",
+      "volume": 4,
+      "stage": 4,
+      "category": "side",
+      "categoryLabel": "江湖奇遇 · 支线",
+      "chapter": "东海奇遇",
+      "title": "琅琊琴心 · 焦尾破魔",
+      "prereqQuestIds": [],
+      "poiId": "poi_langya",
+      "triggerPoiIds": [
+        "poi_langya"
+      ],
+      "buildingIds": [
+        "ly_pavilion",
+        "ly_manor"
+      ],
+      "worldName": "真实界 · 琅琊（余湖阮氏）",
+      "difficulty": "外景 · 支线",
+      "keyNpcs": [
+        "阮玉书"
+      ],
+      "desc": "琅琊阮氏琅嬛琴阁突现心魔残影，助阮玉书以清越琴音镇压琴魔，可获世家嘉奖。",
+      "objective": "前往琅琊琅嬛琴阁击碎「琴魔残影」",
+      "guideText": "前往琅琊（余湖阮氏）触发【卷四支线】琅琊琴心。",
+      "bossName": "琴魔残影",
+      "meritReward": 460,
+      "silverReward": 160,
+      "itemRewards": [
+        {
+          "id": "orig_med_inner",
+          "qty": 2
+        }
+      ],
+      "isOriginal": true,
+      "originalNote": "同人原创琅琊阮氏琴魔支线。",
+      "boss": {
+        "name": "琴魔残影",
+        "realm": "外景",
+        "weaponKind": "sword",
+        "sparScale": 0.9,
+        "fieldId": "default",
+        "isOriginal": true
+      },
+      "scenarioVariants": {
+        "reincarnator": {
+          "summary": "焦尾琴音清越如水，心魔残影消散，琅琊阮氏奉你为座上宾。",
+          "openingLine": "余湖之上琴音忽乱，一道黑雾凝成琴魔残影。",
+          "victoryLine": "阮玉书轻抚焦尾琴致谢，琅琊风波平息。"
+        },
+        "mengqi": {
+          "summary": "你以禅意护持心神斩碎琴魔残影，阮玉书难得露出一丝笑意。",
+          "openingLine": "阮玉书指尖弦音急转：小心，这残影专攻识海破绽。",
+          "victoryLine": "心魔消散，清茶一盏足以慰风尘。"
+        }
+      },
+      "actions": [
+        {
+          "id": "act_vol4_side_langya",
+          "label": "【卷四支线】琅嬛琴阁斩琴魔残影",
+          "icon": "sword",
+          "tag": "支线 · 实战 · 同人原创",
+          "kind": "battle"
+        }
+      ]
+    },
+    {
+      "id": "m_vol4_side_yuhuang",
+      "volume": 4,
+      "stage": 4,
+      "category": "side",
+      "categoryLabel": "江湖奇遇 · 支线",
+      "chapter": "东海奇遇",
+      "title": "玉皇山盟 · 玄天旧约",
+      "prereqQuestIds": [],
+      "poiId": "poi_yuhuang",
+      "triggerPoiIds": [
+        "poi_yuhuang"
+      ],
+      "buildingIds": [],
+      "worldName": "真实界 · 玉皇山·玄天宗",
+      "difficulty": "外景 · 支线",
+      "keyNpcs": [
+        "陆大先生"
+      ],
+      "desc": "拜访玉皇山玄天宗，与陆大先生印证法身关窍与天地大势，收获善功与秘药。",
+      "objective": "前往玉皇山·玄天宗拜会前辈",
+      "guideText": "前往玉皇山·玄天宗触发【卷四支线】玉皇山盟。",
+      "bossName": "",
+      "meritReward": 420,
+      "silverReward": 120,
+      "itemRewards": [
+        {
+          "id": "orig_med_qi",
+          "qty": 2
+        }
+      ],
+      "isOriginal": true,
+      "originalNote": "同人原创玉皇山玄天宗支线。",
+      "scenarioVariants": {
+        "reincarnator": {
+          "summary": "你在玉皇山听玄天宗高人指点迷津，对法身之境大有启发。",
+          "openingLine": "玉皇山云海翻涌，陆大先生负手立于观星台前。",
+          "victoryLine": "前辈几句点拨胜过数年苦修。"
+        },
+        "mengqi": {
+          "summary": "陆大先生在玉皇山与你品茶论势，点出法身凝聚的关键窍门。",
+          "openingLine": "陆大先生笑问：东海与南荒走了一遭，可曾摸到法身的门槛？",
+          "victoryLine": "你躬身一礼，将前辈提点牢记于心。"
+        }
+      },
+      "actions": [
+        {
+          "id": "act_vol4_side_yuhuang",
+          "label": "【卷四支线】玉皇山拜会陆大先生论势",
+          "icon": "scroll",
+          "tag": "支线 · 悟道 · 同人原创",
+          "kind": "complete"
+        }
+      ]
+    },
+    {
+      "id": "m_vol5_01",
+      "volume": 5,
+      "stage": 5,
+      "act": 1,
+      "category": "sect",
+      "categoryLabel": "门派与主线",
+      "chapter": "卷五 · 第一幕",
+      "title": "昆仑玉虚 · 三十六井",
+      "prereqQuestIds": [
+        "m_vol4_04"
+      ],
+      "nextQuestId": "m_vol5_02",
+      "poiId": "poi_yuxugong",
+      "triggerPoiIds": [
+        "poi_yuxugong"
+      ],
+      "buildingIds": [
+        "yx_gate",
+        "yx_wells",
+        "yx_yuqing"
+      ],
+      "worldName": "真实界 · 昆仑·玉虚宫",
+      "difficulty": "法身 · 入门",
+      "keyNpcs": [
+        "孟奇",
+        "陆大先生",
+        "江芷微"
+      ],
+      "desc": "循识海呼唤踏上西极昆仑，步入尘封万载的玉虚宫朱红大门与三十六口古井。既可降服古井镇守傀儡强开玉清大阵，亦可借元始真意引动古井共鸣。",
+      "objective": "在昆仑玉虚宫（朱红大门 / 三十六口古井 / 玉清正殿）降服「古井镇守傀儡」或引动元始真意",
+      "guideText": "前往昆仑·玉虚宫触发【卷五 · 幕一】，可选降服古井傀儡或元始真意契合。",
+      "bossName": "古井镇守傀儡",
+      "meritReward": 1400,
+      "silverReward": 420,
+      "itemRewards": [
+        {
+          "id": "orig_med_qi",
+          "qty": 3
+        }
+      ],
+      "isOriginal": false,
+      "boss": {
+        "name": "古井镇守傀儡",
+        "realm": "法身",
+        "weaponKind": "staff",
+        "sparScale": 0.92,
+        "fieldId": "default",
+        "isOriginal": false
+      },
+      "scenarioVariants": {
+        "reincarnator": {
+          "summary": "三十六口古井同时绽放清光，玉虚宫重现真实界！古井深处的残卷指向西域金刚寺与灵山坠落遗迹。",
+          "openingLine": "玉虚朱门洞开，一尊青铜古井傀儡手持玉如意轰然苏醒。",
+          "victoryLine": "古井阵眼重明，昆仑玉虚已归掌中，下一步当赴葬神山金刚寺查探佛门异变。"
+        },
+        "mengqi": {
+          "summary": "元始真意与玉虚宫古井共鸣，你正式执掌玉虚宫门户，旋即察觉西域金刚寺与西极灵山似有魔佛暗动。",
+          "openingLine": "陆大先生遥遥点头，你缓步踏入玉清正殿，迎面便是护殿古井傀儡。",
+          "victoryLine": "玉虚清光冲天而起，你心中明镜高悬：葬神山金刚寺必有一场大法会。"
+        }
+      },
+      "actions": [
+        {
+          "id": "act_vol5_01_battle",
+          "label": "【卷五 · 幕一】降服古井镇守傀儡（实战）",
+          "icon": "sword",
+          "tag": "法身主线 · 实战",
+          "kind": "battle"
+        },
+        {
+          "id": "act_vol5_01_wit",
+          "label": "【卷五 · 幕一】以元始真意引动玉清阵眼（智取）",
+          "icon": "scroll",
+          "tag": "法身主线 · 契合",
+          "kind": "complete"
+        }
+      ]
+    },
+    {
+      "id": "m_vol5_02",
+      "volume": 5,
+      "stage": 5,
+      "act": 2,
+      "category": "sect",
+      "categoryLabel": "门派与主线",
+      "chapter": "卷五 · 第二幕",
+      "title": "葬神金刚 · 密宗论禅",
+      "prereqQuestIds": [
+        "m_vol5_01"
+      ],
+      "nextQuestId": "m_vol5_02b",
+      "poiId": "poi_jingangsi",
+      "triggerPoiIds": [
+        "poi_jingangsi",
+        "poi_bomi"
+      ],
+      "buildingIds": [
+        "jg_main",
+        "jg_buddha",
+        "jg_daxiong"
+      ],
+      "worldName": "真实界 · 葬神山·金刚寺 / 播密",
+      "difficulty": "法身 · 进阶",
+      "keyNpcs": [
+        "玄悲",
+        "空闻",
+        "真慧"
+      ],
+      "desc": "赴西域葬神山金刚寺与播密无忧谷，与金刚寺密宗法王切磋大日金身与如来神掌，探明西极灵山万佛逆转大阵的惊天隐秘。",
+      "objective": "在金刚寺（金顶法王殿 / 大雄宝殿）或播密无忧谷切磋「金刚寺密宗法王」",
+      "guideText": "前往葬神山·金刚寺或播密·无忧谷触发【卷五 · 幕二】，与密宗法王印证佛法。",
+      "bossName": "金刚寺密宗法王",
+      "meritReward": 1650,
+      "silverReward": 480,
+      "itemRewards": [
+        {
+          "id": "orig_med_inner",
+          "qty": 3
+        }
+      ],
+      "isOriginal": false,
+      "boss": {
+        "name": "金刚寺密宗法王",
+        "realm": "法身",
+        "weaponKind": "staff",
+        "sparScale": 0.93,
+        "fieldId": "hanhai",
+        "isOriginal": false
+      },
+      "scenarioVariants": {
+        "reincarnator": {
+          "summary": "大日金身与如来神掌轰然交击，密宗法王合十赞叹，道出西极灵山凌云渡与大雄宝殿的异变。",
+          "openingLine": "金顶大佛沐浴赤阳，密宗法王单掌合十：施主既来论禅，且接老衲一掌。",
+          "victoryLine": "法王点头赠予佛门避魔珠，指引你前往西极灵山坠落遗迹。"
+        },
+        "mengqi": {
+          "summary": "你以如来神掌残意印证密宗法王金身，玄悲与真慧暗叹佛门浩劫将至，众人决意共探西极灵山。",
+          "openingLine": "葬神山佛号震天，你双手合十：晚辈曾受少林大恩，今日特来向法王请教。",
+          "victoryLine": "法王肃然道出灵山万佛逆转大阵之秘，西极凌云渡已魔气森森。"
+        }
+      },
+      "actions": [
+        {
+          "id": "act_vol5_02_battle",
+          "label": "【卷五 · 幕二】金顶论禅 · 切磋金刚寺密宗法王",
+          "icon": "sword",
+          "tag": "法身主线 · 实战",
+          "kind": "battle"
+        }
+      ]
+    },
+    {
+      "id": "m_vol5_02b",
+      "volume": 5,
+      "stage": 5,
+      "act": 3,
+      "category": "sect",
+      "categoryLabel": "门派与主线",
+      "chapter": "卷五 · 第三幕",
+      "title": "凌云渡口 · 堕魔罗汉",
+      "prereqQuestIds": [
+        "m_vol5_02"
+      ],
+      "nextQuestId": "m_vol5_03",
+      "poiId": "poi_lingshan_ruin",
+      "triggerPoiIds": [
+        "poi_lingshan_ruin",
+        "poi_sw_xiyou_lingshan_lingyundu"
+      ],
+      "buildingIds": [],
+      "worldName": "真实界 · 灵山坠落遗迹 / 凌云渡",
+      "difficulty": "法身 · 困难",
+      "keyNpcs": [
+        "齐正言",
+        "江芷微"
+      ],
+      "desc": "踏入西极灵山坠落遗迹与凌云渡残境，枯河浊浪间佛光尽染黑莲。斩碎被阿难魔念侵蚀的堕魔罗汉，护住众人神智闯向大雄宝殿。",
+      "objective": "在西极灵山遗迹或凌云渡击败「灵山堕魔罗汉」",
+      "guideText": "前往西极·灵山坠落遗迹感应地触发【卷五 · 幕三】，斩碎灵山堕魔罗汉。",
+      "bossName": "灵山堕魔罗汉",
+      "meritReward": 1850,
+      "silverReward": 520,
+      "itemRewards": [
+        {
+          "id": "orig_med_detox",
+          "qty": 3
+        }
+      ],
+      "isOriginal": true,
+      "originalNote": "同人原创凌云渡试炼幕与首领，承接灵山大雄宝殿决战。",
+      "boss": {
+        "name": "灵山堕魔罗汉",
+        "realm": "法身",
+        "weaponKind": "staff",
+        "sparScale": 0.94,
+        "fieldId": "hanhai",
+        "isOriginal": true
+      },
+      "scenarioVariants": {
+        "reincarnator": {
+          "summary": "堕魔罗汉金身崩裂化作清烟，凌云渡黑雾暂散，前方半塌的大雄宝殿已隐约传来万佛梵唱。",
+          "openingLine": "凌云渡无底船随浊浪起伏，一尊双目赤红的堕魔罗汉横杖挡道。",
+          "victoryLine": "罗汉归寂，通往半塌大雄宝殿的石阶已然畅通。"
+        },
+        "mengqi": {
+          "summary": "你与江芷微、齐正言联手超度堕魔罗汉，稳住心神直指半塌大雄宝殿中的阿难魔念。",
+          "openingLine": "江芷微剑光清越破开魔音：守住灵台，这罗汉已被阿难魔念彻底侵染！",
+          "victoryLine": "清风拂过凌云渡，大雄宝殿的万佛逆转残阵就在眼前。"
+        }
+      },
+      "actions": [
+        {
+          "id": "act_vol5_02b_battle",
+          "label": "【卷五 · 幕三】血战凌云渡 · 超度灵山堕魔罗汉",
+          "icon": "sword",
+          "tag": "法身主线 · 实战 · 同人原创",
+          "kind": "battle"
+        }
+      ]
+    },
+    {
+      "id": "m_vol5_03",
+      "volume": 5,
+      "stage": 5,
+      "act": 4,
+      "category": "sect",
+      "categoryLabel": "门派与主线",
+      "chapter": "卷五 · 第四幕",
+      "title": "灵山残殿 · 破阵斩魔",
+      "prereqQuestIds": [
+        "m_vol5_02b"
+      ],
+      "nextQuestId": "m_vol5_04",
+      "poiId": "poi_lingshan_ruin",
+      "triggerPoiIds": [
+        "poi_lingshan_ruin",
+        "poi_sw_xiyou_lingshan_daxiong"
+      ],
+      "buildingIds": [],
+      "worldName": "真实界 · 灵山遗迹 / 半塌大雄宝殿",
+      "difficulty": "法身 · 困难",
+      "keyNpcs": [
+        "孟奇",
+        "顾小桑",
+        "霸王"
+      ],
+      "desc": "杀入半塌大雄宝殿，万佛逆转残阵轰鸣运转。直面阿难魔念化身，借霸王刀意与元始清光震裂魔阵，却惊觉更凶险的因果反噬已直扑昆仑玉虚宫！",
+      "objective": "在灵山坠落遗迹或半塌大雄宝殿击败「阿难魔念化身」",
+      "guideText": "在西极·灵山坠落遗迹触发【卷五 · 幕四】，击碎阿难魔念化身。",
+      "bossName": "阿难魔念化身",
+      "meritReward": 2100,
+      "silverReward": 600,
+      "itemRewards": [
+        {
+          "id": "orig_med_qi",
+          "qty": 4
+        }
+      ],
+      "isOriginal": false,
+      "boss": {
+        "name": "阿难魔念化身",
+        "realm": "法身",
+        "weaponKind": "blade",
+        "sparScale": 0.95,
+        "fieldId": "hanhai",
+        "isOriginal": false
+      },
+      "scenarioVariants": {
+        "reincarnator": {
+          "summary": "万佛逆转残阵崩裂，阿难魔念化身消散！但一道漆黑因果线瞬间反噬昆仑玉虚宫，必须立刻回援！",
+          "openingLine": "半塌宝殿内佛魔倒悬，阿难魔念化身微笑抬掌，天地瞬间失色。",
+          "victoryLine": "魔念虽灭，因果反噬已直指玉虚宫玄冰灵池，速归昆仑！"
+        },
+        "mengqi": {
+          "summary": "你一刀斩碎阿难魔念化身，顾小桑悄然提醒：魔佛真正的后手正顺着因果线杀向玉虚宫！",
+          "openingLine": "大雄宝殿断壁残垣间魔意滔天，你横刀立誓：今日便断你这缕魔念！",
+          "victoryLine": "万佛残阵瓦解，你毫不迟疑转身疾驰回昆仑玉虚宫。"
+        }
+      },
+      "actions": [
+        {
+          "id": "act_vol5_03_battle",
+          "label": "【卷五 · 幕四】大雄宝殿破残阵 · 斩阿难魔念化身",
+          "icon": "sword",
+          "tag": "法身主线 · 实战",
+          "kind": "battle"
+        }
+      ]
+    },
+    {
+      "id": "m_vol5_04",
+      "volume": 5,
+      "stage": 5,
+      "act": 5,
+      "isVolumeFinal": true,
+      "category": "sect",
+      "categoryLabel": "门派与主线",
+      "chapter": "卷五 · 终幕",
+      "title": "诸果之因 · 法身圆满",
+      "prereqQuestIds": [
+        "m_vol5_03"
+      ],
+      "nextQuestId": "m_vol6_01",
+      "poiId": "poi_yuxugong",
+      "triggerPoiIds": [
+        "poi_yuxugong"
+      ],
+      "buildingIds": [
+        "yx_lake",
+        "yx_daoyi",
+        "yx_ark"
+      ],
+      "worldName": "真实界 · 昆仑·玉虚宫（玄冰灵池）",
+      "difficulty": "法身 · 首领",
+      "keyNpcs": [
+        "孟奇",
+        "顾小桑",
+        "元始天尊"
+      ],
+      "desc": "魔佛阿难借万古因果投下一尊恐怖法身直逼昆仑玉虚宫。于玄冰灵池青莲绽放之际凝聚「诸果之因」，逆斩魔佛因果投影，证得法身圆满！",
+      "objective": "在昆仑玉虚宫（玄冰灵池 / 道一殿 / 末日之舟启航台）击败「魔佛阿难 · 因果投影」",
+      "guideText": "返回昆仑·玉虚宫触发【卷五 · 终幕】，逆斩魔佛阿难因果投影开启卷六诸界唯一篇。",
+      "bossName": "魔佛阿难 · 因果投影",
+      "meritReward": 2600,
+      "silverReward": 780,
+      "itemRewards": [
+        {
+          "id": "orig_tide_sword",
+          "qty": 1
+        },
+        {
+          "id": "orig_med_qi",
+          "qty": 5
+        }
+      ],
+      "isOriginal": false,
+      "boss": {
+        "name": "魔佛阿难 · 因果投影",
+        "realm": "法身",
+        "weaponKind": "blade",
+        "sparScale": 1.01,
+        "fieldId": "default",
+        "isOriginal": false
+      },
+      "scenarioVariants": {
+        "reincarnator": {
+          "summary": "青莲绽放、诸果之因圆融无瑕！你一刀逆斩魔佛因果投影，法身圆满，末日之舟已为万界之行做好准备。",
+          "openingLine": "玄冰灵池风云骤停，魔佛阿难因果投影踏莲而来，万千因果丝线铺天盖地。",
+          "victoryLine": "因果投影崩解！末日之舟嗡鸣启航，万界商城与诸界他我就在前方。"
+        },
+        "mengqi": {
+          "summary": "青莲吐蕊间「诸果之因」彻底圆融，你正面斩灭魔佛因果投影，法身大成，下一步便是踏入万界收束他我！",
+          "openingLine": "顾小桑轻笑退至青莲侧畔，你掌中刀意与元始清光交织：阿难，你的因果算不到今日！",
+          "victoryLine": "玉虚钟鸣九响，你望向末日之舟启航台——传说之境「诸界唯一」已在眼前。"
+        }
+      },
+      "actions": [
+        {
+          "id": "act_vol5_04_boss",
+          "label": "【卷五 · 终幕】玄冰灵池逆斩 · 魔佛阿难因果投影",
+          "icon": "sword",
+          "tag": "法身终幕 · 首领",
+          "kind": "battle"
+        }
+      ]
+    },
+    {
+      "id": "m_vol5_side_lankesi",
+      "volume": 5,
+      "stage": 5,
+      "category": "side",
+      "categoryLabel": "江湖奇遇 · 支线",
+      "chapter": "昆仑奇遇",
+      "title": "兰柯秘径 · 古佛遗禅",
+      "prereqQuestIds": [],
+      "poiId": "poi_lankesi",
+      "triggerPoiIds": [
+        "poi_lankesi"
+      ],
+      "buildingIds": [],
+      "worldName": "真实界 · 兰柯寺（显化秘径）",
+      "difficulty": "法身 · 支线",
+      "keyNpcs": [
+        "玄悲"
+      ],
+      "desc": "探访兰柯寺显化秘径，参悟古佛残留禅机，涤荡魔念余毒并收获佛门善功。",
+      "objective": "前往兰柯寺参悟古佛禅机",
+      "guideText": "前往兰柯寺触发【卷五支线】兰柯秘径。",
+      "bossName": "",
+      "meritReward": 720,
+      "silverReward": 220,
+      "itemRewards": [
+        {
+          "id": "orig_med_inner",
+          "qty": 3
+        }
+      ],
+      "isOriginal": true,
+      "originalNote": "同人原创兰柯寺禅悟支线。",
+      "scenarioVariants": {
+        "reincarnator": {
+          "summary": "兰柯寺古木参天，一番禅悟令你灵台澄澈，魔念余毒尽去。",
+          "openingLine": "残碑前檀香袅袅，玄悲的禅语似在耳畔回响。",
+          "victoryLine": "心境豁然开朗，收获良多。"
+        },
+        "mengqi": {
+          "summary": "你在兰柯寺静坐半日，将少林禅意与玉虚清净融会贯通。",
+          "openingLine": "古寺寂静无声，正宜梳理法身感悟。",
+          "victoryLine": "起身合十，灵台一片清明。"
+        }
+      },
+      "actions": [
+        {
+          "id": "act_vol5_side_lankesi",
+          "label": "【卷五支线】兰柯寺秘径参悟古佛遗禅",
+          "icon": "scroll",
+          "tag": "支线 · 悟禅 · 同人原创",
+          "kind": "complete"
+        }
+      ]
+    },
+    {
+      "id": "m_vol6_01",
+      "volume": 6,
+      "stage": 6,
+      "act": 1,
+      "category": "sect",
+      "categoryLabel": "门派与主线",
+      "chapter": "卷六 · 第一幕",
+      "title": "万界商城 · 他我初聚",
+      "prereqQuestIds": [
+        "m_vol5_04"
+      ],
+      "nextQuestId": "m_vol6_01b",
+      "poiId": "poi_mw_wanjie_mall",
+      "triggerPoiIds": [
+        "poi_mw_wanjie_mall",
+        "poi_yuxugong"
+      ],
+      "buildingIds": [
+        "yx_ark",
+        "yx_daoyi"
+      ],
+      "worldName": "诸天万界 · 万界商城",
+      "difficulty": "传说 · 入门",
+      "keyNpcs": [
+        "孟奇",
+        "王思远",
+        "阮玉书"
+      ],
+      "desc": "乘末日之舟穿梭虚空抵达万界商城，在诸天交易阁推演他我因果印记。可凭智计收束商城他我线索，亦可正面击退伺机截道的万界散修。",
+      "objective": "在万界商城（或玉虚宫末日之舟启航台）推演他我因果或击退「万界截道客」",
+      "guideText": "前往万界商城（或昆仑玉虚宫启航台）触发【卷六 · 幕一】，收束他我线索。",
+      "bossName": "万界截道客",
+      "meritReward": 2600,
+      "silverReward": 820,
+      "itemRewards": [
+        {
+          "id": "orig_med_qi",
+          "qty": 4
+        }
+      ],
+      "isOriginal": false,
+      "boss": {
+        "name": "万界截道客",
+        "realm": "传说",
+        "weaponKind": "sword",
+        "sparScale": 0.92,
+        "fieldId": "default",
+        "isOriginal": true
+      },
+      "scenarioVariants": {
+        "reincarnator": {
+          "summary": "你顺利收束万界商城的他我印记，感应到昆仑界与二十八界正有诸多他我浮沉。",
+          "openingLine": "万界商城霓虹与仙光交错，各色诸天商客川流不息。",
+          "victoryLine": "他我印记初聚，下一站直指昆仑界与二十八界！"
+        },
+        "mengqi": {
+          "summary": "你在万界商城借王思远留下的暗记理清他我脉络，决意亲赴昆仑界与二十八界收束诸界投影。",
+          "openingLine": "望着光怪陆离的万界商城，你暗笑：这倒比神都东市热闹百倍。",
+          "victoryLine": "因果丝线清晰可见，昆仑界与二十八界的门户已向你敞开。"
+        }
+      },
+      "actions": [
+        {
+          "id": "act_vol6_01_wit",
+          "label": "【卷六 · 幕一】推演万界商城他我因果（智取）",
+          "icon": "scroll",
+          "tag": "传说主线 · 推演",
+          "kind": "complete"
+        },
+        {
+          "id": "act_vol6_01_battle",
+          "label": "【卷六 · 幕一】震慑万界截道客（实战）",
+          "icon": "sword",
+          "tag": "传说主线 · 实战 · 同人原创",
+          "kind": "battle"
+        }
+      ]
+    },
+    {
+      "id": "m_vol6_01b",
+      "volume": 6,
+      "stage": 6,
+      "act": 2,
+      "category": "sect",
+      "categoryLabel": "门派与主线",
+      "chapter": "卷六 · 第二幕",
+      "title": "二十八界 · 狩道截杀",
+      "prereqQuestIds": [
+        "m_vol6_01"
+      ],
+      "nextQuestId": "m_vol6_02",
+      "poiId": "poi_mw_kunlunjie",
+      "triggerPoiIds": [
+        "poi_mw_kunlunjie",
+        "poi_mw_28realms"
+      ],
+      "buildingIds": [],
+      "worldName": "诸天万界 · 昆仑界 / 二十八界",
+      "difficulty": "传说 · 进阶",
+      "keyNpcs": [
+        "江芷微",
+        "齐正言",
+        "杜怀伤"
+      ],
+      "desc": "踏遍昆仑界与二十八界收束他我投影，却遭神秘势力派出的诸界狩道者狙击。斩灭狩道者，护住他我本源完整。",
+      "objective": "在昆仑界或二十八界击败「诸界狩道者」",
+      "guideText": "前往昆仑界或二十八界触发【卷六 · 幕二】，击杀诸界狩道者。",
+      "bossName": "诸界狩道者",
+      "meritReward": 2900,
+      "silverReward": 900,
+      "itemRewards": [
+        {
+          "id": "orig_med_inner",
+          "qty": 4
+        }
+      ],
+      "isOriginal": true,
+      "originalNote": "同人原创诸界收束过渡幕与首领。",
+      "boss": {
+        "name": "诸界狩道者",
+        "realm": "传说",
+        "weaponKind": "blade",
+        "sparScale": 0.92,
+        "fieldId": "default",
+        "isOriginal": true
+      },
+      "scenarioVariants": {
+        "reincarnator": {
+          "summary": "诸界狩道者伏诛，二十八界他我印记悉数归流，彼岸星海总枢已在虚空尽头浮现。",
+          "openingLine": "界壁撕裂，身披星纱的诸界狩道者冷冷锁定你的他我投影。",
+          "victoryLine": "他我归一之势已成，直赴彼岸星海总枢！"
+        },
+        "mengqi": {
+          "summary": "你与江芷微、齐正言联手斩杀诸界狩道者，万千他我气机交汇，彼岸星海总枢近在咫尺。",
+          "openingLine": "虚空星河奔涌，你持刀冷哼：想截我他我之道，先问过手中宝刀！",
+          "victoryLine": "二十八界印记收束完毕，彼岸星海总枢正待最后一步。"
+        }
+      },
+      "actions": [
+        {
+          "id": "act_vol6_01b_battle",
+          "label": "【卷六 · 幕二】星界迎战 · 斩诸界狩道者",
+          "icon": "sword",
+          "tag": "传说主线 · 实战 · 同人原创",
+          "kind": "battle"
+        }
+      ]
+    },
+    {
+      "id": "m_vol6_02",
+      "volume": 6,
+      "stage": 6,
+      "act": 3,
+      "category": "sect",
+      "categoryLabel": "门派与主线",
+      "chapter": "卷六 · 第三幕",
+      "title": "彼岸星海 · 宙光截道",
+      "prereqQuestIds": [
+        "m_vol6_01b"
+      ],
+      "nextQuestId": "m_vol6_02b",
+      "poiId": "poi_mw_hub",
+      "triggerPoiIds": [
+        "poi_mw_hub",
+        "poi_mw_kunlunjie"
+      ],
+      "buildingIds": [],
+      "worldName": "诸天万界 · 彼岸星海总枢",
+      "difficulty": "传说 · 困难",
+      "keyNpcs": [
+        "孟奇",
+        "顾小桑",
+        "苏无名"
+      ],
+      "desc": "在彼岸星海总枢收束最后一道诸界投影时，宙光长河震荡，宙光截道使横空杀出。击溃截道使，令万界他我归于一念，随即火速赶回北周长乐护持人皇封天！",
+      "objective": "在彼岸星海总枢或昆仑界击败「宙光截道使」",
+      "guideText": "前往彼岸星海总枢触发【卷六 · 幕三】，斩灭宙光截道使。",
+      "bossName": "宙光截道使",
+      "meritReward": 3200,
+      "silverReward": 1000,
+      "itemRewards": [
+        {
+          "id": "orig_med_qi",
+          "qty": 4
+        }
+      ],
+      "isOriginal": false,
+      "boss": {
+        "name": "宙光截道使",
+        "realm": "传说",
+        "weaponKind": "sword",
+        "sparScale": 0.93,
+        "fieldId": "default",
+        "isOriginal": false
+      },
+      "scenarioVariants": {
+        "reincarnator": {
+          "summary": "宙光截道使崩灭，万界他我归于一念！此时真实界北周长乐封天台异象冲霄，大劫将至。",
+          "openingLine": "光阴碎片飞舞，宙光截道使剑指星海，意图将你逐出时间线。",
+          "victoryLine": "他我合一，刻不容缓——即刻返归真实界北周长乐！"
+        },
+        "mengqi": {
+          "summary": "你一刀劈断宙光截道使的时光束缚，苏无名传讯高览即将登坛封天，妖魔大军已暗逼长乐南门。",
+          "openingLine": "星海苍茫，你步履沉稳：诸界他我皆是我，岂容外人截道！",
+          "victoryLine": "万界归流已成，长乐封天台一战将定人皇大势！"
+        }
+      },
+      "actions": [
+        {
+          "id": "act_vol6_02_battle",
+          "label": "【卷六 · 幕三】彼岸星海激战 · 斩宙光截道使",
+          "icon": "sword",
+          "tag": "传说主线 · 实战",
+          "kind": "battle"
+        }
+      ]
+    },
+    {
+      "id": "m_vol6_02b",
+      "volume": 6,
+      "stage": 6,
+      "act": 4,
+      "category": "sect",
+      "categoryLabel": "门派与主线",
+      "chapter": "卷六 · 第四幕",
+      "title": "长乐暗劫 · 护持祭台",
+      "prereqQuestIds": [
+        "m_vol6_02"
+      ],
+      "nextQuestId": "m_vol6_03",
+      "poiId": "poi_changle",
+      "triggerPoiIds": [
+        "poi_changle"
+      ],
+      "buildingIds": [
+        "cl_gate",
+        "cl_palace",
+        "cl_wufang"
+      ],
+      "worldName": "真实界 · 长乐（五方祭台）",
+      "difficulty": "传说 · 困难",
+      "keyNpcs": [
+        "高览",
+        "陆大先生",
+        "王载"
+      ],
+      "desc": "重返真实界北周长乐，人皇登坛封天在即。妖庭潜袭大圣趁夜偷袭五方五帝祭台，意图破坏封天礼仪。力斩妖圣先遣，保住人皇登坛大势。",
+      "objective": "在长乐（南门 / 皇宫正殿 / 五方五帝祭台）击败「妖庭潜袭大圣」",
+      "guideText": "返回北周长乐触发【卷六 · 幕四】，击退妖庭潜袭大圣护持五方祭台。",
+      "bossName": "妖庭潜袭大圣",
+      "meritReward": 3500,
+      "silverReward": 1100,
+      "itemRewards": [
+        {
+          "id": "orig_med_inner",
+          "qty": 5
+        }
+      ],
+      "isOriginal": true,
+      "originalNote": "同人原创长乐封天前夜保卫战与首领。",
+      "boss": {
+        "name": "妖庭潜袭大圣",
+        "realm": "传说",
+        "weaponKind": "staff",
+        "sparScale": 0.94,
+        "fieldId": "default",
+        "isOriginal": true
+      },
+      "scenarioVariants": {
+        "reincarnator": {
+          "summary": "妖庭潜袭大圣伏诛，五方五帝祭台安然无恙！次日黎明，九层封天台金光冲霄，真正的终极拦截降临。",
+          "openingLine": "长乐夜空妖云压城，妖庭潜袭大圣化作百丈魔猿扑向五方祭台。",
+          "victoryLine": "先遣已灭，高览正步上九层封天台，决战时刻已到！"
+        },
+        "mengqi": {
+          "summary": "你与陆大先生、王载守住五方祭台斩灭妖圣先遣，高览朗声长笑步上九层封天台。",
+          "openingLine": "高览身着玄黑龙袍回首一笑：老弟，五方祭台就托付给你了！",
+          "victoryLine": "妖云散尽，九层封天台之巅正迎真正的大敌！"
+        }
+      },
+      "actions": [
+        {
+          "id": "act_vol6_02b_battle",
+          "label": "【卷六 · 幕四】镇守五方祭台 · 斩妖庭潜袭大圣",
+          "icon": "sword",
+          "tag": "传说主线 · 实战 · 同人原创",
+          "kind": "battle"
+        }
+      ]
+    },
+    {
+      "id": "m_vol6_03",
+      "volume": 6,
+      "stage": 6,
+      "act": 5,
+      "isVolumeFinal": true,
+      "category": "sect",
+      "categoryLabel": "门派与主线",
+      "chapter": "卷六 · 终幕",
+      "title": "诸界唯一 · 传说登极",
+      "prereqQuestIds": [
+        "m_vol6_02b"
+      ],
+      "nextQuestId": "m_vol7_01",
+      "poiId": "poi_changle",
+      "triggerPoiIds": [
+        "poi_changle",
+        "poi_mw_hub"
+      ],
+      "buildingIds": [
+        "cl_fengtian"
+      ],
+      "worldName": "真实界 · 长乐（九层封天台）",
+      "difficulty": "传说 · 首领",
+      "keyNpcs": [
+        "高览",
+        "孟奇",
+        "顾小桑"
+      ],
+      "desc": "九层封天台金光贯日，高览人皇登坛！妖圣与魔尊联手降下恐怖化身意图崩碎人皇大势。力战妖圣魔尊联手化身，借天地大势一举证得「诸界唯一」传说境！",
+      "objective": "在长乐九层封天台（或彼岸星海总枢）击败「妖圣魔尊联手化身」",
+      "guideText": "前往长乐九层封天台触发【卷六 · 终幕】，击败妖圣魔尊联手化身证得传说境，开启卷七造化光阴篇。",
+      "bossName": "妖圣魔尊联手化身",
+      "meritReward": 4200,
+      "silverReward": 1400,
+      "itemRewards": [
+        {
+          "id": "orig_med_qi",
+          "qty": 5
+        }
+      ],
+      "isOriginal": false,
+      "boss": {
+        "name": "妖圣魔尊联手化身",
+        "realm": "传说",
+        "weaponKind": "blade",
+        "sparScale": 1.02,
+        "fieldId": "default",
+        "isOriginal": false
+      },
+      "scenarioVariants": {
+        "reincarnator": {
+          "summary": "封天台金光冲霄！人皇大势已成，你亦借此一战证得「诸界唯一」传说境。此时九幽血海骤起滔天异变……",
+          "openingLine": "九层封天台上方天穹裂开，妖圣魔尊联手化身威压整座神州！",
+          "victoryLine": "诸界唯一，传说登极！九幽血海的暗红因果线正牵引你步入造化之战。"
+        },
+        "mengqi": {
+          "summary": "你一刀横扫妖圣魔尊联手化身，护得高览成就人皇大势，自身亦登临「诸界唯一」传说境，随即感应九幽血海魔潮翻涌。",
+          "openingLine": "封天台上龙气冲霄，你与高览背对背而立：今日人道当兴，妖魔退散！",
+          "victoryLine": "传说既证，九幽血海与太古天庭的万古布局已无所遁形。"
+        }
+      },
+      "actions": [
+        {
+          "id": "act_vol6_03_boss",
+          "label": "【卷六 · 终幕】九层封天台决战 · 妖圣魔尊联手化身",
+          "icon": "sword",
+          "tag": "传说终幕 · 首领",
+          "kind": "battle"
+        }
+      ]
+    },
+    {
+      "id": "m_vol6_side_fusang",
+      "volume": 6,
+      "stage": 6,
+      "category": "side",
+      "categoryLabel": "江湖奇遇 · 支线",
+      "chapter": "诸界奇遇",
+      "title": "扶桑神树 · 东皇遗韵",
+      "prereqQuestIds": [],
+      "poiId": "poi_haiyan",
+      "triggerPoiIds": [
+        "poi_haiyan",
+        "poi_sw_fusang_tree"
+      ],
+      "buildingIds": [],
+      "worldName": "真实界 · 东海海眼 / 扶桑古树",
+      "difficulty": "传说 · 支线",
+      "keyNpcs": [
+        "妖圣",
+        "东皇太一"
+      ],
+      "desc": "重临东海海眼与扶桑古树遗迹，感应太古东皇金乌遗韵，淬炼传说神魂。",
+      "objective": "前往东海海眼或扶桑古树感悟东皇遗韵",
+      "guideText": "前往东海海眼或扶桑古树触发【卷六支线】扶桑神树。",
+      "bossName": "",
+      "meritReward": 1200,
+      "silverReward": 380,
+      "itemRewards": [
+        {
+          "id": "orig_med_qi",
+          "qty": 3
+        }
+      ],
+      "isOriginal": true,
+      "originalNote": "同人原创扶桑古树问道支线。",
+      "scenarioVariants": {
+        "reincarnator": {
+          "summary": "扶桑枝叶间金乌虚影一闪而逝，你对太古法则的领悟更进一步。",
+          "openingLine": "扶桑神树火焰熊熊，古老帝威令人肃然。",
+          "victoryLine": "神魂经大日真火淬炼，愈发凝实。"
+        },
+        "mengqi": {
+          "summary": "你遥观扶桑古树大日真火，印证自身诸界唯一之道，颇有收获。",
+          "openingLine": "东海海眼深处金芒流转，仿佛听见太古钟声。",
+          "victoryLine": "一缕金乌遗韵化作善功与感悟。"
+        }
+      },
+      "actions": [
+        {
+          "id": "act_vol6_side_fusang",
+          "label": "【卷六支线】扶桑古树感悟东皇遗韵",
+          "icon": "scroll",
+          "tag": "支线 · 悟道 · 同人原创",
+          "kind": "complete"
+        }
+      ]
+    },
+    {
+      "id": "m_vol7_01",
+      "volume": 7,
+      "stage": 7,
+      "act": 1,
+      "category": "sect",
+      "categoryLabel": "门派与主线",
+      "chapter": "卷七 · 第一幕",
+      "title": "九幽血海 · 斩魔寻因",
+      "prereqQuestIds": [
+        "m_vol6_03"
+      ],
+      "nextQuestId": "m_vol7_02",
+      "poiId": "poi_u_xuehai",
+      "triggerPoiIds": [
+        "poi_u_xuehai",
+        "poi_u_huangquan"
+      ],
+      "buildingIds": [],
+      "worldName": "九幽 · 九幽血海 / 黄泉石庙",
+      "difficulty": "造化 · 入门",
+      "keyNpcs": [
+        "孟奇",
+        "玄悲",
+        "地藏王"
+      ],
+      "desc": "踏入九幽血海与黄泉石庙，血浪滔天间九幽魔尊阻路。力斩九幽血海魔尊，顺血海因果线识破无生老母与魔佛在赤色山脉的合谋。",
+      "objective": "在九幽血海或黄泉石庙击败「九幽血海魔尊」",
+      "guideText": "前往九幽血海或九幽黄泉与石庙触发【卷七 · 幕一】，斩杀九幽血海魔尊。",
+      "bossName": "九幽血海魔尊",
+      "meritReward": 4600,
+      "silverReward": 1500,
+      "itemRewards": [
+        {
+          "id": "orig_med_qi",
+          "qty": 5
+        }
+      ],
+      "isOriginal": false,
+      "boss": {
+        "name": "九幽血海魔尊",
+        "realm": "造化",
+        "weaponKind": "blade",
+        "sparScale": 0.92,
+        "fieldId": "default",
+        "isOriginal": false
+      },
+      "scenarioVariants": {
+        "reincarnator": {
+          "summary": "九幽血海魔尊陨落！血海因果线清晰指向赤色山脉魔界营与白莲无生法相。",
+          "openingLine": "无边血海掀起万丈怒涛，九幽血海魔尊踏骨而来。",
+          "victoryLine": "血海暂平，因果线直指赤色山脉魔界营！"
+        },
+        "mengqi": {
+          "summary": "你借地藏净土禅光破开血海魔障，斩落九幽血海魔尊，旋即直扑赤色山脉破白莲棋局。",
+          "openingLine": "玄悲大师佛光护住黄泉石庙，你提刀踏浪而上：九幽魔孽，休得猖狂！",
+          "victoryLine": "魔尊化作飞灰，无生老母与魔佛的阴谋已在赤色山脉露头。"
+        }
+      },
+      "actions": [
+        {
+          "id": "act_vol7_01_battle",
+          "label": "【卷七 · 幕一】血战九幽血海 · 斩血海魔尊",
+          "icon": "sword",
+          "tag": "造化主线 · 实战",
+          "kind": "battle"
+        }
+      ]
+    },
+    {
+      "id": "m_vol7_02",
+      "volume": 7,
+      "stage": 7,
+      "act": 2,
+      "category": "sect",
+      "categoryLabel": "门派与主线",
+      "chapter": "卷七 · 第二幕",
+      "title": "赤色山脉 · 破妄白莲",
+      "prereqQuestIds": [
+        "m_vol7_01"
+      ],
+      "nextQuestId": "m_vol7_02b",
+      "poiId": "poi_u_redmt",
+      "triggerPoiIds": [
+        "poi_u_redmt",
+        "poi_u_luofeng"
+      ],
+      "buildingIds": [],
+      "worldName": "九幽 · 赤色山脉（魔界营）/ 罗酆黑狱",
+      "difficulty": "造化 · 进阶",
+      "keyNpcs": [
+        "顾小桑",
+        "金皇",
+        "齐正言"
+      ],
+      "desc": "深入赤色山脉魔界营与罗酆山黑狱，白莲无生法相携真空家乡幻境压顶。击碎无生法相，彻底看破魔佛「做减求空」的万古棋局，动身登上九重天太古天庭。",
+      "objective": "在赤色山脉或罗酆山黑狱击败「白莲无生法相」",
+      "guideText": "前往赤色山脉（魔界营）或罗酆山触发【卷七 · 幕二】，击碎白莲无生法相。",
+      "bossName": "白莲无生法相",
+      "meritReward": 5100,
+      "silverReward": 1680,
+      "itemRewards": [
+        {
+          "id": "orig_med_inner",
+          "qty": 5
+        }
+      ],
+      "isOriginal": false,
+      "boss": {
+        "name": "白莲无生法相",
+        "realm": "造化",
+        "weaponKind": "staff",
+        "sparScale": 0.92,
+        "fieldId": "default",
+        "isOriginal": false
+      },
+      "scenarioVariants": {
+        "reincarnator": {
+          "summary": "白莲无生法相崩碎！魔佛「做减求空」的布局彻底暴露，九重天蟠桃园与三生殿正待你登临。",
+          "openingLine": "赤色山脉上空巨大白莲徐徐绽放，真空无生之意笼罩天地。",
+          "victoryLine": "白莲凋零，太古天庭九重天的云路已在天际显现！"
+        },
+        "mengqi": {
+          "summary": "你与顾小桑默契联手破去白莲无生法相，洞穿魔佛万古算计，齐正言亦已就位，共赴九重天！",
+          "openingLine": "顾小桑眸中金芒一闪：相公，这白莲法相破绽在莲心，莫要留手。",
+          "victoryLine": "魔界营烟消云散，九重天太古天庭的宿命之局就在眼前。"
+        }
+      },
+      "actions": [
+        {
+          "id": "act_vol7_02_battle",
+          "label": "【卷七 · 幕二】赤色山脉破幻 · 碎白莲无生法相",
+          "icon": "sword",
+          "tag": "造化主线 · 实战",
+          "kind": "battle"
+        }
+      ]
+    },
+    {
+      "id": "m_vol7_02b",
+      "volume": 7,
+      "stage": 7,
+      "act": 3,
+      "category": "sect",
+      "categoryLabel": "门派与主线",
+      "chapter": "卷七 · 第三幕",
+      "title": "蟠桃三生 · 断却宿命",
+      "prereqQuestIds": [
+        "m_vol7_02"
+      ],
+      "nextQuestId": "m_vol7_03",
+      "poiId": "poi_h_pantao",
+      "triggerPoiIds": [
+        "poi_h_pantao",
+        "poi_h_sansheng"
+      ],
+      "buildingIds": [],
+      "worldName": "九重天 · 蟠桃园 / 三生殿（今生镜）",
+      "difficulty": "造化 · 困难",
+      "keyNpcs": [
+        "江芷微",
+        "阮玉书",
+        "陆大先生"
+      ],
+      "desc": "登临九重天蟠桃园（索命园）与三生殿今生镜，太古宿命天将借古天庭残阵映照过去身。一战斩断宿命枷锁，直逼南天门残骸！",
+      "objective": "在蟠桃园或三生殿击败「太古宿命天将」",
+      "guideText": "前往蟠桃园（索命园）或三生殿触发【卷七 · 幕三】，击败太古宿命天将。",
+      "bossName": "太古宿命天将",
+      "meritReward": 5500,
+      "silverReward": 1850,
+      "itemRewards": [
+        {
+          "id": "orig_med_qi",
+          "qty": 5
+        }
+      ],
+      "isOriginal": true,
+      "originalNote": "同人原创三生殿宿命试炼幕与首领，衔接南天门造化圆满决战。",
+      "boss": {
+        "name": "太古宿命天将",
+        "realm": "造化",
+        "weaponKind": "sword",
+        "sparScale": 0.93,
+        "fieldId": "default",
+        "isOriginal": true
+      },
+      "scenarioVariants": {
+        "reincarnator": {
+          "summary": "今生镜清光大盛，太古宿命天将轰然瓦解！你斩断过往束缚，南天门残骸已在云端呼啸。",
+          "openingLine": "索命园枯枝摇曳，三生殿前金甲天将持宿命长戈当道。",
+          "victoryLine": "宿命已断，南天门残骸与瑶池的最终造化之战即刻打响！"
+        },
+        "mengqi": {
+          "summary": "江芷微一剑定住今生镜光华，你正面斩碎太古宿命天将，心念通达无碍，昂首迈向南天门残骸。",
+          "openingLine": "阮玉书琴音涤荡索命园妖风，你凝视金甲天将：过去未来皆由我定，何须宿命置喙！",
+          "victoryLine": "三生殿镜面如水，南天门雷云正在前方翻滚。"
+        }
+      },
+      "actions": [
+        {
+          "id": "act_vol7_02b_battle",
+          "label": "【卷七 · 幕三】三生殿斩宿命 · 破太古宿命天将",
+          "icon": "sword",
+          "tag": "造化主线 · 实战 · 同人原创",
+          "kind": "battle"
+        }
+      ]
+    },
+    {
+      "id": "m_vol7_03",
+      "volume": 7,
+      "stage": 7,
+      "act": 4,
+      "isVolumeFinal": true,
+      "category": "sect",
+      "categoryLabel": "门派与主线",
+      "chapter": "卷七 · 终幕",
+      "title": "太古天庭 · 光阴造化",
+      "prereqQuestIds": [
+        "m_vol7_02b"
+      ],
+      "nextQuestId": "m_vol8_01",
+      "poiId": "poi_h_nantianmen",
+      "triggerPoiIds": [
+        "poi_h_nantianmen",
+        "poi_h_yaochi"
+      ],
+      "buildingIds": [],
+      "worldName": "九重天 · 南天门残骸 / 瑶池",
+      "difficulty": "造化 · 首领",
+      "keyNpcs": [
+        "孟奇",
+        "高览",
+        "青帝"
+      ],
+      "desc": "南天门残骸雷云密布，太古天庭劫煞汇聚成毁世风暴。力镇天庭劫煞，占据过去未来时光长河，踏入半步彼岸，拉开纪元终局大幕！",
+      "objective": "在南天门残骸或九重天瑶池击败「太古天庭劫煞」",
+      "guideText": "前往南天门残骸或九重天·瑶池触发【卷七 · 终幕】，击败太古天庭劫煞开启卷八苦海彼岸篇。",
+      "bossName": "太古天庭劫煞",
+      "meritReward": 6400,
+      "silverReward": 2200,
+      "itemRewards": [
+        {
+          "id": "orig_med_qi",
+          "qty": 6
+        }
+      ],
+      "isOriginal": false,
+      "boss": {
+        "name": "太古天庭劫煞",
+        "realm": "造化",
+        "weaponKind": "sword",
+        "sparScale": 1.01,
+        "fieldId": "default",
+        "isOriginal": false
+      },
+      "scenarioVariants": {
+        "reincarnator": {
+          "summary": "南天门雷云散尽，你占据过去未来时光长河，踏入半步彼岸！三十三天兜率宫的三清钟声已在苦海彼岸响起。",
+          "openingLine": "残破的南天门剧烈震颤，太古天庭劫煞化作万丈雷霆巨影压下。",
+          "victoryLine": "造化光阴圆满！三十三天兜率宫正待你前往聆听终局真意。"
+        },
+        "mengqi": {
+          "summary": "青帝虚影遥遥颔首，你一刀劈散太古天庭劫煞，立身光阴长河之上，三十三天兜率宫已向你洞开大门。",
+          "openingLine": "瑶池仙雾散开，你一步踏上光阴长河：太古劫煞，且作我踏入彼岸的垫脚石！",
+          "victoryLine": "光阴定格一瞬，纪元终局的最后篇章——苦海彼岸正式开启。"
+        }
+      },
+      "actions": [
+        {
+          "id": "act_vol7_03_boss",
+          "label": "【卷七 · 终幕】南天门镇劫 · 战太古天庭劫煞",
+          "icon": "sword",
+          "tag": "造化终幕 · 首领",
+          "kind": "battle"
+        }
+      ]
+    },
+    {
+      "id": "m_vol7_side_dizang",
+      "volume": 7,
+      "stage": 7,
+      "category": "side",
+      "categoryLabel": "江湖奇遇 · 支线",
+      "chapter": "造化奇遇",
+      "title": "地藏净土 · 阴世问禅",
+      "prereqQuestIds": [],
+      "poiId": "poi_u_dizang",
+      "triggerPoiIds": [
+        "poi_u_dizang"
+      ],
+      "buildingIds": [],
+      "worldName": "九幽 · 阴世地藏净土",
+      "difficulty": "造化 · 支线",
+      "keyNpcs": [
+        "地藏王",
+        "玄悲"
+      ],
+      "desc": "踏入阴世地藏净土问禅祈愿，聆听「地狱不空誓不成佛」的大宏愿，淬炼造化道心。",
+      "objective": "前往阴世地藏净土拜会地藏王与玄悲",
+      "guideText": "前往阴世地藏净土触发【卷七支线】地藏净土。",
+      "bossName": "",
+      "meritReward": 1800,
+      "silverReward": 560,
+      "itemRewards": [
+        {
+          "id": "orig_med_inner",
+          "qty": 4
+        }
+      ],
+      "isOriginal": true,
+      "originalNote": "同人原创地藏净土问禅支线。",
+      "scenarioVariants": {
+        "reincarnator": {
+          "summary": "净土莲香洗尽九幽煞气，你道心坚如磐石，收获海量善功。",
+          "openingLine": "阴世净土金莲盛放，地藏菩萨宝相庄严。",
+          "victoryLine": "大宏愿回荡心间，造化之境更加稳固。"
+        },
+        "mengqi": {
+          "summary": "你与玄悲、地藏王论禅许久，愈发明悟众生皆苦、彼岸难渡之真意。",
+          "openingLine": "玄悲含笑合十：师侄一路走来，初心犹在，善哉善哉。",
+          "victoryLine": "拜别净土，胸中慈悲与锋芒并存。"
+        }
+      },
+      "actions": [
+        {
+          "id": "act_vol7_side_dizang",
+          "label": "【卷七支线】阴世地藏净土问禅固心",
+          "icon": "scroll",
+          "tag": "支线 · 悟禅 · 同人原创",
+          "kind": "complete"
+        }
+      ]
+    },
+    {
+      "id": "m_vol8_01",
+      "volume": 8,
+      "stage": 7,
+      "act": 1,
+      "category": "sect",
+      "categoryLabel": "门派与主线",
+      "chapter": "卷八 · 第一幕",
+      "title": "三十三天 · 兜率论道",
+      "prereqQuestIds": [
+        "m_vol7_03"
+      ],
+      "nextQuestId": "m_vol8_01b",
+      "poiId": "poi_h_doushuai",
+      "triggerPoiIds": [
+        "poi_h_doushuai",
+        "poi_mw_hub"
+      ],
+      "buildingIds": [],
+      "worldName": "三十三天 · 兜率宫",
+      "difficulty": "彼岸 · 入门",
+      "keyNpcs": [
+        "道德天尊",
+        "元始天尊",
+        "灵宝天尊"
+      ],
+      "desc": "登上三十三天兜率宫，于八卦炉前聆听三清真意，明悟纪元末劫、苦海彼岸与无极道果之理。可静心悟道直结，亦可与兜率守炉道童切磋印证。",
+      "objective": "在三十三天兜率宫（或彼岸星海总枢）聆听三清论道或切磋「兜率守炉道童」",
+      "guideText": "前往三十三天·兜率宫触发【卷八 · 幕一】，聆听三清论道或切磋印证。",
+      "bossName": "兜率守炉道童",
+      "meritReward": 6800,
+      "silverReward": 2400,
+      "itemRewards": [
+        {
+          "id": "orig_med_qi",
+          "qty": 5
+        }
+      ],
+      "isOriginal": false,
+      "boss": {
+        "name": "兜率守炉道童",
+        "realm": "造化",
+        "weaponKind": "staff",
+        "sparScale": 0.92,
+        "fieldId": "default",
+        "isOriginal": true
+      },
+      "scenarioVariants": {
+        "reincarnator": {
+          "summary": "八卦炉紫烟袅袅，三清论道令你洞悉纪元末劫关键，九重天建木正遭黑气侵蚀，急需镇压！",
+          "openingLine": "兜率宫紫气东来，炉火映照万古沧桑。",
+          "victoryLine": "道心通明，即刻奔赴九重天建木稳住天地支柱！"
+        },
+        "mengqi": {
+          "summary": "三清真意如醍醐灌顶，你终于明悟「一世之尊」的沉重担当，提刀直赴九重天建木镇压末劫黑气。",
+          "openingLine": "道德、元始、灵宝三清道韵流转，炉前清风令人万虑俱空。",
+          "victoryLine": "既知末劫根源，便去建木与生死原点为这纪元劈开新天！"
+        }
+      },
+      "actions": [
+        {
+          "id": "act_vol8_01_wit",
+          "label": "【卷八 · 幕一】八卦炉前聆听三清真意（悟道）",
+          "icon": "scroll",
+          "tag": "彼岸主线 · 悟道",
+          "kind": "complete"
+        },
+        {
+          "id": "act_vol8_01_battle",
+          "label": "【卷八 · 幕一】与兜率守炉道童切磋印证（实战）",
+          "icon": "sword",
+          "tag": "彼岸主线 · 实战 · 同人原创",
+          "kind": "battle"
+        }
+      ]
+    },
+    {
+      "id": "m_vol8_01b",
+      "volume": 8,
+      "stage": 7,
+      "act": 2,
+      "category": "sect",
+      "categoryLabel": "门派与主线",
+      "chapter": "卷八 · 第二幕",
+      "title": "建木擎天 · 镇压末劫",
+      "prereqQuestIds": [
+        "m_vol8_01"
+      ],
+      "nextQuestId": "m_vol8_02",
+      "poiId": "poi_h_jianmu",
+      "triggerPoiIds": [
+        "poi_h_jianmu",
+        "poi_h_tianlao"
+      ],
+      "buildingIds": [],
+      "worldName": "九重天 · 九重天建木 / 仙界天牢",
+      "difficulty": "彼岸 · 进阶",
+      "keyNpcs": [
+        "高览",
+        "江芷微",
+        "齐正言"
+      ],
+      "desc": "纪元末劫黑气倒灌九重天建木与仙界轮回磨盘，化作吞噬万物的末劫归墟魔影。与诸位同伴联手荡平归墟魔影，稳住天地支柱，为生死原点终战铺平道路。",
+      "objective": "在九重天建木或仙界天牢击败「末劫归墟魔影」",
+      "guideText": "前往九重天建木或仙界天牢触发【卷八 · 幕二】，斩灭末劫归墟魔影。",
+      "bossName": "末劫归墟魔影",
+      "meritReward": 7600,
+      "silverReward": 2600,
+      "itemRewards": [
+        {
+          "id": "orig_med_inner",
+          "qty": 5
+        }
+      ],
+      "isOriginal": true,
+      "originalNote": "同人原创建木末劫保卫战，渲染纪元终战前奏。",
+      "boss": {
+        "name": "末劫归墟魔影",
+        "realm": "造化",
+        "weaponKind": "blade",
+        "sparScale": 0.92,
+        "fieldId": "default",
+        "isOriginal": true
+      },
+      "scenarioVariants": {
+        "reincarnator": {
+          "summary": "末劫归墟魔影崩灭，九重天建木重焕青翠生机！生死原点深处，魔佛阿难的终局法身正在等待最后一战。",
+          "openingLine": "建木枝干哀鸣，无尽归墟黑气凝聚成遮天魔影。",
+          "victoryLine": "天地支柱已稳，生死原点——魔佛阿难，终局一战来临！"
+        },
+        "mengqi": {
+          "summary": "高览、江芷微、齐正言并肩助阵，你一刀斩散归墟魔影护住建木，随即孤身迈向生死原点直面魔佛阿难。",
+          "openingLine": "江芷微剑意冲霄，高览人皇印镇压八荒：建木交给我们，去生死原点了结阿难吧！",
+          "victoryLine": "黑气退散，生死原点就在脚下，万古恩怨今日一刀了断！"
+        }
+      },
+      "actions": [
+        {
+          "id": "act_vol8_01b_battle",
+          "label": "【卷八 · 幕二】血战九重天建木 · 斩末劫归墟魔影",
+          "icon": "sword",
+          "tag": "彼岸主线 · 实战 · 同人原创",
+          "kind": "battle"
+        }
+      ]
+    },
+    {
+      "id": "m_vol8_02",
+      "volume": 8,
+      "stage": 7,
+      "act": 3,
+      "category": "sect",
+      "categoryLabel": "门派与主线",
+      "chapter": "卷八 · 第三幕",
+      "title": "生死原点 · 终局斩佛",
+      "prereqQuestIds": [
+        "m_vol8_01b"
+      ],
+      "nextQuestId": "m_vol8_03",
+      "poiId": "poi_u_origin",
+      "triggerPoiIds": [
+        "poi_u_origin",
+        "poi_h_jianmu"
+      ],
+      "buildingIds": [],
+      "worldName": "九幽 · 生死原点",
+      "difficulty": "彼岸 · 首领",
+      "keyNpcs": [
+        "孟奇",
+        "顾小桑",
+        "青帝"
+      ],
+      "desc": "苦海翻腾，纪元归零在即。于生死原点直面魔佛阿难终局法身，一刀断尽万古算计，劈开新纪元曙光！",
+      "objective": "在生死原点（或九重天建木）击败「魔佛阿难 · 终局法身」",
+      "guideText": "前往生死原点触发【卷八 · 幕三】，终局决战魔佛阿难！",
+      "bossName": "魔佛阿难 · 终局法身",
+      "meritReward": 9600,
+      "silverReward": 3200,
+      "itemRewards": [
+        {
+          "id": "orig_med_qi",
+          "qty": 6
+        }
+      ],
+      "isOriginal": false,
+      "boss": {
+        "name": "魔佛阿难 · 终局法身",
+        "realm": "彼岸",
+        "weaponKind": "blade",
+        "sparScale": 1.02,
+        "fieldId": "default",
+        "isOriginal": false
+      },
+      "scenarioVariants": {
+        "reincarnator": {
+          "summary": "一刀断尽万古算计！魔佛阿难终局法身烟消云散，纪元末劫化解，请前往现代都市紫霄宫或重返莲台少林寺见证归真结局。",
+          "openingLine": "生死原点黑白交错，魔佛阿难终局法身盘坐苦海，诸天万界皆在掌中沉浮。",
+          "victoryLine": "魔佛陨落，苦海生莲！最后一程：赴现代都市紫霄宫或少林寺，见证新纪元曙光。"
+        },
+        "mengqi": {
+          "summary": "开天辟地般的一刀落下，魔佛阿难终局法身彻底化为虚无！顾小桑微笑相迎，新纪元已然降临，该去紫霄宫或回少林看看了。",
+          "openingLine": "你踏步苦海彼岸，手中长刀映照诸天众生：阿难，这一世，我为一世之尊！",
+          "victoryLine": "末劫消弭，紫霄宫与莲台少林的钟声跨越时空遥遥呼应。"
+        }
+      },
+      "actions": [
+        {
+          "id": "act_vol8_02_boss",
+          "label": "【卷八 · 幕三】生死原点终局决战 · 魔佛阿难",
+          "icon": "sword",
+          "tag": "彼岸决战 · 终极首领",
+          "kind": "battle"
+        }
+      ]
+    },
+    {
+      "id": "m_vol8_03",
+      "volume": 8,
+      "stage": 7,
+      "act": 4,
+      "isVolumeFinal": true,
+      "category": "sect",
+      "categoryLabel": "门派与主线",
+      "chapter": "卷八 · 终幕",
+      "title": "紫霄彼岸 · 一世之尊",
+      "prereqQuestIds": [
+        "m_vol8_02"
+      ],
+      "nextQuestId": null,
+      "poiId": "poi_me_city",
+      "triggerPoiIds": [
+        "poi_me_city",
+        "poi_shaolin"
+      ],
+      "buildingIds": [],
+      "worldName": "彼岸 · 现代都市紫霄宫 / 莲台少林寺",
+      "difficulty": "彼岸 · 结局",
+      "keyNpcs": [
+        "孟奇",
+        "顾小桑",
+        "江芷微",
+        "阮玉书",
+        "齐正言"
+      ],
+      "desc": "魔佛既灭，纪元新生。步入现代都市紫霄宫或重返最初启程的莲台山少林寺，与一路同行的故人重逢，见证「一世之尊」圆满终局。",
+      "objective": "前往现代都市与紫霄宫（或莲台山·少林寺）触发大结局",
+      "guideText": "前往现代都市与紫霄宫（或莲台山·少林寺）触发【卷八 · 终幕】见证「一世之尊」圆满结局。",
+      "bossName": "",
+      "meritReward": 12000,
+      "silverReward": 5000,
+      "itemRewards": [
+        {
+          "id": "orig_med_qi",
+          "qty": 8
+        }
+      ],
+      "isOriginal": false,
+      "scenarioVariants": {
+        "reincarnator": {
+          "summary": "苦海风平，诸天新生。你以轮回者之身走完八卷波澜壮阔的江湖史诗，与孟奇、顾小桑、江芷微、阮玉书、齐正言把酒言欢，成就属于自己的「一世之尊」！",
+          "openingLine": "万家灯火与莲台钟声交织，故人皆在身侧含笑相望。",
+          "victoryLine": "江湖路远，大道常青——「一世之尊」全书八卷主线至此圆满！"
+        },
+        "mengqi": {
+          "summary": "从莲台山杂役小和尚真定，到斩魔佛、登彼岸的一世之尊。紫霄宫前清风拂面，顾小桑与诸位挚友笑语盈盈，这一世无愧于心。",
+          "openingLine": "回首少林扫地时，沧海桑田已过万载；再看眼前故人，依然少年侠气。",
+          "victoryLine": "道果圆融，一世之尊——全书八卷主线圆满落幕！"
+        }
+      },
+      "actions": [
+        {
+          "id": "act_vol8_03_ending",
+          "label": "【卷八 · 终幕】超脱苦海彼岸 · 见证「一世之尊」结局",
+          "icon": "crown",
+          "tag": "全书终幕 · 圆满",
+          "kind": "complete"
+        }
+      ]
+    },
+    {
+      "id": "m_vol8_side_zixiao",
+      "volume": 8,
+      "stage": 7,
+      "category": "side",
+      "categoryLabel": "江湖奇遇 · 支线",
+      "chapter": "彼岸奇遇",
+      "title": "紫霄旧梦 · 霓虹煮茶",
+      "prereqQuestIds": [],
+      "poiId": "poi_me_city",
+      "triggerPoiIds": [
+        "poi_me_city"
+      ],
+      "buildingIds": [],
+      "worldName": "彼岸 · 现代都市与紫霄宫",
+      "difficulty": "彼岸 · 支线",
+      "keyNpcs": [
+        "孟奇",
+        "顾小桑"
+      ],
+      "desc": "在现代都市繁华霓虹下漫步街头，寻一处静谧茶肆追忆来时路，感悟红尘亦是彼岸。",
+      "objective": "前往现代都市与紫霄宫漫步红尘",
+      "guideText": "前往现代都市与紫霄宫触发【卷八支线】紫霄旧梦。",
+      "bossName": "",
+      "meritReward": 2400,
+      "silverReward": 880,
+      "itemRewards": [
+        {
+          "id": "orig_med_qi",
+          "qty": 4
+        }
+      ],
+      "isOriginal": true,
+      "originalNote": "同人原创彼岸红尘番外支线。",
+      "scenarioVariants": {
+        "reincarnator": {
+          "summary": "车水马龙间一盏清茶入喉，你顿悟神通再大终究不离人间烟火。",
+          "openingLine": "霓虹闪烁，茶肆里飘出熟悉的炒茶香气。",
+          "victoryLine": "红尘炼心，万法归真。"
+        },
+        "mengqi": {
+          "summary": "你牵着顾小桑漫步霓虹街头，笑谈当年刚穿来少林寺的窘迫模样。",
+          "openingLine": "顾小桑歪头笑道：相公，这便是你梦里常念叨的红尘都市？",
+          "victoryLine": "人间有味是清欢，彼岸亦在眼前人。"
+        }
+      },
+      "actions": [
+        {
+          "id": "act_vol8_side_zixiao",
+          "label": "【卷八支线】霓虹街头煮茶忆旧梦",
+          "icon": "scroll",
+          "tag": "支线 · 红尘 · 同人原创",
+          "kind": "complete"
+        }
+      ]
+    }
+  ]
+}

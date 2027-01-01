@@ -127,6 +127,7 @@
         ${icon(period.icon)}
         <div><time>${esc(date)}</time><strong>${esc(location)}</strong></div>
         ${window.GameWeather ? window.GameWeather.renderHudBadge(s.weather, window.GameWeather.regionOfPoi(s.currentPoiId)) : ""}
+        ${window.GameTimeline ? window.GameTimeline.renderHudStrip(s) : ""}
       </div>
       <div class="hud-cluster hud-purse">
         <div class="tb-resources">
@@ -315,6 +316,7 @@
       if (action === "title") return window.GameTitle.open();
       if (action === "location") return window.GameMap.openCurrent();
       if (action === "track") return window.GameRouter.go("codex", { tab: "quests" });
+      if (action === "timeline") return window.GameTimeline && window.GameTimeline.openOverviewModal();
       if (action === "companion") {
         const cid = ev.target.closest("button[data-act]")?.dataset.memberId;
         return window.GameRouter.go("codex", { tab: "inventory", memberId: cid });
