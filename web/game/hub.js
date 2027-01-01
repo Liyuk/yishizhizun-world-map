@@ -90,6 +90,10 @@
   }
 
   function parseMeritCost(price, fallback) {
+    if (window.GameItems && window.GameItems.parsePriceMerit) {
+      const n = window.GameItems.parsePriceMerit(price);
+      if (n > 0) return n;
+    }
     if (price == null || price === "") return fallback;
     const s = String(price).replace(/,/g, "");
     const costs = [];
@@ -245,20 +249,28 @@
     `).join("");
   }
 
+  function ownedQty(id) {
+    if (window.GameState && window.GameState.getItemQty) return window.GameState.getItemQty(id) || 0;
+    const owned = (window.GameState && window.GameState.get().ownedIds) || [];
+    return owned.indexOf(id) >= 0 ? 1 : 0;
+  }
+
   function shopHtml(s) {
-    const owned = new Set(s.ownedIds || []);
     return shopCatalog().map((it) => {
-      const has = owned.has(it.id);
+      const qty = ownedQty(it.id);
+      const unique = it.kind === "manual" || it.kind === "weapon";
+      const locked = unique && qty > 0;
+      const qtyLabel = qty > 0 ? ` ×${qty}` : "";
       return `
         <article class="shop-item">
           <div class="shop-item-head">
-            <div class="shop-item-name">${esc(it.name)}</div>
+            <div class="shop-item-name">${esc(it.name)}${qtyLabel ? `<span class="shop-qty">${esc(qtyLabel)}</span>` : ""}</div>
             <span class="seal-tag gold">${esc(it.meta)}</span>
           </div>
           <div class="shop-item-desc">${esc(it.desc)}</div>
           <div class="shop-item-foot">
-            <span>${esc(it.cost)} 善功${it.priceText ? " · " + esc(it.priceText) : ""}</span>
-            <button type="button" class="${has ? "btn-ink" : "btn-crimson"}" data-buy="${esc(it.id)}" ${has ? "disabled" : ""}>${has ? "已兑换" : "兑换"}</button>
+            <span>${esc(it.cost)} 善功${it.priceText ? " · " + esc(it.priceText) : ""}${qty ? " · 已有" + esc(qtyLabel) : ""}</span>
+            <button type="button" class="${locked ? "btn-ink" : "btn-crimson"}" data-buy="${esc(it.id)}" ${locked ? "disabled" : ""}>${locked ? "已兑换" : qty ? "再兑" : "兑换"}</button>
           </div>
         </article>
       `;
@@ -333,8 +345,9 @@
   function buyItem(id) {
     const item = shopCatalog().find((it) => it.id === id);
     if (!item || !window.GameState) return;
-    const owned = window.GameState.get().ownedIds || [];
-    if (owned.indexOf(item.id) >= 0) {
+    const qty = ownedQty(item.id);
+    const unique = item.kind === "manual" || item.kind === "weapon";
+    if (unique && qty > 0) {
       window.GameHUD && window.GameHUD.toast("此物已在囊中");
       return;
     }
@@ -343,10 +356,14 @@
       window.GameHUD && window.GameHUD.toast("善功不足，无法兑换「" + item.name + "」");
       return;
     }
+    if (window.GameState.getItemQty && window.GameState.getItemQty(item.id) <= qty) {
+      window.GameState.addItem(item.id, 1);
+    }
     if (window.GameFX && window.GameFX.play) {
       window.GameFX.play("merit", { text: item.name, delta: -item.cost });
     }
-    if (window.GameHUD) window.GameHUD.toast("兑换成功 · " + item.name);
+    const nextQty = window.GameState.getItemQty ? window.GameState.getItemQty(item.id) : qty + 1;
+    if (window.GameHUD) window.GameHUD.toast("兑换成功 · " + item.name + (nextQty ? " ×" + nextQty : ""));
     render();
   }
 

@@ -104,7 +104,8 @@
         <span class="tb-quest-text">${esc(questLabel(s.activeQuest))}</span>
       </div>
       <div class="tb-right">
-        <div class="tb-stat">善功 <strong>${esc(s.merit)}</strong></div>
+        <div class="tb-stat" id="tbMerit">善功 <strong>${esc(s.merit)}</strong></div>
+        <div class="tb-stat tb-silver" id="tbSilver">银两 <strong>${esc(s.silver != null ? s.silver : 0)}</strong></div>
         <div class="tb-stat">时辰 <strong>${esc(s.shichen)}</strong>/${esc(s.shichenMax)}</div>
         <div class="tb-audio">
           <button type="button" data-act="mute" title="${muted ? "取消静音" : "静音"}">${muted ? "🔇" : "🔊"}</button>
@@ -424,6 +425,13 @@
       window.GameState.on("merit", (payload) => {
         const delta = payload && payload.delta;
         if (delta) toast((delta > 0 ? "善功 +" : "善功 ") + delta + (payload.reason ? " · " + payload.reason : ""));
+      });
+      window.GameState.on("silver", (payload) => {
+        const delta = payload && payload.delta;
+        if (delta) toast((delta > 0 ? "银两 +" : "银两 ") + delta + (payload.reason ? " · " + payload.reason : ""));
+      });
+      window.GameState.on("breakthrough", (payload) => {
+        if (payload && payload.to) toast("破境成功 · 踏入" + payload.to);
       });
     }
     render();

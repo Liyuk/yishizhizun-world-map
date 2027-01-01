@@ -794,6 +794,127 @@
   background: rgba(212, 175, 103, 0.10);
 }
 
+.shop-qty {
+  margin-left: 6px;
+  color: var(--gold-bright);
+  font-size: 12px;
+}
+
+.inv-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 280px) 1fr;
+  gap: 12px;
+  min-height: 0;
+}
+.paper-doll,
+.bag-panel,
+.break-panel,
+.quick-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.paper-doll-slots {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.equip-slot,
+.tech-slot,
+.quick-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-height: 58px;
+  padding: 8px 10px;
+  text-align: left;
+  border-radius: 6px;
+  background: rgba(255, 248, 224, 0.03);
+  border: 1px dashed rgba(212, 175, 103, 0.28);
+  color: var(--paper-soft);
+}
+.equip-slot.is-filled,
+.tech-slot.is-filled,
+.quick-slot.is-filled {
+  border-style: solid;
+  border-color: var(--gold-line);
+  background: rgba(212, 175, 103, 0.10);
+}
+.equip-slot.is-active,
+.tech-slot.is-active,
+.bag-card.is-selected {
+  border-color: var(--gold-bright);
+  box-shadow: 0 0 0 1px rgba(242, 213, 144, 0.28);
+}
+.equip-slot-label {
+  font-size: 11px;
+  color: var(--paper-mute);
+  letter-spacing: 0.08em;
+}
+.equip-slot-name,
+.equip-slot strong,
+.tech-slot strong,
+.quick-slot strong {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  color: var(--paper);
+}
+.equip-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.bag-filters { flex-wrap: wrap; }
+.bag-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 8px;
+}
+.bag-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 9px 10px;
+  border-radius: 6px;
+  background: rgba(255, 248, 224, 0.03);
+  border: 1px solid rgba(212, 175, 103, 0.18);
+  cursor: pointer;
+}
+.bag-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.bag-actions button {
+  padding: 4px 8px;
+  font-size: 12px;
+}
+.quick-slots,
+.tech-slots {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.tech-slots { grid-template-columns: repeat(3, 1fr); }
+.quick-clear {
+  font-size: 11px;
+  color: var(--gold-bright);
+}
+.tech-candidates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tech-cand { max-width: 100%; }
+.break-panel {
+  padding: 12px;
+  border-radius: 6px;
+  border: 1px solid var(--gold-dim);
+  background: rgba(184, 58, 45, 0.08);
+}
+.break-panel .btn-crimson { align-self: flex-start; }
+
 /* ==================== DRAWER, MODAL, TOAST, TRANSITION ==================== */
 .drawer-backdrop {
   position: fixed;
@@ -1078,6 +1199,12 @@
   .codex-layout {
     grid-template-columns: 1fr;
     overflow-y: auto;
+  }
+  .inv-layout,
+  .quick-slots,
+  .tech-slots,
+  .paper-doll-slots {
+    grid-template-columns: 1fr;
   }
   .tb-center, .tb-links {
     display: none;
