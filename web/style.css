@@ -763,9 +763,10 @@ body.zoom-overview .bldg-node:hover .bldg-label {
 .bldg-node.state-damaged .bldg-label { background: #3b1c18; color: #ffbdb4; border-color: #c83e32; }
 .bldg-node.state-sealed .bldg-label { background: #1e332c; color: #b9f0dc; border-color: #5ca88d; }
 body.hide-labels .bldg-label { opacity: 0; pointer-events: none; }
-.bldg-node.label-hover-only .bldg-label { display: none; }
+.bldg-node.label-hover-only .bldg-label,
+.bldg-node.label-collided .bldg-label { display: none; }
 .bldg-node.lod-hidden { display: none !important; }
-.bldg-node:hover .bldg-label { opacity: 1 !important; pointer-events: auto; display: inline-block; }
+.bldg-node:hover .bldg-label { opacity: 1 !important; pointer-events: auto; display: inline-block !important; }
 
 /* Native Song-dynasty Cartographic Calligraphy Labels (no box pill on real overworld) */
 .zone-calligraphy {

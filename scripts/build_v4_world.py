@@ -127,16 +127,50 @@ REAL_POS_OVERRIDES = {
     "poi_ganzhou": (0.500, 0.560),      # 洗剑阁北、神都南
     "poi_gezhou": (0.385, 0.365),       # 北周西陲、洗剑阁西北
     "poi_juyuan": (0.500, 0.390),       # 晋周国界、长乐南
-    "poi_licheng": (0.465, 0.380),      # 晋周界、近巨原
+    "poi_licheng": (0.4736, 0.4074),    # 晋周界、影华庵东南（拉开叠标）
     "poi_huamei": (0.625, 0.248),       # 北周卢龙近郊
     "poi_qinshan": (0.450, 0.642),      # 邺都东北、华洲西南
-    "poi_kanli": (0.228, 0.448),        # 玉门关以西
-    "poi_xuanwu": (0.502, 0.728),       # 真武正南二十里
+    "poi_kanli": (0.2194, 0.4595),      # 玉门关以西（略西南让绿洲）
+    "poi_xuanwu": (0.5135, 0.7512),     # 真武东南二十里（拉开叠标）
     "poi_sixiushan": (0.375, 0.688),    # 近桓州府邺都
-    "poi_yicheng": (0.418, 0.678),      # 邺都东南近郊
-    "poi_oasis1": (0.242, 0.425),       # 出玉门关首个绿洲
+    "poi_yicheng": (0.4305, 0.6959),    # 邺都东南商水（拉开叠标）
+    "poi_oasis1": (0.2401, 0.4016),     # 出玉门关首个绿洲（北移避堪离）
     "poi_maoling": (0.655, 0.525),      # 广陵西南江东境内
-    "poi_changmendao": (0.905, 0.400),  # 江东海外东海面
+    "poi_changmendao": (0.9074, 0.3669),# 江东海外东海面（北移避剑庄）
+    # --- Grok POI collision audit micro-nudges (Scheme B) ---
+    # Cluster A: 陪京 / 地仙湖 / 影华庵 / 黎城 / 巨原 / 天柱山 / 法华林 / 砀山 / 玉皇山
+    "poi_dixianhu": (0.4875, 0.3284),
+    "poi_yinghua": (0.4468, 0.3834),
+    "poi_tianzhushan": (0.4915, 0.4442),
+    "poi_fahualin": (0.4606, 0.4745),
+    "poi_dangshan": (0.4961, 0.4971),
+    "poi_yuhuang": (0.4663, 0.5463),
+    # Cluster B: 纯阳宗 / 梅山 / 画眉 / 卢龙
+    "poi_meishan": (0.6068, 0.2106),
+    "poi_lulong": (0.6621, 0.2656),
+    # Cluster C: 长乐 / 上营城 / 石家堡
+    "poi_shangying": (0.5493, 0.2445),
+    "poi_shijiabao": (0.5721, 0.2011),
+    # Cluster D: 茂陵 / 文安 / 广陵 / 烟雨山 / 兴云庄 / 郢城 / 长川 / 合川
+    "poi_wenan": (0.6833, 0.5266),
+    "poi_hechuan": (0.6746, 0.5830),
+    "poi_yanyushan": (0.7015, 0.4769),
+    "poi_xingyunzhuang": (0.7056, 0.5405),
+    "poi_yingcheng": (0.7284, 0.5058),
+    "poi_changchuan": (0.6852, 0.4210),
+    # Cluster E: 贪汗 / 青灰石庙
+    "poi_tanhan": (0.2243, 0.6013),
+    "poi_qinghui_shimiao": (0.2433, 0.5550),
+    # Cluster H: 东海诸岛
+    "poi_qianlidao": (0.8846, 0.4933),
+    "poi_chixiadao": (0.9258, 0.3284),
+    "poi_xiaodao": (0.9611, 0.7133),
+    # Clusters I / K / L
+    "poi_weishan": (0.1912, 0.2286),
+    "poi_yuanjuesi": (0.5449, 0.4248),
+    "poi_luocheng": (0.5379, 0.5145),
+    "poi_hongrizhen": (0.5330, 0.6684),
+    "poi_dasheng_yifu": (0.5575, 0.7639),
 }
 
 # Pixel-snapped (local_x, local_y) anchors for all 16 Small Worlds (single source of truth)
@@ -919,6 +953,8 @@ def main():
             px, py = round(bx + bw * lu), round(by + bh * lv)
         else:
             lu, lv = None, None
+            if pl == "real" and pid in REAL_POS_OVERRIDES:
+                u, v = REAL_POS_OVERRIDES[pid]
             px, py = round(W * u), round(H * v)
         np_obj = {
             "id": pid,
@@ -1029,13 +1065,13 @@ def main():
         ("poi_yuqinggong", "玉清宫", "zone_kunlun_snow", "real", "sect", "sect", "bldg_daoist_palace", 0.165, 0.185, None, "第6卷第1章", "道门玉清一脉圣地宫观，紧邻昆仑玉虚宫（14次/7章）。", "造化—彼岸", "道门"),
         # --- 8 Cosmos / Multiverse Nodes ---
         ("poi_mw_wanjie_mall", "万界商城", "multiverse_samsara", "cosmos", "city", "city", "bldg_imperial_capital", None, None, (0.24, 0.28), "第6卷第151章", "贯穿卷6–9的跨界交易枢纽，附万界论坛与武林驿（49次/26章）。", "全境", "诸天"),
-        ("poi_mw_28realms", "二十八界", "multiverse_worlds", "cosmos", "dungeon", "ruin", "bldg_ancient_ruin", None, None, (0.25, 0.28), "第6卷第40章", "诸天二十八界格局节点（50次/31章）。", "法身—彼岸", "诸天"),
-        ("poi_mw_liuli", "琉璃世界", "multiverse_worlds", "cosmos", "sect", "sect", "bldg_vajra_temple", None, None, (0.78, 0.68), "第4卷第230章", "佛门药师琉璃净土（19次/16章）。", "造化—彼岸", "佛门"),
-        ("poi_mw_feixiang", "非想界", "multiverse_worlds", "cosmos", "sect", "sect", "bldg_daoist_palace", None, None, (0.22, 0.72), "第6卷第190章", "佛门天界之一（11次/8章）。", "传说—彼岸", "佛门"),
+        ("poi_mw_28realms", "二十八界", "multiverse_worlds", "cosmos", "dungeon", "ruin", "bldg_ancient_ruin", None, None, (0.14, 0.22), "第6卷第40章", "诸天二十八界格局节点（50次/31章）。", "法身—彼岸", "诸天"),
+        ("poi_mw_liuli", "琉璃世界", "multiverse_worlds", "cosmos", "sect", "sect", "bldg_vajra_temple", None, None, (0.88, 0.78), "第4卷第230章", "佛门药师琉璃净土（19次/16章）。", "造化—彼岸", "佛门"),
+        ("poi_mw_feixiang", "非想界", "multiverse_worlds", "cosmos", "sect", "sect", "bldg_daoist_palace", None, None, (0.12, 0.80), "第6卷第190章", "佛门天界之一（11次/8章）。", "传说—彼岸", "佛门"),
         ("poi_mw_emeng", "噩梦世界", "multiverse_dungeons", "cosmos", "dungeon", "ruin", "prop_jiuyou_rift", None, None, (0.68, 0.32), "第7卷第42章", "六道轮回高危噩梦副本（26次/5章）。", "法身—传说", "六道"),
-        ("poi_mw_kunlunjie", "昆仑界", "multiverse_worlds", "cosmos", "sect", "sect", "bldg_daoist_palace", None, None, (0.50, 0.16), "第8卷第10章", "新纪元昆仑位面（14次/10章）。", "传说—彼岸", "玉虚"),
-        ("poi_mw_xumishan", "须弥山", "multiverse_worlds", "cosmos", "sect", "sect", "bldg_liuli_pagoda", None, None, (0.82, 0.20), "第3卷第190章", "佛门宇宙神山（14次/13章）。", "造化—彼岸", "佛门"),
-        ("poi_mw_suse", "素色云界", "multiverse_worlds", "cosmos", "dungeon", "ruin", "bldg_daoist_palace", None, None, (0.50, 0.84), "第7卷第120章", "后期特殊界域（12次/8章）。", "传说—彼岸", "道门"),
+        ("poi_mw_kunlunjie", "昆仑界", "multiverse_worlds", "cosmos", "sect", "sect", "bldg_daoist_palace", None, None, (0.44, 0.08), "第8卷第10章", "新纪元昆仑位面（14次/10章）。", "传说—彼岸", "玉虚"),
+        ("poi_mw_xumishan", "须弥山", "multiverse_worlds", "cosmos", "sect", "sect", "bldg_liuli_pagoda", None, None, (0.92, 0.08), "第3卷第190章", "佛门宇宙神山（14次/13章）。", "造化—彼岸", "佛门"),
+        ("poi_mw_suse", "素色云界", "multiverse_worlds", "cosmos", "dungeon", "ruin", "bldg_daoist_palace", None, None, (0.52, 0.92), "第7卷第120章", "后期特殊界域（12次/8章）。", "传说—彼岸", "道门"),
         # --- 4 Underworld Nodes ---
         ("poi_u_minghai", "冥海", "underworld_jiuyou", "underworld", "dungeon", "ruin", "bldg_sea_island", UNDERWORLD_POS["poi_u_minghai"][0], UNDERWORLD_POS["poi_u_minghai"][1], None, "第1卷第15章", "九幽幽冥之海，贯通全书多卷（36次/25章）。", "法身—彼岸", "九幽"),
         ("poi_u_xuehuang", "血黄长河", "underworld_jiuyou", "underworld", "dungeon", "ruin", "prop_jiuyou_rift", UNDERWORLD_POS["poi_u_xuehuang"][0], UNDERWORLD_POS["poi_u_xuehuang"][1], None, "第4卷第280章", "幽冥血黄长河（23次/14章）。", "传说—彼岸", "九幽"),
@@ -1054,6 +1090,8 @@ def main():
             px, py = round(bx + bw * lu), round(by + bh * lv)
         else:
             lu, lv = None, None
+            if pl == "real" and pid in REAL_POS_OVERRIDES:
+                u, v = REAL_POS_OVERRIDES[pid]
             px, py = round(W * u), round(H * v)
         np_obj = {
             "id": pid,

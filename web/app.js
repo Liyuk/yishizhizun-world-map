@@ -866,7 +866,7 @@
     if (z <= 2.0) return Math.round(Math.max(28, 36 * (scale || 1)));
     if (z <= 2.65) return Math.round(Math.max(34, 44 * (scale || 1)));
     if (z <= 3.5) return Math.round(Math.max(42, 56 * (scale || 1)));
-    return Math.round(Math.max(50, 76 * (scale || 1)));
+    return Math.round(Math.max(46, 66 * (scale || 1)));
   }
 
   function isCosmosRegionVisible(r) {
@@ -937,6 +937,43 @@
       node.classList.toggle("lod-hidden", isRealPlane && z <= 2.0 && tier !== 1);
       node.classList.toggle("label-hover-only", isRealPlane && z < 3.0 && !isHub && tier !== 1);
     });
+    requestAnimationFrame(declutterPlaneLabels);
+  }
+
+  function declutterPlaneLabels() {
+    const nodes = Array.from(document.querySelectorAll(".bldg-node"));
+    nodes.forEach((n) => n.classList.remove("label-collided"));
+    if (viewMode !== "PLANE" || map.getZoom() >= 4.2) return;
+    const candidates = nodes.filter((n) => !n.classList.contains("lod-hidden") && !n.classList.contains("label-hover-only"));
+    candidates.sort((a, b) => {
+      const aHub = a.dataset.hub === "1" ? 0 : 1;
+      const bHub = b.dataset.hub === "1" ? 0 : 1;
+      if (aHub !== bHub) return aHub - bHub;
+      const aTier = Number(a.dataset.tier || 2) === 1 ? 0 : 1;
+      const bTier = Number(b.dataset.tier || 2) === 1 ? 0 : 1;
+      return aTier - bTier;
+    });
+    const pad = 4;
+    const placed = [];
+    for (const node of candidates) {
+      const lbl = node.querySelector(".bldg-label");
+      if (!lbl) continue;
+      const r = lbl.getBoundingClientRect();
+      if (!r || r.width === 0 || r.height === 0) continue;
+      const box = { l: r.left - pad, r: r.right + pad, t: r.top - pad, b: r.bottom + pad };
+      let hit = false;
+      for (const p of placed) {
+        if (!(box.r < p.l || box.l > p.r || box.b < p.t || box.t > p.b)) {
+          hit = true;
+          break;
+        }
+      }
+      if (hit) {
+        node.classList.add("label-collided");
+      } else {
+        placed.push(box);
+      }
+    }
   }
 
   function resolveNearestSpritePoiId(fallbackId, origEvent) {
@@ -2404,6 +2441,7 @@
   });
   map.on("contextmenu", (e) => { L.DomEvent.preventDefault(e); if (viewMode !== "PLANE" || currentPlane !== "real") document.getElementById("btnStepBack").click(); });
   map.on("zoomend", () => { updateScale(); updateHud(); updateZoomStyles(); });
+  map.on("moveend", () => { requestAnimationFrame(declutterPlaneLabels); });
   document.addEventListener("keydown", (e) => {
     if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
     if (e.key === "Escape") {
