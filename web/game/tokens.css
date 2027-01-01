@@ -1,0 +1,176 @@
+/* 《一世之尊》游戏化界面 · 宋画卷轴暗金玄墨 Design Tokens */
+:root {
+  --ink-bg: #0f1215;
+  --ink-deep: #090b0d;
+  --ink-surface: rgba(19, 17, 14, 0.90);
+  --ink-panel: rgba(24, 20, 16, 0.94);
+  --ink-panel-solid: #181410;
+  --ink-elev: rgba(34, 28, 21, 0.95);
+
+  --gold: #d4af67;
+  --gold-bright: #f2d590;
+  --gold-dim: rgba(212, 175, 103, 0.28);
+  --gold-line: rgba(212, 175, 103, 0.42);
+  --gold-glow: rgba(212, 175, 103, 0.22);
+
+  --paper: #ede3cf;
+  --paper-soft: #cfc2a8;
+  --paper-mute: #968971;
+
+  --crimson: #b83a2d;
+  --crimson-bright: #e05344;
+  --jade: #5ea38c;
+  --jade-bright: #7dd1b5;
+  --azure: #5c90b8;
+  --violet: #9e75c9;
+
+  --topbar-h: 58px;
+  --bottomnav-h: 68px;
+
+  --font-serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --shadow-scroll: 0 18px 48px rgba(0, 0, 0, 0.62), inset 0 0 0 1px rgba(212, 175, 103, 0.22);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--ink-bg);
+  color: var(--paper);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: var(--gold-bright);
+  text-decoration: none;
+}
+
+.serif {
+  font-family: var(--font-serif);
+}
+
+.seal-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 7px;
+  border-radius: 3px;
+  background: var(--crimson);
+  color: #fff3da;
+  border: 1px solid rgba(242, 213, 144, 0.55);
+  font-family: var(--font-serif);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.25;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+.seal-tag.gold {
+  background: rgba(212, 175, 103, 0.16);
+  color: var(--gold-bright);
+  border-color: var(--gold-line);
+}
+
+.seal-tag.jade {
+  background: rgba(94, 163, 140, 0.18);
+  color: var(--jade-bright);
+  border-color: rgba(94, 163, 140, 0.5);
+}
+
+.btn-gold {
+  background: linear-gradient(180deg, #e0bd74 0%, #b99043 100%);
+  color: #19120a;
+  border: 1px solid #f4dc9e;
+  border-radius: var(--radius-sm);
+  padding: 8px 16px;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 248, 224, 0.65);
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+.btn-gold:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.btn-gold:active {
+  transform: translateY(0);
+}
+
+.btn-gold:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-crimson {
+  background: linear-gradient(180deg, #c94435 0%, #8f261c 100%);
+  color: #fff2d8;
+  border: 1px solid rgba(242, 213, 144, 0.55);
+  border-radius: var(--radius-sm);
+  padding: 8px 16px;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+.btn-crimson:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+.btn-ink {
+  background: rgba(255, 244, 214, 0.06);
+  color: var(--paper);
+  border: 1px solid var(--gold-dim);
+  border-radius: var(--radius-sm);
+  padding: 7px 14px;
+  font-size: 13px;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.btn-ink:hover {
+  background: rgba(212, 175, 103, 0.14);
+  border-color: var(--gold-line);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.25);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 103, 0.35);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 175, 103, 0.6);
+}
