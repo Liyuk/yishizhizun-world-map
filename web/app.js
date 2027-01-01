@@ -1725,8 +1725,19 @@
     panelBody.querySelectorAll("[data-sw]").forEach((el) => { el.onclick = () => enterSmallWorld(el.dataset.sw); });
   }
 
-  function showAssetsPanel(filter = "sprite") {
+  async function showAssetsPanel(filter = "sprite") {
     openPanel("assets");
+    if (!DATA.assets) {
+      panelBody.innerHTML = `<h2 class="d-title">手绘原画资产库</h2><div class="d-sub">正在按需加载资产清单…</div>`;
+      try {
+        const res = await fetch(`asset_manifest.json?v=${ASSET_VER}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        DATA.assets = await res.json();
+      } catch (err) {
+        panelBody.innerHTML = `<h2 class="d-title">手绘原画资产库</h2><div class="d-sub">资产清单加载失败（${err.message || "网络错误"}）。</div>`;
+        return;
+      }
+    }
     const A = DATA.assets; if (!A) return;
     const S = A.summary;
     const uBadge = (x) => (x.unused || x.used_count === 0) ? ` <span class="badge-unused">未使用</span>` : "";
@@ -1778,7 +1789,7 @@
     });
     const sects = l2Arr.filter((im) => !capitals.includes(im) && !clans.includes(im));
     const card = (im) => `<div class="mini-card" data-l2="${im.poi_id}"><img class="thumb" src="${im.buildings[0].sprite}"/><div><div class="mc-title">${im.title}</div><div class="mc-desc">${im.buildings.length} 栋独立建筑</div></div></div>`;
-    const S = DATA.assets?.summary || {};
+    const S = DATA.assets?.summary || DATA.assets_summary || {};
     const exportBtnHtml = IS_DEV_MODE ? `<div class="btn-row"><button class="p-btn dark" id="btnExportCoords">导出当前坐标 JSON</button></div>` : "";
     panelBody.innerHTML = `<h2 class="d-title">舆图总纲 · 四级舆图体系</h2><div class="d-badges"><span class="badge cinnabar">${S.sprite_count || 143} 独绘精灵</span><span class="badge jade">${l2Arr.length} 座 L2 内图</span><span class="badge gold">18 处小世界</span></div>${exportBtnHtml}<div class="d-section"><h3>皇都与区域主城（${capitals.length}）</h3><div class="card-list">${capitals.map(card).join("")}</div></div><div class="d-section"><h3>顶尖世家与名港（${clans.length}）</h3><div class="card-list">${clans.map(card).join("")}</div></div><div class="d-section"><h3>核心宗门圣地（${sects.length}）</h3><div class="card-list">${sects.map(card).join("")}</div></div>`;
     panelBody.querySelectorAll("[data-l2]").forEach((el) => { el.onclick = () => enterL2(el.dataset.l2); });
@@ -2938,6 +2949,71 @@
     const mEl = document.getElementById(mid);
     if (mEl) mEl.addEventListener("click", (e) => { if (e.target === mEl) mEl.classList.add("hidden"); });
   });
+
+  // Global Quick-Search Modal (Cmd/Ctrl + K)
+  (function initMapCmdK() {
+    let overlay = null;
+    let selIdx = 0;
+    let results = [];
+    const buildIndex = () => {
+      const items = [];
+      (DATA.pois || []).forEach((p) => {
+        items.push({ kind: "地点", label: p.name, sub: `${p.region_name || p.plane} · ${p.first_chapter || ""}`, run: () => { if (p.plane === "cosmos") enterSmallWorld(p.region_id); else switchPlane(p.plane); showPoiDetail(p.id, false, true); } });
+      });
+      Object.values(DATA.interior_maps || {}).forEach((im) => {
+        (im.buildings || []).forEach((b) => {
+          items.push({ kind: "L2建筑", label: b.name, sub: im.title, run: () => { enterL2(im.poi_id); } });
+        });
+      });
+      (DATA.factions || []).forEach((f) => {
+        items.push({ kind: "势力", label: f.name, sub: `${(f.poi_ids || []).length} 处据点`, run: () => { if (typeof highlightFaction === "function") highlightFaction(f.id); } });
+      });
+      return items;
+    };
+    const renderList = (ul) => {
+      if (!results.length) { ul.innerHTML = `<div class="cmdk-empty">未找到匹配结果</div>`; return; }
+      ul.innerHTML = results.map((it, i) => `<div class="cmdk-item${i === selIdx ? " active" : ""}" data-ci="${i}"><span class="cmdk-kind">${it.kind}</span><span class="cmdk-label">${it.label}</span><span class="cmdk-sub">${it.sub}</span></div>`).join("");
+      ul.querySelectorAll(".cmdk-item").forEach((el) => {
+        el.onclick = () => { const it = results[parseInt(el.dataset.ci, 10)]; close(); if (it) it.run(); };
+      });
+    };
+    const close = () => { if (overlay) overlay.classList.remove("open"); };
+    const open = () => {
+      if (!overlay) {
+        const all = buildIndex();
+        overlay = document.createElement("div");
+        overlay.id = "cmdkOverlay";
+        overlay.className = "cmdk-overlay";
+        overlay.innerHTML = `<div class="cmdk-box" role="dialog" aria-modal="true"><input class="cmdk-input" type="text" placeholder="速查地点、L2 建筑、势力… (ESC 关闭)" /><div class="cmdk-list"></div></div>`;
+        document.body.appendChild(overlay);
+        const inp = overlay.querySelector(".cmdk-input");
+        const ul = overlay.querySelector(".cmdk-list");
+        const update = () => {
+          const q = inp.value.trim().toLowerCase();
+          results = (q ? all.filter((it) => it.label.toLowerCase().includes(q) || it.sub.toLowerCase().includes(q)) : all).slice(0, 12);
+          selIdx = 0;
+          renderList(ul);
+        };
+        inp.addEventListener("input", update);
+        inp.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowDown") { e.preventDefault(); selIdx = Math.min(results.length - 1, selIdx + 1); renderList(ul); }
+          else if (e.key === "ArrowUp") { e.preventDefault(); selIdx = Math.max(0, selIdx - 1); renderList(ul); }
+          else if (e.key === "Enter" && results[selIdx]) { e.preventDefault(); const it = results[selIdx]; close(); it.run(); }
+        });
+        overlay.addEventListener("click", (e) => { if (e.target === overlay) close(); });
+        overlay._update = update;
+        overlay._inp = inp;
+      }
+      overlay.classList.add("open");
+      overlay._inp.value = "";
+      overlay._update();
+      overlay._inp.focus();
+    };
+    document.addEventListener("keydown", (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); if (overlay && overlay.classList.contains("open")) close(); else open(); }
+      else if (e.key === "Escape" && overlay && overlay.classList.contains("open")) close();
+    });
+  })();
 
   // Boot! Antique silk-mounted scroll + WebP tile pyramid + Unified 8-Volume Bar + Hash deep link
   updateSealBadge();

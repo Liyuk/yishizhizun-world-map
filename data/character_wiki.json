@@ -3,9 +3,9 @@
     "version": "7.2",
     "title": "一世之尊 · 人物传记、关系图谱与全书大纲",
     "total_chapters": 1325,
-    "total_characters": 535,
-    "curated_count": 352,
-    "discovered_count": 183,
+    "total_characters": 515,
+    "curated_count": 333,
+    "discovered_count": 182,
     "total_graph_edges": 340,
     "camps": [
       "玉虚主角团",
@@ -22,17 +22,17 @@
       "小世界"
     ],
     "world_counts": {
-      "主世界": 452,
-      "小世界": 83
+      "主世界": 438,
+      "小世界": 77
     },
     "small_worlds": [
       {
         "name": "西游世界",
-        "count": 20
+        "count": 19
       },
       {
         "name": "封神世界",
-        "count": 16
+        "count": 15
       },
       {
         "name": "兰若寺 · 现代世界",
@@ -41,10 +41,6 @@
       {
         "name": "诸天异界",
         "count": 12
-      },
-      {
-        "name": "白蛇世界",
-        "count": 5
       },
       {
         "name": "天定城世界",
@@ -76,6 +72,10 @@
       },
       {
         "name": "少华山世界",
+        "count": 1
+      },
+      {
+        "name": "白蛇世界",
         "count": 1
       }
     ]
@@ -788,7 +788,7 @@
             "元始天尊",
             "灵宝天尊",
             "阿弥陀佛",
-            "鹤童"
+            "道德天尊"
           ]
         },
         {
@@ -4625,7 +4625,7 @@
             "孟奇",
             "灵宝天尊",
             "阿弥陀佛",
-            "鹤童"
+            "道德天尊"
           ]
         },
         {
@@ -13726,7 +13726,7 @@
             "元始天尊",
             "孟奇",
             "阿弥陀佛",
-            "鹤童"
+            "道德天尊"
           ]
         },
         {
@@ -37569,7 +37569,7 @@
       "bio": "太古成道之妖皇，实为人族母神女娲娘娘，向来不理妖族尘事。",
       "signatures": [],
       "techniques_by_realm": {},
-      "career_summary": "【身份与境界】隶属太古彼岸（太古彼岸 / 人族母神），境界/榜单定位：彼岸。江湖称「女娲 / 女娲娘娘」。【登场跨度】全书共登场 71 章、累计提及 298 次；初见于 第1卷 · 第八章 奇诡的再聚，末见于 第9卷 · 番外六 新朋友们。【足迹与交集】主要活动于昆仑·玉虚宫、东海海眼·妖皇殿、九重天·瑶池、三十三天·兜率宫等处，核心关联人物包括妖圣、东皇太一、伏羲、孟奇。【关键节点】代表性登场章节：第1卷《第八章 奇诡的再聚》；第1卷《第四十六章 离开少林的办法》；第1卷《第五十一章 三重折磨》。",
+      "career_summary": "【身份与境界】隶属太古彼岸（太古彼岸 / 人族母神），境界/榜单定位：彼岸。江湖称「女娲 / 女娲娘娘」。【登场跨度】全书共登场 71 章、累计提及 298 次；初见于 第1卷 · 第八章 奇诡的再聚，末见于 第9卷 · 番外六 新朋友们。【足迹与交集】主要活动于昆仑·玉虚宫、东海海眼·妖皇殿、九重天·瑶池、三十三天·兜率宫等处，核心关联人物包括妖圣、东皇太一、孟奇、魔佛。【关键节点】代表性登场章节：第1卷《第八章 奇诡的再聚》；第1卷《第四十六章 离开少林的办法》；第1卷《第五十一章 三重折磨》。",
       "career_stages": [
         {
           "volume": 1,
@@ -38098,13 +38098,6 @@
           "curated": true
         },
         {
-          "target_id": "char_076",
-          "target_name": "伏羲",
-          "type": "同道/兄妹",
-          "weight": 10,
-          "curated": true
-        },
-        {
           "target_id": "char_001",
           "target_name": "孟奇",
           "type": "同章交集",
@@ -38193,6 +38186,13 @@
           "target_name": "青帝",
           "type": "同章交集",
           "weight": 40,
+          "curated": false
+        },
+        {
+          "target_id": "char_112",
+          "target_name": "无上真佛",
+          "type": "同章交集",
+          "weight": 25,
           "curated": false
         }
       ]
@@ -63501,7 +63501,7 @@
       "bio": "天庭三坛海会大神，莲花化身、锋芒锐利，多次出现于西游与封神小世界。",
       "signatures": [],
       "techniques_by_realm": {},
-      "career_summary": "【身份与境界】隶属诸天小世界（天庭），境界/榜单定位：传说。【登场跨度】全书共登场 34 章、累计提及 111 次；初见于 第6卷 · 第一百二十一章 再见陆压，末见于 第8卷 · 第四十四章 本来面目。【足迹与交集】主要活动于昆仑·玉虚宫、长乐（封天台·飞雁湖）、九重天·瑶池、法华林等处，核心关联人物包括太乙真人、李靖、杨戬、孟奇。【关键节点】代表性登场章节：第6卷《第一百二十一章 再见陆压》；第6卷《第一百三十四章 剖析布局》；第6卷《第一百三十五章 游说》。",
+      "career_summary": "【身份与境界】隶属诸天小世界（天庭），境界/榜单定位：传说。【登场跨度】全书共登场 34 章、累计提及 111 次；初见于 第6卷 · 第一百二十一章 再见陆压，末见于 第8卷 · 第四十四章 本来面目。【足迹与交集】主要活动于昆仑·玉虚宫、长乐（封天台·飞雁湖）、九重天·瑶池、法华林等处，核心关联人物包括太乙真人、杨戬、孟奇、牛魔王。【关键节点】代表性登场章节：第6卷《第一百二十一章 再见陆压》；第6卷《第一百三十四章 剖析布局》；第6卷《第一百三十五章 游说》。",
       "career_stages": [
         {
           "volume": 6,
@@ -63825,13 +63825,6 @@
           "curated": true
         },
         {
-          "target_id": "char_096",
-          "target_name": "李靖",
-          "type": "血亲",
-          "weight": 10,
-          "curated": true
-        },
-        {
           "target_id": "char_089",
           "target_name": "杨戬",
           "type": "同僚",
@@ -63927,6 +63920,13 @@
           "target_name": "魔佛",
           "type": "同章交集",
           "weight": 20,
+          "curated": false
+        },
+        {
+          "target_id": "char_181",
+          "target_name": "金皇",
+          "type": "同章交集",
+          "weight": 19,
           "curated": false
         }
       ]
@@ -98876,7 +98876,7 @@
       "bio": "先天之土、大地之气化形，证彼岸后化为轮回印（非洪荒十二祖巫设定）。",
       "signatures": [],
       "techniques_by_realm": {},
-      "career_summary": "【身份与境界】隶属太古彼岸（九幽 / 轮回），境界/榜单定位：彼岸（古老者）。【登场跨度】全书共登场 28 章、累计提及 40 次；初见于 第1卷 · 第四十六章 离开少林的办法，末见于 第8卷 · 第四十九章 机关算尽太聪明（大结局）。【足迹与交集】主要活动于九重天·瑶池、昆仑·玉虚宫、四秀山·浣花剑派、长乐（封天台·飞雁湖）等处，核心关联人物包括冥皇、蚩尤、孟奇、元始天尊。【关键节点】代表性登场章节：第1卷《第四十六章 离开少林的办法》；第3卷《第六十八章 事了》；第3卷《第三百四十六章 幻境遭遇战》。",
+      "career_summary": "【身份与境界】隶属太古彼岸（九幽 / 轮回），境界/榜单定位：彼岸（古老者）。【登场跨度】全书共登场 28 章、累计提及 40 次；初见于 第1卷 · 第四十六章 离开少林的办法，末见于 第8卷 · 第四十九章 机关算尽太聪明（大结局）。【足迹与交集】主要活动于九重天·瑶池、昆仑·玉虚宫、四秀山·浣花剑派、长乐（封天台·飞雁湖）等处，核心关联人物包括冥皇、孟奇、元始天尊、天帝。【关键节点】代表性登场章节：第1卷《第四十六章 离开少林的办法》；第3卷《第六十八章 事了》；第3卷《第三百四十六章 幻境遭遇战》。",
       "career_stages": [
         {
           "volume": 1,
@@ -99356,13 +99356,6 @@
           "curated": true
         },
         {
-          "target_id": "char_084",
-          "target_name": "蚩尤",
-          "type": "同族",
-          "weight": 10,
-          "curated": true
-        },
-        {
           "target_id": "char_001",
           "target_name": "孟奇",
           "type": "同章交集",
@@ -99456,6 +99449,13 @@
         {
           "target_id": "char_105",
           "target_name": "青帝",
+          "type": "同章交集",
+          "weight": 8,
+          "curated": false
+        },
+        {
+          "target_id": "char_022",
+          "target_name": "阿弥陀佛",
           "type": "同章交集",
           "weight": 8,
           "curated": false
@@ -102374,13 +102374,6 @@
         {
           "target_id": "char_065",
           "target_name": "血衣教主",
-          "type": "同章交集",
-          "weight": 1,
-          "curated": false
-        },
-        {
-          "target_id": "char_207",
-          "target_name": "许仙",
           "type": "同章交集",
           "weight": 1,
           "curated": false
@@ -113097,7 +113090,7 @@
       "bio": "上古月宫仙子，与广寒仙子阮玉书及月宫因果相连。",
       "signatures": [],
       "techniques_by_realm": {},
-      "career_summary": "【身份与境界】隶属太古彼岸（太古月宫），境界/榜单定位：传说。【登场跨度】全书共登场 6 章、累计提及 20 次；初见于 第6卷 · 第一百八十五章 大师兄，末见于 第7卷 · 第四十五章 开始潜伏。【足迹与交集】主要活动于护国观、昆仑·玉虚宫、长乐（封天台·飞雁湖）、噩梦世界等处，核心关联人物包括后羿、阮玉书、元始天尊、甘若虚。【关键节点】代表性登场章节：第6卷《第一百八十五章 大师兄》；第6卷《第一百八十六章 老猪之事》；第6卷《第一百八十七章 风起云涌》。",
+      "career_summary": "【身份与境界】隶属太古彼岸（太古月宫），境界/榜单定位：传说。【登场跨度】全书共登场 6 章、累计提及 20 次；初见于 第6卷 · 第一百八十五章 大师兄，末见于 第7卷 · 第四十五章 开始潜伏。【足迹与交集】主要活动于护国观、昆仑·玉虚宫、长乐（封天台·飞雁湖）、噩梦世界等处，核心关联人物包括阮玉书、元始天尊、甘若虚、许飞翎。【关键节点】代表性登场章节：第6卷《第一百八十五章 大师兄》；第6卷《第一百八十六章 老猪之事》；第6卷《第一百八十七章 风起云涌》。",
       "career_stages": [
         {
           "volume": 6,
@@ -113288,13 +113281,6 @@
       ],
       "relations": [
         {
-          "target_id": "char_085",
-          "target_name": "后羿",
-          "type": "道侣",
-          "weight": 10,
-          "curated": true
-        },
-        {
           "target_id": "char_005",
           "target_name": "阮玉书",
           "type": "传承",
@@ -113395,6 +113381,13 @@
         {
           "target_id": "char_029",
           "target_name": "灵宝天尊",
+          "type": "同章交集",
+          "weight": 3,
+          "curated": false
+        },
+        {
+          "target_id": "char_439",
+          "target_name": "焦离",
           "type": "同章交集",
           "weight": 3,
           "curated": false
@@ -118052,307 +118045,6 @@
       ]
     },
     {
-      "id": "char_208",
-      "name": "小青",
-      "aliases": [
-        "青蛇"
-      ],
-      "camp": "诸天小世界",
-      "world_type": "小世界",
-      "world_name": "白蛇世界",
-      "world_camp": "白蛇妖族",
-      "secret_org": "",
-      "faction": "白蛇世界",
-      "realm": "开窍 / 外景",
-      "tier": "supporting",
-      "portrait": "../assets/v6_bespoke/portraits/char_208.webp",
-      "portrait_stages": [],
-      "bio": "白蛇任务世界青蛇，重情刚烈。",
-      "signatures": [],
-      "techniques_by_realm": {},
-      "career_summary": "【身份与境界】隶属诸天小世界（白蛇世界），境界/榜单定位：开窍 / 外景。江湖称「青蛇」。【登场跨度】全书共登场 5 章、累计提及 14 次；初见于 第3卷 · 第三百三十章 奖赏之事，末见于 第6卷 · 第一百四十七章 大水冲了龙王庙。【足迹与交集】主要活动于砀山、神都（大晋皇城）、苍天宗、九重天·瑶池等处，核心关联人物包括白素贞、法海、孟奇、江芷微。【关键节点】代表性登场章节：第3卷《第三百三十章 奖赏之事》；第4卷《第一百六十六章 南天门》；第4卷《第一百六十七章 老祖宗》。",
-      "career_stages": [
-        {
-          "volume": 3,
-          "vol_title": "第三卷 · 满堂花醉三千客",
-          "era": "晋周并立",
-          "chap_count": 1,
-          "mentions": 1,
-          "locations": [
-            {
-              "poi_id": "poi_shendu",
-              "poi_name": "神都（大晋皇城）"
-            }
-          ],
-          "companions": [
-            "孟奇",
-            "雷神",
-            "苏越",
-            "苏子悦",
-            "王文宪"
-          ],
-          "narrative": "在「第三卷 · 满堂花醉三千客」（晋周并立）阶段，共登场 1 章（提及 1 次），主要现身于神都（大晋皇城），同章交集较多的人物为孟奇、雷神、苏越、苏子悦、王文宪。关键节点章节包括《第三百三十章 奖赏之事》。"
-        },
-        {
-          "volume": 4,
-          "vol_title": "第四卷 · 西域东海风云",
-          "era": "正邪大战",
-          "chap_count": 3,
-          "mentions": 12,
-          "locations": [
-            {
-              "poi_id": "poi_dangshan",
-              "poi_name": "砀山"
-            },
-            {
-              "poi_id": "poi_sw_lanruo_heishan_cangtian",
-              "poi_name": "苍天宗"
-            }
-          ],
-          "companions": [
-            "孟奇",
-            "江芷微",
-            "齐正言",
-            "阮玉书",
-            "赵恒"
-          ],
-          "narrative": "在「第四卷 · 西域东海风云」（正邪大战）阶段，共登场 3 章（提及 12 次），主要现身于砀山、苍天宗，同章交集较多的人物为孟奇、江芷微、齐正言、阮玉书、赵恒。关键节点章节包括《第一百六十七章 老祖宗》、《第一百六十六章 南天门》、《第三百二十二章 孟奇的“存档点”》。"
-        },
-        {
-          "volume": 6,
-          "vol_title": "第六卷 · 玉虚传说彼岸",
-          "era": "大周一统",
-          "chap_count": 1,
-          "mentions": 1,
-          "locations": [
-            {
-              "poi_id": "poi_h_yaochi",
-              "poi_name": "九重天·瑶池"
-            }
-          ],
-          "companions": [
-            "许玄",
-            "孟奇",
-            "敖贞",
-            "如来",
-            "龙女"
-          ],
-          "narrative": "在「第六卷 · 玉虚传说彼岸」（大周一统）阶段，共登场 1 章（提及 1 次），主要现身于九重天·瑶池，同章交集较多的人物为许玄、孟奇、敖贞、如来、龙女。关键节点章节包括《第一百四十七章 大水冲了龙王庙》。"
-        }
-      ],
-      "mentions": 14,
-      "chapter_count": 5,
-      "volumes": [
-        3,
-        4,
-        6
-      ],
-      "first_chapter": "第3卷 · 第三百三十章 奖赏之事",
-      "last_chapter": "第6卷 · 第一百四十七章 大水冲了龙王庙",
-      "locations": [
-        {
-          "poi_id": "poi_dangshan",
-          "poi_name": "砀山",
-          "hits": 3,
-          "first_vol": 4
-        },
-        {
-          "poi_id": "poi_shendu",
-          "poi_name": "神都（大晋皇城）",
-          "hits": 1,
-          "first_vol": 3
-        },
-        {
-          "poi_id": "poi_sw_lanruo_heishan_cangtian",
-          "poi_name": "苍天宗",
-          "hits": 1,
-          "first_vol": 4
-        },
-        {
-          "poi_id": "poi_h_yaochi",
-          "poi_name": "九重天·瑶池",
-          "hits": 1,
-          "first_vol": 6
-        }
-      ],
-      "timeline": [
-        {
-          "volume": 3,
-          "chapter": "第三百三十章 奖赏之事",
-          "poi_id": "poi_shendu",
-          "poi_name": "神都（大晋皇城）",
-          "companions": [
-            "孟奇",
-            "雷神",
-            "苏越",
-            "苏子悦"
-          ]
-        },
-        {
-          "volume": 4,
-          "chapter": "第一百六十六章 南天门",
-          "poi_id": null,
-          "poi_name": null,
-          "companions": [
-            "孟奇",
-            "江芷微",
-            "顾小桑",
-            "齐正言"
-          ]
-        },
-        {
-          "volume": 4,
-          "chapter": "第一百六十七章 老祖宗",
-          "poi_id": "poi_dangshan",
-          "poi_name": "砀山",
-          "companions": [
-            "孟奇",
-            "江芷微",
-            "黑袍妖王",
-            "齐正言"
-          ]
-        },
-        {
-          "volume": 4,
-          "chapter": "第三百二十二章 孟奇的“存档点”",
-          "poi_id": "poi_sw_lanruo_heishan_cangtian",
-          "poi_name": "苍天宗",
-          "companions": [
-            "宁采臣",
-            "孟奇",
-            "南宫冲",
-            "燕赤霞"
-          ]
-        },
-        {
-          "volume": 6,
-          "chapter": "第一百四十七章 大水冲了龙王庙",
-          "poi_id": "poi_h_yaochi",
-          "poi_name": "九重天·瑶池",
-          "companions": [
-            "许玄",
-            "孟奇",
-            "敖贞",
-            "如来"
-          ]
-        }
-      ],
-      "relations": [
-        {
-          "target_id": "char_206",
-          "target_name": "白素贞",
-          "type": "姐妹",
-          "weight": 10,
-          "curated": true
-        },
-        {
-          "target_id": "char_019",
-          "target_name": "法海",
-          "type": "宿敌",
-          "weight": 10,
-          "curated": true
-        },
-        {
-          "target_id": "char_001",
-          "target_name": "孟奇",
-          "type": "同章交集",
-          "weight": 12,
-          "curated": false
-        },
-        {
-          "target_id": "char_003",
-          "target_name": "江芷微",
-          "type": "同章交集",
-          "weight": 9,
-          "curated": false
-        },
-        {
-          "target_id": "char_004",
-          "target_name": "齐正言",
-          "type": "同章交集",
-          "weight": 6,
-          "curated": false
-        },
-        {
-          "target_id": "char_005",
-          "target_name": "阮玉书",
-          "type": "同章交集",
-          "weight": 6,
-          "curated": false
-        },
-        {
-          "target_id": "char_472",
-          "target_name": "黑袍妖王",
-          "type": "同章交集",
-          "weight": 6,
-          "curated": false
-        },
-        {
-          "target_id": "char_078",
-          "target_name": "六道轮回之主",
-          "type": "同章交集",
-          "weight": 4,
-          "curated": false
-        },
-        {
-          "target_id": "char_006",
-          "target_name": "赵恒",
-          "type": "同章交集",
-          "weight": 4,
-          "curated": false
-        },
-        {
-          "target_id": "char_079",
-          "target_name": "素女道主",
-          "type": "同章交集",
-          "weight": 2,
-          "curated": false
-        },
-        {
-          "target_id": "char_002",
-          "target_name": "顾小桑",
-          "type": "同章交集",
-          "weight": 2,
-          "curated": false
-        },
-        {
-          "target_id": "char_007",
-          "target_name": "张远山",
-          "type": "同章交集",
-          "weight": 2,
-          "curated": false
-        },
-        {
-          "target_id": "char_071",
-          "target_name": "天帝",
-          "type": "同章交集",
-          "weight": 2,
-          "curated": false
-        },
-        {
-          "target_id": "char_088",
-          "target_name": "孙悟空",
-          "type": "同章交集",
-          "weight": 2,
-          "curated": false
-        },
-        {
-          "target_id": "char_158",
-          "target_name": "雷神",
-          "type": "同章交集",
-          "weight": 1,
-          "curated": false
-        },
-        {
-          "target_id": "char_499",
-          "target_name": "苏越",
-          "type": "同章交集",
-          "weight": 1,
-          "curated": false
-        }
-      ]
-    },
-    {
       "id": "char_444",
       "name": "王家老祖",
       "aliases": [],
@@ -118794,8 +118486,8 @@
           "companions": [
             "孟奇",
             "江芷微",
-            "小青",
-            "顾小桑"
+            "顾小桑",
+            "齐正言"
           ]
         },
         {
@@ -118872,13 +118564,6 @@
           "curated": false
         },
         {
-          "target_id": "char_208",
-          "target_name": "小青",
-          "type": "同章交集",
-          "weight": 6,
-          "curated": false
-        },
-        {
           "target_id": "char_473",
           "target_name": "大鹏妖王",
           "type": "同章交集",
@@ -118944,6 +118629,13 @@
         {
           "target_id": "char_100",
           "target_name": "唐僧",
+          "type": "同章交集",
+          "weight": 1,
+          "curated": false
+        },
+        {
+          "target_id": "char_538",
+          "target_name": "方白",
           "type": "同章交集",
           "weight": 1,
           "curated": false
@@ -119798,7 +119490,7 @@
       "bio": "上古人皇至尊，执掌轩辕剑，为人道人皇传承源头。",
       "signatures": [],
       "techniques_by_realm": {},
-      "career_summary": "【身份与境界】隶属太古彼岸（太古人族），境界/榜单定位：古老者 / 彼岸。江湖称「轩辕」。【登场跨度】全书共登场 10 章、累计提及 12 次；初见于 第4卷 · 第二百一十七章 必先利其器，末见于 第7卷 · 第一百二十六章 天意在我。【足迹与交集】主要活动于昆仑·玉虚宫、九重天·瑶池、长乐（封天台·飞雁湖）、玉皇山·玄天宗等处，核心关联人物包括高览、炎帝、蚩尤、孟奇。【关键节点】代表性登场章节：第4卷《第二百一十七章 必先利其器》；第4卷《第二百二十八章 世间安得双全法》；第4卷《第二百八十七章 双星》。",
+      "career_summary": "【身份与境界】隶属太古彼岸（太古人族），境界/榜单定位：古老者 / 彼岸。江湖称「轩辕」。【登场跨度】全书共登场 10 章、累计提及 12 次；初见于 第4卷 · 第二百一十七章 必先利其器，末见于 第7卷 · 第一百二十六章 天意在我。【足迹与交集】主要活动于昆仑·玉虚宫、九重天·瑶池、长乐（封天台·飞雁湖）、玉皇山·玄天宗等处，核心关联人物包括高览、炎帝、孟奇、六道轮回之主。【关键节点】代表性登场章节：第4卷《第二百一十七章 必先利其器》；第4卷《第二百二十八章 世间安得双全法》；第4卷《第二百八十七章 双星》。",
       "career_stages": [
         {
           "volume": 4,
@@ -120107,13 +119799,6 @@
           "curated": true
         },
         {
-          "target_id": "char_084",
-          "target_name": "蚩尤",
-          "type": "宿敌",
-          "weight": 10,
-          "curated": true
-        },
-        {
           "target_id": "char_001",
           "target_name": "孟奇",
           "type": "同章交集",
@@ -120200,6 +119885,13 @@
         {
           "target_id": "char_088",
           "target_name": "孙悟空",
+          "type": "同章交集",
+          "weight": 3,
+          "curated": false
+        },
+        {
+          "target_id": "char_020",
+          "target_name": "魔佛",
           "type": "同章交集",
           "weight": 3,
           "curated": false
@@ -120576,7 +120268,7 @@
         "元始金章"
       ],
       "techniques_by_realm": {},
-      "career_summary": "【身份与境界】隶属诸天小世界（封神世界），境界/榜单定位：传说。江湖称「太公」。常涉功法/神兵：元始金章。【登场跨度】全书共登场 12 章、累计提及 12 次；初见于 第2卷 · 第二十二章 魔主之像，末见于 第8卷 · 第二十九章 平静背后的暗流。【足迹与交集】主要活动于昆仑·玉虚宫、九重天·瑶池、金光洞、玉清宫等处，核心关联人物包括元始天尊、申公豹、闻仲、孟奇。【关键节点】代表性登场章节：第2卷《第二十二章 魔主之像》；第4卷《第二百五十四章 玉虚宫前》；第4卷《第二百五十五章 失望与希望》。",
+      "career_summary": "【身份与境界】隶属诸天小世界（封神世界），境界/榜单定位：传说。江湖称「太公」。常涉功法/神兵：元始金章。【登场跨度】全书共登场 12 章、累计提及 12 次；初见于 第2卷 · 第二十二章 魔主之像，末见于 第8卷 · 第二十九章 平静背后的暗流。【足迹与交集】主要活动于昆仑·玉虚宫、九重天·瑶池、金光洞、玉清宫等处，核心关联人物包括元始天尊、申公豹、孟奇、杨戬。【关键节点】代表性登场章节：第2卷《第二十二章 魔主之像》；第4卷《第二百五十四章 玉虚宫前》；第4卷《第二百五十五章 失望与希望》。",
       "career_stages": [
         {
           "volume": 2,
@@ -120933,13 +120625,6 @@
           "curated": true
         },
         {
-          "target_id": "char_095",
-          "target_name": "闻仲",
-          "type": "对手",
-          "weight": 10,
-          "curated": true
-        },
-        {
           "target_id": "char_001",
           "target_name": "孟奇",
           "type": "同章交集",
@@ -121026,6 +120711,13 @@
         {
           "target_id": "char_059",
           "target_name": "霸王",
+          "type": "同章交集",
+          "weight": 3,
+          "curated": false
+        },
+        {
+          "target_id": "char_027",
+          "target_name": "弥勒",
           "type": "同章交集",
           "weight": 3,
           "curated": false
@@ -124775,7 +124467,7 @@
       "bio": "封神世界最后一位商王，牵动大劫与苏妲己、闻仲因果。",
       "signatures": [],
       "techniques_by_realm": {},
-      "career_summary": "【身份与境界】隶属诸天小世界（封神世界），境界/榜单定位：人皇。江湖称「帝辛」。【登场跨度】全书共登场 3 章、累计提及 7 次；初见于 第4卷 · 第八十八章 被吓到的博乐君，末见于 第7卷 · 第一百三十六章 殷商野望。【足迹与交集】主要活动于十绝岛、二十八界、神都（大晋皇城）、仙界天牢（轮回磨盘）等处，核心关联人物包括苏妲己、闻仲、孟奇、灵宝天尊。【关键节点】代表性登场章节：第4卷《第八十八章 被吓到的博乐君》；第6卷《第六十四章 殷商再临》；第7卷《第一百三十六章 殷商野望》。",
+      "career_summary": "【身份与境界】隶属诸天小世界（封神世界），境界/榜单定位：人皇。江湖称「帝辛」。【登场跨度】全书共登场 3 章、累计提及 7 次；初见于 第4卷 · 第八十八章 被吓到的博乐君，末见于 第7卷 · 第一百三十六章 殷商野望。【足迹与交集】主要活动于十绝岛、二十八界、神都（大晋皇城）、仙界天牢（轮回磨盘）等处，核心关联人物包括苏妲己、孟奇、灵宝天尊、霍离殇。【关键节点】代表性登场章节：第4卷《第八十八章 被吓到的博乐君》；第6卷《第六十四章 殷商再临》；第7卷《第一百三十六章 殷商野望》。",
       "career_stages": [
         {
           "volume": 4,
@@ -124918,13 +124610,6 @@
           "curated": true
         },
         {
-          "target_id": "char_095",
-          "target_name": "闻仲",
-          "type": "君臣",
-          "weight": 10,
-          "curated": true
-        },
-        {
           "target_id": "char_001",
           "target_name": "孟奇",
           "type": "同章交集",
@@ -125018,6 +124703,13 @@
         {
           "target_id": "char_041",
           "target_name": "高览",
+          "type": "同章交集",
+          "weight": 2,
+          "curated": false
+        },
+        {
+          "target_id": "char_107",
+          "target_name": "何七",
           "type": "同章交集",
           "weight": 2,
           "curated": false
@@ -129748,267 +129440,6 @@
       ]
     },
     {
-      "id": "char_207",
-      "name": "许仙",
-      "aliases": [],
-      "camp": "诸天小世界",
-      "world_type": "小世界",
-      "world_name": "白蛇世界",
-      "world_camp": "人间凡俗",
-      "secret_org": "",
-      "faction": "白蛇世界",
-      "realm": "凡俗",
-      "tier": "supporting",
-      "portrait": "../assets/v6_bespoke/portraits/char_207.webp",
-      "portrait_stages": [],
-      "bio": "白蛇任务世界因果起点人物。",
-      "signatures": [],
-      "techniques_by_realm": {},
-      "career_summary": "【身份与境界】隶属诸天小世界（白蛇世界），境界/榜单定位：凡俗。【登场跨度】全书共登场 2 章、累计提及 2 次；初见于 第3卷 · 第八十五章 善后，末见于 第7卷 · 第四十三章 大周防卫手册。【足迹与交集】主要活动于邺都（桓州府·周郡）、九重天·瑶池、长乐（封天台·飞雁湖）、修罗寺等处，核心关联人物包括白素贞、法海、六道轮回之主、孟奇。【关键节点】代表性登场章节：第3卷《第八十五章 善后》；第7卷《第四十三章 大周防卫手册》。",
-      "career_stages": [
-        {
-          "volume": 3,
-          "vol_title": "第三卷 · 满堂花醉三千客",
-          "era": "晋周并立",
-          "chap_count": 1,
-          "mentions": 1,
-          "locations": [
-            {
-              "poi_id": "poi_h_yaochi",
-              "poi_name": "九重天·瑶池"
-            }
-          ],
-          "companions": [
-            "孟奇",
-            "顾小桑",
-            "流罗",
-            "孔昱",
-            "王载"
-          ],
-          "narrative": "在「第三卷 · 满堂花醉三千客」（晋周并立）阶段，共登场 1 章（提及 1 次），主要现身于九重天·瑶池，同章交集较多的人物为孟奇、顾小桑、流罗、孔昱、王载。关键节点章节包括《第八十五章 善后》。"
-        },
-        {
-          "volume": 7,
-          "vol_title": "第七卷 · 封神末劫九幽",
-          "era": "末劫九幽",
-          "chap_count": 1,
-          "mentions": 1,
-          "locations": [
-            {
-              "poi_id": "poi_changle",
-              "poi_name": "长乐（封天台·飞雁湖）"
-            }
-          ],
-          "companions": [
-            "六道轮回之主",
-            "茅劲",
-            "俞景华",
-            "天帝",
-            "韩广"
-          ],
-          "narrative": "在「第七卷 · 封神末劫九幽」（末劫九幽）阶段，共登场 1 章（提及 1 次），主要现身于长乐（封天台·飞雁湖），同章交集较多的人物为六道轮回之主、茅劲、俞景华、天帝、韩广。关键节点章节包括《第四十三章 大周防卫手册》。"
-        }
-      ],
-      "mentions": 2,
-      "chapter_count": 2,
-      "volumes": [
-        3,
-        7
-      ],
-      "first_chapter": "第3卷 · 第八十五章 善后",
-      "last_chapter": "第7卷 · 第四十三章 大周防卫手册",
-      "locations": [
-        {
-          "poi_id": "poi_yedu",
-          "poi_name": "邺都（桓州府·周郡）",
-          "hits": 1,
-          "first_vol": 3
-        },
-        {
-          "poi_id": "poi_h_yaochi",
-          "poi_name": "九重天·瑶池",
-          "hits": 1,
-          "first_vol": 3
-        },
-        {
-          "poi_id": "poi_changle",
-          "poi_name": "长乐（封天台·飞雁湖）",
-          "hits": 1,
-          "first_vol": 7
-        },
-        {
-          "poi_id": "poi_xiuluosi",
-          "poi_name": "修罗寺",
-          "hits": 1,
-          "first_vol": 7
-        },
-        {
-          "poi_id": "poi_zangshen_shamo",
-          "poi_name": "葬神沙漠·欢喜庙",
-          "hits": 1,
-          "first_vol": 7
-        },
-        {
-          "poi_id": "poi_xueyijiao",
-          "poi_name": "荒荡山·血衣教",
-          "hits": 1,
-          "first_vol": 7
-        },
-        {
-          "poi_id": "poi_mw_wanjie_mall",
-          "poi_name": "万界商城",
-          "hits": 1,
-          "first_vol": 7
-        },
-        {
-          "poi_id": "poi_mw_emeng",
-          "poi_name": "噩梦世界",
-          "hits": 1,
-          "first_vol": 7
-        }
-      ],
-      "timeline": [
-        {
-          "volume": 3,
-          "chapter": "第八十五章 善后",
-          "poi_id": "poi_h_yaochi",
-          "poi_name": "九重天·瑶池",
-          "companions": [
-            "孟奇",
-            "顾小桑",
-            "流罗",
-            "孔昱"
-          ]
-        },
-        {
-          "volume": 7,
-          "chapter": "第四十三章 大周防卫手册",
-          "poi_id": "poi_changle",
-          "poi_name": "长乐（封天台·飞雁湖）",
-          "companions": [
-            "六道轮回之主",
-            "茅劲",
-            "俞景华",
-            "天帝"
-          ]
-        }
-      ],
-      "relations": [
-        {
-          "target_id": "char_206",
-          "target_name": "白素贞",
-          "type": "道侣",
-          "weight": 10,
-          "curated": true
-        },
-        {
-          "target_id": "char_019",
-          "target_name": "法海",
-          "type": "交集",
-          "weight": 10,
-          "curated": true
-        },
-        {
-          "target_id": "char_078",
-          "target_name": "六道轮回之主",
-          "type": "同章交集",
-          "weight": 2,
-          "curated": false
-        },
-        {
-          "target_id": "char_001",
-          "target_name": "孟奇",
-          "type": "同章交集",
-          "weight": 1,
-          "curated": false
-        },
-        {
-          "target_id": "char_002",
-          "target_name": "顾小桑",
-          "type": "同章交集",
-          "weight": 1,
-          "curated": false
-        },
-        {
-          "target_id": "char_213",
-          "target_name": "流罗",
-          "type": "同章交集",
-          "weight": 1,
-          "curated": false
-        },
-        {
-          "target_id": "char_171",
-          "target_name": "孔昱",
-          "type": "同章交集",
-          "weight": 1,
-          "curated": false
-        },
-        {
-          "target_id": "char_046",
-          "target_name": "王载",
-          "type": "同章交集",
-          "weight": 1,
-          "curated": false
-        },
-        {
-          "target_id": "char_079",
-          "target_name": "素女道主",
-          "type": "同章交集",
-          "weight": 1,
-          "curated": false
-        },
-        {
-          "target_id": "char_511",
-          "target_name": "王策",
-          "type": "同章交集",
-          "weight": 1,
-          "curated": false
-        },
-        {
-          "target_id": "char_032",
-          "target_name": "真武大帝",
-          "type": "同章交集",
-          "weight": 1,
-          "curated": false
-        },
-        {
-          "target_id": "char_158",
-          "target_name": "雷神",
-          "type": "同章交集",
-          "weight": 1,
-          "curated": false
-        },
-        {
-          "target_id": "char_405",
-          "target_name": "单秀眉",
-          "type": "同章交集",
-          "weight": 1,
-          "curated": false
-        },
-        {
-          "target_id": "char_534",
-          "target_name": "黄子师",
-          "type": "同章交集",
-          "weight": 1,
-          "curated": false
-        },
-        {
-          "target_id": "char_493",
-          "target_name": "茅劲",
-          "type": "同章交集",
-          "weight": 1,
-          "curated": false
-        },
-        {
-          "target_id": "char_402",
-          "target_name": "俞景华",
-          "type": "同章交集",
-          "weight": 1,
-          "curated": false
-        }
-      ]
-    },
-    {
       "id": "char_272",
       "name": "雷震子",
       "aliases": [],
@@ -131249,654 +130680,6 @@
       ]
     },
     {
-      "id": "char_038",
-      "name": "吕洞宾",
-      "aliases": [],
-      "camp": "道门昆仑",
-      "world_type": "主世界",
-      "world_name": "真实界",
-      "world_camp": "道门昆仑",
-      "secret_org": "",
-      "faction": "道门仙班",
-      "realm": "传说",
-      "tier": "supporting",
-      "portrait": "../assets/v6_bespoke/portraits/char_038.webp",
-      "portrait_stages": [],
-      "bio": "道门纯阳祖师传说人物，与纯阳宗传承相关。",
-      "signatures": [],
-      "techniques_by_realm": {},
-      "career_summary": "【身份与境界】隶属道门昆仑（道门仙班），境界/榜单定位：传说。【登场跨度】全书共登场 0 章、累计提及 0 次；初见于 —，末见于 —。【足迹与交集】主要活动于诸界等处，核心关联人物包括道德天尊。",
-      "career_stages": [],
-      "mentions": 0,
-      "chapter_count": 0,
-      "volumes": [],
-      "first_chapter": "",
-      "last_chapter": "",
-      "locations": [],
-      "timeline": [],
-      "relations": [
-        {
-          "target_id": "char_030",
-          "target_name": "道德天尊",
-          "type": "师门",
-          "weight": 10,
-          "curated": true
-        }
-      ]
-    },
-    {
-      "id": "char_044",
-      "name": "司马冲",
-      "aliases": [],
-      "camp": "大晋大周",
-      "world_type": "主世界",
-      "world_name": "真实界",
-      "world_camp": "大晋大周",
-      "secret_org": "",
-      "faction": "大晋司马氏",
-      "realm": "外景 / 法身",
-      "tier": "supporting",
-      "portrait": "../assets/v6_bespoke/portraits/char_044.webp",
-      "portrait_stages": [],
-      "bio": "西凉司马氏年轻一辈英杰。",
-      "signatures": [],
-      "techniques_by_realm": {},
-      "career_summary": "【身份与境界】隶属大晋大周（大晋司马氏），境界/榜单定位：外景 / 法身。【登场跨度】全书共登场 0 章、累计提及 0 次；初见于 —，末见于 —。【足迹与交集】主要活动于诸界等处，核心关联人物包括司马石。",
-      "career_stages": [],
-      "mentions": 0,
-      "chapter_count": 0,
-      "volumes": [],
-      "first_chapter": "",
-      "last_chapter": "",
-      "locations": [],
-      "timeline": [],
-      "relations": [
-        {
-          "target_id": "char_043",
-          "target_name": "司马石",
-          "type": "血亲",
-          "weight": 10,
-          "curated": true
-        }
-      ]
-    },
-    {
-      "id": "char_055",
-      "name": "严无咎",
-      "aliases": [],
-      "camp": "世家江湖",
-      "world_type": "主世界",
-      "world_name": "真实界",
-      "world_camp": "世家江湖",
-      "secret_org": "神话",
-      "faction": "江湖名宿",
-      "realm": "法身",
-      "tier": "supporting",
-      "portrait": "../assets/v6_bespoke/portraits/char_055.webp",
-      "portrait_stages": [],
-      "bio": "正邪大战前后的成名强者，多次参与重大江湖冲突。",
-      "signatures": [],
-      "techniques_by_realm": {},
-      "career_summary": "【身份与境界】隶属世家江湖（江湖名宿），境界/榜单定位：法身。【登场跨度】全书共登场 0 章、累计提及 0 次；初见于 —，末见于 —。【足迹与交集】主要活动于诸界等处，核心关联人物包括苏无名。",
-      "career_stages": [],
-      "mentions": 0,
-      "chapter_count": 0,
-      "volumes": [],
-      "first_chapter": "",
-      "last_chapter": "",
-      "locations": [],
-      "timeline": [],
-      "relations": [
-        {
-          "target_id": "char_042",
-          "target_name": "苏无名",
-          "type": "同道",
-          "weight": 10,
-          "curated": true
-        }
-      ]
-    },
-    {
-      "id": "char_056",
-      "name": "卢大",
-      "aliases": [],
-      "camp": "世家江湖",
-      "world_type": "主世界",
-      "world_name": "真实界",
-      "world_camp": "世家江湖",
-      "secret_org": "",
-      "faction": "大晋江湖",
-      "realm": "外景 / 法身",
-      "tier": "supporting",
-      "portrait": "../assets/v6_bespoke/portraits/char_056.webp",
-      "portrait_stages": [],
-      "bio": "江湖豪杰代表，曾牵涉大晋与西域多起事件。",
-      "signatures": [],
-      "techniques_by_realm": {},
-      "career_summary": "【身份与境界】隶属世家江湖（大晋江湖），境界/榜单定位：外景 / 法身。【登场跨度】全书共登场 0 章、累计提及 0 次；初见于 —，末见于 —。【足迹与交集】主要活动于诸界等处，核心关联人物包括孟奇。",
-      "career_stages": [],
-      "mentions": 0,
-      "chapter_count": 0,
-      "volumes": [],
-      "first_chapter": "",
-      "last_chapter": "",
-      "locations": [],
-      "timeline": [],
-      "relations": [
-        {
-          "target_id": "char_001",
-          "target_name": "孟奇",
-          "type": "交集",
-          "weight": 10,
-          "curated": true
-        }
-      ]
-    },
-    {
-      "id": "char_057",
-      "name": "卓飞扬",
-      "aliases": [],
-      "camp": "世家江湖",
-      "world_type": "主世界",
-      "world_name": "真实界",
-      "world_camp": "世家江湖",
-      "secret_org": "",
-      "faction": "江湖 / 门派",
-      "realm": "外景",
-      "tier": "supporting",
-      "portrait": "../assets/v6_bespoke/portraits/char_057.webp",
-      "portrait_stages": [],
-      "bio": "江湖成名剑客，早中期在各州府留下战绩。",
-      "signatures": [],
-      "techniques_by_realm": {},
-      "career_summary": "【身份与境界】隶属世家江湖（江湖 / 门派），境界/榜单定位：外景。【登场跨度】全书共登场 0 章、累计提及 0 次；初见于 —，末见于 —。【足迹与交集】主要活动于诸界等处，核心关联人物包括孟奇。",
-      "career_stages": [],
-      "mentions": 0,
-      "chapter_count": 0,
-      "volumes": [],
-      "first_chapter": "",
-      "last_chapter": "",
-      "locations": [],
-      "timeline": [],
-      "relations": [
-        {
-          "target_id": "char_001",
-          "target_name": "孟奇",
-          "type": "交集",
-          "weight": 10,
-          "curated": true
-        }
-      ]
-    },
-    {
-      "id": "char_076",
-      "name": "伏羲",
-      "aliases": [
-        "人皇伏羲"
-      ],
-      "camp": "太古彼岸",
-      "world_type": "主世界",
-      "world_name": "真实界",
-      "world_camp": "太古彼岸",
-      "secret_org": "",
-      "faction": "太古人族 / 八卦",
-      "realm": "古老者 / 彼岸",
-      "tier": "supporting",
-      "portrait": "../assets/v6_bespoke/portraits/char_076.webp",
-      "portrait_stages": [],
-      "bio": "太古人皇，演先天八卦、奠定诸天卜算与阵法源头。",
-      "signatures": [],
-      "techniques_by_realm": {},
-      "career_summary": "【身份与境界】隶属太古彼岸（太古人族 / 八卦），境界/榜单定位：古老者 / 彼岸。江湖称「人皇伏羲」。【登场跨度】全书共登场 0 章、累计提及 0 次；初见于 —，末见于 —。【足迹与交集】主要活动于诸界等处，核心关联人物包括妖皇、黄帝。",
-      "career_stages": [],
-      "mentions": 0,
-      "chapter_count": 0,
-      "volumes": [],
-      "first_chapter": "",
-      "last_chapter": "",
-      "locations": [],
-      "timeline": [],
-      "relations": [
-        {
-          "target_id": "char_146",
-          "target_name": "妖皇",
-          "type": "同道/兄妹",
-          "weight": 10,
-          "curated": true
-        },
-        {
-          "target_id": "char_074",
-          "target_name": "黄帝",
-          "type": "传承",
-          "weight": 10,
-          "curated": true
-        }
-      ]
-    },
-    {
-      "id": "char_084",
-      "name": "蚩尤",
-      "aliases": [],
-      "camp": "太古彼岸",
-      "world_type": "主世界",
-      "world_name": "真实界",
-      "world_camp": "太古彼岸",
-      "secret_org": "",
-      "faction": "上古魔族 / 九黎",
-      "realm": "古老者",
-      "tier": "supporting",
-      "portrait": "../assets/v6_bespoke/portraits/char_084.webp",
-      "portrait_stages": [],
-      "bio": "上古兵主，与黄帝逐鹿天下，留下诸多上古魔兵遗迹。",
-      "signatures": [],
-      "techniques_by_realm": {},
-      "career_summary": "【身份与境界】隶属太古彼岸（上古魔族 / 九黎），境界/榜单定位：古老者。【登场跨度】全书共登场 0 章、累计提及 0 次；初见于 —，末见于 —。【足迹与交集】主要活动于诸界等处，核心关联人物包括黄帝。",
-      "career_stages": [],
-      "mentions": 0,
-      "chapter_count": 0,
-      "volumes": [],
-      "first_chapter": "",
-      "last_chapter": "",
-      "locations": [],
-      "timeline": [],
-      "relations": [
-        {
-          "target_id": "char_074",
-          "target_name": "黄帝",
-          "type": "宿敌",
-          "weight": 10,
-          "curated": true
-        }
-      ]
-    },
-    {
-      "id": "char_085",
-      "name": "后羿",
-      "aliases": [],
-      "camp": "太古彼岸",
-      "world_type": "主世界",
-      "world_name": "真实界",
-      "world_camp": "太古彼岸",
-      "secret_org": "",
-      "faction": "太古巫族",
-      "realm": "传说",
-      "tier": "supporting",
-      "portrait": "../assets/v6_bespoke/portraits/char_085.webp",
-      "portrait_stages": [],
-      "bio": "上古射日英雄，其神箭与太古大巫因果深远。",
-      "signatures": [],
-      "techniques_by_realm": {},
-      "career_summary": "【身份与境界】隶属太古彼岸（太古巫族），境界/榜单定位：传说。【登场跨度】全书共登场 0 章、累计提及 0 次；初见于 —，末见于 —。【足迹与交集】主要活动于诸界等处，核心关联人物包括嫦娥。",
-      "career_stages": [],
-      "mentions": 0,
-      "chapter_count": 0,
-      "volumes": [],
-      "first_chapter": "",
-      "last_chapter": "",
-      "locations": [],
-      "timeline": [],
-      "relations": [
-        {
-          "target_id": "char_086",
-          "target_name": "嫦娥",
-          "type": "道侣",
-          "weight": 10,
-          "curated": true
-        }
-      ]
-    },
-    {
-      "id": "char_095",
-      "name": "闻仲",
-      "aliases": [
-        "闻太师"
-      ],
-      "camp": "诸天小世界",
-      "world_type": "小世界",
-      "world_name": "封神世界",
-      "world_camp": "截教 · 大商",
-      "secret_org": "",
-      "faction": "封神世界",
-      "realm": "传说",
-      "tier": "supporting",
-      "portrait": "../assets/v6_bespoke/portraits/char_095.webp",
-      "portrait_stages": [],
-      "bio": "截教门下、大商太师，忠义无双。",
-      "signatures": [],
-      "techniques_by_realm": {},
-      "career_summary": "【身份与境界】隶属诸天小世界（封神世界），境界/榜单定位：传说。江湖称「闻太师」。【登场跨度】全书共登场 0 章、累计提及 0 次；初见于 —，末见于 —。【足迹与交集】主要活动于诸界等处，核心关联人物包括姜子牙。",
-      "career_stages": [],
-      "mentions": 0,
-      "chapter_count": 0,
-      "volumes": [],
-      "first_chapter": "",
-      "last_chapter": "",
-      "locations": [],
-      "timeline": [],
-      "relations": [
-        {
-          "target_id": "char_091",
-          "target_name": "姜子牙",
-          "type": "对手",
-          "weight": 10,
-          "curated": true
-        }
-      ]
-    },
-    {
-      "id": "char_096",
-      "name": "李靖",
-      "aliases": [
-        "托塔天王"
-      ],
-      "camp": "诸天小世界",
-      "world_type": "小世界",
-      "world_name": "西游世界",
-      "world_camp": "西游天庭",
-      "secret_org": "",
-      "faction": "天庭",
-      "realm": "传说",
-      "tier": "supporting",
-      "portrait": "../assets/v6_bespoke/portraits/char_096.webp",
-      "portrait_stages": [],
-      "bio": "天庭托塔天王，执掌天兵天将。",
-      "signatures": [],
-      "techniques_by_realm": {},
-      "career_summary": "【身份与境界】隶属诸天小世界（天庭），境界/榜单定位：传说。江湖称「托塔天王」。【登场跨度】全书共登场 0 章、累计提及 0 次；初见于 —，末见于 —。【足迹与交集】主要活动于诸界等处，核心关联人物包括哪吒。",
-      "career_stages": [],
-      "mentions": 0,
-      "chapter_count": 0,
-      "volumes": [],
-      "first_chapter": "",
-      "last_chapter": "",
-      "locations": [],
-      "timeline": [],
-      "relations": [
-        {
-          "target_id": "char_090",
-          "target_name": "哪吒",
-          "type": "血亲",
-          "weight": 10,
-          "curated": true
-        }
-      ]
-    },
-    {
-      "id": "char_200",
-      "name": "紫微大帝",
-      "aliases": [],
-      "camp": "太古彼岸",
-      "world_type": "主世界",
-      "world_name": "真实界 · 九重天",
-      "world_camp": "太古彼岸",
-      "secret_org": "",
-      "faction": "天庭四御",
-      "realm": "彼岸（古老者）",
-      "tier": "supporting",
-      "portrait": "../assets/v6_bespoke/portraits/char_200.webp",
-      "portrait_stages": [],
-      "bio": "太古天庭中天紫微北极大帝，掌众星与帝星权柄。",
-      "signatures": [],
-      "techniques_by_realm": {},
-      "career_summary": "【身份与境界】隶属太古彼岸（天庭四御），境界/榜单定位：彼岸（古老者）。【登场跨度】全书共登场 0 章、累计提及 0 次；初见于 —，末见于 —。【足迹与交集】主要活动于诸界等处，核心关联人物包括天帝。",
-      "career_stages": [],
-      "mentions": 0,
-      "chapter_count": 0,
-      "volumes": [],
-      "first_chapter": "",
-      "last_chapter": "",
-      "locations": [],
-      "timeline": [],
-      "relations": [
-        {
-          "target_id": "char_071",
-          "target_name": "天帝",
-          "type": "同道",
-          "weight": 10,
-          "curated": true
-        }
-      ]
-    },
-    {
-      "id": "char_201",
-      "name": "勾陈大帝",
-      "aliases": [],
-      "camp": "太古彼岸",
-      "world_type": "主世界",
-      "world_name": "真实界 · 九重天",
-      "world_camp": "太古彼岸",
-      "secret_org": "",
-      "faction": "天庭四御",
-      "realm": "造化 / 彼岸",
-      "tier": "supporting",
-      "portrait": "../assets/v6_bespoke/portraits/char_201.webp",
-      "portrait_stages": [],
-      "bio": "太古天庭四御之一，统摄万兵与战伐。",
-      "signatures": [],
-      "techniques_by_realm": {},
-      "career_summary": "【身份与境界】隶属太古彼岸（天庭四御），境界/榜单定位：造化 / 彼岸。【登场跨度】全书共登场 0 章、累计提及 0 次；初见于 —，末见于 —。【足迹与交集】主要活动于诸界等处，核心关联人物包括天帝。",
-      "career_stages": [],
-      "mentions": 0,
-      "chapter_count": 0,
-      "volumes": [],
-      "first_chapter": "",
-      "last_chapter": "",
-      "locations": [],
-      "timeline": [],
-      "relations": [
-        {
-          "target_id": "char_071",
-          "target_name": "天帝",
-          "type": "同道",
-          "weight": 10,
-          "curated": true
-        }
-      ]
-    },
-    {
-      "id": "char_202",
-      "name": "长生大帝",
-      "aliases": [],
-      "camp": "太古彼岸",
-      "world_type": "主世界",
-      "world_name": "真实界 · 九重天",
-      "world_camp": "太古彼岸",
-      "secret_org": "",
-      "faction": "天庭四御",
-      "realm": "造化 / 彼岸",
-      "tier": "supporting",
-      "portrait": "../assets/v6_bespoke/portraits/char_202.webp",
-      "portrait_stages": [],
-      "bio": "南极长生大帝，长生道统源头之一。",
-      "signatures": [],
-      "techniques_by_realm": {},
-      "career_summary": "【身份与境界】隶属太古彼岸（天庭四御），境界/榜单定位：造化 / 彼岸。【登场跨度】全书共登场 0 章、累计提及 0 次；初见于 —，末见于 —。【足迹与交集】主要活动于诸界等处，核心关联人物包括天帝。",
-      "career_stages": [],
-      "mentions": 0,
-      "chapter_count": 0,
-      "volumes": [],
-      "first_chapter": "",
-      "last_chapter": "",
-      "locations": [],
-      "timeline": [],
-      "relations": [
-        {
-          "target_id": "char_071",
-          "target_name": "天帝",
-          "type": "同道",
-          "weight": 10,
-          "curated": true
-        }
-      ]
-    },
-    {
-      "id": "char_204",
-      "name": "太阴星君",
-      "aliases": [],
-      "camp": "太古彼岸",
-      "world_type": "主世界",
-      "world_name": "真实界 · 九重天",
-      "world_camp": "太古彼岸",
-      "secret_org": "",
-      "faction": "太古天庭",
-      "realm": "造化",
-      "tier": "supporting",
-      "portrait": "../assets/v6_bespoke/portraits/char_204.webp",
-      "portrait_stages": [],
-      "bio": "太阴广寒星君，与广寒仙乐道统遥相呼应。",
-      "signatures": [],
-      "techniques_by_realm": {},
-      "career_summary": "【身份与境界】隶属太古彼岸（太古天庭），境界/榜单定位：造化。【登场跨度】全书共登场 0 章、累计提及 0 次；初见于 —，末见于 —。【足迹与交集】主要活动于诸界等处，核心关联人物包括嫦娥、阮玉书。",
-      "career_stages": [],
-      "mentions": 0,
-      "chapter_count": 0,
-      "volumes": [],
-      "first_chapter": "",
-      "last_chapter": "",
-      "locations": [],
-      "timeline": [],
-      "relations": [
-        {
-          "target_id": "char_086",
-          "target_name": "嫦娥",
-          "type": "同道",
-          "weight": 10,
-          "curated": true
-        },
-        {
-          "target_id": "char_005",
-          "target_name": "阮玉书",
-          "type": "道统",
-          "weight": 10,
-          "curated": true
-        }
-      ]
-    },
-    {
-      "id": "char_205",
-      "name": "太阳星君",
-      "aliases": [],
-      "camp": "太古彼岸",
-      "world_type": "主世界",
-      "world_name": "真实界 · 九重天",
-      "world_camp": "太古彼岸",
-      "secret_org": "",
-      "faction": "太古天庭",
-      "realm": "造化",
-      "tier": "supporting",
-      "portrait": "../assets/v6_bespoke/portraits/char_205.webp",
-      "portrait_stages": [],
-      "bio": "太阳星域尊神，掌大日真火与扶桑神树因果。",
-      "signatures": [],
-      "techniques_by_realm": {},
-      "career_summary": "【身份与境界】隶属太古彼岸（太古天庭），境界/榜单定位：造化。【登场跨度】全书共登场 0 章、累计提及 0 次；初见于 —，末见于 —。【足迹与交集】主要活动于诸界等处，核心关联人物包括东皇太一。",
-      "career_stages": [],
-      "mentions": 0,
-      "chapter_count": 0,
-      "volumes": [],
-      "first_chapter": "",
-      "last_chapter": "",
-      "locations": [],
-      "timeline": [],
-      "relations": [
-        {
-          "target_id": "char_072",
-          "target_name": "东皇太一",
-          "type": "同源",
-          "weight": 10,
-          "curated": true
-        }
-      ]
-    },
-    {
-      "id": "char_206",
-      "name": "白素贞",
-      "aliases": [
-        "白娘子"
-      ],
-      "camp": "诸天小世界",
-      "world_type": "小世界",
-      "world_name": "白蛇世界",
-      "world_camp": "白蛇妖族",
-      "secret_org": "",
-      "faction": "白蛇世界",
-      "realm": "外景 / 法身",
-      "tier": "supporting",
-      "portrait": "../assets/v6_bespoke/portraits/char_206.webp",
-      "portrait_stages": [],
-      "bio": "轮回任务世界核心人物，与许仙、小青、法海构成完整因果。",
-      "signatures": [],
-      "techniques_by_realm": {},
-      "career_summary": "【身份与境界】隶属诸天小世界（白蛇世界），境界/榜单定位：外景 / 法身。江湖称「白娘子」。【登场跨度】全书共登场 0 章、累计提及 0 次；初见于 —，末见于 —。【足迹与交集】主要活动于诸界等处，核心关联人物包括法海、许仙、小青。",
-      "career_stages": [],
-      "mentions": 0,
-      "chapter_count": 0,
-      "volumes": [],
-      "first_chapter": "",
-      "last_chapter": "",
-      "locations": [],
-      "timeline": [],
-      "relations": [
-        {
-          "target_id": "char_019",
-          "target_name": "法海",
-          "type": "宿敌",
-          "weight": 10,
-          "curated": true
-        },
-        {
-          "target_id": "char_207",
-          "target_name": "许仙",
-          "type": "道侣",
-          "weight": 10,
-          "curated": true
-        },
-        {
-          "target_id": "char_208",
-          "target_name": "小青",
-          "type": "姐妹",
-          "weight": 10,
-          "curated": true
-        }
-      ]
-    },
-    {
-      "id": "char_211",
-      "name": "铁狂徒",
-      "aliases": [],
-      "camp": "世家江湖",
-      "world_type": "主世界",
-      "world_name": "真实界",
-      "world_camp": "世家江湖",
-      "secret_org": "",
-      "faction": "江湖",
-      "realm": "法身 / 天榜",
-      "tier": "supporting",
-      "portrait": "../assets/v6_bespoke/portraits/char_211.webp",
-      "portrait_stages": [],
-      "bio": "原著天榜层面活跃的狂放强者。",
-      "signatures": [],
-      "techniques_by_realm": {},
-      "career_summary": "【身份与境界】隶属世家江湖（江湖），境界/榜单定位：法身 / 天榜。【登场跨度】全书共登场 0 章、累计提及 0 次；初见于 —，末见于 —。【足迹与交集】主要活动于诸界等处，核心关联人物包括孟奇。",
-      "career_stages": [],
-      "mentions": 0,
-      "chapter_count": 0,
-      "volumes": [],
-      "first_chapter": "",
-      "last_chapter": "",
-      "locations": [],
-      "timeline": [],
-      "relations": [
-        {
-          "target_id": "char_001",
-          "target_name": "孟奇",
-          "type": "交集",
-          "weight": 10,
-          "curated": true
-        }
-      ]
-    },
-    {
       "id": "char_476",
       "name": "霍离殇",
       "aliases": [
@@ -132202,23 +130985,23 @@
       "aliases": [
         "百缺天魔"
       ],
-      "camp": "玉虚主角团",
+      "camp": "魔门九幽",
       "world_type": "主世界",
       "world_name": "真实界",
       "world_camp": "魔门九幽",
       "secret_org": "",
-      "faction": "江湖 / 原著人物",
-      "realm": "传说 · 地榜",
+      "faction": "灭天门 / 魔道",
+      "realm": "传说",
       "tier": "minor",
       "portrait": "../assets/v6_bespoke/portraits/char_487.webp",
       "portrait_stages": [],
-      "bio": "绰号「百缺天魔」，活跃于第3—6卷的原著人物（传说 · 地榜），常现于长川（烟霞楼）、神都（大晋皇城）、琅琊（余湖阮氏）、画眉山庄，与孟奇、王思远、齐正言、魔佛等有同章交集。",
+      "bio": "绰号「百缺天魔」，魔道巨擘，多次与孟奇及正道周旋。",
       "signatures": [
         "易筋经",
         "八九玄功"
       ],
       "techniques_by_realm": {},
-      "career_summary": "【身份与境界】隶属玉虚主角团（江湖 / 原著人物），境界/榜单定位：传说 · 地榜。江湖称「百缺天魔」。常涉功法/神兵：易筋经、八九玄功。【登场跨度】全书共登场 31 章、累计提及 350 次；初见于 第3卷 · 第一百七十二章 诡异的段瑞，末见于 第6卷 · 第五章 “人肉转接器”。【足迹与交集】主要活动于长川（烟霞楼）、神都（大晋皇城）、琅琊（余湖阮氏）、画眉山庄等处，核心关联人物包括孟奇、王思远、齐正言、魔佛。【关键节点】代表性登场章节：第3卷《第一百七十五章 偏激“邪魔”》；第4卷《第五十二章 引“外魔”》；第5卷《第十三章 阿难净土》。",
+      "career_summary": "【身份与境界】隶属魔门九幽（灭天门 / 魔道），境界/榜单定位：传说。江湖称「百缺天魔」。常涉功法/神兵：易筋经、八九玄功。【登场跨度】全书共登场 31 章、累计提及 350 次；初见于 第3卷 · 第一百七十二章 诡异的段瑞，末见于 第6卷 · 第五章 “人肉转接器”。【足迹与交集】主要活动于长川（烟霞楼）、神都（大晋皇城）、琅琊（余湖阮氏）、画眉山庄等处，核心关联人物包括孟奇、王思远、齐正言、魔佛。【关键节点】代表性登场章节：第3卷《第一百七十五章 偏激“邪魔”》；第4卷《第五十二章 引“外魔”》；第5卷《第十三章 阿难净土》。",
       "career_stages": [
         {
           "volume": 3,
@@ -132554,20 +131337,20 @@
       "aliases": [
         "阴祖"
       ],
-      "camp": "玉虚主角团",
+      "camp": "魔门九幽",
       "world_type": "主世界",
       "world_name": "真实界",
       "world_camp": "魔门九幽",
       "secret_org": "",
-      "faction": "江湖 / 原著人物",
+      "faction": "九幽 / 海外魔道",
       "realm": "法身",
       "tier": "minor",
       "portrait": "../assets/v6_bespoke/portraits/char_477.webp",
       "portrait_stages": [],
-      "bio": "绰号「阴祖」，活跃于第6—6卷的原著人物（法身），常现于十绝岛、二十八界、昆仑·玉虚宫、非想界，与孟奇、霍离殇、云月、陆大先生等有同章交集。",
+      "bio": "绰号「阴祖」，修习幽冥阴寒魔功的法身强者。",
       "signatures": [],
       "techniques_by_realm": {},
-      "career_summary": "【身份与境界】隶属玉虚主角团（江湖 / 原著人物），境界/榜单定位：法身。江湖称「阴祖」。【登场跨度】全书共登场 21 章、累计提及 190 次；初见于 第6卷 · 第四十章 不诉离殇，末见于 第6卷 · 第七十四章 大能余波。【足迹与交集】主要活动于十绝岛、二十八界、昆仑·玉虚宫、非想界等处，核心关联人物包括孟奇、霍离殇、云月、陆大先生。【关键节点】代表性登场章节：第6卷《第四十四章 “配合”》；第6卷《第四十五章 惹祸能手苏小孟》；第6卷《第四十六章 请自重》。",
+      "career_summary": "【身份与境界】隶属魔门九幽（九幽 / 海外魔道），境界/榜单定位：法身。江湖称「阴祖」。【登场跨度】全书共登场 21 章、累计提及 190 次；初见于 第6卷 · 第四十章 不诉离殇，末见于 第6卷 · 第七十四章 大能余波。【足迹与交集】主要活动于十绝岛、二十八界、昆仑·玉虚宫、非想界等处，核心关联人物包括孟奇、霍离殇、云月、陆大先生。【关键节点】代表性登场章节：第6卷《第四十四章 “配合”》；第6卷《第四十五章 惹祸能手苏小孟》；第6卷《第四十六章 请自重》。",
       "career_stages": [
         {
           "volume": 6,
@@ -133609,20 +132392,20 @@
       "aliases": [
         "数圣"
       ],
-      "camp": "玉虚主角团",
+      "camp": "世家江湖",
       "world_type": "主世界",
       "world_name": "真实界",
       "world_camp": "世家江湖",
       "secret_org": "",
-      "faction": "江湖 / 原著人物",
-      "realm": "彼岸",
+      "faction": "术数奇人",
+      "realm": "传说",
       "tier": "minor",
       "portrait": "../assets/v6_bespoke/portraits/char_505.webp",
       "portrait_stages": [],
-      "bio": "绰号「数圣」，活跃于第3—7卷的原著人物（彼岸），常现于玉皇山·玄天宗、罗城、莲台山·少林寺、广陵（江东王氏），与孟奇、魔佛、元始天尊、天帝等有同章交集。",
+      "bio": "绰号「数圣」，精擅术数推演之传说境奇人，非彼岸大能。",
       "signatures": [],
       "techniques_by_realm": {},
-      "career_summary": "【身份与境界】隶属玉虚主角团（江湖 / 原著人物），境界/榜单定位：彼岸。江湖称「数圣」。【登场跨度】全书共登场 31 章、累计提及 141 次；初见于 第3卷 · 第二百七十五章 意外之财，末见于 第7卷 · 第一百八十一章 魔佛阿难。【足迹与交集】主要活动于玉皇山·玄天宗、罗城、莲台山·少林寺、广陵（江东王氏）等处，核心关联人物包括孟奇、魔佛、元始天尊、天帝。【关键节点】代表性登场章节：第3卷《第二百七十五章 意外之财》；第4卷《第一百四十六章 以茶喻人》；第5卷《第十五章 此事无关风与月》。",
+      "career_summary": "【身份与境界】隶属世家江湖（术数奇人），境界/榜单定位：传说。江湖称「数圣」。【登场跨度】全书共登场 31 章、累计提及 141 次；初见于 第3卷 · 第二百七十五章 意外之财，末见于 第7卷 · 第一百八十一章 魔佛阿难。【足迹与交集】主要活动于玉皇山·玄天宗、罗城、莲台山·少林寺、广陵（江东王氏）等处，核心关联人物包括孟奇、魔佛、元始天尊、天帝。【关键节点】代表性登场章节：第3卷《第二百七十五章 意外之财》；第4卷《第一百四十六章 以茶喻人》；第5卷《第十五章 此事无关风与月》。",
       "career_stages": [
         {
           "volume": 3,
@@ -133962,22 +132745,23 @@
       "name": "袁离火",
       "aliases": [
         "血牙神捕",
-        "广成天尊"
+        "广成天尊",
+        "广成天尊（仙迹）"
       ],
-      "camp": "玉虚主角团",
+      "camp": "大晋大周",
       "world_type": "主世界",
       "world_name": "真实界",
       "world_camp": "道门昆仑",
       "secret_org": "",
-      "faction": "江湖 / 原著人物",
-      "realm": "天榜",
+      "faction": "六扇门 / 仙迹",
+      "realm": "法身",
       "tier": "minor",
       "portrait": "../assets/v6_bespoke/portraits/char_478.webp",
       "portrait_stages": [],
-      "bio": "绰号「血牙神捕、广成天尊」，活跃于第3—8卷的原著人物（天榜），常现于神都（大晋皇城）、九重天·瑶池、昆仑·玉虚宫、平津（崔氏），与孟奇、顾小桑、赵恒、阮玉书等有同章交集。",
+      "bio": "大晋六扇门血牙神捕，在仙迹持「广成天尊」称号。",
       "signatures": [],
       "techniques_by_realm": {},
-      "career_summary": "【身份与境界】隶属玉虚主角团（江湖 / 原著人物），境界/榜单定位：天榜。江湖称「血牙神捕 / 广成天尊」。【登场跨度】全书共登场 38 章、累计提及 135 次；初见于 第3卷 · 第二百章 一刀两断，末见于 第8卷 · 第十章 一声钟响召同门。【足迹与交集】主要活动于神都（大晋皇城）、九重天·瑶池、昆仑·玉虚宫、平津（崔氏）等处，核心关联人物包括孟奇、顾小桑、赵恒、阮玉书。【关键节点】代表性登场章节：第3卷《第二百章 一刀两断》；第4卷《第一百八十章 只叹江湖几人回》；第6卷《第十一章 但愿人长久》。",
+      "career_summary": "【身份与境界】隶属大晋大周（六扇门 / 仙迹），境界/榜单定位：法身。江湖称「血牙神捕 / 广成天尊 / 广成天尊（仙迹）」。【登场跨度】全书共登场 38 章、累计提及 135 次；初见于 第3卷 · 第二百章 一刀两断，末见于 第8卷 · 第十章 一声钟响召同门。【足迹与交集】主要活动于神都（大晋皇城）、九重天·瑶池、昆仑·玉虚宫、平津（崔氏）等处，核心关联人物包括孟奇、顾小桑、赵恒、阮玉书。【关键节点】代表性登场章节：第3卷《第二百章 一刀两断》；第4卷《第一百八十章 只叹江湖几人回》；第6卷《第十一章 但愿人长久》。",
       "career_stages": [
         {
           "volume": 3,
@@ -134645,7 +133429,7 @@
       "tier": "minor",
       "portrait": "../assets/v6_bespoke/portraits/char_504.webp",
       "portrait_stages": [],
-      "bio": "绰号「梅山大圣」，活跃于第6—7卷的原著人物（造化），常现于昆仑·玉虚宫、梅山、罗城、九重天·瑶池，与孟奇、高览、孙悟空、韩广等有同章交集。",
+      "bio": "梅山大圣，上古妖族造化境大能，后与孟奇并肩应对末劫。",
       "signatures": [],
       "techniques_by_realm": {},
       "career_summary": "【身份与境界】隶属太古彼岸（梅山 / 妖族），境界/榜单定位：造化。江湖称「梅山大圣」。【登场跨度】全书共登场 32 章、累计提及 122 次；初见于 第6卷 · 第七十三章 一双脚，末见于 第7卷 · 第一百五十二章 “天意”。【足迹与交集】主要活动于昆仑·玉虚宫、梅山、罗城、九重天·瑶池等处，核心关联人物包括孟奇、高览、孙悟空、韩广。【关键节点】代表性登场章节：第6卷《第七十三章 一双脚》；第6卷《第九十五章 质问》；第7卷《第二十八章 无上魔躯》。",
@@ -135766,20 +134550,20 @@
       "id": "char_492",
       "name": "李充",
       "aliases": [],
-      "camp": "玉虚主角团",
+      "camp": "大晋大周",
       "world_type": "主世界",
       "world_name": "真实界",
       "world_camp": "世家江湖",
       "secret_org": "",
-      "faction": "江湖 / 原著人物",
+      "faction": "大晋江湖 / 朝廷",
       "realm": "外景",
       "tier": "minor",
       "portrait": "../assets/v6_bespoke/portraits/char_492.webp",
       "portrait_stages": [],
-      "bio": "活跃于第3—3卷的原著人物（外景），常现于茂陵（东阳别府）、神都（大晋皇城）、华洲南·真武派、平津（崔氏），与孟奇、姚星流、阎晓、萧月等有同章交集。",
+      "bio": "大晋中州活跃的外景强者，卷三茂陵与神都风云亲历者。",
       "signatures": [],
       "techniques_by_realm": {},
-      "career_summary": "【身份与境界】隶属玉虚主角团（江湖 / 原著人物），境界/榜单定位：外景。【登场跨度】全书共登场 11 章、累计提及 107 次；初见于 第3卷 · 第一百一十四章 小苏捕头，末见于 第3卷 · 第一百二十四章 江东。【足迹与交集】主要活动于茂陵（东阳别府）、神都（大晋皇城）、华洲南·真武派、平津（崔氏）等处，核心关联人物包括孟奇、姚星流、阎晓、萧月。【关键节点】代表性登场章节：第3卷《第一百一十四章 小苏捕头》；第3卷《第一百一十六章 老钟头》；第3卷《第一百一十七章 诡异的尸体》。",
+      "career_summary": "【身份与境界】隶属大晋大周（大晋江湖 / 朝廷），境界/榜单定位：外景。【登场跨度】全书共登场 11 章、累计提及 107 次；初见于 第3卷 · 第一百一十四章 小苏捕头，末见于 第3卷 · 第一百二十四章 江东。【足迹与交集】主要活动于茂陵（东阳别府）、神都（大晋皇城）、华洲南·真武派、平津（崔氏）等处，核心关联人物包括孟奇、姚星流、阎晓、萧月。【关键节点】代表性登场章节：第3卷《第一百一十四章 小苏捕头》；第3卷《第一百一十六章 老钟头》；第3卷《第一百一十七章 诡异的尸体》。",
       "career_stages": [
         {
           "volume": 3,
@@ -136572,20 +135356,20 @@
       "aliases": [
         "刀疤"
       ],
-      "camp": "玉虚主角团",
+      "camp": "世家江湖",
       "world_type": "主世界",
       "world_name": "真实界",
       "world_camp": "世家江湖",
       "secret_org": "",
-      "faction": "江湖 / 原著人物",
-      "realm": "未知",
+      "faction": "江湖散修",
+      "realm": "外景",
       "tier": "minor",
       "portrait": "../assets/v6_bespoke/portraits/char_536.webp",
       "portrait_stages": [],
-      "bio": "绰号「刀疤」，活跃于第3—4卷的原著人物（未知），常现于神都（大晋皇城）、茂陵（东阳别府）、华洲南·真武派、平津（崔氏），与孟奇、李充、江芷微、真武大帝等有同章交集。",
+      "bio": "绰号「刀疤」，活跃于神都与江东的江湖好手。",
       "signatures": [],
       "techniques_by_realm": {},
-      "career_summary": "【身份与境界】隶属玉虚主角团（江湖 / 原著人物），境界/榜单定位：未知。江湖称「刀疤」。【登场跨度】全书共登场 13 章、累计提及 101 次；初见于 第3卷 · 第一百一十四章 小苏捕头，末见于 第4卷 · 第三十九章 雪冷钊的提醒。【足迹与交集】主要活动于神都（大晋皇城）、茂陵（东阳别府）、华洲南·真武派、平津（崔氏）等处，核心关联人物包括孟奇、李充、江芷微、真武大帝。【关键节点】代表性登场章节：第3卷《第一百一十五章 噩梦人生》；第3卷《第一百一十七章 诡异的尸体》；第4卷《第一章 相逢一笑》。",
+      "career_summary": "【身份与境界】隶属世家江湖（江湖散修），境界/榜单定位：外景。江湖称「刀疤」。【登场跨度】全书共登场 13 章、累计提及 101 次；初见于 第3卷 · 第一百一十四章 小苏捕头，末见于 第4卷 · 第三十九章 雪冷钊的提醒。【足迹与交集】主要活动于神都（大晋皇城）、茂陵（东阳别府）、华洲南·真武派、平津（崔氏）等处，核心关联人物包括孟奇、李充、江芷微、真武大帝。【关键节点】代表性登场章节：第3卷《第一百一十五章 噩梦人生》；第3卷《第一百一十七章 诡异的尸体》；第4卷《第一章 相逢一笑》。",
       "career_stages": [
         {
           "volume": 3,
@@ -137371,20 +136155,20 @@
       "aliases": [
         "盗王"
       ],
-      "camp": "玉虚主角团",
+      "camp": "世家江湖",
       "world_type": "主世界",
       "world_name": "真实界",
       "world_camp": "世家江湖",
       "secret_org": "",
-      "faction": "江湖 / 原著人物",
+      "faction": "江湖奇人",
       "realm": "外景",
       "tier": "minor",
       "portrait": "../assets/v6_bespoke/portraits/char_498.webp",
       "portrait_stages": [],
-      "bio": "绰号「盗王」，活跃于第3—4卷的原著人物（外景），常现于郢城（慈安寺）、兴云庄、华洲北·洗剑阁、四秀山·浣花剑派，与孟奇、江芷微、流苏、六道轮回之主等有同章交集。",
+      "bio": "绰号「盗王」，轻功与潜行冠绝江湖的外景奇人。",
       "signatures": [],
       "techniques_by_realm": {},
-      "career_summary": "【身份与境界】隶属玉虚主角团（江湖 / 原著人物），境界/榜单定位：外景。江湖称「盗王」。【登场跨度】全书共登场 14 章、累计提及 100 次；初见于 第3卷 · 第二百六十三章 河心烟雨酿，末见于 第4卷 · 第五十四章 两道因果。【足迹与交集】主要活动于郢城（慈安寺）、兴云庄、华洲北·洗剑阁、四秀山·浣花剑派等处，核心关联人物包括孟奇、江芷微、流苏、六道轮回之主。【关键节点】代表性登场章节：第3卷《第二百六十五章 笑看风云起》；第3卷《第三百章 江湖多苦》；第4卷《第十章 奸诈》。",
+      "career_summary": "【身份与境界】隶属世家江湖（江湖奇人），境界/榜单定位：外景。江湖称「盗王」。【登场跨度】全书共登场 14 章、累计提及 100 次；初见于 第3卷 · 第二百六十三章 河心烟雨酿，末见于 第4卷 · 第五十四章 两道因果。【足迹与交集】主要活动于郢城（慈安寺）、兴云庄、华洲北·洗剑阁、四秀山·浣花剑派等处，核心关联人物包括孟奇、江芷微、流苏、六道轮回之主。【关键节点】代表性登场章节：第3卷《第二百六十五章 笑看风云起》；第3卷《第三百章 江湖多苦》；第4卷《第十章 奸诈》。",
       "career_stages": [
         {
           "volume": 3,
@@ -138323,20 +137107,20 @@
         "秦王",
         "八极天龙"
       ],
-      "camp": "玉虚主角团",
+      "camp": "大晋大周",
       "world_type": "主世界",
       "world_name": "真实界",
       "world_camp": "大晋大周",
       "secret_org": "",
-      "faction": "江湖 / 原著人物",
-      "realm": "法身 · 地榜",
+      "faction": "大晋皇室",
+      "realm": "法身",
       "tier": "minor",
       "portrait": "../assets/v6_bespoke/portraits/char_483.webp",
       "portrait_stages": [],
-      "bio": "绰号「秦王、八极天龙」，活跃于第3—7卷的原著人物（法身 · 地榜），常现于神都（大晋皇城）、平津（崔氏）、长乐（封天台·飞雁湖）、琅琊（余湖阮氏），与孟奇、司马石、高览、赵恒等有同章交集。",
+      "bio": "大晋皇室秦王，号「八极天龙」，皇室法身强者。",
       "signatures": [],
       "techniques_by_realm": {},
-      "career_summary": "【身份与境界】隶属玉虚主角团（江湖 / 原著人物），境界/榜单定位：法身 · 地榜。江湖称「秦王 / 八极天龙」。【登场跨度】全书共登场 20 章、累计提及 97 次；初见于 第3卷 · 第三百三十五章 总捕头，末见于 第7卷 · 第三十七章 一声叹息。【足迹与交集】主要活动于神都（大晋皇城）、平津（崔氏）、长乐（封天台·飞雁湖）、琅琊（余湖阮氏）等处，核心关联人物包括孟奇、司马石、高览、赵恒。【关键节点】代表性登场章节：第3卷《第三百三十五章 总捕头》；第4卷《第三百五十六章 那一剑》；第6卷《第一百二十章 剑出风云动，归鞘草庐静》。",
+      "career_summary": "【身份与境界】隶属大晋大周（大晋皇室），境界/榜单定位：法身。江湖称「秦王 / 八极天龙」。【登场跨度】全书共登场 20 章、累计提及 97 次；初见于 第3卷 · 第三百三十五章 总捕头，末见于 第7卷 · 第三十七章 一声叹息。【足迹与交集】主要活动于神都（大晋皇城）、平津（崔氏）、长乐（封天台·飞雁湖）、琅琊（余湖阮氏）等处，核心关联人物包括孟奇、司马石、高览、赵恒。【关键节点】代表性登场章节：第3卷《第三百三十五章 总捕头》；第4卷《第三百五十六章 那一剑》；第6卷《第一百二十章 剑出风云动，归鞘草庐静》。",
       "career_stages": [
         {
           "volume": 3,
@@ -139232,20 +138016,20 @@
       "id": "char_511",
       "name": "王策",
       "aliases": [],
-      "camp": "玉虚主角团",
+      "camp": "世家江湖",
       "world_type": "主世界",
       "world_name": "真实界",
       "world_camp": "世家江湖",
       "secret_org": "",
-      "faction": "江湖 / 原著人物",
-      "realm": "法身 · 人榜",
+      "faction": "周郡王氏",
+      "realm": "外景",
       "tier": "minor",
       "portrait": "../assets/v6_bespoke/portraits/char_511.webp",
       "portrait_stages": [],
-      "bio": "活跃于第3—3卷的原著人物（法身 · 人榜），常现于邺都（桓州府·周郡）、四秀山·浣花剑派、神都（大晋皇城）、邑城（商水），与孟奇、单秀眉、顾小桑、王载等有同章交集。",
+      "bio": "桓州周郡王氏英杰，曾活跃于邺都与人榜风云。",
       "signatures": [],
       "techniques_by_realm": {},
-      "career_summary": "【身份与境界】隶属玉虚主角团（江湖 / 原著人物），境界/榜单定位：法身 · 人榜。【登场跨度】全书共登场 13 章、累计提及 85 次；初见于 第3卷 · 第四十八章 君子之风，末见于 第3卷 · 第八十九章 人榜更新。【足迹与交集】主要活动于邺都（桓州府·周郡）、四秀山·浣花剑派、神都（大晋皇城）、邑城（商水）等处，核心关联人物包括孟奇、单秀眉、顾小桑、王载。【关键节点】代表性登场章节：第3卷《第七十五章 “招揽”》；第3卷《第七十九章 邺都第一战》；第3卷《第八十章 江湖名局》。",
+      "career_summary": "【身份与境界】隶属世家江湖（周郡王氏），境界/榜单定位：外景。【登场跨度】全书共登场 13 章、累计提及 85 次；初见于 第3卷 · 第四十八章 君子之风，末见于 第3卷 · 第八十九章 人榜更新。【足迹与交集】主要活动于邺都（桓州府·周郡）、四秀山·浣花剑派、神都（大晋皇城）、邑城（商水）等处，核心关联人物包括孟奇、单秀眉、顾小桑、王载。【关键节点】代表性登场章节：第3卷《第七十五章 “招揽”》；第3卷《第七十九章 邺都第一战》；第3卷《第八十章 江湖名局》。",
       "career_stages": [
         {
           "volume": 3,
@@ -139680,20 +138464,20 @@
       "id": "char_515",
       "name": "苏子悦",
       "aliases": [],
-      "camp": "玉虚主角团",
+      "camp": "世家江湖",
       "world_type": "主世界",
       "world_name": "真实界",
       "world_camp": "世家江湖",
       "secret_org": "",
-      "faction": "江湖 / 原著人物",
-      "realm": "外景 · 人榜",
+      "faction": "神都苏氏",
+      "realm": "开窍",
       "tier": "minor",
       "portrait": "../assets/v6_bespoke/portraits/char_515.webp",
       "portrait_stages": [],
-      "bio": "活跃于第3—4卷的原著人物（外景 · 人榜），常现于神都（大晋皇城）、琅琊（余湖阮氏）、平津（崔氏）、南州·庐阳，与孟奇、顾小桑、苏离、苏越等有同章交集。",
+      "bio": "神威侯苏离之子、神都苏氏子弟，与苏子远（孟奇）同族。",
       "signatures": [],
       "techniques_by_realm": {},
-      "career_summary": "【身份与境界】隶属玉虚主角团（江湖 / 原著人物），境界/榜单定位：外景 · 人榜。【登场跨度】全书共登场 19 章、累计提及 82 次；初见于 第3卷 · 第三百二十七章 负尽狂名，末见于 第4卷 · 第三百五十四章 孟奇的准备。【足迹与交集】主要活动于神都（大晋皇城）、琅琊（余湖阮氏）、平津（崔氏）、南州·庐阳等处，核心关联人物包括孟奇、顾小桑、苏离、苏越。【关键节点】代表性登场章节：第3卷《第三百三十一章 柳漱玉》；第3卷《第三百三十六章 “狭”路相逢》；第4卷《第一百八十一章 隔岸观火》。",
+      "career_summary": "【身份与境界】隶属世家江湖（神都苏氏），境界/榜单定位：开窍。【登场跨度】全书共登场 19 章、累计提及 82 次；初见于 第3卷 · 第三百二十七章 负尽狂名，末见于 第4卷 · 第三百五十四章 孟奇的准备。【足迹与交集】主要活动于神都（大晋皇城）、琅琊（余湖阮氏）、平津（崔氏）、南州·庐阳等处，核心关联人物包括孟奇、顾小桑、苏离、苏越。【关键节点】代表性登场章节：第3卷《第三百三十一章 柳漱玉》；第3卷《第三百三十六章 “狭”路相逢》；第4卷《第一百八十一章 隔岸观火》。",
       "career_stages": [
         {
           "volume": 3,
@@ -140684,22 +139468,22 @@
       "aliases": [
         "天刀"
       ],
-      "camp": "玉虚主角团",
+      "camp": "世家江湖",
       "world_type": "小世界",
       "world_name": "诸天异界",
       "world_camp": "诸天群雄",
       "secret_org": "",
-      "faction": "江湖 / 原著人物",
-      "realm": "未知",
+      "faction": "刀道名宿",
+      "realm": "外景",
       "tier": "minor",
       "portrait": "../assets/v6_bespoke/portraits/char_530.webp",
       "portrait_stages": [],
-      "bio": "绰号「天刀」，活跃于第3—4卷的原著人物（未知），常现于四秀山·浣花剑派、神都（大晋皇城）、华洲南·真武派、邺都（桓州府·周郡），与孟奇、阮玉书、六道轮回之主、江芷微等有同章交集。",
+      "bio": "绰号「天刀」，以凌厉刀道闻名江湖的宗师级人物。",
       "signatures": [
         "易筋经"
       ],
       "techniques_by_realm": {},
-      "career_summary": "【身份与境界】隶属玉虚主角团（江湖 / 原著人物），境界/榜单定位：未知。江湖称「天刀」。常涉功法/神兵：易筋经。【登场跨度】全书共登场 40 章、累计提及 72 次；初见于 第3卷 · 第十六章 协作任务，末见于 第4卷 · 第一百三十二章 霸王六斩。【足迹与交集】主要活动于四秀山·浣花剑派、神都（大晋皇城）、华洲南·真武派、邺都（桓州府·周郡）等处，核心关联人物包括孟奇、阮玉书、六道轮回之主、江芷微。【关键节点】代表性登场章节：第3卷《第十六章 协作任务》；第3卷《第五十七章 刀震四家》；第4卷《第六十章 灵宝的推测》。",
+      "career_summary": "【身份与境界】隶属世家江湖（刀道名宿），境界/榜单定位：外景。江湖称「天刀」。常涉功法/神兵：易筋经。【登场跨度】全书共登场 40 章、累计提及 72 次；初见于 第3卷 · 第十六章 协作任务，末见于 第4卷 · 第一百三十二章 霸王六斩。【足迹与交集】主要活动于四秀山·浣花剑派、神都（大晋皇城）、华洲南·真武派、邺都（桓州府·周郡）等处，核心关联人物包括孟奇、阮玉书、六道轮回之主、江芷微。【关键节点】代表性登场章节：第3卷《第十六章 协作任务》；第3卷《第五十七章 刀震四家》；第4卷《第六十章 灵宝的推测》。",
       "career_stages": [
         {
           "volume": 3,
@@ -141493,20 +140277,20 @@
       "aliases": [
         "混世金仙"
       ],
-      "camp": "道门昆仑",
+      "camp": "诸天小世界",
       "world_type": "主世界",
       "world_name": "真实界",
       "world_camp": "道门昆仑",
       "secret_org": "",
-      "faction": "江湖 / 原著人物",
+      "faction": "诸天强者",
       "realm": "法身",
       "tier": "minor",
       "portrait": "../assets/v6_bespoke/portraits/char_560.webp",
       "portrait_stages": [],
-      "bio": "绰号「混世金仙」，活跃于第6—6卷的原著人物（法身），常现于二十八界、梅山、罗城、东海海眼·妖皇殿，与苏妲己、陆大先生、孟奇、苏无名等有同章交集。",
+      "bio": "绰号「混世金仙」，活跃于诸天星海与二十八界的法身强者。",
       "signatures": [],
       "techniques_by_realm": {},
-      "career_summary": "【身份与境界】隶属道门昆仑（江湖 / 原著人物），境界/榜单定位：法身。江湖称「混世金仙」。【登场跨度】全书共登场 9 章、累计提及 70 次；初见于 第6卷 · 第六十五章 “混战”，末见于 第6卷 · 第一百一十六章 会盟。【足迹与交集】主要活动于二十八界、梅山、罗城、东海海眼·妖皇殿等处，核心关联人物包括苏妲己、陆大先生、孟奇、苏无名。【关键节点】代表性登场章节：第6卷《第六十六章 岛主是何根脚？》；第6卷《第六十九章 第一批失败者》；第6卷《第七十章 密谋》。",
+      "career_summary": "【身份与境界】隶属诸天小世界（诸天强者），境界/榜单定位：法身。江湖称「混世金仙」。【登场跨度】全书共登场 9 章、累计提及 70 次；初见于 第6卷 · 第六十五章 “混战”，末见于 第6卷 · 第一百一十六章 会盟。【足迹与交集】主要活动于二十八界、梅山、罗城、东海海眼·妖皇殿等处，核心关联人物包括苏妲己、陆大先生、孟奇、苏无名。【关键节点】代表性登场章节：第6卷《第六十六章 岛主是何根脚？》；第6卷《第六十九章 第一批失败者》；第6卷《第七十章 密谋》。",
       "career_stages": [
         {
           "volume": 6,
@@ -142202,20 +140986,20 @@
       "aliases": [
         "红酥手"
       ],
-      "camp": "玉虚主角团",
+      "camp": "世家江湖",
       "world_type": "主世界",
       "world_name": "真实界",
       "world_camp": "世家江湖",
       "secret_org": "",
-      "faction": "江湖 / 原著人物",
-      "realm": "外景 · 人榜",
+      "faction": "江湖名宿",
+      "realm": "外景",
       "tier": "minor",
       "portrait": "../assets/v6_bespoke/portraits/char_495.webp",
       "portrait_stages": [],
-      "bio": "绰号「红酥手」，活跃于第3—3卷的原著人物（外景 · 人榜），常现于华洲南·真武派、神都（大晋皇城）、平津（崔氏）、郢城（慈安寺），与孟奇、姚星流、李充、真武大帝等有同章交集。",
+      "bio": "绰号「红酥手」，卷三活跃于华洲与神都的外景女侠。",
       "signatures": [],
       "techniques_by_realm": {},
-      "career_summary": "【身份与境界】隶属玉虚主角团（江湖 / 原著人物），境界/榜单定位：外景 · 人榜。江湖称「红酥手」。【登场跨度】全书共登场 9 章、累计提及 68 次；初见于 第3卷 · 第一百一十七章 诡异的尸体，末见于 第3卷 · 第二百六十二章 前朝旧事多。【足迹与交集】主要活动于华洲南·真武派、神都（大晋皇城）、平津（崔氏）、郢城（慈安寺）等处，核心关联人物包括孟奇、姚星流、李充、真武大帝。【关键节点】代表性登场章节：第3卷《第一百一十七章 诡异的尸体》；第3卷《第一百一十九章 此乃公门之地》；第3卷《第一百二十章 赶尸之人》。",
+      "career_summary": "【身份与境界】隶属世家江湖（江湖名宿），境界/榜单定位：外景。江湖称「红酥手」。【登场跨度】全书共登场 9 章、累计提及 68 次；初见于 第3卷 · 第一百一十七章 诡异的尸体，末见于 第3卷 · 第二百六十二章 前朝旧事多。【足迹与交集】主要活动于华洲南·真武派、神都（大晋皇城）、平津（崔氏）、郢城（慈安寺）等处，核心关联人物包括孟奇、姚星流、李充、真武大帝。【关键节点】代表性登场章节：第3卷《第一百一十七章 诡异的尸体》；第3卷《第一百一十九章 此乃公门之地》；第3卷《第一百二十章 赶尸之人》。",
       "career_stages": [
         {
           "volume": 3,
@@ -143347,20 +142131,20 @@
       "aliases": [
         "八荒伏魔剑"
       ],
-      "camp": "玉虚主角团",
+      "camp": "世家江湖",
       "world_type": "主世界",
       "world_name": "真实界",
       "world_camp": "世家江湖",
       "secret_org": "",
-      "faction": "江湖 / 原著人物",
+      "faction": "江湖剑修",
       "realm": "外景",
       "tier": "minor",
       "portrait": "../assets/v6_bespoke/portraits/char_500.webp",
       "portrait_stages": [],
-      "bio": "绰号「八荒伏魔剑」，活跃于第4—4卷的原著人物（外景），常现于播密·无忧谷、画眉山庄、神都（大晋皇城）、流沙集，与孟奇、毒手魔君、冥皇、真武大帝等有同章交集。",
+      "bio": "绰号「八荒伏魔剑」，卷四西域与中州活跃的外景剑修。",
       "signatures": [],
       "techniques_by_realm": {},
-      "career_summary": "【身份与境界】隶属玉虚主角团（江湖 / 原著人物），境界/榜单定位：外景。江湖称「八荒伏魔剑」。【登场跨度】全书共登场 11 章、累计提及 66 次；初见于 第4卷 · 第三章 西北望，末见于 第4卷 · 第十九章 挑选。【足迹与交集】主要活动于播密·无忧谷、画眉山庄、神都（大晋皇城）、流沙集等处，核心关联人物包括孟奇、毒手魔君、冥皇、真武大帝。【关键节点】代表性登场章节：第4卷《第七章 看门人》；第4卷《第十章 奸诈》；第4卷《第十一章 生门》。",
+      "career_summary": "【身份与境界】隶属世家江湖（江湖剑修），境界/榜单定位：外景。江湖称「八荒伏魔剑」。【登场跨度】全书共登场 11 章、累计提及 66 次；初见于 第4卷 · 第三章 西北望，末见于 第4卷 · 第十九章 挑选。【足迹与交集】主要活动于播密·无忧谷、画眉山庄、神都（大晋皇城）、流沙集等处，核心关联人物包括孟奇、毒手魔君、冥皇、真武大帝。【关键节点】代表性登场章节：第4卷《第七章 看门人》；第4卷《第十章 奸诈》；第4卷《第十一章 生门》。",
       "career_stages": [
         {
           "volume": 4,
@@ -143569,20 +142353,20 @@
       "aliases": [
         "九不神医"
       ],
-      "camp": "玉虚主角团",
+      "camp": "世家江湖",
       "world_type": "主世界",
       "world_name": "真实界",
       "world_camp": "世家江湖",
       "secret_org": "",
-      "faction": "江湖 / 原著人物",
-      "realm": "外景 · 人榜",
+      "faction": "江东名医",
+      "realm": "外景",
       "tier": "minor",
       "portrait": "../assets/v6_bespoke/portraits/char_545.webp",
       "portrait_stages": [],
-      "bio": "绰号「九不神医」，活跃于第3—3卷的原著人物（外景 · 人榜），常现于长川（烟霞楼）、琅琊（余湖阮氏）、神都（大晋皇城）、四秀山·浣花剑派，与孟奇、段瑞、齐正言、冯元静等有同章交集。",
+      "bio": "绰号「九不神医」，医术高绝、性情奇特的江东名医。",
       "signatures": [],
       "techniques_by_realm": {},
-      "career_summary": "【身份与境界】隶属玉虚主角团（江湖 / 原著人物），境界/榜单定位：外景 · 人榜。江湖称「九不神医」。【登场跨度】全书共登场 6 章、累计提及 65 次；初见于 第3卷 · 第一百七十六章 九不神医，末见于 第3卷 · 第三百二十九章 歪防正着。【足迹与交集】主要活动于长川（烟霞楼）、琅琊（余湖阮氏）、神都（大晋皇城）、四秀山·浣花剑派等处，核心关联人物包括孟奇、段瑞、齐正言、冯元静。【关键节点】代表性登场章节：第3卷《第一百七十八章 略施身手》；第3卷《第一百七十九章 以刀阐理》；第3卷《第一百八十二章 不得不做》。",
+      "career_summary": "【身份与境界】隶属世家江湖（江东名医），境界/榜单定位：外景。江湖称「九不神医」。【登场跨度】全书共登场 6 章、累计提及 65 次；初见于 第3卷 · 第一百七十六章 九不神医，末见于 第3卷 · 第三百二十九章 歪防正着。【足迹与交集】主要活动于长川（烟霞楼）、琅琊（余湖阮氏）、神都（大晋皇城）、四秀山·浣花剑派等处，核心关联人物包括孟奇、段瑞、齐正言、冯元静。【关键节点】代表性登场章节：第3卷《第一百七十八章 略施身手》；第3卷《第一百七十九章 以刀阐理》；第3卷《第一百八十二章 不得不做》。",
       "career_stages": [
         {
           "volume": 3,
@@ -143810,20 +142594,20 @@
       "aliases": [
         "金眼神捕"
       ],
-      "camp": "玉虚主角团",
+      "camp": "大晋大周",
       "world_type": "主世界",
       "world_name": "真实界",
       "world_camp": "大晋大周",
       "secret_org": "",
-      "faction": "江湖 / 原著人物",
-      "realm": "传说 · 地榜",
+      "faction": "六扇门",
+      "realm": "外景巅峰",
       "tier": "minor",
       "portrait": "../assets/v6_bespoke/portraits/char_499.webp",
       "portrait_stages": [],
-      "bio": "绰号「金眼神捕」，活跃于第3—4卷的原著人物（传说 · 地榜），常现于神都（大晋皇城）、琅琊（余湖阮氏）、平津（崔氏）、南州·庐阳，与孟奇、苏离、袁离火、苏子悦等有同章交集。",
+      "bio": "大晋六扇门「金眼神捕」，坐镇神都与江东缉凶。",
       "signatures": [],
       "techniques_by_realm": {},
-      "career_summary": "【身份与境界】隶属玉虚主角团（江湖 / 原著人物），境界/榜单定位：传说 · 地榜。江湖称「金眼神捕」。【登场跨度】全书共登场 20 章、累计提及 63 次；初见于 第3卷 · 第一百一十三章 神都苏氏，末见于 第4卷 · 第三百四十八章 查阅卷宗。【足迹与交集】主要活动于神都（大晋皇城）、琅琊（余湖阮氏）、平津（崔氏）、南州·庐阳等处，核心关联人物包括孟奇、苏离、袁离火、苏子悦。【关键节点】代表性登场章节：第3卷《第三百二十七章 负尽狂名》；第3卷《第三百三十章 奖赏之事》；第4卷《第二百四十六章 风起云涌，大世将至》。",
+      "career_summary": "【身份与境界】隶属大晋大周（六扇门），境界/榜单定位：外景巅峰。江湖称「金眼神捕」。【登场跨度】全书共登场 20 章、累计提及 63 次；初见于 第3卷 · 第一百一十三章 神都苏氏，末见于 第4卷 · 第三百四十八章 查阅卷宗。【足迹与交集】主要活动于神都（大晋皇城）、琅琊（余湖阮氏）、平津（崔氏）、南州·庐阳等处，核心关联人物包括孟奇、苏离、袁离火、苏子悦。【关键节点】代表性登场章节：第3卷《第三百二十七章 负尽狂名》；第3卷《第三百三十章 奖赏之事》；第4卷《第二百四十六章 风起云涌，大世将至》。",
       "career_stages": [
         {
           "volume": 3,
@@ -144425,20 +143209,20 @@
       "aliases": [
         "赤阳剑"
       ],
-      "camp": "玉虚主角团",
+      "camp": "世家江湖",
       "world_type": "主世界",
       "world_name": "真实界",
       "world_camp": "世家江湖",
       "secret_org": "",
-      "faction": "江湖 / 原著人物",
-      "realm": "外景 · 人榜",
+      "faction": "桓州江湖",
+      "realm": "外景",
       "tier": "minor",
       "portrait": "../assets/v6_bespoke/portraits/char_494.webp",
       "portrait_stages": [],
-      "bio": "绰号「赤阳剑」，活跃于第3—3卷的原著人物（外景 · 人榜），常现于邺都（桓州府·周郡）、四秀山·浣花剑派、神都（大晋皇城）、邑城（商水），与孟奇、王载、顾小桑、王策等有同章交集。",
+      "bio": "绰号「赤阳剑」，卷三活跃于邺都与桓州的外景剑客。",
       "signatures": [],
       "techniques_by_realm": {},
-      "career_summary": "【身份与境界】隶属玉虚主角团（江湖 / 原著人物），境界/榜单定位：外景 · 人榜。江湖称「赤阳剑」。【登场跨度】全书共登场 9 章、累计提及 60 次；初见于 第3卷 · 第七十章 周郡人杰谱，末见于 第3卷 · 第八十九章 人榜更新。【足迹与交集】主要活动于邺都（桓州府·周郡）、四秀山·浣花剑派、神都（大晋皇城）、邑城（商水）等处，核心关联人物包括孟奇、王载、顾小桑、王策。【关键节点】代表性登场章节：第3卷《第七十八章 焕然一新的孟奇》；第3卷《第七十九章 邺都第一战》；第3卷《第八十章 江湖名局》。",
+      "career_summary": "【身份与境界】隶属世家江湖（桓州江湖），境界/榜单定位：外景。江湖称「赤阳剑」。【登场跨度】全书共登场 9 章、累计提及 60 次；初见于 第3卷 · 第七十章 周郡人杰谱，末见于 第3卷 · 第八十九章 人榜更新。【足迹与交集】主要活动于邺都（桓州府·周郡）、四秀山·浣花剑派、神都（大晋皇城）、邑城（商水）等处，核心关联人物包括孟奇、王载、顾小桑、王策。【关键节点】代表性登场章节：第3卷《第七十八章 焕然一新的孟奇》；第3卷《第七十九章 邺都第一战》；第3卷《第八十章 江湖名局》。",
       "career_stages": [
         {
           "volume": 3,
@@ -144662,20 +143446,20 @@
       "id": "char_506",
       "name": "李聃",
       "aliases": [],
-      "camp": "诸天小世界",
+      "camp": "道门昆仑",
       "world_type": "主世界",
       "world_name": "真实界",
       "world_camp": "玉虚主角团",
       "secret_org": "",
-      "faction": "江湖 / 原著人物",
-      "realm": "彼岸",
+      "faction": "封神世界 / 孟奇化身",
+      "realm": "传说",
       "tier": "minor",
       "portrait": "../assets/v6_bespoke/portraits/char_506.webp",
       "portrait_stages": [],
-      "bio": "活跃于第4—7卷的原著人物（彼岸），常现于昆仑·玉虚宫、三十三天·兜率宫、九重天·瑶池、玉皇山·玄天宗，与孟奇、道德天尊、李蒹葭、公子羽等有同章交集。",
+      "bio": "孟奇在封神世界之化身，成为新的大道化身（非道德天尊本尊）。",
       "signatures": [],
       "techniques_by_realm": {},
-      "career_summary": "【身份与境界】隶属诸天小世界（江湖 / 原著人物），境界/榜单定位：彼岸。【登场跨度】全书共登场 11 章、累计提及 60 次；初见于 第4卷 · 第三百六十一章 接下来的打算，末见于 第7卷 · 第一百七十五章 营造大势。【足迹与交集】主要活动于昆仑·玉虚宫、三十三天·兜率宫、九重天·瑶池、玉皇山·玄天宗等处，核心关联人物包括孟奇、道德天尊、李蒹葭、公子羽。【关键节点】代表性登场章节：第4卷《第三百六十四章 试探》；第5卷《第七章 相逢》；第6卷《第一百七十三章 渡世宝筏》。",
+      "career_summary": "【身份与境界】隶属道门昆仑（封神世界 / 孟奇化身），境界/榜单定位：传说。【登场跨度】全书共登场 11 章、累计提及 60 次；初见于 第4卷 · 第三百六十一章 接下来的打算，末见于 第7卷 · 第一百七十五章 营造大势。【足迹与交集】主要活动于昆仑·玉虚宫、三十三天·兜率宫、九重天·瑶池、玉皇山·玄天宗等处，核心关联人物包括孟奇、道德天尊、李蒹葭、公子羽。【关键节点】代表性登场章节：第4卷《第三百六十四章 试探》；第5卷《第七章 相逢》；第6卷《第一百七十三章 渡世宝筏》。",
       "career_stages": [
         {
           "volume": 4,
@@ -144987,20 +143771,20 @@
       "aliases": [
         "落花公子"
       ],
-      "camp": "玉虚主角团",
+      "camp": "世家江湖",
       "world_type": "主世界",
       "world_name": "真实界",
       "world_camp": "世家江湖",
       "secret_org": "",
-      "faction": "江湖 / 原著人物",
-      "realm": "外景 · 人榜",
+      "faction": "桓州江湖",
+      "realm": "外景",
       "tier": "minor",
       "portrait": "../assets/v6_bespoke/portraits/char_534.webp",
       "portrait_stages": [],
-      "bio": "绰号「落花公子」，活跃于第3—3卷的原著人物（外景 · 人榜），常现于邺都（桓州府·周郡）、四秀山·浣花剑派、神都（大晋皇城）、九重天·瑶池，与孟奇、王载、王策、单秀眉等有同章交集。",
+      "bio": "绰号「落花公子」，活跃于邺都与桓州的年轻外景名宿。",
       "signatures": [],
       "techniques_by_realm": {},
-      "career_summary": "【身份与境界】隶属玉虚主角团（江湖 / 原著人物），境界/榜单定位：外景 · 人榜。江湖称「落花公子」。【登场跨度】全书共登场 8 章、累计提及 59 次；初见于 第3卷 · 第七十九章 邺都第一战，末见于 第3卷 · 第八十八章 狂猛无俦。【足迹与交集】主要活动于邺都（桓州府·周郡）、四秀山·浣花剑派、神都（大晋皇城）、九重天·瑶池等处，核心关联人物包括孟奇、王载、王策、单秀眉。【关键节点】代表性登场章节：第3卷《第七十九章 邺都第一战》；第3卷《第八十一章 照面》；第3卷《第八十二章 万花酒》。",
+      "career_summary": "【身份与境界】隶属世家江湖（桓州江湖），境界/榜单定位：外景。江湖称「落花公子」。【登场跨度】全书共登场 8 章、累计提及 59 次；初见于 第3卷 · 第七十九章 邺都第一战，末见于 第3卷 · 第八十八章 狂猛无俦。【足迹与交集】主要活动于邺都（桓州府·周郡）、四秀山·浣花剑派、神都（大晋皇城）、九重天·瑶池等处，核心关联人物包括孟奇、王载、王策、单秀眉。【关键节点】代表性登场章节：第3卷《第七十九章 邺都第一战》；第3卷《第八十一章 照面》；第3卷《第八十二章 万花酒》。",
       "career_stages": [
         {
           "volume": 3,
@@ -154049,7 +152833,7 @@
       "id": "char_556",
       "name": "李容",
       "aliases": [],
-      "camp": "诸天小世界",
+      "camp": "道门昆仑",
       "world_type": "主世界",
       "world_name": "真实界",
       "world_camp": "玉虚主角团",
@@ -154062,7 +152846,7 @@
       "bio": "活跃于第4—4卷的原著人物（未知），常现于昆仑·玉虚宫、华洲北·洗剑阁，与孟奇、道德天尊、李聃、李蒹葭等有同章交集。",
       "signatures": [],
       "techniques_by_realm": {},
-      "career_summary": "【身份与境界】隶属诸天小世界（江湖 / 原著人物），境界/榜单定位：未知。【登场跨度】全书共登场 4 章、累计提及 35 次；初见于 第4卷 · 第三百六十二章 中隐隐于市，末见于 第4卷 · 第三百六十五章 “背锅侠”。【足迹与交集】主要活动于昆仑·玉虚宫、华洲北·洗剑阁等处，核心关联人物包括孟奇、道德天尊、李聃、李蒹葭。【关键节点】代表性登场章节：第4卷《第三百六十二章 中隐隐于市》；第4卷《第三百六十三章 公子羽》；第4卷《第三百六十四章 试探》。",
+      "career_summary": "【身份与境界】隶属道门昆仑（江湖 / 原著人物），境界/榜单定位：未知。【登场跨度】全书共登场 4 章、累计提及 35 次；初见于 第4卷 · 第三百六十二章 中隐隐于市，末见于 第4卷 · 第三百六十五章 “背锅侠”。【足迹与交集】主要活动于昆仑·玉虚宫、华洲北·洗剑阁等处，核心关联人物包括孟奇、道德天尊、李聃、李蒹葭。【关键节点】代表性登场章节：第4卷《第三百六十二章 中隐隐于市》；第4卷《第三百六十三章 公子羽》；第4卷《第三百六十四章 试探》。",
       "career_stages": [
         {
           "volume": 4,
@@ -156113,7 +154897,7 @@
       "aliases": [
         "织锦散人"
       ],
-      "camp": "玉虚主角团",
+      "camp": "魔门九幽",
       "world_type": "主世界",
       "world_name": "真实界",
       "world_camp": "世家江湖",
@@ -156126,7 +154910,7 @@
       "bio": "绰号「织锦散人」，活跃于第5—5卷的原著人物（未知），常现于画眉山庄、四秀山·浣花剑派、九重天·瑶池、莲台山·少林寺，与孟奇、婴宁、段瑞、穆云乐等有同章交集。",
       "signatures": [],
       "techniques_by_realm": {},
-      "career_summary": "【身份与境界】隶属玉虚主角团（江湖 / 原著人物），境界/榜单定位：未知。江湖称「织锦散人」。【登场跨度】全书共登场 6 章、累计提及 31 次；初见于 第5卷 · 第三章 江湖夜雨十年灯，末见于 第5卷 · 第十五章 此事无关风与月。【足迹与交集】主要活动于画眉山庄、四秀山·浣花剑派、九重天·瑶池、莲台山·少林寺等处，核心关联人物包括孟奇、婴宁、段瑞、穆云乐。【关键节点】代表性登场章节：第5卷《第三章 江湖夜雨十年灯》；第5卷《第四章 从前有座山，山里有座庙》；第5卷《第六章 与寂寞和疯狂为伴》。",
+      "career_summary": "【身份与境界】隶属魔门九幽（江湖 / 原著人物），境界/榜单定位：未知。江湖称「织锦散人」。【登场跨度】全书共登场 6 章、累计提及 31 次；初见于 第5卷 · 第三章 江湖夜雨十年灯，末见于 第5卷 · 第十五章 此事无关风与月。【足迹与交集】主要活动于画眉山庄、四秀山·浣花剑派、九重天·瑶池、莲台山·少林寺等处，核心关联人物包括孟奇、婴宁、段瑞、穆云乐。【关键节点】代表性登场章节：第5卷《第三章 江湖夜雨十年灯》；第5卷《第四章 从前有座山，山里有座庙》；第5卷《第六章 与寂寞和疯狂为伴》。",
       "career_stages": [
         {
           "volume": 5,
@@ -163537,7 +162321,7 @@
       "aliases": [
         "飞龙神捕"
       ],
-      "camp": "玉虚主角团",
+      "camp": "大晋大周",
       "world_type": "主世界",
       "world_name": "真实界",
       "world_camp": "大晋大周",
@@ -163550,7 +162334,7 @@
       "bio": "绰号「飞龙神捕」，活跃于第3—6卷的原著人物（传说），常现于神都（大晋皇城）、画眉山庄、琅琊（余湖阮氏）、平津（崔氏），与孟奇、陆大先生、司马石、袁离火等有同章交集。",
       "signatures": [],
       "techniques_by_realm": {},
-      "career_summary": "【身份与境界】隶属玉虚主角团（江湖 / 原著人物），境界/榜单定位：传说。江湖称「飞龙神捕」。【登场跨度】全书共登场 7 章、累计提及 16 次；初见于 第3卷 · 第三百三十八章 鸟兽散，末见于 第6卷 · 第二百二十三章 全新的“战场”。【足迹与交集】主要活动于神都（大晋皇城）、画眉山庄、琅琊（余湖阮氏）、平津（崔氏）等处，核心关联人物包括孟奇、陆大先生、司马石、袁离火。【关键节点】代表性登场章节：第3卷《第三百三十九章 斗姆元君》；第4卷《第三百四十六章 不速之客》；第6卷《第二百二十三章 全新的“战场”》。",
+      "career_summary": "【身份与境界】隶属大晋大周（江湖 / 原著人物），境界/榜单定位：传说。江湖称「飞龙神捕」。【登场跨度】全书共登场 7 章、累计提及 16 次；初见于 第3卷 · 第三百三十八章 鸟兽散，末见于 第6卷 · 第二百二十三章 全新的“战场”。【足迹与交集】主要活动于神都（大晋皇城）、画眉山庄、琅琊（余湖阮氏）、平津（崔氏）等处，核心关联人物包括孟奇、陆大先生、司马石、袁离火。【关键节点】代表性登场章节：第3卷《第三百三十九章 斗姆元君》；第4卷《第三百四十六章 不速之客》；第6卷《第二百二十三章 全新的“战场”》。",
       "career_stages": [
         {
           "volume": 3,
@@ -166946,7 +165730,7 @@
       "aliases": [
         "银手神捕"
       ],
-      "camp": "玉虚主角团",
+      "camp": "大晋大周",
       "world_type": "主世界",
       "world_name": "真实界",
       "world_camp": "大晋大周",
@@ -166959,7 +165743,7 @@
       "bio": "绰号「银手神捕」，活跃于第4—4卷的原著人物（法身），常现于神都（大晋皇城）、平津（崔氏）、琅琊（余湖阮氏）、南州·庐阳，与孟奇、赵恒、崔衍、赵明澈等有同章交集。",
       "signatures": [],
       "techniques_by_realm": {},
-      "career_summary": "【身份与境界】隶属玉虚主角团（江湖 / 原著人物），境界/榜单定位：法身。江湖称「银手神捕」。【登场跨度】全书共登场 3 章、累计提及 11 次；初见于 第4卷 · 第三百四十六章 不速之客，末见于 第4卷 · 第三百四十八章 查阅卷宗。【足迹与交集】主要活动于神都（大晋皇城）、平津（崔氏）、琅琊（余湖阮氏）、南州·庐阳等处，核心关联人物包括孟奇、赵恒、崔衍、赵明澈。【关键节点】代表性登场章节：第4卷《第三百四十六章 不速之客》；第4卷《第三百四十七章 一人当一派》；第4卷《第三百四十八章 查阅卷宗》。",
+      "career_summary": "【身份与境界】隶属大晋大周（江湖 / 原著人物），境界/榜单定位：法身。江湖称「银手神捕」。【登场跨度】全书共登场 3 章、累计提及 11 次；初见于 第4卷 · 第三百四十六章 不速之客，末见于 第4卷 · 第三百四十八章 查阅卷宗。【足迹与交集】主要活动于神都（大晋皇城）、平津（崔氏）、琅琊（余湖阮氏）、南州·庐阳等处，核心关联人物包括孟奇、赵恒、崔衍、赵明澈。【关键节点】代表性登场章节：第4卷《第三百四十六章 不速之客》；第4卷《第三百四十七章 一人当一派》；第4卷《第三百四十八章 查阅卷宗》。",
       "career_stages": [
         {
           "volume": 4,
@@ -168323,7 +167107,7 @@
       "id": "char_512",
       "name": "杜少白",
       "aliases": [],
-      "camp": "玉虚主角团",
+      "camp": "世家江湖",
       "world_type": "主世界",
       "world_name": "真实界",
       "world_camp": "世家江湖",
@@ -168336,7 +167120,7 @@
       "bio": "活跃于第3—3卷的原著人物（外景 · 人榜），常现于邺都（桓州府·周郡）、四秀山·浣花剑派、神都（大晋皇城）、长乐（封天台·飞雁湖），与孟奇、王载、孔昱、王策等有同章交集。",
       "signatures": [],
       "techniques_by_realm": {},
-      "career_summary": "【身份与境界】隶属玉虚主角团（江湖 / 原著人物），境界/榜单定位：外景 · 人榜。【登场跨度】全书共登场 4 章、累计提及 9 次；初见于 第3卷 · 第八十一章 照面，末见于 第3卷 · 第八十八章 狂猛无俦。【足迹与交集】主要活动于邺都（桓州府·周郡）、四秀山·浣花剑派、神都（大晋皇城）、长乐（封天台·飞雁湖）等处，核心关联人物包括孟奇、王载、孔昱、王策。【关键节点】代表性登场章节：第3卷《第八十一章 照面》；第3卷《第八十三章 素衣白裙招魂使》；第3卷《第八十七章 人榜之争》。",
+      "career_summary": "【身份与境界】隶属世家江湖（江湖 / 原著人物），境界/榜单定位：外景 · 人榜。【登场跨度】全书共登场 4 章、累计提及 9 次；初见于 第3卷 · 第八十一章 照面，末见于 第3卷 · 第八十八章 狂猛无俦。【足迹与交集】主要活动于邺都（桓州府·周郡）、四秀山·浣花剑派、神都（大晋皇城）、长乐（封天台·飞雁湖）等处，核心关联人物包括孟奇、王载、孔昱、王策。【关键节点】代表性登场章节：第3卷《第八十一章 照面》；第3卷《第八十三章 素衣白裙招魂使》；第3卷《第八十七章 人榜之争》。",
       "career_stages": [
         {
           "volume": 3,
@@ -172258,128 +171042,6 @@
       ]
     },
     {
-      "id": "char_375",
-      "name": "鹤童",
-      "aliases": [],
-      "camp": "诸天小世界",
-      "world_type": "小世界",
-      "world_name": "白蛇世界",
-      "world_camp": "人间凡俗",
-      "secret_org": "",
-      "faction": "白蛇仙府",
-      "realm": "未知",
-      "tier": "minor",
-      "portrait": "../assets/v6_bespoke/portraits/char_375.webp",
-      "portrait_stages": [],
-      "bio": "南极仙翁座下鹤童，白蛇故事中常随仙翁下界，参与赐药、点化与调解仙凡因果。",
-      "signatures": [],
-      "techniques_by_realm": {},
-      "career_summary": "【身份与境界】隶属诸天小世界（白蛇仙府），境界/榜单定位：未知。【登场跨度】全书共登场 1 章、累计提及 3 次；初见于 第8卷 · 第四十一章 越近道果越难言，末见于 第8卷 · 第四十一章 越近道果越难言。【足迹与交集】主要活动于昆仑·玉虚宫等处，核心关联人物包括元始天尊、孟奇、灵宝天尊、阿弥陀佛。【关键节点】代表性登场章节：第8卷《第四十一章 越近道果越难言》。",
-      "career_stages": [
-        {
-          "volume": 8,
-          "vol_title": "第八卷 · 玉虚新纪元始",
-          "era": "玉虚新纪",
-          "chap_count": 1,
-          "mentions": 3,
-          "locations": [
-            {
-              "poi_id": "poi_yuxugong",
-              "poi_name": "昆仑·玉虚宫"
-            }
-          ],
-          "companions": [
-            "元始天尊",
-            "孟奇",
-            "灵宝天尊",
-            "阿弥陀佛",
-            "道德天尊"
-          ],
-          "narrative": "在「第八卷 · 玉虚新纪元始」（玉虚新纪）阶段，共登场 1 章（提及 3 次），主要现身于昆仑·玉虚宫，同章交集较多的人物为元始天尊、孟奇、灵宝天尊、阿弥陀佛、道德天尊。关键节点章节包括《第四十一章 越近道果越难言》。"
-        }
-      ],
-      "mentions": 3,
-      "chapter_count": 1,
-      "volumes": [
-        8
-      ],
-      "first_chapter": "第8卷 · 第四十一章 越近道果越难言",
-      "last_chapter": "第8卷 · 第四十一章 越近道果越难言",
-      "locations": [
-        {
-          "poi_id": "poi_yuxugong",
-          "poi_name": "昆仑·玉虚宫",
-          "hits": 3,
-          "first_vol": 8
-        }
-      ],
-      "timeline": [
-        {
-          "volume": 8,
-          "chapter": "第四十一章 越近道果越难言",
-          "poi_id": "poi_yuxugong",
-          "poi_name": "昆仑·玉虚宫",
-          "companions": [
-            "元始天尊",
-            "孟奇",
-            "灵宝天尊",
-            "阿弥陀佛"
-          ]
-        }
-      ],
-      "relations": [
-        {
-          "target_id": "char_028",
-          "target_name": "元始天尊",
-          "type": "同章交集",
-          "weight": 3,
-          "curated": false
-        },
-        {
-          "target_id": "char_001",
-          "target_name": "孟奇",
-          "type": "同章交集",
-          "weight": 3,
-          "curated": false
-        },
-        {
-          "target_id": "char_029",
-          "target_name": "灵宝天尊",
-          "type": "同章交集",
-          "weight": 3,
-          "curated": false
-        },
-        {
-          "target_id": "char_022",
-          "target_name": "阿弥陀佛",
-          "type": "同章交集",
-          "weight": 3,
-          "curated": false
-        },
-        {
-          "target_id": "char_030",
-          "target_name": "道德天尊",
-          "type": "同章交集",
-          "weight": 2,
-          "curated": false
-        },
-        {
-          "target_id": "char_094",
-          "target_name": "三霄",
-          "type": "同章交集",
-          "weight": 2,
-          "curated": false
-        },
-        {
-          "target_id": "char_181",
-          "target_name": "金皇",
-          "type": "同章交集",
-          "weight": 2,
-          "curated": false
-        }
-      ]
-    },
-    {
       "id": "char_376",
       "name": "雷公",
       "aliases": [],
@@ -172697,7 +171359,7 @@
       "id": "char_517",
       "name": "王德钟",
       "aliases": [],
-      "camp": "玉虚主角团",
+      "camp": "魔门九幽",
       "world_type": "主世界",
       "world_name": "真实界",
       "world_camp": "世家江湖",
@@ -172710,7 +171372,7 @@
       "bio": "活跃于第4—4卷的原著人物（外景），常现于魔土（九幽裂隙）、长川（烟霞楼）、玉门关、玉皇山·玄天宗，与孟奇、段瑞、王思远、达摩等有同章交集。",
       "signatures": [],
       "techniques_by_realm": {},
-      "career_summary": "【身份与境界】隶属玉虚主角团（江湖 / 原著人物），境界/榜单定位：外景。【登场跨度】全书共登场 3 章、累计提及 3 次；初见于 第4卷 · 第五十二章 引“外魔”，末见于 第4卷 · 第五十五章 此刀初成。【足迹与交集】主要活动于魔土（九幽裂隙）、长川（烟霞楼）、玉门关、玉皇山·玄天宗等处，核心关联人物包括孟奇、段瑞、王思远、达摩。【关键节点】代表性登场章节：第4卷《第五十二章 引“外魔”》；第4卷《第五十三章 两边的联系》；第4卷《第五十五章 此刀初成》。",
+      "career_summary": "【身份与境界】隶属魔门九幽（江湖 / 原著人物），境界/榜单定位：外景。【登场跨度】全书共登场 3 章、累计提及 3 次；初见于 第4卷 · 第五十二章 引“外魔”，末见于 第4卷 · 第五十五章 此刀初成。【足迹与交集】主要活动于魔土（九幽裂隙）、长川（烟霞楼）、玉门关、玉皇山·玄天宗等处，核心关联人物包括孟奇、段瑞、王思远、达摩。【关键节点】代表性登场章节：第4卷《第五十二章 引“外魔”》；第4卷《第五十三章 两边的联系》；第4卷《第五十五章 此刀初成》。",
       "career_stages": [
         {
           "volume": 4,
@@ -173063,7 +171725,7 @@
       "aliases": [
         "绝命神捕"
       ],
-      "camp": "玉虚主角团",
+      "camp": "大晋大周",
       "world_type": "主世界",
       "world_name": "真实界",
       "world_camp": "大晋大周",
@@ -173076,7 +171738,7 @@
       "bio": "绰号「绝命神捕」，活跃于第4—4卷的原著人物（未知），常现于神都（大晋皇城）、平津（崔氏）、琅琊（余湖阮氏）、纯阳宗，与孟奇、柳生明、赵恒、苏越等有同章交集。",
       "signatures": [],
       "techniques_by_realm": {},
-      "career_summary": "【身份与境界】隶属玉虚主角团（江湖 / 原著人物），境界/榜单定位：未知。江湖称「绝命神捕」。【登场跨度】全书共登场 2 章、累计提及 3 次；初见于 第4卷 · 第三百四十七章 一人当一派，末见于 第4卷 · 第三百四十八章 查阅卷宗。【足迹与交集】主要活动于神都（大晋皇城）、平津（崔氏）、琅琊（余湖阮氏）、纯阳宗等处，核心关联人物包括孟奇、柳生明、赵恒、苏越。【关键节点】代表性登场章节：第4卷《第三百四十七章 一人当一派》；第4卷《第三百四十八章 查阅卷宗》。",
+      "career_summary": "【身份与境界】隶属大晋大周（江湖 / 原著人物），境界/榜单定位：未知。江湖称「绝命神捕」。【登场跨度】全书共登场 2 章、累计提及 3 次；初见于 第4卷 · 第三百四十七章 一人当一派，末见于 第4卷 · 第三百四十八章 查阅卷宗。【足迹与交集】主要活动于神都（大晋皇城）、平津（崔氏）、琅琊（余湖阮氏）、纯阳宗等处，核心关联人物包括孟奇、柳生明、赵恒、苏越。【关键节点】代表性登场章节：第4卷《第三百四十七章 一人当一派》；第4卷《第三百四十八章 查阅卷宗》。",
       "career_stages": [
         {
           "volume": 4,

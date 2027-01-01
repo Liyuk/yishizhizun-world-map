@@ -5,6 +5,7 @@ from __future__ import annotations
 import pathlib
 import re
 import shutil
+import subprocess
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -24,9 +25,24 @@ WEB_FILES = [
     "wiki_data.js",
     "features_data.js",
     "arena.js",
+    "asset_manifest.json",
 ]
-TEXT_EXTS = {".html", ".js", ".css"}
+TEXT_EXTS = {".html", ".js", ".css", ".json"}
 REF_PATTERN = re.compile(r"\.\./assets/[A-Za-z0-9_./\-]+")
+CACHE_BUST_FILES = {"index.html", "wiki.html", "app.js", "wiki.js"}
+CACHE_BUST_RE = re.compile(r"\?v=\d+")
+
+
+def get_build_ver() -> str:
+    try:
+        out = subprocess.check_output(
+            ["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, text=True, stderr=subprocess.DEVNULL
+        ).strip()
+        if out:
+            return out
+    except Exception:
+        pass
+    return "v826"
 
 
 def copy_file(src: pathlib.Path, dst: pathlib.Path) -> int:
@@ -122,12 +138,15 @@ def main() -> int:
         copied_rel.add("og_cover.jpg")
         file_count += 1
 
-    # 4. Rewrite ../assets/ -> ./assets/ in all dist text files
+    # 4. Rewrite ../assets/ -> ./assets/ in all dist text files & unify ?v= cache-buster
+    build_ver = get_build_ver()
     leftover = []
     for f in DIST_DIR.iterdir():
         if f.is_file() and f.suffix.lower() in TEXT_EXTS:
             txt = f.read_text(encoding="utf-8")
             updated = txt.replace("../assets/", "./assets/")
+            if f.name in CACHE_BUST_FILES:
+                updated = CACHE_BUST_RE.sub(f"?v={build_ver}", updated)
             if updated != txt:
                 f.write_text(updated, encoding="utf-8")
             if "../assets/" in updated:
@@ -137,7 +156,7 @@ def main() -> int:
     (DIST_DIR / ".nojekyll").write_text("", encoding="utf-8")
     file_count += 1
 
-    print(f"dist/ build OK: {file_count} files | {total_bytes / (1024 * 1024):.2f} MB")
+    print(f"dist/ build OK: {file_count} files | {total_bytes / (1024 * 1024):.2f} MB | ver={build_ver}")
     print(f"Copied assets: {len(copied_rel)} files | Missing direct refs: {len(missing)}")
     if missing:
         print(f"[ERROR] Missing {len(missing)} direct asset ref(s): {missing[:10]}", file=sys.stderr)

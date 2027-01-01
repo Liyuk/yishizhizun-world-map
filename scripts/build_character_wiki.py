@@ -1577,9 +1577,140 @@ def main():
             "realm": "外景",
             "bio": "九乡任务世界聚神庄庄主，历代最强天元皇者，突破外景后发疯入山。",
         },
+        # Top-20 high-mention template-bio enrichments
+        "char_487": {
+            "camp": "魔门九幽",
+            "faction": "灭天门 / 魔道",
+            "realm": "传说",
+            "bio": "绰号「百缺天魔」，魔道巨擘，多次与孟奇及正道周旋。",
+        },
+        "char_477": {
+            "camp": "魔门九幽",
+            "faction": "九幽 / 海外魔道",
+            "realm": "法身",
+            "bio": "绰号「阴祖」，修习幽冥阴寒魔功的法身强者。",
+        },
+        "char_505": {
+            "camp": "世家江湖",
+            "faction": "术数奇人",
+            "realm": "传说",
+            "bio": "绰号「数圣」，精擅术数推演之传说境奇人，非彼岸大能。",
+        },
+        "char_478": {
+            "camp": "大晋大周",
+            "faction": "六扇门 / 仙迹",
+            "realm": "法身",
+            "add_aliases": ["广成天尊（仙迹）"],
+            "bio": "大晋六扇门血牙神捕，在仙迹持「广成天尊」称号。",
+        },
+        "char_504": {
+            "camp": "太古彼岸",
+            "faction": "梅山 / 妖族",
+            "realm": "造化",
+            "bio": "梅山大圣，上古妖族造化境大能，后与孟奇并肩应对末劫。",
+        },
+        "char_492": {
+            "camp": "大晋大周",
+            "faction": "大晋江湖 / 朝廷",
+            "realm": "外景",
+            "bio": "大晋中州活跃的外景强者，卷三茂陵与神都风云亲历者。",
+        },
+        "char_536": {
+            "camp": "世家江湖",
+            "faction": "江湖散修",
+            "realm": "外景",
+            "bio": "绰号「刀疤」，活跃于神都与江东的江湖好手。",
+        },
+        "char_498": {
+            "camp": "世家江湖",
+            "faction": "江湖奇人",
+            "realm": "外景",
+            "bio": "绰号「盗王」，轻功与潜行冠绝江湖的外景奇人。",
+        },
+        "char_483": {
+            "camp": "大晋大周",
+            "faction": "大晋皇室",
+            "realm": "法身",
+            "bio": "大晋皇室秦王，号「八极天龙」，皇室法身强者。",
+        },
+        "char_511": {
+            "camp": "世家江湖",
+            "faction": "周郡王氏",
+            "realm": "外景",
+            "bio": "桓州周郡王氏英杰，曾活跃于邺都与人榜风云。",
+        },
+        "char_515": {
+            "camp": "世家江湖",
+            "faction": "神都苏氏",
+            "realm": "开窍",
+            "bio": "神威侯苏离之子、神都苏氏子弟，与苏子远（孟奇）同族。",
+        },
+        "char_530": {
+            "camp": "世家江湖",
+            "faction": "刀道名宿",
+            "realm": "外景",
+            "bio": "绰号「天刀」，以凌厉刀道闻名江湖的宗师级人物。",
+        },
+        "char_560": {
+            "camp": "诸天小世界",
+            "faction": "诸天强者",
+            "realm": "法身",
+            "bio": "绰号「混世金仙」，活跃于诸天星海与二十八界的法身强者。",
+        },
+        "char_495": {
+            "camp": "世家江湖",
+            "faction": "江湖名宿",
+            "realm": "外景",
+            "bio": "绰号「红酥手」，卷三活跃于华洲与神都的外景女侠。",
+        },
+        "char_500": {
+            "camp": "世家江湖",
+            "faction": "江湖剑修",
+            "realm": "外景",
+            "bio": "绰号「八荒伏魔剑」，卷四西域与中州活跃的外景剑修。",
+        },
+        "char_545": {
+            "camp": "世家江湖",
+            "faction": "江东名医",
+            "realm": "外景",
+            "bio": "绰号「九不神医」，医术高绝、性情奇特的江东名医。",
+        },
+        "char_499": {
+            "camp": "大晋大周",
+            "faction": "六扇门",
+            "realm": "外景巅峰",
+            "bio": "大晋六扇门「金眼神捕」，坐镇神都与江东缉凶。",
+        },
+        "char_494": {
+            "camp": "世家江湖",
+            "faction": "桓州江湖",
+            "realm": "外景",
+            "bio": "绰号「赤阳剑」，卷三活跃于邺都与桓州的外景剑客。",
+        },
+        "char_506": {
+            "camp": "道门昆仑",
+            "faction": "封神世界 / 孟奇化身",
+            "realm": "传说",
+            "bio": "孟奇在封神世界之化身，成为新的大道化身（非道德天尊本尊）。",
+        },
+        "char_534": {
+            "camp": "世家江湖",
+            "faction": "桓州江湖",
+            "realm": "外景",
+            "bio": "绰号「落花公子」，活跃于邺都与桓州的年轻外景名宿。",
+        },
+    }
+
+    # Non-canon 白蛇 entries (4) + zero-hit filler entries (16) = 20 removed post-ID-assignment
+    CANON_REMOVALS = {
+        "char_206", "char_207", "char_208", "char_375",
+        "char_038", "char_044", "char_055", "char_056", "char_057",
+        "char_076", "char_084", "char_085", "char_095", "char_096",
+        "char_200", "char_201", "char_202", "char_204", "char_205", "char_211",
     }
 
     r_by_id = {c["id"]: c for c in roster}
+    removed_names = {r_by_id[rid]["name"] for rid in CANON_REMOVALS if rid in r_by_id}
     # Strip extraction garbage aliases across entire roster first
     for c in roster:
         c["aliases"] = [a for a in (c.get("aliases") or []) if a not in GARBAGE_ALIASES]
@@ -1602,18 +1733,18 @@ def main():
             if rel not in pri["curated_relations"]:
                 pri["curated_relations"].append(rel)
 
-    # Remove merged duplicates from roster
-    roster = [c for c in roster if c["id"] not in CANON_MERGES]
+    # Remove merged duplicates & non-canon/0-hit entries from roster
+    roster = [c for c in roster if c["id"] not in CANON_MERGES and c["id"] not in CANON_REMOVALS]
     r_by_id = {c["id"]: c for c in roster}
 
-    # Rewrite curated_relations targeting merged duplicate names, dedup, drop self-loops
+    # Rewrite curated_relations targeting merged duplicate names, drop removed/self-loops
     for c in roster:
         new_rels = []
         seen_rel = set()
         for rel in c.get("curated_relations") or []:
             if isinstance(rel, (tuple, list)) and len(rel) >= 2:
                 tgt = dup_name_to_primary.get(rel[0], rel[0])
-                if tgt == c["name"]:
+                if tgt == c["name"] or tgt in removed_names:
                     continue
                 key = (tgt, rel[1])
                 if key not in seen_rel:

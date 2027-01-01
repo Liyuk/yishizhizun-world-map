@@ -56,9 +56,27 @@
     return 8;
   }
   let wikiVolume = getInitialVol();
+  let spoilerSafe = false;
+  try { spoilerSafe = localStorage.getItem("yszz_spoiler_safe") === "1"; } catch (_) {}
   let outlineVol = Math.min(9, wikiVolume);
   const volSel = document.getElementById("wikiVolSelect");
   const btnBackToMap = document.getElementById("btnBackToMap");
+  if (volSel && volSel.parentElement) {
+    const spBtn = document.createElement("button");
+    spBtn.type = "button";
+    spBtn.id = "btnSpoilerSafe";
+    spBtn.className = "spoiler-toggle-btn" + (spoilerSafe ? " active" : "");
+    spBtn.textContent = spoilerSafe ? "防剧透: 开" : "防剧透: 关";
+    spBtn.title = "开启后按当前卷次折叠后续卷次的生平、时间线与足迹";
+    spBtn.onclick = () => {
+      spoilerSafe = !spoilerSafe;
+      try { localStorage.setItem("yszz_spoiler_safe", spoilerSafe ? "1" : "0"); } catch (_) {}
+      spBtn.classList.toggle("active", spoilerSafe);
+      spBtn.textContent = spoilerSafe ? "防剧透: 开" : "防剧透: 关";
+      if (activeView === "wiki" && activeCharId) renderProfile(activeCharId);
+    };
+    volSel.parentElement.insertBefore(spBtn, volSel.nextSibling);
+  }
   function syncBackLink() {
     if (btnBackToMap) btnBackToMap.setAttribute("href", `index.html?v=820&vol=${wikiVolume}`);
   }
@@ -386,7 +404,10 @@
     const tierLabel = { core: "核心人物", major: "重要人物", supporting: "原著配角", minor: "全书收录" }[c.tier] || "人物";
     const volRange = c.volumes.length ? `第 ${c.volumes.join("、")} 卷` : "暂未分卷";
 
-    const locCards = (c.locations || []).map((l) => `
+    const cnNumsVol = ["", "一", "二", "三", "四", "五", "六", "七", "八"];
+    const allLocs = c.locations || [];
+    const visLocs = spoilerSafe ? allLocs.filter((l) => !l.first_vol || l.first_vol <= wikiVolume) : allLocs;
+    const locCards = visLocs.map((l) => `
       <a class="loc-card" href="index.html?v=820&vol=${wikiVolume}#/poi/${encodeURIComponent(l.poi_id)}" title="在世界地图上定位">
         <strong>${l.poi_name}</strong>
         <small>首现第 ${l.first_vol} 卷 · 共 ${l.hits} 处交集 → 定位地图</small>
@@ -401,7 +422,12 @@
       </div>
     `).join("");
 
-    const visTimeline = (c.timeline || []).filter((t) => wikiVolume >= 8 || !t.volume || t.volume <= wikiVolume);
+    const allStages = c.career_stages || [];
+    const hiddenCount = (spoilerSafe ? (allLocs.length - visLocs.length) + allStages.filter((s) => s.volume && s.volume > wikiVolume).length + (c.timeline || []).filter((t) => t.volume && t.volume > wikiVolume).length : 0);
+    const spoilerBanner = hiddenCount > 0
+      ? `<div class="spoiler-banner">已开启防剧透（当前卷${cnNumsVol[wikiVolume] || wikiVolume}）：已折叠 ${hiddenCount} 项后续卷次的生平、时间线与足迹。</div>`
+      : "";
+    const visTimeline = (c.timeline || []).filter((t) => !spoilerSafe || wikiVolume >= 8 || !t.volume || t.volume <= wikiVolume);
     const tlItems = visTimeline.map((t) => {
       const locBadge = t.poi_id
         ? `<a class="tl-loc-link" href="index.html?v=820&vol=${wikiVolume}#/poi/${encodeURIComponent(t.poi_id)}">⌖ ${t.poi_name}</a>`
@@ -447,6 +473,7 @@
           <div class="profile-seal">${tierLabel}</div>
         </div>
         <p class="profile-bio">${c.bio}</p>
+        ${spoilerBanner}
         <div class="profile-meta-line">活跃卷次：${volRange} ｜ 首见：${c.first_chapter || "—"} ｜ 末见：${c.last_chapter || "—"}</div>
       </div>
 
@@ -482,7 +509,7 @@
           }).join("") + `</div></div>`;
         })()}
         <div class="stage-grid">
-          ${(c.career_stages || []).filter((st) => wikiVolume >= 8 || !st.volume || st.volume <= wikiVolume).map((st) => `
+          ${(c.career_stages || []).filter((st) => !spoilerSafe || wikiVolume >= 8 || !st.volume || st.volume <= wikiVolume).map((st) => `
             <div class="stage-card">
               <div class="stage-head">
                 <span class="tl-vol">${st.volume === 9 ? "番外" : `第${st.volume}卷`}</span>
@@ -900,7 +927,7 @@
     const clean = name.split("（")[0].trim();
     return lookupMap.has(clean)
       ? `<a class="codex-link" href="#/char/${encodeURIComponent(clean)}">${name}</a>`
-      : `<span class="codex-link">${name}</span>`;
+      : `<span class="codex-link is-plain">${name}</span>`;
   }
   function locChip(pid, pname) {
     return pid ? `<a class="codex-link loc" href="index.html?v=820&vol=${wikiVolume}#/poi/${encodeURIComponent(pid)}">⌖ ${escapeHtml(pname || pid)}</a>` : "";
@@ -1455,6 +1482,69 @@
       b.onclick = () => { karmaSelectedId = b.dataset.kmJump; renderKarma(); };
     });
   }
+
+  // Global Quick-Search Modal (Cmd/Ctrl + K)
+  (function initWikiCmdK() {
+    let overlay = null;
+    let selIdx = 0;
+    let results = [];
+    const buildIndex = () => {
+      const items = [];
+      (DATA.characters || []).forEach((c) => {
+        const als = (c.aliases || []).join(" ");
+        items.push({ kind: "人物", label: c.name, sub: `${c.faction || c.camp || ""}${als ? " · " + als : ""}`, run: () => { activeCharId = c.id; setView("wiki", true); } });
+      });
+      const A = CODEX.arsenal || {};
+      (A.weapons || []).forEach((w) => items.push({ kind: "神兵", label: w.name, sub: w.tier || w.desc || "", run: () => { arsenalMode = "weapons"; arsenalQuery = w.name; setView("arsenal", true); } }));
+      (A.manuals || []).forEach((m) => items.push({ kind: "绝学", label: m.name, sub: m.school || m.tier || "", run: () => { arsenalMode = "manuals"; arsenalQuery = m.name; setView("arsenal", true); } }));
+      (CODEX.factions || []).forEach((f) => items.push({ kind: "势力", label: f.name, sub: f.group || "", run: () => { factionCamp = "all"; setView("factions", true); } }));
+      (CODEX.rankings || []).forEach((r) => items.push({ kind: "榜单", label: r.title, sub: `卷${r.volume}天地人榜`, run: () => { rankingVol = r.volume; setView("rankings", true); } }));
+      return items;
+    };
+    const renderList = (ul) => {
+      if (!results.length) { ul.innerHTML = `<div class="cmdk-empty">未找到匹配结果</div>`; return; }
+      ul.innerHTML = results.map((it, i) => `<div class="cmdk-item${i === selIdx ? " active" : ""}" data-ci="${i}"><span class="cmdk-kind">${escapeHtml(it.kind)}</span><span class="cmdk-label">${escapeHtml(it.label)}</span><span class="cmdk-sub">${escapeHtml(String(it.sub).slice(0, 44))}</span></div>`).join("");
+      ul.querySelectorAll(".cmdk-item").forEach((el) => {
+        el.onclick = () => { const it = results[parseInt(el.dataset.ci, 10)]; close(); if (it) it.run(); };
+      });
+    };
+    const close = () => { if (overlay) overlay.classList.remove("open"); };
+    const open = () => {
+      if (!overlay) {
+        const all = buildIndex();
+        overlay = document.createElement("div");
+        overlay.id = "cmdkOverlay";
+        overlay.className = "cmdk-overlay";
+        overlay.innerHTML = `<div class="cmdk-box" role="dialog" aria-modal="true"><input class="cmdk-input" type="text" placeholder="速查人物、神兵、绝学、势力、榜单… (ESC 关闭)" /><div class="cmdk-list"></div></div>`;
+        document.body.appendChild(overlay);
+        const inp = overlay.querySelector(".cmdk-input");
+        const ul = overlay.querySelector(".cmdk-list");
+        const update = () => {
+          const q = inp.value.trim().toLowerCase();
+          results = (q ? all.filter((it) => it.label.toLowerCase().includes(q) || String(it.sub).toLowerCase().includes(q)) : all).slice(0, 12);
+          selIdx = 0;
+          renderList(ul);
+        };
+        inp.addEventListener("input", update);
+        inp.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowDown") { e.preventDefault(); selIdx = Math.min(results.length - 1, selIdx + 1); renderList(ul); }
+          else if (e.key === "ArrowUp") { e.preventDefault(); selIdx = Math.max(0, selIdx - 1); renderList(ul); }
+          else if (e.key === "Enter" && results[selIdx]) { e.preventDefault(); const it = results[selIdx]; close(); it.run(); }
+        });
+        overlay.addEventListener("click", (e) => { if (e.target === overlay) close(); });
+        overlay._update = update;
+        overlay._inp = inp;
+      }
+      overlay.classList.add("open");
+      overlay._inp.value = "";
+      overlay._update();
+      overlay._inp.focus();
+    };
+    document.addEventListener("keydown", (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); if (overlay && overlay.classList.contains("open")) close(); else open(); }
+      else if (e.key === "Escape" && overlay && overlay.classList.contains("open")) close();
+    });
+  })();
 
   // Boot
   resolveHash();
