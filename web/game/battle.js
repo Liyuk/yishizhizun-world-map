@@ -1199,6 +1199,7 @@
   }
 
   function onLeave() {
+    if (window.GameBattleModes) window.GameBattleModes.onLeave();
     stopLoop();
     if (autoToggle) autoToggle.checked = false;
     if (match?.ended && !arenaMode) finishIfNeeded();
@@ -1248,7 +1249,40 @@
       }
     } else startCampaign(opts);
     fx()?.resize();
+    if (window.GameBattleModes) {
+      window.GameBattleModes.afterEnter({ arena: arenaMode, resumed: canResume(opts.resume) });
+    }
   }
+
+  // 战斗方式桥：外部模式（如斗地主）读写同一场 match，并走同一个结算出口
+  function setRatio(f, ratio) {
+    const r = Math.max(0, Math.min(1, Number(ratio)));
+    f.outerDamage = Math.round(f.maxOuter * (1 - r));
+    f.innerDamage = Math.round(f.maxInner * (1 - r));
+  }
+  const modeBridge = {
+    root: () => root,
+    getMatch: () => match,
+    getMode: () => mode,
+    getMissionContext: () => missionContext,
+    pauseTaiwu() { stopLoop(); if (match) match.paused = true; },
+    applyDamage(res) {
+      if (!match || arenaMode) return;
+      if (res.playerHpRatio != null) setRatio(match.left, res.playerHpRatio);
+      if (res.enemyHpRatio != null) setRatio(match.right, res.enemyHpRatio);
+      syncBattleState();
+    },
+    settleExternal(res) {
+      if (!match || arenaMode || !res) return;
+      modeBridge.applyDamage(res);
+      match.ended = true;
+      match.winner = res.retreat ? "right" : res.winner === "right" ? "right" : "left";
+      match.endReason = res.retreat ? "retreat" : "defeat";
+      match.paused = true;
+      settled = false;
+      finishIfNeeded();
+    }
+  };
 
   function captureSave() {
     if (!match || arenaMode) return null;
@@ -1280,5 +1314,5 @@
     window.GameRouter.go("battle", { arenaMode: true });
   }
 
-  window.GameBattle = { captureSave, canResume, init, onEnter, onLeave, render, setFighters, openArena };
+  window.GameBattle = { modeBridge, captureSave, canResume, init, onEnter, onLeave, render, setFighters, openArena };
 })();
