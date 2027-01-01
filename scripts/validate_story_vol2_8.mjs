@@ -1,0 +1,280 @@
+#!/usr/bin/env node
+import fs from "node:fs";
+import path from "node:path";
+import vm from "node:vm";
+import { fileURLToPath } from "node:url";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, "..");
+
+const errors = [];
+const warnings = [];
+
+// 1. Load data & references
+const storyData = JSON.parse(fs.readFileSync(path.join(ROOT, "data/game_story_vol2_8.json"), "utf8"));
+const timeline = JSON.parse(fs.readFileSync(path.join(ROOT, "data/game_timeline.json"), "utf8"));
+const achievements = JSON.parse(fs.readFileSync(path.join(ROOT, "data/game_achievements.json"), "utf8"));
+const graph = JSON.parse(fs.readFileSync(path.join(ROOT, "data/game_world_graph.json"), "utf8"));
+const wikiRaw = JSON.parse(fs.readFileSync(path.join(ROOT, "data/character_wiki.json"), "utf8"));
+const chars = Array.isArray(wikiRaw) ? wikiRaw : (wikiRaw.characters || Object.values(wikiRaw));
+const npcSet = new Set(chars.map(c => c.name));
+
+// Load WORLD_DATA
+const wdSb = { window: {} };
+vm.runInNewContext(fs.readFileSync(path.join(ROOT, "web/data.js"), "utf8"), wdSb);
+const worldData = wdSb.window.WORLD_DATA;
+const poiSet = new Set(worldData.pois.map(p => p.id));
+const interiorMaps = worldData.interior_maps || {};
+
+// BFS reachability from poi_shaolin in game_world_graph.json
+const adj = new Map();
+for (const rt of graph.routes || []) {
+  if (!adj.has(rt.from)) adj.set(rt.from, []);
+  if (!adj.has(rt.to)) adj.set(rt.to, []);
+  adj.get(rt.from).push(rt.to);
+  adj.get(rt.to).push(rt.from);
+}
+const reachable = new Set(["poi_shaolin"]);
+const queue = ["poi_shaolin"];
+while (queue.length) {
+  const u = queue.shift();
+  for (const v of adj.get(u) || []) {
+    if (!reachable.has(v)) {
+      reachable.add(v);
+      queue.push(v);
+    }
+  }
+}
+
+// 2. Pure capability layer boundary checks on web/game/story_vol2_8.js
+const capSrc = fs.readFileSync(path.join(ROOT, "web/game/story_vol2_8.js"), "utf8");
+if (/\b(document|innerHTML|querySelector|createElement|HTMLElement|localStorage)\b/.test(capSrc)) {
+  errors.push("CAPABILITY_VIOLATION: web/game/story_vol2_8.js references DOM/storage");
+}
+if (/Math\.random\s*\(/.test(capSrc)) {
+  errors.push("CAPABILITY_VIOLATION: web/game/story_vol2_8.js uses Math.random()");
+}
+if (/\b(PIXI|gsap|Howl|Leaflet)\b/.test(capSrc)) {
+  errors.push("CAPABILITY_VIOLATION: web/game/story_vol2_8.js references vendor");
+}
+
+// 3. Structural validation of all quests
+const qMap = new Map();
+for (const q of storyData.quests || []) {
+  if (qMap.has(q.id)) errors.push("DUPLICATE_QUEST_ID: " + q.id);
+  qMap.set(q.id, q);
+}
+
+for (const q of storyData.quests || []) {
+  if (!poiSet.has(q.poiId)) errors.push("MISSING_POI: " + q.id + " -> " + q.poiId);
+  const triggers = q.triggerPoiIds || [q.poiId];
+  let anyReachable = false;
+  for (const tp of triggers) {
+    if (!poiSet.has(tp)) errors.push("MISSING_TRIGGER_POI: " + q.id + " -> " + tp);
+    if (reachable.has(tp)) anyReachable = true;
+  }
+  if (!anyReachable) errors.push("UNREACHABLE_QUEST_POI: " + q.id + " (" + triggers.join(",") + ")");
+
+  for (const n of q.keyNpcs || []) {
+    if (!npcSet.has(n)) errors.push("MISSING_NPC: " + q.id + " -> " + n);
+  }
+  for (const pre of q.prereqQuestIds || []) {
+    if (pre !== "m_shaolin_05" && !qMap.has(pre)) errors.push("BROKEN_PREREQ: " + q.id + " -> " + pre);
+  }
+  if (q.nextQuestId && !qMap.has(q.nextQuestId)) {
+    errors.push("BROKEN_NEXT_QUEST: " + q.id + " -> " + q.nextQuestId);
+  }
+  if (Array.isArray(q.buildingIds) && q.buildingIds.length) {
+    const validBlds = new Set();
+    for (const tp of triggers) {
+      for (const b of (interiorMaps[tp]?.buildings || [])) validBlds.add(b.id);
+    }
+    for (const bId of q.buildingIds) {
+      if (!validBlds.has(bId)) errors.push("INVALID_BUILDING: " + q.id + " -> " + bId);
+    }
+  }
+  if (!q.scenarioVariants?.reincarnator?.summary || !q.scenarioVariants?.mengqi?.summary) {
+    errors.push("MISSING_SCENARIO_VARIANTS: " + q.id);
+  }
+  if (!Array.isArray(q.actions) || !q.actions.length) {
+    errors.push("MISSING_ACTIONS: " + q.id);
+  }
+}
+
+// Verify contiguous main chain from m_hanhai_01 -> m_vol8_03
+let cur = qMap.get("m_hanhai_01");
+const chain = [];
+const visited = new Set();
+while (cur) {
+  if (visited.has(cur.id)) {
+    errors.push("CYCLE_IN_MAIN_CHAIN: " + cur.id);
+    break;
+  }
+  visited.add(cur.id);
+  chain.push(cur.id);
+  cur = cur.nextQuestId ? qMap.get(cur.nextQuestId) : null;
+}
+const mainQuests = storyData.quests.filter(q => q.category === "sect");
+if (chain.length !== mainQuests.length) {
+  errors.push("MAIN_CHAIN_LENGTH_MISMATCH: chain=" + chain.length + " vs sectQuests=" + mainQuests.length);
+}
+if (chain[chain.length - 1] !== "m_vol8_03") {
+  errors.push("MAIN_CHAIN_END_MISMATCH: ends at " + chain[chain.length - 1]);
+}
+
+// Verify timeline & achievement quest alignment
+for (const c of timeline.chapters || []) {
+  if (c.stage >= 2 && !qMap.has(c.requiredQuestId)) {
+    errors.push("TIMELINE_QUEST_MISSING: " + c.id + " -> " + c.requiredQuestId);
+  }
+}
+const achList = Array.isArray(achievements) ? achievements : (achievements.achievements || []);
+for (const a of achList) {
+  if (a.condition?.type === "quest_done_any" && a.id === "ach_main_vol2") {
+    if (!a.condition.ids.some(id => qMap.has(id))) {
+      errors.push("ACHIEVEMENT_QUEST_MISSING: " + a.id);
+    }
+  }
+}
+
+// 4. Real combat engine win-rate simulation for each volume boss (Vol 2-8)
+let seed = 20270101;
+const ctx = {
+  console, Math, Date, Object, Array, Number, String, Boolean, Set, Map, JSON, RegExp, Error, parseInt, parseFloat, isNaN, isFinite,
+  localStorage: { _d: {}, getItem(k){ return this._d[k] ?? null; }, setItem(k,v){ this._d[k] = String(v); }, removeItem(k){ delete this._d[k]; } },
+  document: { addEventListener(){}, getElementById(){ return null; }, querySelector(){ return null; }, querySelectorAll(){ return []; } },
+  location: { search: "", hash: "" },
+  addEventListener(){},
+  setTimeout, clearTimeout, URLSearchParams
+};
+ctx.Math = Object.create(Math);
+ctx.Math.random = () => {
+  seed = (seed + 0x6D2B79F5) | 0;
+  let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+};
+ctx.window = ctx;
+ctx.globalThis = ctx;
+vm.createContext(ctx);
+
+for (const f of [
+  "web/data.js",
+  "web/wiki_data.js",
+  "web/codex_data.js",
+  "web/game/calendar.js",
+  "web/game/weather.js",
+  "web/game/talents.js",
+  "web/game/items.js",
+  "web/game/state.js",
+  "web/game/combat_engine.js"
+]) {
+  vm.runInContext(fs.readFileSync(path.join(ROOT, f), "utf8"), ctx, { filename: f });
+}
+
+const weatherJson = JSON.parse(fs.readFileSync(path.join(ROOT, "data/game_weather.json"), "utf8"));
+const talentsJson = JSON.parse(fs.readFileSync(path.join(ROOT, "data/game_talents.json"), "utf8"));
+if (ctx.GameWeather.setData) ctx.GameWeather.setData(weatherJson);
+if (ctx.GameTalents.loadData) ctx.GameTalents.loadData(talentsJson); else if (ctx.GameTalents.setData) ctx.GameTalents.setData(talentsJson);
+
+const gs = ctx.GameState;
+const ce = ctx.GameCombatEngine;
+gs.init();
+
+// Validate all item rewards exist in GameItems
+for (const q of storyData.quests) {
+  for (const it of q.itemRewards || []) {
+    if (!ctx.GameItems.getItem(it.id)) {
+      errors.push("UNKNOWN_ITEM_REWARD: " + q.id + " -> " + it.id);
+    }
+  }
+}
+
+const VOLUME_BOSS_IDS = [
+  { vol: 2, questId: "m_hanhai_04", playerRealm: "开窍", stage: 2 },
+  { vol: 3, questId: "m_vol3_04", playerRealm: "外景", stage: 3 },
+  { vol: 4, questId: "m_vol4_04", playerRealm: "外景", stage: 4 },
+  { vol: 5, questId: "m_vol5_04", playerRealm: "法身", stage: 5 },
+  { vol: 6, questId: "m_vol6_03", playerRealm: "传说", stage: 6 },
+  { vol: 7, questId: "m_vol7_03", playerRealm: "造化", stage: 7 },
+  { vol: 8, questId: "m_vol8_02", playerRealm: "彼岸", stage: 7 }
+];
+
+const TRIALS = Number(process.env.TRIALS) || 80;
+
+function runCasualTrial(playerRealm, bossSpec) {
+  const realmIdx = ce.realmIndexOf(playerRealm);
+  const bossRealmIdx = ce.realmIndexOf(bossSpec.realm || playerRealm);
+  gs.initNewGame({ name: "试剑客", destinyTrait: "江湖散修", weapon: "刀", spawnPoiId: "poi_shaolin" });
+  const state = gs.get();
+  const attrBase = 60 + realmIdx * 8;
+  state.realm = playerRealm;
+  state.attrs = { gengu: attrBase, bili: attrBase, shenfa: attrBase, zhenqi: attrBase, wuxing: attrBase, dingli: attrBase };
+  state.equipment = { ...state.equipment, weaponShort: "orig_river_blade", weaponMid: "orig_tide_sword", armor: "orig_cotton_robe" };
+  state.equippedTechniques = { cuipo1: "燃木刀法", cuipo2: "阿难破戒刀法", huti: "铁布衫", qingling: "如影随形腿", tiaoxi: "吐纳诀" };
+  state.techniquePractice = { "燃木刀法": 60, "阿难破戒刀法": 45, "铁布衫": 35, "吐纳诀": 35 };
+  state.inventory = [{ id: "orig_med_bruise", qty: 2 }, { id: "orig_med_qi", qty: 2 }];
+  state.innateTraits = ["tr_iron_arm", "tr_lucky_star", "tr_reckless_chop", "tr_empty_purse"];
+
+  const left = ce.cfgFromGameState("left");
+  left.realmIdx = realmIdx;
+  left.outer = 100;
+  left.inner = 100;
+  left.parts = undefined;
+
+  const right = {
+    id: "boss_" + bossSpec.name,
+    name: bossSpec.name,
+    realm: bossSpec.realm,
+    realmIdx: bossRealmIdx,
+    weaponKind: bossSpec.weaponKind || "blade",
+    boss: true,
+    sparScale: Number(bossSpec.sparScale) || 0.82
+  };
+  const match = ce.createMatch({
+    fieldId: bossSpec.fieldId || "default",
+    left,
+    right,
+    weather: { id: "clear", name: weatherJson.weathers.clear.name },
+    aiLeft: true,
+    aiRight: true,
+    aiLeftProfile: "casual",
+    aiRightProfile: "enemy"
+  });
+  match.paused = false;
+  let steps = 0;
+  while (!match.ended && steps < 2400) {
+    ce.step(match, 60);
+    steps++;
+  }
+  return match.winner === "left";
+}
+
+console.log("=== Vol 2-8 Boss Win-Rate Simulation (Casual Player, " + TRIALS + " trials/boss) ===");
+const simResults = [];
+for (const entry of VOLUME_BOSS_IDS) {
+  const q = qMap.get(entry.questId);
+  if (!q || !q.boss) {
+    errors.push("MISSING_VOLUME_BOSS: " + entry.questId);
+    continue;
+  }
+  let wins = 0;
+  for (let t = 0; t < TRIALS; t++) {
+    if (runCasualTrial(entry.playerRealm, q.boss)) wins++;
+  }
+  const rate = Math.round((wins / TRIALS) * 1000) / 10;
+  simResults.push({ vol: entry.vol, questId: entry.questId, boss: q.boss.name, realm: q.boss.realm, sparScale: q.boss.sparScale, wins, trials: TRIALS, winRate: rate });
+  console.log(`Vol ${entry.vol} | ${entry.questId} | ${q.boss.name} (${q.boss.realm}, scale=${q.boss.sparScale}) -> ${wins}/${TRIALS} (${rate}%)`);
+  if (rate < 60) {
+    errors.push(`WINRATE_BELOW_60: Vol ${entry.vol} ${entry.questId} (${q.boss.name}) = ${rate}% < 60%`);
+  }
+}
+
+console.log("\n=== Summary ===");
+console.log("Total quests:", storyData.quests.length, "| Main chain:", chain.length, "| Side:", storyData.quests.length - mainQuests.length);
+console.log("Errors:", errors.length, "| Warnings:", warnings.length);
+if (errors.length) {
+  console.error("FAILURES:\n" + errors.join("\n"));
+  process.exit(1);
+}
+console.log("ALL STORY VOL2-8 VALIDATIONS & BOSS WIN-RATE CHECKS PASSED!");
