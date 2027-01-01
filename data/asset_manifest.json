@@ -12,7 +12,7 @@
     "unused_sw_count": 5,
     "data_bundle_count": 7,
     "bespoke_total": 115,
-    "bespoke_done": 122,
+    "bespoke_done": 115,
     "bespoke_queued": 0,
     "total_cataloged_files": 568
   },
@@ -8946,7 +8946,7 @@
       "scope": "典籍数据库",
       "path": "../data/game_world_graph.json",
       "format": "JSON",
-      "bytes": 878312
+      "bytes": 876981
     },
     {
       "id": "game_nav_export",
@@ -8959,12 +8959,12 @@
     },
     {
       "id": "character_wiki",
-      "name": "265 位原著角色 Wiki、关系图谱与全书大纲",
+      "name": "515 位原著角色 Wiki、关系图谱与全书大纲",
       "category": "data",
       "scope": "典籍数据库",
       "path": "../data/character_wiki.json",
       "format": "JSON",
-      "bytes": 5498258
+      "bytes": 5482402
     },
     {
       "id": "canon_enrichment",
@@ -8982,7 +8982,7 @@
       "scope": "典籍数据库",
       "path": "../web/codex_data.js",
       "format": "JS",
-      "bytes": 197298
+      "bytes": 196984
     },
     {
       "id": "factions",

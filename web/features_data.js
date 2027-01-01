@@ -1275,9 +1275,9 @@ window.YSZZ_FEATURES = {
         id: "kw_jinhuang_origin", vol: 4, slot: 0, lane: "past", chains: ["jinhuang", "chess"],
         title: "无生金皇太古伏笔", short: "金皇旧影",
         cause: "上古女仙道统与罗教「真空家乡」传说彼此重叠。",
-        effect: "西王母、金皇与无生老母的因果纠缠跨越数个纪元仍未落幕。",
+        effect: "西方金皇（西王母 / 无生老母）与顾小桑的因果纠缠跨越数个纪元仍未落幕。",
         rewrite: "顾小桑的每一步抉择都在尝试摆脱棋子命运、反客为主。",
-        chars: ["无生老母", "顾小桑"], mapTarget: { type: "sw", id: "sw_zhenkong", label: "真空家乡" },
+        chars: ["金皇", "顾小桑"], mapTarget: { type: "sw", id: "sw_zhenkong", label: "真空家乡" },
       },
       {
         id: "kw_longtai_secret", vol: 4, slot: 1, lane: "multiverse", chains: ["mengqi"],
@@ -1335,7 +1335,7 @@ window.YSZZ_FEATURES = {
         cause: "无生老母谋划趋近收网，顾小桑必须在「归于他我」与「保留真我」间抉择。",
         effect: "她以惊人决断在真空家乡与现世间留下一条只属于自己的生机线。",
         rewrite: "过去金皇的旧因果被撕开一道裂缝，彻底改写原本注定的结局。",
-        chars: ["顾小桑", "无生老母", "孟奇"], mapTarget: { type: "sw", id: "sw_zhenkong", label: "真空家乡" },
+        chars: ["顾小桑", "金皇", "孟奇"], mapTarget: { type: "sw", id: "sw_zhenkong", label: "真空家乡" },
       },
       {
         id: "kw_samsara_truth", vol: 6, slot: 0, lane: "multiverse", chains: ["mofo", "chess", "mengqi"],
@@ -1392,7 +1392,7 @@ window.YSZZ_FEATURES = {
         cause: "太古无生线与现世顾小桑的自我意志完成终极碰撞。",
         effect: "保留真我与挚爱记忆的「新局」诞生，彻底打破旧日死结。",
         rewrite: "这段因果的闭合也成为孟奇冲击至高境界的重要心境依托。",
-        chars: ["顾小桑", "无生老母", "孟奇"], mapTarget: { type: "poi", id: "poi_u_dizang", label: "阴世净土" },
+        chars: ["顾小桑", "金皇", "孟奇"], mapTarget: { type: "poi", id: "poi_u_dizang", label: "阴世净土" },
       },
       // ── 卷八 ──
       {

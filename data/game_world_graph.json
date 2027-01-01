@@ -32828,7 +32828,7 @@
           "chapter_events": []
         },
         {
-          "id": "yx_yuqing",
+          "id": "yx_yuqing_hall",
           "name": "玉清殿",
           "layer": "sect",
           "sprite": "../assets/v3/sprites/bldg_daoist_palace.png",
@@ -32836,60 +32836,7 @@
           "u": 0.5,
           "v": 0.26,
           "first_chapter": "第7卷第22章",
-          "desc": "玉虚宫核心道殿，元始一脉无上法理所在（32次/17章）。",
-          "mentions": 78,
-          "volumes": [
-            4,
-            6,
-            7,
-            8
-          ],
-          "key_figures": [
-            "元始天尊",
-            "孟奇",
-            "魔佛",
-            "天帝",
-            "杨戬",
-            "苏孟",
-            "灵宝天尊",
-            "阿弥陀佛",
-            "顾小桑",
-            "道德天尊",
-            "哪吒",
-            "弥勒"
-          ],
-          "chapter_events": [
-            {
-              "volume": 6,
-              "chapter": "第一百八十三章 观想元始",
-              "hits": 4
-            },
-            {
-              "volume": 6,
-              "chapter": "第一百六十一章 峥嵘偶露",
-              "hits": 5
-            },
-            {
-              "volume": 7,
-              "chapter": "第十三章 已是半凋零",
-              "hits": 4
-            },
-            {
-              "volume": 7,
-              "chapter": "第十四章 敌人由来",
-              "hits": 5
-            },
-            {
-              "volume": 8,
-              "chapter": "第十章 一声钟响召同门",
-              "hits": 4
-            },
-            {
-              "volume": 8,
-              "chapter": "第四十一章 越近道果越难言",
-              "hits": 5
-            }
-          ]
+          "desc": "玉虚宫核心道殿，元始一脉无上法理所在（32次/17章）。"
         }
       ],
       "paths": [

@@ -78,7 +78,7 @@
     volSel.parentElement.insertBefore(spBtn, volSel.nextSibling);
   }
   function syncBackLink() {
-    if (btnBackToMap) btnBackToMap.setAttribute("href", `index.html?v=820&vol=${wikiVolume}`);
+    if (btnBackToMap) btnBackToMap.setAttribute("href", `index.html?v=826&vol=${wikiVolume}`);
   }
   if (volSel) {
     volSel.value = String(wikiVolume);
@@ -357,7 +357,7 @@
       return `
       <div class="char-item${c.id === activeCharId ? " active" : ""}" data-cid="${c.id}">
         <div style="display:flex;align-items:center;min-width:0;flex:1;">
-          ${c.portrait ? `<img class="char-list-avatar" src="${escapeHtml(c.portrait)}?v=820" alt="" loading="lazy" decoding="async" />` : ""}
+          ${c.portrait ? `<img class="char-list-avatar" src="${escapeHtml(c.portrait)}?v=826" alt="" loading="lazy" decoding="async" />` : ""}
           <div style="min-width:0;">
             <div class="ci-name">${escapeHtml(c.name)}</div>
             <div class="ci-sub">${wTag}${dispCamp} · ${escapeHtml(c.faction)}</div>
@@ -408,7 +408,7 @@
     const allLocs = c.locations || [];
     const visLocs = spoilerSafe ? allLocs.filter((l) => !l.first_vol || l.first_vol <= wikiVolume) : allLocs;
     const locCards = visLocs.map((l) => `
-      <a class="loc-card" href="index.html?v=820&vol=${wikiVolume}#/poi/${encodeURIComponent(l.poi_id)}" title="在世界地图上定位">
+      <a class="loc-card" href="index.html?v=826&vol=${wikiVolume}#/poi/${encodeURIComponent(l.poi_id)}" title="在世界地图上定位">
         <strong>${l.poi_name}</strong>
         <small>首现第 ${l.first_vol} 卷 · 共 ${l.hits} 处交集 → 定位地图</small>
       </a>
@@ -430,7 +430,7 @@
     const visTimeline = (c.timeline || []).filter((t) => !spoilerSafe || wikiVolume >= 8 || !t.volume || t.volume <= wikiVolume);
     const tlItems = visTimeline.map((t) => {
       const locBadge = t.poi_id
-        ? `<a class="tl-loc-link" href="index.html?v=820&vol=${wikiVolume}#/poi/${encodeURIComponent(t.poi_id)}">⌖ ${t.poi_name}</a>`
+        ? `<a class="tl-loc-link" href="index.html?v=826&vol=${wikiVolume}#/poi/${encodeURIComponent(t.poi_id)}">⌖ ${t.poi_name}</a>`
         : "";
       const compBadges = (t.companions || []).map((nm) => {
         const tc = lookupMap.get(nm);
@@ -452,7 +452,7 @@
       ? `<div class="portrait-stage-pills">${unlockedStages.map((s) => `<button type="button" class="ps-pill${activeStage && s.url === activeStage.url ? " active" : ""}" data-pstage="${escapeHtml(s.url)}">${escapeHtml(s.label)}</button>`).join("")}</div>`
       : "";
     const portraitHtml = heroPortraitUrl
-      ? `<div class="profile-portrait-col"><img id="profilePortraitImg" class="profile-portrait" src="${escapeHtml(heroPortraitUrl)}?v=820" alt="${escapeHtml(c.name)}" loading="lazy" decoding="async" />${stagePillsHtml}</div>`
+      ? `<div class="profile-portrait-col"><img id="profilePortraitImg" class="profile-portrait" src="${escapeHtml(heroPortraitUrl)}?v=826" alt="${escapeHtml(c.name)}" loading="lazy" decoding="async" />${stagePillsHtml}</div>`
       : "";
     el.innerHTML = `
       <div class="profile-card">
@@ -518,7 +518,7 @@
               </div>
               <p class="stage-narr">${st.narrative}</p>
               <div class="tl-tags">
-                ${(st.locations || []).map((l) => `<a class="tl-loc-link" href="index.html?v=820&vol=${wikiVolume}#/poi/${encodeURIComponent(l.poi_id)}">⌖ ${l.poi_name}</a>`).join("")}
+                ${(st.locations || []).map((l) => `<a class="tl-loc-link" href="index.html?v=826&vol=${wikiVolume}#/poi/${encodeURIComponent(l.poi_id)}">⌖ ${l.poi_name}</a>`).join("")}
                 ${(st.companions || []).map((nm) => { const tc = lookupMap.get(nm); return tc ? `<span class="tl-comp-link" data-cid="${tc.id}">${nm}</span>` : ""; }).join("")}
               </div>
             </div>
@@ -548,7 +548,7 @@
     el.querySelectorAll(".ps-pill").forEach((btn) => {
       btn.onclick = () => {
         const img = el.querySelector("#profilePortraitImg");
-        if (img) img.src = `${btn.dataset.pstage}?v=820`;
+        if (img) img.src = `${btn.dataset.pstage}?v=826`;
         el.querySelectorAll(".ps-pill").forEach((x) => x.classList.toggle("active", x === btn));
       };
     });
@@ -897,13 +897,13 @@
     const o = DATA.outline.find((x) => x.volume === vol) || DATA.outline[0];
     const body = document.getElementById("outlineBody");
     const cChips = o.top_characters.map((c) => `<a class="o-chip" href="#/char/${encodeURIComponent(c.name)}">${c.name}（${c.mentions}）</a>`).join("");
-    const lChips = o.top_locations.map((l) => `<a class="o-chip loc" href="index.html?v=820&vol=${wikiVolume}#/poi/${encodeURIComponent(l.poi_id)}">⌖ ${l.poi_name}（${l.hits}）</a>`).join("");
+    const lChips = o.top_locations.map((l) => `<a class="o-chip loc" href="index.html?v=826&vol=${wikiVolume}#/poi/${encodeURIComponent(l.poi_id)}">⌖ ${l.poi_name}（${l.hits}）</a>`).join("");
     const chapCards = o.key_chapters.map((kc) => `
       <div class="chap-card">
         <h4>${kc.chapter}</h4>
         <div class="outline-chip-grid">
           ${kc.characters.map((c) => `<a class="o-chip" href="#/char/${encodeURIComponent(c.name)}">${c.name}</a>`).join("")}
-          ${kc.locations.map((l) => `<a class="o-chip loc" href="index.html?v=820&vol=${wikiVolume}#/poi/${encodeURIComponent(l.poi_id)}">⌖ ${l.poi_name}</a>`).join("")}
+          ${kc.locations.map((l) => `<a class="o-chip loc" href="index.html?v=826&vol=${wikiVolume}#/poi/${encodeURIComponent(l.poi_id)}">⌖ ${l.poi_name}</a>`).join("")}
         </div>
       </div>
     `).join("");
@@ -930,7 +930,7 @@
       : `<span class="codex-link is-plain">${name}</span>`;
   }
   function locChip(pid, pname) {
-    return pid ? `<a class="codex-link loc" href="index.html?v=820&vol=${wikiVolume}#/poi/${encodeURIComponent(pid)}">⌖ ${escapeHtml(pname || pid)}</a>` : "";
+    return pid ? `<a class="codex-link loc" href="index.html?v=826&vol=${wikiVolume}#/poi/${encodeURIComponent(pid)}">⌖ ${escapeHtml(pname || pid)}</a>` : "";
   }
 
   function parseWikiVol(str) {
@@ -1067,7 +1067,7 @@
     box.innerHTML = `
       <div class="codex-head">
         <h1>百物图鉴 · 神兵 · 丹药 · 道具 · 美食 · 物价善功</h1>
-        <p class="codex-sub">全书 1,397 章全量枚举：神兵法宝 ${A.weapons.length} · 绝学功法 ${A.manuals.length} · 丹药灵草 ${(A.medicines || []).length} · 物品道具 ${(A.items || []).length} · 江湖美食 ${(A.foods || []).length} · 物价善功 ${((pr.secular || []).length + (pr.samsara || []).length)} 条。${escapeHtml(spoilerNote)}</p>
+        <p class="codex-sub">全书 1,325 章全量枚举：神兵法宝 ${A.weapons.length} · 绝学功法 ${A.manuals.length} · 丹药灵草 ${(A.medicines || []).length} · 物品道具 ${(A.items || []).length} · 江湖美食 ${(A.foods || []).length} · 物价善功 ${((pr.secular || []).length + (pr.samsara || []).length)} 条。${escapeHtml(spoilerNote)}</p>
       </div>
       <div class="codex-filter-bar">
         <button class="codex-pill ${arsenalMode === "all" ? "active" : ""}" data-am="all" type="button">全部</button>
@@ -1269,7 +1269,7 @@
             <p class="codex-desc">${f.desc}</p>
             <div class="codex-links">${f.members.map(charChip).join("")}</div>
             <div class="codex-links">${f.pois.map((p) => locChip(p.id, p.name)).join("")}</div>
-            <a class="fac-hl-btn" href="index.html?v=820&vol=${wikiVolume}#/faction/${encodeURIComponent(f.id)}">⌖ 在世界地图高亮据点（${f.pois.length}）</a>
+            <a class="fac-hl-btn" href="index.html?v=826&vol=${wikiVolume}#/faction/${encodeURIComponent(f.id)}">⌖ 在世界地图高亮据点（${f.pois.length}）</a>
           </div>`).join("")}
       </div>
     `;
@@ -1427,7 +1427,7 @@
       }).join("");
       const cChips = (activeSel.chars || []).map((cn) => charChip(cn)).join("");
       const mapBtn = activeSel.mapTarget
-        ? `<a class="codex-link loc" href="index.html?v=820&vol=${wikiVolume}#/${activeSel.mapTarget.type}/${encodeURIComponent(activeSel.mapTarget.id)}">⌖ 定位地图：${escapeHtml(activeSel.mapTarget.label)}</a>`
+        ? `<a class="codex-link loc" href="index.html?v=826&vol=${wikiVolume}#/${activeSel.mapTarget.type}/${encodeURIComponent(activeSel.mapTarget.id)}">⌖ 定位地图：${escapeHtml(activeSel.mapTarget.label)}</a>`
         : "";
       inspHtml = `
         <div class="km-inspector">

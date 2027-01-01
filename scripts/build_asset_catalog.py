@@ -188,7 +188,7 @@ def main():
     for rel, label in [
         ("data/game_world_graph.json", f"完整地理路网与 {len(graph.get('interior_maps', {}))} 座 L2 规划内图（{len(payload.get('regions', []))} 域界 · {len(graph.get('pois', []))} 地标）"),
         ("data/game_nav_export.json", "游戏运行时导航图谱"),
-        ("data/character_wiki.json", "265 位原著角色 Wiki、关系图谱与全书大纲"),
+        ("data/character_wiki.json", "515 位原著角色 Wiki、关系图谱与全书大纲"),
         ("data/canon_enrichment.json", "原著地理考据与卷章事件索引"),
         ("web/codex_data.js", "神兵绝学 · 江湖榜单 · 纪元彼岸 · 势力版图库"),
         ("data/game_db/factions.json", "势力声望与时代兴衰表"),
@@ -222,7 +222,7 @@ def main():
         "unused_sw_count": len(world_bgs) - active_sw,
         "data_bundle_count": len(data_bundles),
         "bespoke_total": q_data["summary"].get("total", 0),
-        "bespoke_done": q_data["summary"].get("done_master", 0) + q_data["summary"].get("done", 0),
+        "bespoke_done": q_data["summary"].get("done", 0),
         "bespoke_queued": q_data["summary"].get("queued", 0),
         "total_cataloged_files": len(sprites) + len(terrains) + len(world_bgs) + len(data_bundles),
     }

@@ -31,6 +31,7 @@ TEXT_EXTS = {".html", ".js", ".css", ".json"}
 REF_PATTERN = re.compile(r"\.\./assets/[A-Za-z0-9_./\-]+")
 CACHE_BUST_FILES = {"index.html", "wiki.html", "app.js", "wiki.js"}
 CACHE_BUST_RE = re.compile(r"\?v=\d+")
+JS_VER_CONST_RE = re.compile(r'const (ASSET_VER|CODEX_ICON_VER) = "[^"]+";')
 
 
 def get_build_ver() -> str:
@@ -147,6 +148,7 @@ def main() -> int:
             updated = txt.replace("../assets/", "./assets/")
             if f.name in CACHE_BUST_FILES:
                 updated = CACHE_BUST_RE.sub(f"?v={build_ver}", updated)
+                updated = JS_VER_CONST_RE.sub(rf'const \1 = "{build_ver}";', updated)
             if updated != txt:
                 f.write_text(updated, encoding="utf-8")
             if "../assets/" in updated:

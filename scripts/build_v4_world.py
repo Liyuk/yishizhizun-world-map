@@ -1210,7 +1210,7 @@ def main():
             {"id": "ly_ruanfu", "name": "阮府", "layer": "clan", "sprite": v5_sp("l2_imperial_yamen"), "scale": 0.92, "u": 0.68, "v": 0.56, "first_chapter": "第3卷第17章", "desc": "琅琊阮氏核心府邸，阮玉书家族所在。"},
         ],
         "poi_yuxugong": [
-            {"id": "yx_yuqing", "name": "玉清殿", "layer": "sect", "sprite": v5_sp("bldg_daoist_palace"), "scale": 0.94, "u": 0.50, "v": 0.26, "first_chapter": "第7卷第22章", "desc": "玉虚宫核心道殿，元始一脉无上法理所在（32次/17章）。"},
+            {"id": "yx_yuqing_hall", "name": "玉清殿", "layer": "sect", "sprite": v5_sp("bldg_daoist_palace"), "scale": 0.94, "u": 0.50, "v": 0.26, "first_chapter": "第7卷第22章", "desc": "玉虚宫核心道殿，元始一脉无上法理所在（32次/17章）。"},
         ],
     }
     for tpid, new_bs in extra_l2_bldgs.items():
@@ -1296,7 +1296,7 @@ def main():
         "meta": {
             "version": "5.0",
             "title": "一世之尊 · 舆图志",
-            "subtitle": f"200 套 RGBA 资产 · {len(interiors)} 座 L2 规划内图 · {len(props)} 环境微件 · 16 小世界全填充",
+            "subtitle": f"{len(pois)} 地标 POI · {len(interiors)} 座 L2 规划内图 · 18 小世界全填充",
             "scale_note": "真实界全屏画幅 6144×3456（东西约 12,900 里 · 2.1 里/像素）",
             "canvas_width": W,
             "canvas_height": H,

@@ -1,7 +1,7 @@
 /* 《一世之尊》诸天万界交互式舆图志
  * - 三重垂直位面（九重天 / 真实界 WebP 瓦片 / 九幽地府）+ 诸天星海（18 个 4:3 满幅小世界）
  * - 8 卷防剧透进度条（同步裁剪地标、路线、星海与编年史）
- * - 19 座精绘 L2 城池/宗门内图（宋刻徽章钉 + 全显/精简印点切换）
+ * - 28 座精绘 L2 城池/宗门内图（宋刻徽章钉 + 全显/精简印点切换）
  * - 陆/水/海/界门 Dijkstra 寻路、势力高亮、典籍百科联动与开发态编辑器
  */
 (function () {
@@ -49,10 +49,10 @@
   const straddleBounds = L.latLngBounds(pxToLL(-340, H + 340), pxToLL(W + 340, -280));
 
   const REALM_PORTAL_META = {
-    heaven: { name: "九重天", sub: "天界 · 凌霄玉虚", img: "../assets/v4/planes/plane_heaven.jpg", medallion: "../assets/v6_bespoke/portals/portal_heaven_medallion.png?v=801", cls: "orb-heaven", lineColor: "#e6c36a" },
+    heaven: { name: "九重天", sub: "天界 · 凌霄玉虚", img: "../assets/v4/planes/plane_heaven.jpg", medallion: "../assets/v6_bespoke/portals/portal_heaven_medallion.png?v=826", cls: "orb-heaven", lineColor: "#e6c36a" },
     real: { name: "真实界", sub: "主大陆 · 归返", img: "../assets/v3/terrain/real_world_terrain_v3.jpg", cls: "orb-real", lineColor: "#c9a35a" },
-    cosmos: { name: "诸天星海", sub: "十八小世界", img: "../assets/v6_bespoke/portals/portal_cosmos_medallion.png?v=801", cls: "orb-cosmos", lineColor: "#7ab4f5" },
-    underworld: { name: "九幽地府", sub: "幽冥 · 生死轮回", img: "../assets/v4/planes/plane_underworld.jpg", medallion: "../assets/v6_bespoke/portals/portal_underworld_medallion.png?v=801", cls: "orb-underworld", lineColor: "#d65b4f" },
+    cosmos: { name: "诸天星海", sub: "十八小世界", img: "../assets/v6_bespoke/portals/portal_cosmos_medallion.png?v=826", cls: "orb-cosmos", lineColor: "#7ab4f5" },
+    underworld: { name: "九幽地府", sub: "幽冥 · 生死轮回", img: "../assets/v4/planes/plane_underworld.jpg", medallion: "../assets/v6_bespoke/portals/portal_underworld_medallion.png?v=826", cls: "orb-underworld", lineColor: "#d65b4f" },
   };
 
   // Bidirectional adjacency for Dijkstra
@@ -1114,7 +1114,7 @@
         m.on("mouseover", () => {
           if (r.image_file_override) {
             const u = r.image_file_override.startsWith("../") ? r.image_file_override : `../assets/regions/${r.image_file_override}`;
-            prefetchImg(`${u}${u.includes("?") ? "&" : "?"}v=771`);
+            prefetchImg(`${u}${u.includes("?") ? "&" : "?"}v=${ASSET_VER}`);
           }
         });
         m.on("click", () => enterSmallWorld(r.id));
@@ -1184,7 +1184,7 @@
     clearLayers(); planeOverlay.clearLayers(); layerNavPath.clearLayers();
     const img = r.image_file_override.startsWith("../") ? r.image_file_override : `../assets/regions/${r.image_file_override}`;
     const stem = img.split("/").pop().replace(/\.[^.]+$/, "");
-    const imgUrl = `${img}${img.includes("?") ? "&" : "?"}v=771`;
+    const imgUrl = `${img}${img.includes("?") ? "&" : "?"}v=${ASSET_VER}`;
     const dim = swDimMap.get(stem) || { width: 4, height: 3 };
     const swH = SUB_H;
     const swW = Math.round(swH * (dim.width / dim.height));
@@ -1791,7 +1791,7 @@
     const card = (im) => `<div class="mini-card" data-l2="${im.poi_id}"><img class="thumb" src="${im.buildings[0].sprite}"/><div><div class="mc-title">${im.title}</div><div class="mc-desc">${im.buildings.length} 栋独立建筑</div></div></div>`;
     const S = DATA.assets?.summary || DATA.assets_summary || {};
     const exportBtnHtml = IS_DEV_MODE ? `<div class="btn-row"><button class="p-btn dark" id="btnExportCoords">导出当前坐标 JSON</button></div>` : "";
-    panelBody.innerHTML = `<h2 class="d-title">舆图总纲 · 四级舆图体系</h2><div class="d-badges"><span class="badge cinnabar">${S.sprite_count || 143} 独绘精灵</span><span class="badge jade">${l2Arr.length} 座 L2 内图</span><span class="badge gold">18 处小世界</span></div>${exportBtnHtml}<div class="d-section"><h3>皇都与区域主城（${capitals.length}）</h3><div class="card-list">${capitals.map(card).join("")}</div></div><div class="d-section"><h3>顶尖世家与名港（${clans.length}）</h3><div class="card-list">${clans.map(card).join("")}</div></div><div class="d-section"><h3>核心宗门圣地（${sects.length}）</h3><div class="card-list">${sects.map(card).join("")}</div></div>`;
+    panelBody.innerHTML = `<h2 class="d-title">舆图总纲 · 四级舆图体系</h2><div class="d-badges"><span class="badge cinnabar">${S.active_sprite_count || S.sprite_count || 473} 独绘精灵</span><span class="badge jade">${l2Arr.length} 座 L2 内图</span><span class="badge gold">18 处小世界</span></div>${exportBtnHtml}<div class="d-section"><h3>皇都与区域主城（${capitals.length}）</h3><div class="card-list">${capitals.map(card).join("")}</div></div><div class="d-section"><h3>顶尖世家与名港（${clans.length}）</h3><div class="card-list">${clans.map(card).join("")}</div></div><div class="d-section"><h3>核心宗门圣地（${sects.length}）</h3><div class="card-list">${sects.map(card).join("")}</div></div>`;
     panelBody.querySelectorAll("[data-l2]").forEach((el) => { el.onclick = () => enterL2(el.dataset.l2); });
     const expBtn = document.getElementById("btnExportCoords");
     if (expBtn) expBtn.onclick = () => {
@@ -1900,7 +1900,7 @@
     { id: "poi_sw_xiyou_lingshan_lingyundu", kind: "sw_poi", swId: "sw_xiyou_lingshan", vol: 3, chapter: "第3卷第102章", persona: "苏孟", realm: "外景", title: "西游灵山·凌云渡", sub: "以匾额渡河，全员褪去肉体凡胎" },
     { id: "poi_sw_xiyou_lingshan_golden_staff", kind: "sw_poi", swId: "sw_xiyou_lingshan", vol: 3, chapter: "第3卷第104章", persona: "苏孟", realm: "外景", title: "西游灵山·破碎石门与金箍棒", sub: "窥见大圣与妖神镇压遗迹" },
     { id: "poi_sw_xiyou_lingshan_daxiong", kind: "sw_poi", swId: "sw_xiyou_lingshan", vol: 3, chapter: "第3卷第107章", persona: "苏孟", realm: "外景", title: "西游灵山·半塌大雄宝殿", sub: "反杀奔波儿灞，夺得“佛前青灯”" },
-    { id: "poi_guangling", kind: "poi", vol: 3, chapter: "第3卷第124章", persona: "人榜第一·苏孟", realm: "外景", title: "广陵（江东王氏）", sub: "会霸王传人王载，搅动江东风云" },
+    { id: "poi_guangling", kind: "poi", vol: 3, chapter: "第3卷第124章", persona: "人榜第一·苏孟", realm: "外景", title: "广陵（江东王氏）", sub: "会江东王氏俊杰，搅动江东风云" },
     { id: "poi_shendu", kind: "poi", vol: 3, chapter: "第3卷", persona: "苏孟", realm: "外景", title: "神都（大晋皇城）", sub: "入中原中枢，与高览结义、直面魔教暗流" },
     { id: "poi_sw_zhenwu_tomb_valley", kind: "sw_poi", swId: "sw_zhenwu_tomb", vol: 3, chapter: "第3卷第139章", persona: "苏孟", realm: "外景", title: "真武疑冢·九乡红河谷", sub: "深入九乡崇山，踏入真武疑冢前哨" },
     { id: "poi_sw_zhenwu_tomb_bridge", kind: "sw_poi", swId: "sw_zhenwu_tomb", vol: 3, chapter: "第3卷第140章", persona: "苏孟", realm: "外景", title: "真武疑冢·生死铁索桥", sub: "见“过者死，出者生”古碑" },
@@ -2261,7 +2261,7 @@
     const F = (window.CODEX_DATA && window.CODEX_DATA.factions) || [];
     panelBody.innerHTML = `<h2 class="d-title">势力版图高亮（${F.length}）</h2>
       <p style="font-size:12px;color:#5a4128;margin:4px 0 10px;">点击任意势力即可在世界地图上高亮其全部据点。</p>
-      <div class="btn-row"><button class="p-btn dark" id="btnClrFac">清除高亮</button><a class="p-btn" href="wiki.html?v=820#/factions" style="text-decoration:none;display:inline-flex;align-items:center;">打开势力图鉴 ↗</a></div>
+      <div class="btn-row"><button class="p-btn dark" id="btnClrFac">清除高亮</button><a class="p-btn" href="wiki.html?v=${ASSET_VER}#/factions" style="text-decoration:none;display:inline-flex;align-items:center;">打开势力图鉴 ↗</a></div>
       <div class="card-list">${F.map((f) => `<div class="mini-card" data-fac="${f.id}"><div><div class="mc-title"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${f.color};margin-right:6px;"></span>${f.name}</div><div class="mc-desc">${f.camp} · ${f.pois.length} 处据点</div></div></div>`).join("")}</div>`;
     document.getElementById("btnClrFac").onclick = () => clearFactionHighlight();
     panelBody.querySelectorAll("[data-fac]").forEach((el) => {

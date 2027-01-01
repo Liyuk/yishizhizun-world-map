@@ -1381,6 +1381,11 @@ def main():
             "realm": "外景",
             "bio": "孟奇在少林的小师弟，俗名方阿七，实为杨戬封印记忆后化生之一缕分神。",
         },
+        "char_019": {
+            "camp": "佛门圣地",
+            "faction": "兰柯寺 / 佛门",
+            "bio": "佛门高僧，出场落在南荒兰柯寺一线（非白蛇世界设定）。",
+        },
         "char_020": {
             "bio": "佛祖第二弟子阿难（雷神斩出之佛门身），逆练如来神掌入魔，参与共建六道轮回。",
         },
@@ -2055,7 +2060,11 @@ def main():
         career_summary = "".join(career_parts)
 
         # Build detailed volume-by-volume career stages (cap minor to top 4 volumes for fast payload)
+        MAX_ALIVE_VOL = {"char_007": 4, "char_008": 4, "char_011": 4}
+        max_v = MAX_ALIVE_VOL.get(cid)
         v_items = sorted(char_vol_stats[cid].items(), key=lambda x: x[0])
+        if max_v is not None:
+            v_items = [(vn, vs) for vn, vs in v_items if vn <= max_v]
         if c["tier"] == "minor" and len(v_items) > 4:
             v_items = sorted(sorted(v_items, key=lambda x: -x[1]["mentions"])[:4], key=lambda x: x[0])
         career_stages = []
@@ -2071,6 +2080,10 @@ def main():
                 f"在「{vtitle}」（{vera}）阶段，共登场 {vs['chaps']} 章（提及 {vs['mentions']} 次），主要现身于{loc_str}，同章交集较多的人物为{comp_str}。"
                 + (f"关键节点章节包括{kc_str}。" if kc_str else "")
             )
+            if cid == "char_031":
+                narr = narr.replace("玄天宗冲和", "纯阳宗冲和").replace("玄天宗主", "纯阳宗掌教").replace("玄天宗", "纯阳宗")
+            elif cid == "char_046":
+                narr = narr.replace("江东王氏", "周郡王氏")
             career_stages.append({
                 "volume": vn,
                 "vol_title": vtitle,
@@ -2107,6 +2120,10 @@ def main():
         wt = wt_info.get("world_type") or ("小世界" if c["camp"] == "诸天小世界" else "主世界")
         wn = wt_info.get("world_name") or ("诸天异界" if wt == "小世界" else "真实界")
         wc = wt_info.get("world_camp") or (c["camp"] if c["camp"] != "诸天小世界" else "诸天群雄")
+        if cid == "char_019" or wn == "白蛇世界":
+            wt, wn, wc = "主世界", "真实界", "佛门圣地"
+        out_vols = sorted(v for v in vols_seen[cid] if max_v is None or v <= max_v)
+        out_tl = [t for t in timeline if max_v is None or not t.get("volume") or t["volume"] <= max_v]
         characters_out.append({
             "id": cid,
             "name": c["name"],
@@ -2128,11 +2145,11 @@ def main():
             "career_stages": career_stages,
             "mentions": mentions[cid],
             "chapter_count": chap_count[cid],
-            "volumes": sorted(vols_seen[cid]),
+            "volumes": out_vols,
             "first_chapter": first_chap.get(cid, ""),
             "last_chapter": last_chap.get(cid, ""),
             "locations": locs,
-            "timeline": timeline,
+            "timeline": out_tl,
             "relations": rels,
         })
 
