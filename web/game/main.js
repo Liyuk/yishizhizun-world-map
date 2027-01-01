@@ -23,7 +23,8 @@
     document.getElementById("gameScrollTitle").textContent = name === "hub" ? "六道光柱" :
       opts.tab === "techniques" ? "功法突破" :
       opts.tab === "arsenal" ? "神兵典籍" :
-      opts.tab === "factions" ? "势力门派" : "命格行囊";
+      opts.tab === "factions" ? "势力门派" :
+      opts.tab === "achievements" ? "成就录" : "命格行囊";
     for (const scene of ["hub", "codex"]) {
       document.getElementById(`scene-${scene}`).classList.toggle("is-active", scene === name);
     }
@@ -114,6 +115,8 @@
     }
     if (window.GameCalendar) game.calendar = window.GameCalendar;
     game.state.init?.();
+    window.GameAchievements?.init?.();
+    window.GameVisibleFoes?.init?.();
     if (window.GameSave && window.GameSave.init) window.GameSave.init();
     if (window.GameSave && window.GameSave.armAutoSave) window.GameSave.armAutoSave(false);
     game.audio.init();

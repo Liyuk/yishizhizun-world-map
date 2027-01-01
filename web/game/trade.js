@@ -591,6 +591,9 @@
       gs().addSilver(totalRevenue, "售出特产 " + q.good.name + "×" + qty);
       gs().set({ tradeCargo: cargo, tradeMarket: tm });
       gs().emit("inventory", { id: goodId, qty: cur.qty - qty, delta: -qty });
+      if (window.GameAchievements && window.GameAchievements.recordTrade) {
+        window.GameAchievements.recordTrade({ profit: profit, crossWorld: Boolean(opts.crossWorld) });
+      }
     }
     var sign = profit >= 0 ? "+" : "";
     return {

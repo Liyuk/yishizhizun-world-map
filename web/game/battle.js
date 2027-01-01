@@ -918,9 +918,23 @@
       toast("时限已到，双方战成平局");
       return;
     }
+    if (window.GameAchievements?.recordBattle) {
+      window.GameAchievements.recordBattle({
+        winner: match.winner,
+        mode,
+        missionContext,
+        leftRealmIdx: match.left.realmIdx,
+        rightRealmIdx: match.right.realmIdx,
+        viaDoudizhu: Boolean(match._viaDoudizhu)
+      });
+    }
     if (match.winner === "left") {
       state().set({ combatWins: (Number(state().get().combatWins) || 0) + 1 });
       if (state().syncTalentsAndTraits) state().syncTalentsAndTraits();
+      if (missionContext?.type === "visible_foe" && window.GameVisibleFoes?.onBattleEnd) {
+        window.GameVisibleFoes.onBattleEnd(missionContext, match, mode);
+        return;
+      }
       if (mode === "free") {
         if (missionContext?.type === "sect_spar") {
           state().set({ sectContrib: state().get().sectContrib + 10 });
@@ -1278,6 +1292,7 @@
       match.ended = true;
       match.winner = res.retreat ? "right" : res.winner === "right" ? "right" : "left";
       match.endReason = res.retreat ? "retreat" : "defeat";
+      match._viaDoudizhu = true;
       match.paused = true;
       settled = false;
       finishIfNeeded();

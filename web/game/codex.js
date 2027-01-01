@@ -6,7 +6,8 @@
     techniques: "功法突破",
     arsenal: "神兵典籍",
     factions: "势力门派",
-    quests: "任务志"
+    quests: "任务志",
+    achievements: "成就录"
   };
   const realms = {
     xuqi_kaiqiao: "蓄气·开窍", waijing: "外景", fashen: "法身",
@@ -1264,6 +1265,7 @@
     if (tab === "arsenal") showArsenal(s);
     if (tab === "factions") showFactions(s);
     if (tab === "quests") showQuests(s);
+    if (tab === "achievements" && window.GameAchievements) window.GameAchievements.renderPanel(content);
     if (focusAttr) content.querySelector(`[${focusAttr}="${CSS.escape(focusValue)}"]`)?.focus({ preventScroll: true });
   }
 

@@ -119,7 +119,7 @@
     var reg = (poi && poi.region_id) || "";
     var placeName = (poi && poi.name) || "前路";
     if (reg === "underworld_jiuyou" || reg === "sw_jiuyou_mochao") {
-      var uKind = weightedPick([{ id: "peace", w: 35 }, { id: "jiuyou_miasma", w: 35 }, { id: "jiuyou_demon", w: 30 }]);
+      var uKind = weightedPick([{ id: "peace", w: 44 }, { id: "jiuyou_miasma", w: 35 }, { id: "jiuyou_demon", w: 21 }]);
       var uCat = {
         peace: { kind: "peace", title: "幽冥潜行", body: "你收敛生人气息，悄然穿过血雾煞气，抵达「" + placeName + "」。" },
         jiuyou_miasma: { kind: "jiuyou_miasma", title: "九幽煞潮", body: "赤黑煞气如潮涌来，侵蚀心神与真气，须以护体功法或灵丹抵御。" },
@@ -129,7 +129,7 @@
       return uEnc;
     }
     if (reg === "heaven_nine_layers" || reg === "sw_xiyou_tianting") {
-      var tKind = weightedPick([{ id: "peace", w: 40 }, { id: "heaven_relic", w: 35 }, { id: "heaven_thunder", w: 25 }]);
+      var tKind = weightedPick([{ id: "peace", w: 48 }, { id: "heaven_relic", w: 35 }, { id: "heaven_thunder", w: 17 }]);
       var tCat = {
         peace: { kind: "peace", title: "云海残墟", body: "踏过崩塌的仙阶云海，古天庭威压犹存，你安然抵达「" + placeName + "」。" },
         heaven_relic: { kind: "heaven_relic", title: "太古残碑", body: "断壁云海间浮现半截刻满先天道纹的天庭残碑，观之隐有悟道契机。" },
@@ -141,7 +141,7 @@
       return { kind: "peace", title: "诸天渡界", body: "光柱流转、时空瞬息变换，你稳稳落足于「" + placeName + "」。", safety: "安全", poiId: poi && poi.id, poiName: placeName };
     }
     if (reg === "zone_east_sea") {
-      var eKind = weightedPick([{ id: "peace", w: 42 }, { id: "sea_pirate", w: 28 }, { id: "sea_mist", w: 30 }]);
+      var eKind = weightedPick([{ id: "peace", w: 50 }, { id: "sea_pirate", w: 20 }, { id: "sea_mist", w: 30 }]);
       var eCat = {
         peace: { kind: "peace", title: "海风顺航", body: "沧海碧波万里，舟船乘风破浪抵达「" + placeName + "」。" },
         sea_pirate: { kind: "sea_pirate", title: "东海悍寇", body: "几艘挂着黑帆的快船自礁石后包抄而来，东海悍寇呼喝着要截船夺宝！" },
@@ -150,7 +150,7 @@
       return Object.assign({}, eCat[eKind] || eCat.peace, { safety: band, poiId: poi && poi.id, poiName: placeName });
     }
     if (reg === "zone_steppe") {
-      var stKind = weightedPick([{ id: "peace", w: 40 }, { id: "steppe_rider", w: 32 }, { id: "hanhai_caravan", w: 28 }]);
+      var stKind = weightedPick([{ id: "peace", w: 50 }, { id: "steppe_rider", w: 22 }, { id: "hanhai_caravan", w: 28 }]);
       var stCat = {
         peace: { kind: "peace", title: "苍茫牧道", body: "风吹草低，远天孤鹰盘旋，你顺畅抵达「" + placeName + "」。" },
         steppe_rider: { kind: "steppe_rider", title: "草原狼骑", body: "草坡后驰出一队弯弓持刀的草原狼骑，喝问来者何人！" },
@@ -159,7 +159,7 @@
       return Object.assign({}, stCat[stKind] || stCat.peace, { safety: band, poiId: poi && poi.id, poiName: placeName });
     }
     if (reg === "zone_south_wildlands") {
-      var swKind = weightedPick([{ id: "peace", w: 42 }, { id: "south_miasma", w: 30 }, { id: "south_cultist", w: 28 }]);
+      var swKind = weightedPick([{ id: "peace", w: 50 }, { id: "south_miasma", w: 30 }, { id: "south_cultist", w: 20 }]);
       var swCat = {
         peace: { kind: "peace", title: "十万山径", body: "古藤遮天、猿啼空谷，你沿山民秘径抵达「" + placeName + "」。" },
         south_miasma: { kind: "south_miasma", title: "南荒毒瘴", body: "山谷升起五彩毒瘴，须运转真气护住心脉方能穿行。" },
@@ -169,11 +169,11 @@
     }
     if (isHanhai) {
       var hTable = [
-        { id: "peace", w: 28 },
+        { id: "peace", w: 33 },
         { id: "hanhai_sandstorm", w: 20 },
         { id: "hanhai_caravan", w: 20 },
         { id: "hanhai_oasis", w: 16 },
-        { id: "hanhai_raider", w: 16 }
+        { id: "hanhai_raider", w: 11 }
       ];
       var hKind = weightedPick(window.GameWeather ? window.GameWeather.adjustEncounterTable(hTable, null, poi) : hTable);
       var hPlace = (poi && poi.name) || "瀚海沙道";
@@ -201,19 +201,19 @@
       ];
     } else if (band === "危险") {
       table = [
-        { id: "peace", w: 20 },
-        { id: "bandit", w: 35 },
+        { id: "peace", w: 31 },
+        { id: "bandit", w: 24 },
         { id: "cave", w: 15 },
         { id: "hero", w: 15 },
         { id: "merchant", w: 15 }
       ];
     } else {
       table = [
-        { id: "peace", w: 45 },
+        { id: "peace", w: 50 },
         { id: "merchant", w: 15 },
         { id: "hero", w: 15 },
         { id: "cave", w: 10 },
-        { id: "bandit", w: 15 }
+        { id: "bandit", w: 10 }
       ];
     }
     var kind = weightedPick(window.GameWeather ? window.GameWeather.adjustEncounterTable(table, null, poi) : table);

@@ -1,0 +1,624 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "id": "martial",
+      "name": "武道破境",
+      "desc": "踏足七境、百战成名与轮椅牌桌奇胜"
+    },
+    {
+      "id": "journey",
+      "name": "江湖行旅",
+      "desc": "游历九州据点、迎风踏雪与明怪切磋"
+    },
+    {
+      "id": "trade",
+      "name": "商道行囊",
+      "desc": "跑商生财、跨界互市与扩充行囊"
+    },
+    {
+      "id": "destiny",
+      "name": "奇遇命格",
+      "desc": "逆天改命、后天悟道、神兵词条与结伴同行"
+    },
+    {
+      "id": "samsara",
+      "name": "轮回试炼",
+      "desc": "六道小世界通关、主线历程与门派晋升"
+    }
+  ],
+  "achievements": [
+    {
+      "id": "ach_realm_xuqi",
+      "category": "martial",
+      "name": "蓄气初成",
+      "desc": "初通经脉或踏入蓄气之境，迈出武道第一步。",
+      "condition": {
+        "type": "xuqi_init",
+        "min": 1
+      },
+      "reward": {
+        "silver": 15,
+        "merit": 10
+      },
+      "title": "初入江湖"
+    },
+    {
+      "id": "ach_realm_kaiqiao",
+      "category": "martial",
+      "name": "开窍通玄",
+      "desc": "冲破窍穴桎梏，境界晋升至「开窍」。",
+      "condition": {
+        "type": "realm_min",
+        "minIdx": 1
+      },
+      "reward": {
+        "silver": 30,
+        "merit": 25
+      }
+    },
+    {
+      "id": "ach_realm_waijing",
+      "category": "martial",
+      "name": "外景宗师",
+      "desc": "天地交感，凝炼法理，境界晋升至「外景」。",
+      "condition": {
+        "type": "realm_min",
+        "minIdx": 2
+      },
+      "reward": {
+        "silver": 60,
+        "merit": 50
+      },
+      "title": "外景宗师"
+    },
+    {
+      "id": "ach_realm_fashen",
+      "category": "martial",
+      "name": "法身圆满",
+      "desc": "熔炼天地法身，境界晋升至「法身」。",
+      "condition": {
+        "type": "realm_min",
+        "minIdx": 3
+      },
+      "reward": {
+        "merit": 100
+      },
+      "title": "人仙法身"
+    },
+    {
+      "id": "ach_realm_chuanshuo",
+      "category": "martial",
+      "name": "传说登极",
+      "desc": "他我合一，投影诸天，境界晋升至「传说」。",
+      "condition": {
+        "type": "realm_min",
+        "minIdx": 4
+      },
+      "reward": {
+        "merit": 150
+      },
+      "title": "诸天传说"
+    },
+    {
+      "id": "ach_realm_zaohua",
+      "category": "martial",
+      "name": "造化在握",
+      "desc": "执掌造化权柄，境界晋升至「造化」。",
+      "condition": {
+        "type": "realm_min",
+        "minIdx": 5
+      },
+      "reward": {
+        "merit": 220
+      }
+    },
+    {
+      "id": "ach_realm_bian",
+      "category": "martial",
+      "name": "苦海彼岸",
+      "desc": "超脱光阴长河，证道「彼岸」。",
+      "condition": {
+        "type": "realm_min",
+        "minIdx": 6
+      },
+      "reward": {
+        "merit": 360
+      },
+      "title": "彼岸大能"
+    },
+    {
+      "id": "ach_win_1",
+      "category": "martial",
+      "name": "初试锋芒",
+      "desc": "赢得第 1 场实战或切磋胜利。",
+      "condition": {
+        "type": "combat_wins",
+        "min": 1
+      },
+      "reward": {
+        "silver": 15,
+        "merit": 10
+      }
+    },
+    {
+      "id": "ach_win_10",
+      "category": "martial",
+      "name": "百战余生",
+      "desc": "累计赢得 10 场交锋胜利。",
+      "condition": {
+        "type": "combat_wins",
+        "min": 10
+      },
+      "reward": {
+        "silver": 40,
+        "merit": 30
+      }
+    },
+    {
+      "id": "ach_win_30",
+      "category": "martial",
+      "name": "纵横无敌",
+      "desc": "累计赢得 30 场交锋胜利。",
+      "condition": {
+        "type": "combat_wins",
+        "min": 30
+      },
+      "reward": {
+        "silver": 80,
+        "merit": 60
+      },
+      "title": "江湖宿将"
+    },
+    {
+      "id": "ach_ddz_1",
+      "category": "martial",
+      "name": "牌桌初捷",
+      "desc": "在斗地主轮椅模式中取得首场胜利。",
+      "condition": {
+        "type": "ddz_wins",
+        "min": 1
+      },
+      "reward": {
+        "silver": 20
+      }
+    },
+    {
+      "id": "ach_ddz_streak3",
+      "category": "martial",
+      "name": "雀神连捷",
+      "desc": "在斗地主轮椅模式中达成 3 连胜。",
+      "condition": {
+        "type": "ddz_streak",
+        "min": 3
+      },
+      "reward": {
+        "silver": 45,
+        "merit": 25
+      },
+      "title": "牌桌宗师"
+    },
+    {
+      "id": "ach_upset_win",
+      "category": "martial",
+      "name": "以弱胜强",
+      "desc": "越级击败境界高于自身的对手。",
+      "condition": {
+        "type": "upset_wins",
+        "min": 1
+      },
+      "reward": {
+        "silver": 35,
+        "merit": 35
+      },
+      "title": "逆伐天骄"
+    },
+    {
+      "id": "ach_visit_5",
+      "category": "journey",
+      "name": "游历五城",
+      "desc": "足迹踏遍真实界 5 处不同据点。",
+      "condition": {
+        "type": "visited_pois",
+        "min": 5
+      },
+      "reward": {
+        "silver": 20
+      }
+    },
+    {
+      "id": "ach_visit_15",
+      "category": "journey",
+      "name": "踏遍十五城",
+      "desc": "足迹踏遍真实界 15 处不同据点。",
+      "condition": {
+        "type": "visited_pois",
+        "min": 15
+      },
+      "reward": {
+        "silver": 45,
+        "merit": 25
+      }
+    },
+    {
+      "id": "ach_visit_30",
+      "category": "journey",
+      "name": "九州行者",
+      "desc": "足迹踏遍真实界 30 处不同据点。",
+      "condition": {
+        "type": "visited_pois",
+        "min": 30
+      },
+      "reward": {
+        "silver": 80,
+        "merit": 50
+      },
+      "title": "九州行者"
+    },
+    {
+      "id": "ach_wx_sandstorm",
+      "category": "journey",
+      "name": "沙暴独行",
+      "desc": "在黄沙暴天气中仍平安完成赶路。",
+      "condition": {
+        "type": "severe_weather",
+        "weatherId": "sandstorm"
+      },
+      "reward": {
+        "silver": 20,
+        "merit": 15
+      }
+    },
+    {
+      "id": "ach_wx_blizzard",
+      "category": "journey",
+      "name": "风雪兼程",
+      "desc": "在暴风雪天气中仍平安完成赶路。",
+      "condition": {
+        "type": "severe_weather",
+        "weatherId": "blizzard"
+      },
+      "reward": {
+        "silver": 20,
+        "merit": 15
+      }
+    },
+    {
+      "id": "ach_wx_storm",
+      "category": "journey",
+      "name": "雷雨不惊",
+      "desc": "在暴雨雷霆天气中仍平安完成赶路。",
+      "condition": {
+        "type": "severe_weather",
+        "weatherId": "storm"
+      },
+      "reward": {
+        "silver": 20,
+        "merit": 15
+      }
+    },
+    {
+      "id": "ach_wx_all3",
+      "category": "journey",
+      "name": "寒暑不侵",
+      "desc": "亲历 3 种恶劣天象仍安然远行。",
+      "condition": {
+        "type": "severe_weather_count",
+        "min": 3
+      },
+      "reward": {
+        "merit": 40
+      },
+      "title": "踏风行客"
+    },
+    {
+      "id": "ach_spar_1",
+      "category": "journey",
+      "name": "以武会友",
+      "desc": "在内城或大地图首次击败 1 名明怪对手。",
+      "condition": {
+        "type": "visible_foe_wins",
+        "min": 1
+      },
+      "reward": {
+        "silver": 15,
+        "merit": 10
+      }
+    },
+    {
+      "id": "ach_spar_5",
+      "category": "journey",
+      "name": "切磋名家",
+      "desc": "累计击败 5 名内城或大地图明怪对手。",
+      "condition": {
+        "type": "visible_foe_wins",
+        "min": 5
+      },
+      "reward": {
+        "silver": 40,
+        "merit": 30
+      },
+      "title": "问剑江湖"
+    },
+    {
+      "id": "ach_trade_first",
+      "category": "trade",
+      "name": "首桶金银",
+      "desc": "通过跑商卖出商货，首次实现净盈利。",
+      "condition": {
+        "type": "trade_deals",
+        "min": 1
+      },
+      "reward": {
+        "silver": 20
+      }
+    },
+    {
+      "id": "ach_trade_500",
+      "category": "trade",
+      "name": "货通四海",
+      "desc": "跑商累计净盈利达到 500 两银子。",
+      "condition": {
+        "type": "trade_profit",
+        "min": 500
+      },
+      "reward": {
+        "silver": 40
+      }
+    },
+    {
+      "id": "ach_trade_2000",
+      "category": "trade",
+      "name": "富甲一方",
+      "desc": "跑商累计净盈利达到 2,000 两银子。",
+      "condition": {
+        "type": "trade_profit",
+        "min": 2000
+      },
+      "reward": {
+        "silver": 80
+      },
+      "title": "大晋巨贾"
+    },
+    {
+      "id": "ach_trade_sw",
+      "category": "trade",
+      "name": "诸天行商",
+      "desc": "首次完成六道小世界跨界商货交易。",
+      "condition": {
+        "type": "cross_world_trade",
+        "min": 1
+      },
+      "reward": {
+        "silver": 35,
+        "merit": 20
+      }
+    },
+    {
+      "id": "ach_bag_36",
+      "category": "trade",
+      "name": "行囊初扩",
+      "desc": "将行囊容量扩充至 36 格及以上。",
+      "condition": {
+        "type": "bag_slots",
+        "min": 36
+      },
+      "reward": {
+        "silver": 25
+      }
+    },
+    {
+      "id": "ach_bag_64",
+      "category": "trade",
+      "name": "乾坤袋影",
+      "desc": "将行囊容量扩充至 64 格及以上。",
+      "condition": {
+        "type": "bag_slots",
+        "min": 64
+      },
+      "reward": {
+        "silver": 55
+      },
+      "title": "百宝行囊"
+    },
+    {
+      "id": "ach_cure_curse",
+      "category": "destiny",
+      "name": "逆天改命",
+      "desc": "成功化解 1 项先天凶命格。",
+      "condition": {
+        "type": "cured_curse",
+        "min": 1
+      },
+      "reward": {
+        "merit": 40
+      },
+      "title": "改命之人"
+    },
+    {
+      "id": "ach_talent_1",
+      "category": "destiny",
+      "name": "顿悟后天",
+      "desc": "在游历或修行中悟得 1 项后天天赋。",
+      "condition": {
+        "type": "acquired_talents",
+        "min": 1
+      },
+      "reward": {
+        "merit": 25
+      }
+    },
+    {
+      "id": "ach_talent_3",
+      "category": "destiny",
+      "name": "博采众长",
+      "desc": "累计悟得 3 项后天天赋。",
+      "condition": {
+        "type": "acquired_talents",
+        "min": 3
+      },
+      "reward": {
+        "merit": 55
+      },
+      "title": "道心通明"
+    },
+    {
+      "id": "ach_affix_zhen",
+      "category": "destiny",
+      "name": "珍品初现",
+      "desc": "获得并持有含「珍品」及以上词条的神兵防具。",
+      "condition": {
+        "type": "affix_tier",
+        "minTierIdx": 3
+      },
+      "reward": {
+        "silver": 25
+      }
+    },
+    {
+      "id": "ach_affix_jue",
+      "category": "destiny",
+      "name": "绝世锋芒",
+      "desc": "获得并持有含「绝品」及以上词条的神兵防具。",
+      "condition": {
+        "type": "affix_tier",
+        "minTierIdx": 4
+      },
+      "reward": {
+        "merit": 45
+      }
+    },
+    {
+      "id": "ach_affix_shen",
+      "category": "destiny",
+      "name": "神兵天成",
+      "desc": "获得并持有含「神品」词条的稀世神兵。",
+      "condition": {
+        "type": "affix_tier",
+        "minTierIdx": 5
+      },
+      "reward": {
+        "merit": 90
+      },
+      "title": "神兵之主"
+    },
+    {
+      "id": "ach_party_4",
+      "category": "destiny",
+      "name": "四人同行",
+      "desc": "同行小队满编 4 人，共闯真实界与六道。",
+      "condition": {
+        "type": "party_size",
+        "min": 4
+      },
+      "reward": {
+        "silver": 35,
+        "merit": 25
+      },
+      "title": "义薄云天"
+    },
+    {
+      "id": "ach_sw_1",
+      "category": "samsara",
+      "name": "初渡轮回",
+      "desc": "通关任意 1 个六道轮回小世界任务。",
+      "condition": {
+        "type": "samsara_clears",
+        "min": 1
+      },
+      "reward": {
+        "merit": 35
+      }
+    },
+    {
+      "id": "ach_sw_3",
+      "category": "samsara",
+      "name": "诸天常客",
+      "desc": "通关 3 个不同的六道轮回小世界。",
+      "condition": {
+        "type": "samsara_clears",
+        "min": 3
+      },
+      "reward": {
+        "merit": 75
+      }
+    },
+    {
+      "id": "ach_sw_all",
+      "category": "samsara",
+      "name": "六道圆满",
+      "desc": "通关全部 5 个六道轮回小世界。",
+      "condition": {
+        "type": "samsara_clears",
+        "min": 5
+      },
+      "reward": {
+        "merit": 140
+      },
+      "title": "六道行者"
+    },
+    {
+      "id": "ach_main_vol1",
+      "category": "samsara",
+      "name": "少林初卷",
+      "desc": "完成卷一少林核心主线历练。",
+      "condition": {
+        "type": "quest_done_any",
+        "ids": [
+          "m_shaolin_03",
+          "m_maoling_01"
+        ]
+      },
+      "reward": {
+        "silver": 30,
+        "merit": 30
+      }
+    },
+    {
+      "id": "ach_main_vol2",
+      "category": "samsara",
+      "name": "瀚海风云",
+      "desc": "完成卷二神都/瀚海阶段主线历练。",
+      "condition": {
+        "type": "quest_done_any",
+        "ids": [
+          "m_hanhai_04",
+          "m_changle_01"
+        ]
+      },
+      "reward": {
+        "silver": 50,
+        "merit": 50
+      }
+    },
+    {
+      "id": "ach_sect_promote",
+      "category": "samsara",
+      "name": "门派晋升",
+      "desc": "在门派中晋升至「外院弟子」及以上阶位。",
+      "condition": {
+        "type": "sect_rank",
+        "min": 1
+      },
+      "reward": {
+        "silver": 25,
+        "merit": 15
+      }
+    },
+    {
+      "id": "ach_sect_damo",
+      "category": "samsara",
+      "name": "达摩真传",
+      "desc": "在门派中晋升至「达摩院弟子」最高阶位。",
+      "condition": {
+        "type": "sect_rank",
+        "min": 3
+      },
+      "reward": {
+        "silver": 70,
+        "merit": 70
+      },
+      "title": "达摩院首徒"
+    }
+  ]
+}
