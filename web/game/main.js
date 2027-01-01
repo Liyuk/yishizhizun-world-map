@@ -34,13 +34,17 @@
     const game = window.Game = {
       state: window.GameState, router: window.GameRouter, fx: window.GameFX,
       audio: window.GameAudio, hud: window.GameHUD, hub: window.GameHub,
-      map: window.GameMap, battle: window.GameBattle, codex: window.GameCodex
+      map: window.GameMap, battle: window.GameBattle, codex: window.GameCodex,
+      save: window.GameSave, title: window.GameTitle
     };
     game.audio.init();
     game.state.init?.();
+    if (window.GameSave && window.GameSave.init) window.GameSave.init();
+    if (window.GameSave && window.GameSave.armAutoSave) window.GameSave.armAutoSave(false);
     game.hud.init();
     for (const name of scenes) game[name].init();
     enter(game.state.get().scene, {});
+    if (window.GameTitle && window.GameTitle.init) window.GameTitle.init();
 
     function unlock() {
       document.removeEventListener("pointerdown", unlock, true);

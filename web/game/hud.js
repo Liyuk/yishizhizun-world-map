@@ -111,6 +111,7 @@
           <input type="range" min="0" max="1" step="0.01" value="${vol}" data-act="volume" aria-label="音量" />
         </div>
         <div class="tb-links">
+          <button type="button" data-act="title">主菜单</button>
           <a href="index.html">舆图志</a>
           <a href="wiki.html">典籍百科</a>
         </div>
@@ -307,6 +308,12 @@
       const href = link.getAttribute("href");
       const title = (link.textContent || "").trim() || (/wiki\.html/i.test(href) ? "典籍百科" : "舆图志");
       openCodexOverlay(href, title);
+      return;
+    }
+    const titleBtn = ev.target.closest("[data-act='title']");
+    if (titleBtn) {
+      playUi();
+      if (window.GameTitle && window.GameTitle.open) window.GameTitle.open();
       return;
     }
     const muteBtn = ev.target.closest("[data-act='mute']");
