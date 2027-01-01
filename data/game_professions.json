@@ -1,0 +1,992 @@
+{
+  "version": 1,
+  "note": "《一世之尊》游戏专属身份（门派/阵营互斥）与职业系统数据；雪山派属持剑六派正派，九幽为独立界域而非门派。",
+  "sects": [
+    {
+      "id": "fac_sanxiu",
+      "name": "江湖散修",
+      "shortName": "散修",
+      "camp": "neutral",
+      "campLabel": "无门无派",
+      "hqPoiId": null,
+      "summary": "不入宗门枷锁，四海为家。虽无门派俸禄与传功折扣，然研习各家外门武学不受品阶限制。",
+      "externalCap": "unrestricted",
+      "joinMinRep": -100,
+      "joinMaxKarma": 999,
+      "keywords": [],
+      "ranks": [
+        {
+          "name": "无名游侠",
+          "minContrib": 0,
+          "minRealm": "蓄气",
+          "discount": 1,
+          "perk": "研习诸派外门武学无品阶上限"
+        }
+      ]
+    },
+    {
+      "id": "fac_shaolin",
+      "name": "莲台山·少林寺",
+      "shortName": "少林寺",
+      "camp": "orthodox",
+      "campLabel": "正道佛门",
+      "hqPoiId": "poi_shaolin",
+      "summary": "天下武道正宗之首，七十二绝技与易筋经名震大晋，戒律森严。",
+      "externalCap": "waijing",
+      "joinMinRep": 0,
+      "joinMaxKarma": 30,
+      "keywords": [
+        "少林",
+        "易筋",
+        "如来",
+        "金刚",
+        "破戒",
+        "罗汉",
+        "达摩",
+        "伏魔",
+        "拈花",
+        "金钟罩",
+        "佛"
+      ],
+      "ranks": [
+        {
+          "name": "杂役僧",
+          "minContrib": 0,
+          "minRealm": "蓄气",
+          "discount": 0.95,
+          "perk": "大斋堂免费补粮，外门武学限开窍品阶"
+        },
+        {
+          "name": "武僧",
+          "minContrib": 120,
+          "minRealm": "开窍",
+          "discount": 0.9,
+          "perk": "藏经阁外院阅览，外门武学限开窍品阶"
+        },
+        {
+          "name": "罗汉堂执事",
+          "minContrib": 320,
+          "minRealm": "外景",
+          "discount": 0.85,
+          "perk": "门派赏格加成，外门武学限外景品阶"
+        },
+        {
+          "name": "戒律院首座弟子",
+          "minContrib": 650,
+          "minRealm": "外景",
+          "discount": 0.8,
+          "perk": "高阶佛门丹药折扣，外门武学限外景品阶"
+        },
+        {
+          "name": "达摩院弟子",
+          "minContrib": 1100,
+          "minRealm": "法身",
+          "discount": 0.72,
+          "perk": "本门镇派神功无阻，外门武学限外景品阶"
+        }
+      ]
+    },
+    {
+      "id": "fac_xijiange",
+      "name": "华洲北·洗剑阁",
+      "shortName": "洗剑阁",
+      "camp": "orthodox",
+      "campLabel": "持剑六派之首",
+      "hqPoiId": "poi_xijiange",
+      "summary": "持剑六派之首，清微剑道渊源深厚，剑修云集。",
+      "externalCap": "waijing",
+      "joinMinRep": 0,
+      "joinMaxKarma": 35,
+      "keywords": [
+        "洗剑",
+        "截天",
+        "剑",
+        "清微",
+        "太上"
+      ],
+      "ranks": [
+        {
+          "name": "拭剑童子",
+          "minContrib": 0,
+          "minRealm": "蓄气",
+          "discount": 0.95,
+          "perk": "剑器修缮优惠，外门武学限开窍品阶"
+        },
+        {
+          "name": "外阁剑徒",
+          "minContrib": 120,
+          "minRealm": "开窍",
+          "discount": 0.9,
+          "perk": "剑意切磋加成，外门武学限开窍品阶"
+        },
+        {
+          "name": "内阁剑师",
+          "minContrib": 320,
+          "minRealm": "外景",
+          "discount": 0.85,
+          "perk": "剑阁藏典折扣，外门武学限外景品阶"
+        },
+        {
+          "name": "传剑长老弟子",
+          "minContrib": 650,
+          "minRealm": "外景",
+          "discount": 0.8,
+          "perk": "剑道突破悟性增益，外门武学限外景品阶"
+        },
+        {
+          "name": "镇阁真传",
+          "minContrib": 1100,
+          "minRealm": "法身",
+          "discount": 0.72,
+          "perk": "本门绝顶剑典无阻，外门武学限外景品阶"
+        }
+      ]
+    },
+    {
+      "id": "fac_huanhua",
+      "name": "浣花剑派",
+      "shortName": "浣花剑派",
+      "camp": "orthodox",
+      "campLabel": "持剑六派正派",
+      "hqPoiId": "poi_huanhua",
+      "summary": "持剑六派之一，剑势灵动如浣花惊风，素重江湖道义。",
+      "externalCap": "waijing",
+      "joinMinRep": 0,
+      "joinMaxKarma": 35,
+      "keywords": [
+        "浣花",
+        "惊风",
+        "剑"
+      ],
+      "ranks": [
+        {
+          "name": "记名剑徒",
+          "minContrib": 0,
+          "minRealm": "蓄气",
+          "discount": 0.95,
+          "perk": "剑派客舍免费歇脚"
+        },
+        {
+          "name": "外门剑客",
+          "minContrib": 120,
+          "minRealm": "开窍",
+          "discount": 0.9,
+          "perk": "轻灵剑法研习加成"
+        },
+        {
+          "name": "内门剑师",
+          "minContrib": 320,
+          "minRealm": "外景",
+          "discount": 0.85,
+          "perk": "外门武学上限提升至外景"
+        },
+        {
+          "name": "执剑执事",
+          "minContrib": 650,
+          "minRealm": "外景",
+          "discount": 0.8,
+          "perk": "宗门典籍兑换八折"
+        },
+        {
+          "name": "浣花真传",
+          "minContrib": 1100,
+          "minRealm": "法身",
+          "discount": 0.72,
+          "perk": "本门剑道至高传功"
+        }
+      ]
+    },
+    {
+      "id": "fac_chunyang",
+      "name": "纯阳宗",
+      "shortName": "纯阳宗",
+      "camp": "orthodox",
+      "campLabel": "正道道门",
+      "hqPoiId": "poi_chunyang",
+      "summary": "道门大宗，专修纯阳真气，克制阴邪煞气。",
+      "externalCap": "waijing",
+      "joinMinRep": 0,
+      "joinMaxKarma": 30,
+      "keywords": [
+        "纯阳",
+        "道",
+        "太极",
+        "阴阳",
+        "丹"
+      ],
+      "ranks": [
+        {
+          "name": "道童",
+          "minContrib": 0,
+          "minRealm": "蓄气",
+          "discount": 0.95,
+          "perk": "丹房草药小幅优惠"
+        },
+        {
+          "name": "外门道徒",
+          "minContrib": 120,
+          "minRealm": "开窍",
+          "discount": 0.9,
+          "perk": "纯阳调息回气加速"
+        },
+        {
+          "name": "内观道师",
+          "minContrib": 320,
+          "minRealm": "外景",
+          "discount": 0.85,
+          "perk": "外门武学上限提升至外景"
+        },
+        {
+          "name": "传功道长",
+          "minContrib": 650,
+          "minRealm": "外景",
+          "discount": 0.8,
+          "perk": "道门符箓与丹药八折"
+        },
+        {
+          "name": "纯阳真传",
+          "minContrib": 1100,
+          "minRealm": "法身",
+          "discount": 0.72,
+          "perk": "本门纯阳绝学无阻"
+        }
+      ]
+    },
+    {
+      "id": "fac_xueshan",
+      "name": "雪山派",
+      "shortName": "雪山派",
+      "camp": "orthodox",
+      "campLabel": "持剑六派正派",
+      "hqPoiId": "poi_xueshan",
+      "summary": "持剑六派正派之一，立足苦寒雪岭，剑意孤高凌厉、守正辟邪（绝非魔道，亦非九幽势力）。",
+      "externalCap": "waijing",
+      "joinMinRep": 0,
+      "joinMaxKarma": 35,
+      "keywords": [
+        "雪山",
+        "寒冰",
+        "霜",
+        "剑"
+      ],
+      "ranks": [
+        {
+          "name": "雪岭外徒",
+          "minContrib": 0,
+          "minRealm": "蓄气",
+          "discount": 0.95,
+          "perk": "寒境行旅抗寒减耗"
+        },
+        {
+          "name": "冰心剑士",
+          "minContrib": 120,
+          "minRealm": "开窍",
+          "discount": 0.9,
+          "perk": "剑气清寒定力加成"
+        },
+        {
+          "name": "雪峰执剑",
+          "minContrib": 320,
+          "minRealm": "外景",
+          "discount": 0.85,
+          "perk": "外门武学上限提升至外景"
+        },
+        {
+          "name": "寒崖长老弟子",
+          "minContrib": 650,
+          "minRealm": "外景",
+          "discount": 0.8,
+          "perk": "雪山典籍八折"
+        },
+        {
+          "name": "雪山真传",
+          "minContrib": 1100,
+          "minRealm": "法身",
+          "discount": 0.72,
+          "perk": "持剑六派正统剑道无阻"
+        }
+      ]
+    },
+    {
+      "id": "fac_zhenwu",
+      "name": "华洲南·真武派",
+      "shortName": "真武派",
+      "camp": "orthodox",
+      "campLabel": "正道道门",
+      "hqPoiId": "poi_zhenwu",
+      "summary": "太极无极大道传承，荡魔除邪、威震华洲。",
+      "externalCap": "waijing",
+      "joinMinRep": 0,
+      "joinMaxKarma": 30,
+      "keywords": [
+        "真武",
+        "太极",
+        "无极",
+        "荡魔",
+        "道"
+      ],
+      "ranks": [
+        {
+          "name": "外院道徒",
+          "minContrib": 0,
+          "minRealm": "蓄气",
+          "discount": 0.95,
+          "perk": "道观调息优惠"
+        },
+        {
+          "name": "执剑道士",
+          "minContrib": 120,
+          "minRealm": "开窍",
+          "discount": 0.9,
+          "perk": "内功运转稳定"
+        },
+        {
+          "name": "真武执事",
+          "minContrib": 320,
+          "minRealm": "外景",
+          "discount": 0.85,
+          "perk": "外门武学上限提升至外景"
+        },
+        {
+          "name": "荡魔护法",
+          "minContrib": 650,
+          "minRealm": "外景",
+          "discount": 0.8,
+          "perk": "除魔赏格加成"
+        },
+        {
+          "name": "真武真传",
+          "minContrib": 1100,
+          "minRealm": "法身",
+          "discount": 0.72,
+          "perk": "无极大道传承无阻"
+        }
+      ]
+    },
+    {
+      "id": "fac_beizhou",
+      "name": "北周皇室·长乐高氏",
+      "shortName": "北周皇室",
+      "camp": "imperial",
+      "campLabel": "人道皇朝",
+      "hqPoiId": "poi_changle",
+      "summary": "北峙大晋的尚武皇朝，长乐高氏以人皇剑与军阵立国。",
+      "externalCap": "waijing",
+      "joinMinRep": 0,
+      "joinMaxKarma": 50,
+      "keywords": [
+        "北周",
+        "大周",
+        "人皇",
+        "心寂",
+        "皇",
+        "军"
+      ],
+      "ranks": [
+        {
+          "name": "王府供奉",
+          "minContrib": 0,
+          "minRealm": "蓄气",
+          "discount": 0.95,
+          "perk": "北周官道驿站补给优惠"
+        },
+        {
+          "name": "镇北校尉",
+          "minContrib": 120,
+          "minRealm": "开窍",
+          "discount": 0.9,
+          "perk": "官府商税小幅减免"
+        },
+        {
+          "name": "殿前侍卫",
+          "minContrib": 320,
+          "minRealm": "外景",
+          "discount": 0.85,
+          "perk": "外门武学上限提升至外景"
+        },
+        {
+          "name": "封疆客卿",
+          "minContrib": 650,
+          "minRealm": "外景",
+          "discount": 0.8,
+          "perk": "大周库藏八折"
+        },
+        {
+          "name": "人皇近臣",
+          "minContrib": 1100,
+          "minRealm": "法身",
+          "discount": 0.72,
+          "perk": "皇室秘典传功无阻"
+        }
+      ]
+    },
+    {
+      "id": "fac_dajin",
+      "name": "大晋皇朝·六扇门",
+      "shortName": "大晋六扇门",
+      "camp": "imperial",
+      "campLabel": "正道人道",
+      "hqPoiId": "poi_shendu",
+      "summary": "神都赵氏统辖的天下捕快总署，执掌天地人三榜与缉拿重任。",
+      "externalCap": "waijing",
+      "joinMinRep": 0,
+      "joinMaxKarma": 20,
+      "keywords": [
+        "大晋",
+        "六扇门",
+        "惊世",
+        "天子",
+        "捕",
+        "官"
+      ],
+      "ranks": [
+        {
+          "name": "外编听差",
+          "minContrib": 0,
+          "minRealm": "蓄气",
+          "discount": 0.95,
+          "perk": "大晋官驿折扣"
+        },
+        {
+          "name": "青绶捕头",
+          "minContrib": 120,
+          "minRealm": "开窍",
+          "discount": 0.9,
+          "perk": "辑拿悬赏额外加银"
+        },
+        {
+          "name": "银绶神捕",
+          "minContrib": 320,
+          "minRealm": "外景",
+          "discount": 0.85,
+          "perk": "外门武学上限提升至外景"
+        },
+        {
+          "name": "紫绶总捕",
+          "minContrib": 650,
+          "minRealm": "外景",
+          "discount": 0.8,
+          "perk": "神都秘库八折"
+        },
+        {
+          "name": "名捕供奉",
+          "minContrib": 1100,
+          "minRealm": "法身",
+          "discount": 0.72,
+          "perk": "皇朝绝学传功无阻"
+        }
+      ]
+    },
+    {
+      "id": "fac_xueyijiao",
+      "name": "血衣教",
+      "shortName": "血衣教",
+      "camp": "demonic",
+      "campLabel": "魔道独立门派",
+      "hqPoiId": "poi_xueyijiao",
+      "summary": "行事狠辣的魔道大教，以血衣煞功闻名江湖，与正道势同水火。",
+      "externalCap": "waijing",
+      "joinMinRep": -20,
+      "joinMaxKarma": 999,
+      "keywords": [
+        "血衣",
+        "血海",
+        "血",
+        "杀",
+        "魔"
+      ],
+      "ranks": [
+        {
+          "name": "血衣教众",
+          "minContrib": 0,
+          "minRealm": "蓄气",
+          "discount": 0.95,
+          "perk": "黑市采购小幅优惠"
+        },
+        {
+          "name": "红衣执事",
+          "minContrib": 120,
+          "minRealm": "开窍",
+          "discount": 0.9,
+          "perk": "魔道委托赏银提升"
+        },
+        {
+          "name": "血煞堂主",
+          "minContrib": 320,
+          "minRealm": "外景",
+          "discount": 0.85,
+          "perk": "外门武学上限提升至外景"
+        },
+        {
+          "name": "血衣护法",
+          "minContrib": 650,
+          "minRealm": "外景",
+          "discount": 0.8,
+          "perk": "秘坛库藏八折"
+        },
+        {
+          "name": "血衣圣使",
+          "minContrib": 1100,
+          "minRealm": "法身",
+          "discount": 0.72,
+          "perk": "血衣魔典无阻"
+        }
+      ]
+    },
+    {
+      "id": "fac_xiuluosi",
+      "name": "修罗寺",
+      "shortName": "修罗寺",
+      "camp": "demonic",
+      "campLabel": "魔道独立门派",
+      "hqPoiId": "poi_xiuluosi",
+      "summary": "以杀证道的魔佛古刹，修阿修罗杀伐之法，刚猛暴烈。",
+      "externalCap": "waijing",
+      "joinMinRep": -20,
+      "joinMaxKarma": 999,
+      "keywords": [
+        "修罗",
+        "魔佛",
+        "杀",
+        "刀",
+        "魔"
+      ],
+      "ranks": [
+        {
+          "name": "修罗行者",
+          "minContrib": 0,
+          "minRealm": "蓄气",
+          "discount": 0.95,
+          "perk": "战意煞气淬炼"
+        },
+        {
+          "name": "杀生武僧",
+          "minContrib": 120,
+          "minRealm": "开窍",
+          "discount": 0.9,
+          "perk": "魔寺秘药优惠"
+        },
+        {
+          "name": "修罗尊者弟子",
+          "minContrib": 320,
+          "minRealm": "外景",
+          "discount": 0.85,
+          "perk": "外门武学上限提升至外景"
+        },
+        {
+          "name": "魔佛护法",
+          "minContrib": 650,
+          "minRealm": "外景",
+          "discount": 0.8,
+          "perk": "修罗典藏八折"
+        },
+        {
+          "name": "修罗真传",
+          "minContrib": 1100,
+          "minRealm": "法身",
+          "discount": 0.72,
+          "perk": "魔佛神功无阻"
+        }
+      ]
+    },
+    {
+      "id": "fac_sunvdao",
+      "name": "素女道",
+      "shortName": "素女道",
+      "camp": "demonic",
+      "campLabel": "魔道独立门派",
+      "hqPoiId": "poi_sunvdao",
+      "summary": "诡谲飘忽的魔道宗派，擅玄阴采补与幻术身法。",
+      "externalCap": "waijing",
+      "joinMinRep": -20,
+      "joinMaxKarma": 999,
+      "keywords": [
+        "素女",
+        "玄阴",
+        "幻",
+        "阴",
+        "魅"
+      ],
+      "ranks": [
+        {
+          "name": "外门弟子",
+          "minContrib": 0,
+          "minRealm": "蓄气",
+          "discount": 0.95,
+          "perk": "易容行踪掩护"
+        },
+        {
+          "name": "玄阴门人",
+          "minContrib": 120,
+          "minRealm": "开窍",
+          "discount": 0.9,
+          "perk": "身法轻灵研习优惠"
+        },
+        {
+          "name": "素女执事",
+          "minContrib": 320,
+          "minRealm": "外景",
+          "discount": 0.85,
+          "perk": "外门武学上限提升至外景"
+        },
+        {
+          "name": "秘坛长老弟子",
+          "minContrib": 650,
+          "minRealm": "外景",
+          "discount": 0.8,
+          "perk": "秘藏香药八折"
+        },
+        {
+          "name": "素女真传",
+          "minContrib": 1100,
+          "minRealm": "法身",
+          "discount": 0.72,
+          "perk": "素女秘法无阻"
+        }
+      ]
+    },
+    {
+      "id": "fac_luojiao",
+      "name": "罗教·真空家乡",
+      "shortName": "罗教",
+      "camp": "demonic",
+      "campLabel": "神道邪魔门派",
+      "hqPoiId": "poi_sw_zhenkong_white_lotus",
+      "summary": "信奉无生老母的秘密大教，暗线遍布民间与州府。",
+      "externalCap": "waijing",
+      "joinMinRep": -20,
+      "joinMaxKarma": 999,
+      "keywords": [
+        "罗教",
+        "无生",
+        "白莲",
+        "真空",
+        "莲"
+      ],
+      "ranks": [
+        {
+          "name": "白莲信众",
+          "minContrib": 0,
+          "minRealm": "蓄气",
+          "discount": 0.95,
+          "perk": "暗桩消息渠道"
+        },
+        {
+          "name": "传道香主",
+          "minContrib": 120,
+          "minRealm": "开窍",
+          "discount": 0.9,
+          "perk": "教内秘货优惠"
+        },
+        {
+          "name": "无生坛主",
+          "minContrib": 320,
+          "minRealm": "外景",
+          "discount": 0.85,
+          "perk": "外门武学上限提升至外景"
+        },
+        {
+          "name": "护法使者",
+          "minContrib": 650,
+          "minRealm": "外景",
+          "discount": 0.8,
+          "perk": "真空秘库八折"
+        },
+        {
+          "name": "圣教真传",
+          "minContrib": 1100,
+          "minRealm": "法身",
+          "discount": 0.72,
+          "perk": "无生秘典无阻"
+        }
+      ]
+    },
+    {
+      "id": "fac_shengsi",
+      "name": "生死无常宗",
+      "shortName": "生死无常宗",
+      "camp": "demonic",
+      "campLabel": "魔道独立门派",
+      "hqPoiId": "poi_shengsi",
+      "summary": "专精生死二气与刺杀隐匿的魔宗，行踪莫测。",
+      "externalCap": "waijing",
+      "joinMinRep": -20,
+      "joinMaxKarma": 999,
+      "keywords": [
+        "生死",
+        "无常",
+        "阴",
+        "刺",
+        "魂"
+      ],
+      "ranks": [
+        {
+          "name": "无常暗探",
+          "minContrib": 0,
+          "minRealm": "蓄气",
+          "discount": 0.95,
+          "perk": "暗市情报小幅优惠"
+        },
+        {
+          "name": "索命门人",
+          "minContrib": 120,
+          "minRealm": "开窍",
+          "discount": 0.9,
+          "perk": "暗杀赏银加成"
+        },
+        {
+          "name": "黑白执事",
+          "minContrib": 320,
+          "minRealm": "外景",
+          "discount": 0.85,
+          "perk": "外门武学上限提升至外景"
+        },
+        {
+          "name": "无常判官弟子",
+          "minContrib": 650,
+          "minRealm": "外景",
+          "discount": 0.8,
+          "perk": "秘宗器物八折"
+        },
+        {
+          "name": "生死真传",
+          "minContrib": 1100,
+          "minRealm": "法身",
+          "discount": 0.72,
+          "perk": "生死魔典无阻"
+        }
+      ]
+    },
+    {
+      "id": "fac_mietianmen",
+      "name": "灭天门",
+      "shortName": "灭天门",
+      "camp": "demonic",
+      "campLabel": "魔道独立门派",
+      "hqPoiId": "poi_mietianmen",
+      "summary": "狂傲灭世的魔道强宗，功法霸道绝伦。",
+      "externalCap": "waijing",
+      "joinMinRep": -20,
+      "joinMaxKarma": 999,
+      "keywords": [
+        "灭天",
+        "绝灭",
+        "魔",
+        "霸"
+      ],
+      "ranks": [
+        {
+          "name": "灭天外徒",
+          "minContrib": 0,
+          "minRealm": "蓄气",
+          "discount": 0.95,
+          "perk": "魔门兵器优惠"
+        },
+        {
+          "name": "破灭门人",
+          "minContrib": 120,
+          "minRealm": "开窍",
+          "discount": 0.9,
+          "perk": "实战历练加成"
+        },
+        {
+          "name": "灭天执事",
+          "minContrib": 320,
+          "minRealm": "外景",
+          "discount": 0.85,
+          "perk": "外门武学上限提升至外景"
+        },
+        {
+          "name": "绝灭护法",
+          "minContrib": 650,
+          "minRealm": "外景",
+          "discount": 0.8,
+          "perk": "灭天宝库八折"
+        },
+        {
+          "name": "灭天真传",
+          "minContrib": 1100,
+          "minRealm": "法身",
+          "discount": 0.72,
+          "perk": "灭天绝学无阻"
+        }
+      ]
+    }
+  ],
+  "betrayal": {
+    "repPenalty": 45,
+    "pursuitDurationDays": 10,
+    "pursuitTriggerChance": 0.55,
+    "cooldownDays": 7,
+    "notice": "叛出师门或请辞下山将清空全部本门贡献、原门派好感大跌 45 点，并在随后数日内面临「清理门户」追杀风险。"
+  },
+  "professions": [
+    {
+      "id": "merchant",
+      "name": "行商",
+      "tagline": "通货四方 · 慧眼识珠",
+      "summary": "跑商享买入折扣与卖出溢价，每日可额外打探异城商情，赶路遇劫匪可「散财通融 / 亮商号」。",
+      "unlockCostSilver": 30,
+      "unlockShichen": 2,
+      "karmaMax": null,
+      "requireNotWanted": false,
+      "ranks": [
+        {
+          "rank": 1,
+          "title": "货郎",
+          "xpNeed": 0,
+          "buyDiscount": 0.03,
+          "sellBonus": 0.03,
+          "dailyIntel": 1,
+          "perk": "跑商买-3%/卖+3%，每日额外打探1城商情，路遇劫匪可亮商号通融"
+        },
+        {
+          "rank": 2,
+          "title": "坐商",
+          "xpNeed": 100,
+          "buyDiscount": 0.06,
+          "sellBonus": 0.06,
+          "dailyIntel": 1,
+          "perk": "跑商买-6%/卖+6%，商行采买委托赏银+10%"
+        },
+        {
+          "rank": 3,
+          "title": "商队东家",
+          "xpNeed": 260,
+          "buyDiscount": 0.1,
+          "sellBonus": 0.1,
+          "dailyIntel": 2,
+          "perk": "跑商买-10%/卖+10%，每日打探2城商情，亮商号免交买路银"
+        },
+        {
+          "rank": 4,
+          "title": "巨贾",
+          "xpNeed": 520,
+          "buyDiscount": 0.14,
+          "sellBonus": 0.14,
+          "dailyIntel": 2,
+          "perk": "跑商买-14%/卖+14%，黑市奇珍刷新率提升"
+        },
+        {
+          "rank": 5,
+          "title": "天下财神",
+          "xpNeed": 900,
+          "buyDiscount": 0.18,
+          "sellBonus": 0.18,
+          "dailyIntel": 3,
+          "perk": "跑商买-18%/卖+18%，每日打探3城商情，商道名声震动大晋"
+        }
+      ]
+    },
+    {
+      "id": "escort",
+      "name": "镖师",
+      "tagline": "走镖千里 · 铁肩护道",
+      "summary": "押镖与跑腿委托银两大幅加成，赶路减耗干粮并提升防伏击逃脱率，遇山贼可「亮镖旗威慑」。",
+      "unlockCostSilver": 30,
+      "unlockShichen": 2,
+      "karmaMax": null,
+      "requireNotWanted": false,
+      "ranks": [
+        {
+          "rank": 1,
+          "title": "趟子手",
+          "xpNeed": 0,
+          "deliverBonus": 0.1,
+          "rationSaveChance": 0.15,
+          "escapeBonus": 0.15,
+          "perk": "押镖/跑腿赏银+10%，赶路15%省粮，遇匪可亮镖旗威慑"
+        },
+        {
+          "rank": 2,
+          "title": "镖师",
+          "xpNeed": 100,
+          "deliverBonus": 0.2,
+          "rationSaveChance": 0.22,
+          "escapeBonus": 0.25,
+          "perk": "押镖/跑腿赏银+20%，赶路22%省粮，防伏击逃脱+25%"
+        },
+        {
+          "rank": 3,
+          "title": "镖头",
+          "xpNeed": 260,
+          "deliverBonus": 0.32,
+          "rationSaveChance": 0.3,
+          "escapeBonus": 0.35,
+          "perk": "押镖/跑腿赏银+32%，亮镖旗可直接震退寻常山匪"
+        },
+        {
+          "rank": 4,
+          "title": "总镖头",
+          "xpNeed": 520,
+          "deliverBonus": 0.45,
+          "rationSaveChance": 0.38,
+          "escapeBonus": 0.45,
+          "perk": "押镖/跑腿赏银+45%，商队护行额外得声望"
+        },
+        {
+          "rank": 5,
+          "title": "天下第一镖",
+          "xpNeed": 900,
+          "deliverBonus": 0.6,
+          "rationSaveChance": 0.45,
+          "escapeBonus": 0.6,
+          "perk": "押镖/跑腿赏银+60%，千里走镖几无伏患"
+        }
+      ]
+    },
+    {
+      "id": "constable",
+      "name": "捕快·六扇门外勤",
+      "tagline": "明镜高悬 · 缉恶安良",
+      "summary": "辑拿/除恶委托善功与银两加成，路遇可盘查可疑人物，低杀业时官府地盘免盘查且可领官府赏格。",
+      "unlockCostSilver": 20,
+      "unlockShichen": 2,
+      "karmaMax": 10,
+      "requireNotWanted": true,
+      "gateHint": "硬门槛：杀业须 ≤ 10 且无官府通缉",
+      "ranks": [
+        {
+          "rank": 1,
+          "title": "白役",
+          "xpNeed": 0,
+          "huntBonus": 0.1,
+          "dailyStipend": 15,
+          "perk": "缉拿/除恶赏格+10%，官府地盘免盘查，路遇可盘查可疑人物"
+        },
+        {
+          "rank": 2,
+          "title": "捕快",
+          "xpNeed": 100,
+          "huntBonus": 0.2,
+          "dailyStipend": 25,
+          "perk": "缉拿/除恶赏格+20%，每日可领官府赏格 25 两"
+        },
+        {
+          "rank": 3,
+          "title": "捕头",
+          "xpNeed": 260,
+          "huntBonus": 0.32,
+          "dailyStipend": 40,
+          "perk": "缉拿/除恶赏格+32%，查案调解检定难度降低"
+        },
+        {
+          "rank": 4,
+          "title": "神捕",
+          "xpNeed": 520,
+          "huntBonus": 0.45,
+          "dailyStipend": 60,
+          "perk": "缉拿/除恶赏格+45%，每日可领官府赏格 60 两与善功"
+        },
+        {
+          "rank": 5,
+          "title": "总捕头",
+          "xpNeed": 900,
+          "huntBonus": 0.6,
+          "dailyStipend": 90,
+          "perk": "缉拿/除恶赏格+60%，名动六扇门，宵小闻风丧胆"
+        }
+      ]
+    }
+  ]
+}

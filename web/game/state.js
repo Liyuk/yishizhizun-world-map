@@ -130,6 +130,9 @@
     sectContrib: 0,
     sectId: "fac_shaolin",
     sectRank: 0,
+    karma: 0,
+    wanted: false,
+    taiko: null,
     factionRep: {
       fac_shaolin: 35,
       fac_dajin: 10,
@@ -669,6 +672,9 @@
     state.sectContrib = Math.max(0, Number(state.sectContrib) || 0);
     state.sectId = state.sectId || "fac_shaolin";
     state.sectRank = Math.max(0, Math.min(SECT_RANKS.length - 1, Math.floor(Number(state.sectRank) || 0)));
+    state.karma = Math.max(0, Number(state.karma) || 0);
+    state.wanted = !!state.wanted;
+    if (window.GameTaiko && window.GameTaiko.ensureTaikoState) window.GameTaiko.ensureTaikoState(state);
     state.factionRep = Object.assign({
       fac_shaolin: 35, fac_dajin: 10, fac_liushanmen: 5, fac_huanhua: 5,
       fac_xijiange: 5, fac_xuantian: 5, fac_zhenwu: 5, fac_luojiao: -10, fac_mietianmen: -15
@@ -1157,6 +1163,13 @@
     var member = getMember(memberId);
     if (!member) return false;
     if (TECH_SLOTS.indexOf(slot) < 0) return false;
+    if (techName && (!memberId || memberId === state.protagonistId) && window.GameTaiko && window.GameTaiko.checkExternalManualLimit) {
+      var capRes = window.GameTaiko.checkExternalManualLimit(techName, state);
+      if (capRes && !capRes.allowed) {
+        if (window.GameHUD && window.GameHUD.toast) window.GameHUD.toast(capRes.reason);
+        return false;
+      }
+    }
     ensurePackFields();
     var equippedTechniques = Object.assign(emptyTechniques(), member.equippedTechniques);
     equippedTechniques[slot] = techName || null;
@@ -1310,7 +1323,9 @@
         weaponKinds: heroWeaponKinds
       });
     }
-    var traitFlat = (talentMod && talentMod.flatAttrs) || {};
+    var curioMod = (isHero && window.GameTaiko && window.GameTaiko.getCurioStatBonuses) ? window.GameTaiko.getCurioStatBonuses(state) : null;
+    var traitFlat = Object.assign({}, (talentMod && talentMod.flatAttrs) || {});
+    if (curioMod && curioMod.flatAttrs) { Object.keys(curioMod.flatAttrs).forEach(function (ck) { traitFlat[ck] = (traitFlat[ck] || 0) + curioMod.flatAttrs[ck]; }); }
     ATTR_META.forEach(function (meta) {
       var key = meta.key;
       realm[key] = level * (key === "gengu" || key === "zhenqi" ? 2 : 1) + (points[key] || 0);
@@ -1334,7 +1349,7 @@
     };
     Object.keys(result).forEach(function (key) {
       if (typeof result[key] === "number") {
-        result[key] += (gear[key] || 0) + (art[key] || 0) + ((talentMod && talentMod.flatStats[key]) || 0);
+        result[key] += (gear[key] || 0) + (art[key] || 0) + ((talentMod && talentMod.flatStats[key]) || 0) + ((curioMod && curioMod.flatStats && curioMod.flatStats[key]) || 0);
       }
     });
     if (isHero && talentMod) {
@@ -1393,6 +1408,10 @@
     var id = manual?.id || entry;
     var technique = listPracticeTechniques().find(function (item) { return (item.id || item.name) === id; });
     if (!technique) return { ok: false, message: "尚未习得此功法" };
+    if (window.GameTaiko && window.GameTaiko.checkExternalManualLimit) {
+      var capP = window.GameTaiko.checkExternalManualLimit(technique, state);
+      if (capP && !capP.allowed) return { ok: false, message: capP.reason };
+    }
     var before = getTechniquePractice(id);
     if (before >= 100) return { ok: false, message: "此功法已修至圆满" };
     var _pp = getDestinyPerk(); var _baseGain = Math.max(1, Math.floor(Number(options?.gain) || 10)); var gain = (_pp && _pp.practiceMul) ? Math.round(_baseGain * (1 + _pp.practiceMul)) : _baseGain;
@@ -1744,6 +1763,8 @@
     promoteSectRank: promoteSectRank,
     getFactionRep: getFactionRep,
     addFactionRep: addFactionRep,
+    addKarma: function (delta, reason) { var next = Math.max(0, (Number(state.karma) || 0) + Math.round(Number(delta) || 0)); set({ karma: next }); emit("karma", { delta: delta, total: next, reason: reason || "" }); return next; },
+    setWanted: function (flag, reason) { set({ wanted: !!flag }); emit("wanted", { wanted: !!flag, reason: reason || "" }); return !!flag; },
     claimDailyRations: claimDailyRations,
     realmOrder: REALM_ORDER.slice(),
     breakthroughCost: function (realm) {

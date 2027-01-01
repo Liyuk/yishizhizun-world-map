@@ -177,7 +177,7 @@
     hud().openEventModal({
       variant: "services", title: poi.name,
       body: here ? "" : "<p class='service-lock-hint'>抵达后方可使用</p>",
-      choices: (here ? [{ label: "地域特产商行（跑商买卖）", icon: "silver", tag: "低买高卖", onClick: () => window.GameTrade && window.GameTrade.openMarketModal(poi.id, () => openPoiServices(poi.id)) }].concat(hanhaiChoicesFor(poi, null)) : []).concat(services.map(service => ({
+      choices: (here ? [{ label: "地域特产商行（跑商买卖）", icon: "silver", tag: "低买高卖", onClick: () => window.GameTrade && window.GameTrade.openMarketModal(poi.id, () => openPoiServices(poi.id)) }].concat(window.GameTaiko && window.GameTaiko.isBoardEligiblePoi(poi) ? [{ label: "城镇委托板（接取 / 交差）", icon: "scroll", tag: "每3日刷新", onClick: () => window.GameTaiko.openCommissionBoard(poi.id, () => openPoiServices(poi.id)) }] : []).concat(hanhaiChoicesFor(poi, null)) : []).concat(services.map(service => ({
         ...service, disabled: !here, onClick: () => openService(poi, service.id)
       })).concat(here ? [] : [{
         label: "启程前往", icon: "compass",
@@ -2431,6 +2431,9 @@
       });
     }
 
+    if (window.GameTaiko && window.GameTaiko.isBoardEligiblePoi(poi)) {
+      choices.push({ label: "查看城镇委托板（接取 / 交差）", icon: "scroll", tag: "城镇委托", onClick: () => window.GameTaiko.openCommissionBoard(poi.id, () => openUniversalL2Building(poi, building)) });
+    }
     choices.push(returnChoice);
     hud().openEventModal({
       variant: "services",

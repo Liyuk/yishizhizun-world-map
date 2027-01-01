@@ -475,8 +475,9 @@
     }
     var halfEdge = Math.max(p.minSpreadAndTax, p.spreadRate + p.baseTaxRate - taxDiscount);
 
-    var buyPrice = Math.max(2, Math.ceil(midPrice * (1 + halfEdge)));
-    var sellPrice = Math.max(1, Math.floor(midPrice * (1 - halfEdge)));
+    var profMod = (!opts.ignoreDiscount && window.GameTaiko && window.GameTaiko.getMerchantPriceMods) ? window.GameTaiko.getMerchantPriceMods() : { buyMult: 1, sellMult: 1 };
+    var buyPrice = Math.max(2, Math.ceil(midPrice * (1 + halfEdge) * profMod.buyMult));
+    var sellPrice = Math.max(1, Math.floor(midPrice * (1 - halfEdge) * profMod.sellMult));
     if (sellPrice >= buyPrice) sellPrice = Math.max(1, buyPrice - 1);
 
     var relRatio = midPrice / good.basePrice;

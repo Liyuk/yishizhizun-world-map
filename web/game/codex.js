@@ -5,6 +5,8 @@
     inventory: "行囊装备",
     techniques: "功法突破",
     arsenal: "神兵典籍",
+    identity: "身份职业",
+    curios: "名物志",
     factions: "势力门派",
     quests: "任务志",
     guide: "玩法说明"
@@ -1045,8 +1047,9 @@
 
       const meta = node("div", "faction-hero-meta");
       const titleRow = node("div", "faction-hero-title");
+      const _sectInfo = window.GameTaiko && window.GameTaiko.getSectInfo ? window.GameTaiko.getSectInfo(s.sectId) : null;
       titleRow.append(
-        node("strong", "", "本门 · 少林寺"),
+        node("strong", "", "本门 · " + (_sectInfo ? _sectInfo.shortName : "少林寺")),
         node("span", "seal-tag gold", rankInfo.current.name),
         node("span", "faction-contrib-pill", "门派贡献 " + rankInfo.contrib)
       );
@@ -1351,6 +1354,8 @@
     }
     if (tab === "techniques") showTechniques(target, ch);
     if (tab === "arsenal") showArsenal(s);
+    if (tab === "identity" && window.GameTaiko) window.GameTaiko.renderIdentityTab(content, s);
+    if (tab === "curios" && window.GameTaiko) window.GameTaiko.renderCuriosTab(content, s);
     if (tab === "factions") showFactions(s);
     if (tab === "quests") showQuests(s);
     if (tab === "guide") showGuide();
