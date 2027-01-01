@@ -938,7 +938,7 @@
     return m ? Math.min(8, Math.max(1, parseInt(m[1], 10))) : 8;
   }
 
-  const CODEX_ICON_VER = "826";
+  const CODEX_ICON_VER = "827";
   const CODEX_BESPOKE_IDS = new Set([
     "wp_zhuguo_zhiyin",
     "wp_bawang_juedao",
@@ -984,13 +984,23 @@
     }
     if (section === "weapons") {
       const s = `${item.name || ""}${item.title || ""}${item.traits || ""}`;
+      if (/面具/.test(s)) return { file: "cat_wp_mask.png", bespoke: false };
+      if (/针|弓|矢|箭|暗器/.test(s)) return { file: "cat_wp_ranged.png", bespoke: false };
+      if (/琴|笛|箫|笔|簿|尺|如意|树/.test(s)) return { file: "cat_wp_instrument.png", bespoke: false };
+      if (/钟|塔|鼎|灯|筏/.test(s)) return { file: "cat_wp_bell_pagoda.png", bespoke: false };
+      if (/镜|印|轮|盘|图|幡|旗|帖/.test(s)) return { file: "cat_wp_mirror_seal.png", bespoke: false };
       if (/刀/.test(s)) return { file: "cat_wp_blade.png", bespoke: false };
       if (/剑/.test(s)) return { file: "cat_wp_sword.png", bespoke: false };
-      if (/斧|枪|戟|锤|鞭|棍|矛|爪|弓|针/.test(s)) return { file: "cat_wp_heavy.png", bespoke: false };
-      if (/衣|袍|甲|冠|面具|鞋|靴/.test(s)) return { file: "cat_wp_garment.png", bespoke: false };
+      if (/斧|枪|戟|锤|鞭|棍|矛|爪|棒/.test(s)) return { file: "cat_wp_heavy.png", bespoke: false };
+      if (/衣|袍|甲|冠|鞋|靴/.test(s)) return { file: "cat_wp_garment.png", bespoke: false };
       return { file: "cat_wp_artifact.png", bespoke: false };
     }
     if (section === "manuals") {
+      const nm = String(item.name || "");
+      const txt = `${nm}${item.tier || ""}${item.desc || ""}`;
+      if (/剑/.test(nm)) return { file: "cat_mn_sword.png", bespoke: false };
+      if (/刀/.test(nm)) return { file: "cat_mn_blade.png", bespoke: false };
+      if (/身法|遁术|神行|筋斗|缩地|幻形|法天象地|袖里乾坤|三头六臂/.test(txt)) return { file: "cat_mn_movement.png", bespoke: false };
       const sc = String(item.school || "");
       if (/道门/.test(sc)) return { file: "cat_mn_dao.png", bespoke: false };
       if (/佛门/.test(sc)) return { file: "cat_mn_buddha.png", bespoke: false };
@@ -998,22 +1008,34 @@
       return { file: "cat_mn_martial.png", bespoke: false };
     }
     if (section === "medicines") {
-      const k = String(item.kind || "");
-      return /草|果|天材地宝/.test(k)
-        ? { file: "cat_med_herb.png", bespoke: false }
-        : { file: "cat_med_pill.png", bespoke: false };
+      const s = `${item.name || ""}${item.kind || ""}`;
+      if (/毒|清风|饿鬼散|天崩散|紫月散/.test(s)) return { file: "cat_med_poison.png", bespoke: false };
+      if (/宝液|蟠桃|灵果|灌体/.test(s)) return { file: "cat_med_elixir.png", bespoke: false };
+      if (/舍利|凝材|炼材|升华|天材地宝/.test(s)) return { file: "cat_med_material.png", bespoke: false };
+      if (/草|芝/.test(s)) return { file: "cat_med_herb.png", bespoke: false };
+      return { file: "cat_med_pill.png", bespoke: false };
     }
     if (section === "items") {
-      const k = String(item.kind || "");
-      return /世俗|脚力/.test(k)
-        ? { file: "cat_item_secular.png", bespoke: false }
-        : { file: "cat_item_samsara.png", bespoke: false };
+      const s = `${item.name || ""}${item.kind || ""}`;
+      if (/面具|易容/.test(s)) return { file: "cat_wp_mask.png", bespoke: false };
+      if (/符|阵|图|玉简|书册/.test(s)) return { file: "cat_item_talisman.png", bespoke: false };
+      if (/念珠|舍利|佛门|古灯|青灯|宝筏/.test(s)) return { file: "cat_item_buddha_relic.png", bespoke: false };
+      if (/牌|令|银票|书信|蜡丸|房契|帖|凭证/.test(s)) return { file: "cat_item_token.png", bespoke: false };
+      if (/马|脚力|储物/.test(s)) return { file: "cat_item_mount.png", bespoke: false };
+      if (/袍|衣|装束/.test(s)) return { file: "cat_wp_garment.png", bespoke: false };
+      if (/针|暗器/.test(s)) return { file: "cat_wp_ranged.png", bespoke: false };
+      if (/琴/.test(s)) return { file: "cat_wp_instrument.png", bespoke: false };
+      if (/塔/.test(s)) return { file: "cat_wp_bell_pagoda.png", bespoke: false };
+      if (/世俗/.test(s)) return { file: "cat_item_secular.png", bespoke: false };
+      return { file: "cat_item_samsara.png", bespoke: false };
     }
     if (section === "foods") {
-      const k = String(item.kind || "");
-      return /酒|茶/.test(k)
-        ? { file: "cat_food_drink.png", bespoke: false }
-        : { file: "cat_food_dish.png", bespoke: false };
+      const s = `${item.name || ""}${item.kind || ""}`;
+      if (/茶|茗/.test(s)) return { file: "cat_food_tea.png", bespoke: false };
+      if (/酒|酿/.test(s)) return { file: "cat_food_drink.png", bespoke: false };
+      if (/果|葡萄|乳|奶酪/.test(s)) return { file: "cat_food_fruit.png", bespoke: false };
+      if (/小吃|点心|馒头|包子|面|馄饨|烧饼|胡饼|馕|糕/.test(s)) return { file: "cat_food_snack.png", bespoke: false };
+      return { file: "cat_food_dish.png", bespoke: false };
     }
     if (section === "factions") {
       const cp = String(item.camp || "");
