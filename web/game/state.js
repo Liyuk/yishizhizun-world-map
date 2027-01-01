@@ -471,6 +471,9 @@
     TECH_SLOTS.forEach(function (slot) {
       if (state.equippedTechniques[slot] == null) state.equippedTechniques[slot] = null;
     });
+    if (state.bagTier == null || !isFinite(Number(state.bagTier))) state.bagTier = 0;
+    if (!state.tradeCargo || typeof state.tradeCargo !== "object" || Array.isArray(state.tradeCargo)) state.tradeCargo = {};
+    if (!state.tradeMarket || typeof state.tradeMarket !== "object") state.tradeMarket = { lastDecayDay: 1, saturation: {}, stockUsed: {}, swVisit: {} };
     if (!state.questStats || typeof state.questStats !== "object") {
       state.questStats = { completed: 0, failed: 0 };
     } else {
@@ -1394,6 +1397,7 @@
       patch.samsaraPromptedDay = crossed;
     }
     set(patch);
+    if (nextDay > prevDay && window.GameTrade && window.GameTrade.decayMarketIfNeeded) window.GameTrade.decayMarketIfNeeded();
     var result = { prev: prev, next: next, daysPassed: nextDay - prevDay, samsaraTrigger: samsaraTrigger };
     emit("shichen", state.shichen);
     emit("time", Object.assign({ reason: reason || "" }, result));

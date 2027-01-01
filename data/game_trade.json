@@ -1,0 +1,886 @@
+{
+  "version": 1,
+  "bagTiers": [
+    {
+      "tier": 0,
+      "id": "bag_tier_0",
+      "name": "粗布包袱",
+      "capacity": 30,
+      "price": 0,
+      "minRealmIdx": 0,
+      "minRealm": "蓄气",
+      "desc": "寻常江湖行脚粗布包袱，可容 30 格物什。"
+    },
+    {
+      "tier": 1,
+      "id": "bag_tier_1",
+      "name": "牛皮行商褡裢",
+      "capacity": 50,
+      "price": 180,
+      "minRealmIdx": 0,
+      "minRealm": "蓄气",
+      "desc": "双囊牛皮褡裢，走商江湖标配，行囊容量升至 50 格。"
+    },
+    {
+      "tier": 2,
+      "id": "bag_tier_2",
+      "name": "西域双峰驼袋",
+      "capacity": 80,
+      "price": 650,
+      "minRealmIdx": 1,
+      "minRealm": "开窍",
+      "desc": "瀚海商队制式驼袋，经风沙耐磨，行囊容量升至 80 格。"
+    },
+    {
+      "tier": 3,
+      "id": "bag_tier_3",
+      "name": "玄铁镖车暗箱",
+      "capacity": 120,
+      "price": 2200,
+      "minRealmIdx": 2,
+      "minRealm": "外景",
+      "desc": "大商号押镖铁木暗箱，容量升至 120 格，且略降劫道损货率。"
+    },
+    {
+      "tier": 4,
+      "id": "bag_tier_4",
+      "name": "袖里乾坤芥子囊",
+      "capacity": 180,
+      "price": 7500,
+      "minRealmIdx": 3,
+      "minRealm": "法身",
+      "desc": "法身大能炼制的空间芥子囊，纳山河于袖中，容量升至 180 格。"
+    },
+    {
+      "tier": 5,
+      "id": "bag_tier_5",
+      "name": "诸天须弥纳戒",
+      "capacity": 260,
+      "price": 22000,
+      "minRealmIdx": 4,
+      "minRealm": "传说",
+      "desc": "传说级诸天须弥法宝，容量升至 260 格，远跨诸界游刃有余。"
+    }
+  ],
+  "weightRules": {
+    "weapon": 2,
+    "armor": 2,
+    "treasure": 1,
+    "accessory": 1,
+    "mask": 1,
+    "medicine": 0.5,
+    "food": 0.5,
+    "manual": 0,
+    "quest": 0,
+    "item": 1,
+    "equippedWeight": 0
+  },
+  "pricing": {
+    "originPoiMul": 0.78,
+    "originZoneMul": 0.9,
+    "demandZoneMul": 1.28,
+    "neutralZoneMul": 1.02,
+    "hubBonus": 0.08,
+    "hubPois": [
+      "poi_shendu",
+      "poi_guangling",
+      "poi_changle",
+      "poi_yuhai",
+      "poi_wangchaoshi",
+      "poi_nanzhou"
+    ],
+    "maxDistBonus": 0.45,
+    "distScaleLi": 4200,
+    "hazardRouteBonus": 0.08,
+    "spreadRate": 0.07,
+    "baseTaxRate": 0.03,
+    "minSpreadAndTax": 0.08,
+    "saturationStep": 0.045,
+    "saturationMin": 0.65,
+    "saturationMax": 1.22,
+    "saturationDailyDecay": 0.18,
+    "smallWorldGoodsRealWorldDemandMul": 1.28
+  },
+  "marketEvents": [
+    {
+      "id": "evt_shendu_tea",
+      "title": "神都春祭征茶",
+      "desc": "大晋皇城春祭广采名茶，中州一带茶叶与沉香紧俏。",
+      "zones": [
+        "zone_zhongzhou"
+      ],
+      "tags": [
+        "tea",
+        "incense"
+      ],
+      "mul": 1.22
+    },
+    {
+      "id": "evt_hanhai_storm",
+      "title": "瀚海黑沙封道",
+      "desc": "西域连日狂沙阻断商路，瀚海绿洲诸城丝绸与瓷器奇货可居。",
+      "zones": [
+        "zone_hanhai"
+      ],
+      "tags": [
+        "silk",
+        "porcelain",
+        "tea"
+      ],
+      "mul": 1.26
+    },
+    {
+      "id": "evt_beizhou_iron",
+      "title": "卢龙铁矿丰产",
+      "desc": "北周铁冶增产，卢龙百炼铁与兵材一时价跌。",
+      "zones": [
+        "zone_beizhou"
+      ],
+      "tags": [
+        "metal"
+      ],
+      "mul": 0.84
+    },
+    {
+      "id": "evt_jiangdong_flood",
+      "title": "江东漕运暂滞",
+      "desc": "春汛暂阻漕船，江东对北地烈酒与药材需求骤升。",
+      "zones": [
+        "zone_jiangdong"
+      ],
+      "tags": [
+        "wine",
+        "herb"
+      ],
+      "mul": 1.21
+    },
+    {
+      "id": "evt_eastsea_auction",
+      "title": "望潮石海市大拍",
+      "desc": "东海望潮石仙家商拍开启，奇珍玉石与古玩溢价收购。",
+      "zones": [
+        "zone_east_sea"
+      ],
+      "tags": [
+        "jade",
+        "smallworld",
+        "luxury"
+      ],
+      "mul": 1.25
+    },
+    {
+      "id": "evt_steppe_winter",
+      "title": "草原大雪封牧",
+      "desc": "金帐王庭入冬备货，中原茶叶、盐巴与绸缎行价看涨。",
+      "zones": [
+        "zone_steppe"
+      ],
+      "tags": [
+        "tea",
+        "salt",
+        "silk"
+      ],
+      "mul": 1.24
+    },
+    {
+      "id": "evt_nanzhou_miasma",
+      "title": "南荒瘴季将至",
+      "desc": "十万大山瘴气将起，南州急需官盐与中原丹药材。",
+      "zones": [
+        "zone_south_wildlands"
+      ],
+      "tags": [
+        "salt",
+        "herb",
+        "medicine"
+      ],
+      "mul": 1.22
+    },
+    {
+      "id": "evt_huanzhou_sword",
+      "title": "华洲论剑大会",
+      "desc": "洗剑阁与真武派论剑在即，磨剑砥石与名酒销路大开。",
+      "zones": [
+        "zone_huanzhou_longxi"
+      ],
+      "tags": [
+        "metal",
+        "wine"
+      ],
+      "mul": 1.2
+    }
+  ],
+  "goods": [
+    {
+      "id": "trade_shaolin_tea",
+      "name": "莲台禅茶",
+      "basePrice": 16,
+      "weight": 1,
+      "rarity": "普通",
+      "tag": "tea",
+      "originZone": "zone_zhongzhou",
+      "originPois": [
+        "poi_shaolin"
+      ],
+      "demandZones": [
+        "zone_steppe",
+        "zone_hanhai",
+        "zone_beizhou"
+      ],
+      "desc": "莲台山阴崖所产禅茶，清心明目，草原与西域诸部极为渴求。"
+    },
+    {
+      "id": "trade_shendu_brocade",
+      "name": "神都云锦",
+      "basePrice": 45,
+      "weight": 1,
+      "rarity": "精良",
+      "tag": "silk",
+      "originZone": "zone_zhongzhou",
+      "originPois": [
+        "poi_shendu"
+      ],
+      "demandZones": [
+        "zone_hanhai",
+        "zone_steppe",
+        "zone_east_sea"
+      ],
+      "desc": "大晋神都织造局流出的御式云锦，寸锦寸金，胡商争购。"
+    },
+    {
+      "id": "trade_luoyang_porcelain",
+      "name": "洛水青瓷",
+      "basePrice": 32,
+      "weight": 2,
+      "rarity": "普通",
+      "tag": "porcelain",
+      "originZone": "zone_zhongzhou",
+      "originPois": [
+        "poi_shendu",
+        "poi_pingjin"
+      ],
+      "demandZones": [
+        "zone_hanhai",
+        "zone_south_wildlands",
+        "zone_east_sea"
+      ],
+      "desc": "中州官窑青瓷，釉色如青烟墨玉，远销西域与海外诸岛。"
+    },
+    {
+      "id": "trade_yuhuang_cinnabar",
+      "name": "玉皇赤砂",
+      "basePrice": 58,
+      "weight": 1,
+      "rarity": "精良",
+      "tag": "herb",
+      "originZone": "zone_zhongzhou",
+      "originPois": [
+        "poi_yuhuang"
+      ],
+      "demandZones": [
+        "zone_kunlun_snow",
+        "zone_jiangdong",
+        "zone_huanzhou_longxi"
+      ],
+      "desc": "玄天宗丹房采炼的赤灵朱砂，画符炼丹皆为上品。"
+    },
+    {
+      "id": "trade_guangling_silk",
+      "name": "广陵素绫",
+      "basePrice": 38,
+      "weight": 1,
+      "rarity": "普通",
+      "tag": "silk",
+      "originZone": "zone_jiangdong",
+      "originPois": [
+        "poi_guangling",
+        "poi_changchuan"
+      ],
+      "demandZones": [
+        "zone_beizhou",
+        "zone_hanhai",
+        "zone_steppe"
+      ],
+      "desc": "江东王氏商号名产素绫，轻软如烟，北周与西域贵胄最喜。"
+    },
+    {
+      "id": "trade_maoling_salt",
+      "name": "茂陵官盐",
+      "basePrice": 22,
+      "weight": 2,
+      "rarity": "普通",
+      "tag": "salt",
+      "originZone": "zone_jiangdong",
+      "originPois": [
+        "poi_maoling",
+        "poi_hechuan"
+      ],
+      "demandZones": [
+        "zone_south_wildlands",
+        "zone_hanhai",
+        "zone_gezhou_hexi"
+      ],
+      "desc": "大江漕运集散的雪白官盐，笨重却在边陲南荒稳赚不赔。"
+    },
+    {
+      "id": "trade_langya_ink",
+      "name": "琅琊松烟墨",
+      "basePrice": 34,
+      "weight": 1,
+      "rarity": "普通",
+      "tag": "luxury",
+      "originZone": "zone_jiangdong",
+      "originPois": [
+        "poi_langya",
+        "poi_wenan"
+      ],
+      "demandZones": [
+        "zone_zhongzhou",
+        "zone_beizhou",
+        "zone_huanzhou_longxi"
+      ],
+      "desc": "琅琊文墨名产，书画世家与宗门抄经必备。"
+    },
+    {
+      "id": "trade_linhai_pearl",
+      "name": "临海鲛珠",
+      "basePrice": 95,
+      "weight": 1,
+      "rarity": "稀有",
+      "tag": "jade",
+      "originZone": "zone_jiangdong",
+      "originPois": [
+        "poi_linhai",
+        "poi_jingbo"
+      ],
+      "demandZones": [
+        "zone_zhongzhou",
+        "zone_beizhou",
+        "zone_hanhai"
+      ],
+      "desc": "临海港渔民深海采得的夜明鲛珠，体小价贵，商贾趋之若鹜。"
+    },
+    {
+      "id": "trade_changle_wine",
+      "name": "长乐烈烧",
+      "basePrice": 24,
+      "weight": 2,
+      "rarity": "普通",
+      "tag": "wine",
+      "originZone": "zone_beizhou",
+      "originPois": [
+        "poi_changle",
+        "poi_peijing"
+      ],
+      "demandZones": [
+        "zone_jiangdong",
+        "zone_hanhai",
+        "zone_south_wildlands"
+      ],
+      "desc": "北周长乐高氏酒坊所酿烈酒，入喉如火，江湖豪客心头好。"
+    },
+    {
+      "id": "trade_lulong_iron",
+      "name": "卢龙百炼铁",
+      "basePrice": 42,
+      "weight": 3,
+      "rarity": "普通",
+      "tag": "metal",
+      "originZone": "zone_beizhou",
+      "originPois": [
+        "poi_lulong",
+        "poi_cangjian"
+      ],
+      "demandZones": [
+        "zone_huanzhou_longxi",
+        "zone_zhongzhou",
+        "zone_steppe"
+      ],
+      "desc": "北周卢龙名炉锻打的精铁锭，沉重压袋，剑派与兵坊常年高收。"
+    },
+    {
+      "id": "trade_beizhou_ginseng",
+      "name": "北地老山参",
+      "basePrice": 78,
+      "weight": 1,
+      "rarity": "稀有",
+      "tag": "herb",
+      "originZone": "zone_beizhou",
+      "originPois": [
+        "poi_yuyuan_snow",
+        "poi_huamei",
+        "poi_chunyang"
+      ],
+      "demandZones": [
+        "zone_jiangdong",
+        "zone_zhongzhou",
+        "zone_east_sea"
+      ],
+      "desc": "北地深山百年老参，滋补气血根基，江南与东海药铺高价收购。"
+    },
+    {
+      "id": "trade_xiliang_horsegear",
+      "name": "西凉马具",
+      "basePrice": 36,
+      "weight": 2,
+      "rarity": "普通",
+      "tag": "metal",
+      "originZone": "zone_gezhou_hexi",
+      "originPois": [
+        "poi_xiliang",
+        "poi_yumenguan"
+      ],
+      "demandZones": [
+        "zone_zhongzhou",
+        "zone_hanhai",
+        "zone_beizhou"
+      ],
+      "desc": "西凉司马氏边军制式马鞍铁镫，经久耐用。"
+    },
+    {
+      "id": "trade_hexi_wool",
+      "name": "河西细绒",
+      "basePrice": 28,
+      "weight": 2,
+      "rarity": "普通",
+      "tag": "silk",
+      "originZone": "zone_gezhou_hexi",
+      "originPois": [
+        "poi_gezhou",
+        "poi_wuliang",
+        "poi_ganzhou"
+      ],
+      "demandZones": [
+        "zone_jiangdong",
+        "zone_zhongzhou",
+        "zone_huanzhou_longxi"
+      ],
+      "desc": "河西牧场精梳细绒，御寒轻暖，入中原织坊颇受欢迎。"
+    },
+    {
+      "id": "trade_steppe_pelt",
+      "name": "金帐貂裘",
+      "basePrice": 64,
+      "weight": 2,
+      "rarity": "精良",
+      "tag": "luxury",
+      "originZone": "zone_steppe",
+      "originPois": [
+        "poi_jinzhang",
+        "poi_bayangu"
+      ],
+      "demandZones": [
+        "zone_zhongzhou",
+        "zone_jiangdong",
+        "zone_beizhou"
+      ],
+      "desc": "古纳河草原贡品紫貂皮裘，神都与广陵世家重金难求。"
+    },
+    {
+      "id": "trade_ice_jade",
+      "name": "极北玄冰玉",
+      "basePrice": 150,
+      "weight": 2,
+      "rarity": "稀有",
+      "tag": "jade",
+      "originZone": "zone_steppe",
+      "originPois": [
+        "poi_ice_palace",
+        "poi_xueshengong"
+      ],
+      "demandZones": [
+        "zone_zhongzhou",
+        "zone_east_sea",
+        "zone_south_wildlands"
+      ],
+      "desc": "极北冰原寒髓凝成的玄冰玉，可镇心火，价值连城。"
+    },
+    {
+      "id": "trade_huanzhou_whetstone",
+      "name": "洗剑青砥石",
+      "basePrice": 48,
+      "weight": 2,
+      "rarity": "精良",
+      "tag": "metal",
+      "originZone": "zone_huanzhou_longxi",
+      "originPois": [
+        "poi_xijiange",
+        "poi_sixiushan"
+      ],
+      "demandZones": [
+        "zone_beizhou",
+        "zone_east_sea",
+        "zone_zhongzhou"
+      ],
+      "desc": "华洲洗剑阁溪畔青砥石，砥砺宝剑锋芒倍增。"
+    },
+    {
+      "id": "trade_zhenwu_incense",
+      "name": "真武沉香",
+      "basePrice": 52,
+      "weight": 1,
+      "rarity": "精良",
+      "tag": "incense",
+      "originZone": "zone_huanzhou_longxi",
+      "originPois": [
+        "poi_zhenwu",
+        "poi_xuanwu",
+        "poi_yedu"
+      ],
+      "demandZones": [
+        "zone_zhongzhou",
+        "zone_jiangdong",
+        "zone_hanhai"
+      ],
+      "desc": "真武山古木凝结的静心沉香，打坐吐纳可平心魔。"
+    },
+    {
+      "id": "trade_hanhai_jade",
+      "name": "于阗羊脂玉",
+      "basePrice": 88,
+      "weight": 1,
+      "rarity": "稀有",
+      "tag": "jade",
+      "originZone": "zone_hanhai",
+      "originPois": [
+        "poi_yuhai",
+        "poi_hale",
+        "poi_kanli"
+      ],
+      "demandZones": [
+        "zone_zhongzhou",
+        "zone_jiangdong",
+        "zone_beizhou"
+      ],
+      "desc": "西域玉河所产羊脂白玉，温润无瑕，入中原必涨数成。"
+    },
+    {
+      "id": "trade_hanhai_spice",
+      "name": "瀚海胡香",
+      "basePrice": 40,
+      "weight": 1,
+      "rarity": "普通",
+      "tag": "incense",
+      "originZone": "zone_hanhai",
+      "originPois": [
+        "poi_liushaji",
+        "poi_bomi",
+        "poi_jinsha"
+      ],
+      "demandZones": [
+        "zone_zhongzhou",
+        "zone_jiangdong",
+        "zone_huanzhou_longxi"
+      ],
+      "desc": "西域诸国秘制香料，轻便易携，中原酒楼与世家常年紧缺。"
+    },
+    {
+      "id": "trade_desert_glass",
+      "name": "西域琉璃盏",
+      "basePrice": 62,
+      "weight": 2,
+      "rarity": "精良",
+      "tag": "luxury",
+      "originZone": "zone_hanhai",
+      "originPois": [
+        "poi_yuhai",
+        "poi_jinsha",
+        "poi_cheli"
+      ],
+      "demandZones": [
+        "zone_zhongzhou",
+        "zone_beizhou",
+        "zone_east_sea"
+      ],
+      "desc": "西域胡匠吹制的七彩琉璃器，神都豪门宴席珍玩。"
+    },
+    {
+      "id": "trade_kunlun_lotus",
+      "name": "昆仑冰心雪莲",
+      "basePrice": 135,
+      "weight": 1,
+      "rarity": "稀有",
+      "tag": "herb",
+      "originZone": "zone_kunlun_snow",
+      "originPois": [
+        "poi_xueshan",
+        "poi_yuxugong",
+        "poi_weishan"
+      ],
+      "demandZones": [
+        "zone_zhongzhou",
+        "zone_jiangdong",
+        "zone_hanhai"
+      ],
+      "desc": "大雪山绝壁冰莲，炼制高阶疗伤丹药的稀世主药。"
+    },
+    {
+      "id": "trade_kunlun_crystal",
+      "name": "玉虚寒晶",
+      "basePrice": 165,
+      "weight": 2,
+      "rarity": "稀世",
+      "tag": "jade",
+      "originZone": "zone_kunlun_snow",
+      "originPois": [
+        "poi_yuxugong",
+        "poi_jinguangdong"
+      ],
+      "demandZones": [
+        "zone_east_sea",
+        "zone_zhongzhou",
+        "zone_beizhou"
+      ],
+      "desc": "昆仑玉虚外围灵脉凝结的寒晶，东海仙岛与中原宗门竞相高收。"
+    },
+    {
+      "id": "trade_lingshan_amber",
+      "name": "古佛琥珀",
+      "basePrice": 120,
+      "weight": 1,
+      "rarity": "稀有",
+      "tag": "luxury",
+      "originZone": "zone_lingshan",
+      "originPois": [
+        "poi_xiuluosi",
+        "poi_lingshan_ruin"
+      ],
+      "demandZones": [
+        "zone_zhongzhou",
+        "zone_jiangdong",
+        "zone_hanhai"
+      ],
+      "desc": "西极荒漠出土的古佛陀念珠琥珀，佛门与收藏家视若拱璧。"
+    },
+    {
+      "id": "trade_nanzhou_herbs",
+      "name": "十万大山蛊草",
+      "basePrice": 54,
+      "weight": 1,
+      "rarity": "精良",
+      "tag": "herb",
+      "originZone": "zone_south_wildlands",
+      "originPois": [
+        "poi_nanzhou",
+        "poi_yongshenggu"
+      ],
+      "demandZones": [
+        "zone_zhongzhou",
+        "zone_beizhou",
+        "zone_hanhai"
+      ],
+      "desc": "南荒奇异药草，配制解毒与秘药不可或缺。"
+    },
+    {
+      "id": "trade_nanzhou_wood",
+      "name": "南荒阴沉木",
+      "basePrice": 46,
+      "weight": 3,
+      "rarity": "普通",
+      "tag": "luxury",
+      "originZone": "zone_south_wildlands",
+      "originPois": [
+        "poi_luyang",
+        "poi_nujiang"
+      ],
+      "demandZones": [
+        "zone_zhongzhou",
+        "zone_jiangdong",
+        "zone_beizhou"
+      ],
+      "desc": "怒江古潭深埋千年的乌木，体沉量大，入神都雕器利润极厚。"
+    },
+    {
+      "id": "trade_eastsea_coral",
+      "name": "东海血珊瑚",
+      "basePrice": 110,
+      "weight": 2,
+      "rarity": "稀有",
+      "tag": "jade",
+      "originZone": "zone_east_sea",
+      "originPois": [
+        "poi_wangchaoshi",
+        "poi_changmendao",
+        "poi_donghai_jianzhuang"
+      ],
+      "demandZones": [
+        "zone_zhongzhou",
+        "zone_beizhou",
+        "zone_hanhai"
+      ],
+      "desc": "东海深礁所出赤红血珊瑚，望潮石海市名产，内陆难得一见。"
+    },
+    {
+      "id": "trade_sw_snow_butter",
+      "name": "古刹雪莲酥",
+      "basePrice": 42,
+      "weight": 1,
+      "rarity": "精良",
+      "tag": "smallworld",
+      "smallWorldOnly": true,
+      "originSmallWorld": "sw_snow_temple",
+      "originZone": "multiverse_dungeons",
+      "originPois": [],
+      "demandZones": [
+        "zone_zhongzhou",
+        "zone_jiangdong",
+        "zone_beizhou"
+      ],
+      "desc": "雪山古刹残界秘制灵酥，带回真实界各大城池可换厚利。"
+    },
+    {
+      "id": "trade_sw_sword_ore",
+      "name": "剑冢寒星铁",
+      "basePrice": 68,
+      "weight": 2,
+      "rarity": "稀有",
+      "tag": "smallworld",
+      "smallWorldOnly": true,
+      "originSmallWorld": "sw_sword_tomb",
+      "originZone": "multiverse_dungeons",
+      "originPois": [],
+      "demandZones": [
+        "zone_huanzhou_longxi",
+        "zone_beizhou",
+        "zone_east_sea"
+      ],
+      "desc": "浣花剑冢小世界蕴养百年的陨星剑铁，真实界铸剑宗门趋之若鹜。"
+    },
+    {
+      "id": "trade_sw_mist_bead",
+      "name": "夜雾灵珠",
+      "basePrice": 115,
+      "weight": 1,
+      "rarity": "稀有",
+      "tag": "smallworld",
+      "smallWorldOnly": true,
+      "originSmallWorld": "sw_goose_mist",
+      "originZone": "multiverse_dungeons",
+      "originPois": [],
+      "demandZones": [
+        "zone_zhongzhou",
+        "zone_east_sea",
+        "zone_jiangdong"
+      ],
+      "desc": "飞雁湖夜雾界中古藏宝楼流出的灵珠，光华内敛，望潮石与神都抢购。"
+    },
+    {
+      "id": "trade_sw_blood_sand",
+      "name": "魔坟血月砂",
+      "basePrice": 130,
+      "weight": 2,
+      "rarity": "稀世",
+      "tag": "smallworld",
+      "smallWorldOnly": true,
+      "originSmallWorld": "sw_hanhai_ruin",
+      "originZone": "multiverse_dungeons",
+      "originPois": [],
+      "demandZones": [
+        "zone_zhongzhou",
+        "zone_east_sea",
+        "zone_kunlun_snow"
+      ],
+      "desc": "大漠魔坟残界血月下凝结的异砂，外景以下难得一见的炼器奇材。"
+    }
+  ],
+  "smallWorldMerchants": {
+    "sw_snow_temple": {
+      "hasMerchant": true,
+      "name": "雪驿行脚药僧",
+      "title": "雪山残界 · 避雪行商",
+      "greeting": "暴雪封山，老僧困守山脚石屋。若施主携有中原禅茶、官盐或丝绸，愿以高价收购；手头尚有几匣古刹雪莲酥可换盘缠。",
+      "cooldownDays": 7,
+      "buyPremiumMul": 1.38,
+      "acceptedTags": [
+        "tea",
+        "salt",
+        "silk",
+        "wine"
+      ],
+      "maxBuyUnitsPerVisit": 6,
+      "sells": [
+        {
+          "id": "trade_sw_snow_butter",
+          "price": 40,
+          "stock": 4
+        }
+      ],
+      "cantBringOutNote": "古刹镇魔经幡与密宗血祭法器受界壁法则排斥，无法带出此界。"
+    },
+    "sw_sword_tomb": {
+      "hasMerchant": true,
+      "name": "守冢老铸匠",
+      "title": "浣花剑冢 · 残界剑匠",
+      "greeting": "剑冢荒寒，几十年不见一壶中原烈酒。你有好酒、精铁或砥石？老夫加价收！这几块寒星剑铁带回真实界，洗剑阁必定抢着要。",
+      "cooldownDays": 7,
+      "buyPremiumMul": 1.42,
+      "acceptedTags": [
+        "wine",
+        "metal",
+        "silk",
+        "incense"
+      ],
+      "maxBuyUnitsPerVisit": 6,
+      "sells": [
+        {
+          "id": "trade_sw_sword_ore",
+          "price": 66,
+          "stock": 4
+        }
+      ],
+      "cantBringOutNote": "剑冢残碑本体与无主剑灵绑定此界地脉，不可收入行囊带走。"
+    },
+    "sw_goose_mist": {
+      "hasMerchant": true,
+      "name": "渡鸦鬼市行商",
+      "title": "飞雁夜雾界 · 黑雾行商",
+      "greeting": "嘿嘿，藏宝楼将塌，只有真金白银靠得住。真实界的中原丝瓷、药草、沉香在这里值大钱；夜雾灵珠也只卖给有缘人。",
+      "cooldownDays": 7,
+      "buyPremiumMul": 1.46,
+      "acceptedTags": [
+        "silk",
+        "porcelain",
+        "herb",
+        "incense",
+        "luxury"
+      ],
+      "maxBuyUnitsPerVisit": 6,
+      "sells": [
+        {
+          "id": "trade_sw_mist_bead",
+          "price": 112,
+          "stock": 3
+        }
+      ],
+      "cantBringOutNote": "藏宝楼镇楼禁制印记受六道抹杀法则约束，私藏将遭反噬，严禁带出。"
+    },
+    "sw_asura_ruin": {
+      "hasMerchant": false,
+      "reason": "此界乃阿修罗血海死域，焦土白骨遍野、杀伐煞气蔽天，绝无活人行商踪迹，唯可凭战利品结算回归真实界。"
+    },
+    "sw_hanhai_ruin": {
+      "hasMerchant": true,
+      "name": "残壁寻宝胡客",
+      "title": "大漠魔坟 · 黑市驼客",
+      "greeting": "魔坛外围凶险万分，我等商队失散于此，急需真实界丝瓷、官盐与药草续命。这几匣血月砂你若肯带回中原，定能大赚一笔！",
+      "cooldownDays": 7,
+      "buyPremiumMul": 1.5,
+      "acceptedTags": [
+        "silk",
+        "porcelain",
+        "salt",
+        "herb",
+        "tea"
+      ],
+      "maxBuyUnitsPerVisit": 6,
+      "sells": [
+        {
+          "id": "trade_sw_blood_sand",
+          "price": 126,
+          "stock": 3
+        }
+      ],
+      "cantBringOutNote": "魔主神庙祭坛古碑沾染太古魔意，脱离残界即化飞灰，不可带出。"
+    }
+  }
+}

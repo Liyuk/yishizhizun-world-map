@@ -28,7 +28,8 @@
     { id: "armor", label: "防具秘宝" },
     { id: "medicine", label: "丹药" },
     { id: "food", label: "干粮" },
-    { id: "item", label: "道具" }
+    { id: "item", label: "道具" },
+    { id: "trade", label: "商货特产" }
   ];
   const TECH_SLOTS = [
     { id: "neigong", label: "主修内功" },
@@ -349,6 +350,30 @@
 
   function showInventory(s) {
     const right = node("div", "bag-panel");
+    if (!memberId && window.GameTrade) {
+      const used = window.GameTrade.getUsedCapacity(s);
+      const cap = window.GameTrade.getCapacity(s);
+      const tier = window.GameTrade.getBagTierInfo(s.bagTier);
+      const nextTier = window.GameTrade.getNextBagTier(s);
+      const pct = Math.min(100, Math.round((used / Math.max(1, cap)) * 100));
+      const bar = node("div", "bag-capacity-bar");
+      const info = node("div", "bag-capacity-info");
+      const textRow = node("div", "bag-capacity-text");
+      textRow.innerHTML = "<span>行囊 · " + escapeHtml(tier.name) + "（已装备与秘籍不占空间）</span><strong>" + used + " / " + cap + " 格</strong>";
+      const track = node("div", "trade-cap-track");
+      const fill = node("div", "trade-cap-fill" + (pct >= 90 ? " is-full" : ""));
+      fill.style.width = pct + "%";
+      track.append(fill);
+      info.append(textRow, track);
+      bar.append(info);
+      if (nextTier) {
+        const up = node("button", "btn-gold", "扩容至 " + nextTier.capacity + " 格（" + nextTier.price + "两）");
+        up.type = "button";
+        up.addEventListener("click", () => { const r = window.GameTrade.upgradeBag(); toast(r.message); render(); });
+        bar.append(up);
+      }
+      right.append(bar);
+    }
     const filters = node("div", "panel-tabs bag-filters");
     BAG_FILTERS.forEach(f => {
       const btn = node("button", f.id === bagFilter ? "tab-chip is-active" : "tab-chip", f.label);
@@ -360,7 +385,35 @@
 
     const grid = node("div", "bag-grid");
     const rows = bagRows(s);
-    if (!rows.length) grid.append(node("div", "mission-desc", "此栏暂无物品。"));
+    const cargoEntries = (!memberId && window.GameTrade && (bagFilter === "all" || bagFilter === "trade"))
+      ? Object.entries(s.tradeCargo || {}).filter(([, v]) => v && v.qty > 0) : [];
+    if (!rows.length && !cargoEntries.length) grid.append(node("div", "mission-desc", "此栏暂无物品。"));
+    cargoEntries.forEach(([gid, hold]) => {
+      const g = window.GameTrade.getGood(gid);
+      if (!g) return;
+      const card = node("article", "bag-card");
+      const head = node("div", "shop-item-head");
+      const meta = node("span", "bag-item-meta");
+      meta.append(node("span", "bag-item-title", g.name));
+      const tags = node("span", "bag-item-tags");
+      tags.append(node("span", "seal-tag gold", "×" + hold.qty));
+      tags.append(node("span", "seal-tag", (g.weight * hold.qty) + " 格"));
+      if (g.smallWorldOnly) tags.append(node("span", "seal-tag crimson", "小世界奇珍"));
+      meta.append(tags); head.append(meta);
+      card.append(head, node("div", "shop-item-desc", "商货特产 · 均价 " + hold.avgCost + " 两 · " + (g.desc || "")));
+      const actions = node("div", "bag-actions");
+      const drop = node("button", "btn-ink", "丢弃 1 份");
+      drop.type = "button";
+      drop.addEventListener("click", () => {
+        const nextCargo = { ...(window.GameState.get().tradeCargo || {}) };
+        if (!nextCargo[gid]) return;
+        if (nextCargo[gid].qty <= 1) delete nextCargo[gid];
+        else nextCargo[gid] = { ...nextCargo[gid], qty: nextCargo[gid].qty - 1 };
+        window.GameState.set({ tradeCargo: nextCargo });
+        toast("已丢弃 1 份「" + g.name + "」"); render();
+      });
+      actions.append(drop); card.append(actions); grid.append(card);
+    });
     rows.forEach(({ row, item }) => {
       const card = node("article", "bag-card" + rarity(item));
       card.dataset.itemCard = row.id;

@@ -125,7 +125,7 @@
     hud().openEventModal({
       variant: "services", title: poi.name,
       body: here ? "" : "<p class='service-lock-hint'>抵达后方可使用</p>",
-      choices: (here ? hanhaiChoicesFor(poi, null) : []).concat(services.map(service => ({
+      choices: (here ? [{ label: "地域特产商行（跑商买卖·行囊扩容）", icon: "silver", tag: "低买高卖", onClick: () => window.GameTrade && window.GameTrade.openMarketModal(poi.id, () => openPoiServices(poi.id)) }].concat(hanhaiChoicesFor(poi, null)) : []).concat(services.map(service => ({
         ...service, disabled: !here, onClick: () => openService(poi, service.id)
       })).concat(here ? [] : [{
         label: "启程前往", icon: "compass",
@@ -502,12 +502,17 @@
         label: "购置 · " + item.name, icon: item.category === "armor" ? "guard" : "blade",
         tag: price + " 两", disabled: (s.silver || 0) < price,
         onClick() {
+          if (window.GameTrade && !window.GameTrade.canFitItem(item.id, 1)) return hud().toast("行囊空间不足，请先出货或扩容行囊");
           if (!gs().spendSilver(price, anchor.name + "购置 " + item.name)) return hud().toast("银两不足");
           gs().addItem(item.id, 1, anchor.name);
           hud().toast("已购置「" + item.name + "」");
           openCustomAnchor(poi, anchor);
         }
       }));
+      choices.push({
+        label: "地域特产商行（跑商买卖·行囊扩容）", icon: "silver", tag: "低买高卖",
+        onClick() { window.GameTrade && window.GameTrade.openMarketModal(poi.id, () => openCustomAnchor(poi, anchor)); }
+      });
       choices.push({
         label: "一键典当多余装备（50% 银两回收）", icon: "silver",
         tag: spareCount > 0 ? "可典当 " + spareCount + " 件" : "暂无多余装备",
@@ -1732,6 +1737,10 @@
           hud().toast("已购置干粮 ×5");
           openUniversalL2Building(poi, building);
         }
+      });
+      choices.push({
+        label: "地域特产商行（跑商买卖·行囊扩容）", icon: "silver", tag: "低买高卖",
+        onClick() { window.GameTrade && window.GameTrade.openMarketModal(poi.id, () => openUniversalL2Building(poi, building)); }
       });
       choices.push({
         label: "一键典当多余装备（50% 银两回收）", icon: "silver", tag: "回收银两",
