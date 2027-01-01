@@ -1,21 +1,6 @@
 (function () {
   "use strict";
 
-  const actions = [
-    ["attack", "battle", "普攻", "攒式"],
-    ["advance", "footwork", "推进", "移步"],
-    ["withdraw", "footwork", "拉远", "移步"],
-    ["cuipo", "spark", "催破绝学", "耗二式"],
-    ["cuipo2", "spark", "内劲催破", "耗二式"],
-    ["huti", "shield", "护体功法", "减伤反震"],
-    ["qingling", "stance", "轻灵身法", "换位闪避"],
-    ["tiaoxi", "meditate", "调息", "疗伤回气"]
-  ];
-  const bars = [
-    ["outer", "外伤", "hp"], ["inner", "内伤", "hp"], ["guard", "护势", "guard"],
-    ["breath", "提气", "qi"], ["posture", "架势", "stance"]
-  ];
-  // Anchors use the puppet SVG's 128 by 124 viewBox.
   const standingNodes = [[51, 22], [49, 46], [49, 69], [78, 54], [72, 108]];
   const defeatedNodes = [[67, 44], [51, 65], [51, 86], [79, 64], [30, 108]];
   const CAMP_THEME = {
@@ -28,33 +13,6 @@
     "太古彼岸": { accent: "#bca6f7", robe: "#372c5e" },
     "诸天小世界": { accent: "#92c972", robe: "#344f25" },
   };
-
-
-  const state = () => window.GameState;
-  const engine = () => window.GameCombatEngine;
-  const fx = () => window.GameFX;
-  const icon = (name) => window.GameIcons.svg(name);
-  const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const sides = ["left", "right"];
-  const views = {};
-  let root, stage, leftSelect, rightSelect, realmSelect, fieldSelect, startButton, autoToggle, logEl;
-  let match, missionContext, autoTimer;
-  let busy = false, arenaMode = false, arenaStarted = false, settled = false, fxMounted = false;
-  let mode = "free";
-  let lastLog = [];
-  let arenaChars = new Map();
-
-  function wait(ms) {
-    return new Promise(resolve => setTimeout(resolve, ms));
-  }
-
-  function toast(msg) {
-    window.GameHUD?.toast(msg);
-  }
-
-  function itemOf(id) {
-    return id ? window.GameItems.getItem(id) : null;
-  }
 
   function getArticulatedPuppetSvg(ch, wk, sideColor) {
     const theme = CAMP_THEME[ch.camp] || CAMP_THEME["世家江湖"];
@@ -119,6 +77,85 @@
     </svg>`;
   }
 
+
+  const sides = ["left", "right"];
+  const bars = [
+    ["outer", "外伤", "hp"],
+    ["inner", "内伤", "qi"],
+    ["guard", "护体", "guard"],
+    ["breath", "提气", "qi"],
+    ["posture", "架势", "stance"]
+  ];
+  const skillSlots = [
+    ["cuipo1", "battle", "催破一"],
+    ["cuipo2", "spark", "催破二"],
+    ["huti", "shield", "护体"],
+    ["qingling", "footwork", "轻灵"],
+    ["tiaoxi", "meditate", "调息"]
+  ];
+  const moveIntents = [
+    ["advance", "advance", "逼近"],
+    ["hold", "hold", "保持"],
+    ["retreat", "retreat", "拉远"]
+  ];
+  const PART_NAMES = { head: "头", chest: "胸", belly: "腹", hand: "手", foot: "足" };
+
+  let root = null;
+  let stage = null;
+  let leftSelect = null;
+  let rightSelect = null;
+  let realmSelect = null;
+  let fieldSelect = null;
+  let startButton = null;
+  let autoToggle = null;
+  let pauseBtn = null;
+  let timerEl = null;
+  let logEl = null;
+  let match = null;
+  let mode = "free";
+  let arenaMode = false;
+  let arenaStarted = false;
+  let arenaChars = new Map();
+  let missionContext = null;
+  let settled = false;
+  let fxMounted = false;
+  let rafId = 0;
+  let lastFrameTs = 0;
+  let lastSyncTs = 0;
+  let lastLog = [];
+  let keyBound = false;
+  const views = {};
+  const interruptUntil = { left: 0, right: 0 };
+
+  const engine = () => window.GameCombatEngine;
+  const state = () => window.GameState;
+  const fx = () => window.GameFX;
+  const icon = (name, cls) => window.GameIcons ? window.GameIcons.svg(name, cls) : "";
+  const reducedMotion = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const toast = (msg) => window.GameHUD?.toast(msg);
+  const itemOf = (id) => (id && window.GameItems) ? window.GameItems.getItem(id) : null;
+
+  function fmtTime(ms) {
+    const total = Math.max(0, ms || 0);
+    const min = Math.floor(total / 60000);
+    const sec = Math.floor((total % 60000) / 1000);
+    const tenth = Math.floor((total % 1000) / 100);
+    return String(min).padStart(2, "0") + ":" + String(sec).padStart(2, "0") + "." + tenth;
+  }
+
+  function origBadge(flag) {
+    return flag ? '<span class="orig-badge">同人原创</span>' : "";
+  }
+
+  function topPartsText(weights) {
+    if (!weights) return "";
+    return Object.entries(weights)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 2)
+      .map(([k]) => PART_NAMES[k] || k)
+      .join("/");
+  }
+
   function fighterCard(side) {
     return `<article class="fighter-card is-${side}">
       <div class="fighter-head">
@@ -136,6 +173,18 @@
           </div>
           <small class="bar-value"></small>
         </div>`).join("")}</div>
+      <div class="rt-bars">
+        <div class="rt-bar is-atk" data-rt-atk>
+          <span>普攻读条</span>
+          <div class="rt-track"><i class="rt-fill"></i></div>
+          <small>0%</small>
+        </div>
+        <div class="rt-bar is-cast" data-rt-cast>
+          <span>运功待命</span>
+          <div class="rt-track"><i class="rt-fill"></i></div>
+          <small>--</small>
+        </div>
+      </div>
       <div class="fighter-status">
         <div class="stance-orbs">${Array.from({ length: 6 }, () => '<i class="orb"></i>').join("")}</div>
         <span class="fighter-condition"></span>
@@ -162,59 +211,105 @@
     const track = row.querySelector(".bar-track");
     const fill = track.lastElementChild;
     const trail = track.firstElementChild;
-    track.setAttribute("aria-valuemax", max);
-    track.setAttribute("aria-valuenow", value);
-    row.querySelector(".bar-value").textContent = `${value}/${max}`;
-    const ratio = value / Math.max(1, max);
+    const v = Math.max(0, Math.round(value));
+    const m = Math.max(1, Math.round(max));
+    track.setAttribute("aria-valuemax", m);
+    track.setAttribute("aria-valuenow", v);
+    row.querySelector(".bar-value").textContent = `${v}/${m}`;
+    const ratio = Math.min(1, Math.max(0, v / m));
     const previous = Number(track.dataset.ratio ?? ratio);
-    if (!reset && previous === ratio) return;
+    if (!reset && Math.abs(previous - ratio) < 0.002) return;
     track.dataset.ratio = ratio;
     fill.style.transform = `scaleX(${ratio})`;
-    if (!reset && ratio < previous && window.gsap && !reducedMotion()) {
+    if (!reset && ratio < previous - 0.02 && window.gsap && !reducedMotion()) {
       const current = Number(window.gsap.getProperty(trail, "scaleX"));
       window.gsap.fromTo(trail, { x: 0, y: 0, scaleX: Math.max(previous, current) }, {
-        scaleX: ratio, duration: 0.42, delay: 0.12, overwrite: "auto",
+        scaleX: ratio, duration: 0.36, delay: 0.1, overwrite: "auto",
         onComplete: () => window.gsap.set(trail, { x: 0, y: 0 })
       });
-    } else {
+    } else if (reset || ratio >= previous) {
       window.gsap?.killTweensOf(trail);
       if (window.gsap) window.gsap.set(trail, { x: 0, y: 0, scaleX: ratio });
       else trail.style.transform = `scaleX(${ratio})`;
     }
   }
 
-  function renderFighter(view, f, reset, deferPose) {
-    const publicFighter = engine().publicFighter(f);
+  function renderFighter(view, f, reset) {
+    const pf = engine().publicFighter(f);
     const weapon = f.weapons[f.wepIdx];
     const img = view.card.querySelector("img");
-    const src = state().getPortraitUrl(f.char.name ? f.char : { name: f.name });
+    const src = state().getPortraitUrl(f.char && f.char.name ? f.char : { name: f.name });
     if (img.getAttribute("src") !== src) img.src = src;
     view.card.querySelector(".fighter-name").textContent = f.name;
     view.card.querySelector(".fighter-sub").textContent = f.realmName + " · " + f.camp;
-    view.card.querySelector(".fighter-weapon").textContent = weapon.name + " · " + rangeText(weapon);
-    view.card.querySelector(".fighter-condition").textContent = publicFighter.defeated ? "落败" :
-      [f.hutiTurns ? "护体 " + f.hutiTurns : "", f.qinglingTurns ? "轻灵 " + f.qinglingTurns : "",
-        f.acupoint ? "封穴 " + f.acupoint : ""].filter(Boolean).join(" · ");
+    view.card.querySelector(".fighter-weapon").innerHTML =
+      weapon.name + " · " + rangeText(weapon) + origBadge(weapon.isOriginal);
+
+    const conds = [];
+    if (pf.defeated) conds.push("落败");
+    else {
+      if (f.guardBuffMs > 0) conds.push("护体 " + (f.guardBuffMs / 1000).toFixed(1) + "s");
+      if (f.footworkBuffMs > 0) conds.push("轻灵 " + (f.footworkBuffMs / 1000).toFixed(1) + "s");
+      if (f.sealTimerMs > 0) conds.push("封穴 " + (f.sealTimerMs / 1000).toFixed(1) + "s");
+      if (f.stunMs > 0) conds.push("硬直");
+      if (f.switchCdMs > 0) conds.push("换兵 " + (f.switchCdMs / 1000).toFixed(1) + "s");
+    }
+    view.card.querySelector(".fighter-condition").textContent = conds.join(" · ");
 
     const values = [
-      [publicFighter.outerHp, f.maxOuter], [publicFighter.innerHp, f.maxInner],
-      [f.guardHp, f.maxGuard], [f.breath, 100], [f.stance, 100]
+      [pf.outerHp, f.maxOuter],
+      [pf.innerHp, f.maxInner],
+      [f.guard, f.maxGuard],
+      [f.qi, 100],
+      [f.stance, 100]
     ];
-    view.card.querySelectorAll(".bar-row").forEach((row, i) => setBar(row, ...values[i], reset));
+    view.card.querySelectorAll(".bar-row").forEach((row, i) => setBar(row, values[i][0], values[i][1], reset));
+
+    // Real-time Basic Attack bar
+    const atkRow = view.card.querySelector("[data-rt-atk]");
+    const atkPct = Math.min(100, Math.max(0, f.atkProgress || 0));
+    const inWepRange = match.distance >= weapon.rangeMin - 0.05 && match.distance <= weapon.rangeMax + 0.05;
+    atkRow.querySelector(".rt-fill").style.transform = `scaleX(${atkPct / 100})`;
+    atkRow.querySelector("small").textContent = atkPct >= 99.5 && !inWepRange ? "待距" : Math.round(atkPct) + "%";
+
+    // Real-time Casting bar
+    const castRow = view.card.querySelector("[data-rt-cast]");
+    const now = performance.now();
+    const wasInterrupted = now < interruptUntil[f.side];
+    castRow.classList.toggle("is-active", Boolean(f.casting));
+    castRow.classList.toggle("is-interrupted", wasInterrupted);
+    if (f.casting) {
+      const cPct = Math.min(100, Math.max(0, f.casting.progress || 0));
+      castRow.querySelector("span").textContent = "运功：" + f.casting.name;
+      castRow.querySelector(".rt-fill").style.transform = `scaleX(${cPct / 100})`;
+      castRow.querySelector("small").textContent = Math.round(cPct) + "%";
+    } else if (wasInterrupted) {
+      castRow.querySelector("span").textContent = "破招打断";
+      castRow.querySelector(".rt-fill").style.transform = "scaleX(0)";
+      castRow.querySelector("small").textContent = "中断";
+    } else {
+      castRow.querySelector("span").textContent = "运功待命";
+      castRow.querySelector(".rt-fill").style.transform = "scaleX(0)";
+      castRow.querySelector("small").textContent = "--";
+    }
+
     view.card.querySelectorAll(".orb").forEach((orb, i) => {
       orb.textContent = f.stanceOrbs[i] || "";
       orb.classList.toggle("is-lit", !!f.stanceOrbs[i]);
     });
     view.card.querySelector(".stance-orbs").setAttribute("aria-label", `式珠 ${f.stanceOrbs.length}/6`);
 
-    const ko = publicFighter.defeated && !deferPose;
+    const ko = pf.defeated;
     if (reset || view.ko !== ko) {
       const draw = ko ? getDefeatedPuppetSvg : getArticulatedPuppetSvg;
       view.art.innerHTML = draw(f.char, f.wk, f.side === "left" ? "#e87862" : "#6fc0e8");
       view.ko = ko;
     }
-    view.motion.classList.toggle("is-guarding", f.hutiTurns > 0);
-    view.motion.classList.toggle("is-recovering", f.healCd === 3);
+    view.motion.classList.toggle("is-guarding", f.guardBuffMs > 0);
+    view.motion.classList.toggle("is-recovering", Boolean(f.casting && f.casting.kind === "tiaoxi"));
+    view.motion.classList.toggle("is-casting", Boolean(f.casting));
+    view.motion.classList.toggle("is-interrupted", wasInterrupted);
+
     view.nodes.forEach((node, i) => {
       const { id, name } = engine().PARTS[i];
       const w = f.wounds[id];
@@ -222,11 +317,11 @@
       const [x, y] = (ko ? defeatedNodes : standingNodes)[i];
       node.style.left = 100 * x / 128 + "%";
       node.style.top = 100 * y / 124 + "%";
-      const heavy = injury >= 2 || w.outer / f.maxOuter + w.inner / f.maxInner >= 0.25;
-      const injured = injury > 0 || w.outer + w.inner > 0;
-      node.dataset.wound = w.sealed ? "sealed" : heavy ? "heavy" : injured ? "injured" : "healthy";
-      const status = w.sealed ? `封穴，余 ${w.sealed} 回合` : heavy ? "重伤" : injured ? "受伤" : "完好";
-      const detail = `${f.name} · ${name} · ${status} · 外伤 ${w.outer} / 内伤 ${w.inner}`;
+      const heavy = injury >= 50 || (w.outer / f.maxOuter + w.inner / f.maxInner) >= 0.25;
+      const injured = injury > 2 || (w.outer + w.inner) > 0;
+      node.dataset.wound = w.sealed > 0 ? "sealed" : heavy ? "heavy" : injured ? "injured" : "healthy";
+      const status = w.sealed > 0 ? "封穴" : heavy ? "重伤" : injured ? "受伤" : "完好";
+      const detail = `${f.name} · ${name} · ${status}（${Math.round(injury)}%）· 外伤 ${Math.round(w.outer)} / 内伤 ${Math.round(w.inner)}`;
       node.title = detail;
       node.setAttribute("aria-label", detail);
     });
@@ -236,38 +331,29 @@
     return (Math.min(9, Math.max(1, distance)) - 1) / 8 * 100;
   }
 
-  function renderDistance(distance, reset) {
+  function renderDistance(distance) {
     const progress = rulerPercent(distance);
     const weapon = match.left.weapons[match.left.wepIdx];
     const ruler = stage.querySelector(".ruler-track");
     ruler.style.setProperty("--marker", progress + "%");
     ruler.style.setProperty("--range-start", rulerPercent(weapon.rangeMin) + "%");
     ruler.style.setProperty("--range-end", rulerPercent(weapon.rangeMax) + "%");
-    const inRange = distance >= weapon.rangeMin && distance <= weapon.rangeMax;
+    const inRange = distance >= weapon.rangeMin - 0.05 && distance <= weapon.rangeMax + 0.05;
     ruler.classList.toggle("in-range", inRange);
-    stage.querySelector("[data-distance]").textContent = `身距 ${distance.toFixed(1)} 丈`;
-    stage.querySelector("[data-range]").textContent = weapon.name + " · " + rangeText(weapon);
+    stage.querySelector("[data-distance]").textContent = `当前身距 ${distance.toFixed(1)} 丈`;
+    stage.querySelector("[data-range]").textContent =
+      `${weapon.name} 射程 ${rangeText(weapon)} · ${inRange ? "可出招" : "需调距或换兵"}`;
+
+    const gap = Math.min(36, Math.max(10, 6 + distance * 3.3));
     sides.forEach((side) => {
-      const gap = 18 + progress * 0.54;
-      const position = views[side].position;
-      const left = (50 + (side === "left" ? -gap / 2 : gap / 2)) + "%";
-      if (!reset && position.dataset.left === left) return;
-      position.dataset.left = left;
-      if (!reset && window.gsap && !reducedMotion()) {
-        window.gsap.fromTo(position, { x: 0, y: 0, left: getComputedStyle(position).left }, {
-          left, duration: 0.32, ease: "power2.out", overwrite: "auto",
-          onComplete: () => window.gsap.set(position, { x: 0, y: 0 })
-        });
-      } else {
-        window.gsap?.killTweensOf(position);
-        position.style.left = left;
-      }
+      const target = 50 + (side === "left" ? -gap : gap);
+      views[side].position.style.left = target.toFixed(2) + "%";
     });
   }
 
   function renderLog() {
     if (match.log.length === lastLog.length && match.log.every((line, i) => line === lastLog[i])) return;
-    const follow = logEl.scrollHeight - logEl.scrollTop - logEl.clientHeight < 32;
+    const follow = logEl.scrollHeight - logEl.scrollTop - logEl.clientHeight < 36;
     lastLog = match.log.slice();
     logEl.replaceChildren(...lastLog.map((line) => {
       const entry = document.createElement("div");
@@ -278,48 +364,148 @@
     if (follow) logEl.scrollTop = logEl.scrollHeight;
   }
 
-  function render({ reset = false, deferPose = false, distance } = {}) {
+  function render({ reset = false } = {}) {
     if (!root || !match) return;
     const ended = match.ended;
-    const locked = busy || ended || (arenaMode && (!arenaStarted || autoToggle.checked));
-    sides.forEach((side) => renderFighter(views[side], match[side], reset, deferPose));
-    renderDistance(distance ?? engine().currentDistance(match), reset);
+    const waitingArena = arenaMode && !arenaStarted;
+    const spectate = arenaMode && Boolean(match.aiLeft);
+    const controlsLocked = ended || waitingArena || spectate;
+
+    sides.forEach((side) => renderFighter(views[side], match[side], reset));
+    renderDistance(engine().currentDistance(match));
+
+    // Timeline HUD
+    timerEl.textContent = fmtTime(match.elapsedMs);
+    pauseBtn.disabled = ended || waitingArena;
+    pauseBtn.setAttribute("aria-pressed", String(Boolean(match.paused)));
+    pauseBtn.innerHTML = match.paused
+      ? `${icon("play")} 继续`
+      : `${icon("pause")} 暂停`;
+
+    root.querySelectorAll("[data-speed]").forEach((btn) => {
+      const val = Number(btn.dataset.speed);
+      btn.setAttribute("aria-pressed", String(match.speedMul === val));
+      btn.disabled = ended || waitingArena;
+    });
+
     const status = stage.querySelector("[data-round]");
-    status.textContent = ended ? match.draw ? "平局" : match.retreated ? "收势" : match[match.winner].name + " 胜出" :
-      arenaMode && !arenaStarted ? "候战" : `第 ${match.turn} 回合`;
+    status.textContent = ended
+      ? (match.winner === "draw" ? "平局" : match.endReason === "retreat" ? "收势" : match[match.winner].name + " 胜出")
+      : waitingArena ? "候战" : match.paused ? "已暂停" : "交锋中";
     status.title = status.textContent;
 
     const left = match.left;
-    root.querySelectorAll("[data-action]").forEach((btn) => {
-      const key = btn.dataset.action;
-      const art = key === "cuipo" ? left.techniques.cuipo1 : left.techniques[key];
-      btn.disabled = locked || (key.startsWith("cuipo") && (left.orbs < 2 || left.breath < 55 || left.stance < 55)) ||
-        (key === "huti" && (left.hutiTurns > 1 || left.stance < 40)) ||
-        (key === "qingling" && (left.qinglingTurns > 1 || left.breath < 35)) || (key === "tiaoxi" && left.healCd > 1);
-      if (art) btn.querySelector("small").textContent = art;
+    // Move intent buttons (usable even while paused!)
+    root.querySelectorAll("[data-move-intent]").forEach((btn) => {
+      const intent = btn.dataset.moveIntent;
+      btn.setAttribute("aria-pressed", String(left.moveIntent === intent));
+      btn.disabled = controlsLocked;
     });
-    root.querySelectorAll("[data-band]").forEach((btn, i) => {
+
+    // 4+1 Technique slots (usable even while paused!)
+    root.querySelectorAll("[data-skill-slot]").forEach((btn) => {
+      const slot = btn.dataset.skillSlot;
+      const st = engine().skillStatus(match, "left", slot);
+      const skill = st.skill;
+      btn.disabled = controlsLocked || !st.ready;
+      btn.classList.toggle("is-casting-now", Boolean(left.casting && left.casting.slot === slot));
+      if (skill) {
+        const meta = skill.kind === "cuipo"
+          ? `主攻 ${topPartsText(skill.targetParts)} · 气${skill.qiCost}/势${skill.stanceCost}/式${skill.orbCost}`
+          : st.cooldownMs > 0
+            ? `回息 ${(st.cooldownMs / 1000).toFixed(1)}s`
+            : `气${skill.qiCost}/势${skill.stanceCost}`;
+        btn.querySelector("strong").innerHTML =
+          icon(skillSlots.find(s => s[0] === slot)?.[1] || "battle") + skill.name + origBadge(skill.isOriginal);
+        btn.querySelector("small").textContent = st.cooldownMs > 0
+          ? `回息 ${(st.cooldownMs / 1000).toFixed(1)}s`
+          : meta;
+        btn.title = st.ready ? `${skill.name}（可运功）` : (st.message || skill.name);
+      }
+    });
+
+    // 3 Weapon switch slots (usable even while paused!)
+    root.querySelectorAll("[data-weapon-slot]").forEach((btn, i) => {
+      const weapon = left.weapons[i];
       const active = left.wepIdx === i;
-      btn.setAttribute("aria-pressed", active);
-      btn.disabled = locked || active;
-      btn.querySelector("strong").textContent = left.weapons[i].name;
-      btn.querySelector("small").textContent = rangeText(left.weapons[i]);
+      btn.setAttribute("aria-pressed", String(active));
+      btn.disabled = controlsLocked || active || left.switchCdMs > 0 || Boolean(left.casting);
+      btn.querySelector("strong").innerHTML = weapon.name + origBadge(weapon.isOriginal);
+      btn.querySelector("small").textContent =
+        rangeText(weapon) + " · " + (weapon.stances ? weapon.stances.slice(0, 3).join("/") : "");
     });
+
     if (!arenaMode) {
       const slots = state().get().quickSlots || [];
       root.querySelectorAll("[data-quick]").forEach((btn, idx) => {
         const id = slots[idx];
         const item = itemOf(id);
         const qty = id ? state().getItemQty(id) : 0;
-        btn.querySelector("strong").textContent = item ? item.name : "空快捷栏";
-        btn.querySelector("small").textContent = item ? `余 ${qty} · 耗一回合` : "未装配";
-        btn.disabled = locked || !item || qty <= 0;
+        const okPill = item && engine().isRecoveryPill(item);
+        btn.querySelector("strong").innerHTML = item ? (item.name + origBadge(item.isOriginal || item.raw?.isOriginal)) : "空快捷栏";
+        btn.querySelector("small").textContent = !item ? "未装配"
+          : !okPill ? "非恢复药"
+          : left.pillCdMs > 0 ? `余 ${qty} · 化药 ${(left.pillCdMs / 1000).toFixed(1)}s`
+          : `余 ${qty} · 即服`;
+        btn.disabled = controlsLocked || !okPill || qty <= 0 || left.pillCdMs > 0;
       });
-      root.querySelector("[data-retreat]").disabled = locked;
+      root.querySelector("[data-retreat]").disabled = ended;
     }
-    root.querySelector("[data-practice-restart]").disabled = busy;
+
     startButton.textContent = arenaStarted ? "重开" : "开战";
     renderLog();
+  }
+
+  function dispatchEvents(events) {
+    if (!events || !events.length) return;
+    const scenery = stage.querySelector(".battle-scenery");
+    for (const ev of events) {
+      const from = views[ev.actorSide];
+      const to = views[ev.targetSide];
+      if (ev.type === "strike") {
+        if (from) {
+          from.motion.classList.remove("is-striking");
+          void from.motion.offsetWidth;
+          from.motion.classList.add("is-striking");
+        }
+        const fxKind = ev.skillName ? (ev.innerDmg > ev.outerDmg ? "buddha_light" : "blade_qi") : "slash";
+        const text = ev.evaded ? "化解" : `-${Math.round(ev.damage || 0)}`;
+        fx()?.play(fxKind, {
+          ...ev, side: ev.actorSide, text,
+          kindLabel: ev.evaded ? "miss" : (ev.innerDmg > ev.outerDmg ? "inner" : "outer"),
+          critical: Boolean(ev.critical),
+          fromEl: from?.motion, toEl: to?.motion, targetEl: to?.motion,
+          partEl: ev.partId ? to?.position.querySelector(`[data-part="${ev.partId}"]`) : null,
+          stageEl: scenery
+        });
+      } else if (ev.type === "interrupt") {
+        if (ev.targetSide) interruptUntil[ev.targetSide] = performance.now() + 750;
+        fx()?.play("interrupt", {
+          ...ev, side: ev.actorSide, text: "破招打断！",
+          targetEl: to?.motion, stageEl: scenery
+        });
+      } else if (ev.type === "rebound") {
+        fx()?.play("rebound", {
+          ...ev, side: ev.actorSide, text: `反震 -${Math.round(ev.damage || 0)}`,
+          targetEl: to?.motion, stageEl: scenery
+        });
+      } else if (ev.type === "seal") {
+        fx()?.play("hit", {
+          ...ev, side: ev.actorSide, text: "封穴！", kindLabel: "seal",
+          targetEl: to?.motion, stageEl: scenery
+        });
+      } else if (ev.type === "pill" || (ev.type === "buff" && ev.slot === "tiaoxi")) {
+        fx()?.play("heal", {
+          ...ev, side: ev.actorSide, text: ev.itemName ? `服${ev.itemName}` : "调息回元",
+          kindLabel: "heal", targetEl: from?.motion, stageEl: scenery
+        });
+      } else if (ev.type === "buff") {
+        fx()?.play(ev.slot === "qingling" ? "ink_dash" : "guard", {
+          ...ev, side: ev.actorSide, text: ev.skillName || "运功成势",
+          targetEl: from?.motion, stageEl: scenery
+        });
+      }
+    }
   }
 
   function syncBattleState() {
@@ -328,7 +514,7 @@
       battle: {
         leftId: match.left.id, rightId: match.right.id, realmKey: match.left.realmKey,
         left: engine().publicFighter(match.left), right: engine().publicFighter(match.right),
-        log: match.log.slice(), turn: match.turn, distance: engine().currentDistance(match), mode
+        log: match.log.slice(), elapsedMs: match.elapsedMs, distance: engine().currentDistance(match), mode
       }
     });
   }
@@ -336,7 +522,12 @@
   function writeBackCampaign() {
     if (arenaMode || mode === "free" || !match) return;
     const left = engine().publicFighter(match.left);
-    state().set({ outerHp: left.outer, innerHp: left.inner, parts: left.parts });
+    // Campaign saves store parts in legacy 0..3 scale
+    const legacyParts = {};
+    for (const { id } of engine().PARTS) {
+      legacyParts[id] = Math.round(((left.parts[id] || 0) / 100) * 3 * 10) / 10;
+    }
+    state().set({ outerHp: left.outer, innerHp: left.inner, parts: legacyParts });
   }
 
   function campaignField(poiId) {
@@ -345,33 +536,76 @@
     const places = [
       ["shaolin", /shaolin|jingangsi|lankesi|lingshan/],
       ["xijiange", /xijiange|huanzhou/], ["guangling", /guangling|jiangdong/],
-      ["hanhai", /hanhai|liushaji|zone_xiyu/], ["biyou", /biyou|donghai|east_sea/],
-      ["kunlun", /kunlun|yuxu/], ["tianting", /nantianmen|heaven_nine|tianting/],
-      ["jiuyou", /jiuyou|motu/], ["shenghuo", /shenghuo/], ["fusang", /fusang/], ["sunv", /sunv/],
-      ["imperial", /zhongzhou|imperial_city/]
+      ["hanhai", /hanhai|xiyu|xirong/], ["biyou", /biyou|donghai/], ["kunlun", /kunlun|yuxu/],
+      ["tianting", /tianting|jiuchongtian/], ["jiuyou", /jiuyou|mo/], ["imperial", /shendu|luoyang|dajin|dazhou/]
     ];
-    const id = places.find(([, pattern]) => pattern.test(key))?.[0] || "xijiange";
-    return engine().BATTLEFIELDS.find(field => field.id === id);
+    const hit = places.find(([, re]) => re.test(key));
+    return engine().BATTLEFIELDS.find(f => f.id === (hit ? hit[0] : "shaolin")) || engine().BATTLEFIELDS[0];
   }
 
-  function setMatch(left, right, field) {
-    clearTimeout(autoTimer);
-    fx()?.clear();
-    match = engine().createMatch(left, right, { field, arenaMode });
+  function stopLoop() {
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+  }
+
+  function tick(ts) {
+    rafId = 0;
+    if (!match || match.ended || (arenaMode && !arenaStarted)) return;
+    const dt = Math.min(100, Math.max(0, ts - lastFrameTs));
+    lastFrameTs = ts;
+    if (!match.paused && dt > 0) {
+      const res = engine().step(match, dt);
+      if (res.events && res.events.length) {
+        dispatchEvents(res.events);
+        syncBattleState();
+        lastSyncTs = ts;
+      } else if (ts - lastSyncTs > 500) {
+        syncBattleState();
+        lastSyncTs = ts;
+      }
+      render();
+      if (match.ended) {
+        finishIfNeeded();
+        return;
+      }
+    }
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function startLoop() {
+    stopLoop();
+    if (!match || match.ended || (arenaMode && !arenaStarted)) return;
+    lastFrameTs = performance.now();
+    lastSyncTs = lastFrameTs;
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function setMatch(leftCfg, rightCfg, field, extra = {}) {
+    stopLoop();
     settled = false;
-    busy = false;
+    lastLog = [];
+    interruptUntil.left = 0;
+    interruptUntil.right = 0;
+    match = engine().createMatch({
+      left: leftCfg,
+      right: rightCfg,
+      field,
+      paused: Boolean(extra.paused),
+      aiLeft: Boolean(extra.aiLeft),
+      aiRight: extra.aiRight !== false
+    });
     const bg = stage.querySelector(".battle-background");
-    if (bg.getAttribute("src") !== field.img) bg.src = field.img;
-    stage.querySelector("[data-field-name]").textContent = field.name;
-    stage.querySelector("[data-field-name]").title = field.name;
-    stage.querySelector("[data-field-bonus]").textContent = field.note;
-    stage.querySelector("[data-field-bonus]").title = field.bonusCamp ? `${field.note} · ${field.bonusCamp}攻防+6%` : field.note;
+    if (field?.img) bg.src = field.img;
+    stage.querySelector("[data-field-name]").textContent = field?.name || "演武场";
+    stage.querySelector("[data-field-bonus]").textContent = field?.note || "";
     syncBattleState();
     render({ reset: true });
-    logEl.scrollTop = logEl.scrollHeight;
+    if (!extra.paused && (!arenaMode || arenaStarted)) startLoop();
   }
 
-  function startCampaign(opts) {
+  function startCampaign(opts = {}) {
     const s = state().get();
     const realmIdx = opts.realmIdx != null ? Number(opts.realmIdx) :
       engine().realmIndexOf(opts.realmKey || s.realm);
@@ -422,19 +656,18 @@
   function finishIfNeeded() {
     if (!match || !match.ended || settled) return;
     settled = true;
+    stopLoop();
     writeBackCampaign();
     render();
     if (arenaMode) {
-      autoToggle.checked = false;
-      render();
       return;
     }
-    if (match.retreated) {
+    if (match.endReason === "retreat") {
       toast(mode === "free" ? "已收势离开演武" : "你抽身撤退，伤势已记入此身");
       return;
     }
-    if (match.draw) {
-      toast("七十回合已满，双方战成平局");
+    if (match.winner === "draw") {
+      toast("时限已到，双方战成平局");
       return;
     }
     if (match.winner === "left") {
@@ -460,61 +693,26 @@
     }
   }
 
-  async function playEvents(events, activeMatch) {
-    for (const event of events) {
-      if (match !== activeMatch) return;
-      renderDistance(event.distance);
-      const from = views[event.actorSide];
-      const to = views[event.targetSide];
-      await fx()?.play(event.fx, {
-        ...event, side: event.actorSide, fromEl: from.motion, toEl: to.motion,
-        targetEl: to.motion, partEl: event.partId ? to.position.querySelector(`[data-part="${event.partId}"]`) : null,
-        stageEl: stage.querySelector(".battle-scenery")
-      });
+  function handlePlayerResult(res) {
+    if (!res) return;
+    if (!res.ok) {
+      if (res.message) toast(res.message);
+      return;
     }
-  }
-
-  async function act(action, automatic = false) {
-    if (!match || busy || match.ended || (arenaMode && !arenaStarted)) return;
-    const activeMatch = match;
-    busy = true;
+    if (res.events && res.events.length) dispatchEvents(res.events);
+    syncBattleState();
     render();
-    try {
-      const result = automatic ? engine().aiAct(match, "left") : engine().playerAct(match, action);
-      if (!result.ok) {
-        toast(result.message || "此招未成");
-        return;
-      }
-      for (const side of sides) {
-        if (match !== activeMatch) return;
-        const turn = side === "left" ? result : engine().enemyAct(match);
-        syncBattleState();
-        render({ deferPose: true });
-        await playEvents(turn.events, activeMatch);
-        if (match !== activeMatch) return;
-        render();
-        if (match.ended) {
-          finishIfNeeded();
-          return;
-        }
-        if (side === "left") await wait(automatic ? 150 : 220);
-      }
-    } finally {
-      if (match === activeMatch) {
-        busy = false;
-        render();
-        scheduleAuto();
-      }
-    }
+    if (match.ended) finishIfNeeded();
   }
 
   function useQuick(idx) {
-    if (arenaMode || !match || busy || match.ended) return;
+    if (arenaMode || !match || match.ended) return;
     const id = (state().get().quickSlots || [])[idx];
     const item = itemOf(id);
     if (!item || state().getItemQty(id) <= 0) return;
-    if (!state().removeItem(id, 1)) return;
-    void act({ type: "use_item", effect: item.effect || {}, itemName: item.name });
+    const res = engine().useRecoveryPill(match, "left", item);
+    if (res.ok) state().removeItem(id, 1);
+    handlePlayerResult(res);
   }
 
   function updateArenaPool(leftId = leftSelect.value, rightId = rightSelect.value) {
@@ -537,20 +735,18 @@
   }
 
   function setupArena(start) {
-    arenaStarted = start;
+    arenaStarted = Boolean(start);
     const left = arenaChars.get(leftSelect.value);
     const right = arenaChars.get(rightSelect.value);
     if (!left || !right) return;
     const realmIdx = Number(realmSelect.value);
     const field = engine().BATTLEFIELDS.find(f => f.id === fieldSelect.value);
-    setMatch({ char: left, realmIdx }, { char: right, realmIdx }, field);
-    scheduleAuto();
-  }
-
-  function scheduleAuto() {
-    clearTimeout(autoTimer);
-    if (!arenaMode || !arenaStarted || !autoToggle.checked || !match || match.ended || busy) return;
-    autoTimer = setTimeout(() => void act(null, true), 220);
+    setMatch(
+      { char: left, realmIdx },
+      { char: right, realmIdx },
+      field,
+      { paused: !arenaStarted, aiLeft: Boolean(autoToggle.checked), aiRight: true }
+    );
   }
 
   function leaveArena() {
@@ -558,6 +754,18 @@
     document.getElementById("gameRoot").classList.remove("is-arena");
     root.classList.remove("is-active");
     window.GameTitle.open();
+  }
+
+  function onKeyDown(e) {
+    if (e.code !== "Space") return;
+    if (!root || !root.classList.contains("is-active")) return;
+    if (!match || match.ended || (arenaMode && !arenaStarted)) return;
+    const tag = document.activeElement?.tagName;
+    if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
+    e.preventDefault();
+    engine().togglePause(match);
+    render();
+    if (!match.paused && !rafId) startLoop();
   }
 
   function init() {
@@ -574,7 +782,7 @@
         </div>
         <div class="arena-buttons">
           <button type="button" class="btn-gold" data-start>开战</button>
-          <label class="arena-auto"><input type="checkbox" data-auto> 自动演武</label>
+          <label class="arena-auto"><input type="checkbox" data-auto> AI 观战</label>
           <button type="button" class="btn-ink" data-arena-return>${icon("back")} 返回主菜单</button>
         </div>
       </section>
@@ -587,6 +795,15 @@
         <header class="battle-stage-head">
           <h2 data-field-name></h2>
           <span class="field-bonus">${icon("spark")} <span data-field-bonus></span></span>
+          <div class="battle-timeline" aria-label="实时时间轴控制">
+            <button type="button" class="timeline-btn" data-pause-toggle title="空格键切换暂停">${icon("pause")} 暂停</button>
+            <div class="speed-group" role="group" aria-label="倍速">
+              <button type="button" class="speed-btn" data-speed="1" aria-pressed="true">1x</button>
+              <button type="button" class="speed-btn" data-speed="1.5" aria-pressed="false">1.5x</button>
+              <button type="button" class="speed-btn" data-speed="2" aria-pressed="false">2x</button>
+            </div>
+            <span class="battle-timer" data-battle-time>00:00.0</span>
+          </div>
           <span data-round></span>
         </header>
         <div class="battle-hud-row">${fighterCard("left")}${fighterCard("right")}</div>
@@ -594,7 +811,7 @@
         <div class="battle-ruler">
           <div class="ruler-caption"><strong>${icon("distance")} <span data-distance></span></strong><small data-range></small></div>
           <div class="ruler-scale">
-            <div class="ruler-track"><i class="ruler-range"></i><i class="ruler-marker"></i></div>
+            <div class="ruler-track" data-distance-bar><i class="ruler-range"></i><i class="ruler-marker"></i></div>
             <div class="ruler-ticks">${Array.from({ length: 9 }, (_, i) => `<span>${i + 1}.0丈</span>`).join("")}</div>
           </div>
         </div>
@@ -603,12 +820,16 @@
       </section>
       <div class="battle-bottom">
         <div class="battle-controls">
-          <div class="skill-bar">${actions.map(([key, glyph, label, note]) => `
-            <button type="button" class="skill-btn is-${key}" data-action="${key}">
-              <strong>${icon(glyph)}${label}</strong><small>${note}</small>
+          <div class="move-bar" role="group" aria-label="步法意图">${moveIntents.map(([intent, glyph, label]) => `
+            <button type="button" class="move-btn" data-move-intent="${intent}" aria-pressed="${intent === "hold"}">
+              ${icon(glyph)}<span>${label}</span>
+            </button>`).join("")}</div>
+          <div class="skill-bar">${skillSlots.map(([slot, glyph, label]) => `
+            <button type="button" class="skill-btn is-${slot}" data-skill-slot="${slot}">
+              <strong>${icon(glyph)}${label}</strong><small>待命</small>
             </button>`).join("")}</div>
           <div class="weapon-bar">${engine().DISTANCE_BANDS.map(({ id, slot }, i) => `
-            <button type="button" class="weapon-btn" data-band="${id}" title="${["近", "中", "远"][i]}兵刃">
+            <button type="button" class="weapon-btn" data-weapon-slot="${i}" data-band="${id}" title="${["近", "中", "远"][i]}兵刃">
               <span class="weapon-band">${icon(slot)}${["近", "中", "远"][i]}</span>
               <strong></strong><small></small>
             </button>`).join("")}</div>
@@ -634,7 +855,10 @@
     fieldSelect = root.querySelector("[data-field]");
     startButton = root.querySelector("[data-start]");
     autoToggle = root.querySelector("[data-auto]");
+    pauseBtn = root.querySelector("[data-pause-toggle]");
+    timerEl = root.querySelector("[data-battle-time]");
     logEl = root.querySelector("[data-entries]");
+
     for (const side of sides) {
       const position = root.querySelector(`.puppet-position.is-${side}`);
       views[side] = {
@@ -642,8 +866,10 @@
         nodes: position.querySelectorAll(".part-node"), card: root.querySelector(`.fighter-card.is-${side}`)
       };
     }
+
     for (const realm of engine().REALMS) realmSelect.add(new Option(realm.name, realm.id));
     for (const field of engine().BATTLEFIELDS) fieldSelect.add(new Option(field.name, field.id));
+
     realmSelect.addEventListener("change", () => updateArenaPool());
     root.querySelector(".arena-fields").addEventListener("change", () => {
       autoToggle.checked = false;
@@ -651,27 +877,47 @@
     });
     startButton.addEventListener("click", () => setupArena(true));
     autoToggle.addEventListener("change", () => {
+      if (match) match.aiLeft = Boolean(autoToggle.checked);
       if (autoToggle.checked && (!arenaStarted || match?.ended)) setupArena(true);
-      render();
-      scheduleAuto();
+      else render();
     });
     root.querySelector("[data-arena-return]").addEventListener("click", leaveArena);
+
+    pauseBtn.addEventListener("click", () => {
+      if (!match || match.ended || (arenaMode && !arenaStarted)) return;
+      engine().togglePause(match);
+      render();
+      if (!match.paused && !rafId) startLoop();
+    });
+    root.querySelector(".speed-group").addEventListener("click", ({ target }) => {
+      const btn = target.closest("[data-speed]");
+      if (!btn || btn.disabled || !match) return;
+      engine().setSpeed(match, Number(btn.dataset.speed));
+      render();
+    });
+
     root.querySelector(".battle-bottom").addEventListener("click", ({ target }) => {
       const button = target.closest("button");
-      if (!button || button.disabled) return;
-      const { action, band, quick } = button.dataset;
-      if (action) void act({ type: action });
-      if (band) void act({ type: "switch_weapon", band });
-      if (quick != null) useQuick(Number(quick));
-      if (button.hasAttribute("data-retreat")) void act({ type: "retreat" });
-      if (button.hasAttribute("data-practice-restart")) {
+      if (!button || button.disabled || !match) return;
+      const { moveIntent, skillSlot, weaponSlot, quick } = button.dataset;
+      if (moveIntent) handlePlayerResult(engine().setMoveIntent(match, "left", moveIntent));
+      else if (skillSlot) handlePlayerResult(engine().castSkill(match, "left", skillSlot));
+      else if (weaponSlot != null) handlePlayerResult(engine().switchWeapon(match, "left", Number(weaponSlot)));
+      else if (quick != null) useQuick(Number(quick));
+      else if (button.hasAttribute("data-retreat")) handlePlayerResult(engine().retreat(match, "left"));
+      else if (button.hasAttribute("data-practice-restart")) {
         startCampaign({ leftId: match.left.id, rightId: match.right.id, realmIdx: match.left.realmIdx });
       }
     });
+
+    if (!keyBound) {
+      window.addEventListener("keydown", onKeyDown);
+      keyBound = true;
+    }
   }
 
   function onLeave() {
-    clearTimeout(autoTimer);
+    stopLoop();
     if (autoToggle) autoToggle.checked = false;
     if (match?.ended && !arenaMode) finishIfNeeded();
     match = null;

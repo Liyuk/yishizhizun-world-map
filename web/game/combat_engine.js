@@ -66,36 +66,36 @@
   ];
 
   var DISTANCE_BANDS = [
-    { id: "short", name: "近身", slot: "weaponShort", wepIdx: 0, min: 1.0, max: 3.2 },
-    { id: "mid", name: "中距", slot: "weaponMid", wepIdx: 1, min: 2.4, max: 5.4 },
-    { id: "long", name: "远距", slot: "weaponLong", wepIdx: 2, min: 4.4, max: 8.8 }
+    { id: "short", name: "近身", slot: "weaponShort", wepIdx: 0, min: 2.0, max: 4.2 },
+    { id: "mid", name: "中距", slot: "weaponMid", wepIdx: 1, min: 3.5, max: 6.5 },
+    { id: "long", name: "远距", slot: "weaponLong", wepIdx: 2, min: 5.8, max: 9.0 }
   ];
 
   var WEAPON_KITS = {
     blade: [
-      { name: "拳掌寸劲", rangeMin: 1.0, rangeMax: 2.7, stances: ["崩", "拿", "点"], outerRatio: 0.72, innerRatio: 0.28 },
-      { name: "本命宝刀", rangeMin: 2.2, rangeMax: 4.8, stances: ["劈", "撩", "崩"], outerRatio: 0.78, innerRatio: 0.22 },
-      { name: "刀气飞刃", rangeMin: 4.4, rangeMax: 8.2, stances: ["劈", "点", "撩"], outerRatio: 0.45, innerRatio: 0.55 }
+      { name: "拳掌寸劲", rangeMin: 2.0, rangeMax: 4.2, speed: 1.18, stances: ["崩", "扫", "点"], outerRatio: 0.72, innerRatio: 0.28 },
+      { name: "本命宝刀", rangeMin: 3.5, rangeMax: 6.5, speed: 1.0, stances: ["劈", "撩", "崩"], outerRatio: 0.78, innerRatio: 0.22 },
+      { name: "刀气飞刃", rangeMin: 5.8, rangeMax: 9.0, speed: 0.86, stances: ["劈", "点", "撩"], outerRatio: 0.45, innerRatio: 0.55 }
     ],
     sword: [
-      { name: "随身短剑", rangeMin: 1.0, rangeMax: 2.8, stances: ["刺", "点", "拿"], outerRatio: 0.65, innerRatio: 0.35 },
-      { name: "长锋青剑", rangeMin: 2.4, rangeMax: 5.0, stances: ["刺", "撩", "劈"], outerRatio: 0.68, innerRatio: 0.32 },
-      { name: "御剑长虹", rangeMin: 4.6, rangeMax: 8.4, stances: ["刺", "点", "撩"], outerRatio: 0.40, innerRatio: 0.60 }
+      { name: "随身短剑", rangeMin: 2.0, rangeMax: 4.2, speed: 1.18, stances: ["刺", "点", "扫"], outerRatio: 0.65, innerRatio: 0.35 },
+      { name: "长锋青剑", rangeMin: 3.5, rangeMax: 6.5, speed: 1.0, stances: ["刺", "撩", "劈"], outerRatio: 0.68, innerRatio: 0.32 },
+      { name: "御剑长虹", rangeMin: 5.8, rangeMax: 9.0, speed: 0.86, stances: ["刺", "点", "撩"], outerRatio: 0.40, innerRatio: 0.60 }
     ],
     qin: [
-      { name: "玉簪指劲", rangeMin: 1.0, rangeMax: 2.8, stances: ["点", "拿", "刺"], outerRatio: 0.42, innerRatio: 0.58 },
-      { name: "度人古琴", rangeMin: 3.4, rangeMax: 6.2, stances: ["音", "点", "撩"], outerRatio: 0.22, innerRatio: 0.78 },
-      { name: "广寒仙音", rangeMin: 5.4, rangeMax: 8.8, stances: ["音", "点", "拿"], outerRatio: 0.14, innerRatio: 0.86 }
+      { name: "玉簪指劲", rangeMin: 2.0, rangeMax: 4.2, speed: 1.18, stances: ["点", "扫", "刺"], outerRatio: 0.42, innerRatio: 0.58 },
+      { name: "度人古琴", rangeMin: 3.5, rangeMax: 6.5, speed: 1.0, stances: ["点", "点", "撩"], outerRatio: 0.22, innerRatio: 0.78 },
+      { name: "广寒仙音", rangeMin: 5.8, rangeMax: 9.0, speed: 0.86, stances: ["点", "点", "扫"], outerRatio: 0.14, innerRatio: 0.86 }
     ],
     staff: [
-      { name: "金刚拳掌", rangeMin: 1.0, rangeMax: 2.6, stances: ["崩", "拿", "劈"], outerRatio: 0.70, innerRatio: 0.30 },
-      { name: "少林禅杖", rangeMin: 2.2, rangeMax: 4.6, stances: ["劈", "崩", "撩"], outerRatio: 0.75, innerRatio: 0.25 },
-      { name: "佛印遥击", rangeMin: 4.2, rangeMax: 7.8, stances: ["点", "音", "崩"], outerRatio: 0.32, innerRatio: 0.68 }
+      { name: "金刚拳掌", rangeMin: 2.0, rangeMax: 4.2, speed: 1.18, stances: ["崩", "扫", "劈"], outerRatio: 0.70, innerRatio: 0.30 },
+      { name: "少林禅杖", rangeMin: 3.5, rangeMax: 6.5, speed: 1.0, stances: ["劈", "崩", "撩"], outerRatio: 0.75, innerRatio: 0.25 },
+      { name: "佛印遥击", rangeMin: 5.8, rangeMax: 9.0, speed: 0.86, stances: ["点", "点", "崩"], outerRatio: 0.32, innerRatio: 0.68 }
     ],
     palm: [
-      { name: "贴身拿穴", rangeMin: 1.0, rangeMax: 2.8, stances: ["拿", "点", "崩"], outerRatio: 0.52, innerRatio: 0.48 },
-      { name: "本命法印", rangeMin: 2.6, rangeMax: 5.4, stances: ["崩", "点", "劈"], outerRatio: 0.42, innerRatio: 0.58 },
-      { name: "神通远击", rangeMin: 4.8, rangeMax: 8.6, stances: ["点", "音", "撩"], outerRatio: 0.26, innerRatio: 0.74 }
+      { name: "贴身拿穴", rangeMin: 2.0, rangeMax: 4.2, speed: 1.18, stances: ["扫", "点", "崩"], outerRatio: 0.52, innerRatio: 0.48 },
+      { name: "本命法印", rangeMin: 3.5, rangeMax: 6.5, speed: 1.0, stances: ["崩", "点", "劈"], outerRatio: 0.42, innerRatio: 0.58 },
+      { name: "神通远击", rangeMin: 5.8, rangeMax: 9.0, speed: 0.86, stances: ["点", "点", "撩"], outerRatio: 0.26, innerRatio: 0.74 }
     ]
   };
 
@@ -132,25 +132,14 @@
     }
   };
 
-  var MAX_TURNS = 70;
-
   function clamp(n, a, b) {
     n = Number(n);
-    if (!isFinite(n)) n = 0;
+    if (Number.isNaN(n)) n = 0;
     return Math.max(a, Math.min(b, n));
   }
 
   function rand() {
     return Math.random();
-  }
-
-  function pick(list, fallback) {
-    if (Array.isArray(list) && list.length) return list[Math.floor(rand() * list.length)];
-    return fallback;
-  }
-
-  function clone(obj) {
-    return JSON.parse(JSON.stringify(obj));
   }
 
   function realmIndexOf(realm) {
@@ -201,887 +190,574 @@
     };
   }
 
-  function bandOfDistance(dist) {
-    if (dist <= 3.2) return DISTANCE_BANDS[0];
-    if (dist <= 5.6) return DISTANCE_BANDS[1];
-    return DISTANCE_BANDS[2];
+  const SIDES = ["left", "right"];
+  const ORBS = ["劈", "刺", "撩", "点", "崩", "扫"];
+  const SPEEDS = [1, 1.5, 2];
+  const INTENTS = { advance: -1, hold: 0, retreat: 1 };
+  const TIMERS = ["guardBuffMs", "footworkBuffMs", "sealTimerMs", "switchCdMs", "stunMs", "healCdMs", "pillCdMs"];
+  const LIMIT_MS = 90000;
+  const TECHNIQUES = {
+    cuipo1: { kind: "cuipo", durationMs: 1150, qiCost: 30, stanceCost: 48, orbCost: 2, cooldownMs: 2400 },
+    cuipo2: { kind: "cuipo", durationMs: 1450, qiCost: 48, stanceCost: 30, orbCost: 2, cooldownMs: 2800 },
+    huti: { kind: "huti", durationMs: 750, qiCost: 8, stanceCost: 34, orbCost: 0, cooldownMs: 7200 },
+    qingling: { kind: "qingling", durationMs: 650, qiCost: 30, stanceCost: 8, orbCost: 0, cooldownMs: 6400 },
+    tiaoxi: { kind: "tiaoxi", durationMs: 1700, qiCost: 12, stanceCost: 12, orbCost: 0, cooldownMs: 10000 }
+  };
+  const SLOTS = Object.keys(TECHNIQUES);
+  const TARGETS = {
+    blade: [8, 38, 30, 17, 7], sword: [27, 22, 12, 30, 9], qin: [24, 25, 22, 19, 10],
+    staff: [8, 19, 28, 10, 35], palm: [10, 36, 30, 17, 7]
+  };
+  const HIT_TYPES = {
+    劈: ["force", "deflect"], 崩: ["force", "deflect"], 刺: ["finesse", "parry"],
+    点: ["finesse", "parry"], 撩: ["swift", "dodge"], 扫: ["swift", "dodge"]
+  };
+
+  const weaponOf = f => f.weapons[f.wepIdx];
+  const opponent = side => side === "left" ? "right" : "left";
+  const partMap = fn => Object.fromEntries(PARTS.map(({ id }, i) => [id, fn(id, i)]));
+  const partPenalty = (f, id, penalty) => f.parts[id] >= 50 ? (f.parts[id] >= 80 ? 1 - penalty * 1.5 : 1 - penalty) : 1;
+  const original = item => Boolean(item && (item.isOriginal || item.source === "original"));
+  const inRange = (distance, weapon) => distance >= weapon.rangeMin && distance <= weapon.rangeMax;
+
+  function bandOfDistance(distance) {
+    return DISTANCE_BANDS[distance <= 4.2 ? 0 : distance < 5.8 ? 1 : 2];
   }
 
   function currentDistance(match) {
-    return clamp(match.right.pos - match.left.pos, 1, 9);
+    return clamp(match.distance, 2, 9);
   }
 
-  function pickBodyPart(excludeId) {
-    var cands = excludeId ? PARTS.filter(function (p) { return p.id !== excludeId; }) : PARTS;
-    var total = cands.reduce(function (s, p) { return s + p.weight; }, 0);
-    var r = rand() * total;
-    var i;
-    for (i = 0; i < cands.length; i++) {
-      r -= cands[i].weight;
-      if (r <= 0) return cands[i];
-    }
-    return cands[0] || PARTS[1];
-  }
-
-  function itemApi() {
-    return window.GameItems || null;
-  }
-
-  function lookupItem(id) {
-    var api = itemApi();
-    return api && api.getItem ? api.getItem(id) : null;
-  }
-
-  function kitWeapons(kind, named) {
-    var kit = (WEAPON_KITS[kind] || WEAPON_KITS.palm).map(function (w) {
+  function makeWeapons(kind, cfg) {
+    const kit = WEAPON_KITS[kind] || WEAPON_KITS.palm;
+    return kit.map((base, i) => {
+      const { id, slot } = DISTANCE_BANDS[i];
+      const entry = cfg.weapons?.[i] || cfg.weaponsNamed?.[id] || cfg[slot];
+      const item = (typeof entry === "string" ? window.GameItems?.getItem(entry) : entry) || {};
+      const stances = (item.stanceTypes || item.stances || base.stances)
+        .map(orb => ({ 拿: "扫", 音: "点" }[orb] || orb)).filter(orb => ORBS.includes(orb));
+      const rangeMin = clamp(item.range?.[0] ?? item.rangeMin ?? base.rangeMin, 2, 9);
+      const rangeMax = clamp(item.range?.[1] ?? item.rangeMax ?? base.rangeMax, rangeMin, 9);
+      const outerRatio = clamp(item.outerRatio ?? base.outerRatio, 0, 1);
       return {
-        name: w.name,
-        rangeMin: w.rangeMin,
-        rangeMax: w.rangeMax,
-        stances: w.stances.slice(),
-        outerRatio: w.outerRatio,
-        innerRatio: w.innerRatio,
-        atkBonus: 0
+        ...base, ...item, rangeMin, rangeMax, outerRatio, innerRatio: clamp(item.innerRatio ?? (1 - outerRatio), 0, 1),
+        speed: clamp(item.speed ?? base.speed, 0.45, 2.5),
+        kind: item.weaponType || item.kind || kind,
+        stances: stances.length ? stances : base.stances.slice(),
+        isOriginal: original(item) || original(item.raw),
+        source: item.source ?? item.raw?.source
       };
     });
-    named = named || {};
-    ["short", "mid", "long"].forEach(function (band, idx) {
-      var item = named[band];
-      if (!item) return;
-      if (typeof item === "string") item = lookupItem(item);
-      if (!item) return;
-      kit[idx].name = item.name || kit[idx].name;
-      if (item.outerRatio) {
-        kit[idx].outerRatio = clamp(item.outerRatio, 0.2, 0.9);
-        kit[idx].innerRatio = clamp(1 - kit[idx].outerRatio, 0.1, 0.8);
-      }
-      if (Array.isArray(item.range)) {
-        kit[idx].rangeMin = item.range[0];
-        kit[idx].rangeMax = item.range[1];
-      }
-      if (item.stanceTypes && item.stanceTypes.length) kit[idx].stances = item.stanceTypes.slice();
-      kit[idx].atkBonus = Number(item.atkBonus) || 0;
-    });
-    return kit;
   }
 
-  function makeEvent(match, actor, target, details) {
-    return Object.assign({
-      actorSide: actor.side, targetSide: target.side, partId: null,
-      damage: 0, outerDmg: 0, innerDmg: 0, isCrit: false, isSeal: false,
-      distance: currentDistance(match), skillName: "", stanceAdded: ""
-    }, details);
+  function makeTechniques(cfg, kind, skills, wuxing) {
+    const manuals = window.GameItems?.listByCategory("manual") || [];
+    return Object.fromEntries(SLOTS.map(slot => {
+      const base = TECHNIQUES[slot];
+      const choices = skills[base.kind] || [];
+      const entry = cfg.techniques?.[slot] || (slot === "cuipo2" && choices[1]) || choices[0];
+      const name = typeof entry === "object" ? entry.name || entry.id : entry;
+      const manual = manuals.find(item => item.id === name || item.name === name);
+      const art = typeof entry === "object" ? entry : {};
+      const title = art.name || manual?.name || name || { cuipo: "催破", huti: "护体", qingling: "轻灵", tiaoxi: "调息" }[base.kind];
+      const targetKind = /指|点穴|剑|针/.test(title) ? "sword" : /腿|杖|棍/.test(title) ? "staff" : kind;
+      const ratios = /金刚|刀|拳/.test(title) ? [0.78, 0.22] : /真气|望气|金章|琴/.test(title) ? [0.22, 0.78] : [0.55, 0.45];
+      if (slot === "cuipo2") ratios[0] = Math.max(0.12, ratios[0] - 0.22);
+      const outerRatio = clamp(art.outerRatio ?? ratios[0], 0, 1);
+      return [slot, {
+        ...base, ...art, slot, kind: base.kind, name: title,
+        durationMs: clamp((art.durationMs ?? base.durationMs) * 100 / (75 + wuxing * 0.5), 250, 10000),
+        qiCost: clamp(art.qiCost ?? base.qiCost, 0, 100),
+        stanceCost: clamp(art.stanceCost ?? base.stanceCost, 0, 100),
+        orbCost: Math.round(clamp(art.orbCost ?? base.orbCost, 0, 6)),
+        cooldownMs: Math.max(0, art.cooldownMs ?? base.cooldownMs),
+        interruptible: art.interruptible !== false,
+        targetParts: partMap((id, i) => Math.max(0, art.targetParts?.[id] ?? (base.kind === "cuipo" ? TARGETS[targetKind]?.[i] ?? TARGETS.palm[i] : 0))),
+        outerRatio, innerRatio: clamp(art.innerRatio ?? 1 - outerRatio, 0, 1),
+        isOriginal: original(art) || original(manual) || original(manual?.raw),
+        source: art.source ?? manual?.source ?? manual?.raw?.source
+      }];
+    }));
   }
 
-  function hurtPart(f, partId, outHit, inHit) {
-    var previousOuter = f.outerDmg;
-    var previousInner = f.innerDmg;
-    applyHurt(f, outHit, inHit);
-    var outerDmg = f.outerDmg - previousOuter;
-    var innerDmg = f.innerDmg - previousInner;
-    f.wounds[partId].outer += outerDmg;
-    f.wounds[partId].inner += innerDmg;
-    return { outerDmg, innerDmg };
-  }
-
-  function restoreWounds(f, oldOut, oldIn) {
-    Object.values(f.wounds).forEach(function (wound) {
-      if (oldOut) wound.outer = Math.round(wound.outer * f.outerDmg / oldOut);
-      if (oldIn) wound.inner = Math.round(wound.inner * f.innerDmg / oldIn);
-    });
-  }
-
-  function recover(match, f, qi, posture) {
-    f.breath = clamp(f.breath + Math.round((qi + f.qiRate) * (match.field?.id === "biyou" ? 1.18 : 1)), 0, 100);
-    f.stance = clamp(f.stance + Math.round(posture * (match.field?.id === "fusang" ? 1.18 : 1)), 0, 100);
-  }
-
-  function syncBars(f) {
-    f.outer = Math.ceil(100 * (f.maxOuter - f.outerDmg) / f.maxOuter);
-    f.inner = Math.ceil(100 * (f.maxInner - f.innerDmg) / f.maxInner);
-    f.orbs = Array.isArray(f.stanceOrbs) ? f.stanceOrbs.length : 0;
-    f.guard = f.hutiTurns > 0;
-    f.posture = f.stance;
-  }
-
-  function applyHurt(f, outHit, inHit) {
-    f.outerDmg = Math.min(f.maxOuter, f.outerDmg + Math.max(0, outHit));
-    f.innerDmg = Math.min(f.maxInner, f.innerDmg + Math.max(0, inHit));
-    syncBars(f);
-  }
-
-  function applyHealPool(f, healOuter, healInner) {
-    var oldOut = f.outerDmg, oldIn = f.innerDmg;
-    var outAmt = Math.round((Number(healOuter) || 0) / 100 * f.maxOuter);
-    var inAmt = Math.round((Number(healInner) || 0) / 100 * f.maxInner);
-    f.outerDmg = Math.max(0, f.outerDmg - outAmt);
-    f.innerDmg = Math.max(0, f.innerDmg - inAmt);
-    syncBars(f);
-    restoreWounds(f, oldOut, oldIn);
+  function buildFighter(cfg, side, field, campaignScale) {
+    const ch = cfg.char || (cfg.id && window.GameState?.getChar(cfg.id)) || {};
+    const name = cfg.name || ch.name || (side === "left" ? "左方" : "右方");
+    const realmIdx = realmIndexOf(cfg.realmIdx ?? cfg.realm ?? cfg.realmKey ?? ch.realm);
+    const realm = REALMS[realmIdx];
+    const wk = cfg.weaponKind || inferWeaponKind({ ...ch, name });
+    const stats = cfg.computedStats;
+    const tier = (ch.tier === "core" ? 1.07 : ch.tier === "major" ? 1.03 : 1) * (cfg.boss ? 1.12 : 1);
+    const favored = field?.bonusCamp === ch.camp && field?.bonusCamp;
+    const campBoost = favored ? 1.06 : 1;
+    const rank = realm.mul * tier;
+    const poolScale = campaignScale ? 0.40 : 1;
+    const equipment = cfg.equipment || {};
+    const { gengu = 52, bili = 52, shenfa = 52, zhenqi = 52, wuxing = 50, dingli = 50 } = stats?.attrs || {};
+    const maxOuter = Math.max(1, Math.round(cfg.maxOuter ?? stats?.maxHp ?? 920 * rank * poolScale));
+    const maxInner = Math.max(1, Math.round(cfg.maxInner ?? stats?.maxHp ?? 860 * rank * poolScale));
+    const maxGuard = Math.max(1, Math.round(cfg.maxGuard ?? stats?.maxGuard ?? 240 * rank * poolScale));
+    const skills = cfg.skills || getSkillsForRealm(ch, wk, realmIdx);
+    return {
+      side, char: ch, id: cfg.id || ch.id || "", name, camp: ch.camp || "世家江湖",
+      wk, realmIdx, realmName: realm.name, realmKey: realm.key, shenfa, dingli: stats?.resistSeal ?? dingli,
+      weapons: makeWeapons(wk, cfg), wepIdx: Math.round(clamp(cfg.wepIdx ?? 1, 0, 2)),
+      techniques: makeTechniques(cfg, wk, skills, wuxing), skillCdMs: Object.fromEntries(SLOTS.map(slot => [slot, 0])),
+      atkProgress: clamp(cfg.atkProgress ?? 0, 0, 100), moveProgress: 0, strideRemaining: 0,
+      moveIntent: Object.hasOwn(INTENTS, cfg.moveIntent) ? cfg.moveIntent : "hold",
+      qi: clamp(cfg.qi ?? cfg.breath ?? 48, 0, 100), stance: clamp(cfg.stance ?? 48, 0, 100),
+      stanceOrbs: (cfg.stanceOrbs || ORBS.slice(0, clamp(cfg.orbs ?? 0, 0, 6))).filter(orb => ORBS.includes(orb)).slice(-6),
+      casting: null, ...Object.fromEntries(TIMERS.map(key => [key, 0])), aiThinkMs: 0,
+      maxOuter, maxInner, maxGuard, guard: maxGuard,
+      outerDamage: Math.round(clamp(cfg.outerDamage ?? maxOuter * (1 - clamp(cfg.outer ?? 100, 0, 100) / 100), 0, maxOuter)),
+      innerDamage: Math.round(clamp(cfg.innerDamage ?? maxInner * (1 - clamp(cfg.inner ?? 100, 0, 100) / 100), 0, maxInner)),
+      parts: partMap(id => clamp(cfg.parts?.[id] ?? 0, 0, 100)),
+      wounds: partMap(id => ({ outer: 0, inner: 0, ...cfg.wounds?.[id], sealed: 0 })),
+      force: (36 + bili + (stats?.outerAtk ?? 104) * 0.18 + (/blade|staff/.test(wk) ? 8 : 0)) * rank * campBoost * (field?.id === "hanhai" ? 1.06 : 1),
+      finesse: (22 + dingli * 0.78 + wuxing * 0.77 + (/sword|qin/.test(wk) ? 8 : 0)) * rank * (field?.id === "xijiange" && wk === "sword" ? 1.08 : 1),
+      swift: (34 + (stats?.speed ?? 124) * 0.55) * rank * (field?.id === "guangling" && favored ? 1.08 : 1),
+      deflect: (26 + gengu * 0.7 + bili * 0.45) * rank * campBoost,
+      parry: (35 + dingli * 0.86) * rank,
+      dodge: (28 + shenfa * 0.8 + (stats?.dodge ?? 26) * 0.38) * rank,
+      pierceOuter: (38 + bili * 0.87 + (stats?.pierce ?? 26) * 0.36) * rank,
+      pierceInner: (36 + zhenqi * 0.93 + wuxing * 0.12) * rank,
+      guardOuter: (32 + gengu * 0.84 + (Number(equipment.defOuter) || 0) * 1.3) * rank * campBoost,
+      guardInner: (31 + zhenqi * 0.82 + (Number(equipment.defInner) || 0) * 1.3) * rank * campBoost,
+      outerPower: (stats?.outerAtk ?? 104) / 104,
+      innerPower: (stats?.innerAtk ?? 129) / 129,
+      attackPower: 104 * rank * poolScale * campBoost,
+      reflect: Number(equipment.reflect) || 0,
+      qiRate: 3.4 + (stats?.qiRate ?? 25) * 0.08
+    };
   }
 
   function defeated(f) {
-    return f.outerDmg >= f.maxOuter || f.innerDmg >= f.maxInner || f.outer <= 0 || f.inner <= 0;
-  }
-
-  function injuryScore(f) {
-    return (f.outerDmg / Math.max(1, f.maxOuter)) + (f.innerDmg / Math.max(1, f.maxInner));
-  }
-
-  function buildFighter(cfg, side) {
-    cfg = cfg || {};
-    var ch = cfg.char || (cfg.id && window.GameState && window.GameState.getChar ? window.GameState.getChar(cfg.id) : null) || {};
-    if (!ch.name && cfg.name) ch = Object.assign({}, ch, { name: cfg.name, signatures: cfg.signatures || ch.signatures });
-    var realmIdx = cfg.realmIdx != null ? realmIndexOf(cfg.realmIdx) : realmIndexOf(cfg.realm || cfg.realmKey || ch.realm);
-    var r = REALMS[realmIdx] || REALMS[1];
-    var wk = cfg.weaponKind || inferWeaponKind(ch);
-    var skills = cfg.skills || getSkillsForRealm(ch, wk, realmIdx);
-    var techniques = cfg.techniques || {};
-    var namedWeapons = cfg.weaponsNamed || {
-      short: cfg.weaponShort,
-      mid: cfg.weaponMid,
-      long: cfg.weaponLong
-    };
-    var weapons = Array.isArray(cfg.weapons) && cfg.weapons.length === 3
-      ? cfg.weapons.map(function (w) { return clone(w); })
-      : kitWeapons(wk, namedWeapons);
-    var eq = cfg.equipment || {};
-    var atkBonus = Number(eq.atkBonus != null ? eq.atkBonus : cfg.atkBonus) || 0;
-    var defOuter = Number(eq.defOuter != null ? eq.defOuter : cfg.defOuter) || 0;
-    var defInner = Number(eq.defInner != null ? eq.defInner : cfg.defInner) || 0;
-    var reflect = Number(eq.reflect != null ? eq.reflect : cfg.reflect) || 0;
-    var tierMul = ch.tier === "core" ? 1.07 : (ch.tier === "major" ? 1.03 : 1.0);
-    if (cfg.boss) tierMul *= 1.12;
-    var stats = cfg.computedStats;
-    var unit = cfg.campaignScale ? 1 / 8 : 1;
-    var maxOuter = stats ? stats.maxHp : Math.round(920 * r.mul * tierMul * unit);
-    var maxInner = stats ? stats.maxHp : Math.round(860 * r.mul * tierMul * unit);
-    var maxGuard = stats ? stats.maxGuard : Math.round(180 * r.mul * tierMul * unit);
-    var field = cfg.field;
-    var favored = field && field.bonusCamp && field.bonusCamp === ch.camp;
-    var campBoost = favored ? 1.06 : 1;
-    var force = Math.round((80 + (wk === "blade" || wk === "staff" ? 16 : 6) + atkBonus) * r.mul * tierMul);
-    var finesse = Math.round((78 + (wk === "sword" || wk === "qin" ? 16 : 8)) * r.mul * tierMul);
-    var swift = Math.round((76 + (wk === "sword" || wk === "qin" ? 12 : 6)) * r.mul * tierMul);
-    if (stats) {
-      force = (stats.outerAtk + stats.innerAtk) * 2;
-      finesse = 65 + stats.pierce * 3 + stats.speed * 0.4;
-      swift = stats.speed * 2;
-      weapons.forEach(function (weapon) { weapon.atkBonus = 0; });
-    }
-    force *= campBoost * (field?.id === "hanhai" ? 1.06 : 1);
-    if (field?.id === "xijiange" && wk === "sword") finesse *= 1.08;
-    if (field?.id === "guangling" && favored) swift *= 1.08;
-    var startOuter = cfg.outer != null ? clamp(cfg.outer, 0, 100) : 100;
-    var startInner = cfg.inner != null ? clamp(cfg.inner, 0, 100) : 100;
-    var parts = Object.assign({ head: 0, chest: 0, belly: 0, hand: 0, foot: 0 }, cfg.parts || {});
-    var fighter = {
-      side: side,
-      id: cfg.id || ch.id || "",
-      char: ch,
-      name: cfg.name || ch.name || (side === "left" ? "左方" : "右方"),
-      camp: ch.camp || "世家江湖",
-      wk: wk,
-      realmIdx: realmIdx,
-      realmName: r.name,
-      realmKey: r.key,
-      skills: skills,
-      techniques: {
-        cuipo1: techniques.cuipo1 || (skills.cuipo && skills.cuipo[0]) || "催破①",
-        cuipo2: techniques.cuipo2 || (skills.cuipo && (skills.cuipo[1] || skills.cuipo[0])) || "催破②",
-        huti: techniques.huti || (skills.huti && skills.huti[0]) || "护体",
-        qingling: techniques.qingling || (skills.qingling && skills.qingling[0]) || "轻灵",
-        tiaoxi: techniques.tiaoxi || (skills.tiaoxi && skills.tiaoxi[0]) || "调息"
-      },
-      weapons: weapons,
-      wepIdx: cfg.wepIdx != null ? clamp(cfg.wepIdx, 0, 2) : 1,
-      switchCd: 0,
-      maxOuter: maxOuter,
-      maxGuard: maxGuard,
-      guardHp: maxGuard,
-      damageUnit: unit,
-      outerAtk: stats?.outerAtk,
-      innerAtk: stats?.innerAtk,
-      pierce: stats?.pierce || 0,
-      qiRate: stats?.qiRate || 0,
-      resistSeal: stats?.resistSeal || 0,
-      maxInner: maxInner,
-      outerDmg: Math.round(maxOuter * (1 - startOuter / 100)),
-      innerDmg: Math.round(maxInner * (1 - startInner / 100)),
-      outer: startOuter,
-      inner: startInner,
-      breath: cfg.breath != null ? clamp(cfg.breath, 0, 100) : 40,
-      stance: cfg.stance != null ? clamp(cfg.stance, 0, 100) : 40,
-      posture: 40,
-      stanceOrbs: Array.isArray(cfg.stanceOrbs) ? cfg.stanceOrbs.slice(0, 6) : [],
-      orbs: 0,
-      force: force,
-      finesse: finesse,
-      swift: swift,
-      deflect: Math.round((force * 0.72 + defOuter * 4) * campBoost),
-      parry: Math.round(finesse * 0.74),
-      evade: Math.round(swift * 0.72 + (stats?.dodge || 0) * 2),
-      healPower: Math.round(115 * r.mul * tierMul * unit * (field?.id === "sunv" ? 1.18 : 1)),
-      atkBonus: atkBonus,
-      defOuter: defOuter,
-      defInner: defInner,
-      reflect: reflect,
-      parts: parts,
-      wounds: Object.fromEntries(PARTS.map(function ({ id }) {
-        return [id, Object.assign({ outer: 0, inner: 0, sealed: 0 }, cfg.wounds?.[id])];
-      })),
-      flaw: 0,
-      acupoint: 0,
-      hutiTurns: 0,
-      qinglingTurns: 0,
-      healCd: 0,
-      guard: false,
-      pos: side === "left" ? 2.5 : 7.5,
-      dmgOut: 0,
-      dmgIn: 0,
-      reflectTotal: 0,
-      feints: 0,
-      cuipos: 0,
-      boss: !!cfg.boss
-    };
-    if (cfg.orbs) {
-      var n = clamp(cfg.orbs, 0, 6);
-      while (fighter.stanceOrbs.length < n) fighter.stanceOrbs.push("蓄");
-    }
-    syncBars(fighter);
-    return fighter;
+    return f.outerDamage >= f.maxOuter || f.innerDamage >= f.maxInner;
   }
 
   function publicFighter(f) {
+    const outerHp = f.maxOuter - f.outerDamage;
+    const innerHp = f.maxInner - f.innerDamage;
     return {
-      id: f.id,
-      name: f.name,
-      outer: f.outer,
-      outerHp: f.maxOuter - f.outerDmg,
-      innerHp: f.maxInner - f.innerDmg,
-      maxOuter: f.maxOuter,
-      maxInner: f.maxInner,
-      guardHp: f.guardHp,
-      maxGuard: f.maxGuard,
-      wounds: clone(f.wounds),
-      defeated: defeated(f),
-      inner: f.inner,
-      breath: f.breath,
-      posture: f.stance,
-      stance: f.stance,
-      orbs: f.orbs,
-      stanceOrbs: f.stanceOrbs.slice(),
-      parts: clone(f.parts),
-      guard: f.hutiTurns > 0,
-      hutiTurns: f.hutiTurns,
-      qinglingTurns: f.qinglingTurns,
-      acupoint: f.acupoint,
-      flaw: f.flaw,
-      wepIdx: f.wepIdx,
-      weaponName: (f.weapons[f.wepIdx] && f.weapons[f.wepIdx].name) || "",
-      techniques: clone(f.techniques),
-      realmName: f.realmName
+      id: f.id, name: f.name, realmName: f.realmName, wepIdx: f.wepIdx, weaponName: weaponOf(f).name,
+      outer: Math.ceil(100 * outerHp / f.maxOuter), inner: Math.ceil(100 * innerHp / f.maxInner),
+      outerHp, innerHp, maxOuter: f.maxOuter, maxInner: f.maxInner, outerDamage: f.outerDamage, innerDamage: f.innerDamage,
+      guardHp: f.guard, maxGuard: f.maxGuard, guard: f.guardBuffMs > 0, defeated: defeated(f),
+      qi: f.qi, breath: f.qi, stance: f.stance, posture: f.stance, orbs: f.stanceOrbs.length, stanceOrbs: f.stanceOrbs.slice(),
+      parts: { ...f.parts }, wounds: partMap(id => ({ ...f.wounds[id] })),
+      techniques: Object.fromEntries(SLOTS.map(slot => [slot, f.techniques[slot].name]))
     };
   }
 
-  function resultOf(match, ok, events, extra) {
-    extra = extra || {};
-    return {
-      ok: !!ok,
-      events: events || [],
-      log: match.log.slice(),
-      ended: !!match.ended,
-      winner: match.winner,
-      draw: !!match.draw,
-      retreated: !!match.retreated,
-      turn: match.turn,
-      distance: currentDistance(match),
-      band: bandOfDistance(currentDistance(match)).id,
-      message: extra.message || "",
-      match: match
+  function emit(match, events, type, actor, target, details = {}, line) {
+    events.push({ type, actorSide: actor?.side, targetSide: target?.side, elapsedMs: match.elapsedMs, distance: match.distance, ...details });
+    if (line) {
+      match.log.push(line);
+      if (match.log.length > 80) match.log.shift();
+    }
+  }
+
+  function end(match, events, winner, reason, line) {
+    Object.assign(match, { ended: true, winner, endReason: reason });
+    for (const side of SIDES) match[side].casting = null;
+    emit(match, events, "end", null, null, { winner, reason }, line);
+  }
+
+  function settle(match, events) {
+    const a = defeated(match.left);
+    const b = defeated(match.right);
+    if (!a && !b && match.elapsedMs < LIMIT_MS) return;
+    const injury = f => f.outerDamage / f.maxOuter + f.innerDamage / f.maxInner;
+    const gap = injury(match.right) - injury(match.left);
+    const winner = a && b ? "draw" : a ? "right" : b ? "left" : Math.abs(gap) < 0.01 ? "draw" : gap > 0 ? "left" : "right";
+    const reason = a || b ? "defeat" : "time_limit";
+    const outcome = winner === "draw" ? "双方战成平局" : match[winner].name + " 胜出";
+    end(match, events, winner, reason, (reason === "time_limit" ? "时限已到，" : "") + outcome + "。");
+  }
+
+  function createMatch(opts = {}, legacyRight, legacyOptions) {
+    if (legacyRight !== undefined) opts = { ...legacyOptions, left: opts, right: legacyRight };
+    const { left = {}, right = {}, field = null } = opts;
+    const campaignScale = Boolean(left.computedStats || right.computedStats);
+    const match = {
+      left: buildFighter(left, "left", field, campaignScale), right: buildFighter(right, "right", field, campaignScale),
+      field, elapsedMs: 0, paused: Boolean(opts.paused), speedMul: SPEEDS.includes(opts.speedMul) ? opts.speedMul : 1,
+      distance: clamp(opts.distance ?? 5.2, 2, 9), aiLeft: Boolean(opts.aiLeft), aiRight: opts.aiRight !== false,
+      ended: false, winner: null, endReason: "", log: []
     };
-  }
-
-  function pushLog(match, line) {
-    match.log.push(line);
-    if (match.log.length > 80) match.log.shift();
-  }
-
-  function settle(match) {
-    if (match.ended) return true;
-    var aDead = defeated(match.left);
-    var bDead = defeated(match.right);
-    if (!aDead && !bDead && match.turn < MAX_TURNS) return false;
-    match.ended = true;
-    var aScore = injuryScore(match.left);
-    var bScore = injuryScore(match.right);
-    if (aDead && !bDead) match.winner = "right";
-    else if (bDead && !aDead) match.winner = "left";
-    else if (Math.abs(aScore - bScore) < 0.005) {
-      match.draw = true;
-      match.winner = null;
-    } else if (aScore < bScore) match.winner = "left";
-    else match.winner = "right";
-    var reason = (aDead || bDead) ? (aDead && bDead ? "同归于尽" : "伤条满值") : "满七十回合裁定";
-    if (match.draw) pushLog(match, "双方战成平局。（" + reason + "）");
-    else if (match.winner === "left") pushLog(match, match.left.name + " 胜出。（" + reason + "）");
-    else pushLog(match, match.right.name + " 胜出。（" + reason + "）");
-    return true;
-  }
-
-  function snapshotTurn(match, actor) {
-    return {
-      turn: match.turn,
-      leftHuti: match.left.hutiTurns,
-      rightHuti: match.right.hutiTurns,
-      leftQing: match.left.qinglingTurns,
-      rightQing: match.right.qinglingTurns,
-      switchCd: actor.switchCd,
-      healCd: actor.healCd,
-      acupoints: [match.left.acupoint, match.right.acupoint],
-      seals: [match.left, match.right].map(f => Object.values(f.wounds).map(w => w.sealed))
-    };
-  }
-
-  function restoreTurn(match, actor, snap) {
-    match.turn = snap.turn;
-    match.left.hutiTurns = snap.leftHuti;
-    match.right.hutiTurns = snap.rightHuti;
-    match.left.qinglingTurns = snap.leftQing;
-    match.right.qinglingTurns = snap.rightQing;
-    actor.switchCd = snap.switchCd;
-    actor.healCd = snap.healCd;
-    [match.left, match.right].forEach((f, side) => {
-      f.acupoint = snap.acupoints[side];
-      Object.values(f.wounds).forEach((w, part) => { w.sealed = snap.seals[side][part]; });
-    });
-    syncBars(match.left);
-    syncBars(match.right);
-  }
-
-  function beginTurn(match, actor) {
-    match.turn += 1;
-    if (match.left.hutiTurns > 0) match.left.hutiTurns -= 1;
-    if (match.right.hutiTurns > 0) match.right.hutiTurns -= 1;
-    if (match.left.qinglingTurns > 0) match.left.qinglingTurns -= 1;
-    if (match.right.qinglingTurns > 0) match.right.qinglingTurns -= 1;
-    if (actor.switchCd > 0) actor.switchCd -= 1;
-    if (actor.healCd > 0) actor.healCd -= 1;
-    [match.left, match.right].forEach(function (fighter) {
-      const wounds = Object.values(fighter.wounds);
-      wounds.forEach(function (wound) {
-        if (wound.sealed > 0) wound.sealed -= 1;
-      });
-      if (!wounds.some(wound => wound.sealed > 0)) fighter.acupoint = 0;
-    });
-    syncBars(match.left);
-    syncBars(match.right);
-  }
-
-  function moveTowardIdeal(match, actor, stepClose, stepFar) {
-    var dist = currentDistance(match);
-    var wep = actor.weapons[actor.wepIdx];
-    var ideal = (wep.rangeMin + wep.rangeMax) / 2;
-    var step = dist > ideal ? stepClose : stepFar;
-    move(match, actor, step);
-  }
-
-  function move(match, actor, step) {
-    if (actor.side === "left") {
-      match.left.pos = clamp(match.left.pos + step, 0.5, match.right.pos - 1.0);
-    } else {
-      match.right.pos = clamp(match.right.pos - step, match.left.pos + 1.0, 9.5);
-    }
-  }
-
-  function autoSwitchIfNeeded(match, actor) {
-    var dist = currentDistance(match);
-    var curW = actor.weapons[actor.wepIdx];
-    if (!((dist < curW.rangeMin - 0.3 || dist > curW.rangeMax + 0.4) && actor.switchCd === 0)) return null;
-    var bestIdx = actor.wepIdx;
-    var bestGap = Infinity;
-    actor.weapons.forEach(function (w, i) {
-      if (dist >= w.rangeMin - 0.2 && dist <= w.rangeMax + 0.2) {
-        var gap = Math.abs(dist - (w.rangeMin + w.rangeMax) / 2);
-        if (gap < bestGap) {
-          bestGap = gap;
-          bestIdx = i;
-        }
-      }
-    });
-    if (bestIdx === actor.wepIdx) return null;
-    actor.wepIdx = bestIdx;
-    actor.switchCd = 2;
-    var line = actor.name + " 见身距 " + dist.toFixed(1) + " 丈，迅即换兵「" + actor.weapons[bestIdx].name + "」。";
-    pushLog(match, line);
-    return makeEvent(match, actor, actor, { fx: "switch", skillName: actor.weapons[bestIdx].name, text: "换兵" });
-  }
-
-  function strike(match, atk, def, opts) {
-    opts = opts || {};
-    var events = [];
-    var dist = currentDistance(match);
-    var wep = atk.weapons[atk.wepIdx];
-    var canCuipo = !!opts.forceCuipo && atk.stanceOrbs.length >= 2 && atk.breath >= 55 && atk.stance >= 55;
-    if (opts.forceCuipo && !canCuipo && opts.requireCuipo) {
-      return { ok: false, events: events, message: "催破需二式，且提气、架势皆满五成五。" };
-    }
-    var part = pickBodyPart();
-    var atkFinesse = atk.finesse * (1 - atk.parts.hand * 0.08);
-    var atkForce = (atk.force + (wep.atkBonus || 0) * 6) * (1 - atk.parts.hand * 0.08);
-    var defEvade = def.evade * (def.qinglingTurns > 0 ? 1.42 : 1.0) * (1 - def.parts.foot * 0.1);
-    var hitBonus = canCuipo ? 18 : 0;
-    var variance = REALMS[atk.realmIdx].mul;
-    function lands(bonus) {
-      return atkFinesse + (bonus + rand() * 55) * variance >= defEvade + def.parry * 0.3 + rand() * 45 * variance;
-    }
-    var hitRoll = lands(hitBonus);
-    var feinted = false;
-    var fx = canCuipo || dist >= 4.4
-      ? ({ blade: "blade_qi", sword: "sword_beam", staff: "buddha_light" }[atk.wk] || "thunder")
-      : "slash";
-    var skillName = canCuipo ? opts.moveName || atk.techniques.cuipo1 : wep.name;
-    var inRange = dist <= wep.rangeMax + 0.6 && dist >= wep.rangeMin - 0.4;
-
-    if (!inRange) {
-      hitRoll = false;
-    }
-
-    if (!hitRoll) {
-      if (canCuipo) {
-        atk.stanceOrbs.splice(0, 2);
-        atk.breath = Math.max(0, atk.breath - 35);
-        atk.stance = Math.max(0, atk.stance - 35);
-        syncBars(atk);
-        var missUlt = atk.name + " 催破绝学被 " + def.name + " 惊险拆招避开！";
-        pushLog(match, missUlt);
-        events.push(makeEvent(match, atk, def, { fx, kindLabel: "miss", partId: part.id, skillName, text: "催破落空" }));
-        return { ok: true, events: events, message: missUlt };
-      }
-      if (inRange && atk.stanceOrbs.length >= 1 && rand() < 0.55) {
-        atk.stanceOrbs.shift();
-        part = pickBodyPart(part.id);
-        var feintHit = lands(16);
-        atk.feints += 1;
-        if (!feintHit) {
-          syncBars(atk);
-          var missFeint = atk.name + " 耗 1 枚式珠变招改攻" + part.name + "部，仍被 " + def.name + " 看破化解。";
-          pushLog(match, missFeint);
-          events.push(makeEvent(match, atk, def, { fx, kindLabel: "miss", partId: part.id, skillName, text: "变招被拆" }));
-          return { ok: true, events: events, message: missFeint };
-        }
-        feinted = true;
-        def.flaw = Math.min(4, def.flaw + 1);
-        pushLog(match, atk.name + " 耗 1 枚式珠骤然「变招」改攻" + part.name + "部，逼出破绽+1！");
-      } else {
-        recover(match, def, 10, 10);
-        recover(match, atk, 14, 14);
-        var gathered = inRange && atk.stanceOrbs.length < 6 ? pick(wep.stances, "崩") : "";
-        if (gathered) atk.stanceOrbs.push(gathered);
-        syncBars(atk);
-        syncBars(def);
-        var miss = atk.name + (inRange ? " 出招落空。" : " 身距超出兵刃范围。") + (gathered ? " 攒「" + gathered + "」式。" : "");
-        pushLog(match, miss);
-        events.push(makeEvent(match, atk, def, {
-          fx, kindLabel: "miss", partId: part.id, skillName, stanceAdded: gathered, text: inRange ? "拆招卸力" : "兵刃够不着"
-        }));
-        return { ok: true, events: events, message: miss };
-      }
-    }
-
-    var moveName = "";
-    var newOrb = "";
-    var stanceAdded = "";
-    var powerMul = feinted ? 0.84 : 1.0;
-    if (canCuipo) {
-      var used = atk.stanceOrbs.splice(0, 2).join("");
-      atk.breath = Math.max(0, atk.breath - 55);
-      atk.stance = Math.max(0, atk.stance - 55);
-      moveName = opts.moveName || pick(atk.skills.cuipo, "本门绝学");
-      powerMul = opts.innerLean ? 1.86 : 1.98;
-      atk.cuipos += 1;
-      pushLog(match, atk.name + " 耗「" + used + "」催破【" + moveName + "】！");
-    } else if (feinted) {
-      moveName = wep.name + "·变招";
-      recover(match, atk, 14, 14);
-    } else {
-      newOrb = pick(wep.stances, "崩");
-      if (atk.stanceOrbs.length < 6) {
-        atk.stanceOrbs.push(newOrb);
-        stanceAdded = newOrb;
-      }
-      moveName = opts.moveName || (wep.name + "·" + newOrb + "式");
-      recover(match, atk, 24, 24);
-    }
-
-    var isCrit = rand() < 0.08 + def.flaw * 0.08 + (match.field?.id === "shenghuo" ? 0.08 : 0);
-    if (isCrit) def.flaw = Math.min(4, def.flaw + 1);
-    if (canCuipo && match.field?.id === "tianting") powerMul *= 1.10;
-    var flawMul = (1 + def.flaw * 0.18) * (isCrit ? 1.25 : 1);
-    var torsoVuln = 1 + (def.parts.chest + def.parts.belly) * 0.08;
-    var rawTotal = Math.max(48, (atkForce * 1.18 - def.deflect * 0.42) * powerMul * flawMul * (0.88 + rand() * 0.24));
-    var hutiDr = def.hutiTurns > 0 ? 0.62 : 1.0;
-    var attackSum = (atk.outerAtk || 0) + (atk.innerAtk || 0);
-    var outerRatio = attackSum ? clamp((wep.outerRatio + atk.outerAtk / attackSum) / 2, 0.1, 0.9) : wep.outerRatio;
-    var innerRatio = attackSum ? 1 - outerRatio : wep.innerRatio;
-    if (opts.innerLean) {
-      outerRatio = clamp(outerRatio - 0.18, 0.18, 0.8);
-      innerRatio = clamp(1 - outerRatio, 0.2, 0.82);
-    }
-    rawTotal *= atk.damageUnit;
-    var guardLoss = Math.min(def.guardHp, Math.round(rawTotal * 0.45));
-    def.guardHp -= guardLoss;
-    rawTotal -= guardLoss * clamp(0.62 - atk.pierce * 0.02, 0.15, 0.62);
-    var outHit = Math.round(rawTotal * outerRatio * hutiDr * (1 - Math.min(0.35, def.defOuter * 0.012)));
-    var inHit = Math.round(rawTotal * innerRatio * part.innerMul * torsoVuln * hutiDr * (1 - Math.min(0.35, def.defInner * 0.014)));
-    var applied = hurtPart(def, part.id, outHit, inHit);
-    outHit = applied.outerDmg;
-    inHit = applied.innerDmg;
-    atk.dmgOut += outHit;
-    atk.dmgIn += inHit;
-    if (canCuipo || rand() < 0.42) def.parts[part.id] = Math.min(3, (def.parts[part.id] || 0) + 1);
-
-    var extraNote = "";
-    var isSeal = false;
-    if (!canCuipo && newOrb && /点|拿|音/.test(newOrb) && rand() < clamp(0.42 - def.resistSeal * 0.012, 0.08, 0.42)) {
-      isSeal = true;
-      def.wounds[part.id].sealed = 4;
-      def.acupoint = Math.min(3, def.acupoint + 1);
-      if (def.acupoint >= 2) {
-        def.breath = Math.max(0, def.breath - 25);
-        def.acupoint = 0;
-        extraNote = " · 封穴断气(-25提气)!";
-      } else {
-        extraNote = " · 封穴+1";
-      }
-    }
-
-    var reflectNote = "";
-    var refDmg = 0;
-    var thorns = def.hutiTurns > 0 ? 0.22 : 0;
-    if (def.reflect) thorns += Math.min(0.18, def.reflect * 0.01);
-    if (thorns > 0) {
-      refDmg = Math.round((outHit + inHit) * thorns);
-      refDmg = hurtPart(atk, "chest", 0, refDmg).innerDmg;
-      def.reflectTotal += refDmg;
-      reflectNote = "（反震 " + refDmg + " 内伤）";
-    }
-
-    syncBars(atk);
-    syncBars(def);
-    var line = atk.name + " " + (canCuipo ? "催破" : "击出") + "「" + moveName + "」命中" + part.name + "部，外伤+" + outHit + " / 内伤+" + inHit + extraNote + reflectNote + "。";
-    pushLog(match, line);
-    events.push(makeEvent(match, atk, def, {
-      fx, damage: outHit + inHit, outerDmg: outHit, innerDmg: inHit,
-      kindLabel: inHit > outHit ? "inner" : "outer", partId: part.id, skillName: moveName,
-      isCrit, isSeal, stanceAdded
-    }));
-    if (refDmg) events.push(makeEvent(match, def, atk, {
-      fx: "hit", damage: refDmg, innerDmg: refDmg, kindLabel: "inner", partId: "chest", skillName: "反震", text: "反震 · 内 " + refDmg
-    }));
-    return { ok: true, events: events, message: line };
-  }
-
-  function doHuti(match, atk, skillName) {
-    if (atk.hutiTurns > 0) return { ok: false, events: [], message: "护体真气尚未散去。" };
-    if (atk.stance < 40) return { ok: false, events: [], message: "架势不足，难以催动护体。" };
-    atk.stance -= 40;
-    atk.hutiTurns = 3;
-    atk.guardHp = atk.maxGuard;
-    syncBars(atk);
-    var name = skillName || atk.techniques.huti || "护体罡气";
-    var line = atk.name + " 催动护体「" + name + "」（3回合减伤 38% 并反震内伤）。";
-    pushLog(match, line);
-    return {
-      ok: true,
-      events: [makeEvent(match, atk, atk, { fx: "guard", kindLabel: "guard", skillName: name, text: "护体真气" })],
-      message: line
-    };
-  }
-
-  function doQingling(match, atk, skillName) {
-    if (atk.qinglingTurns > 0) return { ok: false, events: [], message: "轻灵身法仍在运转。" };
-    if (atk.breath < 35) return { ok: false, events: [], message: "提气不足，难以施展轻灵。" };
-    atk.breath -= 35;
-    atk.qinglingTurns = 2;
-    moveTowardIdeal(match, atk, 2.0, -1.8);
-    syncBars(atk);
-    var name = skillName || atk.techniques.qingling || "轻灵身法";
-    var dist = currentDistance(match);
-    var line = atk.name + " 踏出轻灵「" + name + "」，提纵换位并提升闪避。当前身距 " + dist.toFixed(1) + " 丈。";
-    pushLog(match, line);
-    return {
-      ok: true,
-      events: [makeEvent(match, atk, atk, { fx: "ink_dash", kindLabel: "qingling", skillName: name, text: "轻灵·" + name })],
-      message: line
-    };
-  }
-
-  function doTiaoxi(match, atk, skillName) {
-    if (atk.healCd > 0) return { ok: false, events: [], message: "调息未复，尚需再候 " + atk.healCd + " 回合。" };
-    var name = skillName || atk.techniques.tiaoxi || "吐纳调息";
-    var amt = Math.round(atk.healPower * (0.9 + rand() * 0.22));
-    var oldOut = atk.outerDmg;
-    var oldIn = atk.innerDmg;
-    atk.outerDmg = Math.max(0, atk.outerDmg - Math.round(amt * 0.65));
-    atk.innerDmg = Math.max(0, atk.innerDmg - Math.round(amt * 0.65));
-    var healedOut = oldOut - atk.outerDmg;
-    var healedIn = oldIn - atk.innerDmg;
-    if (atk.flaw > 0) atk.flaw -= 1;
-    atk.acupoint = 0;
-    atk.healCd = 3;
-    recover(match, atk, 18, 10);
-    restoreWounds(atk, oldOut, oldIn);
-    Object.values(atk.wounds).forEach(w => { w.sealed = 0; });
-    atk.guardHp = Math.min(atk.maxGuard, atk.guardHp + Math.ceil(atk.maxGuard * 0.25));
-    syncBars(atk);
-    var line = atk.name + " 运起「" + name + "」调息疗伤（外伤-" + healedOut + " / 内伤-" + healedIn + "）。";
-    pushLog(match, line);
-    return {
-      ok: true,
-      events: [makeEvent(match, atk, atk, { fx: "heal", kindLabel: "heal", skillName: name, text: "调息 外-" + healedOut + "/内-" + healedIn })],
-      message: line
-    };
-  }
-
-  function doSwitch(match, atk, bandOrIdx) {
-    var idx = atk.wepIdx;
-    if (typeof bandOrIdx === "number") idx = clamp(bandOrIdx, 0, 2);
-    else if (bandOrIdx === "short") idx = 0;
-    else if (bandOrIdx === "mid") idx = 1;
-    else if (bandOrIdx === "long") idx = 2;
-    else idx = (atk.wepIdx + 1) % 3;
-    if (idx === atk.wepIdx) return { ok: false, events: [], message: "已持此兵刃。" };
-    atk.wepIdx = idx;
-    atk.switchCd = 1;
-    var dist = currentDistance(match);
-    var band = DISTANCE_BANDS[idx];
-    var line = atk.name + " 换持「" + atk.weapons[idx].name + "」（" + band.name + "），当前身距 " + dist.toFixed(1) + " 丈。";
-    pushLog(match, line);
-    return {
-      ok: true,
-      events: [makeEvent(match, atk, atk, { fx: "switch", skillName: atk.weapons[idx].name, text: "换兵" })],
-      message: line
-    };
-  }
-
-  function doItem(match, atk, action) {
-    var effect = action.effect || {};
-    var events = [];
-    var label = action.itemName || "丹药";
-    applyHealPool(atk, effect.healOuter, effect.healInner);
-    if (effect.restoreBreath) recover(match, atk, Number(effect.restoreBreath) || 0, 0);
-    if (effect.healPart) {
-      Object.keys(atk.parts).forEach(function (id) {
-        atk.parts[id] = Math.max(0, atk.parts[id] - effect.healPart);
-      });
-    }
-    if (effect.combatThrow) {
-      var def = atk.side === "left" ? match.right : match.left;
-      var part = pickBodyPart();
-      var throwDmg = Math.round(effect.combatThrow / 100 * def.maxOuter);
-      var { outerDmg, innerDmg } = hurtPart(def, part.id, throwDmg, Math.round(throwDmg * 0.35));
-      events.push(makeEvent(match, atk, def, {
-        fx: "blade_qi", kindLabel: "outer", partId: part.id, skillName: label,
-        damage: outerDmg + innerDmg, outerDmg, innerDmg
-      }));
-      pushLog(match, atk.name + " 掷出「" + label + "」，命中" + part.name + "部。");
-    } else {
-      events.push(makeEvent(match, atk, atk, { fx: "heal", kindLabel: "heal", skillName: label, text: "服药·" + label }));
-      pushLog(match, atk.name + " 使用「" + label + "」。");
-    }
-    syncBars(atk);
-    return { ok: true, events: events };
-  }
-
-  function doStep(match, atk, direction) {
-    var pace = clamp(atk.swift / (80 * REALMS[atk.realmIdx].mul), 0.7, 1.45);
-    move(match, atk, direction * 1.15 * pace * (1 - atk.parts.foot * 0.1));
-    recover(match, atk, 18, 18);
-    atk.guardHp = Math.min(atk.maxGuard, atk.guardHp + Math.ceil(atk.maxGuard * 0.10));
-    syncBars(atk);
-    var name = direction > 0 ? "推进" : "拉远";
-    pushLog(match, atk.name + " " + name + "，身距 " + currentDistance(match).toFixed(1) + " 丈。");
-    return { ok: true, events: [makeEvent(match, atk, atk, { fx: "ink_dash", kindLabel: "step", skillName: name, text: name })] };
-  }
-
-  function doRetreat(match, atk) {
-    match.ended = true;
-    match.retreated = true;
-    match.winner = atk.side === "left" ? "right" : "left";
-    var line = atk.name + " 抽身撤退，此战胜负未竟。";
-    pushLog(match, line);
-    return {
-      ok: true,
-      events: [makeEvent(match, atk, atk, { fx: "ink_dash", kindLabel: "retreat", skillName: "撤退", text: "撤退" })],
-      message: line
-    };
-  }
-
-  function createMatch(leftCfg = {}, rightCfg = {}, options = {}) {
-    var field = options.field || null;
-    var campaignScale = !!leftCfg.computedStats;
-    var match = {
-      left: buildFighter(Object.assign({}, leftCfg, { field, campaignScale }), "left"),
-      right: buildFighter(Object.assign({}, rightCfg, { field, campaignScale }), "right"),
-      field,
-      arenaMode: !!options.arenaMode,
-      turn: 0,
-      log: [],
-      ended: false,
-      winner: null,
-      draw: false,
-      retreated: false,
-      maxTurns: MAX_TURNS
-    };
-    var dist = currentDistance(match);
-    pushLog(match, match.left.name + " 对阵 " + match.right.name + " · " + match.left.realmName + " / " + match.right.realmName + "。身距 " + dist.toFixed(1) + " 丈。");
-    settle(match);
+    match.log.push(`${match.left.name} 对阵 ${match.right.name}，身距 ${match.distance.toFixed(1)} 丈。`);
+    settle(match, []);
     return match;
   }
 
-  function ensureReady(match) {
-    if (!match || !match.left || !match.right) return "战局未立。";
-    if (match.ended) return "此战已了。";
-    return "";
+  const result = (match, events = [], message = "") => ({ match, events, changed: !message, ok: !message, message });
+  const fail = (match, message) => result(match, [], message);
+  const fighterAt = (match, side) => SIDES.includes(side) ? match?.[side] : null;
+  const activeFighter = (match, side) => !match?.ended && fighterAt(match, side);
+
+  function setPaused(match, paused) {
+    if (!match || match.ended) return fail(match, "此战已了。");
+    match.paused = Boolean(paused);
+    return result(match);
   }
 
-  function playerAct(match, action) {
-    action = action || {};
-    var err = ensureReady(match);
-    if (err) return resultOf(match || { log: [], ended: true, winner: null, turn: 0, left: { pos: 2.5 }, right: { pos: 7.5 } }, false, [], { message: err });
-    var atk = match.left;
-    var def = match.right;
-    var type = action.type || action;
-    if (type === "retreat") {
-      var ret = doRetreat(match, atk);
-      return resultOf(match, true, ret.events, ret);
-    }
-    if (type === "cuipo2" && !(atk.stanceOrbs.length >= 2 && atk.breath >= 55 && atk.stance >= 55)) {
-      return resultOf(match, false, [], { message: "催破需二式，且提气、架势皆满五成五。" });
-    }
-    var snap = snapshotTurn(match, atk);
-    beginTurn(match, atk);
-    var outcome;
-    var switched;
-    if (type === "huti") outcome = doHuti(match, atk, action.skillName);
-    else if (type === "qingling") outcome = doQingling(match, atk, action.skillName);
-    else if (type === "tiaoxi") outcome = doTiaoxi(match, atk, action.skillName);
-    else if (type === "switch_weapon") outcome = doSwitch(match, atk, action.band != null ? action.band : action.wepIdx);
-    else if (type === "use_item" && !match.arenaMode) outcome = doItem(match, atk, action);
-    else if (type === "advance" || type === "withdraw") outcome = doStep(match, atk, type === "advance" ? 1 : -1);
-    else if (type === "attack") outcome = strike(match, atk, def);
-    else if (type === "cuipo") outcome = strike(match, atk, def, {
-      forceCuipo: true, requireCuipo: true, innerLean: atk.wk === "qin" || atk.wk === "palm",
-      moveName: atk.techniques.cuipo1
-    });
-    else if (type === "cuipo1") {
-      switched = autoSwitchIfNeeded(match, atk);
-      var ready1 = atk.stanceOrbs.length >= 2 && atk.breath >= 55 && atk.stance >= 55;
-      outcome = strike(match, atk, def, {
-        forceCuipo: ready1,
-        requireCuipo: false,
-        innerLean: false,
-        moveName: ready1 ? atk.techniques.cuipo1 : ""
-      });
-    } else if (type === "cuipo2") {
-      switched = autoSwitchIfNeeded(match, atk);
-      outcome = strike(match, atk, def, {
-        forceCuipo: true,
-        requireCuipo: true,
-        innerLean: true,
-        moveName: atk.techniques.cuipo2
-      });
-    } else {
-      restoreTurn(match, atk, snap);
-      return resultOf(match, false, [], { message: "未知招式。" });
-    }
-    if (!outcome.ok) {
-      restoreTurn(match, atk, snap);
-      return resultOf(match, false, [], outcome);
-    }
-    settle(match);
-    return resultOf(match, true, switched ? [switched].concat(outcome.events) : outcome.events, outcome);
+  function togglePause(match) {
+    return setPaused(match, !match?.paused);
   }
 
-  function aiAct(match, side = "right") {
-    var err = ensureReady(match);
-    if (err) return resultOf(match || { log: [], ended: true, winner: null, turn: 0, left: { pos: 2.5 }, right: { pos: 7.5 } }, false, [], { message: err });
-    var atk = match[side];
-    var def = match[side === "left" ? "right" : "left"];
-    beginTurn(match, atk);
-    var switched = autoSwitchIfNeeded(match, atk);
-    var dist = currentDistance(match);
-    var wep = atk.weapons[atk.wepIdx];
-    var outPct = atk.outerDmg / atk.maxOuter;
-    var inPct = atk.innerDmg / atk.maxInner;
-    var outcome;
+  function setSpeed(match, speedMul) {
+    if (!match || match.ended || !SPEEDS.includes(speedMul)) return fail(match, "倍速不可用。");
+    match.speedMul = speedMul;
+    return result(match);
+  }
 
-    if ((outPct > 0.42 || inPct > 0.42) && atk.healCd === 0 && rand() < 0.36) {
-      outcome = doTiaoxi(match, atk, pick(atk.skills.tiaoxi, atk.techniques.tiaoxi));
-    } else if (atk.hutiTurns === 0 && atk.stance >= 40 && (outPct > 0.25 || inPct > 0.25) && rand() < 0.30) {
-      outcome = doHuti(match, atk, pick(atk.skills.huti, atk.techniques.huti));
-    } else if ((dist > wep.rangeMax || dist < wep.rangeMin) && atk.breath >= 35 && atk.qinglingTurns === 0) {
-      outcome = doQingling(match, atk, pick(atk.skills.qingling, atk.techniques.qingling));
-    } else if (dist > wep.rangeMax || dist < wep.rangeMin) {
-      outcome = doStep(match, atk, dist > wep.rangeMax ? 1 : -1);
-    } else {
-      var canCuipo = atk.stanceOrbs.length >= 2 && atk.breath >= 55 && atk.stance >= 55;
-      outcome = strike(match, atk, def, {
-        forceCuipo: canCuipo,
-        innerLean: canCuipo && atk.stanceOrbs.length >= 4,
-        moveName: canCuipo ? pick(atk.skills.cuipo, atk.techniques.cuipo1) : ""
-      });
+  function setMoveIntent(match, side, intent) {
+    const f = activeFighter(match, side);
+    if (!f || !Object.hasOwn(INTENTS, intent)) return fail(match, "步法指令不可用。");
+    if (f.moveIntent !== intent) {
+      f.moveIntent = intent;
+      f.moveProgress = 0;
+      f.strideRemaining = 0;
     }
-    settle(match);
-    var events = switched ? [switched].concat(outcome.events) : outcome.events;
-    return resultOf(match, true, events, outcome);
+    return result(match);
+  }
+
+  function skillStatus(match, side, slotOrIndex) {
+    const f = activeFighter(match, side);
+    const slot = typeof slotOrIndex === "number" ? SLOTS[slotOrIndex] : slotOrIndex;
+    const skill = (f && SLOTS.includes(slot)) ? f.techniques[slot] : null;
+    if (!skill) return { ready: false, message: "招式不可用。" };
+    const cooldownMs = f.skillCdMs[slot];
+    let message = "";
+    if (f.casting) message = "正在运功。";
+    else if (f.stunMs > 0) message = "硬直中，暂不能运功。";
+    else if (cooldownMs > 0) message = "此招尚在回息。";
+    else if (f.qi < skill.qiCost || f.stance < skill.stanceCost || f.stanceOrbs.length < skill.orbCost) {
+      message = `需提气 ${skill.qiCost}、架势 ${skill.stanceCost}、式珠 ${skill.orbCost}。`;
+    } else if (skill.kind === "cuipo" && !inRange(match.distance, weaponOf(f))) message = "对手超出当前兵器射程。";
+    return { skill, cooldownMs, ready: !message, message };
+  }
+
+  function castSkill(match, side, slotOrIndex) {
+    const { skill, message } = skillStatus(match, side, slotOrIndex);
+    if (message) return fail(match, message);
+    const f = match[side];
+    f.qi -= skill.qiCost;
+    f.stance -= skill.stanceCost;
+    f.stanceOrbs.splice(0, skill.orbCost);
+    f.casting = { ...skill, targetParts: { ...skill.targetParts }, progress: 0 };
+    const events = [];
+    emit(match, events, "cast_start", f, skill.kind === "cuipo" ? match[opponent(side)] : f,
+      { slot: skill.slot, skillName: skill.name, durationMs: skill.durationMs, isOriginal: skill.isOriginal }, `${f.name} 开始运功「${skill.name}」。`);
+    return result(match, events);
+  }
+
+  function switchWeapon(match, side, slotOrBand) {
+    const f = activeFighter(match, side);
+    const index = typeof slotOrBand === "string" ? DISTANCE_BANDS.findIndex(band => band.id === slotOrBand) : slotOrBand;
+    if (!f || ![0, 1, 2].includes(index)) return fail(match, "兵器槽不可用。");
+    if (f.casting) return fail(match, "运功中暂不能换兵。");
+    if (f.wepIdx === index) return fail(match, "已持此兵。");
+    if (f.switchCdMs > 0) return fail(match, "尚未稳住换兵架势。");
+    f.wepIdx = index;
+    f.switchCdMs = 1600;
+    const weapon = weaponOf(f);
+    const events = [];
+    emit(match, events, "switch_weapon", f, f, { slot: index, weaponName: weapon.name, isOriginal: weapon.isOriginal }, `${f.name} 换持「${weapon.name}」。`);
+    return result(match, events);
+  }
+
+  function recover(f, qi, stance) {
+    f.qi = clamp(f.qi + qi, 0, 100);
+    f.stance = clamp(f.stance + stance, 0, 100);
+  }
+
+  function heal(f, outerPct, innerPct, parts) {
+    const outer = Math.min(f.outerDamage, Math.round(f.maxOuter * clamp(outerPct ?? 0, 0, 100) / 100));
+    const inner = Math.min(f.innerDamage, Math.round(f.maxInner * clamp(innerPct ?? 0, 0, 100) / 100));
+    for (const { id } of PARTS) {
+      const wound = f.wounds[id];
+      if (outer) wound.outer *= 1 - outer / f.outerDamage;
+      if (inner) wound.inner *= 1 - inner / f.innerDamage;
+      f.parts[id] = Math.max(0, f.parts[id] - parts);
+    }
+    f.outerDamage -= outer;
+    f.innerDamage -= inner;
+    return { outer, inner };
+  }
+
+  function isRecoveryPill(item) {
+    const effect = item?.effect;
+    return Boolean(effect && (!item.category || item.category === "medicine") && !effect.combatThrow &&
+      ["healOuter", "healInner", "healPart", "restoreBreath", "restoreQi", "clearSeal"].some(key => effect[key] > 0));
+  }
+
+  function useRecoveryPill(match, side, item) {
+    const f = activeFighter(match, side);
+    if (!f || !isRecoveryPill(item)) return fail(match, "此物不可用于战中恢复。");
+    if (f.pillCdMs > 0) return fail(match, "药力尚未化开。");
+    const effect = item.effect;
+    const healed = heal(f, effect.healOuter, effect.healInner, Math.max(0, Number(effect.healPart) || 0) * 100 / 3);
+    recover(f, Math.max(0, Number(effect.restoreQi ?? effect.restoreBreath) || 0), 0);
+    f.sealTimerMs = 0;
+    for (const wound of Object.values(f.wounds)) wound.sealed = 0;
+    f.pillCdMs = 5000;
+    const events = [];
+    emit(match, events, "pill", f, f, { itemName: item.name, isOriginal: original(item) || original(item.raw), ...healed },
+      `${f.name} 服用「${item.name || "恢复丹药"}」。`);
+    return result(match, events);
+  }
+
+  function meditate(match, side) {
+    return castSkill(match, side, "tiaoxi");
+  }
+
+  function retreat(match, side) {
+    const f = activeFighter(match, side);
+    if (!f) return fail(match, "此战已了。");
+    const events = [];
+    end(match, events, opponent(side), "retreat", `${f.name} 抽身撤退。`);
+    return result(match, events);
+  }
+
+  function hurt(f, id, outer, inner) {
+    const outerDmg = Math.min(f.maxOuter - f.outerDamage, Math.round(Math.max(0, outer)));
+    const innerDmg = Math.min(f.maxInner - f.innerDamage, Math.round(Math.max(0, inner)));
+    f.outerDamage += outerDmg;
+    f.innerDamage += innerDmg;
+    f.wounds[id].outer += outerDmg;
+    f.wounds[id].inner += innerDmg;
+    const severity = outerDmg / f.maxOuter + innerDmg / f.maxInner;
+    f.parts[id] = clamp(f.parts[id] + severity * 205, 0, 100);
+    return { outerDmg, innerDmg, damage: outerDmg + innerDmg, severity };
+  }
+
+  function pickPart(weights) {
+    const weightOf = part => weights?.[part.id] ?? part.weight;
+    let roll = rand() * PARTS.reduce((total, part) => total + weightOf(part), 0);
+    return PARTS.find(part => (roll -= weightOf(part)) < 0) || PARTS[1];
+  }
+
+  function interrupt(match, events, attacker, defender, partId, severity, hitRatio, penetration, seal) {
+    if (!defender.casting?.interruptible || defeated(defender)) return;
+    const stability = defender.dingli * partPenalty(defender, "head", 0.35);
+    const pressure = severity * 220 + (hitRatio - 1) * 24 + (penetration - 1) * 25 + (seal ? 48 : 0) +
+      (defender.sealTimerMs > 0 ? 12 : 0);
+    if (pressure < 22 + stability * 0.34) return;
+    const { name, slot } = defender.casting;
+    defender.casting = null;
+    defender.skillCdMs[slot] = 1100;
+    defender.stunMs = 650;
+    recover(defender, -8, -10);
+    emit(match, events, "interrupt", attacker, defender, { partId, slot, skillName: name },
+      `${attacker.name} 破招打断！${defender.name} 的「${name}」运功中断。`);
+  }
+
+  function strike(match, events, attacker, defender, skill) {
+    const weapon = weaponOf(attacker);
+    const part = pickPart(skill?.targetParts);
+    const orb = skill ? (skill.slot === "cuipo2" ? "点" : weapon.stances[0]) : weapon.stances[Math.floor(rand() * weapon.stances.length)];
+    const [hit, defense] = HIT_TYPES[orb];
+    const aim = attacker[hit] * (hit === "finesse" ? partPenalty(attacker, "head", 0.27) : 1) +
+      (Number(weapon.atkBonus) || 0) * 0.8;
+    const evade = defender[defense] * (defense === "dodge" ?
+      partPenalty(defender, "foot", 0.32) * (defender.footworkBuffMs > 0 ? 1.45 : 1) : 1);
+    const hitRatio = aim / Math.max(1, evade);
+    const name = skill?.name || weapon.name;
+    const details = { partId: part.id, slot: skill?.slot, skillName: name, isOriginal: skill?.isOriginal ?? weapon.isOriginal };
+    const type = skill ? "cast_complete" : "strike";
+    const reach = inRange(match.distance, weapon);
+    const chance = clamp(0.73 + (hitRatio - 1) * 0.42 + (skill ? 0.1 : 0), 0.12, 0.98);
+    if (!reach || rand() >= chance) {
+      if (reach) recover(defender, 4, 8);
+      emit(match, events, type, attacker, defender, { ...details, missed: true, text: reach ? "化解" : "超出射程" },
+        `${attacker.name} 的「${name}」${reach ? "被化解" : "落空，身距已变"}。`);
+      return;
+    }
+    const crit = rand() < 0.08 + (match.field?.id === "shenghuo" ? 0.08 : 0);
+    const form = skill || weapon;
+    const raw = attacker.attackPower * (skill ? 2.55 : 1) * (crit ? 1.44 : 1) *
+      (skill && match.field?.id === "tianting" ? 1.10 : 1) * (0.91 + rand() * 0.18);
+    const shield = (defender.guardBuffMs > 0 ? 1.68 : 1) * partPenalty(defender, "chest", 0.25);
+    const pierceOuter = (attacker.pierceOuter + (Number(weapon.atkBonus) || 0)) * (skill ? 1.22 : 1);
+    const pierceInner = attacker.pierceInner * (skill ? 1.27 : 1);
+    const outerDefense = defender.guardOuter * shield / Math.max(1, pierceOuter);
+    const innerDefense = defender.guardInner * shield / Math.max(1, pierceInner);
+    const guardLoss = Math.min(defender.guard, raw * 0.55);
+    defender.guard -= guardLoss;
+    const power = raw - guardLoss * 0.53;
+    const outer = power * form.outerRatio * attacker.outerPower * partPenalty(attacker, "hand", 0.29);
+    const inner = power * form.innerRatio * attacker.innerPower * part.innerMul;
+    const rebounds = ratio => ratio >= 1.65 || (defender.guardBuffMs > 0 && ratio > 1);
+    const outerRebound = outer > 0 && rebounds(outerDefense);
+    const innerRebound = inner > 0 && rebounds(innerDefense);
+    const scale = defenseRatio => clamp(1 / (0.35 + defenseRatio * 0.72), 0.27, 1.55);
+    const hitDamage = hurt(defender, part.id,
+      outer * scale(outerDefense) * (outerRebound ? 0.60 : 1), inner * scale(innerDefense) * (innerRebound ? 0.60 : 1));
+    if (!skill) {
+      attacker.stanceOrbs.push(orb);
+      if (crit) attacker.stanceOrbs.push(weapon.stances[(weapon.stances.indexOf(orb) + 1) % weapon.stances.length]);
+      if (attacker.stanceOrbs.length > 6) attacker.stanceOrbs.splice(0, attacker.stanceOrbs.length - 6);
+      recover(attacker, 10, 12);
+    }
+    const penetration = Math.max(form.outerRatio > 0 ? 1 / outerDefense : 0, form.innerRatio > 0 ? 1 / innerDefense : 0);
+    const seal = orb === "点" && rand() < clamp((skill ? 0.62 : 0.23) + (hitRatio - 1) * 0.15 -
+      defender.dingli * partPenalty(defender, "head", 0.35) * 0.002, 0.03, 0.82);
+    emit(match, events, type, attacker, defender, { ...details, ...hitDamage, isCrit: crit, stanceAdded: skill ? "" : orb, weaponKind: weapon.kind },
+      `${attacker.name}「${name}」击中${defender.name}·${part.name}，外伤 ${hitDamage.outerDmg} / 内伤 ${hitDamage.innerDmg}。`);
+    if (seal) {
+      defender.wounds[part.id].sealed = 2400;
+      defender.sealTimerMs = 2400;
+      emit(match, events, "seal", attacker, defender, { partId: part.id }, `${defender.name}·${part.name}部封穴。`);
+    }
+    interrupt(match, events, attacker, defender, part.id, hitDamage.severity, hitRatio, penetration, seal);
+    if (outerRebound || innerRebound) {
+      const reflected = 0.23 + clamp(defender.reflect * 0.01, 0, 0.17);
+      const recoil = hurt(attacker, "chest", outerRebound ? outer * reflected : 0, innerRebound ? inner * reflected : 0);
+      emit(match, events, "rebound", defender, attacker, { partId: "chest", ...recoil },
+        `${defender.name} 护体反震，${attacker.name} 受震伤 ${recoil.damage}。`);
+    }
+  }
+
+  function completeCast(match, events, f) {
+    const skill = f.casting;
+    f.casting = null;
+    f.skillCdMs[skill.slot] = skill.cooldownMs;
+    if (skill.kind === "cuipo") {
+      strike(match, events, f, match[opponent(f.side)], skill);
+      return;
+    }
+    const details = { slot: skill.slot, skillName: skill.name, kind: skill.kind, isOriginal: skill.isOriginal };
+    if (skill.kind === "huti") {
+      f.guardBuffMs = 5000;
+      f.guard = clamp(f.guard + f.maxGuard * 0.30, 0, f.maxGuard);
+    } else if (skill.kind === "qingling") {
+      f.footworkBuffMs = 5000;
+    } else {
+      f.healCdMs = skill.cooldownMs;
+      const potency = match.field?.id === "sunv" ? 1.18 : 1;
+      Object.assign(details, heal(f, 10 * potency, 13 * potency, 8 * potency));
+      recover(f, 25, 21);
+    }
+    emit(match, events, "cast_complete", f, f, details, `${f.name} 施展「${skill.name}」。`);
+    emit(match, events, skill.kind === "tiaoxi" ? "heal" : "buff", f, f, details);
+  }
+
+  function tickFighter(match, f, dt, seconds) {
+    for (const key of TIMERS) f[key] = Math.max(0, f[key] - dt);
+    for (const slot of SLOTS) f.skillCdMs[slot] = Math.max(0, f.skillCdMs[slot] - dt);
+    for (const wound of Object.values(f.wounds)) wound.sealed = Math.max(0, wound.sealed - dt);
+    const seal = f.sealTimerMs > 0 ? 0.33 : 1;
+    recover(f, seconds * f.qiRate * seal * partPenalty(f, "chest", 0.35) * (match.field?.id === "biyou" ? 1.18 : 1),
+      seconds * 4.4 * seal * partPenalty(f, "belly", 0.38) * (match.field?.id === "fusang" ? 1.18 : 1));
+    f.guard = Math.min(f.maxGuard, f.guard + seconds * f.maxGuard * 0.038 * partPenalty(f, "chest", 0.30));
+    if (f.stunMs > 0) return;
+    if (f.casting) {
+      f.casting.progress = clamp(f.casting.progress + 100 * dt / f.casting.durationMs, 0, 100);
+    } else {
+      const speed = weaponOf(f).speed * (35 + f.shenfa * 0.44 + f.swift * 0.05);
+      f.atkProgress = Math.min(100, f.atkProgress + seconds * speed * (f.footworkBuffMs > 0 ? 1.28 : 1) *
+        partPenalty(f, "hand", 0.32) * (f.sealTimerMs > 0 ? 0.70 : 1));
+    }
+  }
+
+  function moveFighter(f, seconds) {
+    const direction = INTENTS[f.moveIntent];
+    if (!direction || f.stunMs > 0 || f.casting) return 0;
+    const speed = (85 + f.shenfa * 1.25) * partPenalty(f, "foot", 0.40) * (f.footworkBuffMs > 0 ? 1.48 : 1);
+    f.moveProgress += seconds * speed;
+    if (f.moveProgress >= 100) {
+      f.moveProgress -= 100;
+      f.strideRemaining += 1;
+    }
+    const stride = Math.min(f.strideRemaining, seconds * speed / 100);
+    f.strideRemaining -= stride;
+    return stride * direction;
+  }
+
+  function decideAI(match, f, events, dt) {
+    f.aiThinkMs -= dt;
+    if (f.aiThinkMs > 0 || f.casting || f.stunMs > 0) return;
+    f.aiThinkMs = 250;
+    const distance = match.distance;
+    const enemy = match[opponent(f.side)];
+    const enemyWeapon = weaponOf(enemy);
+    if (!inRange(distance, weaponOf(f)) && f.switchCdMs === 0) {
+      const index = f.weapons.findIndex(w => inRange(distance, w));
+      if (index >= 0) events.push(...switchWeapon(match, f.side, index).events);
+    }
+    const weapon = weaponOf(f);
+    const worn = Math.max(f.outerDamage / f.maxOuter, f.innerDamage / f.maxInner);
+    const min = weapon.rangeMin + 0.12;
+    const max = weapon.rangeMax - 0.12;
+    const kite = max > enemyWeapon.rangeMax + 0.32 && (f.wepIdx === 2 || worn > 0.45);
+    const intent = distance > max ? "advance" :
+      (distance < min || (kite && distance < enemyWeapon.rangeMax + 0.25)) ? "retreat" : "hold";
+    setMoveIntent(match, f.side, intent);
+    const candidates = [];
+    if (worn > 0.48 && enemy.atkProgress < 72) candidates.push("tiaoxi");
+    if (inRange(distance, weapon)) {
+      candidates.push(enemy.guardOuter > enemy.guardInner ? "cuipo2" : "cuipo1");
+      if (worn > 0.23 && f.guardBuffMs === 0) candidates.push("huti");
+    } else if (f.footworkBuffMs === 0) candidates.push("qingling");
+    const ready = candidates.find(slot => skillStatus(match, f.side, slot).ready);
+    if (ready) events.push(...castSkill(match, f.side, ready).events);
+  }
+
+  function step(match, dtMs) {
+    const events = [];
+    const dt = Math.min(clamp(dtMs, 0, 100) * match.speedMul, LIMIT_MS - match.elapsedMs);
+    if (match.ended || match.paused || dt <= 0) return { match, events, changed: false };
+    // Small slices keep movement, cooldowns and strike ordering consistent at every speed.
+    let remaining = dt;
+    while (remaining > 0 && !match.ended) {
+      const slice = Math.min(remaining, 20);
+      remaining -= slice;
+      match.elapsedMs += slice;
+      const fighters = [match.left, match.right];
+      for (const f of fighters) tickFighter(match, f, slice, slice / 1000);
+      if (match.aiLeft) decideAI(match, match.left, events, slice);
+      if (match.aiRight) decideAI(match, match.right, events, slice);
+      const [leftMove, rightMove] = fighters.map(f => moveFighter(f, slice / 1000));
+      match.distance = clamp(match.distance + leftMove + rightMove, 2, 9);
+      // Ready actions resolve in order of initiative. A strike can interrupt a ready cast.
+      if (match.right.swift > match.left.swift) fighters.reverse();
+      for (const f of fighters) {
+        const enemy = match[opponent(f.side)];
+        if (defeated(f) || defeated(enemy) || f.stunMs > 0) continue;
+        if (f.casting?.progress >= 100) completeCast(match, events, f);
+        else if (!f.casting && f.atkProgress >= 100 && inRange(match.distance, weaponOf(f))) {
+          f.atkProgress = 0;
+          strike(match, events, f, enemy);
+        }
+      }
+      settle(match, events);
+    }
+    return { match, events, changed: true };
   }
 
   function cfgFromGameState(side) {
-    var gs = window.GameState;
-    if (!gs) return {};
-    var s = gs.get();
-    if (side !== "left") return {};
-    var stats = gs.getComputedStats();
-    var techs = Object.fromEntries(Object.entries(s.equippedTechniques || {}).map(([slot, art]) => [
-      slot, typeof art === "object" && art ? art.name || art.id : art
-    ]));
+    const gs = window.GameState;
+    if (!gs || side !== "left") return {};
+    const s = gs.get();
+    const stats = gs.getComputedStats();
+    const parts = s.parts || s.battle?.left?.parts;
     return {
-      id: s.protagonistId,
-      char: gs.getChar(s.protagonistId),
-      realm: s.realm,
-      outer: s.outerHp,
-      inner: s.innerHp,
-      parts: s.parts || s.battle?.left?.parts,
+      id: s.protagonistId, char: gs.getChar(s.protagonistId), realm: s.realm, outer: s.outerHp, inner: s.innerHp,
+      // Campaign saves store body-part severity in the legacy 0–3 scale.
+      parts: partMap(id => clamp(parts?.[id] ?? 0, 0, 3) * 100 / 3),
       computedStats: stats,
-      equipment: itemApi()?.getEquipStats(s.equipment || {}),
-      weaponShort: stats.weapons.weaponShort,
-      weaponMid: stats.weapons.weaponMid,
-      weaponLong: stats.weapons.weaponLong,
-      techniques: techs
+      equipment: window.GameItems?.getEquipStats(s.equipment || {}),
+      ...stats.weapons,
+      techniques: s.equippedTechniques
     };
   }
 
   window.GameCombatEngine = {
-    REALMS: REALMS,
-    BATTLEFIELDS: BATTLEFIELDS,
-    inferRealmBounds: inferRealmBounds,
-    PARTS: PARTS,
-    DISTANCE_BANDS: DISTANCE_BANDS,
-    WEAPON_KITS: WEAPON_KITS,
-    MAX_TURNS: MAX_TURNS,
-    createMatch: createMatch,
-    playerAct: playerAct,
-    enemyAct: aiAct,
-    aiAct: aiAct,
-    publicFighter: publicFighter,
-    currentDistance: currentDistance,
-    bandOfDistance: bandOfDistance,
-    realmIndexOf: realmIndexOf,
-    inferWeaponKind: inferWeaponKind,
-    getSkillsForRealm: getSkillsForRealm,
-    cfgFromGameState: cfgFromGameState,
-    defeated: defeated
+    REALMS, BATTLEFIELDS, PARTS, DISTANCE_BANDS, WEAPON_KITS,
+    inferRealmBounds, realmIndexOf, inferWeaponKind, getSkillsForRealm, cfgFromGameState,
+    currentDistance, bandOfDistance, publicFighter, defeated,
+    createMatch, step, setPaused, togglePause, setSpeed, setMoveIntent, castSkill, switchWeapon,
+    useRecoveryPill, meditate, retreat, skillStatus, isRecoveryPill
   };
 })();

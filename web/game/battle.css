@@ -380,3 +380,149 @@
   .battle-stage *, .battle-scenery { animation-duration: 0s !important; transition-duration: 0s !important; }
   .battle-mote { display: none; }
 }
+
+/* === Real-Time Timeline + Pause HUD (T-2) === */
+.battle-stage-head {
+  grid-template-columns: minmax(0, auto) minmax(0, 1fr) minmax(0, auto) minmax(0, auto);
+  gap: 8px;
+}
+.battle-timeline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 2px 6px;
+  border: 1px solid #8a734a99;
+  background: #121714e6;
+  border-radius: 3px;
+}
+.timeline-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border: 1px solid #8d7448;
+  border-radius: 3px;
+  background: #2b2318;
+  color: #f7e3b2;
+  font: 700 11px var(--font-serif);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.timeline-btn:hover:not(:disabled) { background: #43341f; border-color: #efd18b; }
+.timeline-btn[aria-pressed="true"] { background: #5a2b1e; border-color: #f3c677; color: #fff4d2; }
+.timeline-btn:disabled { opacity: 0.5; cursor: default; }
+.speed-group { display: inline-flex; gap: 2px; }
+.speed-btn {
+  padding: 3px 6px;
+  border: 1px solid #6b5b41;
+  border-radius: 2px;
+  background: #181d19;
+  color: #dfd1b0;
+  font: 700 10px var(--font-serif);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.speed-btn[aria-pressed="true"] {
+  background: #42351d;
+  border-color: #e8c77f;
+  color: #fff2c4;
+}
+.battle-timer {
+  min-width: 48px;
+  text-align: center;
+  font: 700 11px var(--font-serif);
+  font-variant-numeric: tabular-nums;
+  color: #f4dfab;
+}
+
+.rt-bars {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 8px;
+  margin-top: 4px;
+}
+.rt-bar {
+  display: grid;
+  grid-template-columns: minmax(0, auto) minmax(0, 1fr) minmax(0, auto);
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  color: #e5d8b8;
+}
+.rt-bar > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 92px; }
+.rt-track {
+  position: relative;
+  height: 5px;
+  overflow: hidden;
+  background: #0a0e0d;
+  border: 1px solid #cbb37d44;
+}
+.rt-fill {
+  position: absolute;
+  inset: 0;
+  transform-origin: left;
+  transform: scaleX(0);
+  background: #d8b46a;
+}
+.rt-bar.is-atk .rt-fill { background: linear-gradient(90deg, #b88c48, #f2d58b); }
+.rt-bar.is-cast .rt-fill { background: linear-gradient(90deg, #b84230, #f5b963); }
+.rt-bar.is-cast.is-active { color: #ffe7a8; }
+.rt-bar.is-cast.is-active .rt-track { border-color: #f2be6b; box-shadow: 0 0 6px #e5934888; }
+.rt-bar.is-cast.is-interrupted .rt-track { border-color: #ff6b5e; background: #4a1515; box-shadow: 0 0 8px #ff4f42aa; }
+.rt-bar small { font-size: 9px; font-variant-numeric: tabular-nums; color: #e8dbb9; white-space: nowrap; }
+
+.puppet-motion.is-casting { filter: drop-shadow(0 0 8px #f2be6b88); }
+.puppet-motion.is-interrupted { filter: drop-shadow(0 0 10px #ff5c4d); }
+.ruler-marker { transition: left 80ms linear; }
+
+.move-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  min-width: 0;
+}
+.battle-controls .move-btn {
+  min-height: 30px;
+  padding: 3px 6px;
+  background: #17211d;
+  border-color: #5b6d62;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.battle-controls .move-btn[aria-pressed="true"] {
+  background: #2f3b24;
+  border-color: #e4ca88;
+  color: #fff3c7;
+}
+.skill-bar { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.battle-controls .skill-btn.is-casting-now {
+  border-color: #ffd37a;
+  box-shadow: 0 0 8px #e8a44577;
+  background: #5b311f;
+}
+.orig-badge {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 4px;
+  border: 1px solid #d4a65a;
+  border-radius: 2px;
+  background: #3d2817;
+  color: #f7d996;
+  font-size: 9px;
+  line-height: 1.3;
+  vertical-align: middle;
+}
+.combat-log { height: 158px; }
+@media (max-width: 1024px) {
+  .battle-stage-head { grid-template-columns: minmax(0, 1fr) minmax(0, auto); }
+  .battle-timeline { grid-column: 1 / -1; justify-content: space-between; }
+  .skill-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .combat-log { height: 175px; }
+}
+@media (max-width: 680px) {
+  .rt-bars { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .skill-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

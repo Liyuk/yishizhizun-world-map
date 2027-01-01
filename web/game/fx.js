@@ -306,6 +306,19 @@
       const from = { x: point.x + (opts.side === "right" ? 26 : -26), y: point.y + 12 };
       return burst(kind, from, point);
     }
+    if (kind === "interrupt") {
+      audio("hit");
+      popup({ ...opts, kindLabel: "crit" }, opts.text || "破招打断！");
+      if (opts.stageEl && window.gsap && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        window.gsap.fromTo(opts.stageEl, { x: -5 }, { x: 0, duration: 0.22, ease: "elastic.out(1, 0.3)", overwrite: "auto" });
+      }
+      return burst("thunder", point, point);
+    }
+    if (kind === "rebound") {
+      audio("guard");
+      popup({ ...opts, kindLabel: "guard" }, opts.text || "护体反震");
+      return burst("guard", point, point);
+    }
     if (kind === "guard" || kind === "heal") {
       audio("guard");
       popup(opts);
