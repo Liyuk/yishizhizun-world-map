@@ -255,6 +255,159 @@ def add_six_new_l2_interiors(interiors: dict) -> dict:
         ],
         "paths": [[[0.50, 0.74], [0.50, 0.34], [0.50, 0.16]], [[0.32, 0.56], [0.50, 0.34], [0.68, 0.56]], [[0.22, 0.36], [0.50, 0.34], [0.74, 0.36]]],
     }
+    candidates["poi_yicheng"] = {
+        "id": "city_yicheng", "poi_id": "poi_yicheng", "region_id": "zone_huanzhou_longxi",
+        "title": "邑城（商水）全图",
+        "subtitle": "孟奇（苏孟）俗家故乡小城，重院深巷、商水渡口。",
+        "image": "../assets/v6_bespoke/terrain/l2_yicheng_ground.jpg",
+        "scale_note": "主角故乡情感锚点 · 城门—主街—苏氏深院纵轴",
+        "spawn_point": [0.39, 0.78], "exit_building_id": "yc_gate", "return_poi_id": "poi_yicheng",
+        "buildings": [
+            {"id": "yc_gate", "name": "邑城南门", "layer": "city", "sprite": sp("l2_mountain_gate"), "scale": 0.92, "u": 0.39, "v": 0.72, "first_chapter": "第2卷第4章", "desc": "商水畔邑城正门，连通城外渡口与城内石板主街。"},
+            {"id": "yc_wharf", "name": "商水渡口市集", "layer": "city", "sprite": sp("prop_stone_bridge"), "scale": 0.88, "u": 0.68, "v": 0.84, "first_chapter": "第2卷第5章", "desc": "商水河畔舟楫往来之市集码头。"},
+            {"id": "yc_huayue", "name": "花月楼", "layer": "city", "sprite": sp("l2_sutra_pavilion"), "scale": 0.94, "u": 0.74, "v": 0.44, "first_chapter": "第2卷第18章", "desc": "邑城最繁华的多层酒楼，江湖消息与豪客云集之所。"},
+            {"id": "yc_keyuan", "name": "客院（孟奇旧居）", "layer": "clan", "sprite": sp("l2_courtyard_quarters"), "scale": 0.88, "u": 0.14, "v": 0.54, "first_chapter": "第2卷第8章", "desc": "孟奇归乡定居、接待同道友人之幽静独立小院。"},
+            {"id": "yc_sushi", "name": "苏氏深院", "layer": "clan", "sprite": sp("l2_main_hall"), "scale": 1.00, "u": 0.29, "v": 0.34, "first_chapter": "第2卷第6章", "desc": "苏孟俗家一重重宅院，庭院深深、松柳相映。"},
+            {"id": "yc_alley", "name": "城中小巷", "layer": "city", "sprite": sp("l2_dharma_hall"), "scale": 0.84, "u": 0.54, "v": 0.59, "first_chapter": "第2卷第12章", "desc": "穿插于院墙夹道间的窄巷，唐忍等人曾在此折转遁行。"},
+            {"id": "yc_north_yard", "name": "北侧庄院", "layer": "clan", "sprite": sp("l2_imperial_yamen"), "scale": 0.86, "u": 0.48, "v": 0.14, "first_chapter": "第2卷第9章", "desc": "由族中长辈与师叔分管的外院庄宅。"},
+        ],
+        "paths": [[[0.39, 0.72], [0.54, 0.59], [0.74, 0.44]], [[0.39, 0.72], [0.14, 0.54], [0.29, 0.34], [0.48, 0.14]], [[0.39, 0.72], [0.68, 0.84]]],
+    }
+    candidates["poi_huamei"] = {
+        "id": "sect_huamei", "poi_id": "poi_huamei", "region_id": "zone_beizhou",
+        "title": "北周·画眉山庄全图",
+        "subtitle": "北周名门剑派庄院，青翠环抱、演武有序。",
+        "image": "../assets/v6_bespoke/terrain/l2_huamei_ground.jpg",
+        "scale_note": "北周剑道名庄 · 庄门—正厅—演武坪格局",
+        "spawn_point": [0.36, 0.82], "exit_building_id": "hm_gate", "return_poi_id": "poi_huamei",
+        "buildings": [
+            {"id": "hm_gate", "name": "画眉山庄庄门", "layer": "sect", "sprite": sp("l2_mountain_gate"), "scale": 0.92, "u": 0.36, "v": 0.74, "first_chapter": "第2卷第62章", "desc": "画眉山庄石阶正门，迎客入院。"},
+            {"id": "hm_main", "name": "画眉正厅", "layer": "sect", "sprite": sp("l2_main_hall"), "scale": 1.04, "u": 0.56, "v": 0.33, "first_chapter": "第2卷第63章", "desc": "山庄议事与接待江湖俊杰之主殿。"},
+            {"id": "hm_sword_yard", "name": "演武剑坪", "layer": "sect", "sprite": sp("l2_dharma_hall"), "scale": 0.94, "u": 0.79, "v": 0.52, "first_chapter": "第2卷第64章", "desc": "弟子日常练剑与比武切磋之开阔石坪。"},
+            {"id": "hm_guest", "name": "西厢待客院", "layer": "clan", "sprite": sp("l2_courtyard_quarters"), "scale": 0.88, "u": 0.20, "v": 0.46, "first_chapter": "第2卷第65章", "desc": "松竹掩映之客房院落。"},
+            {"id": "hm_pavilion", "name": "后山观景亭", "layer": "sect", "sprite": sp("l2_sutra_pavilion"), "scale": 0.86, "u": 0.56, "v": 0.18, "first_chapter": "第2卷第66章", "desc": "庄后山腰歇脚远眺之亭台。"},
+            {"id": "hm_back_trail", "name": "后山竹径阁", "layer": "ruin", "sprite": sp("l2_secret_cave"), "scale": 0.84, "u": 0.39, "v": 0.05, "first_chapter": "第4卷第32章", "desc": "穿过竹林山道直通山巅的静修小阁。"},
+        ],
+        "paths": [[[0.36, 0.74], [0.56, 0.33], [0.56, 0.18], [0.39, 0.05]], [[0.36, 0.74], [0.79, 0.52]], [[0.36, 0.74], [0.20, 0.46]]],
+    }
+    candidates["poi_zhenwu"] = {
+        "id": "sect_zhenwu", "poi_id": "poi_zhenwu", "region_id": "zone_huanzhou_longxi",
+        "title": "华洲南·真武派全图",
+        "subtitle": "道门正宗剑派山门，张远山与符真真师门所在。",
+        "image": "../assets/v6_bespoke/terrain/l2_zhenwu_ground.jpg",
+        "scale_note": "山门牌坊—登天云梯—真武大殿—太极崖台",
+        "spawn_point": [0.47, 0.88], "exit_building_id": "zw_gate", "return_poi_id": "poi_zhenwu",
+        "buildings": [
+            {"id": "zw_gate", "name": "真武山门牌坊", "layer": "sect", "sprite": sp("l2_mountain_gate"), "scale": 0.94, "u": 0.47, "v": 0.80, "first_chapter": "第1卷第45章", "desc": "青石双狮守卫之真武山门牌坊。"},
+            {"id": "zw_steps", "name": "登天石阶", "layer": "sect", "sprite": sp("prop_stone_bridge"), "scale": 0.86, "u": 0.50, "v": 0.56, "first_chapter": "第2卷第40章", "desc": "穿行云瀑松崖之登山石梯与重重山门。"},
+            {"id": "zw_main", "name": "真武大殿", "layer": "sect", "sprite": sp("bldg_daoist_palace"), "scale": 1.08, "u": 0.57, "v": 0.28, "first_chapter": "第3卷第18章", "desc": "供奉真武大帝法像之正宗主殿。"},
+            {"id": "zw_sword_pav", "name": "真武藏剑阁", "layer": "sect", "sprite": sp("l2_sutra_pavilion"), "scale": 0.94, "u": 0.84, "v": 0.21, "first_chapter": "第4卷第10章", "desc": "收藏真武七截剑等道门传承典籍之高阁。"},
+            {"id": "zw_cliff_arena", "name": "悬崖太极演武台", "layer": "sect", "sprite": sp("l2_dharma_hall"), "scale": 0.92, "u": 0.20, "v": 0.37, "first_chapter": "第3卷第22章", "desc": "挑出云海的太极石坪，弟子演练剑阵之所。"},
+            {"id": "zw_east_yard", "name": "掌教与弟子道院", "layer": "clan", "sprite": sp("l2_courtyard_quarters"), "scale": 0.88, "u": 0.83, "v": 0.53, "first_chapter": "第2卷第42章", "desc": "张远山、符真真等门人清修居所。"},
+            {"id": "zw_west_yard", "name": "真武西院", "layer": "clan", "sprite": sp("l2_courtyard_quarters"), "scale": 0.84, "u": 0.14, "v": 0.73, "first_chapter": "第2卷第41章", "desc": "山下接引来客之清幽偏院。"},
+        ],
+        "paths": [[[0.47, 0.80], [0.50, 0.56], [0.57, 0.28], [0.84, 0.21]], [[0.57, 0.28], [0.20, 0.37]], [[0.50, 0.56], [0.83, 0.53]], [[0.47, 0.80], [0.14, 0.73]]],
+    }
+    candidates["poi_donghai_jianzhuang"] = {
+        "id": "sect_donghai_jianzhuang", "poi_id": "poi_donghai_jianzhuang", "region_id": "zone_east_sea",
+        "title": "东海剑庄（何家）全图",
+        "subtitle": "东海何氏岛上剑庄，万剑齐鸣、怒涛拍崖。",
+        "image": "../assets/v6_bespoke/terrain/l2_donghai_jianzhuang_ground.jpg",
+        "scale_note": "东海何氏世家 · 海港—何氏正殿—万剑院",
+        "spawn_point": [0.46, 0.90], "exit_building_id": "dh_pier", "return_poi_id": "poi_donghai_jianzhuang",
+        "buildings": [
+            {"id": "dh_pier", "name": "海滨石码头", "layer": "city", "sprite": sp("prop_stone_bridge"), "scale": 0.90, "u": 0.46, "v": 0.85, "first_chapter": "第4卷第145章", "desc": "东海舟船登岸入庄之长石栈桥。"},
+            {"id": "dh_gate", "name": "剑庄正门", "layer": "sect", "sprite": sp("l2_mountain_gate"), "scale": 0.92, "u": 0.57, "v": 0.67, "first_chapter": "第4卷第146章", "desc": "依海岩而筑的东海剑庄威严门楼。"},
+            {"id": "dh_main", "name": "何氏正殿", "layer": "sect", "sprite": sp("l2_main_hall"), "scale": 1.06, "u": 0.59, "v": 0.28, "first_chapter": "第4卷第148章", "desc": "何暮等东海剑庄高层议事正殿。"},
+            {"id": "dh_wanjian", "name": "万剑院", "layer": "sect", "sprite": sp("l2_dharma_hall"), "scale": 0.94, "u": 0.77, "v": 0.52, "first_chapter": "第4卷第150章", "desc": "剑架林立、门人观摩剑意的标志性大院。"},
+            {"id": "dh_young_master", "name": "少庄主别院", "layer": "clan", "sprite": sp("l2_courtyard_quarters"), "scale": 0.88, "u": 0.19, "v": 0.53, "first_chapter": "第4卷第147章", "desc": "何九起居与待客之松竹海景别院。"},
+            {"id": "dh_test_terrace", "name": "临海试剑崖台", "layer": "ruin", "sprite": sp("bldg_qishan_altar"), "scale": 0.90, "u": 0.38, "v": 0.15, "first_chapter": "第4卷第152章", "desc": "孤悬碧波之上的观涛试剑高台。"},
+        ],
+        "paths": [[[0.46, 0.85], [0.57, 0.67], [0.59, 0.28], [0.38, 0.15]], [[0.57, 0.67], [0.77, 0.52], [0.59, 0.28]], [[0.57, 0.67], [0.19, 0.53]]],
+    }
+    candidates["poi_pingjin"] = {
+        "id": "city_pingjin", "poi_id": "poi_pingjin", "region_id": "zone_zhongzhou",
+        "title": "中州·平津（崔氏）全图",
+        "subtitle": "大晋高门平津崔氏所在重城，侯府巍峨。",
+        "image": "../assets/v6_bespoke/terrain/l2_pingjin_ground.jpg",
+        "scale_note": "十四世家之一 · 平津侯府与荷池别苑",
+        "spawn_point": [0.50, 0.84], "exit_building_id": "pj_gate", "return_poi_id": "poi_pingjin",
+        "buildings": [
+            {"id": "pj_gate", "name": "平津南门", "layer": "city", "sprite": sp("l2_mountain_gate"), "scale": 0.94, "u": 0.50, "v": 0.76, "first_chapter": "第3卷第46章", "desc": "平津重城南门，车马通衢。"},
+            {"id": "pj_street", "name": "中轴长街", "layer": "city", "sprite": sp("l2_sutra_pavilion"), "scale": 0.86, "u": 0.50, "v": 0.52, "first_chapter": "第3卷第47章", "desc": "贯通南北两门的繁华市井主街。"},
+            {"id": "pj_marquis", "name": "平津侯府", "layer": "clan", "sprite": sp("l2_imperial_yamen"), "scale": 1.06, "u": 0.28, "v": 0.35, "first_chapter": "第3卷第48章", "desc": "平津崔氏（崔栩、崔清河）核心宅第与议事厅堂。"},
+            {"id": "pj_cui_villa", "name": "崔氏荷池别苑", "layer": "clan", "sprite": sp("l2_courtyard_quarters"), "scale": 0.92, "u": 0.77, "v": 0.42, "first_chapter": "第3卷第50章", "desc": "崔氏接待贵客的临水园林别苑。"},
+            {"id": "pj_yizhuang", "name": "城外义庄", "layer": "ruin", "sprite": sp("l2_secret_cave"), "scale": 0.86, "u": 0.83, "v": 0.18, "first_chapter": "第3卷第52章", "desc": "城郭东北松林间的郊外义庄，曾卷入诡案调查。"},
+            {"id": "pj_north_gate", "name": "平津北门", "layer": "city", "sprite": sp("l2_mountain_gate"), "scale": 0.88, "u": 0.50, "v": 0.24, "first_chapter": "第3卷第54章", "desc": "北向出城官道关隘。"},
+        ],
+        "paths": [[[0.50, 0.76], [0.50, 0.52], [0.50, 0.24]], [[0.50, 0.52], [0.28, 0.35]], [[0.50, 0.52], [0.77, 0.42], [0.83, 0.18]]],
+    }
+    candidates["poi_chunyang"] = {
+        "id": "sect_chunyang", "poi_id": "poi_chunyang", "region_id": "zone_beizhou",
+        "title": "北周·纯阳宗全图",
+        "subtitle": "北周道门清修大派，云海苍松、观云试剑。",
+        "image": "../assets/v6_bespoke/terrain/l2_chunyang_ground.jpg",
+        "scale_note": "山门—纯阳大殿—冲和居—观云剑台",
+        "spawn_point": [0.40, 0.88], "exit_building_id": "cy_gate", "return_poi_id": "poi_chunyang",
+        "buildings": [
+            {"id": "cy_gate", "name": "纯阳山门", "layer": "sect", "sprite": sp("l2_mountain_gate"), "scale": 0.92, "u": 0.40, "v": 0.81, "first_chapter": "第5卷第18章", "desc": "苍松掩映的纯阳宗石牌山门。"},
+            {"id": "cy_main", "name": "纯阳大殿", "layer": "sect", "sprite": sp("bldg_daoist_palace"), "scale": 1.06, "u": 0.46, "v": 0.37, "first_chapter": "第5卷第19章", "desc": "青瓦金脊之纯阳主殿，宗门大典与传法核心。"},
+            {"id": "cy_chonghe", "name": "冲和居", "layer": "clan", "sprite": sp("l2_courtyard_quarters"), "scale": 0.88, "u": 0.12, "v": 0.48, "first_chapter": "第5卷第20章", "desc": "翠竹环绕的高道清修小院。"},
+            {"id": "cy_meditate", "name": "东崖静修院", "layer": "clan", "sprite": sp("l2_courtyard_quarters"), "scale": 0.86, "u": 0.85, "v": 0.66, "first_chapter": "第5卷第21章", "desc": "清幽孤寂的闭关静修院落。"},
+            {"id": "cy_terrace", "name": "观云剑台", "layer": "sect", "sprite": sp("bldg_qishan_altar"), "scale": 0.90, "u": 0.71, "v": 0.26, "first_chapter": "第5卷第22章", "desc": "高耸云端之绝壁石台，俯瞰千里云海。"},
+        ],
+        "paths": [[[0.40, 0.81], [0.46, 0.37], [0.71, 0.26]], [[0.46, 0.37], [0.12, 0.48]], [[0.46, 0.37], [0.85, 0.66]]],
+    }
+    candidates["poi_luyang"] = {
+        "id": "city_luyang", "poi_id": "poi_luyang", "region_id": "zone_south_wildlands",
+        "title": "南州·庐阳全图",
+        "subtitle": "烟波湖畔的南州重城，无忧楼与古典园林相映。",
+        "image": "../assets/v6_bespoke/terrain/l2_luyang_ground.jpg",
+        "scale_note": "南州门户名城 · 府衙—园林—无忧楼",
+        "spawn_point": [0.29, 0.86], "exit_building_id": "lyg_gate", "return_poi_id": "poi_luyang",
+        "buildings": [
+            {"id": "lyg_gate", "name": "庐阳南城门", "layer": "city", "sprite": sp("l2_mountain_gate"), "scale": 0.92, "u": 0.29, "v": 0.79, "first_chapter": "第3卷第82章", "desc": "庐阳南门城楼，通往市井长街。"},
+            {"id": "lyg_yamen", "name": "南州府衙", "layer": "city", "sprite": sp("l2_imperial_yamen"), "scale": 1.00, "u": 0.22, "v": 0.46, "first_chapter": "第3卷第83章", "desc": "庐阳政事与州府公廨中枢。"},
+            {"id": "lyg_wuyou", "name": "无忧楼", "layer": "city", "sprite": sp("l2_sutra_pavilion"), "scale": 1.00, "u": 0.78, "v": 0.40, "first_chapter": "第3卷第84章", "desc": "临湖而立的多层木塔酒楼，原文反复提及之庐阳地标。"},
+            {"id": "lyg_garden", "name": "湖畔古典园林", "layer": "clan", "sprite": sp("l2_courtyard_quarters"), "scale": 0.90, "u": 0.48, "v": 0.30, "first_chapter": "第3卷第85章", "desc": "曲桥水榭点缀的宋式山水园林。"},
+            {"id": "lyg_pier", "name": "湖港码头", "layer": "city", "sprite": sp("prop_stone_bridge"), "scale": 0.88, "u": 0.78, "v": 0.72, "first_chapter": "第3卷第86章", "desc": "千帆停泊的湖岸木质码头。"},
+        ],
+        "paths": [[[0.29, 0.79], [0.22, 0.46], [0.48, 0.30], [0.78, 0.40]], [[0.29, 0.79], [0.78, 0.72], [0.78, 0.40]]],
+    }
+    candidates["poi_wenan"] = {
+        "id": "city_wenan", "poi_id": "poi_wenan", "region_id": "zone_jiangdong",
+        "title": "文安（天命观）全图",
+        "subtitle": "江东水乡渡镇与松山天命观。",
+        "image": "../assets/v6_bespoke/terrain/l2_wenan_ground.jpg",
+        "scale_note": "早期江湖落点 · 渡口—沈家—天命观",
+        "spawn_point": [0.36, 0.86], "exit_building_id": "wa_wharf", "return_poi_id": "poi_wenan",
+        "buildings": [
+            {"id": "wa_wharf", "name": "江畔渡口码头", "layer": "city", "sprite": sp("prop_stone_bridge"), "scale": 0.90, "u": 0.36, "v": 0.79, "first_chapter": "第2卷第26章", "desc": "文安临江热闹渡口与舟船市肆。"},
+            {"id": "wa_street", "name": "寒风长街", "layer": "city", "sprite": sp("l2_sutra_pavilion"), "scale": 0.86, "u": 0.52, "v": 0.59, "first_chapter": "第2卷第27章", "desc": "连接码头与北坡山道的镇中石板街。"},
+            {"id": "wa_shen", "name": "沈家宅院", "layer": "clan", "sprite": sp("l2_courtyard_quarters"), "scale": 0.94, "u": 0.23, "v": 0.43, "first_chapter": "第2卷第28章", "desc": "文安大户沈家园林宅第。"},
+            {"id": "wa_gate", "name": "天命观山门", "layer": "sect", "sprite": sp("l2_mountain_gate"), "scale": 0.88, "u": 0.72, "v": 0.33, "first_chapter": "第2卷第29章", "desc": "掩映于青松云雾间的天命观牌坊入口。"},
+            {"id": "wa_temple", "name": "天命观正殿", "layer": "sect", "sprite": sp("bldg_daoist_palace"), "scale": 0.98, "u": 0.80, "v": 0.20, "first_chapter": "第2卷第30章", "desc": "虽不大却藏有因果秘辛的道观主殿。"},
+            {"id": "wa_pagoda", "name": "松林古塔", "layer": "ruin", "sprite": sp("l2_pagoda_forest"), "scale": 0.84, "u": 0.91, "v": 0.13, "first_chapter": "第2卷第31章", "desc": "后山耸立的古老八角塔楼。"},
+        ],
+        "paths": [[[0.36, 0.79], [0.52, 0.59], [0.72, 0.33], [0.80, 0.20], [0.91, 0.13]], [[0.52, 0.59], [0.23, 0.43]]],
+    }
+    candidates["poi_changchuan"] = {
+        "id": "city_changchuan", "poi_id": "poi_changchuan", "region_id": "zone_jiangdong",
+        "title": "长川（烟霞楼）全图",
+        "subtitle": "江州水乡运河小镇，烟霞楼临桥而立。",
+        "image": "../assets/v6_bespoke/terrain/l2_changchuan_ground.jpg",
+        "scale_note": "江州运河名镇 · 长街—烟霞楼—东阳别府",
+        "spawn_point": [0.41, 0.92], "exit_building_id": "cc_gate", "return_poi_id": "poi_changchuan",
+        "buildings": [
+            {"id": "cc_gate", "name": "长川南街口", "layer": "city", "sprite": sp("l2_mountain_gate"), "scale": 0.86, "u": 0.41, "v": 0.89, "first_chapter": "第2卷第33章", "desc": "入镇石坊与官道连接处。"},
+            {"id": "cc_shrine", "name": "入城道旁神庙", "layer": "ruin", "sprite": sp("l2_dharma_hall"), "scale": 0.84, "u": 0.57, "v": 0.87, "first_chapter": "第2卷第34章", "desc": "古树荫蔽下的镇口小神庙。"},
+            {"id": "cc_street", "name": "水乡长街", "layer": "city", "sprite": sp("l2_sutra_pavilion"), "scale": 0.86, "u": 0.24, "v": 0.70, "first_chapter": "第2卷第35章", "desc": "斜贯全镇、酒肆茶坊林立的石板长街。"},
+            {"id": "cc_yanxia", "name": "烟霞楼", "layer": "city", "sprite": sp("l2_sutra_pavilion"), "scale": 1.02, "u": 0.56, "v": 0.35, "first_chapter": "第2卷第36章", "desc": "扼守中心石拱桥畔的五层木构名楼。"},
+            {"id": "cc_dongyang", "name": "东阳别府", "layer": "clan", "sprite": sp("l2_courtyard_quarters"), "scale": 0.98, "u": 0.27, "v": 0.25, "first_chapter": "第2卷第37章", "desc": "临水围墙内的世家花园别府。"},
+            {"id": "cc_zhong", "name": "钟太平居", "layer": "clan", "sprite": sp("l2_courtyard_quarters"), "scale": 0.88, "u": 0.88, "v": 0.71, "first_chapter": "第2卷第38章", "desc": "河对岸幽静朴素的小院居所。"},
+        ],
+        "paths": [[[0.41, 0.89], [0.24, 0.70], [0.56, 0.35]], [[0.56, 0.35], [0.27, 0.25]], [[0.56, 0.35], [0.88, 0.71]], [[0.41, 0.89], [0.57, 0.87]]],
+    }
     for pid, im in candidates.items():
         if (ROOT / "web" / im["image"]).exists():
             out[pid] = im

@@ -103,12 +103,15 @@ HEAVEN_POS = {
     "poi_h_nantianmen": (0.20, 0.62),
     "poi_h_pantao": (0.24, 0.28),
     "poi_h_sansheng": (0.37, 0.40),
+    "poi_h_yaochi": (0.48, 0.22),
+    "poi_h_doushuai": (0.62, 0.62),
     "poi_h_tianlao": (0.68, 0.32),
     "poi_h_jianmu": (0.82, 0.58),
 }
 
 UNDERWORLD_POS = {
     "poi_u_huangquan": (0.18, 0.42),
+    "poi_u_xuehai": (0.28, 0.72),
     "poi_u_luofeng": (0.50, 0.18),
     "poi_u_redmt": (0.45, 0.82),
     "poi_u_origin": (0.76, 0.24),
@@ -695,6 +698,7 @@ def main():
             "travel_days": round(dist_li / spd, 1),
         })
         existing_pairs.add(key)
+
         added_cnt += 1
     print(f"Route fix: dropped Wuliang<->Yuhuang cut-through, added {added_cnt}/{len(extra_real_routes)} adjacent corridors")
     snap_controls = {
@@ -819,6 +823,123 @@ def main():
         pa, pb = poi_by_id[u_id], poi_by_id[v_id]
         routes.append({
             "id": f"rt_sw_extra_{idx + 1:02d}",
+            "from": u_id,
+            "to": v_id,
+            "from_plane": pa["plane"],
+            "to_plane": pb["plane"],
+            "type": rtype,
+            "label": rlabel,
+            "waypoints": [[pa["x"], pa["y"]], [pb["x"], pb["y"]]],
+            "distance_li": 0,
+            "travel_days": 0.0,
+        })
+        existing_pairs.add(key)
+
+    # Batch A: Add 2 prefecture calligraphy zones (秦州 / 甘州) + 5 missing canon plane/world POIs
+    extra_pref_zones = [
+        {
+            "id": "zone_qinzhou",
+            "name": "秦州·龙岩道",
+            "short_name": "秦州",
+            "layer": "real_world",
+            "plane": "real",
+            "zone_polygon": [[0.38, 0.49], [0.46, 0.49], [0.46, 0.59], [0.38, 0.59]],
+            "summary": "大晋西向交通要冲，秦州龙岩城坐镇于此，扼守中原与西域瀚海之咽喉。",
+        },
+        {
+            "id": "zone_ganzhou",
+            "name": "甘州·渊海缺口",
+            "short_name": "甘州",
+            "layer": "real_world",
+            "plane": "real",
+            "zone_polygon": [[0.23, 0.18], [0.31, 0.18], [0.31, 0.28], [0.23, 0.28]],
+            "summary": "北周西陲河西重州，后期北境化作无尽渊海缺口，直连九幽边缘。",
+        },
+    ]
+    for ez in extra_pref_zones:
+        if ez["id"] not in existing_rids:
+            regions.append(ez)
+            existing_rids.add(ez["id"])
+            reg_plane[ez["id"]] = "real"
+
+    if "poi_mw_hub" in poi_by_id:
+        poi_by_id["poi_mw_hub"]["name"] = "彼岸星海总枢"
+
+    extra_plane_pois = [
+        # (id, name, region_id, plane, cat, layer, sk, u, v, local_uv, ch, note, rtier, fac)
+        ("poi_u_xuehai", "九幽血海", "underworld_jiuyou", "underworld", "dungeon", "ruin", "prop_jiuyou_rift",
+         UNDERWORLD_POS["poi_u_xuehai"][0], UNDERWORLD_POS["poi_u_xuehai"][1], None,
+         "第7卷第20章", "九幽无尽污秽血海，魔潮与幽冥大能交锋之核心禁地（全书提及 330 次）。", "传说—彼岸", "九幽"),
+        ("poi_h_yaochi", "九重天·瑶池", "heaven_nine_layers", "heaven", "sect", "sect", "bldg_langya_lake",
+         HEAVEN_POS["poi_h_yaochi"][0], HEAVEN_POS["poi_h_yaochi"][1], None,
+         "第6卷第35章", "太古天庭瑶池胜境，西王母与仙神宴会、因果布局之要地（全书提及 194 次）。", "传说—彼岸", "天庭"),
+        ("poi_h_doushuai", "三十三天·兜率宫", "heaven_nine_layers", "heaven", "sect", "sect", "bldg_daoist_palace",
+         HEAVEN_POS["poi_h_doushuai"][0], HEAVEN_POS["poi_h_doushuai"][1], None,
+         "第6卷第50章", "道德天尊与人教道场，自诸天杂项拆出单列于九重天（全书提及 54 次）。", "造化—古老者", "道门"),
+        ("poi_mw_jile", "西方极乐世界", "multiverse_worlds", "cosmos", "sect", "sect", "bldg_vajra_temple",
+         None, None, (0.72, 0.34),
+         "第7卷第40章", "阿弥陀佛与菩提古佛所居佛门彼岸净土，自诸天杂项拆出单列（全书提及 45 次）。", "造化—古老者", "佛门"),
+        ("poi_donghai_longgong", "东海龙宫（水晶宫）", "zone_east_sea", "real", "dungeon", "ruin", "bldg_sea_island",
+         0.87, 0.66, None,
+         "第4卷第208章", "深藏东海碧波之下的水族龙宫与水晶宫遗迹，与海眼妖皇殿遥相呼应。", "外景—法身", "东海"),
+    ]
+    for pid, pname, rid, pl, cat, layer, sk, u, v, local_uv, ch, note, rtier, fac in extra_plane_pois:
+        if pid in poi_by_id:
+            continue
+        sp_path = f"../assets/v3/sprites/{sk}.png"
+        if not (ROOT / "assets" / "v3" / "sprites" / f"{sk}.png").exists():
+            sp_path = v5_sp(sk)
+        if pl == "cosmos" and local_uv:
+            bx, by, bw, bh = reg_by_id[rid]["box"]
+            lu, lv = local_uv
+            px, py = round(bx + bw * lu), round(by + bh * lv)
+        else:
+            lu, lv = None, None
+            px, py = round(W * u), round(H * v)
+        np_obj = {
+            "id": pid,
+            "name": pname,
+            "region_id": rid,
+            "plane": pl,
+            "category": cat,
+            "building_layer": layer,
+            "sprite_key": sk,
+            "sprite": sp_path,
+            "sprite_scale": 0.96,
+            "x": px,
+            "y": py,
+            "first_chapter": ch,
+            "canon_note": note,
+            "realm_tier": rtier,
+            "faction": fac,
+            "tier": 1 if pl != "real" else 2,
+            "has_interior": False,
+        }
+        if lu is not None:
+            np_obj["local_x"] = lu
+            np_obj["local_y"] = lv
+        pois.append(np_obj)
+        poi_by_id[pid] = np_obj
+        pmap[pid] = np_obj
+
+    extra_plane_links = [
+        ("poi_u_huangquan", "poi_u_xuehai", "mountain_trail", "黄泉血河"),
+        ("poi_u_xuehai", "poi_u_redmt", "mountain_trail", "魔潮血径"),
+        ("poi_h_pantao", "poi_h_yaochi", "mountain_trail", "蟠桃瑶池路"),
+        ("poi_h_sansheng", "poi_h_yaochi", "mountain_trail", "云廊天路"),
+        ("poi_h_sansheng", "poi_h_doushuai", "mountain_trail", "三十三天道"),
+        ("poi_h_doushuai", "poi_h_jianmu", "mountain_trail", "建木仙阶"),
+        ("poi_mw_hub", "poi_mw_jile", "dimensional_portal", "极乐彼岸门户"),
+        ("poi_lihuadao", "poi_donghai_longgong", "sea_route", "东海潜航"),
+        ("poi_donghai_longgong", "poi_haiyan", "sea_route", "海眼暗流"),
+    ]
+    for idx, (u_id, v_id, rtype, rlabel) in enumerate(extra_plane_links):
+        key = frozenset((u_id, v_id))
+        if key in existing_pairs or u_id not in poi_by_id or v_id not in poi_by_id:
+            continue
+        pa, pb = poi_by_id[u_id], poi_by_id[v_id]
+        routes.append({
+            "id": f"rt_plane_extra_{idx + 1:02d}",
             "from": u_id,
             "to": v_id,
             "from_plane": pa["plane"],
