@@ -1208,6 +1208,14 @@ def main():
                     b["key_figures"] = e.get("key_figures", [])
                     b["chapter_events"] = e.get("chapter_events", [])
 
+    # Final bespoke sprite override pass so extra/SW/underworld POIs also pick up bespoke_<id>.png automatically
+    for p in pois:
+        bp = ROOT / "assets" / "v6_bespoke" / "sprites" / f"bespoke_{p['id']}.png"
+        if bp.exists():
+            p["sprite_key"] = f"bespoke_{p['id']}"
+            p["sprite"] = f"../assets/v6_bespoke/sprites/bespoke_{p['id']}.png"
+            p["sprite_scale"] = max(p.get("sprite_scale", 1.0), 1.12)
+
     props = build_v5_plane_props()
     sw_props = build_sw_props(regions)
 
