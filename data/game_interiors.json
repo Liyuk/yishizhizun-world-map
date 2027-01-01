@@ -1,0 +1,760 @@
+{
+  "meta": {
+    "version": 1,
+    "scope": "game_only",
+    "note": "游戏版专属 L2 内城扩展。只读叠加到 WORLD_DATA.interior_maps，不回写舆图 web/data.js 与百科。",
+    "image_size": [
+      1152,
+      864
+    ]
+  },
+  "interior_maps": {
+    "poi_xueyijiao": {
+      "id": "city_xueyijiao",
+      "poi_id": "poi_xueyijiao",
+      "region_id": "zone_south_wildlands",
+      "title": "荒荡山·血衣教总坛全图",
+      "subtitle": "游戏版专属内城：暗红山岩上的左道魔门总坛。",
+      "image": "../assets/game/interiors/poi_xueyijiao.jpg",
+      "scale_note": "山门哨卡至血池祭坛 · 游戏版专属扩展",
+      "spawn_point": [
+        0.35,
+        0.86
+      ],
+      "exit_building_id": "xy_gate",
+      "return_poi_id": "poi_xueyijiao",
+      "isGameOnly": true,
+      "buildings": [
+        {
+          "id": "xy_gate",
+          "name": "血衣山门哨卡",
+          "layer": "city",
+          "sprite": "../assets/v3/sprites/l2_mountain_gate.png",
+          "scale": 0.9,
+          "u": 0.36,
+          "v": 0.79,
+          "desc": "暗红山岩间的石砌山门，两侧哨塔常年有血衣教徒把守。",
+          "isGameOnly": true
+        },
+        {
+          "id": "xy_yanwu",
+          "name": "血衣演武坪",
+          "layer": "sect",
+          "sprite": "../assets/v6_bespoke/sprites/bespoke_l2_sl_yanwu.png",
+          "scale": 0.9,
+          "u": 0.42,
+          "v": 0.46,
+          "desc": "山腰平台上的演武坪，兵器架林立，教徒在此操练血刀。",
+          "isGameOnly": true
+        },
+        {
+          "id": "xy_xuechi",
+          "name": "血池祭坛",
+          "layer": "ruin",
+          "sprite": "../assets/v6_bespoke/sprites/bespoke_l2_lt_bone_altar.png",
+          "scale": 0.9,
+          "u": 0.52,
+          "v": 0.335,
+          "desc": "总坛中央的圆形血池，池水殷红，四角石灯长明。",
+          "isGameOnly": true
+        },
+        {
+          "id": "xy_hall",
+          "name": "血衣教总坛大殿",
+          "layer": "sect",
+          "sprite": "../assets/v3/sprites/bldg_demon_citadel.png",
+          "scale": 0.9,
+          "u": 0.585,
+          "v": 0.17,
+          "desc": "重檐大殿踞于高台之上，教中长老议事、传功之所。",
+          "isGameOnly": true
+        },
+        {
+          "id": "xy_mige",
+          "name": "藏经密阁",
+          "layer": "sect",
+          "sprite": "../assets/v3/sprites/l2_sutra_pavilion.png",
+          "scale": 0.9,
+          "u": 0.215,
+          "v": 0.27,
+          "desc": "西崖上的多层密阁，收藏左道秘籍与邪功抄本。",
+          "isGameOnly": true
+        },
+        {
+          "id": "xy_qiulao",
+          "name": "地牢囚窟",
+          "layer": "ruin",
+          "sprite": "../assets/v3/sprites/l2_secret_cave.png",
+          "scale": 0.9,
+          "u": 0.765,
+          "v": 0.52,
+          "desc": "东侧下沉的石牢，铁栅深锁，阴气森森。",
+          "isGameOnly": true
+        },
+        {
+          "id": "xy_keshe",
+          "name": "东崖客舍",
+          "layer": "sect",
+          "sprite": "../assets/v3/sprites/l2_courtyard_quarters.png",
+          "scale": 0.9,
+          "u": 0.8,
+          "v": 0.31,
+          "desc": "东崖平台上的客舍，接待来投的左道同党。",
+          "isGameOnly": true
+        }
+      ],
+      "paths": [],
+      "props": [],
+      "living_anchors": [
+        {
+          "id": "poi_xueyijiao_living_yi",
+          "tag": "衣",
+          "name": "黑市兵甲摊",
+          "u": 0.13,
+          "v": 0.62,
+          "hint": "邪兵邪甲·折银",
+          "kind": "yi",
+          "isGameOnly": true
+        },
+        {
+          "id": "poi_xueyijiao_living_shi",
+          "tag": "食",
+          "name": "教徒灶房",
+          "u": 0.62,
+          "v": 0.9,
+          "hint": "干粮补给·满干粮",
+          "kind": "shi",
+          "isGameOnly": true
+        },
+        {
+          "id": "poi_xueyijiao_living_zhu",
+          "tag": "住",
+          "name": "客舍暗间",
+          "u": 0.9,
+          "v": 0.42,
+          "hint": "歇脚调息·存档",
+          "kind": "zhu",
+          "isGameOnly": true
+        },
+        {
+          "id": "poi_xueyijiao_living_xing",
+          "tag": "行",
+          "name": "山门哨道",
+          "u": 0.22,
+          "v": 0.9,
+          "hint": "路程估算·下山",
+          "kind": "xing",
+          "isGameOnly": true
+        }
+      ]
+    },
+    "poi_xiuluosi": {
+      "id": "city_xiuluosi",
+      "poi_id": "poi_xiuluosi",
+      "region_id": "zone_lingshan",
+      "title": "修罗寺全图",
+      "subtitle": "游戏版专属内城：雪崖黑石之上的邪魔佛寺。",
+      "image": "../assets/game/interiors/poi_xiuluosi.jpg",
+      "scale_note": "山门至修罗战殿 · 游戏版专属扩展",
+      "spawn_point": [
+        0.33,
+        0.9
+      ],
+      "exit_building_id": "xl_gate",
+      "return_poi_id": "poi_xiuluosi",
+      "isGameOnly": true,
+      "buildings": [
+        {
+          "id": "xl_gate",
+          "name": "修罗寺山门",
+          "layer": "city",
+          "sprite": "../assets/v3/sprites/l2_mountain_gate.png",
+          "scale": 0.9,
+          "u": 0.345,
+          "v": 0.765,
+          "desc": "黑石砌成的山门，门洞幽深，外临惊涛。",
+          "isGameOnly": true
+        },
+        {
+          "id": "xl_shijie",
+          "name": "练功石阶",
+          "layer": "sect",
+          "sprite": "../assets/v6_bespoke/sprites/bespoke_l2_sl_yanwu.png",
+          "scale": 0.9,
+          "u": 0.455,
+          "v": 0.585,
+          "desc": "自山门直上的长阶，寺中武僧负重踏阶练功。",
+          "isGameOnly": true
+        },
+        {
+          "id": "xl_talin",
+          "name": "魔佛塔林",
+          "layer": "ruin",
+          "sprite": "../assets/v3/sprites/l2_pagoda_forest.png",
+          "scale": 0.9,
+          "u": 0.265,
+          "v": 0.3,
+          "desc": "西台之上的黑石塔林，历代修罗寺高手埋骨之地。",
+          "isGameOnly": true
+        },
+        {
+          "id": "xl_zhandian",
+          "name": "修罗战殿",
+          "layer": "sect",
+          "sprite": "../assets/v3/sprites/l2_dharma_hall.png",
+          "scale": 0.9,
+          "u": 0.565,
+          "v": 0.265,
+          "desc": "寺中主殿，殿内幽光隐现，修罗一脉演武论法之所。",
+          "isGameOnly": true
+        },
+        {
+          "id": "xl_chanfang",
+          "name": "暗香禅房",
+          "layer": "sect",
+          "sprite": "../assets/v3/sprites/l2_courtyard_quarters.png",
+          "scale": 0.9,
+          "u": 0.815,
+          "v": 0.395,
+          "desc": "东崖僻静的禅房，暗香浮动，供高手闭关。",
+          "isGameOnly": true
+        },
+        {
+          "id": "xl_houdian",
+          "name": "后崖偏殿",
+          "layer": "sect",
+          "sprite": "../assets/v3/sprites/l2_main_hall.png",
+          "scale": 0.9,
+          "u": 0.44,
+          "v": 0.4,
+          "desc": "塔林与战殿之间的偏殿，存放兵器与供物。",
+          "isGameOnly": true
+        }
+      ],
+      "paths": [],
+      "props": [],
+      "living_anchors": [
+        {
+          "id": "poi_xiuluosi_living_yi",
+          "tag": "衣",
+          "name": "寺中兵仗库",
+          "u": 0.12,
+          "v": 0.55,
+          "hint": "兵刃修整·折银",
+          "kind": "yi",
+          "isGameOnly": true
+        },
+        {
+          "id": "poi_xiuluosi_living_shi",
+          "tag": "食",
+          "name": "斋厨偏院",
+          "u": 0.86,
+          "v": 0.62,
+          "hint": "干粮补给·满干粮",
+          "kind": "shi",
+          "isGameOnly": true
+        },
+        {
+          "id": "poi_xiuluosi_living_zhu",
+          "tag": "住",
+          "name": "客僧石室",
+          "u": 0.7,
+          "v": 0.5,
+          "hint": "歇脚调息·存档",
+          "kind": "zhu",
+          "isGameOnly": true
+        },
+        {
+          "id": "poi_xiuluosi_living_xing",
+          "tag": "行",
+          "name": "山门石道",
+          "u": 0.55,
+          "v": 0.9,
+          "hint": "路程估算·下山",
+          "kind": "xing",
+          "isGameOnly": true
+        }
+      ]
+    },
+    "poi_lihuadao": {
+      "id": "city_lihuadao",
+      "poi_id": "poi_lihuadao",
+      "region_id": "zone_east_sea",
+      "title": "离华岛·素女道全图",
+      "subtitle": "游戏版专属内城：仙雾孤岛上的素女道琼楼与百花迷阵。",
+      "image": "../assets/game/interiors/poi_lihuadao.jpg",
+      "scale_note": "临海码头至素女琼楼 · 游戏版专属扩展",
+      "spawn_point": [
+        0.3,
+        0.86
+      ],
+      "exit_building_id": "lh_matou",
+      "return_poi_id": "poi_lihuadao",
+      "isGameOnly": true,
+      "buildings": [
+        {
+          "id": "lh_matou",
+          "name": "临海码头",
+          "layer": "city",
+          "sprite": "../assets/v6_bespoke/sprites/bespoke_l2_dh_pier.png",
+          "scale": 0.9,
+          "u": 0.3,
+          "v": 0.845,
+          "desc": "岛南的木栈码头，往来东海的舟船在此停泊。",
+          "isGameOnly": true
+        },
+        {
+          "id": "lh_mizhen",
+          "name": "百花迷阵",
+          "layer": "ruin",
+          "sprite": "../assets/v3/sprites/l2_secret_cave.png",
+          "scale": 0.9,
+          "u": 0.355,
+          "v": 0.56,
+          "desc": "花篱盘曲成阵，入阵者稍有不慎便迷失其中。",
+          "isGameOnly": true
+        },
+        {
+          "id": "lh_qionglou",
+          "name": "素女琼楼",
+          "layer": "sect",
+          "sprite": "../assets/v3/sprites/l2_main_hall.png",
+          "scale": 0.9,
+          "u": 0.555,
+          "v": 0.225,
+          "desc": "岛北高台上的琼楼，素女道核心所在。",
+          "isGameOnly": true
+        },
+        {
+          "id": "lh_youge",
+          "name": "西园幽阁",
+          "layer": "sect",
+          "sprite": "../assets/v3/sprites/l2_courtyard_quarters.png",
+          "scale": 0.9,
+          "u": 0.365,
+          "v": 0.315,
+          "desc": "琼楼西侧花木掩映的幽阁，清寂少人。",
+          "isGameOnly": true
+        },
+        {
+          "id": "lh_keshe",
+          "name": "东苑客舍",
+          "layer": "sect",
+          "sprite": "../assets/v3/sprites/l2_courtyard_quarters.png",
+          "scale": 0.9,
+          "u": 0.725,
+          "v": 0.365,
+          "desc": "琼楼东侧临池的客舍，接待登岛来客。",
+          "isGameOnly": true
+        },
+        {
+          "id": "lh_yanwu",
+          "name": "暗道演武台",
+          "layer": "sect",
+          "sprite": "../assets/v6_bespoke/sprites/bespoke_l2_sl_yanwu.png",
+          "scale": 0.9,
+          "u": 0.605,
+          "v": 0.435,
+          "desc": "花阵之后的临池平台，由暗道相通，素女道弟子在此演武。",
+          "isGameOnly": true
+        }
+      ],
+      "paths": [],
+      "props": [],
+      "living_anchors": [
+        {
+          "id": "poi_lihuadao_living_yi",
+          "tag": "衣",
+          "name": "岛上织坊",
+          "u": 0.14,
+          "v": 0.4,
+          "hint": "衣饰兵刃·折银",
+          "kind": "yi",
+          "isGameOnly": true
+        },
+        {
+          "id": "poi_lihuadao_living_shi",
+          "tag": "食",
+          "name": "花间茶寮",
+          "u": 0.84,
+          "v": 0.52,
+          "hint": "花茶点心·满干粮",
+          "kind": "shi",
+          "isGameOnly": true
+        },
+        {
+          "id": "poi_lihuadao_living_zhu",
+          "tag": "住",
+          "name": "客舍静室",
+          "u": 0.86,
+          "v": 0.3,
+          "hint": "歇脚调息·存档",
+          "kind": "zhu",
+          "isGameOnly": true
+        },
+        {
+          "id": "poi_lihuadao_living_xing",
+          "tag": "行",
+          "name": "码头舟楫",
+          "u": 0.15,
+          "v": 0.8,
+          "hint": "航程估算·离岛",
+          "kind": "xing",
+          "isGameOnly": true
+        }
+      ]
+    },
+    "poi_sanxiaodao": {
+      "id": "city_sanxiaodao",
+      "poi_id": "poi_sanxiaodao",
+      "region_id": "zone_east_sea",
+      "title": "三霄岛·罗教全图",
+      "subtitle": "游戏版专属内城：海岛之上的罗教祭台与圣殿。",
+      "image": "../assets/game/interiors/poi_sanxiaodao.jpg",
+      "scale_note": "海港货栈至海岛祭台 · 游戏版专属扩展",
+      "spawn_point": [
+        0.86,
+        0.86
+      ],
+      "exit_building_id": "sx_huozhan",
+      "return_poi_id": "poi_sanxiaodao",
+      "isGameOnly": true,
+      "buildings": [
+        {
+          "id": "sx_jitai",
+          "name": "海岛祭台",
+          "layer": "ruin",
+          "sprite": "../assets/v6_bespoke/sprites/bespoke_l2_lt_bone_altar.png",
+          "scale": 0.9,
+          "u": 0.425,
+          "v": 0.135,
+          "desc": "岛巅巨石环立的圆形祭台，罗教在此祭拜无生。",
+          "isGameOnly": true
+        },
+        {
+          "id": "sx_shengdian",
+          "name": "无生圣殿",
+          "layer": "sect",
+          "sprite": "../assets/v3/sprites/l2_dharma_hall.png",
+          "scale": 0.9,
+          "u": 0.49,
+          "v": 0.355,
+          "desc": "岛心重檐圣殿，罗教供奉与宣法之所。",
+          "isGameOnly": true
+        },
+        {
+          "id": "sx_changlang",
+          "name": "香火长廊",
+          "layer": "city",
+          "sprite": "../assets/v3/sprites/l2_secret_cave.png",
+          "scale": 0.9,
+          "u": 0.665,
+          "v": 0.575,
+          "desc": "沿岸而上的石道，两侧香炉终年不熄。",
+          "isGameOnly": true
+        },
+        {
+          "id": "sx_huozhan",
+          "name": "海港货栈",
+          "layer": "city",
+          "sprite": "../assets/v6_bespoke/sprites/bespoke_l2_gl_wharf.png",
+          "scale": 0.9,
+          "u": 0.815,
+          "v": 0.655,
+          "desc": "岛东南海港旁的货栈，堆满往来货物。",
+          "isGameOnly": true
+        },
+        {
+          "id": "sx_kezhan",
+          "name": "港畔密室客栈",
+          "layer": "city",
+          "sprite": "../assets/v3/sprites/l2_courtyard_quarters.png",
+          "scale": 0.9,
+          "u": 0.675,
+          "v": 0.775,
+          "desc": "港畔的客栈，后院藏有不对外人开放的密室。",
+          "isGameOnly": true
+        },
+        {
+          "id": "sx_yanwu",
+          "name": "罗教演武坪",
+          "layer": "sect",
+          "sprite": "../assets/v6_bespoke/sprites/bespoke_l2_sl_yanwu.png",
+          "scale": 0.9,
+          "u": 0.765,
+          "v": 0.405,
+          "desc": "圣殿东侧的石坪，立有兵器架，教徒操演之地。",
+          "isGameOnly": true
+        },
+        {
+          "id": "sx_xiyuan",
+          "name": "西崖静院",
+          "layer": "sect",
+          "sprite": "../assets/v3/sprites/l2_courtyard_quarters.png",
+          "scale": 0.9,
+          "u": 0.235,
+          "v": 0.335,
+          "desc": "西崖上的静院，供教中执事清修议事。",
+          "isGameOnly": true
+        }
+      ],
+      "paths": [],
+      "props": [],
+      "living_anchors": [
+        {
+          "id": "poi_sanxiaodao_living_yi",
+          "tag": "衣",
+          "name": "货栈兵器柜",
+          "u": 0.92,
+          "v": 0.52,
+          "hint": "兵刃采买·折银",
+          "kind": "yi",
+          "isGameOnly": true
+        },
+        {
+          "id": "poi_sanxiaodao_living_shi",
+          "tag": "食",
+          "name": "港畔食铺",
+          "u": 0.52,
+          "v": 0.88,
+          "hint": "海味干粮·满干粮",
+          "kind": "shi",
+          "isGameOnly": true
+        },
+        {
+          "id": "poi_sanxiaodao_living_zhu",
+          "tag": "住",
+          "name": "客栈客房",
+          "u": 0.12,
+          "v": 0.5,
+          "hint": "歇脚调息·存档",
+          "kind": "zhu",
+          "isGameOnly": true
+        },
+        {
+          "id": "poi_sanxiaodao_living_xing",
+          "tag": "行",
+          "name": "海港舟楫",
+          "u": 0.9,
+          "v": 0.86,
+          "hint": "航程估算·离岛",
+          "kind": "xing",
+          "isGameOnly": true
+        }
+      ]
+    },
+    "poi_mietiamen_altar": {
+      "id": "city_mietiamen_altar",
+      "poi_id": "poi_mietiamen_altar",
+      "region_id": "zone_south_wildlands",
+      "title": "灭天门·魔师宫秘坛全图",
+      "subtitle": "同人原创游戏专属隐藏据点：灭天门依附魔师宫，秘坛深藏地底。",
+      "image": "../assets/game/interiors/poi_mietiamen_altar.jpg",
+      "scale_note": "暗道出口至星象阵台 · 同人原创 · 游戏版专属",
+      "spawn_point": [
+        0.47,
+        0.9
+      ],
+      "exit_building_id": "mt_chukou",
+      "return_poi_id": "poi_mietiamen_altar",
+      "isGameOnly": true,
+      "isOriginal": true,
+      "buildings": [
+        {
+          "id": "mt_jitan",
+          "name": "魔师祭坛·星象阵台",
+          "layer": "ruin",
+          "sprite": "../assets/v6_bespoke/sprites/bespoke_l2_lt_bone_altar.png",
+          "scale": 0.9,
+          "u": 0.49,
+          "v": 0.455,
+          "desc": "地宫中央的圆形阵台，地面刻满星象，幽光流转。",
+          "isGameOnly": true,
+          "isOriginal": true
+        },
+        {
+          "id": "mt_bingku",
+          "name": "兵甲暗库",
+          "layer": "ruin",
+          "sprite": "../assets/v3/sprites/l2_secret_cave.png",
+          "scale": 0.9,
+          "u": 0.235,
+          "v": 0.475,
+          "desc": "西侧石窟中的兵甲库，刀枪甲胄排列成行。",
+          "isGameOnly": true,
+          "isOriginal": true
+        },
+        {
+          "id": "mt_yishi",
+          "name": "密探议事厅",
+          "layer": "sect",
+          "sprite": "../assets/v3/sprites/l2_main_hall.png",
+          "scale": 0.9,
+          "u": 0.785,
+          "v": 0.575,
+          "desc": "东侧垂帘的石厅，长案居中，灭天门密探在此议事。",
+          "isGameOnly": true,
+          "isOriginal": true
+        },
+        {
+          "id": "mt_shiku",
+          "name": "北窟秘阁",
+          "layer": "ruin",
+          "sprite": "../assets/v3/sprites/l2_sutra_pavilion.png",
+          "scale": 0.9,
+          "u": 0.3,
+          "v": 0.315,
+          "desc": "北侧石窟中的秘阁，收存密报与邪功残卷。",
+          "isGameOnly": true,
+          "isOriginal": true
+        },
+        {
+          "id": "mt_rukou",
+          "name": "地宫天光入口",
+          "layer": "city",
+          "sprite": "../assets/v3/sprites/l2_mountain_gate.png",
+          "scale": 0.9,
+          "u": 0.495,
+          "v": 0.215,
+          "desc": "地宫北端的长阶，一线天光自穹顶垂落。",
+          "isGameOnly": true,
+          "isOriginal": true
+        },
+        {
+          "id": "mt_chukou",
+          "name": "暗道出口",
+          "layer": "city",
+          "sprite": "../assets/v3/sprites/l2_secret_cave.png",
+          "scale": 0.9,
+          "u": 0.47,
+          "v": 0.885,
+          "desc": "蜿蜒暗道尽头的石阶，通往南荒荒荡山外的隐秘出口。",
+          "isGameOnly": true,
+          "isOriginal": true
+        }
+      ],
+      "paths": [],
+      "props": [],
+      "living_anchors": [
+        {
+          "id": "poi_mietiamen_altar_living_yi",
+          "tag": "衣",
+          "name": "暗库整备处",
+          "u": 0.13,
+          "v": 0.66,
+          "hint": "兵甲修整·折银",
+          "kind": "yi",
+          "isGameOnly": true,
+          "isOriginal": true
+        },
+        {
+          "id": "poi_mietiamen_altar_living_shi",
+          "tag": "食",
+          "name": "地宫储粮窖",
+          "u": 0.66,
+          "v": 0.8,
+          "hint": "存粮取用·满干粮",
+          "kind": "shi",
+          "isGameOnly": true,
+          "isOriginal": true
+        },
+        {
+          "id": "poi_mietiamen_altar_living_zhu",
+          "tag": "住",
+          "name": "密探歇所",
+          "u": 0.88,
+          "v": 0.4,
+          "hint": "歇脚调息·存档",
+          "kind": "zhu",
+          "isGameOnly": true,
+          "isOriginal": true
+        },
+        {
+          "id": "poi_mietiamen_altar_living_xing",
+          "tag": "行",
+          "name": "暗道出口",
+          "u": 0.3,
+          "v": 0.86,
+          "hint": "路程估算·离坛",
+          "kind": "xing",
+          "isGameOnly": true,
+          "isOriginal": true
+        }
+      ]
+    }
+  },
+  "game_pois": [
+    {
+      "id": "poi_mietiamen_altar",
+      "name": "灭天门·魔师宫秘坛",
+      "region_id": "zone_south_wildlands",
+      "category": "sect",
+      "building_layer": "ruin",
+      "sprite": "../assets/v3/sprites/bldg_demon_citadel.png",
+      "sprite_scale": 1.0,
+      "x": 3560,
+      "y": 3180,
+      "canon_note": "同人原创游戏专属隐藏据点：原著灭天门依附魔师宫，并无公开山门，此处以暗影据点形式挂载于游戏图层。",
+      "faction": "灭天门",
+      "has_interior": true,
+      "tier": 2,
+      "recommended_realm": "开窍-法身",
+      "zone_safety": "险地争夺",
+      "has_courier": false,
+      "services": [
+        "门派传功",
+        "藏经/秘宝"
+      ],
+      "plane": "real",
+      "loot": [],
+      "mentions": 0,
+      "volumes": [],
+      "key_figures": [],
+      "chapter_events": [],
+      "isGameOnly": true,
+      "isOriginal": true
+    }
+  ],
+  "game_routes": [
+    {
+      "id": "rt_game_xueyi_mietian",
+      "from": "poi_xueyijiao",
+      "to": "poi_mietiamen_altar",
+      "from_region": "zone_south_wildlands",
+      "to_region": "zone_south_wildlands",
+      "type": "mountain_trail",
+      "label": "荒荡山暗径",
+      "waypoints": [
+        [
+          3441,
+          3076
+        ],
+        [
+          3500,
+          3128
+        ],
+        [
+          3560,
+          3180
+        ]
+      ],
+      "distance_li": 0,
+      "travel_days": 0.0,
+      "travel_cost_silver": 0,
+      "requirement": "步行/轻功",
+      "min_realm": "蓄气",
+      "world_state": "常态开放",
+      "bidirectional": true,
+      "from_plane": "real",
+      "to_plane": "real",
+      "isGameOnly": true,
+      "isOriginal": true
+    }
+  ],
+  "interior_flags": [
+    "poi_xueyijiao",
+    "poi_xiuluosi",
+    "poi_lihuadao",
+    "poi_sanxiaodao"
+  ]
+}
