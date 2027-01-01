@@ -78,11 +78,63 @@
     return ["port", "pass", "dungeon"].includes(poi.category) ? poi.category : null;
   }
 
+  const COSMIC_ENDGAME_NPCS = new Set([
+    "天帝","青帝","元始天尊","灵宝天尊","道德天尊","阿难","魔佛阿难","六道轮回之主",
+    "无生老母","金皇","妖皇","伏羲","女娲","菩提","道尊","佛祖","阿弥陀佛","如来",
+    "接引","准提","西王母","玉皇","截教教主","通天教主","太上老君","广成子","南华","魔皇","天尊","古佛"
+  ]);
+
+  function getPoiTone(poi) {
+    if (!poi) return "city";
+    const id = String(poi.id || "");
+    const reg = String(poi.region_id || "");
+    const name = String(poi.name || "");
+    const fac = String(poi.faction || "");
+    if (reg === "multiverse_samsara" || id === "poi_ms_plaza") return "samsara";
+    if (reg === "multiverse_earth" || id === "poi_me_city") return "earth";
+    if (reg === "heaven_nine_layers" || reg === "sw_xiyou_tianting") return "heaven";
+    if (reg === "underworld_jiuyou" || reg === "sw_jiuyou_mochao") return "underworld";
+    if (id === "poi_sw_xiyou_lingshan_daxiong" || id === "poi_longtai" || id === "poi_haiyan" || id === "poi_bomi" || id === "poi_lingshan_ruin" || poi.category === "dungeon") return "dungeon_ruin";
+    if (/血衣教|修罗寺|欢喜庙|生死无常宗|魔土|邪岭|白骨教/.test(name + fac)) return "evil_sect";
+    if (/少林|金刚寺|兰柯寺|水月庵|圆觉寺|影华庵|慈安寺/.test(name + fac)) return "buddhist";
+    if (/玉虚宫|玄天宗|纯阳宗|真武派|洗剑阁|浣花剑派|天命观|护国观|玉清宫|雪山派/.test(name + fac)) return "taoist";
+    if (id === "poi_shendu" || id === "poi_changle" || id === "poi_jinzhang") return "imperial";
+    if (reg === "zone_hanhai" || /鱼海|流沙|堪离|金裟|哈勒|贪汗|玉门/.test(name)) return "desert";
+    return "city";
+  }
+
   function getServicesForPoi(poi) {
+    const tone = getPoiTone(poi);
+    if (tone === "samsara") {
+      return [
+        { id: "rest", label: "白玉广场静息", icon: "meditate", hint: "广场严禁私斗 · 调息整备" },
+        { id: "library", label: "善功碑参悟", icon: "book", hint: "研习已录功法" }
+      ];
+    }
+    if (tone === "earth") {
+      return [
+        { id: "rest", label: "现世定心", icon: "meditate", hint: "回溯本我 · 调息" }
+      ];
+    }
+    if (tone === "heaven" || tone === "underworld" || tone === "dungeon_ruin") {
+      return [
+        { id: "rest", label: tone === "underworld" ? "煞隙避风调息" : "秘境残壁调息", icon: "meditate", hint: "整备气血内息" },
+        { id: "library", label: "残碑古纹悟道", icon: "book", hint: "参悟遗留法理" }
+      ];
+    }
+    if (tone === "evil_sect") {
+      return [
+        { id: "spar", label: "破阵剿邪", icon: "battle", hint: "实战清剿邪修" },
+        { id: "rest", label: "暗处调息", icon: "meditate", hint: "暂避锋芒恢复状态" }
+      ];
+    }
     return (tiers[tierOf(poi)] || []).map(id => {
       const [label, icon] = definitions[id];
       const shaolinLabel = poi.id === "poi_shaolin" && { rest: "禅房", spar: "罗汉堂" }[id];
-      return { id, label: shaolinLabel || label, icon, hint: serviceHints[id] || shaolinLabel || label };
+      const buddhistLabel = tone === "buddhist" && { rest: "客僧禅房", sectPharmacy: "药王院", library: "藏经阁", steward: "知客执事", spar: "武僧演武场" }[id];
+      const taoistLabel = tone === "taoist" && { rest: "静修丹房", sectPharmacy: "丹阁", library: "道藏剑阁", steward: "观中执事", spar: "试剑演武台" }[id];
+      const custom = shaolinLabel || buddhistLabel || taoistLabel || label;
+      return { id, label: custom, icon, hint: serviceHints[id] || custom };
     });
   }
 
@@ -138,7 +190,33 @@
   function openService(poi, id) {
     const service = getServicesForPoi(poi).find(entry => entry.id === id);
     if (!service || gs().get().currentPoiId !== poi.id) return false;
-    const [title, greeting, name] = (poi.id === "poi_shaolin" && shaolinAttendants[id]) || attendants[id];
+    const tone = getPoiTone(poi);
+    const toneAttendants = {
+      samsara: {
+        rest: ["白玉广场光柱", "六道广场严禁私斗。静立光柱之畔，可平复伤势、整备真气。"],
+        library: ["善功碑", "碑文映照诸天功法至理，静观片刻自有所悟。"]
+      },
+      earth: {
+        rest: ["现世烟雨锚点", "远离刀光剑影，于熟悉红尘中守住本我心神。"]
+      },
+      heaven: {
+        rest: ["太古天庭残壁", "残存仙灵之气萦绕断柱之间，可暂借打坐调息。"],
+        library: ["天庭残碑", "碑面刻着破碎的太古仙道符纹，凝神参悟大有裨益。"]
+      },
+      underworld: {
+        rest: ["九幽煞隙避风处", "寻得一处灵脉残缝避开血海煞潮，运转功法稳住气血。"],
+        library: ["幽冥古刻", "赤黑石壁残留着九幽魔道与地藏法理的印记，谨慎体悟。"]
+      },
+      dungeon_ruin: {
+        rest: ["秘境隐蔽石室", "石室尚存前人禁制余韵，可暂作落脚调息之所。"],
+        library: ["秘境残碑", "古碑斑驳，字迹间隐约透出上古武道意韵。"]
+      },
+      evil_sect: {
+        spar: ["邪派护法暗哨", "魔道巢穴危机四伏，既已现身，唯有以战破邪！"],
+        rest: ["暗处藏身点", "暂避邪修耳目，运功疗伤以备再战。"]
+      }
+    };
+    const [title, greeting, name] = (poi.id === "poi_shaolin" && shaolinAttendants[id]) || (toneAttendants[tone] && toneAttendants[tone][id]) || attendants[id];
     const npc = { title, greeting, icon: service.icon,
       portrait: name && window.WIKI_DATA?.characters?.find(character => character.name === name)?.portrait };
     const engine = window.GameEventEngine;
@@ -350,8 +428,11 @@
   function settlementStyle(poi) {
     if (!poi) return "city";
     if (poi.id === "poi_shaolin") return "shaolin";
-    if (poi.region_id === "zone_hanhai" || /鱼海|播密|金刚寺|瀚海/.test(poi.name || "")) return "desert";
-    if (poi.category === "dungeon" || poi.plane === "cosmos") return "ruin";
+    const tone = getPoiTone(poi);
+    if (tone === "dungeon_ruin" || tone === "heaven" || tone === "underworld" || tone === "evil_sect") return "ruin";
+    if (tone === "buddhist") return "buddhist";
+    if (tone === "taoist") return "taoist";
+    if (tone === "desert") return "desert";
     if (poi.category === "sect" || tierOf(poi) === "sect") return "sect";
     return "city";
   }
@@ -374,9 +455,21 @@
     const poi = (wd?.pois || []).find(p => p.id === poiId) || { id: poiId, name: im.title || poiId };
     const style = settlementStyle(poi);
     const templates = {
+      buddhist: [
+        { tag: "衣", name: "寺内库房", hint: "僧衣兵刃·折银", kind: "yi" },
+        { tag: "食", name: "佛门大斋堂", hint: "素斋·免费满干粮", kind: "shi" },
+        { tag: "住", name: "客僧禅房", hint: "挂单调息·存档", kind: "zhu" },
+        { tag: "行", name: "山门石阶", hint: "路程估算·下山", kind: "xing" }
+      ],
+      taoist: [
+        { tag: "衣", name: "器阁剑库", hint: "剑器道袍·折银", kind: "yi" },
+        { tag: "食", name: "道观清斋", hint: "辟谷丹粮·满干粮", kind: "shi" },
+        { tag: "住", name: "静修丹房", hint: "打坐调息·存档", kind: "zhu" },
+        { tag: "行", name: "山门玉阶", hint: "路程估算·出山", kind: "xing" }
+      ],
       sect: [
-        { tag: "衣", name: "执事库房", hint: "兵器防具·典当", kind: "yi" },
-        { tag: "食", name: "门派斋堂", hint: "素斋·一键满干粮", kind: "shi" },
+        { tag: "衣", name: "执事库房", hint: "兵器防具·折银", kind: "yi" },
+        { tag: "食", name: "门派膳堂", hint: "清膳·一键满干粮", kind: "shi" },
         { tag: "住", name: "客院静室", hint: "歇息疗伤·存档", kind: "zhu" },
         { tag: "行", name: "山门驿道", hint: "路程估算·下山", kind: "xing" }
       ],
@@ -387,15 +480,15 @@
         { tag: "行", name: "驼队驿站", hint: "路程估算·启程", kind: "xing" }
       ],
       ruin: [
-        { tag: "衣", name: "秘境行商", hint: "兵甲补给·典当", kind: "yi" },
-        { tag: "食", name: "营地火灶", hint: "整备·一键满干粮", kind: "shi" },
-        { tag: "住", name: "临时营帐", hint: "调息疗伤·存档", kind: "zhu" },
-        { tag: "行", name: "秘境出口", hint: "路程估算·撤离", kind: "xing" }
+        { tag: "衣", name: "秘境整备点", hint: "兵甲修整·清理遗物", kind: "yi" },
+        { tag: "食", name: "清泉干粮点", hint: "灵泉分装·满干粮", kind: "shi" },
+        { tag: "住", name: "隐蔽石室", hint: "结界调息·存档", kind: "zhu" },
+        { tag: "行", name: "古阵界门", hint: "感应界门·撤离", kind: "xing" }
       ],
       city: [
         { tag: "衣", name: "兵器衣坊", hint: "兵甲采买·典当", kind: "yi" },
-        { tag: "食", name: "醉仙酒楼", hint: "酒食·一键满干粮", kind: "shi" },
-        { tag: "住", name: "悦来客栈", hint: "歇息疗伤·存档", kind: "zhu" },
+        { tag: "食", name: "茶饭酒肆", hint: "热食·一键满干粮", kind: "shi" },
+        { tag: "住", name: "迎客栈房", hint: "歇息疗伤·存档", kind: "zhu" },
         { tag: "行", name: "城门车马行", hint: "路程估算·出城", kind: "xing" }
       ]
     };
@@ -464,7 +557,7 @@
     const esc = hud().escapeHtml;
     const style = settlementStyle(poi);
     const isShaolin = style === "shaolin";
-    const isFriendlySect = isShaolin || style === "sect";
+    const isFriendlySect = isShaolin || style === "sect" || style === "buddhist" || style === "taoist"; const isRuin = style === "ruin";
     const rankInfo = gs().getSectRankInfo ? gs().getSectRankInfo() : { current: { name: "杂役僧" }, discount: 1, contrib: s.sectContrib || 0 };
     const returnLabel = isShaolin ? "返回少林全图" : ("返回" + (poi.name || "内城") + "全图");
 
@@ -528,9 +621,13 @@
         variant: "services",
         badge: "衣 · " + anchor.name,
         title: isShaolin ? "少林执事库房" : (poi.name + " · " + anchor.name),
-        npc: isShaolin
+        npc: (isShaolin || style === "buddhist")
           ? npcOf("库房执事僧", "兵器趁手、僧衣坚韧，方好下山历练；多余战利品亦可在此折银。", "blade")
-          : npcOf(anchor.name + "掌柜", "远行江湖，兵甲须得趁手。多余战利品尽可在此一键典当折银。", "blade"),
+          : style === "taoist"
+            ? npcOf("器阁执事道人", "道友兵甲若需修整，本阁制式剑器与护身法衣尽可取用。", "blade")
+            : isRuin
+              ? npcOf("秘境石龛遗存", "此处留有前代探险者遗落的兵甲与整备器具，可自行拾取整理。", "blade")
+              : npcOf(anchor.name + "掌柜", "远行江湖，兵甲须得趁手。多余战利品尽可在此一键典当折银。", "blade"),
         body, choices
       });
       return true;
@@ -602,9 +699,13 @@
         variant: "services",
         badge: "食 · " + anchor.name,
         title: isShaolin ? "少林大斋堂" : (poi.name + " · " + anchor.name),
-        npc: isShaolin
-          ? npcOf("斋堂火工僧", "师弟辛苦，先坐下用碗热粥，远行干粮管够自取。", "rations")
-          : npcOf(anchor.name + "伙计", "客官里边请！热饭热汤管够，远行干粮也能一键备齐。", "rations"),
+        npc: (isShaolin || style === "buddhist")
+          ? npcOf("斋堂火工僧", "施主辛苦，寺内素斋清净无荤腥，远行干粮自取便是。", "rations")
+          : style === "taoist"
+            ? npcOf("道观司膳道童", "道友请用清茶辟谷饼，下山干粮亦已备妥。", "rations")
+            : isRuin
+              ? npcOf("灵泉残碑", "清泉甘冽无毒，可就地分装饮水并清点随身干粮。", "rations")
+              : npcOf(anchor.name + "伙计", "客官里边请！热饭热汤管够，远行干粮也能一键备齐。", "rations"),
         body, choices
       });
       return true;
@@ -1269,8 +1370,11 @@
     market:    { hint: "采买·典当·淘宝", icon: "silver",   badge: "坊市商栈" },
     forbidden: { hint: "秘境探查·奇遇", icon: "portal",   badge: "禁地秘窟" },
     wharf:     { hint: "渡口差事·补给", icon: "compass",  badge: "水路渡口" },
-    manor:     { hint: "拜会门人·论武", icon: "inn",      badge: "世家别院" },
-    general:   { hint: "探访·打听·歇脚", icon: "scroll",   badge: "内城名胜" }
+    imperial_yamen: { hint: "公堂呈报·查案", icon: "scroll",   badge: "朝廷官署" },
+    sacred_hall:    { hint: "焚香悟道·诵经", icon: "meditate", badge: "清净正殿" },
+    evil_lair:      { hint: "潜查邪踪·剿魔", icon: "battle",   badge: "魔道暗窝" },
+    manor:          { hint: "拜会门人·论道", icon: "inn",      badge: "世家别院" },
+    general:        { hint: "探访·打听·歇脚", icon: "scroll",   badge: "内城名胜" }
   };
 
   function classifyL2Building(poi, building) {
@@ -1278,15 +1382,18 @@
     const name = String(building?.name || "");
     const layer = String(building?.layer || "").toLowerCase();
     const txt = id + " " + name;
+    if (/baigu|zuodao|白骨教|左道密议|邪修|血衣|魔殿|魔坛/.test(txt)) return "evil_lair";
     if (/alchemy|danfang|garden|药|丹房|丹阁|医馆|灵芝/.test(txt)) return "pharmacy";
     if (/sutra|library|cangjing|academy|yushufang|jiange|stele|zhenbao|treasury|藏经|藏剑|书院|书房|琴阁|碑林|剑碑|珍宝阁|宝库/.test(txt)) return "library";
     if (/court|arena|wuguan|wanjian|sword_yard|cliff_arena|test_terrace|terrace|演武|校场|试剑|武馆|剑坪|剑台|擂台|万剑/.test(txt)) return "arena";
     if (/wharf|ferry|boat|pier|lingyun|码头|渡口|楼船/.test(txt)) return "wharf";
-    if (/cave|baigu|cliff|array|huangquan|guoshi|well|ice_vault|coffin|dragon_pit|bone_altar|god_tomb|chuiyizi|xiaoqian|teleport|yizhuang|back_trail|zuodao|禁|秘洞|密窟|暗宅|暗道|阵眼|密室|墓|棺|骸骨|义庄|裂缝|传送阵/.test(txt)) return "forbidden";
+    if (/cave|cliff|array|huangquan|guoshi|well|ice_vault|coffin|dragon_pit|bone_altar|god_tomb|chuiyizi|xiaoqian|teleport|yizhuang|back_trail|禁|秘洞|密窟|暗道|阵眼|密室|墓|棺|骸骨|义庄|裂缝|传送阵/.test(txt)) return "forbidden";
     if (/market|chamber|east|west|qinqi|市集|商坊|商会|铁匠|驼队|总集|坊市|丝绸|琴棋坊/.test(txt)) return "market";
     if (/inn|tavern|chunfeng|yingxiong|huazhou|wanhua|taiping|jiangshang|huayue|yanxia|wuyou|客栈|酒楼|茶楼|会馆|驿站|春风楼|英雄楼|万花楼|太平楼|烟霞楼|花月楼|无忧楼/.test(txt)) return "tavern";
     if (/pagoda|sheli|altar|fengtian|buddha|oasis|lvzhou|bridge|lake|island|waterfall|gongdechi|wuyou_flower|beacon|塔|祭坛|封天台|大佛|功德池|绿洲|清泉|拱桥|水榭|观景亭|飞瀑亭|花谷|映月潭|烽火楼/.test(txt)) return "pagoda";
-    if (/palace|yamen|fuya|6sm|main|hall|lord|daxiong|sanqing|taimiao|zushi|dajiang|temple|shrine|大殿|正殿|正厅|府衙|县衙|六扇门|议事|城主府|皇宫|宗庙|太庙|城隍庙|神庙|佛堂|宝殿|核心殿|迎宾殿|分堂|白马寺/.test(txt)) return "hall";
+    if (/palace|yamen|fuya|6sm|zhengshi|皇宫|政事堂|六扇门|府衙|县衙|衙门/.test(txt)) return "imperial_yamen";
+    if (/daxiong|sanqing|yuqing|taimiao|zushi|temple|shrine|大雄宝殿|三清正殿|玉清正殿|真武大殿|纯阳大殿|太庙|宗祠|宗庙|城隍庙|神庙|佛堂|白马寺|天命观正殿|金顶法王殿/.test(txt)) return "sacred_hall";
+    if (/main|hall|lord|dajiang|大殿|正殿|正厅|议事|城主府|宝殿|核心殿|迎宾殿|分堂/.test(txt)) return "hall";
     if (/gate|pass|steps|street|alley|liusha|牌坊|山门|城门|南门|北门|侧门|水关|哨关|街口|石阶|长街|小巷|出口/.test(txt)) return "gate";
     if (/manor|biefu|wangyuan|houfu|ruanfu|jinwang|gaoshi|zhou|master|wang|fangzhang|courtyard|keyuan|sushi|north_yard|guest|yard|zhangshi|young_master|marquis|villa|chonghe|meditate|zhong|府|宅|院|居|苑|别府|园林|禅堂|行宫|道院/.test(txt) || layer === "clan") return "manor";
     if (layer === "ruin") return "forbidden";
@@ -1312,12 +1419,12 @@
     const figs = Array.isArray(building?.key_figures) ? building.key_figures : [];
     let picked = null;
     for (const nm of figs) {
-      if (nm === "孟奇" || nm === "苏孟" || nm === "真定") continue;
-      const found = chars.find(c => c.name === nm && c.portrait);
+      if (nm === "孟奇" || nm === "苏孟" || nm === "真定" || COSMIC_ENDGAME_NPCS.has(nm)) continue;
+      const found = chars.find(c => c.name === nm && c.portrait && !COSMIC_ENDGAME_NPCS.has(c.name) && !/彼岸|造化|传说/.test(String(c.realm || "")));
       if (found) { picked = found; break; }
     }
     if (!picked && poi?.faction) {
-      picked = chars.find(c => c.faction && c.faction.includes(poi.faction) && c.portrait) || null;
+      picked = chars.find(c => c.faction && c.faction.includes(poi.faction) && c.portrait && c.name !== "孟奇" && c.name !== "苏孟" && c.name !== "真定" && !COSMIC_ENDGAME_NPCS.has(c.name) && !/彼岸|造化|传说/.test(String(c.realm || ""))) || null;
     }
     if (picked) {
       return {
@@ -1486,6 +1593,332 @@
       });
     }
 
+    // ===== 卷三～卷八 原著顺序主线与支线推进器 =====
+    const startStoryBoss = (questId, bossName, realm, weaponKind, sparScale, fieldId, victorySummary) => {
+      window.GameMissions?.pinQuest?.(questId);
+      window.GameHUD.closeEventModal();
+      window.GameRouter.go("battle", {
+        mode: "campaign",
+        poiId: poi.id,
+        fieldId: fieldId || "default",
+        foeName: bossName,
+        boss: true,
+        right: { name: bossName, realm, weaponKind, boss: true, sparScale },
+        missionContext: {
+          type: "quest_boss",
+          questId,
+          poiId: poi.id,
+          bossName,
+          victorySummary
+        }
+      });
+    };
+
+    // --- 卷三《满堂花醉三千客》（外景）---
+    if (hist["m_hanhai_04"] && !hist["m_vol3_01"] && poi.id === "poi_shendu") {
+      out.push({
+        label: "【卷三 · 幕一】凭狂刀之名直闯神都人榜论武",
+        icon: "sword", tag: "外景主线 · 实战",
+        onClick: () => startStoryBoss("m_vol3_01", "人榜挑战者", "外景", "sword", 0.91, "shendu", "你在神都人榜擂台一战成名，「狂刀苏孟」名动大晋！江芷微飞鸽传书，邀你赴华洲洗剑阁一晤。")
+      });
+      out.push({
+        label: "【卷三 · 幕一】借苏氏旧帖拜会六扇门朱衣楼（智取）",
+        icon: "scroll", tag: "外景主线 · 声望 +15",
+        onClick() {
+          gs().addFactionRep?.("fac_dajin", 15, "神都拜会朱衣楼");
+          window.GameMissions?.completeRealQuest?.("m_vol3_01", {
+            summary: "你借神威侯苏氏旧帖稳住局势，摸清神都世家暗流，随即收到江芷微邀约前往华洲洗剑阁。",
+            returnPoiId: "poi_shendu"
+          });
+        }
+      });
+    }
+    if (hist["m_vol3_01"] && !hist["m_vol3_02"] && poi.id === "poi_xijiange") {
+      out.push({
+        label: "【卷三 · 幕二】登试剑演武台与洗剑阁执剑长老论剑",
+        icon: "sword", tag: "外景主线 · 实战",
+        onClick: () => {
+          gs().addFactionRep?.("fac_xijiange", 12, "洗剑阁论剑");
+          startStoryBoss("m_vol3_02", "洗剑阁执剑长老", "外景", "sword", 0.91, "default", "剑气纵横寒潭，你以刚猛刀意印证太上剑经，赢得洗剑阁满门敬重！北周长乐传来风云异动，该北上一行了。");
+        }
+      });
+    }
+    if (hist["m_vol3_02"] && !hist["m_vol3_03"] && (poi.id === "poi_changle" || poi.id === "poi_peijing")) {
+      out.push({
+        label: "【卷三 · 幕三】与疯王高览义结金兰 · 截杀罗教外景密使",
+        icon: "blade", tag: "外景主线 · 实战",
+        onClick: () => {
+          gs().addFactionRep?.("fac_beizhou", 15, "长乐结交高览");
+          startStoryBoss("m_vol3_03", "罗教外景密使", "外景", "blade", 0.91, "default", "你与高览联手破除陪京曹氏禁地暗局，斩杀罗教密使！线索直指西域大雪山九古墓与草原金帐。");
+        }
+      });
+    }
+    if (hist["m_vol3_03"] && !hist["m_vol3_04"] && (poi.id === "poi_xueshan" || poi.id === "poi_jinzhang")) {
+      out.push({
+        label: "【卷三 · 幕四】直面雪山魔宗护法 · 巴图尔（卷三首领战）",
+        icon: "blade", tag: "外景首领 · 仙迹引子",
+        onClick: () => startStoryBoss("m_vol3_04", "雪山魔宗护法 · 巴图尔", "外景", "blade", 0.92, "hanhai", "魔宗护法伏诛，大雪山九古墓秘辛水落石出！神秘组织「仙迹」递来玉符，赐你代号「元皇」——东海仙山风云正起。")
+      });
+    }
+    if (!hist["m_vol3_side_guangling"] && poi.id === "poi_guangling") {
+      out.push({
+        label: "【卷三支线】广陵水榭赴王思远棋局 · 擒杀白骨教刺客",
+        icon: "sword", tag: "外景支线",
+        onClick: () => {
+          gs().addFactionRep?.("fac_wangshi", 12, "广陵护局");
+          startStoryBoss("m_vol3_side_guangling", "白骨教刺客", "外景", "sword", 0.86, "default", "你识破棋局暗机击退白骨教刺客，王思远含笑相谢，江东王氏对你刮目相看。");
+        }
+      });
+    }
+    if (!hist["m_vol3_side_chunyang"] && poi.id === "poi_chunyang") {
+      out.push({
+        label: "【卷三支线】观云剑台拜会冲和道长 · 剑意问心",
+        icon: "meditate", tag: "外景支线",
+        onClick() {
+          gs().addFactionRep?.("fac_zhenwu", 10, "纯阳论道");
+          window.GameMissions?.completeRealQuest?.("m_vol3_side_chunyang", {
+            summary: "云海翻涌间与冲和道长论剑问心，你对道门剑意与外景天地交感豁然开朗！",
+            returnPoiId: "poi_chunyang"
+          });
+        }
+      });
+    }
+
+    // --- 卷四《二十年纵横间》（外景圆满 / 半步法身）---
+    if (hist["m_vol3_04"] && !hist["m_vol4_01"] && (poi.id === "poi_wangchaoshi" || poi.id === "poi_donghai_jianzhuang")) {
+      out.push({
+        label: "【卷四 · 幕一】助东海剑庄截杀悍寇 · 夺取海外仙山古玉简",
+        icon: "sword", tag: "卷四主线 · 实战",
+        onClick: () => startStoryBoss("m_vol4_01", "东海悍寇头目", "外景", "blade", 0.91, "default", "东海悍寇溃败，你夺得标注海眼妖皇殿与蓬莱古路的玉简，东海剑庄何家设宴相谢。")
+      });
+      out.push({
+        label: "【卷四 · 幕一】于望潮石重金竞拍海外仙山玉简（120 两）",
+        icon: "silver", tag: "卷四主线 · 竞拍", disabled: (s.silver || 0) < 120,
+        onClick() {
+          if (!gs().spendSilver(120, "望潮石竞拍古玉简")) return hud().toast("银两不足");
+          window.GameMissions?.completeRealQuest?.("m_vol4_01", {
+            summary: "你一掷百二十两拍下海外仙山古玉简，顺着海图直指东海海眼妖皇遗殿。",
+            returnPoiId: poi.id
+          });
+        }
+      });
+    }
+    if (hist["m_vol4_01"] && !hist["m_vol4_02"] && (poi.id === "poi_haiyan" || poi.id === "poi_longtai")) {
+      out.push({
+        label: "【卷四 · 幕二】闯入海眼妖皇殿 · 迎战海眼妖圣残卫",
+        icon: "blade", tag: "卷四主线 · 实战",
+        onClick: () => startStoryBoss("m_vol4_02", "海眼妖圣残卫", "外景", "staff", 0.91, "default", "海眼妖圣残卫被你震碎，秘殿深处竟查出南荒血衣教与神话组织合围齐正言的密信！")
+      });
+    }
+    if (hist["m_vol4_02"] && !hist["m_vol4_03"] && (poi.id === "poi_xueyijiao" || poi.id === "poi_luyang")) {
+      out.push({
+        label: "【卷四 · 幕三】驰援南荒十万大山 · 斩血衣教宗师血手罗刹",
+        icon: "sword", tag: "卷四主线 · 实战",
+        onClick: () => startStoryBoss("m_vol4_03", "血衣教宗师 · 血手罗刹", "外景", "blade", 0.91, "default", "血手罗刹伏诛，齐正言脱困！你于血战中隐约感应到霸王绝刀残韵与法身破关之机。")
+      });
+    }
+    if (hist["m_vol4_03"] && !hist["m_vol4_04"] && (poi.id === "poi_zhenwu" || poi.id === "poi_nanzhou")) {
+      out.push({
+        label: "【卷四 · 幕四】破神话黑衣宗师死局（卷四破关首领战）",
+        icon: "blade", tag: "半步法身首领",
+        onClick: () => startStoryBoss("m_vol4_04", "神话黑衣宗师", "外景", "sword", 0.92, "default", "神话黑衣宗师败走！生死一线间你悟透元始真意，昆仑玉虚宫的呼唤已响彻识海。")
+      });
+    }
+    if (!hist["m_vol4_side_langya"] && poi.id === "poi_langya") {
+      out.push({
+        label: "【卷四支线】琅嬛琴阁听琴 · 破除琴魔残影心魔阵",
+        icon: "meditate", tag: "卷四支线",
+        onClick: () => {
+          gs().addFactionRep?.("fac_ruanshi", 14, "琅琊护琴");
+          startStoryBoss("m_vol4_side_langya", "琴魔残影", "外景", "sword", 0.86, "default", "焦尾琴音清越如水，心魔残影消散，琅琊阮氏奉你为座上宾。");
+        }
+      });
+    }
+    if (!hist["m_vol4_side_yuhuang"] && poi.id === "poi_yuhuang") {
+      out.push({
+        label: "【卷四支线】玉皇山玄天丹阁护法论道",
+        icon: "scroll", tag: "卷四支线",
+        onClick() {
+          window.GameMissions?.completeRealQuest?.("m_vol4_side_yuhuang", {
+            summary: "你助玄天宗丹阁稳住炉火，获赠三瓶上等护脉灵丹。",
+            returnPoiId: "poi_yuhuang"
+          });
+        }
+      });
+    }
+
+    // --- 卷五《人有病，天知否？》（法身）---
+    if (hist["m_vol4_04"] && !hist["m_vol5_01"] && poi.id === "poi_yuxugong") {
+      out.push({
+        label: "【卷五 · 幕一】重开玉虚朱红大门 · 以清净玉清道意镇压三十六古井",
+        icon: "meditate", tag: "法身主线 · 立基",
+        onClick() {
+          gs().addFactionRep?.("fac_yuxugong", 20, "重立昆仑玉虚");
+          window.GameMissions?.completeRealQuest?.("m_vol5_01", {
+            summary: "昆仑玉虚宫朱红大门轰然洞开，三十六口古井星光重明！你以「元皇」之名重立玉虚道统，随即便感应到西域金刚寺与灵山的佛门异动。",
+            returnPoiId: "poi_yuxugong"
+          });
+        }
+      });
+      out.push({
+        label: "【卷五 · 幕一】强炼古井镇守傀儡 · 以霸刀立玉虚之威",
+        icon: "blade", tag: "法身主线 · 实战",
+        onClick: () => {
+          gs().addFactionRep?.("fac_yuxugong", 20, "重立昆仑玉虚");
+          startStoryBoss("m_vol5_01", "古井镇守傀儡", "法身", "staff", 0.91, "default", "你以雷霆刀意降服古井镇守傀儡，昆仑玉虚宫重现真实界！");
+        }
+      });
+    }
+    if (hist["m_vol5_01"] && !hist["m_vol5_02"] && (poi.id === "poi_jingangsi" || poi.id === "poi_bomi")) {
+      out.push({
+        label: "【卷五 · 幕二】登葬神山金顶法王殿 · 与金刚寺密宗法王法身印证",
+        icon: "sword", tag: "法身主线 · 实战",
+        onClick: () => {
+          gs().addFactionRep?.("fac_jingangsi", 15, "金刚寺论禅");
+          startStoryBoss("m_vol5_02", "金刚寺密宗法王", "法身", "staff", 0.91, "hanhai", "大日金身与如来神掌轰然交击，密宗法王合十赞叹，道出西极灵山万佛逆转大阵的惊天隐秘。");
+        }
+      });
+    }
+    if (hist["m_vol5_02"] && !hist["m_vol5_03"] && (poi.id === "poi_lingshan_ruin" || poi.id === "poi_sw_xiyou_lingshan_daxiong")) {
+      out.push({
+        label: "【卷五 · 幕三】踏入西极灵山残墟 · 斩灭阿难魔念化身",
+        icon: "blade", tag: "法身主线 · 实战",
+        onClick: () => startStoryBoss("m_vol5_03", "阿难魔念化身", "法身", "blade", 0.91, "hanhai", "万佛逆转残阵崩裂，阿难魔念化身消散！但更凶险的因果反噬已直扑昆仑玉虚宫。")
+      });
+    }
+    if (hist["m_vol5_03"] && !hist["m_vol5_04"] && poi.id === "poi_yuxugong") {
+      out.push({
+        label: "【卷五 · 幕四】于玄冰灵池逆斩「魔佛阿难 · 因果投影」（卷五首领战）",
+        icon: "blade", tag: "法身首领 · 诸果之因",
+        onClick: () => startStoryBoss("m_vol5_04", "魔佛阿难 · 因果投影", "法身", "blade", 0.92, "default", "青莲绽放、诸果之因圆融无瑕！你一刀逆斩魔佛因果投影，法身圆满，正式开启万界通识大时代。")
+      });
+    }
+    if (!hist["m_vol5_side_lankesi"] && poi.id === "poi_lankesi") {
+      out.push({
+        label: "【卷五支线】兰柯古刹听禅印心 · 平复法身业火",
+        icon: "meditate", tag: "法身支线",
+        onClick() {
+          window.GameMissions?.completeRealQuest?.("m_vol5_side_lankesi", {
+            summary: "兰柯古刹梵音荡涤心神，你的法身业火尽消，道心愈发通透。",
+            returnPoiId: "poi_lankesi"
+          });
+        }
+      });
+    }
+
+    // --- 卷六《东风夜放花千树》（传说）---
+    if (hist["m_vol5_04"] && !hist["m_vol6_01"] && (poi.id === "poi_mw_wanjie_mall" || poi.id === "poi_yuxugong")) {
+      out.push({
+        label: "【卷六 · 幕一】点亮万界通识符因果光脉 · 广开众生愿力网",
+        icon: "portal", tag: "传说主线 · 推演",
+        onClick() {
+          gs().addFactionRep?.("fac_yuxugong", 20, "万界通识符落成");
+          window.GameMissions?.completeRealQuest?.("m_vol6_01", {
+            summary: "万界通识符光脉照亮诸天万界！无数他我坐标在识海中浮现，该赴彼岸星海总枢收束他我了。",
+            returnPoiId: poi.id
+          });
+        }
+      });
+    }
+    if (hist["m_vol6_01"] && !hist["m_vol6_02"] && (poi.id === "poi_mw_hub" || poi.id === "poi_mw_kunlunjie")) {
+      out.push({
+        label: "【卷六 · 幕二】于诸天星海收束他我 · 斩杀宙光截道使",
+        icon: "sword", tag: "传说主线 · 实战",
+        onClick: () => startStoryBoss("m_vol6_02", "宙光截道使", "传说", "sword", 0.91, "default", "宙光截道使崩灭，万界他我归于一念！北周长乐封天台正值人皇登坛，大劫将至。")
+      });
+    }
+    if (hist["m_vol6_02"] && !hist["m_vol6_03"] && (poi.id === "poi_changle" || poi.id === "poi_mw_hub")) {
+      out.push({
+        label: "【卷六 · 幕三】镇守长乐封天台 · 击溃妖圣魔尊联手化身（卷六首领战）",
+        icon: "blade", tag: "传说首领 · 诸界唯一",
+        onClick: () => {
+          gs().addFactionRep?.("fac_beizhou", 25, "封天台护道");
+          startStoryBoss("m_vol6_03", "妖圣魔尊联手化身", "传说", "blade", 0.92, "default", "封天台金光冲霄！人皇大势已成，你亦借此一战证得「诸界唯一」传说境。此时九幽血海骤起异变……");
+        }
+      });
+    }
+    if (!hist["m_vol6_side_fusang"] && (poi.id === "poi_haiyan" || poi.id === "poi_sw_fusang_tree")) {
+      out.push({
+        label: "【卷六支线】平息扶桑神树妖界异动 · 结下妖族善缘",
+        icon: "scroll", tag: "传说支线",
+        onClick() {
+          window.GameMissions?.completeRealQuest?.("m_vol6_side_fusang", {
+            summary: "你安抚扶桑古树炎煞，妖族古部承诺于末劫中守望相助。",
+            returnPoiId: poi.id
+          });
+        }
+      });
+    }
+
+    // --- 卷七《天意自古高难问》（造化）---
+    if (hist["m_vol6_03"] && !hist["m_vol7_01"] && (poi.id === "poi_u_xuehai" || poi.id === "poi_u_huangquan")) {
+      out.push({
+        label: "【卷七 · 幕一】深入九幽血海暗面 · 斩灭九幽血海魔尊",
+        icon: "blade", tag: "造化主线 · 实战",
+        onClick: () => startStoryBoss("m_vol7_01", "九幽血海魔尊", "造化", "blade", 0.91, "default", "九幽血海魔尊陨落！你顺着血海因果线识破无生老母与魔佛在赤色山脉与真空家乡的联手暗局。")
+      });
+    }
+    if (hist["m_vol7_01"] && !hist["m_vol7_02"] && (poi.id === "poi_u_redmt" || poi.id === "poi_sw_zhenkong_white_lotus")) {
+      out.push({
+        label: "【卷七 · 幕二】以元始九印反制真空家乡 · 破白莲无生法相",
+        icon: "sword", tag: "造化主线 · 实战",
+        onClick: () => startStoryBoss("m_vol7_02", "白莲无生法相", "造化", "staff", 0.91, "default", "白莲无生法相崩碎！你彻底看破魔佛「做减求空」的万古棋局，九重天太古天庭遗迹随之剧烈共振。")
+      });
+    }
+    if (hist["m_vol7_02"] && !hist["m_vol7_03"] && (poi.id === "poi_h_nantianmen" || poi.id === "poi_h_yaochi")) {
+      out.push({
+        label: "【卷七 · 幕三】登临九重天阙 · 斩灭太古天庭劫煞（卷七首领战）",
+        icon: "blade", tag: "造化首领 · 占据时光",
+        onClick: () => startStoryBoss("m_vol7_03", "太古天庭劫煞", "造化", "sword", 0.92, "default", "南天门雷云散尽，你占据过去未来时光长河，踏入半步彼岸！纪元终局的大幕已彻底拉开。")
+      });
+    }
+    if (!hist["m_vol7_side_dizang"] && poi.id === "poi_u_dizang") {
+      out.push({
+        label: "【卷七支线】护持阴世地藏渡魂法阵",
+        icon: "meditate", tag: "造化支线",
+        onClick() {
+          window.GameMissions?.completeRealQuest?.("m_vol7_side_dizang", {
+            summary: "幽冥渡魂金光稳固，九幽魔潮的戾气大为削减。",
+            returnPoiId: "poi_u_dizang"
+          });
+        }
+      });
+    }
+
+    // --- 卷八《苍茫大地谁主沉浮》（彼岸终章）---
+    if (hist["m_vol7_03"] && !hist["m_vol8_01"] && (poi.id === "poi_h_doushuai" || poi.id === "poi_mw_hub")) {
+      out.push({
+        label: "【卷八 · 幕一】于三十三天兜率宫定住元始道心 · 收束终极因果",
+        icon: "portal", tag: "彼岸终卷 · 破劫",
+        onClick() {
+          window.GameMissions?.completeRealQuest?.("m_vol8_01", {
+            summary: "诸世之外苦海平息，你借地球锚点与诸果之因稳住真灵，直奔生死原点与九重天建木，迎接与魔佛阿难的终局一战！",
+            returnPoiId: poi.id
+          });
+        }
+      });
+    }
+    if (hist["m_vol8_01"] && !hist["m_vol8_02"] && (poi.id === "poi_u_origin" || poi.id === "poi_h_jianmu")) {
+      out.push({
+        label: "【卷八 · 幕二】生死原点终局决战 · 逆斩「魔佛阿难 · 终局法身」",
+        icon: "blade", tag: "全书终局首领战",
+        onClick: () => startStoryBoss("m_vol8_02", "魔佛阿难 · 终局法身", "彼岸", "blade", 0.92, "default", "一刀断尽万古算计！魔佛阿难终局法身烟消云散，纪元末劫化解，万界重归清明。请往现代都市紫霄宫或莲台山少林故地见证完满终章。")
+      });
+    }
+    if (hist["m_vol8_02"] && !hist["m_vol8_03"] && (poi.id === "poi_me_city" || poi.id === "poi_shaolin")) {
+      out.push({
+        label: "【卷八 · 终章】烟雨归舟 · 见证「一世为尊」完满结局",
+        icon: "meditate", tag: "全书终章 · 圆满",
+        onClick() {
+          gs().set({ originLabel: "元始天尊 · 一世为尊" });
+          window.GameMissions?.completeRealQuest?.("m_vol8_03", {
+            summary: "不问前尘，不求来世，只一世为尊！你已走完《一世之尊》全书八卷征程，证道元始彼岸，解锁终极称号「元始天尊 · 一世为尊」，此后可自在云游真实界与诸天万界。",
+            returnPoiId: poi.id
+          });
+        }
+      });
+    }
+
     return out;
   }
 
@@ -1534,6 +1967,77 @@
       choices.push({
         label: "出关离城 · 返回真实界大地图", icon: "map", tag: "大地图",
         onClick() { window.GameHUD.closeEventModal(); window.GameMap?.exitL2?.(poi.id, false); }
+      });
+    } else if (arch === "imperial_yamen") {
+      npcTitle = building.name + "值守官吏";
+      npcGreeting = "公门重地，严禁私斗拔兵！阁下若有军情密报或欲承接官府悬赏，可在此登记呈报。";
+      choices.push({
+        label: "呈递公文 · 承接官府查案差事", icon: "scroll", tag: "1 时辰 · 银两 +26 · 声望 +8",
+        onClick() {
+          gs().advanceTime(1, building.name + "办案");
+          gs().addSilver(26, building.name + "公门赏银");
+          gs().addFactionRep?.(facId, 8, building.name + "效力");
+          hud().toast("办妥官府公文差事，获赏银 26 两、" + facLabel + "声望 +8");
+          openUniversalL2Building(poi, building);
+        }
+      });
+      choices.push({
+        label: "查阅天地人三榜与地方卷宗", icon: "codex", tag: "声望 +4 · 江湖情报",
+        onClick() {
+          gs().addFactionRep?.(facId, 4, building.name + "阅卷");
+          hud().toast("翻阅公门卷宗，对近来江湖风云与各方动向了然于胸");
+          openUniversalL2Building(poi, building);
+        }
+      });
+    } else if (arch === "sacred_hall") {
+      const isBuddha = getPoiTone(poi) === "buddhist" || /佛|大雄|法王|宝殿/.test(building.name || "");
+      npcTitle = isBuddha ? (building.name + "知客僧") : (building.name + "值殿道长");
+      npcGreeting = isBuddha
+        ? "阿弥陀佛，佛门清净宝殿严禁动武喧哗。施主可在此焚香静心，聆听梵音。"
+        : "无量天尊，三清正殿乃清修重地，切莫兵刃相见。道友不妨静坐吐纳，体悟道意。";
+      choices.push({
+        label: isBuddha ? "礼佛静心 · 聆听早晚课（内息回满 + 护体熟练 +12）" : "焚香静坐 · 体悟道韵（内息回满 + 调息熟练 +12）",
+        icon: "meditate", tag: "免费 · 内息回满",
+        onClick() {
+          gs().applyHeal({ healOuter: Math.round((s.outerMax || 100) * 0.25), healInner: 9999, restoreBreath: 100 });
+          bumpTechniquePractice(12, isBuddha ? "huti" : "tiaoxi");
+          hud().toast("殿前静心吐纳，内息尽复，心境澄明");
+          openUniversalL2Building(poi, building);
+        }
+      });
+      choices.push({
+        label: "添一炷清香结善缘（10 两 · 声望 +10）", icon: "scroll", tag: "10 两 · 声望 +10",
+        disabled: (s.silver || 0) < 10,
+        onClick() {
+          if (!gs().spendSilver(10, building.name + "香火")) return hud().toast("银两不足");
+          gs().addFactionRep?.(facId, 10, building.name + "香火善缘");
+          hud().toast("虔诚上香，" + facLabel + "声望 +10");
+          openUniversalL2Building(poi, building);
+        }
+      });
+    } else if (arch === "evil_lair") {
+      npcTitle = building.name + "暗哨戒备";
+      npcGreeting = "此处阴气森森，皆是白骨教、血衣教等左道妖人盘踞之所，绝非善地！";
+      choices.push({
+        label: "暗中潜伏侦查邪派密谋（正道声望 +8 · 善功 +20）", icon: "scroll", tag: "1 时辰 · 侦查",
+        onClick() {
+          gs().advanceTime(1, building.name + "侦查邪修");
+          gs().addFactionRep?.("fac_dajin", 8, "探查左道暗窝");
+          gs().addMerit(20, "探查邪派暗窝");
+          hud().toast("摸清此地邪修动向，上报正道获善功 +20");
+          openUniversalL2Building(poi, building);
+        }
+      });
+      choices.push({
+        label: "破门清剿左道邪修（实战 · 银两与善功）", icon: "sword", tag: "实战除魔",
+        onClick() {
+          startShaolinBattle(poi, {
+            mode: "campaign",
+            foeName: building.name + "邪修头目",
+            right: { name: building.name + "邪修头目", realm: s.realm || "开窍", weaponKind: "blade", sparScale: 0.90 },
+            missionContext: { type: "l2_evil_lair", poiId: poi.id, buildingId: building.id, title: "清剿" + building.name }
+          });
+        }
       });
     } else if (arch === "hall") {
       npcTitle = facLabel + "执事长老";
@@ -1761,25 +2265,58 @@
         }
       });
     } else if (arch === "forbidden") {
+      const pRealmIdx = gs().realmIndex ? gs().realmIndex(s.realm) : 0;
+      const reqRealmIdx = /yuxugong|lingshan/.test(poi.id) ? 3
+        : /haiyan|longtai|peijing|xueshan/.test(poi.id) ? 2
+        : /bomi|jingangsi|yuhai/.test(poi.id) ? 1 : 1;
+      const reqRealmName = (gs().realmOrder || ["蓄气","开窍","外景","法身","传说","造化","彼岸"])[reqRealmIdx] || "开窍";
+      const underLeveled = pRealmIdx < reqRealmIdx;
       npcTitle = building.name + "禁地碑铭";
-      npcGreeting = "此处气机诡谲，历代强者遗泽与凶险并存。踏入前须掂量自身境界。";
+      npcGreeting = underLeveled
+        ? ("【境界威压警示】此禁地气机森严，至少须达「" + reqRealmName + "」境方可从容涉足；你当前仅「" + (s.realm || "蓄气") + "」境，强闯必遭凶险！")
+        : "此处气机诡谲，历代强者遗泽与凶险并存。你已具备足够境界，可酌情深入探查。";
       choices.push({
-        label: "深入秘境探查（可能遇敌或获善功奇遇）", icon: "portal", tag: "风险·善功/实战",
+        label: underLeveled ? ("屏息远观禁地碑纹（安全感悟 · 善功 +12）") : "深入禁地探查（实战或获秘境奇遇）",
+        icon: "portal",
+        tag: underLeveled ? "安全 · 避开威压" : "推荐「" + reqRealmName + "」",
         onClick() {
-          if (Math.random() < 0.5) {
+          if (underLeveled) {
+            gs().advanceTime(1, building.name + "远观");
+            gs().addMerit(12, building.name + "远观碑纹");
+            hud().toast("你量力而行，在禁地外围静观道纹，得善功 +12");
+            openUniversalL2Building(poi, building);
+            return;
+          }
+          if (Math.random() < 0.55) {
             startShaolinBattle(poi, {
-              sparIntensity: "serious",
+              mode: "campaign",
+              foeName: building.name + "镇守傀儡",
+              right: { name: building.name + "镇守傀儡", realm: reqRealmName, weaponKind: "blade", sparScale: 0.90 },
               missionContext: { type: "l2_forbidden", poiId: poi.id, buildingId: building.id, title: building.name + "秘境遭遇" }
             });
           } else {
             gs().advanceTime(1, building.name + "探查");
-            gs().addMerit(25, building.name + "秘境奇遇");
-            gs().addSilver(30, building.name + "遗宝");
-            hud().toast("深入" + building.name + "毫发无伤，竟拾获遗宝 30 两与善功 +25！");
+            gs().addMerit(35, building.name + "秘境奇遇");
+            gs().addSilver(40, building.name + "遗宝");
+            hud().toast("深入" + building.name + "全身而退，拾获遗宝 40 两与善功 +35！");
             openUniversalL2Building(poi, building);
           }
         }
       });
+      if (underLeveled) {
+        choices.push({
+          label: "明知凶险强行闯阵（越阶试炼 · " + reqRealmName + "境守卫）",
+          icon: "sword", tag: "极危 · 越阶实战",
+          onClick() {
+            startShaolinBattle(poi, {
+              mode: "campaign",
+              foeName: building.name + "禁地守卫",
+              right: { name: building.name + "禁地守卫", realm: reqRealmName, weaponKind: "blade", sparScale: 0.62 },
+              missionContext: { type: "l2_forbidden", poiId: poi.id, buildingId: building.id, title: building.name + "强闯越阶" }
+            });
+          }
+        });
+      }
       choices.push({
         label: "外围查勘阵纹遗迹（安全 · 熟练度 +15）", icon: "scroll", tag: "1 时辰 · 安全",
         onClick() {

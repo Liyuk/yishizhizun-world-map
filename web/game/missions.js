@@ -171,6 +171,7 @@
       desc: "魔门黑沙教护法沙罗陀已潜入城西绿洲清泉与北出贪汗古碑，欲借地脉阴煞强开秘境。此战关乎西域安危，亦是破入外景前的大考。",
       objective: "在鱼海城西绿洲清泉 / 北出贪汗哨关或贪汗秘境击败「黑沙教护法 · 沙罗陀」",
       bossName: "黑沙教护法 · 沙罗陀",
+      nextQuestId: "m_vol3_01",
       meritReward: 680,
       silverReward: 150,
       itemRewards: [{ id: "orig_tide_sword", qty: 1 }, { id: "orig_tech_ridge_step", qty: 1 }, { id: "orig_med_qi", qty: 2 }]
@@ -209,9 +210,9 @@
       id: "m_side_herb_01",
       category: "side",
       categoryLabel: "江湖奇遇 · 支线",
-      title: "少室山采药传闻",
+      title: "莲台山采药传闻",
       poiId: "poi_shaolin",
-      worldName: "真实界 · 少室山",
+      worldName: "真实界 · 莲台山",
       difficulty: "入门",
       desc: "药王院急缺石苓草配制金创药，若能助僧采办可得银两与丹药酬谢。",
       objective: "拜访少林药王院完成采药协理",
@@ -219,6 +220,626 @@
       meritReward: 150,
       silverReward: 45,
       itemRewards: [{ id: "orig_med_detox", qty: 1 }]
+    },
+    {
+          "id": "m_vol3_01",
+          "category": "sect",
+          "categoryLabel": "门派与主线",
+          "chapter": "卷三 · 神都风云",
+          "title": "神都风云 · 人榜初临",
+          "poiId": "poi_shendu",
+          "worldName": "真实界 · 中州神都",
+          "difficulty": "外景 · 初阶",
+          "desc": "瀚海一战后狂刀威名传入中原。初抵大晋神都，望天门与六扇门朱衣楼暗流涌动，可凭刀名闯人榜或借苏氏旧帖暗察局势。",
+          "objective": "前往中州神都（望天门 / 六扇门朱衣楼 / 神威侯苏氏府邸）立稳脚跟",
+          "bossName": "人榜挑战者",
+          "nextQuestId": "m_vol3_02",
+          "meritReward": 780,
+          "silverReward": 160,
+          "itemRewards": [
+                {
+                      "id": "orig_med_qi",
+                      "qty": 2
+                }
+          ]
+    },
+    {
+          "id": "m_vol3_02",
+          "category": "sect",
+          "categoryLabel": "门派与主线",
+          "chapter": "卷三 · 华洲洗剑",
+          "title": "华洲洗剑 · 剑意争锋",
+          "poiId": "poi_xijiange",
+          "worldName": "真实界 · 华洲洗剑阁",
+          "difficulty": "外景 · 进阶",
+          "desc": "应江芷微之邀赴华洲北洗剑阁。持剑六派之首剑气森严，于洗剑寒潭与试剑台印证外景剑意，方能赢得剑宗敬重。",
+          "objective": "前往华洲洗剑阁（试剑演武台 / 洗剑寒潭）与执剑长老实战论剑",
+          "bossName": "洗剑阁执剑长老",
+          "nextQuestId": "m_vol3_03",
+          "meritReward": 960,
+          "silverReward": 185,
+          "itemRewards": [
+                {
+                      "id": "orig_med_inner",
+                      "qty": 2
+                }
+          ]
+    },
+    {
+          "id": "m_vol3_03",
+          "category": "sect",
+          "categoryLabel": "门派与主线",
+          "chapter": "卷三 · 北周风雷",
+          "title": "北周长乐 · 疯王义结",
+          "poiId": "poi_changle",
+          "worldName": "真实界 · 北周长乐 / 陪京",
+          "difficulty": "外景 · 进阶",
+          "desc": "北上大周长乐城，结识胸怀人道大志的疯王高览。此时陪京曹氏与飞雁湖暗藏罗教外景密使，须择机破局。",
+          "objective": "在北周长乐或陪京曹氏祖宅挫败罗教外景密使暗局",
+          "bossName": "罗教外景密使",
+          "nextQuestId": "m_vol3_04",
+          "meritReward": 1180,
+          "silverReward": 210,
+          "itemRewards": [
+                {
+                      "id": "orig_med_detox",
+                      "qty": 2
+                },
+                {
+                      "id": "orig_med_qi",
+                      "qty": 2
+                }
+          ]
+    },
+    {
+          "id": "m_vol3_04",
+          "category": "sect",
+          "categoryLabel": "门派与主线",
+          "chapter": "卷三 · 雪山仙迹",
+          "title": "大雪山秘 · 仙迹元皇",
+          "poiId": "poi_xueshan",
+          "worldName": "真实界 · 大雪山 / 金帐王庭",
+          "difficulty": "外景 · 首领",
+          "desc": "追索魔门线索至大雪山九古墓与草原边缘，揭开上古守陵秘辛。击溃魔宗护法后，神秘组织「仙迹」向你递出代号「元皇」的玉符。",
+          "objective": "在大雪山或古纳河金帐王庭击败「雪山魔宗护法 · 巴图尔」",
+          "bossName": "雪山魔宗护法 · 巴图尔",
+          "nextQuestId": "m_vol4_01",
+          "meritReward": 1650,
+          "silverReward": 280,
+          "itemRewards": [
+                {
+                      "id": "orig_med_inner",
+                      "qty": 3
+                }
+          ]
+    },
+    {
+          "id": "m_vol3_side_guangling",
+          "category": "side",
+          "categoryLabel": "江湖奇遇 · 支线",
+          "title": "广陵水榭 · 王氏棋局",
+          "poiId": "poi_guangling",
+          "worldName": "真实界 · 江东广陵",
+          "difficulty": "外景 · 支线",
+          "desc": "江东王氏王思远于广陵宗祠水榭设局论势，席间白骨教刺客暗藏杀机。",
+          "objective": "拜访广陵王氏祖宅，识破并击退白骨教刺客",
+          "bossName": "白骨教刺客",
+          "meritReward": 620,
+          "silverReward": 140,
+          "itemRewards": [
+                {
+                      "id": "orig_med_bruise",
+                      "qty": 2
+                }
+          ]
+    },
+    {
+          "id": "m_vol3_side_chunyang",
+          "category": "side",
+          "categoryLabel": "江湖奇遇 · 支线",
+          "title": "纯阳观云 · 剑意问心",
+          "poiId": "poi_chunyang",
+          "worldName": "真实界 · 北周纯阳宗",
+          "difficulty": "外景 · 支线",
+          "desc": "北周纯阳宗观云剑台云海翻涌，冲和道长邀江湖后俊论剑问心。",
+          "objective": "前往北周纯阳宗观云剑台拜会冲和道长",
+          "bossName": "纯阳护法道人",
+          "meritReward": 680,
+          "silverReward": 130,
+          "itemRewards": [
+                {
+                      "id": "orig_med_qi",
+                      "qty": 2
+                }
+          ]
+    },
+    {
+          "id": "m_vol4_01",
+          "category": "sect",
+          "categoryLabel": "门派与主线",
+          "chapter": "卷四 · 东海潮起",
+          "title": "东海潮起 · 望潮拍卖",
+          "poiId": "poi_wangchaoshi",
+          "worldName": "真实界 · 东海望潮石 / 剑庄",
+          "difficulty": "外景高阶",
+          "desc": "海外仙山异动频生，望潮石拍卖岛与东海剑庄风云汇聚。一卷标注海眼与蓬莱古路的玉简引来四方觊觎。",
+          "objective": "前往东海望潮石或东海剑庄（何家）夺得海外仙山古玉简",
+          "bossName": "东海悍寇头目",
+          "nextQuestId": "m_vol4_02",
+          "meritReward": 1450,
+          "silverReward": 260,
+          "itemRewards": [
+                {
+                      "id": "orig_med_qi",
+                      "qty": 2
+                }
+          ]
+    },
+    {
+          "id": "m_vol4_02",
+          "category": "sect",
+          "categoryLabel": "门派与主线",
+          "chapter": "卷四 · 海眼妖踪",
+          "title": "海眼妖踪 · 妖皇遗殿",
+          "poiId": "poi_haiyan",
+          "worldName": "真实界 · 东海海眼 / 龙台古墓",
+          "difficulty": "半步法身",
+          "desc": "循玉简潜入东海海眼妖皇殿与龙台古墓外围，妖圣残卫苏醒阻路，幕后似有生死无常宗与魔门窥伺。",
+          "objective": "在东海海眼妖皇殿或龙台古墓入口击退「海眼妖圣残卫」",
+          "bossName": "海眼妖圣残卫",
+          "nextQuestId": "m_vol4_03",
+          "meritReward": 1850,
+          "silverReward": 310,
+          "itemRewards": [
+                {
+                      "id": "orig_med_inner",
+                      "qty": 3
+                }
+          ]
+    },
+    {
+          "id": "m_vol4_03",
+          "category": "sect",
+          "categoryLabel": "门派与主线",
+          "chapter": "卷四 · 南荒血战",
+          "title": "南荒十万山 · 血衣围杀",
+          "poiId": "poi_xueyijiao",
+          "worldName": "真实界 · 荒荡山 / 南州庐阳",
+          "difficulty": "半步法身",
+          "desc": "南荒十万大山妖气弥漫，血衣教联手神话外围宗师设下杀局围攻故交齐正言，须火速驰援破围。",
+          "objective": "前往荒荡山血衣教或南州庐阳击败「血衣教宗师 · 血手罗刹」",
+          "bossName": "血衣教宗师 · 血手罗刹",
+          "nextQuestId": "m_vol4_04",
+          "meritReward": 2200,
+          "silverReward": 340,
+          "itemRewards": [
+                {
+                      "id": "orig_med_detox",
+                      "qty": 3
+                }
+          ]
+    },
+    {
+          "id": "m_vol4_04",
+          "category": "sect",
+          "categoryLabel": "门派与主线",
+          "chapter": "卷四 · 绝刀破关",
+          "title": "绝刀遗迹 · 半步破关",
+          "poiId": "poi_zhenwu",
+          "worldName": "真实界 · 华洲真武派 / 南州",
+          "difficulty": "宗师 · 首领",
+          "desc": "感应霸王绝刀残韵之际，神话黑衣宗师携魔佛因果杀局合围而来。唯有破此死局，方见法身大道之门。",
+          "objective": "在华洲真武派或南州州城击败「神话黑衣宗师」",
+          "bossName": "神话黑衣宗师",
+          "nextQuestId": "m_vol5_01",
+          "meritReward": 2900,
+          "silverReward": 420,
+          "itemRewards": [
+                {
+                      "id": "orig_med_inner",
+                      "qty": 3
+                },
+                {
+                      "id": "orig_med_qi",
+                      "qty": 3
+                }
+          ]
+    },
+    {
+          "id": "m_vol4_side_langya",
+          "category": "side",
+          "categoryLabel": "江湖奇遇 · 支线",
+          "title": "琅琊琴音 · 余湖旧约",
+          "poiId": "poi_langya",
+          "worldName": "真实界 · 蓬州琅琊",
+          "difficulty": "外景高阶 · 支线",
+          "desc": "蓬州琅琊余湖琅嬛琴阁夜传焦尾异响，阮玉书邀你共破琴音心魔阵。",
+          "objective": "前往琅琊琅嬛琴阁助阮氏破除心魔异响",
+          "bossName": "琴魔残影",
+          "meritReward": 950,
+          "silverReward": 180,
+          "itemRewards": [
+                {
+                      "id": "orig_med_inner",
+                      "qty": 2
+                }
+          ]
+    },
+    {
+          "id": "m_vol4_side_yuhuang",
+          "category": "side",
+          "categoryLabel": "江湖奇遇 · 支线",
+          "title": "玉皇问丹 · 玄天论道",
+          "poiId": "poi_yuhuang",
+          "worldName": "真实界 · 玉皇山玄天宗",
+          "difficulty": "外景高阶 · 支线",
+          "desc": "中州玉皇山玄天宗丹阁开炉，道门丹师愿以护脉灵丹酬谢护法之人。",
+          "objective": "前往玉皇山玄天宗丹阁论道护法",
+          "bossName": "劫丹邪道",
+          "meritReward": 980,
+          "silverReward": 190,
+          "itemRewards": [
+                {
+                      "id": "orig_med_qi",
+                      "qty": 3
+                }
+          ]
+    },
+    {
+          "id": "m_vol5_01",
+          "category": "sect",
+          "categoryLabel": "门派与主线",
+          "chapter": "卷五 · 昆仑立基",
+          "title": "昆仑开宫 · 玉虚立基",
+          "poiId": "poi_yuxugong",
+          "worldName": "真实界 · 昆仑玉虚宫",
+          "difficulty": "法身 · 初阶",
+          "desc": "踏足万山之祖昆仑，重开尘封万古的玉虚宫朱红大门。三十六口古井波澜再起，以「元皇」之名重立元始道统。",
+          "objective": "前往昆仑玉虚宫（朱红大门 / 三十六口古井 / 玉清正殿）开启玉虚道统",
+          "bossName": "古井镇守傀儡",
+          "nextQuestId": "m_vol5_02",
+          "meritReward": 3200,
+          "silverReward": 460,
+          "itemRewards": [
+                {
+                      "id": "orig_med_inner",
+                      "qty": 3
+                }
+          ]
+    },
+    {
+          "id": "m_vol5_02",
+          "category": "sect",
+          "categoryLabel": "门派与主线",
+          "chapter": "卷五 · 金刚论禅",
+          "title": "葬神佛影 · 金刚论禅",
+          "poiId": "poi_jingangsi",
+          "worldName": "真实界 · 葬神山金刚寺",
+          "difficulty": "法身 · 进阶",
+          "desc": "西极阿难因果暗动，葬神山金刚寺密宗法王镇守西域边陲。登临金顶法王殿印证大日金身与如来神掌，查明灵山异象。",
+          "objective": "前往葬神山金刚寺（金顶法王殿）与密宗法王法身印证",
+          "bossName": "金刚寺密宗法王",
+          "nextQuestId": "m_vol5_03",
+          "meritReward": 3800,
+          "silverReward": 520,
+          "itemRewards": [
+                {
+                      "id": "orig_med_qi",
+                      "qty": 3
+                }
+          ]
+    },
+    {
+          "id": "m_vol5_03",
+          "category": "sect",
+          "categoryLabel": "门派与主线",
+          "chapter": "卷五 · 西极灵山",
+          "title": "西极灵山 · 逆转万佛",
+          "poiId": "poi_lingshan_ruin",
+          "worldName": "真实界 · 西极灵山遗迹",
+          "difficulty": "法身 · 进阶",
+          "desc": "灵山坠落遗迹残瓦遍地，万佛逆转大阵深处通幽裂隙隐现。阿难魔念借残阵诱敌，须破其法相方能全身而退。",
+          "objective": "在西极灵山遗迹或西游大雷音寺破除万佛残阵并击退「阿难魔念化身」",
+          "bossName": "阿难魔念化身",
+          "nextQuestId": "m_vol5_04",
+          "meritReward": 4600,
+          "silverReward": 600,
+          "itemRewards": [
+                {
+                      "id": "orig_med_detox",
+                      "qty": 3
+                }
+          ]
+    },
+    {
+          "id": "m_vol5_04",
+          "category": "sect",
+          "categoryLabel": "门派与主线",
+          "chapter": "卷五 · 逆斩心魔",
+          "title": "诸果之因 · 法身圆满",
+          "poiId": "poi_yuxugong",
+          "worldName": "真实界 · 昆仑玄冰灵池",
+          "difficulty": "法身 · 首领",
+          "desc": "魔佛阿难因果投影循因果线反扑昆仑。于玄冰灵池青莲畔悟透「诸果之因」，逆斩魔佛投影，奠定天仙与传说根基。",
+          "objective": "于昆仑玉虚宫玄冰灵池击败「魔佛阿难 · 因果投影」",
+          "bossName": "魔佛阿难 · 因果投影",
+          "nextQuestId": "m_vol6_01",
+          "meritReward": 6200,
+          "silverReward": 780,
+          "itemRewards": [
+                {
+                      "id": "orig_med_inner",
+                      "qty": 4
+                },
+                {
+                      "id": "orig_med_qi",
+                      "qty": 4
+                }
+          ]
+    },
+    {
+          "id": "m_vol5_side_lankesi",
+          "category": "side",
+          "categoryLabel": "江湖奇遇 · 支线",
+          "title": "兰柯显化 · 禅心试炼",
+          "poiId": "poi_lankesi",
+          "worldName": "真实界 · 南荒兰柯寺",
+          "difficulty": "法身 · 支线",
+          "desc": "南荒兰柯寺显化秘径开启，佛门古刹梵音荡魔，可借机平复法身业火。",
+          "objective": "前往南荒兰柯寺完成禅心印证",
+          "bossName": "业火心魔",
+          "meritReward": 1800,
+          "silverReward": 260,
+          "itemRewards": [
+                {
+                      "id": "orig_med_inner",
+                      "qty": 2
+                }
+          ]
+    },
+    {
+          "id": "m_vol6_01",
+          "category": "sect",
+          "categoryLabel": "门派与主线",
+          "chapter": "卷六 · 万界通识",
+          "title": "万界通识 · 光脉初连",
+          "poiId": "poi_mw_wanjie_mall",
+          "worldName": "诸天 · 万界商城 / 昆仑",
+          "difficulty": "传说 · 初阶",
+          "desc": "末劫征兆初显，你主导炼制「万界通识符」，在昆仑玉虚与万界中枢架设因果光脉，汇聚众生愿力与诸天讯息。",
+          "objective": "前往万界商城或昆仑玉虚宫点亮万界通识因果光脉",
+          "bossName": "虚空劫灵",
+          "nextQuestId": "m_vol6_02",
+          "meritReward": 7200,
+          "silverReward": 880,
+          "itemRewards": [
+                {
+                      "id": "orig_med_qi",
+                      "qty": 4
+                }
+          ]
+    },
+    {
+          "id": "m_vol6_02",
+          "category": "sect",
+          "categoryLabel": "门派与主线",
+          "chapter": "卷六 · 收束他我",
+          "title": "诸天收束 · 他我归一",
+          "poiId": "poi_mw_hub",
+          "worldName": "外环星海 · 彼岸星海总枢",
+          "difficulty": "传说 · 进阶",
+          "desc": "循万界通识光脉踏入诸天大千世界与宙光碎片，点化收束无数他我，却遭幕后古老者棋子截道阻击。",
+          "objective": "在彼岸星海总枢或昆仑界击败「宙光截道使」",
+          "bossName": "宙光截道使",
+          "nextQuestId": "m_vol6_03",
+          "meritReward": 9500,
+          "silverReward": 1050,
+          "itemRewards": [
+                {
+                      "id": "orig_med_inner",
+                      "qty": 4
+                }
+          ]
+    },
+    {
+          "id": "m_vol6_03",
+          "category": "sect",
+          "categoryLabel": "门派与主线",
+          "chapter": "卷六 · 诸界唯一",
+          "title": "诸界唯一 · 传说登极",
+          "poiId": "poi_changle",
+          "worldName": "真实界 · 北周长乐封天台",
+          "difficulty": "传说 · 首领",
+          "desc": "北周人皇高览一统中原、登坛封天。金皇暗棋联手妖圣魔尊化身突袭封天台，此战既定人道大势，亦助你证得诸界唯一传说境。",
+          "objective": "在北周长乐九层封天台击败「妖圣魔尊联手化身」",
+          "bossName": "妖圣魔尊联手化身",
+          "nextQuestId": "m_vol7_01",
+          "meritReward": 14500,
+          "silverReward": 1400,
+          "itemRewards": [
+                {
+                      "id": "orig_med_inner",
+                      "qty": 5
+                },
+                {
+                      "id": "orig_med_qi",
+                      "qty": 5
+                }
+          ]
+    },
+    {
+          "id": "m_vol6_side_fusang",
+          "category": "side",
+          "categoryLabel": "江湖奇遇 · 支线",
+          "title": "扶桑神树 · 妖界秘约",
+          "poiId": "poi_haiyan",
+          "worldName": "东海 · 海眼 / 扶桑古树",
+          "difficulty": "传说 · 支线",
+          "desc": "扶桑神根界门震颤，妖族古部寻求末劫同盟，前往海眼查探可结善缘。",
+          "objective": "前往东海海眼妖皇殿或扶桑古树平息妖界异动",
+          "bossName": "扶桑炎妖将",
+          "meritReward": 3600,
+          "silverReward": 480,
+          "itemRewards": [
+                {
+                      "id": "orig_med_detox",
+                      "qty": 3
+                }
+          ]
+    },
+    {
+          "id": "m_vol7_01",
+          "category": "sect",
+          "categoryLabel": "门派与主线",
+          "chapter": "卷七 · 九幽血海",
+          "title": "九幽血海 · 深入暗面",
+          "poiId": "poi_u_xuehai",
+          "worldName": "下极 · 九幽血海 / 黄泉",
+          "difficulty": "造化 · 初阶",
+          "desc": "纪元末劫全面爆发，九幽魔潮逆卷真实界。深入九幽血海与黄泉石庙，直面魔佛与九幽邪神布下的暗面杀局。",
+          "objective": "前往九幽血海或九幽黄泉击败「九幽血海魔尊」",
+          "bossName": "九幽血海魔尊",
+          "nextQuestId": "m_vol7_02",
+          "meritReward": 18000,
+          "silverReward": 1600,
+          "itemRewards": [
+                {
+                      "id": "orig_med_inner",
+                      "qty": 5
+                }
+          ]
+    },
+    {
+          "id": "m_vol7_02",
+          "category": "sect",
+          "categoryLabel": "门派与主线",
+          "chapter": "卷七 · 真空家乡",
+          "title": "真空家乡 · 因果反制",
+          "poiId": "poi_u_redmt",
+          "worldName": "下极 · 赤色山脉 / 真空家乡",
+          "difficulty": "造化 · 进阶",
+          "desc": "看破魔佛欲借你「做减求空」收割因果的万古算计。于赤色山脉与真空家乡外围，择机以元始九印或顾小桑因果线反向设局。",
+          "objective": "在赤色山脉或真空家乡白莲圣殿击败「白莲无生法相」",
+          "bossName": "白莲无生法相",
+          "nextQuestId": "m_vol7_03",
+          "meritReward": 24000,
+          "silverReward": 2000,
+          "itemRewards": [
+                {
+                      "id": "orig_med_qi",
+                      "qty": 5
+                }
+          ]
+    },
+    {
+          "id": "m_vol7_03",
+          "category": "sect",
+          "categoryLabel": "门派与主线",
+          "chapter": "卷七 · 九重天阙",
+          "title": "九重天阙 · 天庭遗恨",
+          "poiId": "poi_h_nantianmen",
+          "worldName": "上极 · 九重天南天门 / 瑶池",
+          "difficulty": "造化 · 首领",
+          "desc": "九幽动乱引动太古天庭遗迹剧烈共振。登临南天门残骸与九重天瑶池，斩灭太古天庭劫煞，占据过去未来时光长河。",
+          "objective": "在九重天南天门残骸或瑶池击败「太古天庭劫煞」",
+          "bossName": "太古天庭劫煞",
+          "nextQuestId": "m_vol8_01",
+          "meritReward": 36000,
+          "silverReward": 2800,
+          "itemRewards": [
+                {
+                      "id": "orig_med_inner",
+                      "qty": 6
+                },
+                {
+                      "id": "orig_med_qi",
+                      "qty": 6
+                }
+          ]
+    },
+    {
+          "id": "m_vol7_side_dizang",
+          "category": "side",
+          "categoryLabel": "江湖奇遇 · 支线",
+          "title": "阴世地藏 · 幽冥渡魂",
+          "poiId": "poi_u_dizang",
+          "worldName": "下极 · 阴世地藏净土",
+          "difficulty": "造化 · 支线",
+          "desc": "阴世地藏净土孤悬九幽暗面，前往护持渡魂法阵可消弭末劫戾气。",
+          "objective": "前往阴世地藏净土击退侵扰魔众",
+          "bossName": "幽冥蚀魂魔",
+          "meritReward": 8500,
+          "silverReward": 900,
+          "itemRewards": [
+                {
+                      "id": "orig_med_detox",
+                      "qty": 4
+                }
+          ]
+    },
+    {
+          "id": "m_vol8_01",
+          "category": "sect",
+          "categoryLabel": "门派与主线",
+          "chapter": "卷八 · 彼岸苦海",
+          "title": "苦海彼岸 · 做减求空",
+          "poiId": "poi_h_doushuai",
+          "worldName": "上极 · 三十三天兜率宫",
+          "difficulty": "彼岸 · 初阶",
+          "desc": "诸世之外苦海翻涌，万古古老者相继落子。于三十三天兜率宫外定住元始道心，或借地球现代锚点守住本我真灵。",
+          "objective": "前往三十三天兜率宫或彼岸星海总枢收束终极因果",
+          "bossName": "彼岸劫影",
+          "nextQuestId": "m_vol8_02",
+          "meritReward": 42000,
+          "silverReward": 3200,
+          "itemRewards": [
+                {
+                      "id": "orig_med_inner",
+                      "qty": 6
+                }
+          ]
+    },
+    {
+          "id": "m_vol8_02",
+          "category": "sect",
+          "categoryLabel": "门派与主线",
+          "chapter": "卷八 · 逆斩魔佛",
+          "title": "逆斩魔佛 · 终局对决",
+          "poiId": "poi_u_origin",
+          "worldName": "终局 · 生死原点 / 九重天建木",
+          "difficulty": "彼岸 · 终局首领",
+          "desc": "九重天建木与九幽生死原点轰然相撞，魔佛阿难终局法身横亘纪元尽头。一刀斩断万古算计，诸果之因尽归己身！",
+          "objective": "于生死原点或九重天建木击败「魔佛阿难 · 终局法身」",
+          "bossName": "魔佛阿难 · 终局法身",
+          "nextQuestId": "m_vol8_03",
+          "meritReward": 80000,
+          "silverReward": 6000,
+          "itemRewards": [
+                {
+                      "id": "orig_med_inner",
+                      "qty": 8
+                },
+                {
+                      "id": "orig_med_qi",
+                      "qty": 8
+                }
+          ]
+    },
+    {
+          "id": "m_vol8_03",
+          "category": "sect",
+          "categoryLabel": "门派与主线",
+          "chapter": "卷八 · 一世为尊",
+          "title": "烟雨归舟 · 一世为尊",
+          "poiId": "poi_me_city",
+          "worldName": "现世锚点 · 现代都市 / 莲台故地",
+          "difficulty": "终章 · 圆满",
+          "desc": "纪元新开，万古宿命已破。重回现代都市紫霄锚点或莲台山少林故地，回望一路刀光剑影：不问前尘，不求来世，只一世为尊。",
+          "objective": "前往现代都市与紫霄宫（或莲台山少林寺）见证全书完满终章",
+          "bossName": "无",
+          "meritReward": 100000,
+          "silverReward": 9999,
+          "itemRewards": []
     }
   ];
 
@@ -368,6 +989,290 @@
         { label: "强闯魔坛偏殿，搜刮中古秘藏（银两 +55）", bonusQi: 0, bonusSilver: 55, note: "你震开残殿石匣，收起一囊西域古金币，惊动了坛中魔影。" }
       ],
       itemRewards: [{ id: "orig_med_inner", qty: 2 }, { id: "orig_med_qi", qty: 1 }]
+    },
+    {
+          "id": "sw_zhenwu_tomb",
+          "category": "samsara",
+          "categoryLabel": "六道轮回",
+          "isSmallWorld": true,
+          "title": "九乡秘境 · 真武疑冢",
+          "worldName": "诸天小世界 · 真武疑冢",
+          "poiId": "poi_zhenwu",
+          "poiName": "真武疑冢",
+          "path": "人道 · 敕令",
+          "difficulty": "外景 · 困难",
+          "minRealmIdx": 2,
+          "bg": "../assets/regions/sw_zhenwu_tomb.jpg",
+          "desc": "六道光柱将你送入云雾锁山的九乡秘境，真武古殿遗址内太极剑意纵横，疑冢剑灵已苏醒。",
+          "objective": "破除太极残阵并击败守关首领「真武疑冢剑灵」",
+          "bossName": "真武疑冢剑灵",
+          "bossRealm": "外景",
+          "bossWeapon": "sword",
+          "sparScale": 0.88,
+          "meritReward": 1550,
+          "silverReward": 220,
+          "deathMission": false,
+          "step1Intro": "石阶隐没在太极云海之间，古殿前立着七柄残剑，剑气与地脉隐隐呼应。",
+          "step1Choices": [
+                {
+                      "label": "顺太极阴阳流转步入剑阵（战初提气 +24）",
+                      "bonusQi": 24,
+                      "bonusSilver": 0,
+                      "note": "你借阴阳气机卸去剑压，反得一道精纯真气灌注经脉。"
+                },
+                {
+                      "label": "开启偏殿真武丹室搜检遗藏（银两 +110）",
+                      "bonusQi": 0,
+                      "bonusSilver": 110,
+                      "note": "你取走丹室玉盒中的古钱与药材，同时惊动了正殿剑灵。"
+                }
+          ],
+          "itemRewards": [
+                {
+                      "id": "orig_med_inner",
+                      "qty": 2
+                },
+                {
+                      "id": "orig_med_qi",
+                      "qty": 2
+                }
+          ]
+    },
+    {
+          "id": "sw_juedao_ruins",
+          "category": "samsara",
+          "categoryLabel": "六道轮回",
+          "isSmallWorld": true,
+          "title": "绝刀遗迹 · 霸王残意",
+          "worldName": "诸天小世界 · 绝刀遗迹",
+          "poiId": "poi_donghai_jianzhuang",
+          "poiName": "绝刀遗迹",
+          "path": "修罗道 · 敕令",
+          "difficulty": "外景圆满 · 极难",
+          "minRealmIdx": 2,
+          "bg": "../assets/regions/sw_juedao_ruins.jpg",
+          "desc": "断崖裂海的荒古遗迹中残留着霸王绝刀的凛冽刀意，凡踏入者皆须经受绝刀残灵斩心考验。",
+          "objective": "承受霸王刀意并战胜守关首领「绝刀残灵」",
+          "bossName": "绝刀残灵",
+          "bossRealm": "外景",
+          "bossWeapon": "blade",
+          "sparScale": 0.92,
+          "meritReward": 2400,
+          "silverReward": 320,
+          "deathMission": false,
+          "step1Intro": "苍穹仿佛被一刀劈开，漆黑刀痕横贯荒原，狂烈刀意压得寻常外景喘不过气。",
+          "step1Choices": [
+                {
+                      "label": "以自身刀胆迎锋砥砺（战初提气 +28）",
+                      "bonusQi": 28,
+                      "bonusSilver": 0,
+                      "note": "你不退反进，借荒古刀意洗炼真气，战意攀至顶峰。"
+                },
+                {
+                      "label": "绕行刀壑收集前人陨落遗宝（银两 +160）",
+                      "bonusQi": 0,
+                      "bonusSilver": 160,
+                      "note": "你在断壑拾得几枚古宗师遗留的储物玉佩。"
+                }
+          ],
+          "itemRewards": [
+                {
+                      "id": "orig_med_inner",
+                      "qty": 3
+                }
+          ]
+    },
+    {
+          "id": "sw_lingshan_trial",
+          "category": "samsara",
+          "categoryLabel": "六道轮回",
+          "isSmallWorld": true,
+          "title": "西游残境 · 凌云渡劫",
+          "worldName": "诸天小世界 · 西游灵山残境",
+          "poiId": "poi_lingshan_ruin",
+          "poiName": "灵山残境",
+          "path": "天道 · 死亡任务",
+          "difficulty": "法身 · 死亡",
+          "minRealmIdx": 3,
+          "bg": "../assets/regions/sw_xiyou_lingshan.jpg",
+          "desc": "残破凌云渡横亘浊浪之上，彼岸大雷音寺金顶崩塌，一尊被魔念侵蚀的护法魔罗盘踞古刹。",
+          "objective": "渡过凌云渡并斩灭守关首领「灵山护法魔罗」",
+          "bossName": "灵山护法魔罗",
+          "bossRealm": "法身",
+          "bossWeapon": "staff",
+          "sparScale": 0.86,
+          "meritReward": 5200,
+          "silverReward": 580,
+          "deathMission": true,
+          "step1Intro": "独木桥悬于无底浊浪，残寺内佛光与黑莲交织，稍有失神便会堕入魔佛幻境。",
+          "step1Choices": [
+                {
+                      "label": "守住本心直渡凌云独木（战初提气 +32）",
+                      "bonusQi": 32,
+                      "bonusSilver": 0,
+                      "note": "道心澄澈，你安然踏过独木桥，法身气机圆融无瑕。"
+                },
+                {
+                      "label": "破开残塔佛龛取走香火舍利（银两 +280）",
+                      "bonusQi": 0,
+                      "bonusSilver": 280,
+                      "note": "舍利金光入囊，残寺深处的护法魔罗亦随之睁眼。"
+                }
+          ],
+          "itemRewards": [
+                {
+                      "id": "orig_med_qi",
+                      "qty": 3
+                },
+                {
+                      "id": "orig_med_detox",
+                      "qty": 2
+                }
+          ]
+    },
+    {
+          "id": "sw_fengshen_fragment",
+          "category": "samsara",
+          "categoryLabel": "六道轮回",
+          "isSmallWorld": true,
+          "title": "封神宙光 · 诛仙残阵",
+          "worldName": "诸天小世界 · 封神宙光碎片",
+          "poiId": "poi_mw_hub",
+          "poiName": "封神宙光碎片",
+          "path": "天道 · 敕令",
+          "difficulty": "传说 · 极难",
+          "minRealmIdx": 4,
+          "bg": "../assets/regions/sw_fengshen_xiyou.jpg",
+          "desc": "时光长河崩落的封神碎片中，四道诛仙剑气残影绞杀虚空，唯有传说强者方可闯阵夺机缘。",
+          "objective": "破开诛仙残阵并击败守关首领「宙光剑煞」",
+          "bossName": "宙光剑煞",
+          "bossRealm": "传说",
+          "bossWeapon": "sword",
+          "sparScale": 0.86,
+          "meritReward": 12500,
+          "silverReward": 1100,
+          "deathMission": true,
+          "step1Intro": "赤红剑门虚影镇压四方，残存的太古杀意连宙光都能斩断。",
+          "step1Choices": [
+                {
+                      "label": "以诸界唯一道果定住阵眼（战初提气 +36）",
+                      "bonusQi": 36,
+                      "bonusSilver": 0,
+                      "note": "你以传说伟力稳住一方时空，剑阵威能骤降三成。"
+                },
+                {
+                      "label": "截取宙光碎片中的上古灵玉（银两 +520）",
+                      "bonusQi": 0,
+                      "bonusSilver": 520,
+                      "note": "数枚封神古玉落入手中，剑煞随之破空杀来。"
+                }
+          ],
+          "itemRewards": [
+                {
+                      "id": "orig_med_inner",
+                      "qty": 4
+                },
+                {
+                      "id": "orig_med_qi",
+                      "qty": 4
+                }
+          ]
+    },
+    {
+          "id": "sw_zhenkong_trial",
+          "category": "samsara",
+          "categoryLabel": "六道轮回",
+          "isSmallWorld": true,
+          "title": "真空家乡 · 六魂幡阵",
+          "worldName": "诸天小世界 · 真空家乡",
+          "poiId": "poi_u_redmt",
+          "poiName": "真空家乡",
+          "path": "地狱道 · 死亡任务",
+          "difficulty": "造化 · 死亡",
+          "minRealmIdx": 5,
+          "bg": "../assets/regions/sw_zhenkong.jpg",
+          "desc": "白莲光海之下暗藏混沌阴曹，六魂幡台摇动末劫因果。深入其间破阵，方可削弱无生老母布局。",
+          "objective": "摧毁六魂幡阵眼并击溃守关首领「真空劫主」",
+          "bossName": "真空劫主",
+          "bossRealm": "造化",
+          "bossWeapon": "staff",
+          "sparScale": 0.85,
+          "meritReward": 28000,
+          "silverReward": 2200,
+          "deathMission": true,
+          "step1Intro": "纯白莲海看似祥和，底下却翻涌着吞噬时光的阴曹黑水。",
+          "step1Choices": [
+                {
+                      "label": "以元始九印先镇六魂幡台（战初提气 +40）",
+                      "bonusQi": 40,
+                      "bonusSilver": 0,
+                      "note": "九印金光垂落，六魂幡诅咒被你强行截断。"
+                },
+                {
+                      "label": "掠夺白莲宝殿库藏奇珍（银两 +980）",
+                      "bonusQi": 0,
+                      "bonusSilver": 980,
+                      "note": "你顺手卷走莲台秘藏，惊动了镇殿劫主。"
+                }
+          ],
+          "itemRewards": [
+                {
+                      "id": "orig_med_inner",
+                      "qty": 5
+                },
+                {
+                      "id": "orig_med_qi",
+                      "qty": 5
+                }
+          ]
+    },
+    {
+          "id": "sw_zhixu_endgame",
+          "category": "samsara",
+          "categoryLabel": "六道轮回",
+          "isSmallWorld": true,
+          "title": "清微止虚 · 彼岸演法",
+          "worldName": "诸天小世界 · 清微止虚界",
+          "poiId": "poi_h_doushuai",
+          "poiName": "清微止虚界",
+          "path": "天道 · 终极试炼",
+          "difficulty": "彼岸 · 终极",
+          "minRealmIdx": 6,
+          "bg": "../assets/regions/sw_zhixu_qingwei.jpg",
+          "desc": "止虚山冰晶止步墙隔绝宿命之河，清微界残墟中留存着古老者交锋的法则余韵。",
+          "objective": "踏破止步冰墙并战胜守关首领「止虚宿命投影」",
+          "bossName": "止虚宿命投影",
+          "bossRealm": "彼岸",
+          "bossWeapon": "blade",
+          "sparScale": 0.84,
+          "meritReward": 60000,
+          "silverReward": 4800,
+          "deathMission": true,
+          "step1Intro": "宿命之河在脚下无声流淌，冰晶巨墙上刻满古纪元的真理与术数纹路。",
+          "step1Choices": [
+                {
+                      "label": "以诸果之因破开宿命冰墙（战初提气 +45）",
+                      "bonusQi": 45,
+                      "bonusSilver": 0,
+                      "note": "冰墙寸寸崩解，彼岸道韵汇入周身。"
+                },
+                {
+                      "label": "采撷清微古墟仙金神粹（银两 +1800）",
+                      "bonusQi": 0,
+                      "bonusSilver": 1800,
+                      "note": "仙金神粹入手，宿命投影随即凝形迎战。"
+                }
+          ],
+          "itemRewards": [
+                {
+                      "id": "orig_med_inner",
+                      "qty": 6
+                },
+                {
+                      "id": "orig_med_qi",
+                      "qty": 6
+                }
+          ]
     }
   ];
 
@@ -537,6 +1442,15 @@
     if (quest.id === "m_hanhai_02") nextFlags["hanhai:act2"] = true;
     if (quest.id === "m_hanhai_03") nextFlags["hanhai:act3"] = true;
     if (quest.id === "m_hanhai_04") nextFlags["hanhai:completed"] = true;
+    if (quest.id === "m_vol3_04") nextFlags["vol3:completed"] = true;
+    if (quest.id === "m_vol4_04") nextFlags["vol4:completed"] = true;
+    if (quest.id === "m_vol5_04") nextFlags["vol5:completed"] = true;
+    if (quest.id === "m_vol6_03") nextFlags["vol6:completed"] = true;
+    if (quest.id === "m_vol7_03") nextFlags["vol7:completed"] = true;
+    if (quest.id === "m_vol8_03") {
+      nextFlags["vol8:completed"] = true;
+      nextFlags["ending:yishizhizun"] = true;
+    }
 
     const nextQuest = quest.nextQuestId ? getRealWorldQuests().find(q => q.id === quest.nextQuestId && !Object.hasOwn(hist, q.id)) : null;
     const patch = {

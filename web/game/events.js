@@ -16,7 +16,23 @@
     m_hanhai_02: { poiId: "poi_luorihai", bossName: "赤沙马贼首领" },
     m_hanhai_03: { poiId: "poi_yuhai", buildingId: "yh_island", bossName: "魔门暗桩首领" },
     m_hanhai_04: { poiId: "poi_yuhai", buildingId: "yh_lvzhou", bossName: "黑沙教护法 · 沙罗陀" },
-    m_changle_01: { buildingId: "cl_feiyan", bossName: "飞雁湖伏兵", hint: "飞雁湖水榭" }
+    m_changle_01: { buildingId: "cl_feiyan", bossName: "飞雁湖伏兵", hint: "飞雁湖水榭" },
+    m_vol3_02: { poiId: "poi_xijiange", bossName: "洗剑阁执剑长老", hint: "试剑演武台" },
+    m_vol3_03: { poiId: "poi_changle", bossName: "罗教外景密使", hint: "北周长乐/陪京" },
+    m_vol3_04: { poiId: "poi_xueshan", bossName: "雪山魔宗护法 · 巴图尔", hint: "大雪山九古墓" },
+    m_vol4_01: { poiId: "poi_wangchaoshi", bossName: "东海悍寇头目", hint: "望潮石/东海剑庄" },
+    m_vol4_02: { poiId: "poi_haiyan", bossName: "海眼妖圣残卫", hint: "东海海眼妖皇殿" },
+    m_vol4_03: { poiId: "poi_xueyijiao", bossName: "血衣教宗师 · 血手罗刹", hint: "荒荡山血衣教" },
+    m_vol4_04: { poiId: "poi_zhenwu", bossName: "神话黑衣宗师", hint: "华洲真武派" },
+    m_vol5_02: { poiId: "poi_jingangsi", bossName: "金刚寺密宗法王", hint: "金顶法王殿" },
+    m_vol5_03: { poiId: "poi_lingshan_ruin", bossName: "阿难魔念化身", hint: "西极灵山遗迹" },
+    m_vol5_04: { poiId: "poi_yuxugong", bossName: "魔佛阿难 · 因果投影", hint: "昆仑玄冰灵池" },
+    m_vol6_02: { poiId: "poi_mw_hub", bossName: "宙光截道使", hint: "彼岸星海总枢" },
+    m_vol6_03: { poiId: "poi_changle", bossName: "妖圣魔尊联手化身", hint: "长乐封天台" },
+    m_vol7_01: { poiId: "poi_u_xuehai", bossName: "九幽血海魔尊", hint: "九幽血海" },
+    m_vol7_02: { poiId: "poi_u_redmt", bossName: "白莲无生法相", hint: "赤色山脉/真空家乡" },
+    m_vol7_03: { poiId: "poi_h_nantianmen", bossName: "太古天庭劫煞", hint: "南天门残骸/瑶池" },
+    m_vol8_02: { poiId: "poi_u_origin", bossName: "魔佛阿难 · 终局法身", hint: "生死原点/建木" }
   };
 
   var PART_LABEL = { head: "头", chest: "胸", belly: "腹", hand: "手", foot: "脚" };
@@ -100,6 +116,57 @@
   function rollRoadEncounter(poi, safety) {
     var isHanhai = poi && (poi.region_id === "zone_hanhai" || poi.region_id === "zone_gezhou_hexi" || /瀚海|鱼海|玉门|落日海|金裟|贪汗|流沙|车裂|播密/.test(poi.name || ""));
     var band = safetyBand(safety || (poi && poi.zone_safety));
+    var reg = (poi && poi.region_id) || "";
+    var placeName = (poi && poi.name) || "前路";
+    if (reg === "underworld_jiuyou" || reg === "sw_jiuyou_mochao") {
+      var uKind = weightedPick([{ id: "peace", w: 35 }, { id: "jiuyou_miasma", w: 35 }, { id: "jiuyou_demon", w: 30 }]);
+      var uCat = {
+        peace: { kind: "peace", title: "幽冥潜行", body: "你收敛生人气息，悄然穿过血雾煞气，抵达「" + placeName + "」。" },
+        jiuyou_miasma: { kind: "jiuyou_miasma", title: "九幽煞潮", body: "赤黑煞气如潮涌来，侵蚀心神与真气，须以护体功法或灵丹抵御。" },
+        jiuyou_demon: { kind: "jiuyou_demon", title: "九幽巡魔", body: "数尊浑身缠绕黑火的九幽巡魔察觉生人气息，嘶吼着扑杀而来！" }
+      };
+      var uEnc = Object.assign({}, uCat[uKind] || uCat.peace, { safety: band, poiId: poi && poi.id, poiName: placeName });
+      return uEnc;
+    }
+    if (reg === "heaven_nine_layers" || reg === "sw_xiyou_tianting") {
+      var tKind = weightedPick([{ id: "peace", w: 40 }, { id: "heaven_relic", w: 35 }, { id: "heaven_thunder", w: 25 }]);
+      var tCat = {
+        peace: { kind: "peace", title: "云海残墟", body: "踏过崩塌的仙阶云海，古天庭威压犹存，你安然抵达「" + placeName + "」。" },
+        heaven_relic: { kind: "heaven_relic", title: "太古残碑", body: "断壁云海间浮现半截刻满先天道纹的天庭残碑，观之隐有悟道契机。" },
+        heaven_thunder: { kind: "heaven_thunder", title: "天庭劫雷", body: "残破阵禁骤然引动紫霄劫雷，一道太古天兵残影持戟拦路！" }
+      };
+      return Object.assign({}, tCat[tKind] || tCat.peace, { safety: band, poiId: poi && poi.id, poiName: placeName });
+    }
+    if (reg === "multiverse_samsara" || reg === "multiverse_earth" || reg === "multiverse_worlds" || reg === "multiverse_dungeons") {
+      return { kind: "peace", title: "诸天渡界", body: "光柱流转、时空瞬息变换，你稳稳落足于「" + placeName + "」。", safety: "安全", poiId: poi && poi.id, poiName: placeName };
+    }
+    if (reg === "zone_east_sea") {
+      var eKind = weightedPick([{ id: "peace", w: 42 }, { id: "sea_pirate", w: 28 }, { id: "sea_mist", w: 30 }]);
+      var eCat = {
+        peace: { kind: "peace", title: "海风顺航", body: "沧海碧波万里，舟船乘风破浪抵达「" + placeName + "」。" },
+        sea_pirate: { kind: "sea_pirate", title: "东海悍寇", body: "几艘挂着黑帆的快船自礁石后包抄而来，东海悍寇呼喝着要截船夺宝！" },
+        sea_mist: { kind: "sea_mist", title: "仙山海雾", body: "海面忽起灵雾，隐约有海外古修遗留的阵纹浮沉，可借机静心调息。" }
+      };
+      return Object.assign({}, eCat[eKind] || eCat.peace, { safety: band, poiId: poi && poi.id, poiName: placeName });
+    }
+    if (reg === "zone_steppe") {
+      var stKind = weightedPick([{ id: "peace", w: 40 }, { id: "steppe_rider", w: 32 }, { id: "hanhai_caravan", w: 28 }]);
+      var stCat = {
+        peace: { kind: "peace", title: "苍茫牧道", body: "风吹草低，远天孤鹰盘旋，你顺畅抵达「" + placeName + "」。" },
+        steppe_rider: { kind: "steppe_rider", title: "草原狼骑", body: "草坡后驰出一队弯弓持刀的草原狼骑，喝问来者何人！" },
+        hanhai_caravan: { kind: "hanhai_caravan", title: "塞外商队", body: "一支往来北周与金帐的塞外商队邀你顺路护行，愿付赏银。" }
+      };
+      return Object.assign({}, stCat[stKind] || stCat.peace, { safety: band, poiId: poi && poi.id, poiName: placeName });
+    }
+    if (reg === "zone_south_wildlands") {
+      var swKind = weightedPick([{ id: "peace", w: 42 }, { id: "south_miasma", w: 30 }, { id: "south_cultist", w: 28 }]);
+      var swCat = {
+        peace: { kind: "peace", title: "十万山径", body: "古藤遮天、猿啼空谷，你沿山民秘径抵达「" + placeName + "」。" },
+        south_miasma: { kind: "south_miasma", title: "南荒毒瘴", body: "山谷升起五彩毒瘴，须运转真气护住心脉方能穿行。" },
+        south_cultist: { kind: "south_cultist", title: "血衣探子", body: "密林中闪出数名身披血衣的魔道探子，二话不说便出手拦截！" }
+      };
+      return Object.assign({}, swCat[swKind] || swCat.peace, { safety: band, poiId: poi && poi.id, poiName: placeName });
+    }
     if (isHanhai) {
       var hTable = [
         { id: "peace", w: 28 },
@@ -227,6 +294,62 @@
 
   const roadChoices = {
     peace: [],
+    jiuyou_miasma: [
+      { label: "运转护体真气硬抗煞潮（得善功感悟）", tag: "善功 +35", effects: [effect("merit", 35), say("以护体真气震散九幽煞潮，心境反有所进，善功 +35")] },
+      { label: "借地形绕开煞眼", tag: "安全通行", effects: [effect("advanceShichen", 1), say("绕行避开九幽煞眼，耗费 1 时辰安然通过")] }
+    ],
+    jiuyou_demon: [
+      { label: "正面斩杀九幽巡魔", tag: "实战", effects: [effect("startBattle", ({ poi }) => ({
+        mode: "campaign", encounter: true, poiId: poi?.id, foeName: "九幽巡魔",
+        right: { name: "九幽巡魔", realm: state().realm || "造化", weaponKind: "blade", sparScale: 0.88 },
+        missionContext: { type: "road", kind: "jiuyou_demon", poiId: poi?.id }
+      }))] },
+      { label: "收敛气息隐遁脱身", tag: "身法避战", effects: [effect("advanceShichen", 1), say("你隐去生人气息，甩开了九幽巡魔")] }
+    ],
+    heaven_relic: [
+      { label: "静心参悟太古残碑道纹", tag: "善功 +45 · 回内息", effects: [effect("merit", 45), effect("heal", 30), say("参悟残碑先天道纹，内息流转圆融，善功 +45")] },
+      { label: "敬而远之继续前行", tag: "平安通过", effects: [say("收摄心神，继续踏云前行")] }
+    ],
+    heaven_thunder: [
+      { label: "迎战太古天兵残影", tag: "实战", effects: [effect("startBattle", ({ poi }) => ({
+        mode: "campaign", encounter: true, poiId: poi?.id, foeName: "太古天兵残影",
+        right: { name: "太古天兵残影", realm: state().realm || "造化", weaponKind: "staff", sparScale: 0.88 },
+        missionContext: { type: "road", kind: "heaven_thunder", poiId: poi?.id }
+      }))] },
+      { label: "借云海阵隙避开雷区", tag: "1 时辰", effects: [effect("advanceShichen", 1), say("顺阵隙避开劫雷，安然通行")] }
+    ],
+    sea_pirate: [
+      { label: "仗剑击溃东海悍寇", tag: "实战", effects: [effect("startBattle", ({ poi }) => ({
+        mode: "campaign", encounter: true, poiId: poi?.id, foeName: "东海悍寇",
+        right: { name: "东海悍寇", realm: state().realm || "外景", weaponKind: "blade", sparScale: 0.88 },
+        missionContext: { type: "road", kind: "sea_pirate", poiId: poi?.id }
+      }))] },
+      { label: "扬帆借海风甩开快船", tag: "1 时辰", effects: [effect("advanceShichen", 1), say("借东海季风甩开了黑帆快船")] }
+    ],
+    sea_mist: [
+      { label: "于灵雾中打坐吐纳", tag: "回血内息 +35", effects: [effect("heal", 35), effect("merit", 18), say("借东海灵雾调息，气血内息大畅，善功 +18")] },
+      { label: "稳舵驶离雾区", tag: "平安", effects: [say("辨明海星方位，顺利驶出迷雾")] }
+    ],
+    steppe_rider: [
+      { label: "迎战挑衅的草原狼骑", tag: "实战", effects: [effect("startBattle", ({ poi }) => ({
+        mode: "campaign", encounter: true, poiId: poi?.id, foeName: "草原狼骑首领",
+        right: { name: "草原狼骑首领", realm: state().realm || "外景", weaponKind: "blade", sparScale: 0.88 },
+        missionContext: { type: "road", kind: "steppe_rider", poiId: poi?.id }
+      }))] },
+      { label: "出示北周通商文牒错身而过", tag: "避战", effects: [effect("advanceShichen", 1), say("双方各自戒备，错身而去")] }
+    ],
+    south_miasma: [
+      { label: "运功逼散毒瘴并采摘山药", tag: "银两 +24 · 善功 +15", effects: [effect("silver", 24), effect("merit", 15), say("以真气逼散毒瘴，顺手采得几株南荒灵草折银 24 两")] },
+      { label: "绕行高坡避开瘴谷", tag: "1 时辰", effects: [effect("advanceShichen", 1), say("沿山脊绕开毒瘴谷地，安然通过")] }
+    ],
+    south_cultist: [
+      { label: "斩除血衣教魔道探子", tag: "实战", effects: [effect("startBattle", ({ poi }) => ({
+        mode: "campaign", encounter: true, poiId: poi?.id, foeName: "血衣教探子",
+        right: { name: "血衣教探子", realm: state().realm || "外景", weaponKind: "sword", sparScale: 0.88 },
+        missionContext: { type: "road", kind: "south_cultist", poiId: poi?.id }
+      }))] },
+      { label: "借古林密藤隐匿行迹", tag: "避战", effects: [effect("advanceShichen", 1), say("借密林地形脱身，未与血衣教纠缠")] }
+    ],
     bandit: [
       { label: "拔刀迎战", tag: "战斗", effects: [effect("startBattle", ({ poi }) => ({
         mode: "campaign", encounter: true, poiId: poi?.id, foeName: "截道山匪",
