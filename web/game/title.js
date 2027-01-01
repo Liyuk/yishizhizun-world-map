@@ -205,6 +205,86 @@
   }
 
   var rerollsLeft = 5;
+  var chosenScenario = "reincarnator";
+
+  function buildScenarioFate(scenarioId) {
+    var sd = window.GameStoryDirector;
+    var sc = sd && sd.getScenario ? sd.getScenario(scenarioId) : null;
+    if (!sc || !sc.locked) return rollFate();
+    var traits = [];
+    if (window.GameTalents && window.GameTalents.getTrait) {
+      traits = (sc.innateTraits || []).map(function (id) { return window.GameTalents.getTrait(id); }).filter(Boolean);
+    }
+    return {
+      attrs: Object.assign({ gengu: 64, bili: 62, shenfa: 60, zhenqi: 60, wuxing: 72, dingli: 66 }, sc.attrs || {}),
+      destiny: [sc.destinyTrait || "禅武合一", sc.starterNote || "原著主角先天命格"],
+      traitIds: (sc.innateTraits || []).slice(),
+      traits: traits
+    };
+  }
+
+  function renderScenarioCards() {
+    var sd = window.GameStoryDirector;
+    var list = sd && sd.getScenarios ? sd.getScenarios() : [
+      { id: "reincarnator", title: "轮回者 · 自由入世", badge: "默认剧本", subtitle: "自定名姓 · 抽四枚先天命格" },
+      { id: "mengqi", title: "孟奇剧本 · 原著主线", badge: "原著第一视角", subtitle: "锁定真定 · 少林出身 · 原著命格" }
+    ];
+    return '<section class="title-scenarios" aria-label="选择开局剧本">' +
+      '<div class="title-roll-head"><h3>开局剧本</h3><span class="title-scenario-hint" id="titleScenarioHint"></span></div>' +
+      '<div class="title-scenario-grid">' +
+      list.map(function (sc) {
+        var active = sc.id === chosenScenario;
+        return '<button type="button" class="title-scenario-card' + (active ? ' is-selected' : '') + '" data-act="pick-scenario" data-scenario="' + esc(sc.id) + '" aria-pressed="' + String(active) + '">' +
+          '<div class="title-scenario-head"><strong>' + esc(sc.title) + '</strong><span class="title-scenario-badge">' + esc(sc.badge || "") + '</span></div>' +
+          '<p class="title-scenario-sub">' + esc(sc.subtitle || "") + '</p>' +
+        '</button>';
+      }).join("") +
+      '</div></section>';
+  }
+
+  function applyScenarioUi() {
+    if (!modal) return;
+    var sd = window.GameStoryDirector;
+    var sc = sd && sd.getScenario ? sd.getScenario(chosenScenario) : { id: chosenScenario, locked: chosenScenario === "mengqi" };
+    var locked = !!sc.locked;
+    modal.querySelectorAll("[data-act=pick-scenario]").forEach(function (btn) {
+      var on = btn.dataset.scenario === chosenScenario;
+      btn.classList.toggle("is-selected", on);
+      btn.setAttribute("aria-pressed", String(on));
+    });
+    var hint = $("titleScenarioHint");
+    if (hint) hint.textContent = locked ? (sc.starterNote || "原著主线锁定配置") : "自由捏人 · 默认剧本";
+    var nameInput = $("titlePlayerName");
+    var spawnSel = $("titleSpawn");
+    var timeSel = $("titleTimeline");
+    var randPortraitBtn = modal.querySelector('[data-act="random-portrait"]');
+    var rerollBtn = modal.querySelector('[data-act="reroll"]');
+    var gallery = modal.querySelector(".portrait-gallery");
+    if (locked) {
+      if (nameInput) { nameInput.value = sc.name || "真定"; nameInput.disabled = true; }
+      if (spawnSel) { spawnSel.value = sc.spawnPoiId || "poi_shaolin"; spawnSel.disabled = true; }
+      if (timeSel) { timeSel.value = "main_shaolin"; timeSel.disabled = true; }
+      chosenPortrait = sc.portrait || "../assets/v6_bespoke/portraits/char_001.webp";
+      fate = buildScenarioFate(chosenScenario);
+      if (randPortraitBtn) randPortraitBtn.disabled = true;
+      if (gallery) gallery.style.display = "none";
+      var img = $("titlePortraitPreview");
+      if (img) { img.src = chosenPortrait; img.alt = "相貌立绘 · " + (sc.name || "真定"); }
+    } else {
+      if (nameInput) { if (nameInput.disabled) nameInput.value = ""; nameInput.disabled = false; }
+      if (spawnSel) spawnSel.disabled = false;
+      if (timeSel) timeSel.disabled = false;
+      if (randPortraitBtn) randPortraitBtn.disabled = portraits.length < 2;
+      if (gallery) gallery.style.display = "";
+      if (!chosenPortrait || chosenPortrait.indexOf("char_001") !== -1) choosePortrait();
+      fate = rollFate();
+      renderPortrait();
+    }
+    renderFate();
+    if (rerollBtn) rerollBtn.disabled = locked || rerollsLeft <= 0;
+    var cnt = $("titleRerollCount");
+    if (cnt && locked) cnt.textContent = "原著命格已锁定";
+  }
 
   function renderFate() {
     var traitsHtml = "";
@@ -251,11 +331,13 @@
 
   function renderCreate() {
     rerollsLeft = 5;
+    chosenScenario = (window.GameStoryDirector && window.GameStoryDirector.DEFAULT_SCENARIO_ID) || "reincarnator";
     fate = rollFate();
     portraits = window.GameState.getCreationPortraits();
     chosenPortrait = "";
     choosePortrait();
     var body =
+      renderScenarioCards() +
       '<div class="title-field"><label for="titlePlayerName">姓名</label>' +
         '<input id="titlePlayerName" type="text" maxlength="16" placeholder="无名客" autocomplete="off"></div>' +
       '<section class="title-roll" aria-labelledby="titlePortraitHeading">' +
@@ -286,13 +368,15 @@
       '<button type="button" class="btn-gold" data-act="create-confirm">确认开局</button>'));
     renderFate();
     renderPortrait();
-    $("titlePlayerName").focus();
+    applyScenarioUi();
+    if (!$("titlePlayerName").disabled) $("titlePlayerName").focus();
   }
 
   function startNewGame() {
     var save = saveApi();
     if (!save) return;
     var saved = save.resetSave({
+      scenarioId: chosenScenario,
       name: $("titlePlayerName").value,
       portrait: chosenPortrait,
       attrs: fate.attrs,
@@ -448,7 +532,8 @@
     }
     else if (act === "copy-uid") copyUid();
     else if (act === "close-modal") closeModal();
-    else if (act === "reroll") { if (rerollsLeft > 0) { rerollsLeft -= 1; fate = rollFate(); renderFate(); } }
+    else if (act === "pick-scenario") { chosenScenario = actEl.dataset.scenario || "reincarnator"; applyScenarioUi(); }
+    else if (act === "reroll") { if (chosenScenario !== "mengqi" && rerollsLeft > 0) { rerollsLeft -= 1; fate = rollFate(); renderFate(); } }
     else if (act === "random-portrait") { choosePortrait(); renderPortrait(); }
     else if (act === "pick-portrait") { chosenPortrait = portraits[actEl.dataset.portrait].portrait; renderPortrait(); }
     else if (act === "create-confirm") startNewGame();

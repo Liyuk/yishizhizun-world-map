@@ -4,49 +4,112 @@
   // 真实界任务（门派与主线 + 江湖奇遇/支线）—— 严禁混入六道抽卡池
   const REAL_WORLD_QUESTS = [
     {
-      id: "m_shaolin_01",
+      id: "m_shaolin_00",
       category: "sect",
       categoryLabel: "门派与主线",
-      title: "莲台晨钟护法",
+      chapter: "少林篇 · 第一幕",
+      title: "初入外院 · 熟习起居",
       poiId: "poi_shaolin",
       worldName: "真实界 · 少林寺",
-      difficulty: "普通",
-      desc: "于少林后山禁地与山门巡查，识破并擒获趁佛事混入寺中的邪派细作。",
-      objective: "前往少林寺后山禁地击败「邪派细作」",
-      bossName: "邪派细作",
-      meritReward: 320,
-      silverReward: 48,
-      itemRewards: [{ id: "orig_tech_pine_guard", qty: 1 }]
+      difficulty: "蓄气 · 引路",
+      desc: "初入莲台山少林外院，先熟悉寺内衣食住行：于大斋堂领斋粮或客僧禅房歇息，再往杂役院报到领外院差事。",
+      objective: "在少林寺「大斋堂 / 客僧禅房」熟习起居后，前往「杂役院」向管事僧报到",
+      bossName: "",
+      nextQuestId: "m_shaolin_02",
+      isOriginal: true,
+      meritReward: 120,
+      silverReward: 24,
+      itemRewards: [{ id: "food:军中干粮", qty: 2 }]
     },
     {
       id: "m_shaolin_02",
       category: "sect",
       categoryLabel: "门派与主线",
-      title: "外院杂役历练",
+      chapter: "少林篇 · 第二幕",
+      title: "外院杂役 · 演武磨砺",
       poiId: "poi_shaolin",
       worldName: "真实界 · 少林寺",
-      difficulty: "入门",
-      desc: "于大斋堂领干粮、演武场与同门切磋，积攒门派贡献与实战根基。",
-      objective: "在少林寺累计获得 1 场战斗胜利或 30 门派贡献",
+      difficulty: "蓄气 · 入门",
+      desc: "于演武大殿与同门切磋，或在杂役院、武僧院积攒门派贡献，打牢蓄气期的实战根基。",
+      objective: "赴少林「演武大殿」同阶切磋胜 1 场（或攒足 30 贡献后于演武大殿复命）",
       bossName: "外院武僧",
+      nextQuestId: "m_shaolin_01",
+      isOriginal: true,
       meritReward: 180,
       silverReward: 36,
       itemRewards: [{ id: "orig_med_bruise", qty: 2 }]
     },
     {
+      id: "m_shaolin_01",
+      category: "sect",
+      categoryLabel: "门派与主线",
+      chapter: "少林篇 · 第三幕",
+      title: "莲台晨钟 · 识破细作",
+      poiId: "poi_shaolin",
+      worldName: "真实界 · 少林寺",
+      difficulty: "蓄气 · 普通",
+      desc: "巡山僧急报后山禁地有可疑身影窥伺。速往后山禁地或戒律院巡查，识破并擒获混入寺中的邪派细作。",
+      objective: "赴少林「后山禁地」或「戒律院」巡查并击败「邪派细作」",
+      bossName: "邪派细作",
+      nextQuestId: "m_shaolin_03",
+      isOriginal: true,
+      meritReward: 320,
+      silverReward: 48,
+      itemRewards: [{ id: "orig_tech_pine_guard", qty: 1 }]
+    },
+    {
       id: "m_shaolin_03",
       category: "sect",
       categoryLabel: "门派与主线",
-      title: "罗汉阵试炼",
+      chapter: "少林篇 · 第四幕",
+      title: "罗汉堂考校 · 证明根基",
       poiId: "poi_shaolin",
       worldName: "真实界 · 少林寺",
-      difficulty: "进阶",
-      desc: "在罗汉堂通过武僧考校，证明自身已有踏足中原江湖之资。",
-      objective: "于少林罗汉堂或演武场切磋获胜并晋升外院以上阶位",
+      difficulty: "蓄气 · 进阶",
+      desc: "在罗汉堂通过武僧考校（或请方丈院空闻印证），证明自身已有踏足中原江湖之资。",
+      objective: "赴少林「罗汉堂」迎战罗汉堂武僧（或赴「方丈院」请空闻方丈印证）",
       bossName: "罗汉堂武僧",
+      nextQuestId: "m_shaolin_04",
+      isOriginal: true,
       meritReward: 420,
       silverReward: 65,
       itemRewards: [{ id: "orig_med_inner", qty: 1 }]
+    },
+    {
+      id: "m_shaolin_04",
+      category: "sect",
+      categoryLabel: "门派与主线",
+      chapter: "少林篇 · 第五幕",
+      title: "六道初试 · 轮回试炼",
+      poiId: "poi_shaolin",
+      worldName: "六道轮回广场 / 少林大雄宝殿",
+      difficulty: "蓄气 · 试炼",
+      desc: "浩渺冷漠之声自心底响起——六道轮回之主首次征召降临。完成一次诸天小世界试炼，初见江芷微、齐正言等轮回同伴。",
+      objective: "点顶部「六道」通关任意小世界试炼，或点少林「大雄宝殿」直接接引「雪山古刹残界」",
+      bossName: "密宗妖僧",
+      nextQuestId: "m_shaolin_05",
+      isOriginal: true,
+      meritReward: 360,
+      silverReward: 55,
+      itemRewards: [{ id: "orig_med_qi", qty: 1 }]
+    },
+    {
+      id: "m_shaolin_05",
+      category: "sect",
+      categoryLabel: "门派与主线",
+      chapter: "少林篇 · 终幕",
+      title: "蓄气圆满 · 拜别下山",
+      poiId: "poi_shaolin",
+      worldName: "真实界 · 少林寺",
+      difficulty: "蓄气 · 圆满",
+      desc: "历经外院历练与六道初试，蓄气根基已成。前往方丈院或少林山门拜别空闻方丈，领下山路引（可邀真慧同行），西出玉门赴瀚海！",
+      objective: "赴少林「方丈院」或「少林山门」辞别空闻方丈，启程西赴瀚海",
+      bossName: "",
+      nextQuestId: "m_hanhai_01",
+      isOriginal: true,
+      meritReward: 480,
+      silverReward: 88,
+      itemRewards: [{ id: "food:军中干粮", qty: 3 }]
     },
     {
       id: "m_maoling_01",
@@ -1279,16 +1342,24 @@
   const gs = () => window.GameState;
   const fail = message => ({ ok: false, message });
 
+  function enrichQuestMeta(q) {
+    const sd = window.GameStoryDirector;
+    const guideText = sd && sd.formatGuideText ? sd.formatGuideText(q) : "";
+    const isOrig = sd && sd.isOriginalQuest ? sd.isOriginalQuest(q) : !!q.isOriginal;
+    const originalNote = sd && sd.getOriginalNote ? sd.getOriginalNote(q) : (q.originalNote || "");
+    return { ...q, guideText, isOriginal: isOrig, originalNote };
+  }
+
   function getRealWorldQuests() {
     const world = window.WORLD_DATA;
-    return REAL_WORLD_QUESTS.map(q => ({
+    return REAL_WORLD_QUESTS.map(q => enrichQuestMeta({
       ...q,
       poiName: world?.pois?.find(p => p.id === q.poiId)?.name || q.worldName
     }));
   }
 
   function list() {
-    return SAMSARA_MISSIONS.map(m => ({ ...m }));
+    return SAMSARA_MISSIONS.map(m => enrichQuestMeta({ ...m }));
   }
 
   function getAcceptedSet(s) {
@@ -1308,8 +1379,8 @@
     const hist = s.missionHistory || {};
     const activeId = s.activeQuest?.id || null;
     const accepted = getAcceptedSet(s);
-    const all = [...getRealWorldQuests(), ...SAMSARA_MISSIONS];
-    return all
+    const all = [...getRealWorldQuests(), ...list()];
+    const mapped = all
       .filter(q => Object.hasOwn(hist, q.id) || accepted.has(q.id))
       .map(q => {
         const done = Object.hasOwn(hist, q.id);
@@ -1322,6 +1393,10 @@
         }
         return { ...q, status, isPinned, progressText, completedInfo: hist[q.id] || null };
       });
+    const longTerm = window.GameStoryDirector && window.GameStoryDirector.getLongTermQuests
+      ? window.GameStoryDirector.getLongTermQuests(s)
+      : [];
+    return [...longTerm, ...mapped];
   }
 
   function pinQuest(questId) {
@@ -1468,7 +1543,9 @@
     const items = alreadyDone ? [] : (quest.itemRewards || []).slice();
     items.forEach(({ id, qty }) => gs().addItem(id, qty, "任务奖励", { preserve: true }));
 
+    const prevStage = window.GameStoryDirector ? window.GameStoryDirector.getStoryStage(gs().get()) : (s.storyStage || 1);
     const nextFlags = { ...(gs().get().storyFlags || {}), ["mission:" + quest.id + ":done"]: true };
+    if (quest.id === "m_shaolin_05") nextFlags["vol1:completed"] = true;
     if (quest.id === "m_hanhai_01") nextFlags["hanhai:act1"] = true;
     if (quest.id === "m_hanhai_02") nextFlags["hanhai:act2"] = true;
     if (quest.id === "m_hanhai_03") nextFlags["hanhai:act3"] = true;
@@ -1508,6 +1585,10 @@
         patch.missionProgress = null;
       }
     }
+    const nextStage = window.GameStoryDirector
+      ? window.GameStoryDirector.getStoryStage({ ...gs().get(), ...patch })
+      : prevStage;
+    patch.storyStage = nextStage;
     gs().set(patch);
     if (nextQuest) gs().emit("quest", nextQuest);
 
@@ -1516,9 +1597,14 @@
     const combatLoot = extra?.combatLoot || {};
     const totalMerit = merit + extraMerit + (Number(combatLoot.merit) || 0);
     const totalSilver = silver + extraSilver + (Number(combatLoot.silver) || 0);
-    const hookHtml = quest.id === "m_hanhai_04"
-      ? '<p class="party-card-sub" style="margin-top:8px">【外景篇引子】瀚海古碑既破，天海源秘境异光直冲霄汉。传闻中原与西域外景宗师俱已动身，通往外景宗师之路已然洞开！</p>'
-      : (nextQuest ? '<p class="party-card-sub" style="margin-top:8px">后续主线已自动追踪：<strong>' + esc(nextQuest.title) + '</strong>（' + esc(nextQuest.objective) + '）</p>' : '');
+    const stageInfo = window.GameStoryDirector && nextStage > prevStage ? window.GameStoryDirector.getStoryStageInfo(nextStage) : null;
+    const stageHtml = stageInfo
+      ? '<p class="party-card-sub" style="margin-top:8px">【江湖时势推进】已步入 <strong>' + esc(stageInfo.label) + '</strong>，原著同伴与江湖群雄境界同步精进至「' + esc(stageInfo.capRealm) + '」阶段。</p>'
+      : '';
+    const nextGuide = nextQuest && nextQuest.guideText ? ('<br>指引：' + esc(nextQuest.guideText)) : '';
+    const hookHtml = stageHtml + (quest.id === "m_hanhai_04"
+      ? '<p class="party-card-sub" style="margin-top:8px">【外景篇引子】瀚海古碑既破，天海源秘境异光直冲霄汉。后续主线已自动追踪：<strong>神都风云 · 人榜初临</strong>' + nextGuide + '</p>'
+      : (nextQuest ? '<p class="party-card-sub" style="margin-top:8px">后续主线已自动追踪：<strong>' + esc(nextQuest.title) + '</strong>（' + esc(nextQuest.objective) + '）' + nextGuide + '</p>' : ''));
     const customSummary = extra?.summary ? '<p>' + esc(extra.summary) + '</p>' : '<p>任务「' + esc(quest.title) + '」已圆满了结。</p>';
     const returnPoi = extra?.returnPoiId || quest.poiId || gs().get().currentPoiId;
 
@@ -1639,16 +1725,26 @@
     if (silver) gs().addSilver(silver, "六道小世界赏银");
     const items = (mission.itemRewards || []).slice();
     items.forEach(({ id, qty }) => gs().addItem(id, qty, "任务奖励", { preserve: true }));
+    const nextHist = {
+      ...(s.missionHistory || {}),
+      [mission.id]: { id: mission.id, title: mission.title, category: "samsara", worldName: mission.worldName, at: Date.now() }
+    };
+    const nextFlags = { ...(s.storyFlags || {}) };
+    let autoNextQuest = null;
+    if (nextHist.m_shaolin_03 && !nextHist.m_shaolin_04) {
+      nextHist.m_shaolin_04 = { id: "m_shaolin_04", title: "六道初试 · 轮回试炼", category: "sect", worldName: "六道轮回广场", at: Date.now() };
+      nextFlags["mission:m_shaolin_04:done"] = true;
+      autoNextQuest = getRealWorldQuests().find(q => q.id === "m_shaolin_05") || null;
+    }
     gs().set({
-      activeQuest: null,
-      missionProgress: null,
+      activeQuest: autoNextQuest,
+      missionProgress: autoNextQuest ? { id: autoNextQuest.id, status: "arrived" } : null,
       currentPoiId: "poi_shaolin",
-      missionHistory: {
-        ...(s.missionHistory || {}),
-        [mission.id]: { id: mission.id, title: mission.title, category: "samsara", worldName: mission.worldName, at: Date.now() }
-      },
+      storyFlags: nextFlags,
+      missionHistory: nextHist,
       questStats: { completed: (s.questStats?.completed || 0) + 1, failed: s.questStats?.failed || 0 }
     });
+    if (autoNextQuest) gs().emit("quest", autoNextQuest);
     const totalMerit = merit + (combatLoot?.merit || 0);
     const totalSilver = silver + (combatLoot?.silver || 0);
     window.GameHUD.openEventModal({

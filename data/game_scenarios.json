@@ -1,0 +1,483 @@
+{
+  "version": 1,
+  "defaultScenarioId": "reincarnator",
+  "maxPartySize": 4,
+  "scenarios": [
+    {
+      "id": "reincarnator",
+      "title": "轮回者 · 自由入世",
+      "badge": "默认剧本",
+      "subtitle": "自定名姓 · 抽取四枚先天命格 · 与孟奇小队共闯江湖",
+      "desc": "以六道同队轮回者身份落足真实界，可自由择定名姓、立绘、启程据点与四枚先天命格，随主线推进结识孟奇、江芷微、阮玉书、齐正言等人并肩历练。",
+      "locked": false,
+      "defaultSpawnPoiId": "poi_shaolin",
+      "defaultTimelineMode": "main_shaolin"
+    },
+    {
+      "id": "mengqi",
+      "title": "孟奇剧本 · 原著主线",
+      "badge": "原著第一视角",
+      "subtitle": "锁定真定（孟奇） · 少林出身 · 原著代表命格",
+      "desc": "以少林杂役「真定（孟奇）」第一视角开局，锁定少林寺启程、戒刀根基与原著代表命格（禅武合一、刀骨天成、六道眷顾、玲珑心窍），循少林出山、西赴瀚海、神都人榜一路踏向诸天彼岸。",
+      "locked": true,
+      "protagonistId": "char_001",
+      "name": "真定",
+      "origin": "shaolin",
+      "originLabel": "少林杂役 · 真定",
+      "weapon": "刀",
+      "portrait": "../assets/v6_bespoke/portraits/char_001.webp",
+      "spawnPoiId": "poi_shaolin",
+      "timelineMode": "main_shaolin",
+      "attrs": {
+        "gengu": 64,
+        "bili": 62,
+        "shenfa": 60,
+        "zhenqi": 60,
+        "wuxing": 72,
+        "dingli": 66
+      },
+      "innateTraits": [
+        "tr_shaolin_zen",
+        "tr_blade_bone",
+        "tr_samsara_blessed",
+        "tr_exquisite_heart"
+      ],
+      "destinyTrait": "禅武合一",
+      "starterNote": "已锁定原著主角「真定（孟奇）」：少林出身 · 戒刀 · 四枚原著代表命格。"
+    }
+  ],
+  "storyStages": [
+    {
+      "stage": 0,
+      "code": "prologue",
+      "label": "初入江湖",
+      "capRealm": "蓄气",
+      "triggerDesc": "尚未开启卷一主线"
+    },
+    {
+      "stage": 1,
+      "code": "vol1_shaolin",
+      "label": "卷一 · 少林初起",
+      "capRealm": "蓄气",
+      "triggerDesc": "进行少林出山主线（未通少林卷前锁蓄气）"
+    },
+    {
+      "stage": 2,
+      "code": "vol2_hanhai",
+      "label": "卷二 · 西出瀚海",
+      "capRealm": "开窍",
+      "triggerDesc": "完成「蓄气圆满 · 拜别下山」（m_shaolin_05）"
+    },
+    {
+      "stage": 3,
+      "code": "vol3_shendu",
+      "label": "卷三 · 神都人榜",
+      "capRealm": "外景",
+      "triggerDesc": "完成「瀚海古碑 · 沙罗陀决战」（m_hanhai_04）"
+    },
+    {
+      "stage": 4,
+      "code": "vol4_donghai",
+      "label": "卷四 · 东海十万山",
+      "capRealm": "外景",
+      "triggerDesc": "完成「大雪山秘 · 仙迹元皇」（m_vol3_04）"
+    },
+    {
+      "stage": 5,
+      "code": "vol5_kunlun",
+      "label": "卷五 · 昆仑玉虚",
+      "capRealm": "法身",
+      "triggerDesc": "完成「绝刀遗迹 · 半步破关」（m_vol4_04）"
+    },
+    {
+      "stage": 6,
+      "code": "vol6_legend",
+      "label": "卷六 · 诸界唯一",
+      "capRealm": "传说",
+      "triggerDesc": "完成「诸果之因 · 法身圆满」（m_vol5_04）"
+    },
+    {
+      "stage": 7,
+      "code": "vol7_8_endgame",
+      "label": "卷七至八 · 苦海彼岸",
+      "capRealm": "造化",
+      "triggerDesc": "完成「诸界唯一 · 传说登极」（m_vol6_03）"
+    }
+  ],
+  "canonRealmProgression": {
+    "孟奇": [
+      "蓄气",
+      "蓄气",
+      "开窍",
+      "外景",
+      "外景",
+      "法身",
+      "传说",
+      "造化"
+    ],
+    "苏孟": [
+      "蓄气",
+      "蓄气",
+      "开窍",
+      "外景",
+      "外景",
+      "法身",
+      "传说",
+      "造化"
+    ],
+    "真定": [
+      "蓄气",
+      "蓄气",
+      "开窍",
+      "外景",
+      "外景",
+      "法身",
+      "传说",
+      "造化"
+    ],
+    "真慧": [
+      "蓄气",
+      "蓄气",
+      "开窍",
+      "开窍",
+      "外景",
+      "外景",
+      "外景",
+      "外景"
+    ],
+    "江芷微": [
+      "蓄气",
+      "蓄气",
+      "开窍",
+      "外景",
+      "外景",
+      "法身",
+      "传说",
+      "造化"
+    ],
+    "阮玉书": [
+      "蓄气",
+      "蓄气",
+      "开窍",
+      "外景",
+      "外景",
+      "法身",
+      "传说",
+      "传说"
+    ],
+    "齐正言": [
+      "蓄气",
+      "蓄气",
+      "开窍",
+      "外景",
+      "外景",
+      "法身",
+      "传说",
+      "造化"
+    ],
+    "张远山": [
+      "蓄气",
+      "蓄气",
+      "开窍",
+      "开窍",
+      "开窍",
+      "开窍",
+      "开窍",
+      "开窍"
+    ],
+    "顾小桑": [
+      "蓄气",
+      "蓄气",
+      "开窍",
+      "外景",
+      "外景",
+      "法身",
+      "传说",
+      "彼岸"
+    ],
+    "王载": [
+      "蓄气",
+      "蓄气",
+      "开窍",
+      "外景",
+      "外景",
+      "法身",
+      "法身",
+      "法身"
+    ],
+    "清景": [
+      "蓄气",
+      "蓄气",
+      "开窍",
+      "开窍",
+      "开窍",
+      "开窍",
+      "开窍",
+      "开窍"
+    ],
+    "戚夏": [
+      "蓄气",
+      "蓄气",
+      "开窍",
+      "外景",
+      "外景",
+      "法身",
+      "法身",
+      "法身"
+    ],
+    "真明": [
+      "开窍",
+      "开窍",
+      "开窍",
+      "外景",
+      "外景",
+      "外景",
+      "外景",
+      "外景"
+    ],
+    "真量": [
+      "开窍",
+      "开窍",
+      "开窍",
+      "外景",
+      "外景",
+      "外景",
+      "外景",
+      "外景"
+    ],
+    "真常": [
+      "开窍",
+      "开窍",
+      "开窍",
+      "外景",
+      "外景",
+      "外景",
+      "外景",
+      "外景"
+    ],
+    "真永": [
+      "外景",
+      "外景",
+      "外景",
+      "外景",
+      "外景",
+      "外景",
+      "外景",
+      "外景"
+    ],
+    "空闻": [
+      "外景",
+      "外景",
+      "外景",
+      "法身",
+      "法身",
+      "法身",
+      "法身",
+      "法身"
+    ],
+    "玄悲": [
+      "法身",
+      "法身",
+      "法身",
+      "法身",
+      "法身",
+      "造化",
+      "造化",
+      "造化"
+    ],
+    "玄心": [
+      "法身",
+      "法身",
+      "法身",
+      "法身",
+      "法身",
+      "法身",
+      "法身",
+      "法身"
+    ]
+  },
+  "stageFallbackCap": [
+    "开窍",
+    "外景",
+    "外景",
+    "法身",
+    "法身",
+    "传说",
+    "造化",
+    "彼岸"
+  ],
+  "questGuides": {
+    "m_shaolin_00": {
+      "poiId": "poi_shaolin",
+      "poiName": "莲台山·少林寺",
+      "buildingId": "sl_zayi",
+      "buildingName": "大斋堂 / 客僧禅房 / 杂役院",
+      "npc": "杂役院管事僧",
+      "action": "先赴大斋堂领斋粮或客僧禅房歇息，再点「杂役院」报到领差事"
+    },
+    "m_shaolin_02": {
+      "poiId": "poi_shaolin",
+      "poiName": "莲台山·少林寺",
+      "buildingId": "sl_yanwu",
+      "buildingName": "演武大殿",
+      "npc": "演武教习",
+      "action": "点「演武大殿」同阶切磋胜 1 场，或在杂役院攒够 30 贡献后于演武大殿结清"
+    },
+    "m_shaolin_01": {
+      "poiId": "poi_shaolin",
+      "poiName": "莲台山·少林寺",
+      "buildingId": "sl_cave",
+      "buildingName": "后山禁地·阿难净土石门",
+      "npc": "巡山戒律僧",
+      "action": "点「后山禁地」或「戒律院」触发巡查，识破并击败混入寺中的「邪派细作」"
+    },
+    "m_shaolin_03": {
+      "poiId": "poi_shaolin",
+      "poiName": "莲台山·少林寺",
+      "buildingId": "sl_luohan",
+      "buildingName": "罗汉堂",
+      "npc": "罗汉堂执事 · 真慧",
+      "action": "点「罗汉堂」挑战罗汉阵考校获胜（或赴方丈院请空闻印证）"
+    },
+    "m_shaolin_04": {
+      "poiId": "poi_shaolin",
+      "poiName": "莲台山·少林寺",
+      "buildingId": "sl_daxiong",
+      "buildingName": "六道轮回广场 / 大雄宝殿",
+      "npc": "六道轮回之主",
+      "action": "点顶部「六道」接取并通关 1 次小世界试炼，或点「大雄宝殿」由佛光接引初试"
+    },
+    "m_shaolin_05": {
+      "poiId": "poi_shaolin",
+      "poiName": "莲台山·少林寺",
+      "buildingId": "sl_fangzhang",
+      "buildingName": "方丈院 / 少林山门",
+      "npc": "少林方丈 · 空闻",
+      "action": "点「方丈院」或「少林山门」辞别空闻领下山路引（可邀真慧同行），西赴瀚海"
+    },
+    "m_hanhai_01": {
+      "poiId": "poi_yuhai",
+      "poiName": "鱼海（小江东）",
+      "buildingId": "yh_inn",
+      "buildingName": "天海源驿站 / 玉门关",
+      "npc": "驿站掌柜",
+      "action": "大地图西行至「玉门关」或进「鱼海」点「天海源驿站 / 胡商驼队总集」打听西域风声"
+    },
+    "m_hanhai_02": {
+      "poiId": "poi_luorihai",
+      "poiName": "落日海（马匪哨）",
+      "buildingId": "yh_pass",
+      "buildingName": "落日海据点 / 鱼海北出贪汗哨关",
+      "npc": "商队向导",
+      "action": "大地图赴「落日海」或进鱼海点「北出贪汗哨关」，迎战并击败「赤沙马贼首领」"
+    },
+    "m_hanhai_03": {
+      "poiId": "poi_yuhai",
+      "poiName": "鱼海（小江东）",
+      "buildingId": "yh_island",
+      "buildingName": "鱼海湖心岛水榭 / 西域密宗客院",
+      "npc": "潜伏密探",
+      "action": "进「鱼海」点「鱼海湖心岛水榭」或「西域密宗客院」，探查并清除魔门暗桩"
+    },
+    "m_hanhai_04": {
+      "poiId": "poi_yuhai",
+      "poiName": "鱼海（小江东）",
+      "buildingId": "yh_lvzhou",
+      "buildingName": "城西绿洲清泉 / 贪汗秘境",
+      "npc": "黑沙教护法 · 沙罗陀",
+      "action": "赴「贪汗」或进鱼海点「城西绿洲清泉」，决战「沙罗陀」夺古碑后东赴神都"
+    },
+    "m_vol3_01": {
+      "poiId": "poi_shendu",
+      "poiName": "神都（大晋皇城）",
+      "buildingId": "sd_gate",
+      "buildingName": "望天门 / 六扇门总衙",
+      "npc": "神都人榜执事",
+      "action": "大地图东归「神都」，进城点「望天门」或「六扇门总衙」登人榜擂台初试锋芒"
+    }
+  },
+  "originalQuests": {
+    "m_shaolin_00": "同人原创引导 · 少林外院起居历练",
+    "m_shaolin_01": "同人原创桥段 · 莲台细作巡查",
+    "m_shaolin_02": "同人原创引导 · 外院杂役演武",
+    "m_shaolin_03": "同人原创桥段 · 罗汉阵入门考校",
+    "m_shaolin_04": "同人原创引导 · 六道初试接引",
+    "m_shaolin_05": "同人原创过渡 · 辞别山门赴瀚海",
+    "m_maoling_01": "同人原创支线 · 茂陵水巷邪修案",
+    "m_shendu_01": "同人原创支线 · 东市密折暗流",
+    "m_side_bandit_01": "同人原创支线 · 洛少官道清匪",
+    "m_side_herb_01": "同人原创支线 · 莲台山采药除猿",
+    "m_hanhai_02": "同人原创首领 · 赤沙马贼首领",
+    "m_hanhai_03": "同人原创桥段 · 鱼海魔门暗桩",
+    "m_hanhai_04": "同人原创首领 · 黑沙教护法沙罗陀",
+    "m_hanhai_side_caravan": "同人原创支线 · 胡商失货追凶",
+    "m_hanhai_side_gu": "同人原创支线 · 金裟古井邪修",
+    "m_vol3_01": "同人原创桥段 · 神都人榜挑战者",
+    "m_vol3_02": "同人原创桥段 · 洗剑阁执剑长老考校",
+    "m_vol3_03": "同人原创首领 · 罗教外景密使",
+    "m_vol3_04": "同人原创首领 · 雪山魔宗护法巴图尔",
+    "m_vol3_side_guangling": "同人原创支线 · 广陵水榭白骨刺客",
+    "m_vol3_side_chunyang": "同人原创支线 · 纯阳护法道人问剑",
+    "m_vol4_01": "同人原创首领 · 东海悍寇头目",
+    "m_vol4_02": "同人原创首领 · 海眼妖圣残卫",
+    "m_vol4_03": "同人原创首领 · 血衣教宗师血手罗刹",
+    "m_vol4_04": "同人原创首领 · 神话黑衣宗师",
+    "m_vol4_side_langya": "同人原创支线 · 琅琊琴魔残影",
+    "m_vol4_side_yuhuang": "同人原创支线 · 玉皇观劫丹邪道",
+    "m_vol5_01": "同人原创首领 · 古井镇守傀儡",
+    "m_vol5_02": "同人原创首领 · 金刚寺密宗法王",
+    "m_vol5_side_lankesi": "同人原创支线 · 兰柯寺业火心魔",
+    "m_vol6_01": "同人原创首领 · 虚空劫灵",
+    "m_vol6_02": "同人原创首领 · 宙光截道使",
+    "m_vol6_03": "同人原创桥段 · 妖圣魔尊联手化身",
+    "m_vol6_side_fusang": "同人原创支线 · 扶桑炎妖将",
+    "m_vol7_01": "同人原创首领 · 九幽血海魔尊",
+    "m_vol7_02": "同人原创首领 · 白莲无生法相",
+    "m_vol7_03": "同人原创首领 · 太古天庭劫煞",
+    "m_vol7_side_dizang": "同人原创支线 · 幽冥蚀魂魔",
+    "m_vol8_01": "同人原创首领 · 彼岸劫影",
+    "sw_snow_temple": "同人原创六道残界 · 雪山古刹密宗妖僧",
+    "sw_sword_tomb": "同人原创六道残界 · 剑冢魔影",
+    "sw_goose_mist": "同人原创六道残界 · 飞雁湖夜雾邪修",
+    "sw_asura_ruin": "同人原创六道残界 · 阿修罗残界战将",
+    "sw_hanhai_ruin": "同人原创六道残界 · 血月沙魔",
+    "sw_zhenwu_tomb": "同人原创六道残界 · 真武疑冢剑灵",
+    "sw_juedao_ruins": "同人原创六道残界 · 绝刀残灵",
+    "sw_lingshan_trial": "同人原创六道残界 · 灵山护法魔罗",
+    "sw_fengshen_fragment": "同人原创六道残界 · 宙光剑煞",
+    "sw_zhenkong_trial": "同人原创六道残界 · 真空劫主",
+    "sw_zhixu_endgame": "同人原创六道残界 · 止虚宿命投影"
+  },
+  "longTermGoals": [
+    {
+      "id": "lt_realm_path",
+      "title": "武道破境 · 六阶登临",
+      "desc": "由蓄气起步，点亮窍穴、凝练法身、登临传说，直至直面苦海彼岸。",
+      "worldName": "真实界 · 长期修行",
+      "milestones": [
+        "蓄气",
+        "开窍",
+        "外景",
+        "法身",
+        "传说",
+        "造化",
+        "彼岸"
+      ]
+    },
+    {
+      "id": "lt_sect_rank",
+      "title": "门派阶位 · 步步高升",
+      "desc": "在门派中积攒贡献、通过考校，由外院杂役晋升至达摩院核心弟子。",
+      "worldName": "莲台山·少林寺 · 长期晋升",
+      "poiId": "poi_shaolin",
+      "targetRankIdx": 4
+    },
+    {
+      "id": "lt_samsara_trials",
+      "title": "六道轮回 · 诸天历练",
+      "desc": "响应六道轮回之主征召，通关至少 3 处诸天小世界试炼，积攒善功兑换奇珍。",
+      "worldName": "六道轮回广场 · 长期试炼",
+      "targetCount": 3
+    }
+  ]
+}
