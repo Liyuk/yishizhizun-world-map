@@ -127,7 +127,6 @@
         ${icon(period.icon)}
         <div><time>${esc(date)}</time><strong>${esc(location)}</strong></div>
         ${window.GameWeather ? window.GameWeather.renderHudBadge(s.weather, window.GameWeather.regionOfPoi(s.currentPoiId)) : ""}
-        ${window.GameTimeline ? window.GameTimeline.renderHudStrip(s) : ""}
       </div>
       <div class="hud-cluster hud-purse">
         <div class="tb-resources">
@@ -141,6 +140,7 @@
           ${action("title", "回主菜单", "exit", "hud-round")}
           <input type="range" min="0" max="1" step="0.01" value="${vol}" data-act="volume" aria-label="音量" />
         </div>
+        ${window.GameTimeline ? `<div class="hud-tracker" aria-label="行程期限">${window.GameTimeline.renderHudStrip(s)}</div>` : ""}
       </div>
       <nav class="hud-cluster hud-strip" aria-label="江湖行止">
         <button type="button" class="hud-strip-btn" data-act="inventory" title="卷册（行囊 · 功法 · 典籍 · 势力 · 任务志）">${icon("codex")}<span>卷册</span></button>

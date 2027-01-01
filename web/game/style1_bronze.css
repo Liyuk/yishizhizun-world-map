@@ -999,3 +999,22 @@
 .guide-banner-actions :is(.btn-ink, .btn-ghost):hover {
   filter: brightness(1.16) !important;
 }
+
+/* ---------- M3 UI 收口：古铜缩放条与右上角期限胶囊 ---------- */
+.map-zoom-btn {
+  border: 1px solid rgba(196, 160, 98, 0.66) !important;
+  background: radial-gradient(circle at 35% 30%, #2b2720, #121210 75%) !important;
+  color: #e6ca8d !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.62) !important;
+}
+.map-zoom-btn:hover,
+.map-zoom-btn:focus-visible {
+  border-color: #e6ca8d !important;
+  color: #f6e6bd !important;
+}
+.hud-tracker .hud-tl-chip {
+  background: rgba(12, 13, 12, 0.82) !important;
+  border: 1px solid rgba(186, 152, 92, 0.46) !important;
+  color: #e1d3b5 !important;
+  box-shadow: none !important;
+}
