@@ -57,6 +57,22 @@
       if (!Number.isFinite(cost[key]) || cost[key] < 0) return fail("花费无效");
       if (balance(key) < cost[key]) return fail(label + "不足，需 " + cost[key]);
     }
+    if (typeof window !== "undefined" && window.GameTrade) {
+      const requested = resolve(choice.effects, context);
+      if (Array.isArray(requested)) {
+        for (const effect of requested) {
+          let id = null, qty = 0;
+          if (effect.type === "addItem" || effect.type === "addTechnique") {
+            id = resolve(effect.id, context) ?? resolve(effect.value, context);
+            qty = effect.qty ?? 1;
+          } else if (effect.type === "rations") {
+            qty = Number(resolve(effect.value, context) ?? effect.amount) || 0;
+            id = FOOD_ID;
+          }
+          if (id && qty > 0 && !window.GameTrade.canFitItem(id, qty)) return fail(window.GameTrade.capacityMessage(id, qty));
+        }
+      }
+    }
     return { ok: true, cost };
   }
 
@@ -67,7 +83,7 @@
     if (key === "silver") gs().addSilver(delta, reason);
     else if (key === "merit") gs().addMerit(delta, reason);
     else if (key === "rations") {
-      if (delta > 0) gs().addItem(FOOD_ID, delta);
+      if (delta > 0) { if (window.GameTrade && !window.GameTrade.canFitItem(FOOD_ID, delta)) return fail(window.GameTrade.capacityMessage(FOOD_ID, delta)); gs().addItem(FOOD_ID, delta); }
       else gs().removeItem(FOOD_ID, -delta);
     } else gs().set({ sectContrib: balance(key) + delta });
     return { ok: true };
@@ -86,7 +102,9 @@
         const qty = effect.qty ?? 1;
         if (!item || !Number.isInteger(qty) || qty < 1 ||
           (effect.type === "addTechnique" && item.category !== "manual")) return fail("未找到可取得的物品或功法");
+        const before = gs().getItemQty(item.id);
         gs().addItem(item.id, qty);
+        if (gs().getItemQty(item.id) < before + qty) return fail(window.GameTrade ? window.GameTrade.capacityMessage(item.id, qty) : "未能取得物品");
         break;
       }
       case "heal":

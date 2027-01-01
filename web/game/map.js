@@ -842,7 +842,9 @@
     flyToPoi(poi.id, true);
     const encounter = () => {
       const events = window.GameEvents;
-      events.presentRoadEncounter(events.rollRoadEncounter(poi, poi.zone_safety), poi);
+      const runNormal = () => events.presentRoadEncounter(events.rollRoadEncounter(poi, poi.zone_safety), poi);
+      if (window.GameTrade && window.GameTrade.maybePresentCargoHazard && window.GameTrade.maybePresentCargoHazard(poi, runNormal)) return;
+      runNormal();
     };
     if (elapsed.samsaraTrigger) window.GameEvents.presentSamsara(encounter);
     else encounter();

@@ -1,0 +1,319 @@
+/* 《一世之尊》跑商与行囊容量 · 青烟墨玉哑光风格 */
+.trade-modal-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.trade-summary-bar {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 12px;
+  background: #141817;
+  border: 1px solid rgba(207, 194, 168, 0.18);
+  border-radius: 6px;
+}
+
+.trade-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.trade-stat span {
+  font-size: 12px;
+  color: var(--paper-mute);
+}
+
+.trade-stat strong {
+  font-size: 14px;
+  color: var(--paper);
+}
+
+.trade-cap-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.trade-cap-track {
+  width: 100%;
+  height: 6px;
+  background: #0b0e0d;
+  border: 1px solid rgba(207, 194, 168, 0.14);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.trade-cap-fill {
+  height: 100%;
+  background: #5ea38c;
+  transition: width 0.2s ease;
+}
+
+.trade-cap-fill.is-full {
+  background: #b83a2d;
+}
+
+.trade-event-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.trade-evt-pill {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--paper-soft);
+  padding: 5px 9px;
+  background: #161b1a;
+  border-left: 2px solid #9e8a62;
+  border-radius: 2px;
+}
+
+.trade-tabs {
+  display: flex;
+  gap: 8px;
+  border-bottom: 1px solid rgba(207, 194, 168, 0.16);
+  padding-bottom: 6px;
+}
+
+.trade-tab {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--paper-mute);
+  padding: 5px 10px;
+  font-size: 13px;
+}
+
+.trade-tab.is-active {
+  color: var(--paper);
+  border-bottom-color: var(--gold);
+}
+
+.trade-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 310px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.trade-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  background: #131716;
+  border: 1px solid rgba(207, 194, 168, 0.14);
+  border-radius: 5px;
+}
+
+.trade-row-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.trade-row-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.trade-row-head strong {
+  font-size: 14px;
+  color: var(--paper);
+}
+
+.trade-badge {
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: #1e2422;
+  border: 1px solid rgba(207, 194, 168, 0.18);
+  color: var(--paper-soft);
+}
+
+.trade-badge.mute {
+  color: var(--paper-mute);
+}
+
+.trade-badge.origin {
+  color: #7dd1b5;
+  border-color: rgba(94, 163, 140, 0.35);
+}
+
+.trade-badge.demand {
+  color: var(--gold-bright);
+  border-color: rgba(212, 175, 103, 0.35);
+}
+
+.trade-badge.sw {
+  color: #b79ce0;
+  border-color: rgba(158, 117, 201, 0.35);
+}
+
+.trade-trend {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.trade-trend.is-up { color: #7dd1b5; }
+.trade-trend.is-down { color: #d9826c; }
+.trade-trend.is-flat { color: var(--paper-mute); }
+
+.trade-row-desc {
+  margin: 0 0 4px;
+  font-size: 12px;
+  color: var(--paper-mute);
+  line-height: 1.4;
+}
+
+.trade-row-meta {
+  font-size: 12px;
+  color: var(--paper-soft);
+}
+
+.trade-row-meta b {
+  color: var(--gold-bright);
+}
+
+.trade-pnl.is-profit { color: #7dd1b5; font-weight: 600; }
+.trade-pnl.is-loss { color: #e07668; font-weight: 600; }
+
+.trade-row-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.trade-btn {
+  padding: 5px 10px !important;
+  font-size: 12px !important;
+  min-width: 56px;
+}
+
+.trade-empty {
+  padding: 18px 12px;
+  text-align: center;
+  color: var(--paper-mute);
+  background: #131716;
+  border: 1px dashed rgba(207, 194, 168, 0.16);
+  border-radius: 5px;
+  margin: 0;
+}
+
+.trade-upgrade-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: #151a19;
+  border: 1px solid rgba(212, 175, 103, 0.25);
+  border-radius: 6px;
+}
+
+.trade-upgrade-card p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--paper-soft);
+}
+
+.trade-subhead {
+  margin: 6px 0 2px;
+  font-size: 13px;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.trade-guide-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  max-height: 190px;
+  overflow-y: auto;
+}
+
+.trade-guide-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 8px;
+  background: #121615;
+  border: 1px solid rgba(207, 194, 168, 0.12);
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.trade-guide-item small {
+  color: var(--paper-mute);
+  font-size: 11px;
+}
+
+.trade-sw-greet {
+  margin: 0;
+  padding: 8px 10px;
+  background: #151918;
+  border-left: 2px solid var(--gold);
+  color: var(--paper-soft);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.trade-sw-note {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--paper-mute);
+}
+
+/* 行囊页签容量条 */
+.bag-capacity-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+  background: #141817;
+  border: 1px solid rgba(207, 194, 168, 0.16);
+  border-radius: 5px;
+}
+
+.bag-capacity-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.bag-capacity-text {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--paper-soft);
+}
+
+.bag-capacity-text strong {
+  color: var(--paper);
+}
+
+.bag-expansion-hint {
+  align-self: center;
+  font-size: 12px;
+  color: var(--paper-soft);
+}
+
+.trade-cap-track { box-sizing: border-box; }
+.trade-summary-bar { gap: 20px; }
+.trade-summary-bar > .trade-stat { min-width: 0; }
+.trade-summary-bar > .trade-stat:first-child,
+.trade-summary-bar > .trade-stat:last-child { white-space: nowrap; }

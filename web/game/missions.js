@@ -1392,7 +1392,7 @@
     if (merit) gs().addMerit(merit, "任务结算 · " + mission.title);
     if (silver) gs().addSilver(silver, "任务赏银");
     const items = (mission.itemRewards || []).slice();
-    items.forEach(({ id, qty }) => gs().addItem(id, qty));
+    items.forEach(({ id, qty }) => gs().addItem(id, qty, "任务奖励", { preserve: true }));
     gs().set({
       activeQuest: null,
       missionProgress: null,
@@ -1435,7 +1435,7 @@
     if (merit + extraMerit) gs().addMerit(merit + extraMerit, "任务结算 · " + quest.title);
     if (silver + extraSilver) gs().addSilver(silver + extraSilver, "任务赏银 · " + quest.title);
     const items = alreadyDone ? [] : (quest.itemRewards || []).slice();
-    items.forEach(({ id, qty }) => gs().addItem(id, qty));
+    items.forEach(({ id, qty }) => gs().addItem(id, qty, "任务奖励", { preserve: true }));
 
     const nextFlags = { ...(gs().get().storyFlags || {}), ["mission:" + quest.id + ":done"]: true };
     if (quest.id === "m_hanhai_01") nextFlags["hanhai:act1"] = true;
@@ -1532,14 +1532,23 @@
         '<p class="small-world-desc">' + esc(mission.step1Intro || mission.desc) + '</p>' +
         '<p class="party-card-sub">目标 · ' + esc(mission.objective) + ' · 赏格：善功 ' + mission.meritReward + ' · 银两 ' + mission.silverReward + '</p>' +
       '</div>',
-      choices: (mission.step1Choices || []).map(ch => ({
+      choices: (function () {
+        const swm = window.GameTrade && window.GameTrade.getSmallWorldMerchant ? window.GameTrade.getSmallWorldMerchant(mission.id) : null;
+        const extra = [];
+        if (swm && swm.hasMerchant) {
+          extra.push({ label: "拜访秘境行商「" + swm.name + "」（跨界买卖）", icon: "silver", tag: "跨界差价", onClick() { window.GameTrade.openSmallWorldMerchantModal(mission.id, () => openSmallWorld(mission.id)); } });
+        } else if (swm && swm.hasMerchant === false) {
+          extra.push({ label: "探查此界商迹（无行商 · 死域考据）", icon: "scroll", tag: "无商", onClick() { window.GameTrade.openSmallWorldMerchantModal(mission.id, () => openSmallWorld(mission.id)); } });
+        }
+        return extra;
+      })().concat((mission.step1Choices || []).map(ch => ({
         label: ch.label,
         icon: "samsara",
         onClick() {
           if (ch.bonusSilver) gs().addSilver(ch.bonusSilver, "小世界搜获");
           openSmallWorldBossStep(mission, ch);
         }
-      })).concat([{ label: "暂退回真实界", icon: "map" }])
+      }))).concat([{ label: "暂退回真实界", icon: "map" }])
     });
   }
 
@@ -1592,7 +1601,7 @@
     if (merit) gs().addMerit(merit, "六道小世界结算 · " + mission.title);
     if (silver) gs().addSilver(silver, "六道小世界赏银");
     const items = (mission.itemRewards || []).slice();
-    items.forEach(({ id, qty }) => gs().addItem(id, qty));
+    items.forEach(({ id, qty }) => gs().addItem(id, qty, "任务奖励", { preserve: true }));
     gs().set({
       activeQuest: null,
       missionProgress: null,
