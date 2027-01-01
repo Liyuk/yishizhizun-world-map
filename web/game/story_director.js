@@ -871,6 +871,93 @@
     return actions;
   }
 
+  function getProgressiveGuide(stateObj) {
+    var s = stateObj || (window.GameState && window.GameState.get ? window.GameState.get() : null) || {};
+    var hist = s.missionHistory || {};
+    var flags = s.storyFlags || {};
+    var dismissed = (s.guideProgress && s.guideProgress.dismissed) || {};
+    var storyStage = Number(s.storyStage) || 0;
+    var leftShaolin = !!(hist.m_shaolin_06 || flags["vol1:completed"] || storyStage >= 1 || (s.currentPoiId && s.currentPoiId !== "poi_shaolin"));
+    var silver = Number(s.silver) || 0;
+    var wins = Number(s.battleStats && s.battleStats.wins) || 0;
+    var realmOrder = ["蓄气", "开窍", "外景", "法身", "传说", "造化", "彼岸"];
+    var realmIdx = Math.max(0, realmOrder.indexOf(s.realm || "蓄气"));
+    var ownsTown = !!(s.town && s.town.owned);
+    var tlState = s.timeline || {};
+    var curDay = Number(s.day) || 1;
+    var samsaraNear = typeof tlState.nextSamsaraDay === "number" && (tlState.nextSamsaraDay - curDay) <= 10;
+
+    var primaryTabs = ["quests", "techniques", "inventory", "guide"];
+    if (leftShaolin) primaryTabs.push("factions", "arsenal");
+    if (leftShaolin && (silver >= 800 || realmIdx >= 1 || storyStage >= 2 || ownsTown)) primaryTabs.push("town");
+    var allTabs = ["inventory", "techniques", "arsenal", "identity", "curios", "factions", "quests", "town", "achievements", "guide"];
+    var collapsedTabs = allTabs.filter(function (k) { return primaryTabs.indexOf(k) < 0; });
+
+    var steps = [];
+    if (!leftShaolin) {
+      steps.push({
+        id: "g_step0_shaolin", stage: 0, badge: "卷一 · 少林聚焦",
+        title: "先练功、备药、推少林主线",
+        body: "初入少林不必急着翻遍全系统，先专心完成少林六幕主线，练熟招式与打通穴窍。",
+        actionLabel: "查看主线", action: { scene: "codex", tab: "quests" }
+      });
+    } else {
+      steps.push({
+        id: "g_step1_travel", stage: 1, badge: "出少林指引 1/5",
+        title: "江湖初行 · 路线选择、盘缠与干粮",
+        body: "下山后选路卡片可权衡官道、山径与水路耗时；远行前务必备足干粮，避免途中断粮掉状态。",
+        actionLabel: "查看行囊", action: { scene: "codex", tab: "inventory" }
+      });
+      if (silver < 180 || (s.currentPoiId && s.currentPoiId !== "poi_shaolin")) {
+        steps.push({
+          id: "g_step2_economy", stage: 2, badge: "出少林指引 2/5",
+          title: "生计与悬赏 · 委托板与跑商",
+          body: "盘缠紧缺或抵达城镇时，可去城镇委托板接悬赏赚银，或在商行买特产带货跑商（满载货物会触发商旅奇遇）。",
+          actionLabel: "查看任务志", action: { scene: "codex", tab: "quests" }
+        });
+      }
+      if (wins >= 2 || samsaraNear || storyStage >= 1) {
+        steps.push({
+          id: "g_step3_power", stage: 3, badge: "出少林指引 3/5",
+          title: "强敌与大限 · 武学修炼、换装与六道",
+          body: "卷二起首领带有破防、蓄势与内耗机制，逼近六道倒计时前记得点通穴窍、换装并赴六道试炼磨砺。",
+          actionLabel: "功法突破", action: { scene: "codex", tab: "techniques" }
+        });
+      }
+      if (silver >= 800 || realmIdx >= 1 || storyStage >= 2 || ownsTown) {
+        steps.push({
+          id: "g_step4_estate", stage: 4, badge: "出少林指引 4/5",
+          title: "基业初成 · 买镇子置业",
+          body: "你已攒下足够本钱与名望，可在「置业派遣」物色合适城镇购置产业，形成长线收益。",
+          actionLabel: "置业派遣", action: { scene: "codex", tab: "town" }
+        });
+      }
+      if (ownsTown) {
+        steps.push({
+          id: "g_step5_dispatch", stage: 5, badge: "出少林指引 5/5",
+          title: "太阁经营 · 镇子派遣与 AI 托管",
+          body: "名下已有镇业，可指派门人执行跑商、巡防与采集，亦可在派遣页开启 AI 托管统筹全局。",
+          actionLabel: "管理派遣", action: { scene: "codex", tab: "town" }
+        });
+      }
+    }
+    var activeStep = null;
+    for (var i = 0; i < steps.length; i++) {
+      if (!dismissed[steps[i].id]) { activeStep = steps[i]; break; }
+    }
+    return { leftShaolin: leftShaolin, primaryTabs: primaryTabs, collapsedTabs: collapsedTabs, steps: steps, activeStep: activeStep };
+  }
+
+  function dismissGuideStep(stepId) {
+    if (!stepId || !window.GameState || !window.GameState.get) return false;
+    var s = window.GameState.get();
+    var gp = (s.guideProgress && typeof s.guideProgress === "object") ? s.guideProgress : { dismissed: {}, seen: {} };
+    var nextDismissed = Object.assign({}, gp.dismissed || {});
+    nextDismissed[stepId] = true;
+    window.GameState.set({ guideProgress: { dismissed: nextDismissed, seen: Object.assign({}, gp.seen || {}) } });
+    return true;
+  }
+
   var api = {
     DEFAULT_SCENARIO_ID: DEFAULT_SCENARIO_ID,
     MAX_PARTY_SIZE: MAX_PARTY_SIZE,
@@ -885,7 +972,9 @@
     isOriginalQuest: isOriginalQuest,
     getOriginalNote: getOriginalNote,
     getLongTermQuests: getLongTermQuests,
-    getShaolinStoryActions: getShaolinStoryActions
+    getShaolinStoryActions: getShaolinStoryActions,
+    getProgressiveGuide: getProgressiveGuide,
+    dismissGuideStep: dismissGuideStep
   };
 
   if (typeof window !== "undefined") window.GameStoryDirector = api;

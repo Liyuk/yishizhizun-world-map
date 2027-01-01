@@ -16,7 +16,8 @@
     const st = (s && s.settings && typeof s.settings === "object") ? s.settings : {};
     return {
       battleMode: modes.has(st.battleMode) ? st.battleMode : "taiwu",
-      rememberBattleMode: st.rememberBattleMode === true
+      rememberBattleMode: st.rememberBattleMode !== false,
+      askBeforeBattle: st.askBeforeBattle === true
     };
   }
 
@@ -70,8 +71,8 @@
       let id;
       if (info.resumed && info.doudizhuState) id = "doudizhu";
       else if (info.restart && sessionChoice) id = sessionChoice;
-      else if (pref.rememberBattleMode) id = pref.battleMode;
-      else id = await choose(bridge.root());
+      else if (pref.askBeforeBattle) id = await choose(bridge.root());
+      else id = pref.battleMode || "taiwu";
       sessionChoice = id;
       if (!bridge.getMatch()) return;
       const mode = modes.get(id);
@@ -93,25 +94,28 @@
   // 设置入口：挂在「存/读档」面板顶部
   function injectSettings() {
     const dialog = document.getElementById("saveLoadDialog");
-    if (!dialog || !dialog.open || dialog.querySelector(".ddz-settings")) return;
+    if (!dialog || !dialog.open || dialog.querySelector(".ddz-leisure-fold")) return;
     const pref = settings();
-    const row = document.createElement("div");
-    row.className = "ddz-settings";
-    row.innerHTML = `<span>战斗方式</span>
-      <select data-ddz-setting data-ui-variant="segmented" aria-label="默认战斗方式">
-        <option value="taiwu">太吾式对决</option>
-        <option value="doudizhu">斗地主轮椅</option>
-      </select>
-      <label><input type="checkbox" data-ddz-remember ${pref.rememberBattleMode ? "checked" : ""}> 开战时不再询问</label>`;
+    const fold = document.createElement("details");
+    fold.className = "ddz-leisure-fold";
+    fold.innerHTML = '<summary>更多 · 闲趣旁支与战斗方式设置</summary>' +
+      '<div class="ddz-settings"><span>战斗方式</span>' +
+      '<select data-ddz-setting data-ui-variant="segmented" aria-label="默认战斗方式">' +
+      '<option value="taiwu">太吾式对决（默认）</option>' +
+      '<option value="doudizhu">斗地主轮椅（闲趣旁支）</option>' +
+      '</select>' +
+      '<label><input type="checkbox" data-ddz-ask ' + (pref.askBeforeBattle ? "checked" : "") + '> 每次开战前询问方式</label></div>';
     const head = dialog.querySelector(".title-scroll-head");
-    if (head) head.after(row); else dialog.prepend(row);
-    const modeSel = row.querySelector("[data-ddz-setting]");
+    if (head) head.after(fold); else dialog.prepend(fold);
+    const modeSel = fold.querySelector("[data-ddz-setting]");
     modeSel.value = pref.battleMode;
     if (window.GameUI && window.GameUI.enhanceSelect) window.GameUI.enhanceSelect(modeSel);
-    row.addEventListener("change", () => {
+    fold.addEventListener("change", () => {
+      const ask = fold.querySelector("[data-ddz-ask]").checked;
       saveSettings({
-        battleMode: row.querySelector("[data-ddz-setting]").value,
-        rememberBattleMode: row.querySelector("[data-ddz-remember]").checked
+        battleMode: fold.querySelector("[data-ddz-setting]").value,
+        askBeforeBattle: ask,
+        rememberBattleMode: !ask
       });
     });
   }

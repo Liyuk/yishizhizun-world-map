@@ -190,9 +190,58 @@
     `;
   }
 
+  function renderGuideBanner() {
+    const s = st();
+    const topbar = $("gameTopbar");
+    if (!topbar || !s) return;
+    let banner = $("gameGuideBanner");
+    const guide = (window.GameStoryDirector && window.GameStoryDirector.getProgressiveGuide)
+      ? window.GameStoryDirector.getProgressiveGuide(s)
+      : null;
+    const step = guide && guide.activeStep;
+    const inMapOrHub = s.scene === "map" || s.scene === "hub" || !s.scene;
+    if (!step || !inMapOrHub) {
+      if (banner) banner.hidden = true;
+      return;
+    }
+    if (!banner) {
+      banner = document.createElement("div");
+      banner.id = "gameGuideBanner";
+      banner.className = "guide-banner";
+      banner.setAttribute("role", "status");
+      topbar.insertAdjacentElement("afterend", banner);
+      banner.addEventListener("click", (ev) => {
+        const dismissBtn = ev.target.closest("[data-guide-dismiss]");
+        if (dismissBtn) {
+          playUi();
+          window.GameStoryDirector?.dismissGuideStep?.(dismissBtn.dataset.guideDismiss);
+          renderGuideBanner();
+          return;
+        }
+        const goBtn = ev.target.closest("[data-guide-go]");
+        if (goBtn) {
+          playUi();
+          const scene = goBtn.dataset.guideGo;
+          const tab = goBtn.dataset.guideTab || undefined;
+          const stepId = goBtn.dataset.guideStep;
+          if (stepId) window.GameStoryDirector?.dismissGuideStep?.(stepId);
+          if (scene && window.GameRouter) window.GameRouter.go(scene, tab ? { tab } : {});
+          renderGuideBanner();
+        }
+      });
+    }
+    banner.hidden = false;
+    const actionBtn = step.action ? '<button type="button" class="btn-ink btn-xs" data-guide-go="' + esc(step.action.scene) + '" data-guide-tab="' + esc(step.action.tab || "") + '" data-guide-step="' + esc(step.id) + '">' + esc(step.actionLabel || "前往") + '</button>' : "";
+    banner.innerHTML = '<span class="seal-tag gold">' + esc(step.badge) + '</span>' +
+      '<strong class="guide-banner-title">' + esc(step.title) + '</strong>' +
+      '<span class="guide-banner-body">' + esc(step.body) + '</span>' +
+      '<span class="guide-banner-actions">' + actionBtn + '<button type="button" class="btn-ghost btn-xs" data-guide-dismiss="' + esc(step.id) + '">已知晓</button></span>';
+  }
+
   function render() {
     renderTopbar();
     renderPartyDrawer();
+    renderGuideBanner();
   }
 
   function togglePartyDrawer(open) {

@@ -19,6 +19,7 @@
   };
   let guideCache = null;
   let guideLoading = false;
+  let showAllTabs = false;
   const categories = { cuipo: "摧破", huti: "护体", qingling: "轻灵", tiaoxi: "调息" };
   const EQUIP_SLOTS = [
     { id: "weaponShort", label: "短兵" },
@@ -1576,6 +1577,28 @@
         topTabs.append(topBtn);
       }
     }
+    const moreBtn = node("button", "tab-chip tab-more-toggle", "更多 ▾");
+    moreBtn.type = "button";
+    moreBtn.dataset.toggleMoreTabs = "1";
+    nav.append(moreBtn);
+    if (topTabs) {
+      const topMore = node("button", "tab-more-toggle", "更多 ▾");
+      topMore.type = "button";
+      topMore.dataset.toggleMoreTabs = "1";
+      topTabs.append(topMore);
+      topTabs.addEventListener("click", event => {
+        if (event.target.closest("[data-toggle-more-tabs]")) {
+          showAllTabs = !showAllTabs;
+          syncTabVisibility();
+        }
+      });
+    }
+    nav.addEventListener("click", event => {
+      if (event.target.closest("[data-toggle-more-tabs]")) {
+        showAllTabs = !showAllTabs;
+        syncTabVisibility();
+      }
+    });
     function updateHover(event, leaving) {
       const from = event.target.closest("[data-preview-item]");
       const to = event.relatedTarget?.closest?.("[data-preview-item]");
@@ -1610,9 +1633,33 @@
       if (shouldRender) render();
     });
     window.GameState.subscribe(() => {
-      if (root.classList.contains("is-active") && document.getElementById("gameScroll").open) render();
+      if (root.classList.contains("is-active") && document.getElementById("gameScroll").open) {
+        render();
+        syncTabVisibility();
+      }
     });
     render();
+    syncTabVisibility();
+  }
+
+  function syncTabVisibility() {
+    const guide = window.GameStoryDirector && window.GameStoryDirector.getProgressiveGuide
+      ? window.GameStoryDirector.getProgressiveGuide(window.GameState?.get())
+      : null;
+    const collapsed = guide && Array.isArray(guide.collapsedTabs) ? guide.collapsedTabs : [];
+    if (collapsed.includes(tab)) showAllTabs = true;
+    const containers = [root?.querySelector(".panel-tabs"), document.querySelector("#gameScroll .scroll-top-tabs")].filter(Boolean);
+    containers.forEach(box => {
+      box.querySelectorAll("button[data-tab]").forEach(btn => {
+        const hidden = !showAllTabs && collapsed.includes(btn.dataset.tab);
+        btn.style.display = hidden ? "none" : "";
+      });
+      const toggle = box.querySelector("[data-toggle-more-tabs]");
+      if (toggle) {
+        toggle.style.display = collapsed.length ? "" : "none";
+        toggle.textContent = showAllTabs ? "收起 ▴" : ("更多 (" + collapsed.length + ") ▾");
+      }
+    });
   }
 
   function onEnter(opts = {}) {
@@ -1621,6 +1668,7 @@
       memberId = opts.memberId;
     }
     render();
+    syncTabVisibility();
   }
 
   window.GameCodex = { init, onEnter, render };

@@ -129,6 +129,7 @@
     drawnMissionId: null,
     samsaraClaimedNodes: {},
     samsaraReturnContext: null,
+    guideProgress: { dismissed: {}, seen: {} },
     storyFlags: {},
     sectContrib: 0,
     sectId: "fac_shaolin",
@@ -565,6 +566,8 @@
     if (!state.tradeCargo || typeof state.tradeCargo !== "object" || Array.isArray(state.tradeCargo)) state.tradeCargo = {};
     if (!state.samsaraClaimedNodes || typeof state.samsaraClaimedNodes !== "object" || Array.isArray(state.samsaraClaimedNodes)) state.samsaraClaimedNodes = {};
     if (state.samsaraReturnContext && typeof state.samsaraReturnContext !== "object") state.samsaraReturnContext = null;
+    if (!state.guideProgress || typeof state.guideProgress !== "object" || Array.isArray(state.guideProgress)) state.guideProgress = { dismissed: {}, seen: {} };
+    else { state.guideProgress.dismissed = state.guideProgress.dismissed || {}; state.guideProgress.seen = state.guideProgress.seen || {}; }
     if (!state.tradeMarket || typeof state.tradeMarket !== "object") state.tradeMarket = { lastDecayDay: 1, saturation: {}, stockUsed: {}, swVisit: {} };
     if (!state.questStats || typeof state.questStats !== "object") {
       state.questStats = { completed: 0, failed: 0 };
