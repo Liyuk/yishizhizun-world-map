@@ -191,15 +191,47 @@
         total += value;
       });
     } while (total < 330 || total > 360);
-    return { attrs: attrs, destiny: DESTINIES[Math.floor(Math.random() * DESTINIES.length)] };
+    if (window.GameTalents && window.GameTalents.rollCreationTraits) {
+      var rolled = window.GameTalents.rollCreationTraits();
+      var primary = rolled.traits[0];
+      return {
+        attrs: attrs,
+        traitIds: rolled.traitIds,
+        traits: rolled.traits,
+        destiny: [rolled.primaryName, primary ? primary.desc : "诸天因果初定"]
+      };
+    }
+    return { attrs: attrs, traitIds: [], traits: [], destiny: DESTINIES[Math.floor(Math.random() * DESTINIES.length)] };
   }
 
+  var rerollsLeft = 5;
+
   function renderFate() {
-    $("titleFate").innerHTML =
-      '<p class="title-destiny"><strong>' + esc(fate.destiny[0]) + '</strong> ' + esc(fate.destiny[1]) + '</p>' +
+    var traitsHtml = "";
+    if (fate.traits && fate.traits.length && window.GameTalents) {
+      traitsHtml = '<div class="title-traits-grid">' + fate.traits.map(function (tr) {
+        var tier = window.GameTalents.getTier(tr.tier);
+        var mods = window.GameTalents.formatEffects(tr.effects).join(" · ");
+        var polLabel = tr.polarity === "positive" ? "吉" : tr.polarity === "negative" ? "凶" : "奇";
+        return '<div class="title-trait-card is-' + esc(tr.polarity) + '" title="' + esc(tr.desc + " | " + (tr.acquireHint || "")) + '">' +
+          '<div class="title-trait-head"><span class="trait-polarity-dot"></span><strong>' + esc(tr.name) + '</strong>' +
+          '<span class="trait-tier-tag tier-' + esc(tr.tier) + '">' + esc(tier.name) + '</span>' +
+          '<small>' + polLabel + '</small></div>' +
+          '<div class="title-trait-desc">' + esc(tr.desc) + '</div>' +
+          '<div class="title-trait-mods">' + esc(mods) + '</div>' +
+          '</div>';
+      }).join("") + '</div>';
+    } else {
+      traitsHtml = '<p class="title-destiny"><strong>' + esc(fate.destiny[0]) + '</strong> ' + esc(fate.destiny[1]) + '</p>';
+    }
+    $("titleFate").innerHTML = traitsHtml +
       '<dl class="title-attrs">' + window.GameState.ATTR_META.map(function (attr) {
         return '<div><dt>' + esc(attr.name) + '</dt><dd>' + fate.attrs[attr.key] + '</dd></div>';
       }).join("") + '</dl>';
+    var cnt = $("titleRerollCount");
+    var btn = modal && modal.querySelector('[data-act="reroll"]');
+    if (cnt) cnt.textContent = "剩余重掷 " + rerollsLeft + "/5";
+    if (btn) btn.disabled = rerollsLeft <= 0;
   }
 
   function spawnOptions() {
@@ -218,6 +250,7 @@
   }
 
   function renderCreate() {
+    rerollsLeft = 5;
     fate = rollFate();
     portraits = window.GameState.getCreationPortraits();
     chosenPortrait = "";
@@ -237,6 +270,7 @@
           }).join("") + '</div></details>' : '') + '</section>' +
       '<section class="title-roll" aria-labelledby="titleFateHeading">' +
         '<div class="title-roll-head"><h3 id="titleFateHeading">先天命格</h3>' +
+        '<span id="titleRerollCount" class="title-reroll-count">剩余重掷 5/5</span>' +
         '<button type="button" class="btn-ink" data-act="reroll">重掷命格</button></div>' +
         '<div id="titleFate" aria-live="polite" aria-atomic="true"></div></section>' +
       '<div class="title-field"><label for="titleSpawn">启程地点</label>' +
@@ -263,6 +297,7 @@
       portrait: chosenPortrait,
       attrs: fate.attrs,
       destinyTrait: fate.destiny[0],
+      innateTraits: fate.traitIds || [],
       spawnPoiId: $("titleSpawn").value,
       timelineMode: $("titleTimeline").value
     });
@@ -413,7 +448,7 @@
     }
     else if (act === "copy-uid") copyUid();
     else if (act === "close-modal") closeModal();
-    else if (act === "reroll") { fate = rollFate(); renderFate(); }
+    else if (act === "reroll") { if (rerollsLeft > 0) { rerollsLeft -= 1; fate = rollFate(); renderFate(); } }
     else if (act === "random-portrait") { choosePortrait(); renderPortrait(); }
     else if (act === "pick-portrait") { chosenPortrait = portraits[actEl.dataset.portrait].portrait; renderPortrait(); }
     else if (act === "create-confirm") startNewGame();

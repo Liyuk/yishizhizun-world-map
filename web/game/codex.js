@@ -237,7 +237,57 @@
     );
     vitals.append(statusRow);
     doll.append(box, name, vitals);
-    if (!memberId && window.GameState.getDestinyPerk) {
+    if (!memberId && window.GameTalents) {
+      const T = window.GameTalents;
+      const traitIds = T.normalizeTraits(s.innateTraits, s.destinyTrait || s.originLabel);
+      const traitSec = node("div", "talents-section");
+      const tHead = node("div", "talents-section-head");
+      tHead.append(node("strong", "", "先天命格"), node("span", "", traitIds.length + " 枚"));
+      const tList = node("div", "trait-list");
+      traitIds.forEach(id => {
+        const tr = T.getTrait(id);
+        if (!tr) return;
+        const tier = T.getTier(tr.tier);
+        const chip = node("span", "trait-chip is-" + tr.polarity);
+        const mods = T.formatEffects(tr.effects).join(" · ");
+        chip.title = tr.desc + (mods ? " | 效果：" + mods : "") + (tr.acquireHint ? " | 途径：" + tr.acquireHint : "");
+        chip.append(
+          node("span", "trait-polarity-dot", ""),
+          node("span", "trait-tier-tag tier-" + tr.tier, tier.name),
+          node("span", "", tr.name)
+        );
+        tList.append(chip);
+      });
+      traitSec.append(tHead, tList);
+      doll.append(traitSec);
+
+      const unlocked = Array.isArray(s.learnedTalents) ? s.learnedTalents : [];
+      const active = Array.isArray(s.activeTalents) ? s.activeTalents : [];
+      const maxActive = (T.getData && T.getData().maxActiveTalents) || 6;
+      const talSec = node("div", "talents-section");
+      const lHead = node("div", "talents-section-head");
+      lHead.append(node("strong", "", "后天天赋 · 心得"), node("span", "", "已启用 " + active.length + "/" + maxActive + " · 已悟 " + unlocked.length + "/" + T.listTalents().length));
+      const lList = node("div", "trait-list");
+      const showList = unlocked.length ? unlocked.map(id => T.getTalent(id)).filter(Boolean) : T.listTalents().slice(0, 4);
+      showList.forEach(tal => {
+        const isUnlocked = unlocked.includes(tal.id);
+        const isActive = active.includes(tal.id);
+        const tier = T.getTier(tal.tier);
+        const btn = node("button", "talent-chip" + (isActive ? " is-active" : "") + (!isUnlocked ? " is-locked" : ""));
+        btn.type = "button";
+        if (isUnlocked) btn.dataset.toggleTalent = tal.id;
+        else btn.disabled = true;
+        const mods = T.formatEffects(tal.effects).join(" · ");
+        btn.title = tal.schoolName + " · " + tal.desc + " | 效果：" + mods + " | 解锁：" + tal.unlockText + (isUnlocked ? " | 点击切换启用/停用" : "");
+        btn.append(
+          node("span", "trait-tier-tag tier-" + tal.tier, tier.name),
+          node("span", "", tal.name + (isActive ? " · 运" : !isUnlocked ? " · 未悟" : ""))
+        );
+        lList.append(btn);
+      });
+      talSec.append(lHead, lList);
+      doll.append(talSec);
+    } else if (!memberId && window.GameState.getDestinyPerk) {
       const dp = window.GameState.getDestinyPerk();
       if (dp) {
         const dpEl = node("div", "destiny-perk-banner");
@@ -386,6 +436,19 @@
       }
       head.append(label);
       card.append(head, node("div", "shop-item-desc", item.desc || item.tier || ""));
+      if (Array.isArray(item.affixes) && item.affixes.length && window.GameTalents) {
+        const afBox = node("div", "item-affix-list");
+        item.affixes.forEach(af => {
+          const tier = window.GameTalents.getTier(af.tier);
+          const rowEl = node("div", "item-affix-row tier-text-" + af.tier);
+          rowEl.append(
+            node("span", "affix-tier-tag tier-" + af.tier, tier.name),
+            node("span", "", af.name + " · " + (window.GameTalents.STAT_LABELS[af.stat] || af.stat) + " " + (af.kind === "pct" ? (af.value >= 0 ? "+" : "") + Math.round(af.value * 100) + "%" : (af.value >= 0 ? "+" : "") + Math.round(af.value)))
+          );
+          afBox.append(rowEl);
+        });
+        card.append(afBox);
+      }
       const actions = node("div", "bag-actions");
       if (canEquip(item)) {
         const eq = node("button", "btn-gold", "装备");
@@ -954,6 +1017,11 @@
   }
 
   function handleAction(btn) {
+    if (btn.dataset.toggleTalent && window.GameState?.toggleActiveTalent) {
+      const ok = window.GameState.toggleActiveTalent(btn.dataset.toggleTalent);
+      if (!ok) toast("最多同时启用 6 枚后天心得");
+      return true;
+    }
     if (btn.dataset.questFilter) {
       questFilter = btn.dataset.questFilter;
       return true;

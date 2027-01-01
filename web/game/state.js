@@ -144,6 +144,10 @@
     currentPoiId: "poi_shaolin",
     name: "",
     destinyTrait: null,
+    innateTraits: [],
+    learnedTalents: [],
+    activeTalents: [],
+    itemAffixes: {},
     timelineMode: "main_shaolin",
     activeL2Id: null,
     ownedIds: [],
@@ -297,13 +301,47 @@
     emit("factionRep", { facId: facId, delta: delta, total: rep[facId], reason: reason || "" });
     return rep[facId];
   }
+  function getTalentMods() {
+    if (!window.GameTalents) return null;
+    var traits = window.GameTalents.normalizeTraits(state.innateTraits, state.destinyTrait || state.originLabel);
+    var active = Array.isArray(state.activeTalents) ? state.activeTalents : [];
+    var gearAffixSets = [];
+    var weaponKinds = [];
+    EQUIP_SLOTS.forEach(function (slot) {
+      var id = state.equipment && state.equipment[slot];
+      if (!id) return;
+      var af = state.itemAffixes && state.itemAffixes[id];
+      if (af && Array.isArray(af.affixes)) gearAffixSets.push(af.affixes);
+      var it = itemsApi() && itemsApi().getItem ? itemsApi().getItem(id) : null;
+      if (it && slot.indexOf("weapon") === 0) {
+        var blob = ((it.name || "") + " " + (it.weaponType || "") + " " + (it.weaponKind || "")).toLowerCase();
+        if (/刀|blade/.test(blob)) weaponKinds.push("blade");
+        if (/剑|sword/.test(blob)) weaponKinds.push("sword");
+        if (/匕|短|dagger/.test(blob)) weaponKinds.push("dagger");
+        if (/拳|掌|指|爪|fist/.test(blob)) weaponKinds.push("fist");
+        if (/棍|杖|staff/.test(blob)) weaponKinds.push("staff");
+        if (/枪|戟|spear|polearm/.test(blob)) weaponKinds.push("spear");
+      }
+    });
+    return window.GameTalents.aggregateModifiers({
+      traitIds: traits,
+      activeTalentIds: active,
+      gearAffixSets: gearAffixSets,
+      weaponKinds: weaponKinds
+    });
+  }
   function getShopDiscount() {
-    var p = getDestinyPerk();
-    var destiny = (p && p.shopDiscount) ? p.shopDiscount : 1;
+    var tm = getTalentMods();
+    var destiny = tm ? Math.max(0.65, 1 + (tm.economy.shopDiscountDelta || 0)) : ((getDestinyPerk()?.shopDiscount) || 1);
     var sect = getSectRankInfo().discount || 1;
     return Math.max(0.55, Number((destiny * sect).toFixed(2)));
   }
-  function getTravelRationFactor() { var p = getDestinyPerk(); return (p && p.rationMul) ? p.rationMul : 1; }
+  function getTravelRationFactor() {
+    var tm = getTalentMods();
+    if (tm) return Math.max(0.45, Number((1 + (tm.economy.rationMulDelta || 0)).toFixed(2)));
+    var p = getDestinyPerk();
+    return (p && p.rationMul) ? p.rationMul : 1;
+  }
   var STAGE1_CANON_REALMS = {
     "孟奇": "蓄气", "苏孟": "蓄气", "真定": "蓄气",
     "江芷微": "开窍", "齐正言": "开窍", "阮玉书": "开窍",
@@ -439,6 +477,17 @@
       state.equippedTechniques.huti = "orig_tech_pine_guard";
     }
     state.inventory.forEach(function (row) { rememberOwned(row.id); });
+    if (window.GameTalents && window.GameTalents.rollItemAffixes) {
+      EQUIP_SLOTS.forEach(function (slot) {
+        var eqId = state.equipment && state.equipment[slot];
+        if (!eqId) return;
+        if (!state.itemAffixes) state.itemAffixes = {};
+        if (!state.itemAffixes[eqId]) {
+          var eqItem = itemsApi() && itemsApi().getItem ? itemsApi().getItem(eqId) : null;
+          if (eqItem) state.itemAffixes[eqId] = window.GameTalents.rollItemAffixes(eqItem, { slot: slot });
+        }
+      });
+    }
   }
 
   function migrateOwnedIntoInventory() {
@@ -534,6 +583,10 @@
       activeL2Id: window.WORLD_DATA?.interior_maps?.[spawnPoiId] ? spawnPoiId : null,
       attrs: profile.attrs || { gengu: 56, bili: 56, shenfa: 56, zhenqi: 56, wuxing: 56, dingli: 56 },
       destinyTrait: profile.destinyTrait || null,
+      innateTraits: window.GameTalents ? window.GameTalents.normalizeTraits(profile.innateTraits, profile.destinyTrait) : [],
+      learnedTalents: [],
+      activeTalents: [],
+      itemAffixes: {},
       timelineMode: profile.timelineMode === "free_wanderer" ? "free_wanderer" : "main_shaolin"
     } : resolveLegacyProfile(profile);
     if (cfg.currentPoiId === "poi_shaolin") {
@@ -600,6 +653,18 @@
     packInitialized = true;
     syncCalendar(snapshot.calendar || (fresh ? defaults.calendar : legacyCalendar(snapshot.day, snapshot.shichen)));
     state.attrs = normalizeAttrs(snapshot.attrs, state.origin, state.originLabel);
+    state.itemAffixes = (snapshot.itemAffixes && typeof snapshot.itemAffixes === "object") ? Object.assign({}, snapshot.itemAffixes) : (state.itemAffixes || {});
+    if (window.GameTalents && window.GameTalents.migrateItemAffixes) state.itemAffixes = window.GameTalents.migrateItemAffixes(state.itemAffixes);
+    if (window.GameTalents) {
+      state.innateTraits = window.GameTalents.normalizeTraits(snapshot.innateTraits, state.destinyTrait || state.originLabel);
+      if (!state.innateTraits.length && fresh) {
+        var rolled = window.GameTalents.rollCreationTraits();
+        state.innateTraits = rolled.traitIds;
+        if (!state.destinyTrait) state.destinyTrait = rolled.primaryName;
+      }
+      state.learnedTalents = Array.isArray(snapshot.learnedTalents) ? snapshot.learnedTalents.slice() : [];
+      state.activeTalents = Array.isArray(snapshot.activeTalents) ? snapshot.activeTalents.slice(0, 6) : state.learnedTalents.slice(0, 6);
+    }
     state.lastSamsaraDay = milestone(snapshot.lastSamsaraDay);
     state.samsaraPromptedDay = Math.max(milestone(snapshot.samsaraPromptedDay), state.lastSamsaraDay);
     return publish();
@@ -1182,16 +1247,48 @@
 
     var realmName = REALM_ORDER[realmIndex(member.realm)] || "蓄气";
     var statCap = REALM_STAT_CAPS[realmName] || 160;
+    var isHero = !memberId || memberId === state.protagonistId;
+    var talentMod = null;
+    if (isHero && window.GameTalents) {
+      var heroAffixSets = [];
+      var heroWeaponKinds = [];
+      EQUIP_SLOTS.forEach(function (slot) {
+        var eqId = equipment[slot];
+        if (!eqId) return;
+        var af = state.itemAffixes && state.itemAffixes[eqId];
+        if (af && Array.isArray(af.affixes)) {
+          // Only pass percentage/special affixes here because flat affixes are already merged in item.stats
+          heroAffixSets.push(af.affixes.filter(function (a) { return a.kind === "pct"; }));
+        }
+        var it = resolveGear(eqId);
+        if (it && slot.indexOf("weapon") === 0) {
+          var blob = ((it.name || "") + " " + (it.weaponType || "") + " " + (it.weaponKind || "")).toLowerCase();
+          if (/刀|blade/.test(blob)) heroWeaponKinds.push("blade");
+          if (/剑|sword/.test(blob)) heroWeaponKinds.push("sword");
+          if (/匕|短|dagger/.test(blob)) heroWeaponKinds.push("dagger");
+          if (/拳|掌|指|爪|fist/.test(blob)) heroWeaponKinds.push("fist");
+          if (/棍|杖|staff/.test(blob)) heroWeaponKinds.push("staff");
+          if (/枪|戟|spear|polearm/.test(blob)) heroWeaponKinds.push("spear");
+        }
+      });
+      talentMod = window.GameTalents.aggregateModifiers({
+        traitIds: window.GameTalents.normalizeTraits(state.innateTraits, state.destinyTrait || state.originLabel),
+        activeTalentIds: state.activeTalents || [],
+        gearAffixSets: heroAffixSets,
+        weaponKinds: heroWeaponKinds
+      });
+    }
+    var traitFlat = (talentMod && talentMod.flatAttrs) || {};
     ATTR_META.forEach(function (meta) {
       var key = meta.key;
       realm[key] = level * (key === "gengu" || key === "zhenqi" ? 2 : 1) + (points[key] || 0);
       gear[key] = gear[key] || 0;
       art[key] = art[key] || 0;
-      attrs[key] = Math.min(statCap, base[key] + realm[key] + gear[key] + art[key]);
+      attrs[key] = Math.max(10, Math.min(statCap, base[key] + realm[key] + gear[key] + art[key] + (traitFlat[key] || 0)));
     });
     var result = {
       attrs: attrs,
-      breakdown: { base: base, realm: realm, gear: gear, art: art },
+      breakdown: { base: base, realm: realm, gear: gear, art: art, talent: traitFlat },
       maxHp: 30 + attrs.gengu * 5,
       maxGuard: 30 + attrs.zhenqi * 5,
       outerAtk: attrs.bili * 2,
@@ -1204,31 +1301,22 @@
       weapons: weapons
     };
     Object.keys(result).forEach(function (key) {
-      if (typeof result[key] === "number") result[key] += (gear[key] || 0) + (art[key] || 0);
-    });
-    if (!memberId || memberId === state.protagonistId) {
-      var dp = getDestinyPerk();
-      if (dp) {
-        if (dp.maxHpMul) result.maxHp = Math.round(result.maxHp * (1 + dp.maxHpMul));
-        if (dp.maxGuardMul) result.maxGuard = Math.round(result.maxGuard * (1 + dp.maxGuardMul));
-        if (dp.outerAtkMul) result.outerAtk = Math.round(result.outerAtk * (1 + dp.outerAtkMul));
-        if (dp.innerAtkMul) result.innerAtk = Math.round(result.innerAtk * (1 + dp.innerAtkMul));
-        if (dp.speedMul) result.speed = Math.round(result.speed * (1 + dp.speedMul));
-        if (dp.qiRateMul) result.qiRate = Math.round(result.qiRate * (1 + dp.qiRateMul));
-        if (dp.pierceMul) result.pierce = Math.round(result.pierce * (1 + dp.pierceMul));
-        if (dp.resistSealMul) result.resistSeal = Math.round(result.resistSeal * (1 + dp.resistSealMul));
-        if (dp.weaponAtkMul && dp.weaponKinds && dp.weaponKinds.length) {
-          var wIds = [weapons.weaponShort?.id, weapons.weaponMid?.id, weapons.weaponLong?.id].filter(Boolean);
-          var matched = wIds.some(function (wid) {
-            var it = itemsApi()?.getItem(wid);
-            var blob = ((it && it.name) || "") + " " + ((it && it.weaponKind) || "");
-            return dp.weaponKinds.some(function (k) {
-              return (k === "blade" && /刀|blade/i.test(blob)) || (k === "sword" && /剑|sword/i.test(blob)) || (k === "dagger" && /匕|短|dagger/i.test(blob));
-            });
-          });
-          if (matched) result.outerAtk = Math.round(result.outerAtk * (1 + dp.weaponAtkMul));
-        }
+      if (typeof result[key] === "number") {
+        result[key] += (gear[key] || 0) + (art[key] || 0) + ((talentMod && talentMod.flatStats[key]) || 0);
       }
+    });
+    if (isHero && talentMod) {
+      var pct = talentMod.pctStats;
+      if (pct.maxHpPct) result.maxHp = Math.max(40, Math.round(result.maxHp * (1 + pct.maxHpPct)));
+      if (pct.maxGuardPct) result.maxGuard = Math.max(30, Math.round(result.maxGuard * (1 + pct.maxGuardPct)));
+      if (pct.outerAtkPct || pct.weaponAtkPct) result.outerAtk = Math.max(10, Math.round(result.outerAtk * (1 + (pct.outerAtkPct || 0) + (pct.weaponAtkPct || 0))));
+      if (pct.innerAtkPct) result.innerAtk = Math.max(10, Math.round(result.innerAtk * (1 + pct.innerAtkPct)));
+      if (pct.speedPct) result.speed = Math.max(10, Math.round(result.speed * (1 + pct.speedPct)));
+      if (pct.qiRatePct) result.qiRate = Math.max(4, Math.round(result.qiRate * (1 + pct.qiRatePct)));
+      if (pct.piercePct) result.pierce = Math.max(4, Math.round(result.pierce * (1 + pct.piercePct)));
+      if (pct.dodgePct) result.dodge = Math.max(4, Math.round(result.dodge * (1 + pct.dodgePct)));
+      if (pct.resistSealPct) result.resistSeal = Math.max(5, Math.round(result.resistSeal * (1 + pct.resistSealPct)));
+      result.talentMods = talentMod;
     }
     return result;
   }
@@ -1351,6 +1439,7 @@
     var elapsed = advanceTime(cost.shichen, "breakthrough", { realm: next, battle: battle, merit: state.merit - cost.merit });
     var fresh = getComputedStats();
     set({ outerMax: fresh.maxHp, innerMax: fresh.maxHp, outerHp: fresh.maxHp, innerHp: fresh.maxHp, guardHp: fresh.maxGuard });
+    syncTalentsAndTraits();
     emit("breakthrough", { from: current, to: next, ...cost });
     return { ok: true, from: current, to: next, ...elapsed, message: "突破成功，踏入「" + next + "」，属性上限跃升至 " + (REALM_STAT_CAPS[next] || 160) };
   }
@@ -1439,7 +1528,93 @@
     return { ok: true, qty: 2 };
   }
 
+  function syncTalentsAndTraits() {
+    if (!window.GameTalents) return { newlyUnlocked: [], addedTraits: [], removedTraits: [] };
+    var practices = listPracticeTechniques().map(function (t) {
+      return { name: t.name || t.id, value: getTechniquePractice(t) };
+    });
+    var ctx = {
+      wins: Number(state.combatWins) || 0,
+      realmIdx: realmIndex(state.realm),
+      sectRank: Number(state.sectRank) || 0,
+      acupointCount: Array.isArray(state.acupoints) ? state.acupoints.length : 0,
+      questsCompleted: Number(state.questStats && state.questStats.completed) || 0,
+      silver: Number(state.silver) || 0,
+      practices: practices
+    };
+    var talRes = window.GameTalents.evaluateTalentUnlocks(ctx, state.learnedTalents, state.activeTalents);
+    var trRes = window.GameTalents.evolveTraits(ctx, state.innateTraits);
+    var changed = talRes.newlyUnlocked.length > 0 || trRes.added.length > 0 || trRes.removed.length > 0;
+    if (changed) {
+      set({
+        learnedTalents: talRes.unlockedIds,
+        activeTalents: talRes.activeIds,
+        innateTraits: trRes.traitIds
+      });
+    }
+    return { newlyUnlocked: talRes.newlyUnlocked, addedTraits: trRes.added, removedTraits: trRes.removed };
+  }
+
+  function toggleActiveTalent(talentId) {
+    if (!window.GameTalents) return false;
+    var unlocked = Array.isArray(state.learnedTalents) ? state.learnedTalents : [];
+    if (unlocked.indexOf(talentId) < 0) return false;
+    var active = Array.isArray(state.activeTalents) ? state.activeTalents.slice() : [];
+    var idx = active.indexOf(talentId);
+    if (idx >= 0) {
+      active.splice(idx, 1);
+    } else {
+      var maxActive = (window.GameTalents.getData && window.GameTalents.getData().maxActiveTalents) || 6;
+      if (active.length >= maxActive) return false;
+      active.push(talentId);
+    }
+    set({ activeTalents: active });
+    return true;
+  }
+
+  function grantTrait(traitId, replaceMutex) {
+    if (!window.GameTalents) return { changed: false };
+    var res = window.GameTalents.grantTrait(state.innateTraits, traitId, replaceMutex);
+    if (res.changed) set({ innateTraits: res.traitIds });
+    return res;
+  }
+
+  function removeTrait(traitId) {
+    if (!window.GameTalents) return { changed: false };
+    var res = window.GameTalents.removeTrait(state.innateTraits, traitId);
+    if (res.changed) set({ innateTraits: res.traitIds });
+    return res;
+  }
+
+  function getItemAffixData(id) {
+    return (state.itemAffixes && state.itemAffixes[id]) || null;
+  }
+
+  function setItemAffixData(id, data) {
+    if (!id || !data) return;
+    var next = Object.assign({}, state.itemAffixes || {});
+    next[id] = data;
+    set({ itemAffixes: next });
+  }
+
+  function addRolledItem(baseId, opts) {
+    var api = itemsApi();
+    if (!api || !api.rollEquipmentInstance) return null;
+    var rolled = api.rollEquipmentInstance(baseId, opts);
+    if (!rolled) return null;
+    addItem(rolled.id, 1);
+    return rolled;
+  }
+
   window.GameState = {
+    getTalentMods: getTalentMods,
+    syncTalentsAndTraits: syncTalentsAndTraits,
+    toggleActiveTalent: toggleActiveTalent,
+    grantTrait: grantTrait,
+    removeTrait: removeTrait,
+    getItemAffixData: getItemAffixData,
+    setItemAffixData: setItemAffixData,
+    addRolledItem: addRolledItem,
     get: get,
     set: set,
     restore: restore,

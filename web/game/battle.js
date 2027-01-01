@@ -917,6 +917,7 @@
     }
     if (match.winner === "left") {
       state().set({ combatWins: (Number(state().get().combatWins) || 0) + 1 });
+      if (state().syncTalentsAndTraits) state().syncTalentsAndTraits();
       if (mode === "free") {
         if (missionContext?.type === "sect_spar") {
           state().set({ sectContrib: state().get().sectContrib + 10 });
