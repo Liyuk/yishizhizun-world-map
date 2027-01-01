@@ -1459,6 +1459,7 @@
       storyFlags: { ...(s.storyFlags || {}), ["mission:" + id + ":accepted"]: true }
     });
     gs().emit("quest", mission);
+    if (window.EngineCore && window.EngineCore.plugins) window.EngineCore.plugins.runHook("onQuestEvent", { type: "accepted", questId: id, quest: mission });
     return { ok: true, mission };
   }
 
@@ -1634,6 +1635,7 @@
         }
       ]
     });
+    if (window.EngineCore && window.EngineCore.plugins) window.EngineCore.plugins.runHook("onQuestEvent", { type: "completed", questId: quest.id, quest: quest, nextQuest: nextQuest });
     return { ok: true, quest, nextQuest };
   }
 
@@ -1725,6 +1727,7 @@
     if (silver) gs().addSilver(silver, "六道小世界赏银");
     const items = (mission.itemRewards || []).slice();
     items.forEach(({ id, qty }) => gs().addItem(id, qty, "任务奖励", { preserve: true }));
+    if (window.EngineCore && window.EngineCore.plugins) window.EngineCore.plugins.runHook("onQuestEvent", { type: "completed", questId: mission.id, quest: mission, isSmallWorld: true });
     const nextHist = {
       ...(s.missionHistory || {}),
       [mission.id]: { id: mission.id, title: mission.title, category: "samsara", worldName: mission.worldName, at: Date.now() }

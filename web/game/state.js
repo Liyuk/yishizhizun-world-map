@@ -186,7 +186,8 @@
     questStats: { completed: 0, failed: 0 },
     relations: {},
     karma: 0,
-    bounty: 0
+    bounty: 0,
+    npcRoam: {}
   };
   var state = JSON.parse(JSON.stringify(defaults));
   var pendingEvents = null;
@@ -550,6 +551,7 @@
     if (state.karma == null && state.sin != null) state.karma = Number(state.sin) || 0;
     state.karma = Math.max(0, Math.min(100, Math.round(Number(state.karma) || 0)));
     state.bounty = Math.max(0, Math.round(Number(state.bounty) || 0));
+    if (!state.npcRoam || typeof state.npcRoam !== "object" || Array.isArray(state.npcRoam)) state.npcRoam = {};
     delete state.bagTier;
     if (!state.tradeCargo || typeof state.tradeCargo !== "object" || Array.isArray(state.tradeCargo)) state.tradeCargo = {};
     if (!state.tradeMarket || typeof state.tradeMarket !== "object") state.tradeMarket = { lastDecayDay: 1, saturation: {}, stockUsed: {}, swVisit: {} };
@@ -1568,6 +1570,9 @@
     }
     set(patch);
     if (nextDay > prevDay && window.GameTrade && window.GameTrade.decayMarketIfNeeded) window.GameTrade.decayMarketIfNeeded();
+    if (nextDay > prevDay && window.EngineCore && window.EngineCore.plugins) {
+      window.EngineCore.plugins.runHook("onDayPass", { prevDay: prevDay, nextDay: nextDay, deltaDays: nextDay - prevDay, reason: reason || "", state: get() });
+    }
     var result = { prev: prev, next: next, daysPassed: nextDay - prevDay, samsaraTrigger: samsaraTrigger };
     emit("shichen", state.shichen);
     emit("time", Object.assign({ reason: reason || "" }, result));

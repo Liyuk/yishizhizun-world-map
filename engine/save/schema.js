@@ -1,7 +1,7 @@
 // @ts-check
 /**
  * Versioned save-payload schema and sequential migration chain (v0 -> v1 -> v2 -> v3).
- * Ensures legacy saves upgrade safely without dropping user progress.
+ * Ensures legacy saves and headless/web snapshots upgrade safely without dropping user progress.
  * @module engine/save/schema
  */
 
@@ -97,11 +97,34 @@ function migrateV1ToV2(state) {
 }
 
 /**
- * v2 -> v3: Backfill achievements and visibleFoes state containers.
+ * Normalizes v3 extension containers (achievements, visibleFoes, relations, karma, bounty, npcRoam)
+ * idempotently without overwriting existing user data.
  * @param {SavePayload} state
  * @returns {SavePayload}
  */
-function migrateV2ToV3(state) {
+function normalizeV3Containers(state) {
+  if (!isRecord(state.storyFlags)) state.storyFlags = {};
+  if (!isRecord(state.missionHistory)) state.missionHistory = {};
+  if (!Array.isArray(state.partyIds)) state.partyIds = [];
+  if (!isRecord(state.companions)) state.companions = {};
+  if (typeof state.scenarioId !== "string" || !state.scenarioId.trim()) state.scenarioId = "reincarnator";
+  if (!Array.isArray(state.acceptedQuests)) {
+    /** @type {Set<string>} */
+    const accepted = new Set();
+    if (isRecord(state.activeQuest) && typeof state.activeQuest.id === "string" && state.activeQuest.id) {
+      accepted.add(state.activeQuest.id);
+    }
+    for (const key of Object.keys(state.storyFlags)) {
+      const m = /^mission:([^:]+):accepted$/.exec(key);
+      if (m && state.storyFlags[key]) accepted.add(m[1]);
+    }
+    for (const doneId of Object.keys(state.missionHistory)) {
+      accepted.delete(doneId);
+    }
+    state.acceptedQuests = Array.from(accepted);
+  }
+  const rawStage = Number(state.storyStage);
+  if (!Number.isFinite(rawStage) || rawStage < 0) state.storyStage = 0;
   if (!isRecord(state.achievements)) {
     state.achievements = { unlocked: {}, stats: {}, activeTitle: null };
   } else {
@@ -114,6 +137,29 @@ function migrateV2ToV3(state) {
   if (!isRecord(state.visibleFoes)) {
     state.visibleFoes = {};
   }
+  if (!isRecord(state.relations)) {
+    state.relations = {};
+  }
+  if (state.karma === null || state.karma === undefined || !Number.isFinite(Number(state.karma))) {
+    const legacySin = Number(state.sin);
+    state.karma = Number.isFinite(legacySin) ? legacySin : 0;
+  }
+  state.karma = Math.max(0, Math.min(100, Math.round(Number(state.karma) || 0)));
+  const rawBounty = Number(state.bounty);
+  state.bounty = Number.isFinite(rawBounty) && rawBounty > 0 ? Math.round(rawBounty) : 0;
+  if (!isRecord(state.npcRoam)) {
+    state.npcRoam = {};
+  }
+  return state;
+}
+
+/**
+ * v2 -> v3: Backfill achievements, visibleFoes, relations, karma, bounty, and npcRoam containers.
+ * @param {SavePayload} state
+ * @returns {SavePayload}
+ */
+function migrateV2ToV3(state) {
+  normalizeV3Containers(state);
   state.schemaVersion = 3;
   return state;
 }
@@ -145,6 +191,7 @@ export function migrateSavePayload(payload) {
     step(cloned);
     version += 1;
   }
+  normalizeV3Containers(cloned);
   cloned.schemaVersion = CURRENT_SAVE_SCHEMA_VERSION;
   return cloned;
 }

@@ -847,8 +847,13 @@
     } else if (s.hungry) {
       gameState.set({ hungry: false });
     }
+    const prevPoiId = s.currentPoiId;
     const elapsed = gameState.advanceTime(actualShichen, "travel", { currentPoiId: poi.id });
     window.GameMissions.arrive(poi.id);
+    if (window.EngineCore && window.EngineCore.plugins) {
+      window.EngineCore.plugins.runHook("onTravel", { fromPoiId: prevPoiId, toPoiId: poi.id, poi: poi, shichen: actualShichen, silver: trip.silver });
+      window.EngineCore.plugins.runHook("onEnterPoi", { poiId: poi.id, poi: poi, mode: "real" });
+    }
     if (window.GameAchievements && window.GameAchievements.recordTravel) {
       const curWx = window.GameWeather && window.GameWeather.getCurrent ? window.GameWeather.getCurrent() : null;
       window.GameAchievements.recordTravel(poi.id, curWx && curWx.id);
@@ -881,6 +886,9 @@
     drawerOpen = false;
     map.invalidateSize();
     drawL2(id);
+    if (window.EngineCore && window.EngineCore.plugins) {
+      window.EngineCore.plugins.runHook("onEnterPoi", { poiId: id, poi: poiById(id), mode: "l2" });
+    }
     window.GameAudio.playWorld();
   }
 

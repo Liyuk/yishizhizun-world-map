@@ -862,6 +862,9 @@
     const foe = resolveCampaignFoe(opts, s);
     lastCampaignOpts = { ...opts, keepFoeId: foe.id, sparIntensity };
     setMatch(Object.assign(left, { realmIdx }), foe, field, { weather: window.GameWeather?.getCurrent?.() || null });
+    if (window.EngineCore && window.EngineCore.plugins) {
+      window.EngineCore.plugins.runHook("onBattleStart", { left: match ? match.left : left, right: match ? match.right : foe, field: field, mode: mode, missionContext: missionContext, opts: opts });
+    }
   }
 
   function grantVictoryLoot() {
@@ -907,6 +910,9 @@
     window.GameAudio.playWorld();
     writeBackCampaign();
     render();
+    if (window.EngineCore && window.EngineCore.plugins) {
+      window.EngineCore.plugins.runHook("onBattleEnd", { winner: match.winner, endReason: match.endReason, mode: mode, missionContext: missionContext, left: match.left, right: match.right });
+    }
     if (arenaMode) {
       return;
     }

@@ -947,6 +947,14 @@
         stats[stat] += Math.max(0, support[stat]) * 0.05;
       }
     }
+    const swornBonus = (typeof window !== "undefined" && window.GameRelations && typeof window.GameRelations.swornBonus === "function")
+      ? Math.max(0, Math.min(0.12, Number(window.GameRelations.swornBonus()) || 0))
+      : 0;
+    if (swornBonus > 0) {
+      stats.outerAtk = Math.round(stats.outerAtk * (1 + swornBonus));
+      stats.innerAtk = Math.round(stats.innerAtk * (1 + swornBonus));
+      stats.maxGuard = Math.round(stats.maxGuard * (1 + swornBonus));
+    }
     const parts = s.parts || s.battle?.left?.parts;
     return {
       id: s.protagonistId, isCampaignPlayer: true, char: gs.getPlayerChar(), realm: s.realm, outer: s.outerHp, inner: s.innerHp,

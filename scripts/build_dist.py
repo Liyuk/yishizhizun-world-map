@@ -163,7 +163,7 @@ def main() -> int:
                 continue
             txt = f.read_text(encoding="utf-8", errors="ignore")
             for m in REF_PATTERN.findall(txt):
-                if not m.endswith("/"):
+                if not m.endswith("/") and "." in pathlib.PurePosixPath(m).name:
                     game_asset_refs.add(m[len("../assets/"):])
             for m in DATA_REF_PATTERN.findall(txt):
                 game_data_refs.add(m[len("../data/"):])
@@ -193,7 +193,7 @@ def main() -> int:
                 file_count += 1
             elif not src.exists():
                 missing.append(rel)
-        for sub in ("game", "audio", "fonts", "ui"):
+        for sub in ("game", "game_ui", "audio", "fonts", "ui"):
             src_dir = ASSETS_DIR / sub
             if not src_dir.exists():
                 continue
@@ -211,7 +211,7 @@ def main() -> int:
     for f in sorted(DIST_DIR.rglob("*")):
         if f.is_file() and f.suffix.lower() in TEXT_EXTS:
             txt = f.read_text(encoding="utf-8")
-            updated = txt.replace("../assets/", "./assets/")
+            updated = txt.replace("../assets/", "./assets/").replace("../engine/", "./engine/").replace("../data/", "./data/")
             if f.name in CACHE_BUST_FILES:
                 updated = CACHE_BUST_RE.sub(f"?v={build_ver}", updated)
                 updated = JS_VER_CONST_RE.sub(rf'const \1 = "{build_ver}";', updated)
