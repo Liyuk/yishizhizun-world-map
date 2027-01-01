@@ -938,7 +938,7 @@
     return m ? Math.min(8, Math.max(1, parseInt(m[1], 10))) : 8;
   }
 
-  const CODEX_ICON_VER = "832";
+  const CODEX_ICON_VER = "833";
   const CODEX_BESPOKE_IDS = new Set([
     "wp_zhuguo_zhiyin",
     "wp_bawang_juedao",

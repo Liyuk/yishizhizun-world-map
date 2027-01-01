@@ -6,6 +6,7 @@ Removes flat light backgrounds cleanly into soft-edged transparent RGBA sprites
 rectangular/oval diorama edges into a gentle Song-dynasty watercolor vignette,
 and harmonizes whites slightly warmer to blend naturally with parchment terrain.
 """
+import hashlib
 import json
 from collections import deque
 from pathlib import Path
@@ -48,6 +49,59 @@ def _exterior_bg_mask(dist: np.ndarray, threshold: float = 42.0) -> np.ndarray:
                 visited[ny, nx] = True
                 q.append((ny, nx))
     return visited
+
+
+def blend_fullbleed_watercolor(im: Image.Image, seed_str: str = "") -> tuple[Image.Image, bool]:
+    """Dissolve hard oval/full-bleed landscape edges into an organic Song-dynasty
+    watercolor fade harmonized with the parchment map base.
+
+    Returns (processed_image, was_applied). Isolated building cutouts with
+    outer-ring opaque coverage < 0.55 are returned unchanged.
+    """
+    rgba = im.convert("RGBA")
+    arr = np.array(rgba).astype(np.float32)
+    h, w = arr.shape[:2]
+    alpha = arr[:, :, 3] / 255.0
+
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    nx = (xx - (w - 1) * 0.5) / max((w - 1) * 0.5, 1.0)
+    ny = (yy - (h - 1) * 0.5) / max((h - 1) * 0.5, 1.0)
+    r = np.sqrt(nx * nx + ny * ny)
+
+    ring_mask = (r >= 0.72) & (r <= 0.86)
+    ring_cov = float((alpha[ring_mask] > 0.5).mean()) if ring_mask.any() else 0.0
+    if ring_cov < 0.55:
+        return rgba, False
+
+    # Deterministic organic angular harmonic noise seeded by filename
+    digest = hashlib.md5((seed_str or "default").encode("utf-8")).digest()
+    theta = np.arctan2(ny, nx)
+    noise = np.zeros_like(r)
+    weights = [0.024, 0.020, 0.015, 0.010, 0.006]
+    for i, (k, amp) in enumerate(zip(range(2, 7), weights)):
+        phi = (digest[i] / 255.0) * 2.0 * np.pi
+        noise += amp * np.sin(k * theta + phi)
+    r_org = r + noise
+
+    r_inner = 0.44 if ring_cov >= 0.75 else 0.52
+    r_outer = 0.94
+    t = np.clip((r_outer - r_org) / max(r_outer - r_inner, 1e-4), 0.0, 1.0)
+    fade = np.power(t * t * (3.0 - 2.0 * t), 1.35)
+
+    new_alpha = alpha * fade
+    alpha_img = Image.fromarray(np.clip(new_alpha * 255.0, 0, 255).astype(np.uint8), "L")
+    blurred = np.array(alpha_img.filter(ImageFilter.GaussianBlur(radius=2.0))).astype(np.float32) / 255.0
+    new_alpha = np.where(r <= 0.42, new_alpha, np.minimum(new_alpha, blurred))
+
+    # Gentle outer-edge tint toward muted Song-dynasty parchment base (207, 194, 163)
+    parchment = np.array([207.0, 194.0, 163.0], dtype=np.float32)
+    edge_tint = np.clip((r_org - 0.46) / 0.48, 0.0, 1.0) * 0.28
+    rgb = arr[:, :, :3]
+    rgb = rgb * (1.0 - edge_tint[:, :, None]) + parchment[None, None, :] * edge_tint[:, :, None]
+
+    arr[:, :, :3] = np.clip(rgb, 0.0, 255.0)
+    arr[:, :, 3] = np.clip(new_alpha * 255.0, 0.0, 255.0)
+    return Image.fromarray(arr.astype(np.uint8), "RGBA"), True
 
 
 def cutout_ivory(src: Path, dst: Path):
@@ -107,6 +161,8 @@ def cutout_ivory(src: Path, dst: Path):
     oa[:, :, 3] = np.where(core, np.maximum(oa[:, :, 3], np.array(out)[:, :, 3].astype(np.float32)), oa[:, :, 3])
 
     final = Image.fromarray(np.clip(oa, 0, 255).astype(np.uint8), "RGBA")
+    if dst.name.startswith("bespoke_poi_"):
+        final, _ = blend_fullbleed_watercolor(final, dst.name)
     final.save(dst, optimize=True)
 
 

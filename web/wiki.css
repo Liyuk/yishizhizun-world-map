@@ -956,3 +956,11 @@ html, body {
 .cmdk-label { font-weight: 700; font-size: 13.5px; }
 .cmdk-sub { margin-left: auto; font-size: 12px; color: #6b4f32; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 220px; }
 .cmdk-empty { padding: 18px; text-align: center; color: #6b4f32; font-size: 13px; }
+
+/* Fan-project copyright & disclaimer footer */
+.wiki-disclaimer {
+  margin: 0; padding: 10px 18px 14px; text-align: center;
+  font-size: 11px; line-height: 1.5; color: rgba(226, 208, 172, 0.68);
+  border-top: 1px solid rgba(201, 163, 90, 0.22);
+  background: rgba(16, 11, 7, 0.78);
+}
