@@ -233,6 +233,14 @@ body.plane-underworld #map {
   border-color: rgba(228,82,66,0.94);
   box-shadow: 0 0 30px rgba(196,38,32,0.62), inset 0 0 22px rgba(22,4,6,0.62);
 }
+.portal-medallion-wrap {
+  position: relative; z-index: 2; border-radius: 50%; overflow: visible;
+}
+.portal-medallion-img {
+  width: 100%; height: 100%; object-fit: contain; display: block; pointer-events: auto;
+  filter: drop-shadow(0 6px 18px rgba(8, 4, 2, 0.78));
+}
+.portal-aura-svg { inset: -10px; width: calc(100% + 20px); height: calc(100% + 20px); }
 .portal-frame img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.06); }
 .portal-ribbon {
   position: relative; z-index: 4; margin-top: -20px; padding: 3px 15px; border-radius: 4px; text-align: center;
@@ -241,6 +249,8 @@ body.plane-underworld #map {
   box-shadow: 0 5px 16px rgba(0,0,0,0.68), inset 0 0 0 1px rgba(255,238,184,0.22);
   backdrop-filter: blur(6px); white-space: nowrap;
 }
+.wow-portal.has-medallion .portal-ribbon { margin-top: -38px; padding: 4px 18px; }
+.wow-portal.has-medallion.orb-underworld .portal-ribbon { margin-top: -42px; }
 .portal-ribbon::before, .portal-ribbon::after {
   content: ""; position: absolute; top: 50%; width: 5px; height: 5px;
   transform: translateY(-50%) rotate(45deg);

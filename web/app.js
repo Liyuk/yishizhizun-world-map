@@ -49,10 +49,10 @@
   const straddleBounds = L.latLngBounds(pxToLL(-340, H + 340), pxToLL(W + 340, -280));
 
   const REALM_PORTAL_META = {
-    heaven: { name: "九重天", sub: "天界 · 凌霄玉虚", img: "../assets/v4/planes/plane_heaven.jpg", cls: "orb-heaven", lineColor: "#e6c36a" },
+    heaven: { name: "九重天", sub: "天界 · 凌霄玉虚", img: "../assets/v4/planes/plane_heaven.jpg", medallion: "../assets/v6_bespoke/portals/portal_heaven_medallion.png?v=801", cls: "orb-heaven", lineColor: "#e6c36a" },
     real: { name: "真实界", sub: "主大陆 · 归返", img: "../assets/v3/terrain/real_world_terrain_v3.jpg", cls: "orb-real", lineColor: "#c9a35a" },
-    cosmos: { name: "诸天星海", sub: "十八小世界", img: "../assets/v4/planes/plane_multiverse_cosmos.jpg", cls: "orb-cosmos", lineColor: "#7ab4f5" },
-    underworld: { name: "九幽地府", sub: "幽冥 · 生死轮回", img: "../assets/v4/planes/plane_underworld.jpg", cls: "orb-underworld", lineColor: "#d65b4f" },
+    cosmos: { name: "诸天星海", sub: "十八小世界", img: "../assets/v6_bespoke/portals/portal_cosmos_medallion.png?v=801", cls: "orb-cosmos", lineColor: "#7ab4f5" },
+    underworld: { name: "九幽地府", sub: "幽冥 · 生死轮回", img: "../assets/v4/planes/plane_underworld.jpg", medallion: "../assets/v6_bespoke/portals/portal_underworld_medallion.png?v=801", cls: "orb-underworld", lineColor: "#d65b4f" },
   };
 
   // Bidirectional adjacency for Dijkstra
@@ -532,6 +532,30 @@
       }
     }
 
+    // Golden constellation star-lines (二十八星宿) along all 4 outer bronze rails
+    const constellations = [];
+    const addStarChain = (pts) => {
+      const d = pts.map(([px, py]) => `${px},${py}`).join(" ");
+      constellations.push(`<polyline points="${d}" fill="none" stroke="#e9c46d" stroke-width="2.2" opacity="0.72"/>`);
+      pts.forEach(([px, py], i) => {
+        const big = i % 2 === 0;
+        constellations.push(`<circle cx="${px}" cy="${py}" r="${big ? 6 : 4}" fill="#fff3c6" stroke="#c89a40" stroke-width="1.4" opacity="${big ? 0.95 : 0.82}"/>`);
+        if (big) constellations.push(`<circle cx="${px}" cy="${py}" r="11" fill="#ffe696" opacity="0.22"/>`);
+      });
+    };
+    const hOffsets = [460, 1080, 1740, 2360, 3560, 4180, 4840, 5460];
+    hOffsets.forEach((sx, idx) => {
+      const wave = idx % 2 === 0 ? [0, -11, 5, -7, 9] : [8, -8, 10, -5, 2];
+      addStarChain(wave.map((dy, i) => [sx + i * 74, -26 + dy]));
+      addStarChain(wave.map((dy, i) => [sx + i * 74, H + 26 - dy]));
+    });
+    const vOffsets = [420, 1020, 2060, 2660];
+    vOffsets.forEach((sy, idx) => {
+      const wave = idx % 2 === 0 ? [0, -10, 6, -6, 8] : [7, -9, 9, -4, 1];
+      addStarChain(wave.map((dx, i) => [-26 + dx, sy + i * 76]));
+      addStarChain(wave.map((dx, i) => [W + 26 - dx, sy + i * 76]));
+    });
+
     const cornerBracket = (cx, cy, sx, sy) => `
       <g transform="translate(${cx},${cy}) scale(${sx},${sy})">
         <!-- Heavy mechanical bronze corner flange -->
@@ -598,8 +622,9 @@
       <!-- Inner crisp gilded hairline bordering original map canvas -->
       <rect x="0" y="0" width="${W}" height="${H}" fill="none" stroke="#f0cd7e" stroke-width="5" opacity="0.96"/>
       <rect x="6" y="6" width="${W - 12}" height="${H - 12}" fill="none" stroke="#3c2612" stroke-width="3" opacity="0.65"/>
-      <!-- Repeating degree ticks & jade constellation studs -->
+      <!-- Repeating degree ticks, jade studs & golden constellation star-lines -->
       <g>${topBotTicks.join("")}${sideTicks.join("")}</g>
+      <g>${constellations.join("")}</g>
       <!-- Mid-edge celestial meridian clasps -->
       ${edgeClasp(W * 0.5, -18, 0, "#f0cd7e")}
       ${edgeClasp(W * 0.5, H + 18, 180, "#e25d4e")}
@@ -770,6 +795,21 @@
     </svg>`;
   }
 
+  function buildPortalAuraSvg(pk) {
+    const col = pk === "underworld" ? "#ff6854" : "#f6dc90";
+    const sub = pk === "underworld" ? "#d23f32" : "#78d4b8";
+    return `<svg class="portal-astrolabe portal-aura-svg bezel-${pk}" viewBox="0 0 240 240" aria-hidden="true">
+      <g class="astro-outer" fill="none">
+        <circle cx="120" cy="120" r="113" stroke="${col}" stroke-width="1.4" stroke-dasharray="14 10 3 10" opacity="0.72"/>
+        <circle cx="120" cy="120" r="108" stroke="${sub}" stroke-width="0.9" stroke-dasharray="4 14" opacity="0.58"/>
+        <circle cx="120" cy="7" r="2.8" fill="${col}" opacity="0.92"/>
+        <circle cx="120" cy="233" r="2.8" fill="${col}" opacity="0.92"/>
+        <circle cx="7" cy="120" r="2.8" fill="${col}" opacity="0.92"/>
+        <circle cx="233" cy="120" r="2.8" fill="${col}" opacity="0.92"/>
+      </g>
+    </svg>`;
+  }
+
   function renderRealmPortals() {
     layerRealmPortals.clearLayers();
     // 乾坤仪轨仙金画框：multi-layered antique bronze, gilded gold & jade astrolabe border
@@ -791,16 +831,25 @@
     const orbSz = Math.round(Math.max(96, Math.min(168, 126 * Math.pow(1.14, map.getZoom() - 2.1))));
     items.forEach(({ plane: pk, pos: [ox, oy] }) => {
       const meta = REALM_PORTAL_META[pk];
+      const useMed = !!meta.medallion;
+      const medSz = Math.round(orbSz * 1.36);
+      const wrapSz = useMed ? medSz + 26 : orbSz + 46;
+      const innerHtml = useMed
+        ? `${buildPortalAuraSvg(pk)}
+           <div class="portal-medallion-wrap" style="width:${medSz}px;height:${medSz}px;">
+             <img class="portal-medallion-img" src="${meta.medallion}" alt="${meta.name}" draggable="false"/>
+           </div>`
+        : `${buildPortalBezelSvg(pk)}
+           <div class="portal-frame" style="width:${orbSz}px;height:${orbSz}px;">
+             <img src="${meta.img}" alt="${meta.name}" draggable="false"/>
+           </div>`;
       const m = L.marker(pxToLL(ox, oy), {
         icon: L.divIcon({
           className: "zone-title-wrap",
-          html: `<div class="wow-portal ${meta.cls}" style="width:${orbSz + 46}px;height:${orbSz + 46}px;">
+          html: `<div class="wow-portal ${meta.cls}${useMed ? " has-medallion" : ""}" style="width:${wrapSz}px;height:${wrapSz}px;">
             <span class="portal-rift-breach"></span>
             <span class="portal-vortex"></span>
-            ${buildPortalBezelSvg(pk)}
-            <div class="portal-frame" style="width:${orbSz}px;height:${orbSz}px;">
-              <img src="${meta.img}" alt="${meta.name}" draggable="false"/>
-            </div>
+            ${innerHtml}
             <div class="portal-ribbon"><strong>${meta.name}</strong><small>${meta.sub}</small></div>
           </div>`,
           iconSize: null,
