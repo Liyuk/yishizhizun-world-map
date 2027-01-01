@@ -7325,9 +7325,9 @@
       "region_id": "multiverse_worlds",
       "category": "sect",
       "building_layer": "sect",
-      "sprite": "../assets/v3/sprites/bldg_daoist_palace.png",
-      "sprite_key": "bldg_daoist_palace",
-      "sprite_scale": 0.9,
+      "sprite": "../assets/v6_bespoke/sprites/bespoke_poi_mw_hub.png",
+      "sprite_key": "bespoke_poi_mw_hub",
+      "sprite_scale": 1.12,
       "local_x": 0.5,
       "local_y": 0.5,
       "x": 5100,
@@ -8351,9 +8351,9 @@
       "region_id": "sw_shenghuoshan",
       "category": "sect",
       "building_layer": "ruin",
-      "sprite": "../assets/v3/sprites/bldg_daoist_palace.png",
-      "sprite_key": "bldg_daoist_palace",
-      "sprite_scale": 0.72,
+      "sprite": "../assets/v6_bespoke/sprites/bespoke_poi_sw_shenghuoshan_gold_palace.png",
+      "sprite_key": "bespoke_poi_sw_shenghuoshan_gold_palace",
+      "sprite_scale": 1.12,
       "local_x": 0.69,
       "local_y": 0.18,
       "x": 1578,
@@ -9098,10 +9098,10 @@
       "sprite": "../assets/v3/sprites/l2_secret_cave.png",
       "sprite_key": "l2_secret_cave",
       "sprite_scale": 0.72,
-      "local_x": 0.2,
-      "local_y": 0.8,
-      "x": 2111,
-      "y": 2840,
+      "local_x": 0.16,
+      "local_y": 0.78,
+      "x": 2089,
+      "y": 2830,
       "first_chapter": "第3卷第139章",
       "canon_note": "九乡崇山深处进入疑冢前哨。",
       "faction": "",
@@ -9137,10 +9137,10 @@
       "sprite": "../assets/v3/sprites/bldg_frontier_pass.png",
       "sprite_key": "bldg_frontier_pass",
       "sprite_scale": 0.72,
-      "local_x": 0.22,
-      "local_y": 0.38,
-      "x": 2122,
-      "y": 2638,
+      "local_x": 0.21,
+      "local_y": 0.49,
+      "x": 2116,
+      "y": 2691,
       "first_chapter": "第3卷第140章",
       "canon_note": "碑刻“过者死，出者生”。",
       "faction": "",
@@ -9176,10 +9176,10 @@
       "sprite": "../assets/v6_bespoke/sprites/bespoke_poi_sw_zhenwu_tomb_chambers.png",
       "sprite_key": "bespoke_poi_sw_zhenwu_tomb_chambers",
       "sprite_scale": 1.12,
-      "local_x": 0.52,
-      "local_y": 0.44,
-      "x": 2284,
-      "y": 2667,
+      "local_x": 0.58,
+      "local_y": 0.52,
+      "x": 2316,
+      "y": 2706,
       "first_chapter": "第3卷第142章",
       "canon_note": "藏《太阴荡魔真诀》石碑与“得此缘，归此处”空棺。",
       "faction": "",
@@ -9260,10 +9260,10 @@
       "sprite": "../assets/v3/sprites/l2_pagoda_forest.png",
       "sprite_key": "l2_pagoda_forest",
       "sprite_scale": 0.72,
-      "local_x": 0.77,
-      "local_y": 0.72,
-      "x": 2419,
-      "y": 2802,
+      "local_x": 0.84,
+      "local_y": 0.75,
+      "x": 2457,
+      "y": 2816,
       "first_chapter": "第3卷第144章",
       "canon_note": "盘旋忘情黑雾阶梯，刻真武大帝生平九憾。",
       "faction": "",
@@ -9334,10 +9334,10 @@
       "sprite": "../assets/v3/sprites/bldg_demon_citadel.png",
       "sprite_key": "bldg_demon_citadel",
       "sprite_scale": 0.72,
-      "local_x": 0.8,
-      "local_y": 0.22,
-      "x": 2435,
-      "y": 2562,
+      "local_x": 0.86,
+      "local_y": 0.23,
+      "x": 2467,
+      "y": 2566,
       "first_chapter": "第3卷第145章",
       "canon_note": "刻“斩一丝恶念替死，葬一世之身于此”与雷神壁画。",
       "faction": "",
@@ -9511,9 +9511,9 @@
       "region_id": "sw_fengshen_xiyou",
       "category": "sect",
       "building_layer": "sect",
-      "sprite": "../assets/v3/sprites/bldg_daoist_palace.png",
-      "sprite_key": "bldg_daoist_palace",
-      "sprite_scale": 0.72,
+      "sprite": "../assets/v6_bespoke/sprites/bespoke_poi_sw_fengshen_xiyou_yuxu_fs.png",
+      "sprite_key": "bespoke_poi_sw_fengshen_xiyou_yuxu_fs",
+      "sprite_scale": 1.12,
       "local_x": 0.76,
       "local_y": 0.34,
       "x": 3212,
@@ -9797,9 +9797,9 @@
       "region_id": "sw_lanruo_heishan",
       "category": "sect",
       "building_layer": "sect",
-      "sprite": "../assets/v3/sprites/bldg_daoist_palace.png",
-      "sprite_key": "bldg_daoist_palace",
-      "sprite_scale": 0.72,
+      "sprite": "../assets/v6_bespoke/sprites/bespoke_poi_sw_lanruo_heishan_cangtian.png",
+      "sprite_key": "bespoke_poi_sw_lanruo_heishan_cangtian",
+      "sprite_scale": 1.12,
       "local_x": 0.22,
       "local_y": 0.71,
       "x": 2921,
@@ -10139,9 +10139,9 @@
       "region_id": "sw_biyougong",
       "category": "sect",
       "building_layer": "sect",
-      "sprite": "../assets/v3/sprites/bldg_daoist_palace.png",
-      "sprite_key": "bldg_daoist_palace",
-      "sprite_scale": 0.72,
+      "sprite": "../assets/v6_bespoke/sprites/bespoke_poi_sw_biyougong_biyou.png",
+      "sprite_key": "bespoke_poi_sw_biyougong_biyou",
+      "sprite_scale": 1.12,
       "local_x": 0.38,
       "local_y": 0.28,
       "x": 4420,
@@ -10887,9 +10887,9 @@
       "region_id": "sw_zhixu_qingwei",
       "category": "dungeon",
       "building_layer": "ruin",
-      "sprite": "../assets/v3/sprites/bldg_daoist_palace.png",
-      "sprite_key": "bldg_daoist_palace",
-      "sprite_scale": 0.72,
+      "sprite": "../assets/v6_bespoke/sprites/bespoke_poi_sw_zhixu_qingwei_qingwei.png",
+      "sprite_key": "bespoke_poi_sw_zhixu_qingwei_qingwei",
+      "sprite_scale": 1.12,
       "local_x": 0.76,
       "local_y": 0.28,
       "x": 5424,
@@ -10965,9 +10965,9 @@
       "region_id": "sw_zhenkong",
       "category": "imperial_city",
       "building_layer": "sect",
-      "sprite": "../assets/v3/sprites/bldg_daoist_palace.png",
-      "sprite_key": "bldg_daoist_palace",
-      "sprite_scale": 0.72,
+      "sprite": "../assets/v6_bespoke/sprites/bespoke_poi_sw_zhenkong_white_lotus.png",
+      "sprite_key": "bespoke_poi_sw_zhenkong_white_lotus",
+      "sprite_scale": 1.12,
       "local_x": 0.42,
       "local_y": 0.29,
       "x": 5364,
@@ -11973,16 +11973,16 @@
       "sprite_key": "l2_courtyard_quarters",
       "sprite": "../assets/v3/sprites/l2_courtyard_quarters.png",
       "sprite_scale": 0.9,
-      "x": 2079,
-      "y": 2542,
+      "x": 2084,
+      "y": 2562,
       "first_chapter": "第3卷第145章",
       "canon_note": "九乡世界外围核心庄院，皇甫庄主与皇甫夫人坐镇，第3卷「再入九乡」与第4卷「重返九乡」主舞台（52次/16章）。",
       "realm_tier": "外景—法身",
       "faction": "九乡",
       "tier": 2,
       "has_interior": false,
-      "local_x": 0.14,
-      "local_y": 0.18
+      "local_x": 0.15,
+      "local_y": 0.22
     },
     {
       "id": "poi_xingyunzhuang",
@@ -12013,16 +12013,16 @@
       "sprite_key": "l2_courtyard_quarters",
       "sprite": "../assets/v3/sprites/l2_courtyard_quarters.png",
       "sprite_scale": 0.9,
-      "x": 2197,
-      "y": 2542,
+      "x": 2208,
+      "y": 2586,
       "first_chapter": "第3卷第223章",
       "canon_note": "九乡世界皇甫家外院，第3卷雪夜与神宵矛法一线舞台（22次/7章）。",
       "realm_tier": "外景—法身",
       "faction": "九乡",
       "tier": 2,
       "has_interior": false,
-      "local_x": 0.36,
-      "local_y": 0.18
+      "local_x": 0.38,
+      "local_y": 0.27
     },
     {
       "id": "poi_sw_zhenwu_tomb_yuexiang",
@@ -12034,16 +12034,16 @@
       "sprite_key": "bldg_langya_lake",
       "sprite": "../assets/v3/sprites/bldg_langya_lake.png",
       "sprite_scale": 0.9,
-      "x": 2262,
-      "y": 2859,
+      "x": 2230,
+      "y": 2835,
       "first_chapter": "第3卷第222章",
       "canon_note": "九乡之一，洗月先生与洗月真人一脉所在，牵动聚神庄联姻与玄武佩之争。",
       "realm_tier": "外景—法身",
       "faction": "九乡",
       "tier": 2,
       "has_interior": false,
-      "local_x": 0.48,
-      "local_y": 0.84
+      "local_x": 0.42,
+      "local_y": 0.79
     },
     {
       "id": "poi_sw_zhenwu_tomb_tianxiang",
@@ -12055,16 +12055,16 @@
       "sprite_key": "bldg_daoist_palace",
       "sprite": "../assets/v3/sprites/bldg_daoist_palace.png",
       "sprite_scale": 0.9,
-      "x": 2338,
-      "y": 2533,
+      "x": 2349,
+      "y": 2547,
       "first_chapter": "第3卷第224章",
       "canon_note": "九乡仙乡之首，天之乡主人与秦卿一线所在，遥应真武疑冢秘境。",
       "realm_tier": "外景—法身",
       "faction": "九乡",
       "tier": 2,
       "has_interior": false,
-      "local_x": 0.62,
-      "local_y": 0.16
+      "local_x": 0.64,
+      "local_y": 0.19
     },
     {
       "id": "poi_yuanjuesi",
@@ -23596,56 +23596,56 @@
       "label": "界内推进路径",
       "waypoints": [
         [
-          2111,
-          2840
+          2089,
+          2830
         ],
         [
-          2108,
-          2823
+          2089,
+          2818
         ],
         [
-          2106,
+          2089,
           2806
         ],
         [
-          2105,
-          2789
+          2089,
+          2794
         ],
         [
-          2104,
-          2772
+          2091,
+          2782
         ],
         [
-          2104,
-          2755
+          2092,
+          2771
         ],
         [
-          2104,
-          2738
+          2094,
+          2759
         ],
         [
-          2106,
-          2722
+          2097,
+          2747
         ],
         [
-          2108,
-          2705
+          2100,
+          2736
         ],
         [
-          2110,
-          2688
+          2103,
+          2725
         ],
         [
-          2113,
-          2671
+          2107,
+          2713
         ],
         [
-          2117,
-          2655
+          2111,
+          2702
         ],
         [
-          2122,
-          2638
+          2116,
+          2691
         ]
       ],
       "distance_li": 0,
@@ -23668,56 +23668,56 @@
       "label": "界内推进路径",
       "waypoints": [
         [
-          2122,
-          2638
+          2116,
+          2691
         ],
         [
-          2135,
-          2643
+          2132,
+          2696
         ],
         [
-          2148,
-          2648
+          2149,
+          2700
         ],
         [
-          2161,
-          2653
+          2165,
+          2704
         ],
         [
-          2174,
-          2656
+          2182,
+          2707
         ],
         [
-          2188,
-          2660
-        ],
-        [
-          2201,
-          2662
+          2198,
+          2709
         ],
         [
           2215,
-          2664
+          2710
         ],
         [
-          2228,
-          2666
+          2232,
+          2711
         ],
         [
-          2242,
-          2667
+          2249,
+          2712
         ],
         [
-          2256,
-          2668
+          2265,
+          2711
         ],
         [
-          2270,
-          2668
+          2282,
+          2710
         ],
         [
-          2284,
-          2667
+          2299,
+          2708
+        ],
+        [
+          2316,
+          2706
         ]
       ],
       "distance_li": 0,
@@ -23740,56 +23740,56 @@
       "label": "界内推进路径",
       "waypoints": [
         [
-          2284,
-          2667
+          2316,
+          2706
         ],
         [
-          2298,
-          2676
+          2330,
+          2713
         ],
         [
-          2311,
-          2685
+          2343,
+          2720
         ],
         [
-          2324,
-          2695
+          2356,
+          2727
         ],
         [
-          2336,
-          2705
-        ],
-        [
-          2348,
-          2715
-        ],
-        [
-          2360,
-          2726
-        ],
-        [
-          2371,
-          2738
+          2369,
+          2735
         ],
         [
           2381,
-          2750
+          2744
         ],
         [
-          2391,
+          2393,
+          2753
+        ],
+        [
+          2405,
           2762
         ],
         [
-          2401,
-          2775
+          2416,
+          2772
         ],
         [
-          2410,
-          2788
+          2427,
+          2782
         ],
         [
-          2419,
-          2802
+          2437,
+          2793
+        ],
+        [
+          2447,
+          2804
+        ],
+        [
+          2457,
+          2816
         ]
       ],
       "distance_li": 0,
@@ -23812,56 +23812,56 @@
       "label": "界内推进路径",
       "waypoints": [
         [
-          2419,
-          2802
+          2457,
+          2816
         ],
         [
-          2425,
-          2782
+          2462,
+          2795
         ],
         [
-          2430,
-          2763
+          2467,
+          2775
         ],
         [
-          2434,
-          2743
+          2471,
+          2754
         ],
         [
-          2437,
-          2723
+          2474,
+          2733
         ],
         [
-          2440,
-          2703
+          2476,
+          2712
         ],
         [
-          2441,
-          2683
+          2477,
+          2692
         ],
         [
-          2442,
-          2663
+          2477,
+          2671
         ],
         [
-          2442,
-          2643
+          2477,
+          2650
         ],
         [
-          2442,
-          2623
+          2476,
+          2629
         ],
         [
-          2440,
-          2603
+          2474,
+          2608
         ],
         [
-          2438,
-          2582
+          2471,
+          2587
         ],
         [
-          2435,
-          2562
+          2467,
+          2566
         ]
       ],
       "distance_li": 0,
@@ -27128,52 +27128,52 @@
           1659
         ],
         [
-          3003,
-          1766
+          3001,
+          1765
         ],
         [
-          2931,
-          1872
+          2927,
+          1870
         ],
         [
-          2858,
-          1976
+          2852,
+          1973
         ],
         [
-          2783,
-          2078
+          2775,
+          2075
         ],
         [
-          2706,
-          2179
+          2696,
+          2175
         ],
         [
-          2626,
-          2278
+          2615,
+          2273
         ],
         [
-          2545,
-          2376
+          2532,
+          2370
         ],
         [
-          2462,
-          2472
+          2447,
+          2465
         ],
         [
-          2377,
-          2566
+          2361,
+          2559
         ],
         [
-          2291,
-          2659
+          2272,
+          2651
         ],
         [
-          2202,
-          2750
+          2181,
+          2741
         ],
         [
-          2111,
-          2840
+          2089,
+          2830
         ]
       ],
       "distance_li": 0,
@@ -29955,12 +29955,12 @@
       "label": "九乡雪夜山道",
       "waypoints": [
         [
-          2079,
-          2542
+          2084,
+          2562
         ],
         [
-          2197,
-          2542
+          2208,
+          2586
         ]
       ],
       "distance_li": 0,
@@ -29976,12 +29976,12 @@
       "label": "聚神庄红河谷径",
       "waypoints": [
         [
-          2079,
-          2542
+          2084,
+          2562
         ],
         [
-          2111,
-          2840
+          2089,
+          2830
         ]
       ],
       "distance_li": 0,
@@ -29997,12 +29997,12 @@
       "label": "月之乡山道",
       "waypoints": [
         [
-          2262,
-          2859
+          2230,
+          2835
         ],
         [
-          2111,
-          2840
+          2089,
+          2830
         ]
       ],
       "distance_li": 0,
@@ -30018,12 +30018,12 @@
       "label": "天之乡仙道",
       "waypoints": [
         [
-          2338,
-          2533
+          2349,
+          2547
         ],
         [
-          2197,
-          2542
+          2208,
+          2586
         ]
       ],
       "distance_li": 0,
