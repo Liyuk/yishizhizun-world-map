@@ -1,619 +1,1434 @@
-/* ============================================================================
-   《一世之尊》仙侠画风 UI 框架层 (xianxia.css)
-   对标：仙剑 / 古剑 / 轩辕剑 / 剑网三 仙侠界面语言 + 《太吾绘卷》面板信息密度
-   严守：复用项目现有工笔水墨/紫檀暗漆/宣纸/青玉/朱砂视觉体系，不动标题页。
-   ============================================================================ */
+/* ==========================================================================
+   《一世之尊》Painted Xianxia RPG UI Kit (Taiwu / Sword & Fairy / Gujian Style)
+   Warm antique xuan-paper handscrolls, sculpted bronze-jade HUD, Atlas L2 orbs,
+   two-column RPG NPC portrait stage, and compact 1440x900 battle console.
+   ========================================================================== */
 
 :root {
-  --xx-frame-9slice: url('../../assets/ui/frame_xianxia_9slice.webp');
-  --xx-plaque-bg: url('../../assets/ui/plaque_header.webp');
-  --xx-corner-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M3 61V13C3 7.5 7.5 3 13 3h48' fill='none' stroke='%23d8b46c' stroke-width='2.4'/%3E%3Cpath d='M9 55V16c0-3.8 3.2-7 7-7h39' fill='none' stroke='%23a67f44' stroke-width='1.1' stroke-opacity='.85'/%3E%3Cpath d='M13 34h10V24h10V14' fill='none' stroke='%23cfa55d' stroke-width='1.4' stroke-opacity='.85'/%3E%3Cpath d='M13 24h10v-10' fill='none' stroke='%23cfa55d' stroke-width='1.1' stroke-opacity='.65'/%3E%3Ccircle cx='12' cy='12' r='5.2' fill='%233d6a5c' stroke='%23ebd08f' stroke-width='1.4'/%3E%3Ccircle cx='12' cy='12' r='2' fill='%239ee0c9'/%3E%3C/svg%3E");
-  --xx-divider-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 14' preserveAspectRatio='none'%3E%3Cline x1='0' y1='7' x2='132' y2='7' stroke='%23c8a05a' stroke-opacity='.55' stroke-width='1'/%3E%3Cline x1='188' y1='7' x2='320' y2='7' stroke='%23c8a05a' stroke-opacity='.55' stroke-width='1'/%3E%3Cpath d='M136 7c4-4 10-4 14 0-4 4-10 4-14 0zm34 0c4-4 10-4 14 0-4 4-10 4-14 0z' fill='none' stroke='%23dfbc74' stroke-width='1.2'/%3E%3Cpolygon points='160,2 166,7 160,12 154,7' fill='%235ea38c' stroke='%23f2d590' stroke-width='1'/%3E%3C/svg%3E");
-  --xx-cloud-rule: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 16'%3E%3Cpath d='M2 10c4 0 5-5 10-5 3.5 0 5 2 8 2s4.5-2 8-2c5 0 6 5 10 5' fill='none' stroke='%23d4af67' stroke-opacity='.5' stroke-width='1.2'/%3E%3C/svg%3E");
-  --xx-lacquer-panel: linear-gradient(170deg, rgba(35, 25, 18, 0.94), rgba(18, 13, 10, 0.97)), url('../../assets/ui/tex_dark_wood.webp') center/420px repeat;
-  --xx-lacquer-btn: linear-gradient(180deg, rgba(56, 41, 28, 0.95) 0%, rgba(30, 21, 15, 0.98) 55%, rgba(22, 15, 11, 0.98) 100%);
-  --xx-jade-btn: linear-gradient(180deg, #325e50 0%, #1d3c33 100%);
-  --xx-glow-gold: 0 0 0 1px rgba(242, 213, 144, 0.55), 0 0 16px rgba(212, 175, 103, 0.32), 0 8px 22px rgba(0, 0, 0, 0.55);
+  --xx-paper: #efe4cd;
+  --xx-paper-hi: #f8f1e0;
+  --xx-paper-mid: #e6d6b8;
+  --xx-ink: #241911;
+  --xx-ink-soft: #594433;
+  --xx-ink-muted: #7a624d;
+  --xx-cinnabar: #a62c22;
+  --xx-cinnabar-hi: #c93b2e;
+  --xx-jade: #2b6e5e;
+  --xx-jade-hi: #439b85;
+  --xx-bronze: #9e7b47;
+  --xx-gold: #dfbe78;
+  --xx-gold-hi: #f7e4b4;
+  --xx-lacquer: #1d140e;
+  --xx-lacquer-hi: #2e2016;
 }
 
-/* ==================== 1. 视口四角祥云窗棂角饰 ==================== */
-.frame-ornament {
-  inset: 6px;
-  z-index: 55;
+/* ---------- 0. Toast Bug Fix: Sit cleanly above bottom edge, never overlap titles ---------- */
+#gameToastHost.toast-host {
+  top: auto !important;
+  bottom: 108px !important;
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%) !important;
+  align-items: center;
+  z-index: 9990;
+  pointer-events: none;
 }
+
+#gameToastHost .game-toast {
+  background: linear-gradient(180deg, rgba(36, 25, 17, 0.96), rgba(22, 15, 10, 0.96));
+  border: 1px solid rgba(218, 180, 108, 0.72);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(250, 228, 176, 0.2);
+  color: #f8ebd0;
+  font-family: var(--font-serif);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  padding: 7px 18px;
+  border-radius: 4px;
+}
+
+/* ---------- 1. Viewport Corner Ornaments ---------- */
 .frame-ornament .corner {
-  width: 44px;
-  height: 44px;
-  border: none !important;
-  background: var(--xx-corner-svg) no-repeat center / contain;
-  opacity: 0.88;
-  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.75));
+  width: 34px;
+  height: 34px;
+  opacity: 0.55;
+  border-color: rgba(214, 178, 108, 0.65);
 }
-.frame-ornament .tr { transform: scaleX(-1); }
-.frame-ornament .bl { transform: scaleY(-1); }
-.frame-ornament .br { transform: scale(-1, -1); }
 
-/* ==================== 2. 9-Slice 紫檀祥云窗棂主面板框 ==================== */
-.game-scroll {
+/* ---------- 2. Real RPG HUD (Top-Left, Top-Center, Top-Right, Bottom-Right) ---------- */
+.game-topbar {
+  pointer-events: none;
+  background: none !important;
   border: none !important;
-  background: transparent !important;
-  padding: 18px 24px !important;
-  overflow: visible !important;
   box-shadow: none !important;
 }
-.game-scroll::backdrop,
-.save-scroll::backdrop {
-  background: radial-gradient(ellipse at center, rgba(12, 10, 8, 0.62) 0%, rgba(5, 4, 4, 0.86) 100%);
-  backdrop-filter: blur(4px);
+
+.game-topbar .hud-cluster {
+  pointer-events: auto;
 }
 
-.game-scroll-paper,
-.modal-scroll,
-.save-scroll {
+/* Top-Left: Sculpted circular bronze-jade portrait medallion + ink-wash vital ribbon */
+.hud-hero {
+  top: 10px !important;
+  left: 14px !important;
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.hud-hero .tb-player {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+.hud-hero .tb-identity {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  background: none !important;
+  border: none !important;
+  padding: 0 !important;
+  cursor: pointer;
   position: relative;
-  border: 22px solid transparent !important;
-  border-image-source: var(--xx-frame-9slice) !important;
-  border-image-slice: 108 fill !important;
-  border-image-width: 24px !important;
-  border-image-repeat: round !important;
-  background: var(--xx-lacquer-panel) !important;
-  background-clip: padding-box !important;
-  box-shadow:
-    0 24px 64px rgba(0, 0, 0, 0.82),
-    0 0 0 1px rgba(212, 175, 103, 0.28),
-    inset 0 0 36px rgba(0, 0, 0, 0.55) !important;
-  border-radius: 4px !important;
+  z-index: 2;
 }
 
-/* 卷轴左右紫檀青玉木轴 */
-.game-scroll-paper::before,
-.game-scroll-paper::after,
-.modal-scroll::before,
-.modal-scroll::after {
-  content: "";
+.hud-avatar-ring {
+  position: relative;
+  width: 74px;
+  height: 74px;
+  flex: none;
+  display: block;
+}
+
+.hud-avatar-ring .hud-portrait {
   position: absolute;
-  top: -16px;
-  bottom: -16px;
-  width: 12px;
+  inset: 9px;
+  width: 56px !important;
+  height: 56px !important;
+  border-radius: 50% !important;
+  object-fit: cover;
+  object-position: top center;
+  border: none !important;
+  background: #1b130d;
+  box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.7);
+}
+
+.hud-avatar-ring .hud-ring-overlay {
+  position: absolute;
+  inset: 0;
+  background: url("../../assets/ui/hud_portrait_ring.webp") center / 100% 100% no-repeat;
   pointer-events: none;
-  z-index: 4;
-  border-radius: 6px;
-  background: linear-gradient(90deg, #1b110a 0%, #5a3a22 36%, #9b703d 55%, #3d2514 82%, #150d08 100%);
-  border: 1px solid rgba(235, 200, 126, 0.58);
-  box-shadow:
-    0 8px 24px rgba(0, 0, 0, 0.78),
-    inset 0 14px 0 -2px #4c8270,
-    inset 0 -14px 0 -2px #4c8270;
-}
-.game-scroll-paper::before,
-.modal-scroll::before { left: -27px; }
-.game-scroll-paper::after,
-.modal-scroll::after { right: -27px; }
-
-/* 侧抽屉与据点详情面板同款紫檀祥云框 */
-.map-poi-drawer,
-.party-drawer {
-  border: 16px solid transparent !important;
-  border-image-source: var(--xx-frame-9slice) !important;
-  border-image-slice: 108 !important;
-  border-image-width: 18px !important;
-  border-image-repeat: round !important;
-  background: var(--xx-lacquer-panel) !important;
-  background-clip: padding-box !important;
-  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.78), inset 0 0 28px rgba(0, 0, 0, 0.45) !important;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.68));
+  transition: transform 180ms ease;
 }
 
-/* 内部子面板（卷轴卡片、行囊、突破、纸娃娃） */
-.scroll-panel,
-.paper-doll,
-.bag-panel,
-.break-panel,
-.quick-bar {
+.hud-hero .tb-identity:hover .hud-ring-overlay {
+  transform: scale(1.04);
+}
+
+.hud-hero .tb-pname {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: -14px;
+  padding: 5px 18px 5px 22px;
+  background: linear-gradient(90deg, rgba(24, 17, 12, 0.92) 0%, rgba(28, 20, 14, 0.76) 80%, rgba(28, 20, 14, 0) 100%);
+  border-top: 1px solid rgba(214, 176, 102, 0.52);
+  border-bottom: 1px solid rgba(214, 176, 102, 0.25);
+  color: var(--xx-gold-hi);
+  font-family: var(--font-brush);
+  font-size: 20px;
+  letter-spacing: 0.06em;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+  white-space: nowrap;
+}
+
+.hud-hero .tb-pname small {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #2d705f, #1c4c40);
+  border: 1px solid rgba(144, 214, 190, 0.62);
+  color: #ebfaf3;
+  text-shadow: none;
+}
+
+.hud-hero .tb-bars {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: -10px;
+  padding: 5px 20px 5px 16px;
+  background: linear-gradient(90deg, rgba(20, 14, 10, 0.88) 0%, rgba(20, 14, 10, 0.58) 82%, rgba(20, 14, 10, 0) 100%);
+  border-top: 1px solid rgba(196, 158, 92, 0.35);
+  border-bottom: 1px solid rgba(196, 158, 92, 0.2);
+}
+
+.hud-hero .tb-vital {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.hud-hero .tb-vital .gi {
+  width: 13px;
+  height: 13px;
+  color: var(--xx-gold);
+}
+
+.hud-hero .mini-bar {
+  width: 66px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(10, 8, 6, 0.86);
+  border: 1px solid rgba(206, 168, 98, 0.52);
+  overflow: hidden;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+.hud-hero .mini-bar.hp i {
+  background: linear-gradient(90deg, #9c241b, #db4d3b);
+}
+.hud-hero .mini-bar.qi i {
+  background: linear-gradient(90deg, #1f6353, #4db397);
+}
+.hud-hero .mini-bar.guard i {
+  background: linear-gradient(90deg, #9c7228, #e6c373);
+}
+
+.hud-hero .hud-quest {
+  margin-left: 62px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 14px 4px 10px;
+  background: linear-gradient(90deg, rgba(132, 34, 24, 0.92), rgba(78, 22, 16, 0.84));
+  border: 1px solid rgba(235, 194, 118, 0.68);
+  border-radius: 999px;
+  color: #fdf0cf;
+  font-family: var(--font-serif);
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+}
+
+.hud-hero .hud-quest:hover {
+  filter: brightness(1.12);
+}
+
+/* Top-Center: Painted hanging temple plaque */
+.hud-calendar {
+  top: 6px !important;
+  background: url("../../assets/ui/hud_location_plaque.webp") center / 100% 100% no-repeat !important;
+  border: none !important;
+  box-shadow: none !important;
+  min-width: 316px;
+  height: 66px;
+  padding: 8px 48px 10px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.58));
+}
+
+.hud-calendar .gi {
+  width: 18px;
+  height: 18px;
+  color: var(--xx-gold);
+  flex: none;
+}
+
+.hud-calendar > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.15;
+}
+
+.hud-calendar time {
+  font-size: 11px;
+  color: #dfc897;
+  letter-spacing: 0.05em;
+}
+
+.hud-calendar strong {
+  font-family: var(--font-brush);
+  font-size: 20px;
+  font-weight: 400;
+  color: #fbf0d3;
+  letter-spacing: 0.08em;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+}
+
+/* Top-Right: Carved lacquer resource chips & circular bronze audio/save medallions */
+.hud-purse {
+  top: 12px !important;
+  right: 16px !important;
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hud-purse .tb-resources {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 14px;
+  background: linear-gradient(180deg, rgba(34, 24, 16, 0.92), rgba(20, 14, 10, 0.92));
+  border: 1px solid rgba(208, 170, 100, 0.58);
+  border-radius: 999px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(250, 228, 176, 0.16);
+}
+
+.hud-purse .tb-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #d9c49c;
+  font-size: 12px;
+}
+
+.hud-purse .tb-stat .gi {
+  width: 14px;
+  height: 14px;
+  color: var(--xx-gold);
+}
+
+.hud-purse .tb-stat strong {
+  color: #fbf0d2;
+  font-family: var(--font-serif);
+  font-size: 13px;
+}
+
+.hud-purse .tb-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hud-purse .hud-round {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #3d2c1e, #1c130d);
+  border: 1.5px solid rgba(212, 174, 104, 0.72);
+  color: var(--xx-gold-hi);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.55);
+  cursor: pointer;
+  transition: transform 150ms ease, border-color 150ms ease;
+}
+
+.hud-purse .hud-round span {
+  display: none;
+}
+
+.hud-purse .hud-round:hover {
+  transform: translateY(-1px) scale(1.06);
+  border-color: #fae6b4;
+}
+
+.hud-purse input[data-act="volume"] {
+  width: 56px;
+  accent-color: #d9b160;
+}
+
+/* Bottom-Right: 4 Sculpted Circular Medallions (Jade/Bronze & Cinnabar) */
+.hud-seals {
+  bottom: 18px !important;
+  right: 22px !important;
+  display: flex !important;
+  align-items: flex-end;
+  gap: 14px !important;
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+.hud-seals .hud-seal {
   position: relative;
-  background:
-    linear-gradient(175deg, rgba(33, 25, 18, 0.92), rgba(20, 15, 11, 0.96)),
-    url('../../assets/ui/tex_dark_wood.webp') center/420px repeat !important;
-  border: 1px solid rgba(212, 175, 103, 0.42) !important;
-  outline: 1px solid rgba(114, 83, 42, 0.48);
-  outline-offset: -4px;
-  border-radius: 4px !important;
-  box-shadow:
-    inset 0 1px 0 rgba(248, 224, 165, 0.16),
-    inset 0 0 24px rgba(0, 0, 0, 0.42),
-    0 10px 26px rgba(0, 0, 0, 0.48) !important;
+  width: 72px;
+  height: 84px;
+  padding: 0 !important;
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  cursor: pointer;
+  transition: transform 180ms cubic-bezier(.22, 1, .36, 1), filter 180ms ease;
 }
 
-/* ==================== 3. 牌匾式标题栏 + 朱砂印章 + 玉佩分隔线 ==================== */
-.game-scroll-head,
-.modal-head,
-.panel-head {
-  position: relative;
-  background:
-    linear-gradient(90deg, rgba(24, 17, 12, 0.92), rgba(46, 32, 21, 0.92) 50%, rgba(24, 17, 12, 0.92)),
-    var(--xx-plaque-bg) center / auto 100% no-repeat !important;
-  border-bottom: 1px solid rgba(212, 175, 103, 0.45) !important;
-  box-shadow: inset 0 1px 0 rgba(245, 222, 164, 0.22), 0 4px 12px rgba(0, 0, 0, 0.35);
-}
-
-.game-scroll-head::after,
-.modal-head::after {
+.hud-seals .hud-seal::before {
   content: "";
   position: absolute;
-  left: 16px;
-  right: 16px;
-  bottom: -7px;
-  height: 14px;
-  background: var(--xx-divider-svg) center / 100% 100% no-repeat;
+  top: 0;
+  left: 4px;
+  width: 64px;
+  height: 64px;
+  background: url("../../assets/ui/hud_medallion_btn.webp") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.68));
+  pointer-events: none;
+}
+
+.hud-seals .hud-seal.is-crimson::before {
+  background-image: url("../../assets/ui/hud_medallion_crimson.webp");
+}
+
+.hud-seals .hud-seal .gi {
+  position: absolute;
+  top: 19px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 26px;
+  height: 26px;
+  color: #faecc6;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.85));
+  z-index: 2;
+}
+
+.hud-seals .hud-seal span {
+  position: relative;
+  z-index: 3;
+  margin-top: 56px;
+  padding: 2px 8px;
+  background: linear-gradient(180deg, rgba(32, 22, 14, 0.96), rgba(18, 12, 8, 0.96));
+  border: 1px solid rgba(212, 174, 102, 0.72);
+  border-radius: 4px;
+  color: #f9ecc9;
+  font-family: var(--font-serif);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.65);
+}
+
+.hud-seals .hud-seal.is-crimson span {
+  background: linear-gradient(180deg, #8e241b, #5a150f);
+  border-color: rgba(242, 204, 130, 0.82);
+}
+
+.hud-seals .hud-seal:hover {
+  transform: translateY(-4px) scale(1.05);
+  filter: drop-shadow(0 0 12px rgba(240, 202, 118, 0.55));
+}
+
+/* ---------- 3. L2 Interior Pins — Atlas Circular Painted Miniature Thumbnails ---------- */
+.interior-icon {
+  background: none !important;
+  border: none !important;
+}
+
+.interior-marker {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translate(-50%, -84%);
+  transition: transform 180ms cubic-bezier(.22, 1, .36, 1), filter 180ms ease;
+}
+
+.interior-marker.is-service,
+.interior-marker.is-quest {
+  cursor: pointer;
+}
+
+.interior-marker.is-service:hover,
+.interior-marker.is-quest:hover {
+  transform: translate(-50%, -92%) scale(1.1);
+  z-index: 900;
+}
+
+.l2-orb-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.l2-orb-wrap::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 7px solid #e0b054;
+}
+
+.interior-marker.layer-sect .l2-orb-wrap::after { border-top-color: #52b798; }
+.interior-marker.layer-clan .l2-orb-wrap::after { border-top-color: #d14d3e; }
+.interior-marker.layer-ruin .l2-orb-wrap::after { border-top-color: #a876d4; }
+.interior-marker.is-service .l2-orb-wrap::after { border-top-color: #f0c96d; }
+.interior-marker.is-quest .l2-orb-wrap::after { border-top-color: #d43c2c; }
+
+.l2-orb {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: radial-gradient(circle, #2a1e14 0%, #140e09 100%);
+  border: 2.5px solid #e0b054;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.68), 0 0 0 1.8px rgba(24, 15, 8, 0.88);
+  display: grid;
+  place-items: center;
+}
+
+.interior-marker.layer-sect .l2-orb { border-color: #52b798; }
+.interior-marker.layer-clan .l2-orb { border-color: #d14d3e; }
+.interior-marker.layer-ruin .l2-orb { border-color: #a876d4; }
+
+.interior-marker.is-service .l2-orb {
+  border-color: #f2cc72;
+  box-shadow: 0 0 14px rgba(242, 204, 114, 0.5), 0 4px 12px rgba(0, 0, 0, 0.72), 0 0 0 2px rgba(28, 18, 10, 0.92);
+}
+
+.interior-marker.is-quest .l2-orb {
+  border-color: #ffe299;
+  box-shadow: 0 0 18px rgba(214, 58, 42, 0.82), 0 0 0 2.5px #a62c22;
+}
+
+.l2-orb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.12);
+}
+
+.l2-orb .gi {
+  width: 20px;
+  height: 20px;
+  color: #f2d593;
+}
+
+.l2-orb-badge {
+  position: absolute;
+  right: -4px;
+  bottom: -2px;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #3c2919, #1f140c);
+  border: 1.5px solid #ecc676;
+  color: #fae6b4;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
+  z-index: 2;
+}
+
+.interior-marker.is-quest .l2-orb-badge {
+  background: linear-gradient(180deg, #c23528, #831d15);
+  border-color: #ffe5a3;
+}
+
+.l2-orb-badge .gi {
+  width: 11px;
+  height: 11px;
+}
+
+.interior-marker .interior-name {
+  margin-top: 6px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+  background: rgba(25, 17, 10, 0.92);
+  border: 1px solid rgba(214, 176, 100, 0.78);
+  color: #fbf1d8;
+  font-family: var(--font-serif);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.62);
+}
+
+.interior-marker.is-quest .interior-name {
+  background: linear-gradient(180deg, #8e2319, #61150f);
+  border-color: #ffe299;
+  color: #fff8e3;
+}
+
+.interior-marker .interior-hint {
+  margin-top: 2px;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: rgba(20, 14, 10, 0.86);
+  border: 1px solid rgba(204, 166, 98, 0.42);
+  color: #eed28e;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+/* L2 Back-to-world-map / action ribbon */
+.map-mode-bar,
+.map-chrome-bar {
+  background: linear-gradient(180deg, rgba(32, 22, 14, 0.92), rgba(20, 14, 10, 0.92)) !important;
+  border: 1px solid rgba(212, 174, 102, 0.62) !important;
+  border-radius: 6px !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55) !important;
+}
+
+/* ---------- 4. Warm Taiwu-Style Antique Scroll Panels (#gameScroll, #scene-codex, #scene-hub) ---------- */
+dialog#gameScroll.game-scroll {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  width: min(1320px, 95vw) !important;
+  max-width: min(1320px, 95vw) !important;
+  height: min(820px, 90vh) !important;
+  max-height: min(820px, 90vh) !important;
+  overflow: visible !important;
+}
+
+dialog#gameScroll::backdrop {
+  background: radial-gradient(circle at center, rgba(16, 12, 9, 0.62), rgba(8, 6, 4, 0.82));
+  backdrop-filter: blur(3px);
+}
+
+#gameScroll .game-scroll-paper {
+  position: relative;
+  height: 100%;
+  background: url("../../assets/ui/scroll_panel_bg.webp") center / 100% 100% no-repeat !important;
+  border: none !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 20px 48px rgba(0, 0, 0, 0.78));
+  padding: 34px 78px 36px !important;
+  display: flex;
+  flex-direction: column;
+  color: var(--xx-ink) !important;
+  overflow: hidden;
+}
+
+#gameScroll .game-scroll-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px 10px !important;
+  margin-bottom: 10px;
+  background: none !important;
+  border: none !important;
+  border-bottom: 2px double rgba(138, 102, 54, 0.55) !important;
+  flex: none;
+}
+
+#gameScroll .game-scroll-head h2 {
+  font-family: var(--font-brush);
+  font-size: 28px;
+  font-weight: 400;
+  color: #2b180c !important;
+  letter-spacing: 0.1em;
+  text-shadow: 0 1px 0 rgba(255, 248, 232, 0.75);
+}
+
+#gameScroll .game-scroll-scenes {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 6px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(138, 102, 54, 0.5) transparent;
+}
+
+/* Warm scroll button & tag overrides inside #gameScroll and #eventModal */
+#gameScroll .btn-ink,
+#eventModal .btn-ink {
+  background: linear-gradient(180deg, #a62c22, #7a1d16) !important;
+  border: 1px solid #d9b26a !important;
+  color: #fdf2d8 !important;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  padding: 6px 16px;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(40, 18, 10, 0.32);
+  cursor: pointer;
+}
+
+#gameScroll .btn-ink:hover,
+#eventModal .btn-ink:hover {
+  filter: brightness(1.1);
+}
+
+#gameScroll .btn-gold,
+#eventModal .btn-gold {
+  background: linear-gradient(180deg, #2d705f, #1e5043) !important;
+  border: 1px solid #c6a564 !important;
+  color: #f7f2e3 !important;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  border-radius: 4px;
+  box-shadow: 0 2px 6px rgba(24, 40, 34, 0.25);
+}
+
+#gameScroll .seal-tag,
+#eventModal .seal-tag {
+  background: rgba(166, 44, 34, 0.12) !important;
+  border: 1px solid rgba(166, 44, 34, 0.55) !important;
+  color: #8f2219 !important;
+  font-weight: 700;
+}
+
+#gameScroll .seal-tag.gold,
+#eventModal .seal-tag.gold {
+  background: rgba(158, 123, 71, 0.16) !important;
+  border-color: rgba(142, 102, 46, 0.58) !important;
+  color: #6b4818 !important;
+}
+
+/* Codex / Character Sheet & Inventory: Taiwu Antique Rice-Paper Ledger */
+#scene-codex,
+#scene-hub {
+  color: var(--xx-ink) !important;
+}
+
+#scene-codex .codex-tabs,
+#scene-codex .tab-strip,
+#scene-codex [role="tablist"] {
+  display: flex;
+  gap: 8px;
+  border-bottom: 1.5px solid rgba(142, 106, 58, 0.42) !important;
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+  background: none !important;
+}
+
+#scene-codex .codex-tab,
+#scene-codex [role="tab"] {
+  background: rgba(244, 234, 212, 0.72) !important;
+  border: 1px solid rgba(146, 110, 62, 0.46) !important;
+  color: #4a3524 !important;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  padding: 6px 16px;
+  border-radius: 4px 4px 0 0;
+  cursor: pointer;
+}
+
+#scene-codex .codex-tab.is-active,
+#scene-codex [role="tab"][aria-selected="true"] {
+  background: linear-gradient(180deg, #a62c22, #7e1e16) !important;
+  border-color: #c99d56 !important;
+  color: #fdf1d6 !important;
+  box-shadow: 0 2px 8px rgba(120, 30, 20, 0.28);
+}
+
+/* All cards/sections inside scroll become warm sunlit parchment, NEVER dark HTML boxes */
+#gameScroll .codex-card,
+#gameScroll .codex-panel,
+#gameScroll .sheet-card,
+#gameScroll .panel-card,
+#gameScroll .hub-card,
+#gameScroll .mission-card,
+#gameScroll .shop-card,
+#gameScroll .inv-card,
+#gameScroll .tech-card,
+#gameScroll .trait-banner,
+#gameScroll .codex-section,
+#gameScroll .quick-bar,
+#gameScroll .codex-layout > section,
+#gameScroll .codex-layout > aside,
+#gameScroll .codex-grid > * {
+  background: rgba(249, 243, 228, 0.76) !important;
+  border: 1px solid rgba(148, 112, 64, 0.42) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 252, 242, 0.72), 0 2px 8px rgba(62, 42, 22, 0.08) !important;
+  color: var(--xx-ink) !important;
+  border-radius: 6px;
+}
+
+#gameScroll h1, #gameScroll h2, #gameScroll h3, #gameScroll h4, #gameScroll strong {
+  color: #26170d !important;
+}
+
+#gameScroll p, #gameScroll span, #gameScroll small, #gameScroll label, #gameScroll li {
+  color: #3f2d1f;
+}
+
+#gameScroll .muted, #gameScroll .shop-item-desc, #gameScroll .codex-sub, #gameScroll .party-card-sub {
+  color: #6b5440 !important;
+}
+
+/* Meridian paperdoll on complementary deep ink-jade oval medallion so glowing nodes POP! */
+#scene-codex .meridian-body.has-art {
+  background: radial-gradient(ellipse at center, #1a3b34 0%, #0e231f 70%, #091614 100%) !important;
+  border: 2px solid #9e7b47 !important;
+  border-radius: 48% / 40% !important;
+  box-shadow: inset 0 0 26px rgba(0, 0, 0, 0.7), 0 4px 16px rgba(48, 32, 18, 0.25) !important;
+  padding: 10px;
+}
+
+#scene-codex .meridian-body.has-art .meridian-art {
+  filter: drop-shadow(0 0 10px rgba(108, 220, 188, 0.25));
+}
+
+/* Stat ledger rows (Taiwu bamboo-slip / ink-ruled table) */
+#scene-codex .stat-cell {
+  background: rgba(244, 234, 212, 0.65) !important;
+  border: none !important;
+  border-bottom: 1px dashed rgba(142, 106, 58, 0.45) !important;
+  border-radius: 3px !important;
+  color: var(--xx-ink) !important;
+}
+
+#scene-codex .stat-cell strong {
+  color: #8f2419 !important;
+}
+
+/* Equipment & Quick Consumable Slots framed in sculpted jade/bronze slot_frame_jade.webp */
+#scene-codex .equip-slot {
+  background: url("../../assets/ui/slot_frame_jade.webp") center / 100% 100% no-repeat !important;
+  border: none !important;
+  box-shadow: 0 3px 8px rgba(48, 32, 18, 0.18) !important;
+  color: var(--xx-ink) !important;
+  padding: 10px 8px !important;
+}
+
+#scene-codex .equip-slot .equip-slot-label {
+  color: #6b533b !important;
+  font-size: 10px;
+}
+
+#scene-codex .equip-slot .equip-slot-name {
+  color: #24180f !important;
+  font-weight: 700;
+}
+
+#scene-codex .quick-tile-frame {
+  background: url("../../assets/ui/slot_frame_jade.webp") center / 100% 100% no-repeat !important;
+  border: none !important;
+  box-shadow: 0 3px 8px rgba(48, 32, 18, 0.22) !important;
+  padding: 7px !important;
+}
+
+#scene-codex .quick-slot {
+  background: transparent !important;
+  border: none !important;
+  color: var(--xx-ink) !important;
+}
+
+#scene-codex .quick-tile-name {
+  color: #362417 !important;
+  font-weight: 700;
+}
+
+#scene-codex .quick-qty-badge {
+  background: #8f2419 !important;
+  color: #fff6df !important;
+  border: 1px solid #e6c274 !important;
+}
+
+#scene-codex .codex-portrait-box img {
+  border: 3px solid #8c693a !important;
+  box-shadow: 0 4px 14px rgba(38, 24, 12, 0.35);
+}
+
+/* Right POI Drawer on World Map — Warm Antique Scroll Side Panel */
+.map-drawer {
+  background: url("../../assets/ui/tex_xuan_paper.webp") repeat, linear-gradient(180deg, #f2e8d2, #e4d3b2) !important;
+  color: var(--xx-ink) !important;
+  border-left: 4px solid #59381f !important;
+  box-shadow: -10px 0 36px rgba(0, 0, 0, 0.58) !important;
+}
+
+.map-drawer h2, .map-drawer h3, .map-drawer strong {
+  color: #28180d !important;
+}
+
+.map-drawer p, .map-drawer span, .map-drawer small {
+  color: #4f3b2a !important;
+}
+
+/* ---------- 5. RPG NPC Dialogue & Service Stage (#eventModal) ---------- */
+#eventModal.event-modal {
+  background: radial-gradient(circle at center, rgba(16, 11, 8, 0.62), rgba(8, 6, 4, 0.82));
+  backdrop-filter: blur(3px);
+}
+
+#eventModal .modal-scroll {
+  background: url("../../assets/ui/scroll_panel_bg.webp") center / 100% 100% no-repeat !important;
+  border: none !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 22px 52px rgba(0, 0, 0, 0.8));
+  padding: 32px 72px 36px !important;
+  color: var(--xx-ink) !important;
+  width: min(940px, 92vw) !important;
+  max-width: min(940px, 92vw) !important;
+  max-height: 86vh;
+  display: flex;
+  flex-direction: column;
+}
+
+#eventModal .modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2px 10px !important;
+  margin-bottom: 12px;
+  background: none !important;
+  border: none !important;
+  border-bottom: 2px double rgba(138, 102, 54, 0.58) !important;
+  flex: none;
+}
+
+#eventModal .modal-head h3 {
+  font-family: var(--font-brush);
+  font-size: 26px;
+  font-weight: 400;
+  color: #2b180c !important;
+  letter-spacing: 0.08em;
+}
+
+/* Two-Column Visual Novel / Taiwu RPG Stage */
+.modal-rpg-stage {
+  display: grid;
+  grid-template-columns: 236px minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+}
+
+.npc-stage-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.npc-dialogue {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  background: none !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.npc-hanging-scroll {
+  position: relative;
+  width: 214px;
+  padding: 10px 10px 12px;
+  background: linear-gradient(180deg, #4b311e 0%, #2e1d11 100%);
+  border: 2px solid #b58d50;
+  border-radius: 6px;
+  box-shadow: 0 10px 24px rgba(32, 18, 8, 0.42), inset 0 1px 0 rgba(248, 224, 168, 0.35);
+}
+
+.npc-hanging-scroll .npc-portrait {
+  position: relative;
+  width: 100% !important;
+  height: 232px !important;
+  border-radius: 3px !important;
+  overflow: hidden;
+  border: 1.5px solid rgba(226, 192, 126, 0.72) !important;
+  background: radial-gradient(circle at center, #2d3b36, #161d1b) !important;
+  display: grid;
+  place-items: center;
+}
+
+.npc-hanging-scroll .npc-portrait img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.npc-hanging-scroll .npc-portrait .gi {
+  width: 56px;
+  height: 56px;
+  color: rgba(232, 200, 134, 0.55);
+}
+
+.npc-plaque {
+  margin-top: 8px;
+  padding: 4px 10px;
+  text-align: center;
+  background: linear-gradient(180deg, #7f2018, #59140e);
+  border: 1px solid #e2bc72;
+  border-radius: 3px;
+  color: #fdf1d4 !important;
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.npc-plaque span {
+  color: #fdf1d4 !important;
+}
+
+.npc-stage-col .npc-words {
+  width: 100%;
+  padding: 10px 12px;
+  background: rgba(250, 244, 230, 0.86);
+  border: 1px solid rgba(148, 112, 64, 0.5);
+  border-left: 3px solid var(--xx-cinnabar);
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(48, 32, 18, 0.1);
+}
+
+.npc-stage-col .npc-words p {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 13px;
+  line-height: 1.55;
+  color: #362315 !important;
+}
+
+.npc-content-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  max-height: calc(74vh - 86px);
+  overflow-y: auto;
+  padding-right: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(138, 102, 54, 0.5) transparent;
+}
+
+#eventModal .modal-body {
+  color: #342316 !important;
+  font-size: 13.5px;
+  line-height: 1.6;
+  padding: 0 !important;
+  background: none !important;
+}
+
+#eventModal .modal-body p {
+  color: #3a2719 !important;
+  margin: 0 0 6px;
+}
+
+#eventModal .modal-choices {
+  display: grid;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+#eventModal .modal-choice-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 14px 8px 10px !important;
+  background: linear-gradient(180deg, rgba(251, 245, 232, 0.92), rgba(239, 226, 200, 0.92)) !important;
+  border: 1px solid rgba(148, 110, 58, 0.55) !important;
+  border-radius: 6px !important;
+  color: #24180f !important;
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(56, 38, 18, 0.1), inset 0 1px 0 rgba(255, 252, 244, 0.8) !important;
+  cursor: pointer;
+  transition: transform 140ms ease, border-color 140ms ease, background 140ms ease;
+}
+
+#eventModal .modal-choice-btn:hover:not(:disabled) {
+  transform: translateX(3px);
+  border-color: #a62c22 !important;
+  background: linear-gradient(180deg, #fffaf0, #f5e6c6) !important;
+}
+
+#eventModal .modal-choice-btn:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+}
+
+#eventModal .choice-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+#eventModal .choice-icon-slot {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: url("../../assets/ui/slot_frame_jade.webp") center / 100% 100% no-repeat;
+  color: #3a2618;
+}
+
+#eventModal .choice-icon-slot .gi {
+  width: 17px;
+  height: 17px;
+  color: #5c3b1e;
+}
+
+#eventModal .choice-text {
+  color: #26180e !important;
+}
+
+/* ---------- 6. Compact Sculpted Battle UI — Full 1440x900 Viewport Fit (Zero Clipping) ---------- */
+#scene-battle.is-active {
+  height: 100vh;
+  max-height: 100vh;
+  overflow: hidden;
+}
+
+.battle-shell {
+  height: 100vh !important;
+  max-height: 100vh !important;
+  padding: 76px 14px 12px !important;
+  gap: 6px !important;
+  grid-template-rows: minmax(0, 1fr) auto !important;
+  box-sizing: border-box;
+  overflow: hidden !important;
+}
+
+.battle-stage {
+  min-height: 0 !important;
+  grid-template-rows: auto auto minmax(140px, 1fr) auto !important;
+  gap: 4px !important;
+  border: 1.5px solid rgba(196, 158, 92, 0.52);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.battle-stage-head {
+  padding: 4px 12px !important;
+  background: linear-gradient(180deg, rgba(24, 17, 12, 0.9), rgba(16, 12, 9, 0.78)) !important;
+  border-bottom: 1px solid rgba(196, 158, 92, 0.35);
+}
+
+.battle-hud-row {
+  grid-template-columns: minmax(0, 1fr) 54px minmax(0, 1fr) !important;
+  align-items: center;
+  gap: 8px !important;
+  padding: 4px 10px !important;
+}
+
+.battle-vs-crest {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto;
+  background: url("../../assets/ui/hud_medallion_crimson.webp") center / 100% 100% no-repeat;
+  display: grid;
+  place-items: center;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.72));
+}
+
+.battle-vs-crest span {
+  font-family: var(--font-brush);
+  font-size: 22px;
+  color: #fce9bc;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.85);
+}
+
+.fighter-card {
+  padding: 6px 10px !important;
+  background: linear-gradient(180deg, rgba(28, 20, 14, 0.88), rgba(18, 13, 10, 0.86)) !important;
+  border: 1px solid rgba(198, 160, 96, 0.52) !important;
+  border-radius: 6px;
+}
+
+.fighter-head {
+  margin-bottom: 4px !important;
+}
+
+.fighter-avatar-ring {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  flex: none;
+  display: grid;
+  place-items: center;
+}
+
+.fighter-fallback-glyph {
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #2a413b, #141e1c);
+  display: grid;
+  place-items: center;
+  color: #d9be83;
+}
+
+.fighter-fallback-glyph .gi {
+  width: 22px;
+  height: 22px;
+}
+
+.fighter-avatar-ring .fighter-portrait {
+  position: absolute;
+  inset: 7px;
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 50% !important;
+  object-fit: cover;
+  object-position: top center;
+  border: none !important;
+  z-index: 1;
+}
+
+.fighter-avatar-ring .fighter-ring-overlay {
+  position: absolute;
+  inset: 0;
+  background: url("../../assets/ui/hud_portrait_ring.webp") center / 100% 100% no-repeat;
   pointer-events: none;
   z-index: 2;
 }
 
-.game-scroll-head h2,
-.modal-head h3,
-.panel-head h3 {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: #f6de9e !important;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85), 0 0 12px rgba(212, 175, 103, 0.22);
-  letter-spacing: 0.1em;
-}
-
-.game-scroll-head h2::before,
-.modal-head h3::before {
-  content: "尊";
-  display: inline-grid;
-  place-items: center;
-  width: 22px;
-  height: 22px;
-  font: 700 13px/1 var(--font-brush);
-  color: #fff3d6;
-  background: linear-gradient(160deg, #c93d2e, #851d15);
-  border: 1px solid #f0cc84;
-  border-radius: 3px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(255, 232, 186, 0.35);
-  flex: none;
-}
-
-.panel-head h3::before {
-  content: "";
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  transform: rotate(45deg);
-  background: linear-gradient(135deg, #86dbc0, #3f7c69);
-  border: 1px solid #f2d590;
-  box-shadow: 0 0 6px rgba(125, 209, 181, 0.5);
-  flex: none;
-}
-
-/* ==================== 4. HUD 紫檀鎏金牌匾与朱砂印章 ==================== */
-.tb-player,
-.hud-calendar,
-.tb-stat,
-.hud-quest,
-.hud-round,
-.hud-seal,
-.map-breadcrumb {
-  background:
-    linear-gradient(170deg, rgba(44, 31, 21, 0.92), rgba(20, 14, 10, 0.96)),
-    url('../../assets/ui/tex_dark_wood.webp') center/360px repeat !important;
-  border: 1px solid rgba(218, 181, 109, 0.58) !important;
-  outline: 1px solid rgba(120, 86, 40, 0.5);
-  outline-offset: -3px;
-  border-radius: 4px !important;
-  box-shadow:
-    0 8px 22px rgba(0, 0, 0, 0.64),
-    inset 0 1px 0 rgba(250, 228, 174, 0.24),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.55) !important;
-}
-
-.tb-player {
-  padding: 9px 14px 9px 11px !important;
-  border-left: 3px solid #d8b268 !important;
-}
-.tb-identity .hud-crest {
-  border: 2px solid #e4bf74 !important;
-  box-shadow: 0 0 0 2px rgba(32, 22, 14, 0.9), 0 0 12px rgba(212, 175, 103, 0.35) !important;
-}
-
-.hud-calendar {
-  background:
-    linear-gradient(180deg, rgba(36, 26, 18, 0.94), rgba(18, 13, 9, 0.97)),
-    var(--xx-plaque-bg) center / 100% 100% no-repeat !important;
-  padding: 8px 18px !important;
-  border-color: rgba(232, 196, 122, 0.65) !important;
-}
-
-.hud-quest {
-  border-left: 3px solid #c94435 !important;
-  background: linear-gradient(90deg, rgba(78, 25, 20, 0.92), rgba(28, 19, 14, 0.94)) !important;
-}
-
-.hud-seal {
-  position: relative;
-  min-width: 72px !important;
-  padding: 8px 9px !important;
-}
-.hud-seal::before {
-  content: "";
-  position: absolute;
-  inset: 3px;
-  border: 1px solid rgba(218, 181, 109, 0.28);
-  pointer-events: none;
-}
-.hud-seal:nth-child(3) {
-  background: linear-gradient(175deg, rgba(132, 40, 31, 0.95), rgba(66, 20, 16, 0.98)) !important;
-  border-color: #ebc47c !important;
-  box-shadow: 0 8px 24px rgba(120, 28, 20, 0.55), inset 0 1px 0 rgba(255, 226, 170, 0.35) !important;
-}
-.hud-seal:hover,
-.hud-round:hover,
-.hud-quest:hover,
-.tb-player:hover {
-  border-color: #f4d896 !important;
-  box-shadow: var(--xx-glow-gold) !important;
-  transform: translateY(-2px);
-}
-
-.mini-bar {
-  height: 6px !important;
-  border-radius: 2px;
-  background: #0d0a08 !important;
-  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(212, 175, 103, 0.45) !important;
-}
-
-/* ==================== 5. 统一紫檀/青玉/鎏金按钮与页签 ==================== */
-.btn-gold {
-  position: relative;
-  background-image: var(--tablet-shimmer), linear-gradient(180deg, #ebd08c 0%, #c69948 52%, #9e732d 100%) !important;
-  color: #1a1107 !important;
-  border: 1px solid #fae3a8 !important;
-  outline: 1px solid rgba(92, 60, 20, 0.72) !important;
-  outline-offset: -3px !important;
-  border-radius: 3px !important;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 250, 232, 0.78) !important;
-  text-shadow: 0 1px 0 rgba(255, 245, 212, 0.45);
-}
-.btn-gold:hover:not(:disabled) {
-  box-shadow: var(--xx-glow-gold) !important;
-  filter: brightness(1.06);
-}
-
-.btn-crimson {
-  background: linear-gradient(180deg, #d1493a 0%, #9b291e 55%, #741b13 100%) !important;
-  color: #fff4dc !important;
-  border: 1px solid #f0cb83 !important;
-  outline: 1px solid rgba(255, 224, 166, 0.28);
-  outline-offset: -3px;
-  border-radius: 3px !important;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.54), inset 0 1px 0 rgba(255, 214, 178, 0.35) !important;
-}
-.btn-crimson:hover:not(:disabled) {
-  box-shadow: 0 0 0 1px #f6d893, 0 0 16px rgba(212, 74, 58, 0.45), 0 6px 18px rgba(0, 0, 0, 0.55) !important;
-}
-
-.btn-ink {
-  background: var(--xx-lacquer-btn) !important;
-  color: #f0e3c8 !important;
-  border: 1px solid rgba(206, 169, 102, 0.52) !important;
-  outline: 1px solid rgba(114, 83, 42, 0.4);
-  outline-offset: -3px;
-  border-radius: 3px !important;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(246, 222, 164, 0.16) !important;
-  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.14s ease, background 0.16s ease;
-}
-.btn-ink:hover:not(:disabled) {
-  background: linear-gradient(180deg, rgba(72, 53, 35, 0.96), rgba(38, 27, 18, 0.98)) !important;
-  border-color: #f2d590 !important;
-  box-shadow: var(--xx-glow-gold) !important;
-  transform: translateY(-1px);
-}
-
-.tab-chip {
-  background: var(--xx-lacquer-btn) !important;
-  border: 1px solid rgba(202, 165, 98, 0.42) !important;
-  border-radius: 3px !important;
-  color: #d9cbb0 !important;
-  font-family: var(--font-serif);
-  letter-spacing: 0.06em;
-  transition: all 0.15s ease;
-}
-.tab-chip:hover {
-  border-color: rgba(242, 213, 144, 0.72) !important;
-  color: #fff3d6 !important;
-}
-.tab-chip.is-active {
-  background: linear-gradient(180deg, #4b7d6c 0%, #274a3f 100%) !important;
-  border-color: #f2d590 !important;
-  color: #fff6df !important;
-  box-shadow: 0 0 12px rgba(94, 163, 140, 0.35), inset 0 1px 0 rgba(214, 255, 240, 0.3) !important;
-}
-
-/* 表单控件统一仙侠化（去除默认网页下拉框/输入框质感） */
-.game-root select,
-.game-root input[type="text"],
-.game-root input[type="search"] {
-  background: linear-gradient(180deg, #1b140f, #120d0a);
-  border: 1px solid rgba(212, 175, 103, 0.5);
-  border-radius: 3px;
-  color: #f3e6cc;
-  padding: 5px 10px;
-  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.6);
-}
-.game-root select:focus,
-.game-root input[type="text"]:focus {
-  border-color: #f2d590;
-  box-shadow: 0 0 0 1px rgba(242, 213, 144, 0.45), 0 0 12px rgba(212, 175, 103, 0.25);
-}
-
-/* ==================== 6. 人物/行囊/功法槽位（太吾级信息密度 + 玉石鎏金框） ==================== */
-.equip-slot,
-.tech-slot,
-.quick-slot,
-.bag-card,
-.attr-cell,
-.stat-cell,
-.mission-slip,
-.shop-item,
-.party-card,
-.roster-card {
-  background: linear-gradient(170deg, rgba(36, 27, 19, 0.9), rgba(20, 15, 11, 0.95)) !important;
-  border: 1px solid rgba(202, 166, 100, 0.38) !important;
-  border-radius: 3px !important;
-  box-shadow: inset 0 1px 0 rgba(246, 224, 168, 0.12), 0 3px 10px rgba(0, 0, 0, 0.32);
-  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.14s ease;
-}
-
-.equip-slot:hover:not(:disabled),
-.tech-slot:hover:not(:disabled),
-.quick-slot:hover:not(:disabled),
-.bag-card:hover,
-.mission-slip:hover,
-.shop-item:hover,
-.party-card:hover,
-.roster-card:hover {
-  border-color: rgba(242, 213, 144, 0.78) !important;
-  box-shadow: 0 0 0 1px rgba(242, 213, 144, 0.35), 0 0 14px rgba(212, 175, 103, 0.22), 0 6px 16px rgba(0, 0, 0, 0.45) !important;
-}
-
-.equip-slot.is-filled,
-.tech-slot.is-filled,
-.quick-slot.is-filled {
-  background: linear-gradient(165deg, rgba(48, 36, 24, 0.94), rgba(24, 18, 12, 0.97)) !important;
-  border-color: rgba(224, 186, 112, 0.65) !important;
-}
-
-.mission-slip.is-active,
-.party-card.is-leader,
-.bag-card.is-selected {
-  border-color: #f2d590 !important;
-  box-shadow: 0 0 0 1px rgba(242, 213, 144, 0.45), inset 0 0 18px rgba(212, 175, 103, 0.14) !important;
-}
-
-/* 人物页先天命格印章条 */
-.destiny-banner,
-.destiny-card {
-  background: linear-gradient(90deg, rgba(96, 30, 23, 0.85), rgba(38, 26, 17, 0.92)) !important;
-  border: 1px solid rgba(235, 196, 118, 0.62) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 228, 174, 0.25), 0 4px 14px rgba(0, 0, 0, 0.4);
-}
-
-/* ==================== 7. 演武战斗舞台与底栏仙侠化 ==================== */
-.battle-stage {
-  border: 14px solid transparent !important;
-  border-image-source: var(--xx-frame-9slice) !important;
-  border-image-slice: 108 !important;
-  border-image-width: 16px !important;
-  border-image-repeat: round !important;
-  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.82), inset 0 0 40px rgba(0, 0, 0, 0.48) !important;
-}
-
-.battle-stage-head {
-  background:
-    linear-gradient(90deg, rgba(20, 14, 10, 0.92), rgba(44, 30, 19, 0.92) 50%, rgba(20, 14, 10, 0.92)),
-    var(--xx-plaque-bg) center / auto 100% no-repeat !important;
-  border-bottom: 1px solid rgba(218, 181, 109, 0.5) !important;
-}
-
-.fighter-card {
-  background:
-    linear-gradient(170deg, rgba(32, 23, 16, 0.92), rgba(16, 12, 9, 0.95)),
-    url('../../assets/ui/tex_dark_wood.webp') center/380px repeat !important;
-  border: 1px solid rgba(218, 181, 109, 0.52) !important;
-  outline: 1px solid rgba(110, 80, 38, 0.45);
-  outline-offset: -3px;
-  border-radius: 4px !important;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(248, 224, 168, 0.18) !important;
-}
-.fighter-portrait {
-  border: 2px solid #dfba70 !important;
-  box-shadow: 0 0 10px rgba(212, 175, 103, 0.35);
-}
-
 .battle-ruler {
-  background: linear-gradient(180deg, rgba(24, 18, 13, 0.95), rgba(14, 10, 8, 0.98)) !important;
-  border-top: 1px solid rgba(218, 181, 109, 0.55) !important;
-  box-shadow: inset 0 1px 0 rgba(246, 222, 166, 0.18);
+  padding: 4px 12px !important;
+  background: rgba(18, 13, 10, 0.9) !important;
+  border-top: 1px solid rgba(198, 160, 96, 0.45) !important;
 }
 
-.battle-controls button,
-.timeline-btn,
-.speed-btn {
-  background: var(--xx-lacquer-btn) !important;
-  border: 1px solid rgba(210, 172, 104, 0.5) !important;
-  outline: 1px solid rgba(105, 76, 36, 0.42);
-  outline-offset: -3px;
-  border-radius: 3px !important;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(250, 228, 174, 0.18) !important;
-  transition: border-color 0.14s ease, box-shadow 0.14s ease, transform 0.12s ease, filter 0.14s ease;
-}
-.battle-controls button:hover:not(:disabled),
-.timeline-btn:hover:not(:disabled),
-.speed-btn:hover:not(:disabled) {
-  border-color: #f4d896 !important;
-  box-shadow: var(--xx-glow-gold) !important;
-  transform: translateY(-1px);
-}
-.battle-controls :is(.is-cuipo, .is-cuipo2) {
-  background: linear-gradient(180deg, rgba(112, 42, 28, 0.95), rgba(62, 22, 16, 0.98)) !important;
-  border-color: #e4a964 !important;
-}
-.battle-controls .weapon-btn[aria-pressed="true"],
-.battle-controls .move-btn[aria-pressed="true"],
-.timeline-btn[aria-pressed="true"],
-.speed-btn[aria-pressed="true"] {
-  background: var(--xx-jade-btn) !important;
-  border-color: #8ee0c4 !important;
-  box-shadow: 0 0 12px rgba(94, 163, 140, 0.45), inset 0 1px 0 rgba(210, 255, 238, 0.3) !important;
-}
-
-.combat-log {
-  background:
-    linear-gradient(175deg, rgba(28, 21, 15, 0.94), rgba(16, 12, 9, 0.97)),
-    url('../../assets/ui/tex_dark_wood.webp') center/420px repeat !important;
-  border: 1px solid rgba(212, 175, 103, 0.48) !important;
-  outline: 1px solid rgba(112, 82, 40, 0.45);
-  outline-offset: -3px;
-  border-radius: 4px !important;
-  box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.48), 0 8px 20px rgba(0, 0, 0, 0.52) !important;
-}
-.combat-log header {
-  border-bottom: 1px solid rgba(212, 175, 103, 0.35);
-  padding-bottom: 4px;
-  margin-bottom: 4px;
-}
-
-/* ==================== 8. L2 内城可点殿堂挂牌强化 ==================== */
-.interior-name {
-  background: linear-gradient(180deg, rgba(42, 29, 19, 0.95), rgba(22, 15, 10, 0.97)) !important;
-  border: 1px solid rgba(226, 188, 114, 0.68) !important;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(252, 230, 178, 0.25) !important;
-  font-family: var(--font-serif) !important;
-  letter-spacing: 0.08em;
-}
-.interior-icon:is(:hover, :focus-visible) .interior-name {
-  border-color: #f8de9d !important;
-  box-shadow: var(--xx-glow-gold) !important;
-}
-.interior-icon:is(:hover, :focus-visible) .interior-emblem {
-  filter: drop-shadow(0 0 10px rgba(242, 213, 144, 0.75));
-}
-
-/* ==================== 9. 弹窗服务选项与事件卷轴 ==================== */
-.event-choices button,
-.service-actions button,
-.save-slot-row {
-  background: var(--xx-lacquer-btn);
-  border: 1px solid rgba(210, 172, 104, 0.46);
-  border-radius: 3px;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
-}
-.event-choices button:hover:not(:disabled),
-.service-actions button:hover:not(:disabled),
-.save-slot-row:hover {
-  border-color: #f4d896;
-  box-shadow: var(--xx-glow-gold);
-}
-
-/* Toast 提示牌匾化 */
-.toast-item {
-  background: linear-gradient(170deg, rgba(44, 31, 20, 0.96), rgba(20, 14, 10, 0.98)) !important;
-  border: 1px solid rgba(232, 195, 118, 0.7) !important;
-  border-left: 3px solid #c94435 !important;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(252, 232, 180, 0.25) !important;
-}
-
-/* ==================== 10. 修复卷轴弹窗(.modal-scroll)暗漆高对比文字与选项样式 ==================== */
-.modal-scroll,
-.modal-scroll .modal-body,
-.modal-scroll .modal-body p,
-.modal-scroll .service-npc-line,
-.modal-scroll .service-npc-quote,
-.modal-scroll .service-row-desc,
-.modal-scroll .service-item-desc,
-.modal-scroll small {
-  color: #e8dcc4 !important;
-}
-.modal-scroll strong,
-.modal-scroll h4,
-.modal-scroll .service-npc-name,
-.modal-scroll .service-row-name,
-.modal-scroll .service-item-name {
-  color: #f6de9e !important;
-}
-.modal-scroll .orig-badge {
-  display: inline-flex !important;
-  width: auto !important;
-  align-items: center;
-  padding: 1px 6px;
-  font-size: 11px;
-  color: #f3d796 !important;
-  background: rgba(140, 48, 34, 0.45) !important;
-  border: 1px solid rgba(235, 195, 118, 0.55) !important;
-  border-radius: 2px;
-}
-.modal-scroll .modal-choices button,
-.modal-scroll .event-choice,
-.modal-scroll .choice-btn {
-  background: var(--xx-lacquer-btn) !important;
-  color: #f4e8ce !important;
-  border: 1px solid rgba(218, 181, 109, 0.55) !important;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(250, 228, 174, 0.16) !important;
-}
-.modal-scroll .modal-choices button:hover:not(:disabled),
-.modal-scroll .event-choice:hover:not(:disabled),
-.modal-scroll .choice-btn:hover:not(:disabled) {
-  background: linear-gradient(180deg, rgba(74, 54, 35, 0.96), rgba(38, 27, 17, 0.98)) !important;
-  border-color: #f6dc99 !important;
-  box-shadow: var(--xx-glow-gold) !important;
-}
-.modal-scroll .modal-choices button:disabled,
-.modal-scroll .event-choice:disabled,
-.modal-scroll .choice-btn:disabled {
-  background: rgba(24, 19, 14, 0.72) !important;
-  color: #9e9178 !important;
-  border-color: rgba(160, 134, 88, 0.28) !important;
-  opacity: 0.78 !important;
-}
-.modal-scroll .choice-tag,
-.modal-scroll .choice-cost,
-.modal-scroll .choice-meta {
-  background: rgba(212, 175, 103, 0.16) !important;
-  color: #f6de9e !important;
-  border: 1px solid rgba(212, 175, 103, 0.45) !important;
-}
-.modal-scroll .service-stock-row,
-.modal-scroll .service-item-row,
-.modal-scroll .service-preview-item {
-  background: rgba(28, 21, 15, 0.78) !important;
-  border: 1px solid rgba(202, 166, 100, 0.32) !important;
-  border-radius: 3px;
-  padding: 6px 10px;
-}
-
-/* ==================== 11. 细节精修：orig-badge 紧凑宽度 & 战斗底栏 1440x900 零裁切 ==================== */
-.orig-badge,
-.modal-scroll .orig-badge {
-  align-self: flex-start !important;
-  flex: none !important;
-  width: fit-content !important;
-  max-width: fit-content !important;
-}
-.battle-stage {
-  border-width: 10px !important;
-  border-image-width: 12px !important;
-}
+/* Carved Rosewood & Antique Brass Bottom Control Console */
 .battle-bottom {
-  gap: 8px !important;
+  background: url("../../assets/ui/tex_dark_wood.webp") repeat, linear-gradient(180deg, rgba(34, 23, 16, 0.96), rgba(18, 12, 9, 0.98)) !important;
+  border: 1.5px solid rgba(206, 168, 100, 0.65) !important;
+  border-radius: 8px;
+  padding: 8px 12px !important;
+  box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(250, 226, 170, 0.24);
+  align-items: stretch;
 }
+
 .battle-controls {
-  gap: 4px !important;
+  gap: 5px !important;
 }
+
 .battle-controls button {
-  padding-top: 4px !important;
-  padding-bottom: 4px !important;
+  padding: 4px 6px !important;
+  border-radius: 5px;
+  background: linear-gradient(180deg, rgba(58, 42, 28, 0.92), rgba(34, 24, 16, 0.96)) !important;
+  border: 1px solid rgba(196, 158, 94, 0.56) !important;
 }
-.combat-log {
-  height: 146px !important;
+
+.battle-controls .quick-btn {
+  background: url("../../assets/ui/slot_frame_jade.webp") center / 100% 100% no-repeat !important;
+  border: none !important;
+  color: #26180f !important;
+  padding: 6px 8px !important;
+}
+
+.battle-controls .quick-btn strong {
+  color: #24160d !important;
+}
+
+.battle-controls .quick-btn small {
+  color: #5c3f24 !important;
+}
+
+.battle-log {
+  max-height: 148px !important;
+  background: rgba(16, 12, 9, 0.72) !important;
+  border: 1px solid rgba(186, 150, 88, 0.36) !important;
+  border-radius: 5px;
+  padding: 6px 8px !important;
+}
+
+/* Save/Load Dialog uses warm scroll aesthetic too */
+dialog#saveLoadDialog.save-scroll {
+  background: url("../../assets/ui/scroll_panel_bg.webp") center / 100% 100% no-repeat !important;
+  border: none !important;
+  padding: 32px 68px 34px !important;
+  color: var(--xx-ink) !important;
+  filter: drop-shadow(0 20px 48px rgba(0, 0, 0, 0.8));
+}
+
+
+/* ========== POLISH PASS v2.1: Fix L2 orbs, Hero HUD layout, Parchment Contrast, Battle Seals ========== */
+
+/* 1. Top-Left Hero HUD: 2-row grid so name never clips behind vital bars */
+.hud-hero .tb-player {
+  display: grid !important;
+  grid-template-columns: 74px auto !important;
+  grid-template-rows: auto auto !important;
+  align-items: center !important;
+  column-gap: 0 !important;
+  row-gap: 2px !important;
+}
+
+.hud-hero .tb-identity {
+  display: contents !important;
+}
+
+.hud-hero .hud-avatar-ring {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  z-index: 3;
+}
+
+.hud-hero .tb-pname {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: end;
+  margin-left: -14px !important;
+  padding: 3px 20px 3px 22px !important;
+  min-width: 140px;
+}
+
+.hud-hero .tb-bars {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: start;
+  margin-left: -14px !important;
+  padding: 4px 20px 4px 22px !important;
+}
+
+/* 2. L2 Interior Orbs: Force exact 44px painted Atlas thumbnails on warm paper backdrop */
+.l2-orb {
+  background: radial-gradient(circle, #f3e7cf 0%, #cdb88f 100%) !important;
+  display: block !important;
+  position: relative;
+}
+
+.l2-orb img {
+  width: 44px !important;
+  height: 44px !important;
+  max-width: 44px !important;
+  max-height: 44px !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  display: block !important;
+  transform: scale(1.06) !important;
+}
+
+/* 3. Scroll panel top breathing room below top brocade border */
+#gameScroll .game-scroll-paper {
+  padding: 48px 80px 36px !important;
+}
+
+#eventModal .modal-scroll {
+  padding: 46px 74px 36px !important;
+}
+
+/* 4. Warm Parchment Contrast inside Character Sheet & Services */
+#scene-codex .attr-cell {
+  background: rgba(248, 241, 224, 0.9) !important;
+  border: 1px solid rgba(148, 112, 64, 0.48) !important;
+  border-radius: 5px !important;
+  color: #241911 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 252, 244, 0.8);
+}
+
+#scene-codex .attr-cell .attr-label,
+#scene-codex .attr-cell .attr-val,
+#scene-codex .attr-cell strong,
+#scene-codex .attr-cell span {
+  color: #26180f !important;
+}
+
+#scene-codex .destiny-perk-banner {
+  background: linear-gradient(90deg, rgba(166, 44, 34, 0.10), rgba(214, 174, 100, 0.24), rgba(166, 44, 34, 0.10)) !important;
+  border: 1px solid rgba(166, 44, 34, 0.46) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 250, 238, 0.7);
+}
+
+#scene-codex .destiny-perk-banner small {
+  color: #3a2415 !important;
+  font-weight: 500;
+}
+
+#gameScroll .panel-tabs button,
+#gameScroll .bag-filters button,
+#scene-codex .party-bar button {
+  background: rgba(239, 227, 201, 0.92) !important;
+  border: 1px solid rgba(146, 110, 62, 0.56) !important;
+  color: #362315 !important;
+  font-weight: 700 !important;
+}
+
+#gameScroll .panel-tabs button.is-active,
+#gameScroll .panel-tabs button[aria-selected="true"],
+#gameScroll .panel-tabs button[aria-pressed="true"],
+#gameScroll .bag-filters button.is-active,
+#gameScroll .bag-filters button[aria-pressed="true"],
+#scene-codex .party-bar button.is-active {
+  background: linear-gradient(180deg, #a62c22, #7a1d16) !important;
+  border-color: #d6ae66 !important;
+  color: #fdf2d8 !important;
+}
+
+#gameScroll .orig-badge,
+#eventModal .orig-badge {
+  display: inline-block !important;
+  width: auto !important;
+  flex: none !important;
+  padding: 1px 6px !important;
+  margin-left: 6px;
+  font-size: 10px !important;
+  line-height: 1.4 !important;
+  background: rgba(166, 44, 34, 0.12) !important;
+  border: 1px solid rgba(166, 44, 34, 0.48) !important;
+  color: #8f2219 !important;
+  border-radius: 3px !important;
+}
+
+#gameScroll .shop-item,
+#eventModal .shop-item {
+  background: rgba(250, 244, 230, 0.85) !important;
+  border: 1px solid rgba(148, 112, 64, 0.42) !important;
+  border-radius: 6px;
+}
+
+#eventModal .shop-item-head,
+#gameScroll .shop-item-head {
+  background: none !important;
+  border: none !important;
+}
+
+/* 5. Battle UI: Hide map seals during combat + sleek horizontal quick-consumables */
+#gameRoot:has(#scene-battle.is-active) .hud-seals {
+  display: none !important;
+}
+
+.battle-controls .quick-btn {
+  background: linear-gradient(180deg, rgba(56, 40, 26, 0.95), rgba(30, 21, 14, 0.97)) !important;
+  border: 1px solid rgba(206, 168, 100, 0.62) !important;
+  border-radius: 5px !important;
+  color: #f8ebd0 !important;
+  padding: 6px 10px !important;
+  box-shadow: inset 0 1px 0 rgba(248, 224, 168, 0.16);
+}
+
+.battle-controls .quick-btn strong {
+  color: #fae9c0 !important;
+}
+
+.battle-controls .quick-btn small {
+  color: #d9bf8a !important;
 }

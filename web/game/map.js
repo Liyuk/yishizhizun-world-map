@@ -393,14 +393,21 @@
       const tier = target || bossGate ? "quest" : service ? "service" : "scenery";
       const glyph = tier === "quest" ? "sword" : service?.icon;
       const hint = target ? "查看敕令" : bossGate ? "探查禁地" : service?.hint;
+      const layerCls = "layer-" + esc(building.layer || "sect");
+      const thumbHtml = building.sprite
+        ? `<img loading="lazy" decoding="async" src="${esc(building.sprite)}" alt="${esc(building.name)}" draggable="false" />`
+        : (glyph ? svg(glyph) : svg("map"));
       const marker = L.marker(pxToLL(building.u * SUB_W, building.v * SUB_H), {
         interactive, keyboard: interactive, riseOnHover: interactive,
-        title: interactive ? building.name + " · " + hint : "",
-        zIndexOffset: tier === "quest" ? 700 : service ? 300 : 0,
+        title: interactive ? building.name + " · " + hint : building.name,
+        zIndexOffset: tier === "quest" ? 700 : service ? 300 : 120,
         icon: L.divIcon({
           className: "interior-icon" + (interactive ? "" : " is-scenery"),
-          html: `<div class="interior-marker is-${tier}">
-            ${glyph ? `<span class="interior-emblem">${svg(glyph)}</span>` : ""}
+          html: `<div class="interior-marker ${layerCls} is-${tier}">
+            <div class="l2-orb-wrap">
+              <div class="l2-orb">${thumbHtml}</div>
+              ${glyph ? `<span class="l2-orb-badge" aria-hidden="true">${svg(glyph)}</span>` : ""}
+            </div>
             <span class="interior-name">${esc(building.name)}</span>
             ${hint ? `<span class="interior-hint" aria-hidden="true">${esc(hint)}</span>` : ""}
           </div>`,

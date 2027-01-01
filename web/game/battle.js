@@ -211,7 +211,11 @@
   function fighterCard(side) {
     return `<article class="fighter-card is-${side}">
       <div class="fighter-head">
-        <img class="fighter-portrait" alt="">
+        <span class="fighter-avatar-ring">
+          <span class="fighter-fallback-glyph" aria-hidden="true">${icon("user")}</span>
+          <img class="fighter-portrait" alt="" onerror="this.style.display='none'">
+          <span class="fighter-ring-overlay" aria-hidden="true"></span>
+        </span>
         <div class="fighter-meta">
           <strong class="fighter-name"></strong><span class="fighter-sub"></span>
           <span class="fighter-weapon"></span>
@@ -972,7 +976,7 @@
           </div>
           <span data-round></span>
         </header>
-        <div class="battle-hud-row">${fighterCard("left")}${fighterCard("right")}</div>
+        <div class="battle-hud-row">${fighterCard("left")}<div class="battle-vs-crest" aria-hidden="true"><span>斗</span></div>${fighterCard("right")}</div>
         <div class="battle-lane">${puppet("left")}${puppet("right")}</div>
         <div class="battle-ruler">
           <div class="ruler-caption"><strong>${icon("distance")} <span data-distance></span></strong><small data-range></small></div>

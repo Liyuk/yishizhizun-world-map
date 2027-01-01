@@ -96,7 +96,10 @@
       <div class="hud-cluster hud-hero">
         <div class="tb-player">
           <button type="button" class="tb-identity" data-act="character" title="查看命格">
-            <img class="hud-crest hud-portrait" src="${esc(portraitOf(hero))}" alt="">
+            <span class="hud-avatar-ring">
+              <img class="hud-crest hud-portrait" src="${esc(portraitOf(hero))}" alt="">
+              <span class="hud-ring-overlay" aria-hidden="true"></span>
+            </span>
             <span class="tb-pname">${esc(hero.name)} <small>${esc(s.realm || hero.realm || "开窍")}</small></span>
           </button>
           <div class="tb-bars">
@@ -129,7 +132,7 @@
       <nav class="hud-cluster hud-seals" aria-label="江湖行止">
         ${action("inventory", "命格行囊", "codex", "hud-seal")}
         ${action("techniques", "功法突破", "breakthrough", "hud-seal")}
-        ${action("hub", "六道光柱", "samsara", "hud-seal")}
+        ${action("hub", "六道光柱", "samsara", "hud-seal is-crimson")}
         ${action("location", "当前据点", "map", "hud-seal")}
       </nav>
     `;
@@ -209,24 +212,36 @@
     if (!modal.classList.contains("is-open")) modalTrigger = document.activeElement;
     modalChoices = Array.isArray(cfg.choices) ? cfg.choices : [];
     modalDismiss = cfg.onDismiss;
+    const hasNpc = Boolean(cfg.npc);
+    const choicesHtml = `<div class="modal-choices">
+      ${modalChoices.map((c, i) => `
+        <button type="button" class="modal-choice-btn" data-choice="${i}" ${c.disabled ? "disabled" : ""}>
+          <span class="choice-main">${c.icon ? `<span class="choice-icon-slot">${icon(c.icon)}</span>` : ""}<span class="choice-text">${esc(c.label || "继续")}${window.GameItems.originalBadge(c.item)}</span></span>
+          ${c.tag ? `<span class="seal-tag gold">${esc(c.tag)}</span>` : ""}
+        </button>
+      `).join("")}
+    </div>`;
     modal.innerHTML = `
-      <div class="modal-scroll${cfg.variant === "samsara" ? " modal-samsara" : cfg.variant === "services" ? " modal-services" : ""}" role="dialog" aria-modal="true" aria-labelledby="eventTitle">
+      <div class="modal-scroll${cfg.variant === "samsara" ? " modal-samsara" : cfg.variant === "services" ? " modal-services" : ""}${hasNpc ? " has-npc-stage" : ""}" role="dialog" aria-modal="true" aria-labelledby="eventTitle">
         <div class="modal-head">
-          <div style="display:flex;align-items:center;gap:8px;min-width:0">
+          <div style="display:flex;align-items:center;gap:10px;min-width:0">
             ${cfg.badge ? `<span class="seal-tag">${esc(cfg.badge)}</span>` : ""}
             <h3 id="eventTitle">${esc(cfg.title || "江湖际遇")}</h3>
           </div>
           <button type="button" class="btn-ink" data-act="close-modal">收卷</button>
         </div>
-        <div class="modal-body">${cfg.npc ? npcDialogue(cfg.npc) : ""}${cfg.body || ""}</div>
-        <div class="modal-choices">
-          ${modalChoices.map((c, i) => `
-            <button type="button" class="modal-choice-btn" data-choice="${i}" ${c.disabled ? "disabled" : ""}>
-              <span>${c.icon ? icon(c.icon) : ""}${esc(c.label || "继续")}${window.GameItems.originalBadge(c.item)}</span>
-              ${c.tag ? `<span class="seal-tag gold">${esc(c.tag)}</span>` : ""}
-            </button>
-          `).join("")}
-        </div>
+        ${hasNpc ? `
+          <div class="modal-rpg-stage">
+            <aside class="npc-stage-col">${npcDialogue(cfg.npc)}</aside>
+            <div class="npc-content-col">
+              <div class="modal-body">${cfg.body || ""}</div>
+              ${choicesHtml}
+            </div>
+          </div>
+        ` : `
+          <div class="modal-body">${cfg.body || ""}</div>
+          ${choicesHtml}
+        `}
       </div>
     `;
     const portrait = modal.querySelector(".npc-portrait img");
@@ -240,10 +255,13 @@
 
   function npcDialogue(npc) {
     return `<div class="npc-dialogue">
-      <div class="npc-portrait" aria-hidden="true">${icon(npc.icon || "user")}
-        ${npc.portrait ? `<img src="${esc(npc.portrait)}" alt="">` : ""}
+      <div class="npc-hanging-scroll">
+        <div class="npc-portrait" aria-hidden="true">${icon(npc.icon || "user")}
+          ${npc.portrait ? `<img src="${esc(npc.portrait)}" alt="${esc(npc.title || "")}">` : ""}
+        </div>
+        <div class="npc-plaque"><span>${esc(npc.title)}</span></div>
       </div>
-      <div class="npc-words"><h4>${esc(npc.title)}</h4><p>「${esc(npc.greeting)}」</p></div>
+      <div class="npc-words"><p>「${esc(npc.greeting)}」</p></div>
     </div>`;
   }
 
