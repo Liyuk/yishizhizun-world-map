@@ -2808,3 +2808,84 @@ dialog#gameScroll.game-scroll {
   color: var(--a-text) !important;
   letter-spacing: 0.12em !important;
 }
+
+/* ==========================================================================
+   Scheme A Polish v6:
+   - Bulletproof .hud-hero grid: zero bar overflow, guaranteed gap between
+     realm seal and first vital bar
+   ========================================================================== */
+
+.hud-hero {
+  width: auto !important;
+  max-width: none !important;
+  min-width: 276px !important;
+  padding: 8px 18px 9px 10px !important;
+  box-sizing: border-box !important;
+}
+
+.hud-hero .tb-player {
+  display: grid !important;
+  grid-template-columns: 60px 176px !important;
+  grid-template-rows: auto auto !important;
+  column-gap: 12px !important;
+  row-gap: 6px !important;
+  align-items: start !important;
+  width: auto !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.hud-hero .hud-avatar-ring {
+  grid-column: 1 !important;
+  grid-row: 1 / span 2 !important;
+  align-self: center !important;
+}
+
+.hud-hero .tb-pname {
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1.15 !important;
+}
+
+.hud-hero .tb-pname small {
+  position: static !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  line-height: 1.1 !important;
+  margin: 0 !important;
+}
+
+.hud-hero .tb-bars {
+  grid-column: 2 !important;
+  grid-row: 2 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 5px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.hud-hero .tb-vital {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+}
+
+.hud-hero .mini-bar {
+  flex: 1 1 0 !important;
+  width: auto !important;
+  min-width: 0 !important;
+  height: 3.5px !important;
+}
