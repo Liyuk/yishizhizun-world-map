@@ -3,7 +3,7 @@
   "updatedAt": "2027-01-01",
   "totals": {
     "engine": 0,
-    "capability": 224,
+    "capability": 190,
     "presentation": 8
   },
   "violations": {
@@ -19,15 +19,13 @@
       "cap:no-dom": 15
     },
     "web/game/combat_engine.js": {
-      "cap:no-math-random": 1,
       "cap:no-presentation-global": 1
     },
     "web/game/event_engine.js": {
       "cap:no-presentation-global": 3
     },
     "web/game/events.js": {
-      "cap:no-presentation-global": 9,
-      "cap:no-math-random": 3
+      "cap:no-presentation-global": 9
     },
     "web/game/game_interiors.js": {
       "cap:no-dom": 2
@@ -35,29 +33,22 @@
     "web/game/hud.js": {
       "pres:vendor-outside-adapter": 2
     },
-    "web/game/items.js": {
-      "cap:no-math-random": 1
-    },
     "web/game/main.js": {
       "pres:vendor-outside-adapter": 1
     },
     "web/game/missions.js": {
-      "cap:no-math-random": 1,
       "cap:no-presentation-global": 15
     },
     "web/game/relations.js": {
-      "cap:no-presentation-global": 4,
-      "cap:no-math-random": 5,
+      "cap:no-presentation-global": 2,
       "cap:no-dom": 14
     },
     "web/game/save.js": {
       "cap:no-presentation-global": 15,
-      "cap:no-math-random": 1,
       "cap:no-dom": 6
     },
     "web/game/services.js": {
-      "cap:no-presentation-global": 36,
-      "cap:no-math-random": 5
+      "cap:no-presentation-global": 30
     },
     "web/game/state.js": {
       "cap:no-presentation-global": 2
@@ -67,15 +58,13 @@
     },
     "web/game/taiko_systems.js": {
       "cap:no-presentation-global": 10,
-      "cap:no-dom": 8,
-      "cap:no-math-random": 1
+      "cap:no-dom": 8
     },
     "web/game/title.js": {
       "pres:vendor-outside-adapter": 1
     },
     "web/game/trade.js": {
       "cap:no-presentation-global": 2,
-      "cap:no-math-random": 1,
       "cap:no-dom": 7
     },
     "web/game/visible_foes.js": {
@@ -84,7 +73,6 @@
     },
     "web/game/weather.js": {
       "cap:no-presentation-global": 4,
-      "cap:no-math-random": 7,
       "cap:no-dom": 16
     },
     "web/game/world_roam.js": {

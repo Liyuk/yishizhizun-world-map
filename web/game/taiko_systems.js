@@ -1,5 +1,11 @@
 (function () {
   "use strict";
+  var _r1FallbackSeed = (Date.now() ^ 0x5f3759df) >>> 0;
+  function _rngNext() {
+    if (typeof window !== "undefined" && window.EngineCore && window.EngineCore.rng) return window.EngineCore.rng.next();
+    _r1FallbackSeed = (Math.imul(_r1FallbackSeed, 1664525) + 1013904223) >>> 0;
+    return _r1FallbackSeed / 4294967296;
+  }
 
   var PROF_DATA = null;
   var COMM_DATA = null;
@@ -1188,7 +1194,7 @@
     var items = (CURIO_DATA && Array.isArray(CURIO_DATA.items)) ? CURIO_DATA.items : [];
     var pool = items.filter(function (it) { return (!channel || it.channel === channel) && !tk.curios[it.id]; });
     if (!pool.length) return { ok: false, message: "该渠道名物已全部集齐" };
-    var pick = pool[Math.floor(Math.random() * pool.length)];
+    var pick = pool[Math.floor(_rngNext() * pool.length)];
     return grantCurio(pick.id, source || pick.channelLabel);
   }
 

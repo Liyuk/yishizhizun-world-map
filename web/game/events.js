@@ -1,5 +1,11 @@
 (function () {
   "use strict";
+  var _r1FallbackSeed = (Date.now() ^ 0x5f3759df) >>> 0;
+  function _rngNext() {
+    if (typeof window !== "undefined" && window.EngineCore && window.EngineCore.rng) return window.EngineCore.rng.next();
+    _r1FallbackSeed = (Math.imul(_r1FallbackSeed, 1664525) + 1013904223) >>> 0;
+    return _r1FallbackSeed / 4294967296;
+  }
 
   var engine = window.GameEventEngine;
   var FOOD_ID = engine.FOOD_ID;
@@ -104,7 +110,7 @@
 
   function weightedPick(rows) {
     var total = rows.reduce(function (s, r) { return s + r.w; }, 0);
-    var r = Math.random() * total;
+    var r = _rngNext() * total;
     var i;
     for (i = 0; i < rows.length; i++) {
       r -= rows[i].w;
@@ -370,10 +376,10 @@
     ],
     cave: [
       { label: "入洞探查", tag: "机缘", effects: () => {
-        if (Math.random() >= 0.55) return [
+        if (_rngNext() >= 0.55) return [
           effect("heal", { healOuter: -10, healInner: -8, nonlethal: true }), say("触动机关，内外伤齐至")
         ];
-        const merit = 24 + Math.floor(Math.random() * 20);
+        const merit = 24 + Math.floor(_rngNext() * 20);
         return [effect("merit", merit), say("残碑悟得一缕真意，善功 +" + merit)];
       } },
       { label: "绕道而行", tag: "离开" }
@@ -438,6 +444,12 @@
 
   function presentRoadEncounter(encounter, poi, roadType) {
     if (!encounter) return;
+    if (window.GameRelations && window.GameRelations.interceptRoadEncounter && window.GameRelations.interceptRoadEncounter(poi, () => _presentRoadEncounterCore(encounter, poi, roadType))) {
+      return encounter;
+    }
+    return _presentRoadEncounterCore(encounter, poi, roadType);
+  }
+  function _presentRoadEncounterCore(encounter, poi, roadType) {
     const context = { encounter, poi, roadType };
     const event = engine.evaluate(context, "road").find(entry => entry.id === "road:" + encounter.kind);
     if (event) engine.present(event.id, context);

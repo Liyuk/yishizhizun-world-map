@@ -1,5 +1,11 @@
 (function () {
   "use strict";
+  var _r1FallbackSeed = (Date.now() ^ 0x5f3759df) >>> 0;
+  function _rngNext() {
+    if (typeof window !== "undefined" && window.EngineCore && window.EngineCore.rng) return window.EngineCore.rng.next();
+    _r1FallbackSeed = (Math.imul(_r1FallbackSeed, 1664525) + 1013904223) >>> 0;
+    return _r1FallbackSeed / 4294967296;
+  }
 
   var CATALOG = {};
   var BY_CAT = {
@@ -837,7 +843,7 @@
     var base = getItem(String(baseId || "").split("#")[0]);
     if (!base || !window.GameTalents || !window.GameTalents.rollItemAffixes) return null;
     var affixData = window.GameTalents.rollItemAffixes(base, opts);
-    var randTag = Math.random().toString(36).slice(2, 7);
+    var randTag = _rngNext().toString(36).slice(2, 7);
     var instId = base.id + "#af_" + randTag;
     if (window.GameState && window.GameState.setItemAffixData) {
       window.GameState.setItemAffixData(instId, affixData);

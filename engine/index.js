@@ -70,6 +70,7 @@ export {
 };
 
 const defaultBus = createSignalBus();
+const defaultRng = createRng((Date.now() ^ 0x9e3779b9) >>> 0);
 const defaultPlugins = createPluginHost(defaultBus);
 
 /** Shared browser/headless engine facade. */
@@ -109,6 +110,7 @@ export const EngineCore = Object.freeze({
   migrateSaveBundle,
   bus: defaultBus,
   plugins: defaultPlugins,
+  rng: defaultRng,
 });
 
 if (typeof globalThis !== "undefined") {

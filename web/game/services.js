@@ -1,5 +1,11 @@
 (function () {
   "use strict";
+  var _r1FallbackSeed = (Date.now() ^ 0x5f3759df) >>> 0;
+  function _rngNext() {
+    if (typeof window !== "undefined" && window.EngineCore && window.EngineCore.rng) return window.EngineCore.rng.next();
+    _r1FallbackSeed = (Math.imul(_r1FallbackSeed, 1664525) + 1013904223) >>> 0;
+    return _r1FallbackSeed / 4294967296;
+  }
 
   const definitions = {
     inn: ["客栈", "inn"], pharmacy: ["药铺", "pill"], weapons: ["兵器铺", "blade"],
@@ -216,6 +222,12 @@
   }
 
   function openService(poi, id) {
+    if (window.GameRelations && window.GameRelations.withBuildingContext) {
+      return window.GameRelations.withBuildingContext(poi, null, id, () => openService(poi, id), () => _openServiceCore(poi, id));
+    }
+    return _openServiceCore(poi, id);
+  }
+  function _openServiceCore(poi, id) {
     const service = getServicesForPoi(poi).find(entry => entry.id === id);
     if (!service || gs().get().currentPoiId !== poi.id) return false;
     const tone = getPoiTone(poi);
@@ -963,7 +975,7 @@
           {
             label: "向往来行脚客打听大晋传闻", icon: "scroll", tag: "免费 · 江湖情报",
             onClick() {
-              const line = rumors[Math.floor(Math.random() * rumors.length)];
+              const line = rumors[Math.floor(_rngNext() * rumors.length)];
               gs().addFactionRep("fac_dajin", 1, "江湖打听");
               hud().toast("传闻：" + line);
               reopen();
@@ -1198,7 +1210,7 @@
             label: "禅武参悟（当前功法熟练 +25%）", icon: "book", tag: "1 时辰 · 免费",
             onClick() {
               gs().advanceTime(1, "般若堂参悟");
-              const bonus = Math.random() < 0.3 ? 15 : 0;
+              const bonus = _rngNext() < 0.3 ? 15 : 0;
               const res = bumpTechniquePractice(25 + bonus);
               hud().toast(res.ok
                 ? (bonus ? "灵光一闪顿悟禅机！「" + res.name + "」熟练度 +" + (25 + bonus) + "%" : "禅武参悟有得，「" + res.name + "」熟练度 +25%")
@@ -1305,7 +1317,7 @@
             label: "绕塔默诵佛号寻佛缘", icon: "spark", tag: "1 时辰 · 偶发奇遇",
             onClick() {
               gs().advanceTime(1, "绕塔寻缘");
-              const roll = Math.random();
+              const roll = _rngNext();
               if (roll < 0.45) {
                 gs().addMerit(15, "舍利塔佛缘");
                 hud().toast("塔铃清响心有所感，得善功 +15！");
@@ -1938,7 +1950,7 @@
         onClick() {
           if (window.GameTrade && !window.GameTrade.checkFit("jinchuang_powder", 2)) return;
           if (!gs().spendSilver(15, building.name + "淘宝")) return hud().toast("银两不足");
-          const roll = Math.random();
+          const roll = _rngNext();
           if (roll < 0.4) {
             gs().addItem("jinchuang_powder", 2, "坊市淘宝");
             hud().toast("慧眼识珠！淘得上等金疮药 ×2");
@@ -1975,7 +1987,7 @@
             openUniversalL2Building(poi, building);
             return;
           }
-          if (Math.random() < 0.55) {
+          if (_rngNext() < 0.55) {
             startShaolinBattle(poi, {
               mode: "campaign",
               foeName: building.name + "镇守傀儡",
@@ -2104,13 +2116,19 @@
 
   function openBuildingInteraction(poi, building) {
     if (!poi || !building) return false;
-    if (poi.isPlayerTown && window.GameTown && window.GameTown.openTownBuildingModal) {
-      return window.GameTown.openTownBuildingModal(poi, building);
+    const run = () => {
+      if (poi.isPlayerTown && window.GameTown && window.GameTown.openTownBuildingModal) {
+        return window.GameTown.openTownBuildingModal(poi, building);
+      }
+      if (poi.id === "poi_shaolin" && SHAOLIN_HINTS[building.id]) {
+        return openShaolinBuilding(poi, building);
+      }
+      return openUniversalL2Building(poi, building);
+    };
+    if (window.GameRelations && window.GameRelations.withBuildingContext) {
+      return window.GameRelations.withBuildingContext(poi, building, null, () => openBuildingInteraction(poi, building), run);
     }
-    if (poi.id === "poi_shaolin" && SHAOLIN_HINTS[building.id]) {
-      return openShaolinBuilding(poi, building);
-    }
-    return openUniversalL2Building(poi, building);
+    return run();
   }
 
   function getCustomAnchors(poiId) {

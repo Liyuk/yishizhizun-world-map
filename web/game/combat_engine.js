@@ -1,5 +1,11 @@
 (function () {
   "use strict";
+  var _r1FallbackSeed = (Date.now() ^ 0x5f3759df) >>> 0;
+  function _rngNext() {
+    if (typeof window !== "undefined" && window.EngineCore && window.EngineCore.rng) return window.EngineCore.rng.next();
+    _r1FallbackSeed = (Math.imul(_r1FallbackSeed, 1664525) + 1013904223) >>> 0;
+    return _r1FallbackSeed / 4294967296;
+  }
 
   var REALMS = [
     { id: 0, name: "蓄气", key: "xuqi_kaiqiao", mul: 1.00, statMul: 1.00, hpMul: 1.00 },
@@ -139,7 +145,7 @@
   }
 
   function rand() {
-    return Math.random();
+    return _rngNext();
   }
 
   function realmIndexOf(realm) {

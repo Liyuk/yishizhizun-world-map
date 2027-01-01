@@ -1,5 +1,11 @@
 (function () {
   "use strict";
+  var _r1FallbackSeed = (Date.now() ^ 0x5f3759df) >>> 0;
+  function _rngNext() {
+    if (typeof window !== "undefined" && window.EngineCore && window.EngineCore.rng) return window.EngineCore.rng.next();
+    _r1FallbackSeed = (Math.imul(_r1FallbackSeed, 1664525) + 1013904223) >>> 0;
+    return _r1FallbackSeed / 4294967296;
+  }
 
   var DATA = null;
   var READY_PROMISE = null;
@@ -817,7 +823,7 @@
     var zone = String((poi && poi.region_id) || "");
     var wildZone = /hanhai|steppe|south_wildlands|lingshan|east_sea|kunlun/.test(zone);
     var baseProb = /险|危/.test(safety) ? 0.18 : wildZone ? 0.14 : /安全/.test(safety) ? 0.05 : 0.09;
-    if (Math.random() >= baseProb) return false;
+    if (_rngNext() >= baseProb) return false;
 
     var val = getTotalCargoValue(st);
     var toll = Math.max(12, Math.round(val * 0.10));

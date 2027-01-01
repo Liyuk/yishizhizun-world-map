@@ -346,7 +346,11 @@
     var tm = getTalentMods();
     var destiny = tm ? Math.max(0.65, 1 + (tm.economy.shopDiscountDelta || 0)) : ((getDestinyPerk()?.shopDiscount) || 1);
     var sect = getSectRankInfo().discount || 1;
-    return Math.max(0.55, Number((destiny * sect).toFixed(2)));
+    var base = Math.max(0.55, Number((destiny * sect).toFixed(2)));
+    if (window.GameRelations && window.GameRelations.adjustShopDiscount) {
+      return window.GameRelations.adjustShopDiscount(base);
+    }
+    return base;
   }
   function getTravelRationFactor() {
     var tm = getTalentMods();
@@ -1542,7 +1546,11 @@
     set({ outerMax: fresh.maxHp, innerMax: fresh.maxHp, outerHp: fresh.maxHp, innerHp: fresh.maxHp, guardHp: fresh.maxGuard });
     syncTalentsAndTraits();
     emit("breakthrough", { from: current, to: next, ...cost });
-    return { ok: true, from: current, to: next, ...elapsed, message: "突破成功，踏入「" + next + "」，属性上限跃升至 " + (REALM_STAT_CAPS[next] || 160) };
+    var res = { ok: true, from: current, to: next, ...elapsed, message: "突破成功，踏入「" + next + "」，属性上限跃升至 " + (REALM_STAT_CAPS[next] || 160) };
+    if (window.GameRelations && window.GameRelations.onBreakthroughSuccess) {
+      window.GameRelations.onBreakthroughSuccess(res, gate);
+    }
+    return res;
   }
 
   function equipmentEmpty() {

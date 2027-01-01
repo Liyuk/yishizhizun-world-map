@@ -1,5 +1,11 @@
 (function () {
   "use strict";
+  var _r1FallbackSeed = (Date.now() ^ 0x5f3759df) >>> 0;
+  function _rngNext() {
+    if (typeof window !== "undefined" && window.EngineCore && window.EngineCore.rng) return window.EngineCore.rng.next();
+    _r1FallbackSeed = (Math.imul(_r1FallbackSeed, 1664525) + 1013904223) >>> 0;
+    return _r1FallbackSeed / 4294967296;
+  }
 
   // 江湖关系网与杀业悬赏（游戏专属模块）。数据：data/game_relations.json
   var CFG = {
@@ -470,7 +476,7 @@
     }
     if (ctx.inn && s.karma >= 30) {
       list.push({ label: "劫掠此间商旅", icon: "silver", tag: "杀业 +" + CFG.karmaSources.rob.delta, onClick: function () {
-        gs().addSilver(30 + Math.round(Math.random() * 30), "劫掠商旅");
+        gs().addSilver(30 + Math.round(_rngNext() * 30), "劫掠商旅");
         var res = addKarma("rob");
         toast("你强取了商旅财物 · " + res.message);
         reopen();
@@ -545,7 +551,7 @@
       choices: [
         { label: "出示路引，低头混过去", icon: "scroll", tag: "身法判定", onClick: function () {
           var shenfa = Number((gs().get().attrs || {}).shenfa) || 0;
-          if (Math.random() < clamp(0.35 + shenfa * 0.05, 0.35, 0.85)) { toast("你压低斗笠，趁人流混入城中"); proceed(); }
+          if (_rngNext() < clamp(0.35 + shenfa * 0.05, 0.35, 0.85)) { toast("你压低斗笠，趁人流混入城中"); proceed(); }
           else { toast("捕快认出了你，拔刀围了上来！"); fightConstable(poi); }
         } },
         { label: "塞给捕头 " + bribe + " 两", icon: "silver", tag: bribe + " 两", onClick: function () {
@@ -567,7 +573,7 @@
     var s = S();
     var tier = karmaTier(s.karma);
     var enemies = Object.keys(s.relations).filter(function (k) { return (Number(s.relations[k].affinity) || 0) <= CFG.rules.grudgeAt; });
-    var roll = Math.random();
+    var roll = _rngNext();
     if (tier && roll < (tier.at >= 90 ? 0.6 : tier.at >= 60 ? 0.45 : 0.3)) return openHunt(poi, tier.at >= 60 ? "六扇门名捕" : "赏金猎人", "hunter", next);
     if (enemies.length && roll < 0.35) return openHunt(poi, rel(enemies[0]).name + "的寻仇之人", "revenge", next, enemies[0]);
     return false;
@@ -599,7 +605,7 @@
       { label: "施展身法遁走", icon: "footwork", tag: "身法判定", onClick: function () {
         var shenfa = Number((gs().get().attrs || {}).shenfa) || 0;
         hud().closeEventModal();
-        if (Math.random() < clamp(0.3 + shenfa * 0.06, 0.3, 0.85)) { toast("你纵身掠入林中，甩开了追兵"); }
+        if (_rngNext() < clamp(0.3 + shenfa * 0.06, 0.3, 0.85)) { toast("你纵身掠入林中，甩开了追兵"); }
         else {
           gs().applyHeal && gs().applyHeal({ healOuter: -12 });
           toast("逃遁时被暗器擦伤，气血 -12");
@@ -608,7 +614,7 @@
       } }
     ];
     var help = helpers(poi);
-    if (help.length && Math.random() < 0.6) {
+    if (help.length && _rngNext() < 0.6) {
       choices.unshift({ label: "请" + rel(help[0]).name + "援手解围", icon: "party", tag: "至交/结义援手", onClick: function () {
         hud().closeEventModal(); toast(rel(help[0]).name + "闻讯赶到，喝退了" + who); next && next();
       } });
@@ -638,129 +644,79 @@
     return Math.min(0.12, n * 0.04);
   }
 
-  // ---------- 挂钩 ----------
+  // ---------- 显式协议钩子（零 monkey-patching） ----------
   var buildingStack = null;
-  function installHooks() {
-    var H = window.GameHUD, SV = window.GameServices, EV = window.GameEvents, ST = window.GameState, RT = window.GameRouter;
-    if (H && !H.__relationsHooked) {
-      var origModal = H.openEventModal;
-      H.openEventModal = function (cfg) {
-        var ctx = buildingStack;
-        if (ctx && cfg && Array.isArray(cfg.choices)) {
-          cfg = Object.assign({}, cfg);
-          var reopen = ctx.reopen;
-          var extra = relationChoices(ctx, reopen);
-          var choices = cfg.choices.slice();
-          var s = S();
-          if (ctx.inn && s.karma >= 60 && isOrthodoxPoi(ctx.poi)) {
-            choices = choices.map(function (c) {
-              return /歇|住|宿|客房|酒菜/.test(c.label || "") ? Object.assign({}, c, { disabled: true, tag: "通缉要犯 · 拒客" }) : c;
-            });
-            cfg.body = (cfg.body || "") + '<p class="rel-warn">掌柜瞥见墙上的海捕文书，冷着脸道：「小店不敢接待官府通缉之人。」</p>';
-          } else if (s.karma >= 30) {
-            cfg.body = (cfg.body || "") + '<p class="rel-warn">你如今' + karmaTier(s.karma).name + "，悬赏 " + s.bounty + " 两。</p>";
-          }
-          var idx = choices.length;
-          if (idx && /返回|离开|告辞/.test(choices[idx - 1].label || "")) idx -= 1;
-          choices.splice.apply(choices, [idx, 0].concat(extra));
-          cfg.choices = choices;
-        }
-        return origModal.call(H, cfg);
-      };
-      H.__relationsHooked = true;
-    }
-    if (SV && !SV.__relationsHooked) {
-      var ob = SV.openBuildingInteraction, os = SV.openService;
-      SV.openBuildingInteraction = function (poi, building) {
-        var prev = buildingStack;
-        buildingStack = buildingCtx(poi, building, null);
-        buildingStack.reopen = function () { SV.openBuildingInteraction(poi, building); };
-        try { return ob.call(SV, poi, building); } finally { buildingStack = prev; }
-      };
-      SV.openService = function (poi, id) {
-        var prev = buildingStack;
-        buildingStack = buildingCtx(poi, null, id);
-        buildingStack.name = "";
-        buildingStack.reopen = function () { SV.openService(poi, id); };
-        try { return os.call(SV, poi, id); } finally { buildingStack = prev; }
-      };
-      SV.__relationsHooked = true;
-    }
-    if (EV && !EV.__relationsHooked) {
-      var pr = EV.presentRoadEncounter;
-      EV.presentRoadEncounter = function (encounter, poi, roadType) {
-        var self = this, args = arguments;
-        if (roadEvent(poi, function () { pr.apply(self, args); })) return encounter;
-        return pr.apply(self, args);
-      };
-      EV.__relationsHooked = true;
-    }
-    if (ST && !ST.__relationsHooked) {
-      var gd = ST.getShopDiscount;
-      if (gd) ST.getShopDiscount = function () {
-        var d = gd.apply(ST, arguments);
-        var best = bestLocalAffinity();
-        if (best >= 50) d *= 1 - CFG.rules.closeDiscount; else if (best >= 20) d *= 1 - CFG.rules.friendlyDiscount;
-        var s = S();
-        if (s.karma >= 30 && isOrthodoxPoi(currentPoi())) d *= 1.15;
-        return Math.max(0.5, Number(d.toFixed(2)));
-      };
-      var ab = ST.attemptBreakthrough;
-      if (ab) ST.attemptBreakthrough = function () {
-        var m = masterOf();
-        if (!m) return ab.apply(ST, arguments);
-        var gate = ST.breakthroughGate ? ST.breakthroughGate() : null;
-        var before = Number(ST.get().merit) || 0;
-        var res = ab.apply(ST, arguments);
-        if (res && res.ok && gate && gate.cost) {
-          var refund = Math.round((Number(gate.cost.merit) || 0) * CFG.rules.masterMeritDiscount);
-          if (refund > 0) { ST.addMerit(refund, "师父指点减免突破消耗"); res.masterRefund = refund; toast("师父" + rel(m).name + "指点突破关窍，省下善功 " + refund); }
-        }
-        return res;
-      };
-      ST.__relationsHooked = true;
-    }
-    if (RT && !RT.__relationsHooked) {
-      var go = RT.go;
-      var inBattle = false;
-      RT.go = function (scene, opts) {
-        var s = gs().get();
-        if (scene === "map" && opts && opts.poiId && opts.poiId !== s.currentPoiId && (opts.travel || opts.openDrawer)) {
-          var poi = poiById(opts.poiId);
-          if (poi && S().karma >= 60 && isGovPoi(poi) && !isDemonPoi(poi)) {
-            var args = arguments, self = this;
-            openInspection(poi, function () { go.apply(self, args); });
-            return;
-          }
-        }
-        var wasBattle = inBattle;
-        var r = go.apply(this, arguments);
-        if (scene === "battle") inBattle = true;
-        else if (wasBattle) { inBattle = false; onBattleReturn(); }
-        return r;
-      };
-      RT.__relationsHooked = true;
-    }
-    if (RT && !RT.__relationsEnterHooked) {
-      // 进城（进入内城）时的官府盘查
-      var MP = window.GameMap;
-      if (MP && MP.enterL2) {
-        var el = MP.enterL2;
-        MP.enterL2 = function (poiId) {
-          var id = poiId || gs().get().currentPoiId;
-          var poi = poiById(id);
-          var s = S();
-          if (poi && s.karma >= 60 && isGovPoi(poi) && s.inspectedDay !== day() + ":" + id) {
-            var args = arguments, self = this;
-            s.inspectedDay = day() + ":" + id;
-            openInspection(poi, function () { el.apply(self, args); });
-            return;
-          }
-          return el.apply(this, arguments);
-        };
+  function decorateEventModal(cfg) {
+    var ctx = buildingStack;
+    if (ctx && cfg && Array.isArray(cfg.choices)) {
+      cfg = Object.assign({}, cfg);
+      var reopen = ctx.reopen;
+      var extra = relationChoices(ctx, reopen);
+      var choices = cfg.choices.slice();
+      var s = S();
+      if (ctx.inn && s.karma >= 60 && isOrthodoxPoi(ctx.poi)) {
+        choices = choices.map(function (c) {
+          return /歇|住|宿|客房|酒菜/.test(c.label || "") ? Object.assign({}, c, { disabled: true, tag: "通缉要犯 · 拒客" }) : c;
+        });
+        cfg.body = (cfg.body || "") + '<p class="rel-warn">掌柜瞥见墙上的海捕文书，冷着脸道：「小店不敢接待官府通缉之人。」</p>';
+      } else if (s.karma >= 30) {
+        cfg.body = (cfg.body || "") + '<p class="rel-warn">你如今' + karmaTier(s.karma).name + "，悬赏 " + s.bounty + " 两。</p>";
       }
-      RT.__relationsEnterHooked = true;
+      var idx = choices.length;
+      if (idx && /返回|离开|告辞/.test(choices[idx - 1].label || "")) idx -= 1;
+      choices.splice.apply(choices, [idx, 0].concat(extra));
+      cfg.choices = choices;
     }
+    return cfg;
+  }
+  function withBuildingContext(poi, building, serviceId, reopen, fn) {
+    var prev = buildingStack;
+    buildingStack = buildingCtx(poi, building, serviceId);
+    if (!building) buildingStack.name = "";
+    buildingStack.reopen = reopen;
+    try { return fn(); } finally { buildingStack = prev; }
+  }
+  function interceptRoadEncounter(poi, proceed) {
+    return Boolean(roadEvent(poi, proceed));
+  }
+  function adjustShopDiscount(d) {
+    var best = bestLocalAffinity();
+    if (best >= 50) d *= 1 - CFG.rules.closeDiscount; else if (best >= 20) d *= 1 - CFG.rules.friendlyDiscount;
+    var s = S();
+    if (s.karma >= 30 && isOrthodoxPoi(currentPoi())) d *= 1.15;
+    return Math.max(0.5, Number(d.toFixed(2)));
+  }
+  function onBreakthroughSuccess(res, gate) {
+    var m = masterOf();
+    if (!m || !res || !res.ok || !gate || !gate.cost) return;
+    var refund = Math.round((Number(gate.cost.merit) || 0) * CFG.rules.masterMeritDiscount);
+    if (refund > 0) {
+      gs().addMerit(refund, "师父指点减免突破消耗");
+      res.masterRefund = refund;
+      toast("师父" + rel(m).name + "指点突破关窍，省下善功 " + refund);
+    }
+  }
+  function interceptMapTravel(scene, opts, proceed) {
+    var s = gs().get();
+    if (scene === "map" && opts && opts.poiId && opts.poiId !== s.currentPoiId && (opts.travel || opts.openDrawer)) {
+      var poi = poiById(opts.poiId);
+      if (poi && S().karma >= 60 && isGovPoi(poi) && !isDemonPoi(poi)) {
+        openInspection(poi, proceed);
+        return true;
+      }
+    }
+    return false;
+  }
+  function interceptEnterL2(poiId, proceed) {
+    var id = poiId || gs().get().currentPoiId;
+    var poi = poiById(id);
+    var s = S();
+    if (poi && s.karma >= 60 && isGovPoi(poi) && s.inspectedDay !== day() + ":" + id) {
+      s.inspectedDay = day() + ":" + id;
+      openInspection(poi, proceed);
+      return true;
+    }
+    return false;
   }
 
   // ---------- 卷轴「人脉」页签 ----------
@@ -850,7 +806,6 @@
 
   function boot() {
     S();
-    installHooks();
     mountTab();
     var scroll = document.getElementById("gameScroll");
     if (scroll) new MutationObserver(function () { mountTab(); if (tabOn && scroll.open) renderTab(); }).observe(scroll, { childList: true, subtree: false });
@@ -861,7 +816,10 @@
     cfg: CFG, ensure: S, tierOf: tierOf, contactCheck: contactCheck, npcsAt: npcsAt,
     changeAffinity: changeAffinity, gift: gift, spar: spar, ask: ask, swear: swear, takeMaster: takeMaster, invite: invite,
     addKarma: addKarma, reduceKarma: reduceKarma, surrender: surrender, chant: chant, blackMarketClear: blackMarketClear,
-    karmaTier: karmaTier, swornBonus: swornBonus, openTab: function () { tabOn = true; renderTab(); }
+    karmaTier: karmaTier, swornBonus: swornBonus, openTab: function () { tabOn = true; renderTab(); },
+    decorateEventModal: decorateEventModal, withBuildingContext: withBuildingContext, interceptRoadEncounter: interceptRoadEncounter,
+    adjustShopDiscount: adjustShopDiscount, onBreakthroughSuccess: onBreakthroughSuccess, interceptMapTravel: interceptMapTravel,
+    interceptEnterL2: interceptEnterL2, onBattleReturn: onBattleReturn
   };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(boot, 0); }, { once: true });

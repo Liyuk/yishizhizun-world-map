@@ -1,5 +1,11 @@
 (function () {
   "use strict";
+  var _r1FallbackSeed = (Date.now() ^ 0x5f3759df) >>> 0;
+  function _rngNext() {
+    if (typeof window !== "undefined" && window.EngineCore && window.EngineCore.rng) return window.EngineCore.rng.next();
+    _r1FallbackSeed = (Math.imul(_r1FallbackSeed, 1664525) + 1013904223) >>> 0;
+    return _r1FallbackSeed / 4294967296;
+  }
 
   // 真实界任务（门派与主线 + 江湖奇遇/支线）—— 严禁混入六道抽卡池
   const REAL_WORLD_QUESTS = [
@@ -726,7 +732,7 @@
     if (!pool.length) pool = SAMSARA_MISSIONS.filter(m => (m.minRealmIdx || 0) <= rIdx);
     if (!pool.length) pool = SAMSARA_MISSIONS.slice();
     const held = pool.find(m => m.id === s.drawnMissionId);
-    const mission = held || pool[Math.floor(Math.random() * pool.length)];
+    const mission = held || pool[Math.floor(_rngNext() * pool.length)];
     if (!mission) return fail("六道敕令已全部结清");
     if (!held) gs().set({ drawnMissionId: mission.id });
     return { ok: true, mission };

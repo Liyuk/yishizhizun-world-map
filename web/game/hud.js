@@ -223,7 +223,7 @@
   function openEventModal(opts) {
     const modal = $("eventModal");
     if (!modal) return;
-    const cfg = opts || {};
+    const cfg = (window.GameRelations && window.GameRelations.decorateEventModal) ? window.GameRelations.decorateEventModal(opts || {}) : (opts || {});
     if (!modal.classList.contains("is-open")) modalTrigger = document.activeElement;
     modalChoices = Array.isArray(cfg.choices) ? cfg.choices : [];
     modalDismiss = cfg.onDismiss;

@@ -58,8 +58,18 @@
     else scene.render();
   }
 
+  let _inBattle = false;
   function go(sceneName, opts = {}) {
     if (!scenes.includes(sceneName)) return;
+    if (window.GameRelations && window.GameRelations.interceptMapTravel && window.GameRelations.interceptMapTravel(sceneName, opts, () => _goCore(sceneName, opts))) {
+      return;
+    }
+    return _goCore(sceneName, opts);
+  }
+  function _goCore(sceneName, opts = {}) {
+    const wasBattle = _inBattle;
+    if (sceneName === "battle") _inBattle = true;
+    else if (wasBattle) { _inBattle = false; window.GameRelations?.onBattleReturn?.(); }
     if (!fields.includes(sceneName)) {
       transition?.kill();
       document.getElementById("inkTransition").style.opacity = "0";
@@ -135,13 +145,23 @@
   }
 
   window.GameRouter = { go, closeScroll };
+  function waitForEngineCore(timeoutMs = 3000) {
+    if (window.EngineCore) return Promise.resolve(window.EngineCore);
+    return new Promise((resolve) => {
+      const start = Date.now();
+      const timer = setInterval(() => {
+        if (window.EngineCore || Date.now() - start >= timeoutMs) {
+          clearInterval(timer);
+          resolve(window.EngineCore || null);
+        }
+      }, 10);
+    });
+  }
   function boot() {
-    const ready = window.GameStoryVol28 && window.GameStoryVol28.ready;
-    if (ready && typeof ready.then === "function") {
-      ready.catch(() => null).then(init);
-    } else {
-      init();
-    }
+    const storyReady = (window.GameStoryVol28 && window.GameStoryVol28.ready && typeof window.GameStoryVol28.ready.then === "function")
+      ? window.GameStoryVol28.ready.catch(() => null)
+      : Promise.resolve(null);
+    Promise.all([waitForEngineCore(), storyReady]).then(init);
   }
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", boot, { once: true });

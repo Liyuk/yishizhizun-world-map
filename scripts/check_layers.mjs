@@ -25,6 +25,8 @@ const args = new Set(process.argv.slice(2));
 export const LAYER_MAP = {
   // ── 1. 引擎层（含薄 Server / Headless 宿主）──
   "engine/index.js": "engine",
+  "engine/core/dispatch.js": "engine",
+  "engine/core/event_deck.js": "engine",
   "engine/core/plugin_host.js": "engine",
   "engine/core/quest_engine.js": "engine",
   "engine/core/rng.js": "engine",
@@ -50,6 +52,8 @@ export const LAYER_MAP = {
   "web/game/services.js": "capability",
   "web/game/state.js": "capability",
   "web/game/story_director.js": "capability",
+  "web/game/story_vol2_8.js": "capability",
+  "web/game/towns.js": "capability",
   "web/game/taiko_systems.js": "capability",
   "web/game/talents.js": "capability",
   "web/game/trade.js": "capability",
@@ -61,6 +65,7 @@ export const LAYER_MAP = {
   "web/game/audio.js": "presentation",
   "web/game/battle.js": "presentation",
   "web/game/codex.js": "presentation",
+  "web/game/dispatch.js": "presentation",
   "web/game/doudizhu.js": "presentation",
   "web/game/fx.js": "presentation",
   "web/game/hub.js": "presentation",
@@ -69,7 +74,11 @@ export const LAYER_MAP = {
   "web/game/main.js": "presentation",
   "web/game/map.js": "presentation",
   "web/game/title-ambience.js": "presentation",
+  "web/game/timeline.js": "presentation",
   "web/game/title.js": "presentation",
+  "web/game/town.js": "presentation",
+  "web/game/town_view.js": "presentation",
+  "web/game/travel_events.js": "presentation",
   "web/game/ui_controls.js": "presentation",
 };
 

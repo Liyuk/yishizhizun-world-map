@@ -4,6 +4,7 @@
  * Domain-neutral: zero setting-specific proper nouns.
  * @module engine/core/event_deck
  */
+import { createRng } from "./rng.js";
 
 /**
  * @typedef {Object} EventConditions
@@ -329,7 +330,7 @@ export function drawEvent(deck, ctx, cooldownMap, rng) {
   const step = Number.isFinite(Number(ctx && ctx.travelCount)) ? Math.floor(Number(ctx.travelCount)) : 0;
   const randFn = typeof rng === "function"
     ? rng
-    : (rng && typeof rng.next === "function" ? rng.next.bind(rng) : () => Math.random());
+    : (rng && typeof rng.next === "function" ? rng.next.bind(rng) : createRng(Date.now() ^ step).next);
 
   /** @type {Array<{ ev: DeckEvent, weight: number }>} */
   const pool = [];

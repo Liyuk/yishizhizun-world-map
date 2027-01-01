@@ -902,6 +902,12 @@
 
   function enterL2(poiId) {
     const id = poiId || selectedPoiId;
+    if (window.GameRelations && window.GameRelations.interceptEnterL2 && window.GameRelations.interceptEnterL2(id, () => _enterL2Core(id))) {
+      return;
+    }
+    return _enterL2Core(id);
+  }
+  function _enterL2Core(id) {
     if (!interiorOf(id)) {
       toast("此地暂无内城图");
       return;

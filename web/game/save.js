@@ -1,5 +1,11 @@
 (function () {
   "use strict";
+  var _r1FallbackSeed = (Date.now() ^ 0x5f3759df) >>> 0;
+  function _rngNext() {
+    if (typeof window !== "undefined" && window.EngineCore && window.EngineCore.rng) return window.EngineCore.rng.next();
+    _r1FallbackSeed = (Math.imul(_r1FallbackSeed, 1664525) + 1013904223) >>> 0;
+    return _r1FallbackSeed / 4294967296;
+  }
 
   var CLOUD_BASE = (typeof window !== "undefined" && window.GAME_CLOUD_SAVE_URL) || "";
   var KEY_UID = "ys_uid_v1";
@@ -181,7 +187,7 @@
     if (window.crypto && window.crypto.getRandomValues) {
       window.crypto.getRandomValues(bytes);
     } else {
-      for (var i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+      for (var i = 0; i < bytes.length; i++) bytes[i] = Math.floor(_rngNext() * 256);
     }
     var body = "";
     for (var j = 0; j < bytes.length; j++) {
