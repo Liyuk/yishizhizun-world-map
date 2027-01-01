@@ -72,13 +72,27 @@
     var state = window.GameState.get();
     if (state.scene === "battle") {
       var battle = window.GameBattle?.captureSave();
-      if (battle) return clone({ ...state, battle: { ...state.battle, resume: battle } });
+      if (battle) return migrateState({ ...state, battle: { ...state.battle, resume: battle } });
     }
-    return clone(state);
+    return migrateState(state);
   }
 
   function validState(state) {
     return !!state && typeof state === "object" && !Array.isArray(state);
+  }
+
+  function currentSchemaVersion() {
+    return (window.EngineCore && window.EngineCore.CURRENT_SAVE_SCHEMA_VERSION) || 3;
+  }
+
+  function migrateState(state) {
+    if (!validState(state)) return state;
+    if (window.EngineCore && typeof window.EngineCore.migrateSavePayload === "function") {
+      return window.EngineCore.migrateSavePayload(state);
+    }
+    var next = clone(state);
+    if (!Number.isFinite(Number(next.schemaVersion))) next.schemaVersion = currentSchemaVersion();
+    return next;
   }
 
   function buildMetadata(slotId, state, at, label) {
@@ -100,15 +114,18 @@
   }
 
   function normalizeBundle(bundle) {
+    var schemaVer = currentSchemaVersion();
     var slots = Object.fromEntries(SLOT_IDS.map(function (id) {
       var entry = bundle.slots?.[id];
       if (!validState(entry?.state)) return [id, null];
+      var migrated = migrateState(entry.state);
       return [id, {
-        metadata: buildMetadata(id, entry.state, entry.metadata?.savedAt || bundle.ts, entry.metadata?.label),
-        state: entry.state
+        schemaVersion: schemaVer,
+        metadata: buildMetadata(id, migrated, entry.metadata?.savedAt || bundle.ts, entry.metadata?.label),
+        state: migrated
       }];
     }));
-    return { version: 2, uid: bundle.uid || "", rev: Number(bundle.rev) || 0,
+    return { version: 2, schemaVersion: schemaVer, uid: bundle.uid || "", rev: Number(bundle.rev) || 0,
       ts: Number(bundle.ts) || Date.now(), legacyMigrated: bundle.legacyMigrated === true, activeSlot: SLOT_IDS.includes(bundle.activeSlot) && slots[bundle.activeSlot] ? bundle.activeSlot : null, slots: slots };
   }
 
@@ -253,7 +270,7 @@
     if (!window.GameState || !state || typeof state !== "object" || Array.isArray(state)) return false;
     restoring = true;
     try {
-      window.GameState.restore(clone(state));
+      window.GameState.restore(migrateState(state));
     } finally {
       restoring = false;
     }
@@ -301,7 +318,7 @@
 
   function commitSlots(slots, activeSlot, skipCloud) {
     var prev = getRecord();
-    var record = { version: 2, uid: uid || prev?.uid || "", rev: (prev?.rev || 0) + 1,
+    var record = { version: 2, schemaVersion: currentSchemaVersion(), uid: uid || prev?.uid || "", rev: (prev?.rev || 0) + 1,
       ts: Date.now(), activeSlot: activeSlot, slots: slots };
     try {
       persistRecord(record);
@@ -317,7 +334,7 @@
     var state = currentState();
     var at = Date.now();
     var slots = record?.slots || normalizeBundle({}).slots;
-    var saved = commitSlots({ ...slots, [slotId]: { metadata: buildMetadata(slotId, state, at, label), state: state } },
+    var saved = commitSlots({ ...slots, [slotId]: { schemaVersion: currentSchemaVersion(), metadata: buildMetadata(slotId, state, at, label), state: state } },
       select ? slotId : record?.activeSlot || slotId, skipCloud);
     if (saved && slotId === "autosave") lastSaveAt = at;
     return saved;

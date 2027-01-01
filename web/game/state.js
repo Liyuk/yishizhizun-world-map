@@ -103,6 +103,7 @@
   var partyIds = [protagonistId];
 
   var defaults = {
+    schemaVersion: 3,
     scene: "map",
     protagonistId: protagonistId,
     realm: "开窍",
@@ -647,7 +648,12 @@
   }
 
   function restore(snapshot, fresh) {
+    var migrated = (snapshot && window.EngineCore && typeof window.EngineCore.migrateSavePayload === "function")
+      ? window.EngineCore.migrateSavePayload(snapshot)
+      : snapshot;
+    snapshot = migrated || {};
     state = Object.assign(JSON.parse(JSON.stringify(defaults)), snapshot);
+    state.schemaVersion = snapshot.schemaVersion || (window.EngineCore && window.EngineCore.CURRENT_SAVE_SCHEMA_VERSION) || 3;
     ensurePackFields();
     if (fresh) {
       applyStarterKit(state.origin, state.weapon);

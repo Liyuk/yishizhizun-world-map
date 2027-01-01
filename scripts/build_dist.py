@@ -87,6 +87,11 @@ def main() -> int:
     file_count += c
     total_bytes += b
 
+    # Copy engine/ (zero-build generic engine core)
+    c, b = copy_tree(ROOT / "engine", DIST_DIR / "engine")
+    file_count += c
+    total_bytes += b
+
     # 2. Collect all ../assets/... references from runtime web files
     direct_refs: set[str] = set()
     for name in WEB_FILES:

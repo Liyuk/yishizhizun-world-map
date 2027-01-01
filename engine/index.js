@@ -1,23 +1,71 @@
 // @ts-check
 /**
- * 引擎入口占位（M0 边界校验阶段）。
- * 本目录只放通用引擎代码，不得出现任何内容包的专有名词；题材内容由内容包注入。
+ * Generic zero-build game engine entrypoint (M1 core & save schema).
+ * Domain-neutral: content packs inject all setting-specific data and rules.
  * @module engine
  */
 
+import { createRng, normalizeSeed } from "./core/rng.js";
+import { createSignalBus } from "./core/signal_bus.js";
+import { createPluginHost, STANDARD_HOOKS, hookSignalName } from "./core/plugin_host.js";
+import {
+  CURRENT_SAVE_SCHEMA_VERSION,
+  getSaveSchemaVersion,
+  migrateSavePayload,
+  migrateSaveBundle,
+} from "./save/schema.js";
+
 /**
- * 场景标识。具体场景由内容包与表现层决定，这里只列出引擎支持的通用场景。
+ * Generic scene identifiers supported by the engine shell.
  * @typedef {"title" | "map" | "interior" | "battle" | "samsara"} SceneId
  */
 
-/** 引擎对外接口版本，内容包清单据此声明兼容性。 */
+/** Engine public API version declared by content-pack manifests. */
 export const ENGINE_API_VERSION = 1;
 
 /**
- * 判断字符串是否为引擎支持的场景。
+ * Checks whether a string is a supported engine scene identifier.
  * @param {string} name
  * @returns {name is SceneId}
  */
 export function isSceneId(name) {
   return name === "title" || name === "map" || name === "interior" || name === "battle" || name === "samsara";
+}
+
+export {
+  createRng,
+  normalizeSeed,
+  createSignalBus,
+  createPluginHost,
+  STANDARD_HOOKS,
+  hookSignalName,
+  CURRENT_SAVE_SCHEMA_VERSION,
+  getSaveSchemaVersion,
+  migrateSavePayload,
+  migrateSaveBundle,
+};
+
+const defaultBus = createSignalBus();
+const defaultPlugins = createPluginHost(defaultBus);
+
+/** Shared browser/headless engine facade. */
+export const EngineCore = Object.freeze({
+  ENGINE_API_VERSION,
+  isSceneId,
+  createRng,
+  normalizeSeed,
+  createSignalBus,
+  createPluginHost,
+  STANDARD_HOOKS,
+  hookSignalName,
+  CURRENT_SAVE_SCHEMA_VERSION,
+  getSaveSchemaVersion,
+  migrateSavePayload,
+  migrateSaveBundle,
+  bus: defaultBus,
+  plugins: defaultPlugins,
+});
+
+if (typeof globalThis !== "undefined") {
+  /** @type {any} */ (globalThis).EngineCore = EngineCore;
 }
