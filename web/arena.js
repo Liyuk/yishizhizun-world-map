@@ -150,11 +150,17 @@
   }
 
   function inferWeaponKind(ch) {
-    const txt = `${ch.name} ${ch.realm || ""} ${ch.bio || ""} ${(ch.signatures || []).join(" ")}`;
-    if (/阮玉书|琴|箫|乐|音/.test(txt)) return "qin";
-    if (/孟奇|刀|阿难|魔佛|狂刀|绝刀/.test(txt)) return "blade";
-    if (/江芷微|剑|洗剑|冲和|陆大先生|太上|齐正言/.test(txt)) return "sword";
-    if (/少林|玄苦|玄悲|空闻|金刚|僧|佛|棍|禅|杖/.test(txt) && !/魔佛/.test(ch.name)) return "staff";
+    const nm = String(ch.name || "");
+    if (/阮玉书/.test(nm)) return "qin";
+    if (/江芷微|苏无名|齐正言|张远山|陆大先生|冲和|戚夏|剑皇|顾小桑|高览|何九|苏离/.test(nm)) return "sword";
+    if (/孟奇|魔佛|霸王|韩广/.test(nm)) return "blade";
+    if (/王思远/.test(nm)) return "palm";
+    if (/玄悲|玄苦|空闻|空见|真慧|真永|法海|轮空法王/.test(nm)) return "staff";
+    const txt = `${nm} ${(ch.signatures || []).join(" ")}`;
+    if (/古琴|天魔琴|度人琴|凤鸣琴|箫/.test(txt)) return "qin";
+    if (/剑法|剑经|剑道|洗剑|截天七剑|太上剑/.test(txt)) return "sword";
+    if (/刀法|刀道|阿难|狂刀|绝刀/.test(txt)) return "blade";
+    if (/禅杖|降魔杖|佛棍|棍法/.test(txt) && !/魔佛/.test(nm)) return "staff";
     return "palm";
   }
 
@@ -178,34 +184,34 @@
 
   function getSkillsForRealm(ch, wk, realmIdx) {
     const r = REALMS[realmIdx] || REALMS[2];
-    const tbr = ch.techniques_by_realm || {};
-    const curated = tbr[r.key];
-    if (curated && (curated.cuipo || []).length) {
-      return {
-        cuipo: curated.cuipo || ["本门绝学"],
-        huti: curated.huti || ["护体罡气"],
-        qingling: curated.qingling || ["轻灵身法"],
-        tiaoxi: curated.tiaoxi || ["吐纳调息"],
-        source: "wiki",
-      };
-    }
     const fb = FALLBACK_TIERS[wk][r.key] || FALLBACK_TIERS[wk].waijing;
-    return { ...fb, source: "fallback" };
+    const tbr = ch.techniques_by_realm || {};
+    const curated = tbr[r.key] || {};
+    const pick = (k) => (Array.isArray(curated[k]) && curated[k].length > 0 ? curated[k] : fb[k]);
+    const hasWiki = ["cuipo", "huti", "qingling", "tiaoxi"].some((k) => Array.isArray(curated[k]) && curated[k].length > 0);
+    return {
+      cuipo: pick("cuipo"),
+      huti: pick("huti"),
+      qingling: pick("qingling"),
+      tiaoxi: pick("tiaoxi"),
+      source: hasWiki ? "wiki" : "fallback",
+    };
   }
 
   function getCharPortraitSvg(ch, flip = false) {
     const theme = CAMP_THEME[ch.camp] || CAMP_THEME["世家江湖"];
     const gid = `ar_p_${hashStr(ch.name || "侠")}_${flip ? "r" : "l"}`;
     const glyph = (ch.name || "侠").slice(0, 1);
-    return `<svg viewBox="0 0 100 100" class="ar-portrait-svg${flip ? " is-flip" : ""}" aria-label="${esc(ch.name)}">
-      <defs><radialGradient id="${gid}" cx="50%" cy="38%" r="65%"><stop offset="0%" stop-color="${theme.bg1}"/><stop offset="100%" stop-color="${theme.bg2}"/></radialGradient></defs>
-      <rect width="100" height="100" rx="8" fill="url(#${gid})"/>
-      <circle cx="50" cy="44" r="34" fill="${theme.aura}" opacity="0.45"/>
+    const body = `<circle cx="50" cy="44" r="34" fill="${theme.aura}" opacity="0.45"/>
       <path d="M 16 100 Q 22 66 50 62 Q 78 66 84 100 Z" fill="${theme.robe}" stroke="${theme.accent}" stroke-width="1.2"/>
       <rect x="44" y="50" width="12" height="14" rx="4" fill="#d8b594"/>
       <circle cx="50" cy="40" r="15" fill="#e5c7a6"/>
       <path d="M 34 38 Q 34 18 50 18 Q 66 18 66 38 Q 60 28 50 28 Q 40 28 34 38 Z" fill="#181512"/>
-      <circle cx="44" cy="41" r="1.6" fill="#231a14"/><circle cx="56" cy="41" r="1.6" fill="#231a14"/>
+      <circle cx="44" cy="41" r="1.6" fill="#231a14"/><circle cx="56" cy="41" r="1.6" fill="#231a14"/>`;
+    return `<svg viewBox="0 0 100 100" class="ar-portrait-svg" aria-label="${esc(ch.name)}">
+      <defs><radialGradient id="${gid}" cx="50%" cy="38%" r="65%"><stop offset="0%" stop-color="${theme.bg1}"/><stop offset="100%" stop-color="${theme.bg2}"/></radialGradient></defs>
+      <rect width="100" height="100" rx="8" fill="url(#${gid})"/>
+      <g${flip ? ' transform="translate(100,0) scale(-1,1)"' : ""}>${body}</g>
       <rect x="6" y="6" width="20" height="20" rx="3" fill="#8f2319" stroke="${theme.accent}" stroke-width="1"/>
       <text x="16" y="20" text-anchor="middle" fill="#fff4d6" font-size="11" font-weight="800" font-family="serif">${esc(glyph)}</text>
     </svg>`;
@@ -213,8 +219,9 @@
 
   function getPortraitHtml(ch, flip = false) {
     const svg = getCharPortraitSvg(ch, flip);
-    if (ch.portrait) {
-      return `<img class="ar-portrait-img${flip ? " is-flip" : ""}" src="${esc(ch.portrait)}?v=794" alt="${esc(ch.name)}" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" /><div style="display:none;width:100%;height:100%;">${svg}</div>`;
+    if (ch.portrait && !/^javascript:/i.test(ch.portrait)) {
+      const sep = ch.portrait.includes("?") ? "&" : "?";
+      return `<img class="ar-portrait-img${flip ? " is-flip" : ""}" src="${esc(ch.portrait)}${sep}v=794" alt="${esc(ch.name)}" data-fb-img="1" /><div class="ar-portrait-fb" style="display:none;width:100%;height:100%;">${svg}</div>`;
     }
     return svg;
   }
@@ -249,10 +256,45 @@
     </svg>`;
   }
 
-  function buildFighter(ch, side, realmIdx, bf) {
+  function getDefeatedPuppetSvg(ch, wk, sideColor) {
+    const theme = CAMP_THEME[ch.camp] || CAMP_THEME["世家江湖"];
+    const robe = theme.robe, accent = theme.accent;
+    const wep = wk === "blade"
+      ? `<g class="pp-weapon-down"><path d="M 80 56 L 89 112 L 82 112 L 73 59 Z" fill="#cfd8e0" stroke="${accent}" stroke-width="1.2"/><line x1="72" y1="60" x2="84" y2="57" stroke="${accent}" stroke-width="3" stroke-linecap="round"/></g>`
+      : wk === "sword"
+        ? `<g class="pp-weapon-down"><line x1="78" y1="54" x2="86" y2="112" stroke="#cfe4f0" stroke-width="3" stroke-linecap="round"/><line x1="71" y1="58" x2="85" y2="55" stroke="${accent}" stroke-width="2.8" stroke-linecap="round"/></g>`
+        : wk === "qin"
+          ? `<g class="pp-weapon-down"><rect x="64" y="99" width="44" height="8" rx="3" fill="#5e3619" stroke="${accent}" stroke-width="1.2" transform="rotate(9 86 103)"/><line x1="69" y1="103" x2="103" y2="106" stroke="#d8b77e" stroke-width="0.9" opacity="0.7"/></g>`
+          : wk === "staff"
+            ? `<g class="pp-weapon-down"><line x1="74" y1="36" x2="88" y2="112" stroke="#926c3d" stroke-width="4" stroke-linecap="round"/><circle cx="74" cy="36" r="4" fill="${accent}"/></g>`
+            : `<g class="pp-weapon-down"><ellipse cx="80" cy="108" rx="11" ry="4" fill="rgba(214,175,95,0.12)" stroke="${accent}" stroke-width="1.2" stroke-dasharray="3,2"/></g>`;
+    return `<svg viewBox="0 0 128 124" class="ar-puppet-svg is-defeated-svg" aria-label="${esc(ch.name)} 战败">
+      <ellipse cx="56" cy="113" rx="46" ry="8" fill="rgba(0,0,0,0.42)" stroke="${sideColor}" stroke-opacity="0.32" stroke-width="1.1"/>
+      <ellipse cx="56" cy="113" rx="34" ry="5.5" fill="rgba(180,150,110,0.12)" stroke="rgba(214,175,95,0.28)" stroke-width="1" stroke-dasharray="4,4"/>
+      <path d="M 38 78 Q 16 90 10 108 Q 26 106 42 92 Z" fill="${sideColor}" opacity="0.45"/>
+      <g class="pp-leg-back"><path d="M 46 88 L 32 106 L 18 110" fill="none" stroke="#1f1711" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="106" r="3.2" fill="${accent}" opacity="0.8"/></g>
+      <g class="pp-leg-front"><path d="M 56 88 L 66 96 L 62 110" fill="none" stroke="#281e16" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="66" cy="96" r="3.4" fill="${accent}" opacity="0.85"/></g>
+      <g class="pp-arm-back"><path d="M 46 64 L 38 86 L 44 108" fill="none" stroke="#36281c" stroke-width="5.8" stroke-linecap="round"/></g>
+      <path d="M 40 58 Q 56 54 68 64 L 64 92 Q 48 96 36 88 Z" fill="${robe}" stroke="${accent}" stroke-width="1.4"/>
+      <rect x="38" y="81" width="26" height="5.5" rx="2" fill="#7a1e16" stroke="${accent}" stroke-width="0.9"/>
+      <rect x="56" y="51" width="8" height="8" rx="3" fill="#cfb08b" transform="rotate(24 60 55)"/>
+      <circle cx="65" cy="46" r="10.5" fill="#d9b994" stroke="#3a291a" stroke-width="1.4"/>
+      <path d="M 54 44 Q 56 33 67 34 Q 76 35 76 46 Q 69 40 64 41 Q 58 41 54 44 Z" fill="#1b1612"/>
+      <path d="M 67 47 Q 70 49 72 47" fill="none" stroke="#2a1910" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M 68 53 Q 69 57 67.5 58" fill="none" stroke="#b82e24" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="67.5" cy="59.5" r="1.4" fill="#b82e24"/>
+      <g class="pp-arm-front"><path d="M 60 66 L 72 70 L 78 62" fill="none" stroke="#b9966f" stroke-width="6" stroke-linecap="round"/><circle cx="60" cy="66" r="3.4" fill="${accent}"/><circle cx="72" cy="70" r="2.8" fill="${accent}"/>${wep}</g>
+      <path d="M 86 28 Q 92 22 96 16" fill="none" stroke="rgba(255,140,110,0.45)" stroke-width="1.5" stroke-dasharray="2,3"/>
+      <path d="M 92 34 Q 100 30 105 24" fill="none" stroke="rgba(214,175,95,0.4)" stroke-width="1.2" stroke-dasharray="2,3"/>
+    </svg>`;
+  }
+
+  function buildFighter(ch, side, realmIdx, bf, lockRealm = false) {
     const wk = inferWeaponKind(ch);
     const bounds = inferRealmBounds(ch);
-    const rIdx = Math.max(bounds.min, Math.min(bounds.max, realmIdx));
+    const rIdx = lockRealm
+      ? Math.max(0, Math.min(REALMS.length - 1, realmIdx))
+      : Math.max(bounds.min, Math.min(bounds.max, realmIdx));
     const r = REALMS[rIdx];
     const skills = getSkillsForRealm(ch, wk, rIdx);
     const tierMul = ch.tier === "core" ? 1.07 : (ch.tier === "major" ? 1.03 : 1.0);
@@ -280,24 +322,67 @@
     };
   }
 
+  let activeSession = null;
+
+  function parseRealmOpt(val, fallback) {
+    if (val === undefined || val === null || val === "") return fallback;
+    const n = parseInt(val, 10);
+    return Number.isFinite(n) && n >= 0 && n < REALMS.length ? n : fallback;
+  }
+
   window.YSZZ_ARENA = {
+    destroy() {
+      if (!activeSession) return;
+      activeSession.stopLoop();
+      activeSession.timeouts.forEach((id) => clearTimeout(id));
+      activeSession.timeouts.clear();
+      if (activeSession.onVis) document.removeEventListener("visibilitychange", activeSession.onVis);
+      activeSession = null;
+    },
+
     render(container, opts = {}) {
+      window.YSZZ_ARENA.destroy();
       const WIKI = window.WIKI_DATA;
-      if (!container || !WIKI || !WIKI.characters) return;
+      if (!container || !WIKI || !Array.isArray(WIKI.characters) || WIKI.characters.length < 2) {
+        if (container) container.innerHTML = `<div class="ar-empty" style="padding:28px;text-align:center;color:#d6b064;">角色数据不足（至少需要 2 位角色方可开启演武）。</div>`;
+        return;
+      }
       const chars = WIKI.characters;
       const charByName = new Map(chars.map((c) => [c.name, c]));
 
       let mode = opts.mode === "custom" ? "custom" : "fair";
-      let fairRealm = 2; // 外景 default
-      let nameA = (opts.a && charByName.has(opts.a)) ? opts.a : "孟奇";
-      let nameB = (opts.b && charByName.has(opts.b)) ? opts.b : "江芷微";
-      let realmA = inferRealmBounds(charByName.get(nameA) || chars[0]).max;
-      let realmB = inferRealmBounds(charByName.get(nameB) || chars[1]).max;
+      let fairRealm = parseRealmOpt(opts.fairRealm, 2); // 外景 default
+      let nameA = (opts.a && charByName.has(opts.a)) ? opts.a : (charByName.has("孟奇") ? "孟奇" : chars[0].name);
+      let nameB = (opts.b && charByName.has(opts.b)) ? opts.b : (charByName.has("江芷微") ? "江芷微" : chars[1].name);
+      if (nameB === nameA) {
+        const alt = chars.find((c) => c.name !== nameA);
+        if (alt) nameB = alt.name;
+      }
+      let realmA = parseRealmOpt(opts.realmA, inferRealmBounds(charByName.get(nameA) || chars[0]).max);
+      let realmB = parseRealmOpt(opts.realmB, inferRealmBounds(charByName.get(nameB) || chars[1]).max);
       let fieldId = BATTLEFIELDS.some((f) => f.id === opts.field) ? opts.field : "xijiange";
       let speed = 1, timer = null, running = false, finished = false, turn = 0;
       let stateA = null, stateB = null, logs = [];
+      let poolTooSmall = false;
+      const timeouts = new Set();
+
+      function trackTimeout(fn, ms) {
+        const id = setTimeout(() => { timeouts.delete(id); fn(); }, ms);
+        timeouts.add(id);
+        return id;
+      }
 
       function stopLoop() { if (timer) { clearInterval(timer); timer = null; } running = false; }
+
+      const onVis = () => {
+        if (document.hidden && running) {
+          stopLoop();
+          const btn = container.querySelector("#arBtnStart");
+          if (btn) btn.textContent = "▶ 继续对决";
+        }
+      };
+      document.addEventListener("visibilitychange", onVis);
+      activeSession = { stopLoop, timeouts, onVis };
 
       function eligibleForRealm(rIdx) {
         return chars.filter((c) => {
@@ -309,11 +394,16 @@
       function enforceSelectionBounds() {
         if (mode === "fair") {
           const pool = eligibleForRealm(fairRealm);
+          poolTooSmall = pool.length < 2;
           if (!pool.some((c) => c.name === nameA) && pool[0]) nameA = pool[0].name;
-          if (!pool.some((c) => c.name === nameB) && pool[1]) nameB = pool[1].name;
-          else if (!pool.some((c) => c.name === nameB) && pool[0]) nameB = pool[0].name;
+          if (!pool.some((c) => c.name === nameB) || nameB === nameA) {
+            const alt = pool.find((c) => c.name !== nameA);
+            if (alt) nameB = alt.name;
+            else if (pool[0]) nameB = pool[0].name;
+          }
           return pool;
         }
+        poolTooSmall = false;
         const bA = inferRealmBounds(charByName.get(nameA) || chars[0]);
         const bB = inferRealmBounds(charByName.get(nameB) || chars[1]);
         realmA = Math.max(bA.min, Math.min(bA.max, realmA));
@@ -323,13 +413,17 @@
 
       function initMatch() {
         stopLoop(); finished = false; turn = 0;
-        enforceSelectionBounds();
+        const pool = enforceSelectionBounds();
         const bf = BATTLEFIELDS.find((f) => f.id === fieldId) || BATTLEFIELDS[0];
-        const ca = charByName.get(nameA) || chars[0];
-        const cb = charByName.get(nameB) || chars[1];
-        stateA = buildFighter(ca, "a", mode === "fair" ? fairRealm : realmA, bf);
-        stateB = buildFighter(cb, "b", mode === "fair" ? fairRealm : realmB, bf);
+        const ca = charByName.get(nameA) || pool[0] || chars[0];
+        const cb = charByName.get(nameB) || pool.find((c) => c.name !== ca.name) || chars[1];
+        const isFair = mode === "fair";
+        stateA = buildFighter(ca, "a", isFair ? fairRealm : realmA, bf, isFair);
+        stateB = buildFighter(cb, "b", isFair ? fairRealm : realmB, bf, isFair);
         logs = [`<div class="ar-log-sys">⚔ 【${esc(bf.name)}】${esc(stateA.name)}（${esc(stateA.realmName)}）vs ${esc(stateB.name)}（${esc(stateB.realmName)}）｜ 双伤太吾演武启！</div>`];
+        if (poolTooSmall) {
+          logs.unshift(`<div class="ar-log-sys">⚠ 当前境界符合条件的角色不足 2 位，请切换境界或改为自由跨境模式。</div>`);
+        }
       }
 
       function appendLog(html) {
@@ -348,21 +442,22 @@
         el.style.left = `${Math.max(8, Math.min(92, pct))}%`;
         el.textContent = text;
         layer.appendChild(el);
-        setTimeout(() => el.remove(), 980);
+        trackTimeout(() => el.remove(), 980);
       }
 
       function pulseFighter(side, cls) {
         const el = container.querySelector(side === "a" ? "#arFighterA" : "#arFighterB");
         if (!el) return;
         el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls);
-        setTimeout(() => el.classList.remove(cls), 420);
+        trackTimeout(() => el.classList.remove(cls), 420);
       }
 
-      function pickBodyPart() {
-        const total = PARTS.reduce((s, p) => s + p.weight, 0);
+      function pickBodyPart(excludeId = null) {
+        const cands = excludeId ? PARTS.filter((p) => p.id !== excludeId) : PARTS;
+        const total = cands.reduce((s, p) => s + p.weight, 0);
         let r = Math.random() * total;
-        for (const p of PARTS) { r -= p.weight; if (r <= 0) return p; }
-        return PARTS[1];
+        for (const p of cands) { r -= p.weight; if (r <= 0) return p; }
+        return cands[0] || PARTS[1];
       }
 
       function updateHudDom() {
@@ -419,35 +514,122 @@
         const el = container.querySelector("#arCallout");
         if (!el) return;
         el.textContent = text; el.classList.remove("hidden");
-        setTimeout(() => { if (el.textContent === text) el.classList.add("hidden"); }, 1100);
+        trackTimeout(() => { if (el.textContent === text) el.classList.add("hidden"); }, 1100);
+      }
+
+      function checkAndSettle(bf) {
+        const aDead = stateA.outerDmg >= stateA.maxOuter || stateA.innerDmg >= stateA.maxInner;
+        const bDead = stateB.outerDmg >= stateB.maxOuter || stateB.innerDmg >= stateB.maxInner;
+        if (!aDead && !bDead && turn < 70) return false;
+        finished = true; stopLoop();
+        const aScore = (stateA.outerDmg / stateA.maxOuter) + (stateA.innerDmg / stateA.maxInner);
+        const bScore = (stateB.outerDmg / stateB.maxOuter) + (stateB.innerDmg / stateB.maxInner);
+        let winner = null, loser = null, isDraw = false;
+        if (aDead && !bDead) { winner = stateB; loser = stateA; }
+        else if (bDead && !aDead) { winner = stateA; loser = stateB; }
+        else if (Math.abs(aScore - bScore) < 0.005) { isDraw = true; }
+        else if (aScore < bScore) { winner = stateA; loser = stateB; }
+        else { winner = stateB; loser = stateA; }
+
+        if (!isDraw && winner && loser) {
+          const loserEl = container.querySelector(loser.side === "a" ? "#arFighterA" : "#arFighterB");
+          const winnerEl = container.querySelector(winner.side === "a" ? "#arFighterA" : "#arFighterB");
+          const loserHud = container.querySelector(`.ar-fighter-hud.side-${loser.side}`);
+          const winnerHud = container.querySelector(`.ar-fighter-hud.side-${winner.side}`);
+          if (loserEl) {
+            loserEl.classList.remove("has-shield", "has-heal", "anim-hit", "anim-lunge-a", "anim-lunge-b", "is-winner");
+            loserEl.innerHTML = getDefeatedPuppetSvg(loser.char, loser.wk, loser.side === "a" ? "#e87862" : "#6fc0e8");
+            loserEl.classList.add("is-defeated");
+          }
+          if (winnerEl) {
+            winnerEl.classList.remove("anim-hit", "anim-lunge-a", "anim-lunge-b", "is-defeated");
+            winnerEl.classList.add("is-winner");
+          }
+          if (loserHud) { loserHud.classList.remove("is-winner"); loserHud.classList.add("is-defeated"); }
+          if (winnerHud) { winnerHud.classList.remove("is-defeated"); winnerHud.classList.add("is-winner"); }
+          spawnFloat(loser.side, "气竭败阵！", "f-defeat");
+        }
+        const vBox = container.querySelector("#arVictory");
+        const reasonTxt = (aDead || bDead) ? (aDead && bDead ? "同归于尽裁定" : "伤条满值") : "满 70 回合裁定";
+        if (vBox) {
+          vBox.classList.remove("hidden");
+          const headTitle = isDraw
+            ? `${esc(stateA.name)} 与 ${esc(stateB.name)} 战成平局`
+            : `${esc(winner.name)}（${esc(winner.realmName)}）击败 ${esc(loser.name)}（${esc(loser.realmName)}）`;
+          const summary = isDraw
+            ? `历时 ${turn} 回合（${reasonTxt}）｜ 双方势均力敌，不分轩轾`
+            : `历时 ${turn} 回合（${reasonTxt}）｜ 外伤 ${winner.dmgOut} · 内伤 ${winner.dmgIn} ｜ 催破 ${winner.cuipos} 次 ｜ 变招 ${winner.feints} 次 ｜ 反震 ${winner.reflectTotal}`;
+          vBox.innerHTML = `
+            <div class="ar-vic-seal">${isDraw ? "平" : "胜"}</div>
+            <div class="ar-vic-body">
+              <h3>${headTitle}</h3>
+              <p>${summary}</p>
+            </div>
+            <div class="ar-vic-actions">
+              <button id="arBtnExport" class="ar-btn gold" type="button">导出战报 PNG</button>
+              <button id="arBtnShare" class="ar-btn" type="button">复制对决深链</button>
+            </div>`;
+          const bfName = bf ? bf.name : "演武场";
+          vBox.querySelector("#arBtnExport").onclick = () => exportReportPng(winner || stateA, loser || stateB, isDraw, bfName, turn, reasonTxt);
+          const sh = vBox.querySelector("#arBtnShare");
+          sh.onclick = () => {
+            const sp = new URLSearchParams({ a: nameA, b: nameB, mode, field: fieldId });
+            if (mode === "fair") sp.set("fairRealm", String(fairRealm));
+            else { sp.set("realmA", String(realmA)); sp.set("realmB", String(realmB)); }
+            const url = `${location.origin}${location.pathname}#/arena?${sp.toString()}`;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(url).then(() => {
+                sh.textContent = "已复制!";
+                trackTimeout(() => { sh.textContent = "复制对决深链"; }, 1400);
+              }).catch(() => {
+                sh.textContent = "请手动复制";
+                window.prompt("复制对决深链：", url);
+              });
+            } else {
+              window.prompt("复制对决深链：", url);
+            }
+          };
+        }
+        const startBtn = container.querySelector("#arBtnStart");
+        if (startBtn) startBtn.textContent = "↻ 重新开战";
+        appendLog(`<div class="ar-log-sys">${isDraw ? "⚖ 势均力敌，战成平局！" : `🏆 胜负已分（${reasonTxt}）！<strong>${esc(winner.name)}</strong> 赢得这场太吾式演武。`}</div>`);
+        return true;
       }
 
       function stepTurn() {
-        if (finished) return;
+        if (finished || poolTooSmall) return;
         turn += 1;
         const bf = BATTLEFIELDS.find((f) => f.id === fieldId);
         const brBoost = bf && bf.id === "biyou" ? 1.18 : 1.0;
         const stBoost = bf && bf.id === "fusang" ? 1.18 : 1.0;
 
+        // Global-turn buff decay so Huti / Qingling last true global turns
+        if (stateA.hutiTurns > 0) stateA.hutiTurns -= 1;
+        if (stateB.hutiTurns > 0) stateB.hutiTurns -= 1;
+        if (stateA.qinglingTurns > 0) stateA.qinglingTurns -= 1;
+        if (stateB.qinglingTurns > 0) stateB.qinglingTurns -= 1;
+
         const swiftA = stateA.swift * (1 - stateA.parts.foot * 0.1) + (stateA.qinglingTurns > 0 ? 35 : 0);
         const swiftB = stateB.swift * (1 - stateB.parts.foot * 0.1) + (stateB.qinglingTurns > 0 ? 35 : 0);
-        const aActs = (turn % 2 === 1) ? (swiftA + Math.random() * 18 >= swiftB + Math.random() * 15) : (Math.random() < 0.48);
+        const aActs = (turn % 2 === 1) ? (swiftA + Math.random() * 16 >= swiftB + Math.random() * 16) : (Math.random() < 0.5);
         const atk = aActs ? stateA : stateB;
         const def = aActs ? stateB : stateA;
         const sideCls = atk.side === "a" ? "side-a" : "side-b";
 
-        if (atk.hutiTurns > 0) atk.hutiTurns -= 1;
-        if (atk.qinglingTurns > 0) atk.qinglingTurns -= 1;
         if (atk.switchCd > 0) atk.switchCd -= 1;
         if (atk.healCd > 0) atk.healCd -= 1;
 
-        // Auto weapon switch (3-weapon slot Taiwu mechanic)
+        // Auto weapon switch (pick closest ideal range instead of last-match overwrite)
         let dist = Math.max(1.0, stateB.pos - stateA.pos);
         const curW = atk.weapons[atk.wepIdx];
         if ((dist < curW.rangeMin - 0.3 || dist > curW.rangeMax + 0.4) && atk.switchCd === 0) {
           let bestIdx = atk.wepIdx;
+          let bestGap = Infinity;
           atk.weapons.forEach((w, i) => {
-            if (dist >= w.rangeMin - 0.2 && dist <= w.rangeMax + 0.2) bestIdx = i;
+            if (dist >= w.rangeMin - 0.2 && dist <= w.rangeMax + 0.2) {
+              const gap = Math.abs(dist - (w.rangeMin + w.rangeMax) / 2);
+              if (gap < bestGap) { bestGap = gap; bestIdx = i; }
+            }
           });
           if (bestIdx !== atk.wepIdx) {
             atk.wepIdx = bestIdx;
@@ -462,32 +644,34 @@
         const outPct = atk.outerDmg / atk.maxOuter;
         const inPct = atk.innerDmg / atk.maxInner;
         if ((outPct > 0.42 || inPct > 0.42) && atk.healCd === 0 && Math.random() < 0.36) {
-          const sk = atk.skills.tiaoxi[Math.floor(Math.random() * atk.skills.tiaoxi.length)];
+          const sk = atk.skills.tiaoxi[Math.floor(Math.random() * atk.skills.tiaoxi.length)] || "吐纳调息";
           const amt = Math.round(atk.healPower * (0.9 + Math.random() * 0.22));
+          const oldOut = atk.outerDmg, oldIn = atk.innerDmg;
           atk.outerDmg = Math.max(0, atk.outerDmg - Math.round(amt * 0.65));
           atk.innerDmg = Math.max(0, atk.innerDmg - Math.round(amt * 0.65));
+          const healedOut = oldOut - atk.outerDmg, healedIn = oldIn - atk.innerDmg;
           if (atk.flaw > 0) atk.flaw -= 1;
           if (atk.acupoint > 0) atk.acupoint -= 1;
           atk.healCd = 3;
           pulseFighter(atk.side, "has-heal");
-          spawnFloat(atk.side, `调息 -${amt}伤`, "f-heal");
-          appendLog(`<div class="ar-log-row ${sideCls} is-heal"><strong>${esc(atk.name)}</strong> 运起「${esc(sk)}」调息疗伤，化解内外伤势并稳住心脉。</div>`);
-          updateHudDom(); return;
+          spawnFloat(atk.side, `调息 外-${healedOut}/内-${healedIn}`, "f-heal");
+          appendLog(`<div class="ar-log-row ${sideCls} is-heal"><strong>${esc(atk.name)}</strong> 运起「${esc(sk)}」调息疗伤（外伤-${healedOut} / 内伤-${healedIn}）。</div>`);
+          updateHudDom(); checkAndSettle(bf); return;
         }
 
-        // 2. Huti (3-turn sustained DR + thorns reflect!)
+        // 2. Huti (3 global turns DR + thorns reflect)
         if (atk.hutiTurns === 0 && atk.stance >= 40 && (outPct > 0.25 || inPct > 0.25) && Math.random() < 0.30) {
-          const sk = atk.skills.huti[Math.floor(Math.random() * atk.skills.huti.length)];
+          const sk = atk.skills.huti[Math.floor(Math.random() * atk.skills.huti.length)] || "护体罡气";
           atk.stance -= 40;
           atk.hutiTurns = 3;
           spawnFloat(atk.side, `护体真气`, "f-parry");
           appendLog(`<div class="ar-log-row ${sideCls}"><strong>${esc(atk.name)}</strong> 催动护体「${esc(sk)}」（3回合减伤 38% 并反震内伤）。</div>`);
-          updateHudDom(); return;
+          updateHudDom(); checkAndSettle(bf); return;
         }
 
-        // 3. Qingling (2-turn evade boost + 2.0丈 instant distance shift)
+        // 3. Qingling (2 global turns evade boost + instant distance shift)
         if ((dist > wep.rangeMax || dist < wep.rangeMin) && atk.breath >= 35 && atk.qinglingTurns === 0) {
-          const sk = atk.skills.qingling[Math.floor(Math.random() * atk.skills.qingling.length)];
+          const sk = atk.skills.qingling[Math.floor(Math.random() * atk.skills.qingling.length)] || "轻灵身法";
           atk.breath -= 35;
           atk.qinglingTurns = 2;
           const ideal = (wep.rangeMin + wep.rangeMax) / 2;
@@ -495,8 +679,8 @@
           if (atk.side === "a") stateA.pos = Math.max(0.8, Math.min(stateB.pos - 1.0, stateA.pos + step));
           else stateB.pos = Math.min(9.2, Math.max(stateA.pos + 1.0, stateB.pos - step));
           spawnFloat(atk.side, `轻灵·${sk}`, "f-buff");
-          appendLog(`<div class="ar-log-row ${sideCls}"><strong>${esc(atk.name)}</strong> 踏出轻灵「${esc(sk)}」，提纵换位并大幅提升闪避。</div>`);
-          updateHudDom(); return;
+          appendLog(`<div class="ar-log-row ${sideCls}"><strong>${esc(atk.name)}</strong> 踏出轻灵「${esc(sk)}」，提纵换位并提升闪避。</div>`);
+          updateHudDom(); checkAndSettle(bf); return;
         }
 
         // 4. Normal step move if still out of range
@@ -507,7 +691,7 @@
           atk.breath = Math.min(100, atk.breath + Math.round(18 * brBoost));
           atk.stance = Math.min(100, atk.stance + Math.round(18 * stBoost));
           appendLog(`<div class="ar-log-row ${sideCls}"><strong>${esc(atk.name)}</strong> 调整步法，提气架势渐盈。</div>`);
-          updateHudDom(); return;
+          updateHudDom(); checkAndSettle(bf); return;
         }
 
         // 5. Strike or Cuipo Ultimate (requires >=2 式 orbs + breath >= 55 + stance >= 55)
@@ -516,18 +700,35 @@
         const atkFinesse = atk.finesse * (1 - atk.parts.hand * 0.08);
         const atkForce = atk.force * (1 - atk.parts.hand * 0.08);
         const defEvade = def.evade * (def.qinglingTurns > 0 ? 1.42 : 1.0) * (1 - def.parts.foot * 0.1);
-        const hitRoll = (atkFinesse + Math.random() * 55) >= (defEvade + def.parry * 0.3 + Math.random() * 45);
+        const hitBonus = canCuipo ? 18 : 0;
+        const hitRoll = (atkFinesse + hitBonus + Math.random() * 55) >= (defEvade + def.parry * 0.3 + Math.random() * 45);
         let feinted = false;
 
-        if (!hitRoll && !canCuipo) {
-          // 变招! If attacker has >=1 式珠, attempt Feint to bypass parry/evade!
+        if (!hitRoll) {
+          if (canCuipo) {
+            atk.stanceOrbs.splice(0, 2);
+            atk.breath = Math.max(0, atk.breath - 35);
+            atk.stance = Math.max(0, atk.stance - 35);
+            pulseFighter(atk.side, atk.side === "a" ? "anim-lunge-a" : "anim-lunge-b");
+            spawnFloat(def.side, "惊险避开催破!", "f-parry");
+            appendLog(`<div class="ar-log-row ${sideCls}"><strong>${esc(atk.name)}</strong> 催破绝学被 <strong>${esc(def.name)}</strong> 惊险拆招避开！</div>`);
+            updateHudDom(); checkAndSettle(bf); return;
+          }
+          // 变招! If attacker has >=1 式珠, attempt Feint to another part with a fresh hit roll
           if (atk.stanceOrbs.length >= 1 && Math.random() < 0.55) {
             atk.stanceOrbs.shift();
-            part = pickBodyPart();
-            feinted = true;
+            part = pickBodyPart(part.id);
+            const feintHit = (atkFinesse + 16 + Math.random() * 55) >= (defEvade + def.parry * 0.3 + Math.random() * 45);
             atk.feints += 1;
-            def.flaw = Math.min(4, def.flaw + 1);
-            appendLog(`<div class="ar-log-row ${sideCls}"><strong>${esc(atk.name)}</strong> 耗 1 枚式珠骤然「变招」改攻<strong>${part.name}</strong>部，逼出 <b>破绽+1</b>！</div>`);
+            if (!feintHit) {
+              pulseFighter(atk.side, atk.side === "a" ? "anim-lunge-a" : "anim-lunge-b");
+              spawnFloat(def.side, "变招被拆", "f-parry");
+              appendLog(`<div class="ar-log-row ${sideCls}"><strong>${esc(atk.name)}</strong> 耗 1 枚式珠变招改攻<strong>${part.name}</strong>部，仍被 <strong>${esc(def.name)}</strong> 看破化解。</div>`);
+              updateHudDom(); checkAndSettle(bf); return;
+            }
+            feinted = true;
+            def.flaw = Math.min(4, def.flaw + (bf && bf.id === "shenghuo" ? 2 : 1));
+            appendLog(`<div class="ar-log-row ${sideCls}"><strong>${esc(atk.name)}</strong> 耗 1 枚式珠骤然「变招」改攻<strong>${part.name}</strong>部，逼出 <b>破绽+${bf && bf.id === "shenghuo" ? 2 : 1}</b>！</div>`);
           } else {
             def.breath = Math.min(100, def.breath + 10);
             def.stance = Math.min(100, def.stance + 10);
@@ -536,24 +737,29 @@
             pulseFighter(atk.side, atk.side === "a" ? "anim-lunge-a" : "anim-lunge-b");
             spawnFloat(def.side, "拆招/闪避", "f-parry");
             appendLog(`<div class="ar-log-row ${sideCls}"><strong>${esc(atk.name)}</strong> 出招落空，被 <strong>${esc(def.name)}</strong> ${def.qinglingTurns > 0 ? "轻灵闪避" : "拆招卸力"}。</div>`);
-            updateHudDom(); return;
+            updateHudDom(); checkAndSettle(bf); return;
           }
         }
 
         // Consume orbs for Cuipo ultimate
         let moveName = "";
-        let powerMul = feinted ? 0.82 : 1.0;
+        let newOrb = "";
+        let powerMul = feinted ? 0.84 : 1.0;
         if (canCuipo) {
           const used = atk.stanceOrbs.splice(0, 2).join("");
           atk.breath = Math.max(0, atk.breath - 55);
           atk.stance = Math.max(0, atk.stance - 55);
-          moveName = atk.skills.cuipo[Math.floor(Math.random() * atk.skills.cuipo.length)];
+          moveName = atk.skills.cuipo[Math.floor(Math.random() * atk.skills.cuipo.length)] || "本门绝学";
           powerMul = 1.98 * (bf && bf.id === "tianting" ? 1.1 : 1);
           atk.cuipos += 1;
           showCallout(`✦ ${atk.name} 耗「${used}」催破【${moveName}】！`);
+        } else if (feinted) {
+          moveName = `${wep.name}·变招`;
+          atk.breath = Math.min(100, atk.breath + Math.round(14 * brBoost));
+          atk.stance = Math.min(100, atk.stance + Math.round(14 * stBoost));
         } else {
-          // Normal strike generates 1-2 式 orbs!
-          const newOrb = wep.stances[Math.floor(Math.random() * wep.stances.length)];
+          // Normal strike generates 1 式 orb
+          newOrb = wep.stances[Math.floor(Math.random() * wep.stances.length)];
           if (atk.stanceOrbs.length < 6) atk.stanceOrbs.push(newOrb);
           moveName = `${wep.name}·${newOrb}式`;
           atk.breath = Math.min(100, atk.breath + Math.round(24 * brBoost));
@@ -561,7 +767,8 @@
         }
 
         // Damage math (Outer + Inner split + Flaw + Part vulnerability + Huti DR/Thorns)
-        const flawMul = 1 + def.flaw * 0.18;
+        const flawStep = bf && bf.id === "shenghuo" ? 0.22 : 0.18;
+        const flawMul = 1 + def.flaw * flawStep;
         const torsoVuln = 1 + (def.parts.chest + def.parts.belly) * 0.08;
         const rawTotal = Math.max(48, (atkForce * 1.18 - def.deflect * 0.42) * powerMul * flawMul * (0.88 + Math.random() * 0.24));
         const hutiDr = def.hutiTurns > 0 ? 0.62 : 1.0;
@@ -574,9 +781,9 @@
 
         // Body part wound accumulation
         if (canCuipo || Math.random() < 0.42) def.parts[part.id] = Math.min(3, (def.parts[part.id] || 0) + 1);
-        // Acupoint sealing check (点/拿/音 stances!)
+        // Acupoint sealing check (based on active orb, not full move name)
         let extraNote = "";
-        if (!canCuipo && /点|拿|音/.test(moveName) && Math.random() < 0.42) {
+        if (!canCuipo && newOrb && /点|拿|音/.test(newOrb) && Math.random() < 0.42) {
           def.acupoint = Math.min(3, def.acupoint + 1);
           if (def.acupoint >= 2) {
             def.breath = Math.max(0, def.breath - 25);
@@ -598,44 +805,11 @@
         spawnFloat(def.side, `${canCuipo ? "催破 " : ""}外${outHit}/内${inHit}`, canCuipo ? "f-ult" : "f-dmg");
         appendLog(`<div class="ar-log-row ${sideCls}${canCuipo ? " is-ult" : ""}"><strong>${esc(atk.name)}</strong> ${canCuipo ? "催破" : "击出"}「${esc(moveName)}」命中<strong>${part.name}</strong>部，外伤<b>+${outHit}</b> / 内伤<b>+${inHit}</b>${extraNote}${reflectNote}。</div>`);
         updateHudDom();
-
-        const aDead = stateA.outerDmg >= stateA.maxOuter || stateA.innerDmg >= stateA.maxInner;
-        const bDead = stateB.outerDmg >= stateB.maxOuter || stateB.innerDmg >= stateB.maxInner;
-        if (aDead || bDead || turn >= 70) {
-          finished = true; stopLoop();
-          const aScore = (stateA.outerDmg / stateA.maxOuter) + (stateA.innerDmg / stateA.maxInner);
-          const bScore = (stateB.outerDmg / stateB.maxOuter) + (stateB.innerDmg / stateB.maxInner);
-          const winner = aScore <= bScore ? stateA : stateB;
-          const loser = winner === stateA ? stateB : stateA;
-          const vBox = container.querySelector("#arVictory");
-          if (vBox) {
-            vBox.classList.remove("hidden");
-            vBox.innerHTML = `
-              <div class="ar-vic-seal">胜</div>
-              <div class="ar-vic-body">
-                <h3>${esc(winner.name)}（${esc(winner.realmName)}）击败 ${esc(loser.name)}（${esc(loser.realmName)}）</h3>
-                <p>历时 ${turn} 回合 ｜ 外伤 ${winner.dmgOut} · 内伤 ${winner.dmgIn} ｜ 催破 ${winner.cuipos} 次 ｜ 变招 ${winner.feints} 次 ｜ 反震 ${winner.reflectTotal}</p>
-              </div>
-              <div class="ar-vic-actions">
-                <button id="arBtnExport" class="ar-btn gold" type="button">导出战报 PNG</button>
-                <button id="arBtnShare" class="ar-btn" type="button">复制对决深链</button>
-              </div>`;
-            vBox.querySelector("#arBtnExport").onclick = () => exportReportPng(winner, loser);
-            const sh = vBox.querySelector("#arBtnShare");
-            sh.onclick = () => {
-              const url = `${location.origin}${location.pathname}#/arena?a=${encodeURIComponent(nameA)}&b=${encodeURIComponent(nameB)}&mode=${mode}&field=${fieldId}`;
-              navigator.clipboard?.writeText(url).catch(() => {});
-              sh.textContent = "已复制!";
-              setTimeout(() => { sh.textContent = "复制对决深链"; }, 1400);
-            };
-          }
-          const startBtn = container.querySelector("#arBtnStart");
-          if (startBtn) startBtn.textContent = "↻ 重新开战";
-          appendLog(`<div class="ar-log-sys">🏆 胜负已分！<strong>${esc(winner.name)}</strong> 赢得这场太吾式演武。</div>`);
-        }
+        checkAndSettle(bf);
       }
 
       function startOrToggle() {
+        if (poolTooSmall) return;
         if (finished) { initMatch(); renderAll(); }
         if (running) {
           stopLoop();
@@ -649,26 +823,29 @@
         timer = setInterval(stepTurn, speed === 4 ? 220 : (speed === 2 ? 430 : 820));
       }
 
-      function exportReportPng(winner, loser) {
+      function exportReportPng(winner, loser, isDraw, bfName, turns, reasonTxt) {
         const c = document.createElement("canvas"); c.width = 960; c.height = 540;
         const ctx = c.getContext("2d");
+        if (!ctx) return;
         const grad = ctx.createLinearGradient(0, 0, 960, 540);
         grad.addColorStop(0, "#1c130c"); grad.addColorStop(1, "#0f0b08");
         ctx.fillStyle = grad; ctx.fillRect(0, 0, 960, 540);
         ctx.strokeStyle = "#d6b064"; ctx.lineWidth = 3; ctx.strokeRect(20, 20, 920, 500);
         ctx.textAlign = "center";
         ctx.fillStyle = "#f4d892"; ctx.font = "bold 36px 'Songti SC', serif";
-        ctx.fillText("《一世之尊》诸天竞技场 · 太吾式战报", 480, 92);
-        ctx.fillStyle = "#f0c869"; ctx.font = "bold 40px 'Songti SC', serif";
-        ctx.fillText(`${stateA.name}(${stateA.realmName})  VS  ${stateB.name}(${stateB.realmName})`, 480, 232);
-        ctx.fillStyle = "#8f2319"; ctx.fillRect(350, 268, 260, 52);
+        ctx.fillText("《一世之尊》诸天竞技场 · 太吾式战报", 480, 92, 860);
+        ctx.fillStyle = "#cbb282"; ctx.font = "18px 'Songti SC', serif";
+        ctx.fillText(`场地：${bfName || "演武场"} ｜ ${turns || turn} 回合（${reasonTxt || "已结算"}）`, 480, 134, 860);
+        ctx.fillStyle = "#f0c869"; ctx.font = "bold 38px 'Songti SC', serif";
+        ctx.fillText(`${stateA.name}(${stateA.realmName})  VS  ${stateB.name}(${stateB.realmName})`, 480, 232, 860);
+        ctx.fillStyle = isDraw ? "#5c503a" : "#8f2319"; ctx.fillRect(350, 268, 260, 52);
         ctx.fillStyle = "#fff4d6"; ctx.font = "bold 24px 'Songti SC', serif";
-        ctx.fillText(`胜者：${winner.name}`, 480, 303);
+        ctx.fillText(isDraw ? "平局" : `胜者：${winner.name}`, 480, 303, 240);
         ctx.fillStyle = "#e8d6a8"; ctx.font = "18px 'Songti SC', serif";
-        ctx.fillText(`${winner.name}：外${winner.dmgOut} / 内${winner.dmgIn} · 催破${winner.cuipos} · 变招${winner.feints}`, 480, 382);
+        ctx.fillText(`${winner.name}：外${winner.dmgOut} / 内${winner.dmgIn} · 催破${winner.cuipos} · 变招${winner.feints} · 反震${winner.reflectTotal}`, 480, 382, 860);
         ctx.fillStyle = "#b5a383";
-        ctx.fillText(`${loser.name}：外${loser.dmgOut} / 内${loser.dmgIn} · 催破${loser.cuipos} · 变招${loser.feints}`, 480, 418);
-        const a = document.createElement("a"); a.download = `yszz-arena-${winner.name}.png`; a.href = c.toDataURL("image/png"); a.click();
+        ctx.fillText(`${loser.name}：外${loser.dmgOut} / 内${loser.dmgIn} · 催破${loser.cuipos} · 变招${loser.feints} · 反震${loser.reflectTotal}`, 480, 418, 860);
+        const a = document.createElement("a"); a.download = `yszz-arena-${isDraw ? "draw" : winner.name}.png`; a.href = c.toDataURL("image/png"); a.click();
       }
 
       function renderAll() {
@@ -819,8 +996,20 @@
             initMatch(); renderAll();
           };
         });
-        container.querySelector("#arBtnStart").onclick = startOrToggle;
-        container.querySelector("#arBtnStep").onclick = () => { if (!running) stepTurn(); };
+        const startBtnEl = container.querySelector("#arBtnStart");
+        const stepBtnEl = container.querySelector("#arBtnStep");
+        const randBtnEl = container.querySelector("#arBtnRand");
+        if (poolTooSmall) {
+          startBtnEl.disabled = true; stepBtnEl.disabled = true; randBtnEl.disabled = true;
+        }
+        container.querySelectorAll("img[data-fb-img]").forEach((img) => {
+          img.addEventListener("error", () => {
+            img.style.display = "none";
+            if (img.nextElementSibling) img.nextElementSibling.style.display = "block";
+          }, { once: true });
+        });
+        startBtnEl.onclick = startOrToggle;
+        stepBtnEl.onclick = () => { if (!running && !poolTooSmall) stepTurn(); };
         container.querySelector("#arBtnSpeed").onclick = () => {
           speed = speed === 1 ? 2 : (speed === 2 ? 4 : 1);
           container.querySelector("#arBtnSpeed").textContent = `速度：${speed}×`;

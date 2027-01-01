@@ -1435,6 +1435,28 @@ def main():
 
     # Build final character list (only keep characters with >= 2 mentions if minor)
     REALM_ORDER = {"彼岸": 7, "造化": 6, "传说": 5, "法身": 4, "外景": 3, "开窍": 2}
+    SECRET_ORG_MAP = {
+        "孟奇": "仙迹 · 元皇",
+        "冲和": "仙迹",
+        "陆大先生": "仙迹",
+        "江芷微": "仙迹",
+        "高览": "仙迹",
+        "阮玉书": "仙迹",
+        "寒冰仙子": "仙迹",
+        "清源道长": "仙迹",
+        "月光菩萨": "仙迹",
+        "顽石真人": "仙迹",
+        "洗月先生": "仙迹",
+        "陆压": "神话",
+        "何暮": "神话",
+        "严无咎": "神话",
+        "商水仙子": "神话",
+        "金鳞仙子": "神话",
+        "血婴尊者": "神话",
+        "追魂魔君": "神话",
+        "怜欲菩萨": "神话",
+        "混元仙子": "神话",
+    }
     world_tags = json.loads(WORLD_TAGS_JSON.read_text("utf-8")) if WORLD_TAGS_JSON.is_file() else {}
     characters_out = []
     for c in roster:
@@ -1618,6 +1640,7 @@ def main():
             "world_type": wt,
             "world_name": wn,
             "world_camp": wc,
+            "secret_org": SECRET_ORG_MAP.get(c["name"], ""),
             "faction": c["faction"],
             "realm": realm_val,
             "tier": c["tier"],
