@@ -1,0 +1,324 @@
+{
+  "version": 1,
+  "isOriginal": true,
+  "tag": "同人原创",
+  "note": "职业大厅式派遣任务池（M1 仅含普通任务，重伤休养 3 日、不做陨落）。收益严格锚定亲手跑商的 40%~70%。",
+  "config": {
+    "maxSquadSize": 3,
+    "injuryDays": 3,
+    "autoMinRate": 0.6,
+    "offlineMaxDays": 7,
+    "offlineRealMinutesPerGameDay": 30
+  },
+  "categories": [
+    {
+      "id": "all",
+      "label": "全部"
+    },
+    {
+      "id": "samsara",
+      "label": "六道普通"
+    },
+    {
+      "id": "commission",
+      "label": "江湖委托"
+    },
+    {
+      "id": "trade",
+      "label": "商队跑商"
+    },
+    {
+      "id": "explore",
+      "label": "舆图探索"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "disp_samsara_snow_outer",
+      "category": "samsara",
+      "title": "雪山古刹外围清剿",
+      "desc": "遣小队探查雪山残界外围游魂，收集六道微末善功（普通任务，无陨落风险）。",
+      "durationDays": 3,
+      "recommendedTier": 0,
+      "minUnits": 1,
+      "maxUnits": 3,
+      "preferredTags": [
+        "martial",
+        "buddhist",
+        "constable"
+      ],
+      "baseRate": 0.68,
+      "hazard": 0.04,
+      "rewards": {
+        "silver": 6,
+        "merit": 14,
+        "herbs": 0,
+        "materials": 1
+      },
+      "isOriginal": true
+    },
+    {
+      "id": "disp_samsara_village_mist",
+      "category": "samsara",
+      "title": "荒村诡雾巡夜",
+      "desc": "于低阶轮回小世界守夜查探异动，稳妥换取善功与草药。",
+      "durationDays": 4,
+      "recommendedTier": 1,
+      "minUnits": 1,
+      "maxUnits": 3,
+      "preferredTags": [
+        "martial",
+        "daoist",
+        "escort"
+      ],
+      "baseRate": 0.64,
+      "hazard": 0.06,
+      "rewards": {
+        "silver": 8,
+        "merit": 22,
+        "herbs": 1,
+        "materials": 0
+      },
+      "isOriginal": true
+    },
+    {
+      "id": "disp_samsara_relic_sweep",
+      "category": "samsara",
+      "title": "残界古碑拓印",
+      "desc": "在轮回小世界外围残碑搜集功法散页与善功印记。",
+      "durationDays": 5,
+      "recommendedTier": 2,
+      "minUnits": 2,
+      "maxUnits": 3,
+      "preferredTags": [
+        "scholar",
+        "martial",
+        "buddhist"
+      ],
+      "baseRate": 0.6,
+      "hazard": 0.08,
+      "rewards": {
+        "silver": 12,
+        "merit": 32,
+        "herbs": 0,
+        "materials": 1
+      },
+      "isOriginal": true
+    },
+    {
+      "id": "disp_comm_road_escort",
+      "category": "commission",
+      "title": "罗城官道护镖",
+      "desc": "承接本地委托板护镖差事，护送药材车队往返罗城与少林山道。",
+      "durationDays": 2,
+      "recommendedTier": 0,
+      "minUnits": 1,
+      "maxUnits": 2,
+      "preferredTags": [
+        "escort",
+        "martial"
+      ],
+      "baseRate": 0.72,
+      "hazard": 0.03,
+      "rewards": {
+        "silver": 9,
+        "merit": 2,
+        "herbs": 0,
+        "materials": 0
+      },
+      "isOriginal": true
+    },
+    {
+      "id": "disp_comm_bandit_sweep",
+      "category": "commission",
+      "title": "中州山匪缉拿",
+      "desc": "联动官府委托清剿落草悍匪，捕快身份可获额外成功率加成。",
+      "durationDays": 3,
+      "recommendedTier": 1,
+      "minUnits": 1,
+      "maxUnits": 3,
+      "preferredTags": [
+        "constable",
+        "martial"
+      ],
+      "baseRate": 0.66,
+      "hazard": 0.05,
+      "rewards": {
+        "silver": 13,
+        "merit": 6,
+        "herbs": 0,
+        "materials": 1
+      },
+      "isOriginal": true
+    },
+    {
+      "id": "disp_comm_herb_procure",
+      "category": "commission",
+      "title": "济世堂急药采办",
+      "desc": "代医馆奔走周边山林采办急缺草药，风险极低。",
+      "durationDays": 2,
+      "recommendedTier": 0,
+      "minUnits": 1,
+      "maxUnits": 2,
+      "preferredTags": [
+        "merchant",
+        "herbal"
+      ],
+      "baseRate": 0.76,
+      "hazard": 0.02,
+      "rewards": {
+        "silver": 8,
+        "merit": 2,
+        "herbs": 1,
+        "materials": 0
+      },
+      "isOriginal": true
+    },
+    {
+      "id": "disp_trade_shaolin_tea",
+      "category": "trade",
+      "title": "莲台禅茶东运商队",
+      "desc": "由镇中镖局编组商队，将莲台禅茶转运至罗城、神都贩售，收益随天气与市价浮动。",
+      "requireBuilding": "escort",
+      "durationDays": 3,
+      "recommendedTier": 0,
+      "minUnits": 1,
+      "maxUnits": 2,
+      "preferredTags": [
+        "merchant",
+        "escort"
+      ],
+      "baseRate": 0.7,
+      "hazard": 0.03,
+      "goodId": "trade_shaolin_tea",
+      "rewards": {
+        "silver": 15,
+        "merit": 0,
+        "herbs": 0,
+        "materials": 0
+      },
+      "isOriginal": true
+    },
+    {
+      "id": "disp_trade_shendu_brocade",
+      "category": "trade",
+      "title": "神都云锦南销线",
+      "desc": "经神都采买云锦运往江东一带，路途稍远但利钱稳健（需镖局）。",
+      "requireBuilding": "escort",
+      "durationDays": 4,
+      "recommendedTier": 1,
+      "minUnits": 1,
+      "maxUnits": 3,
+      "preferredTags": [
+        "merchant",
+        "escort"
+      ],
+      "baseRate": 0.65,
+      "hazard": 0.05,
+      "goodId": "trade_shendu_brocade",
+      "rewards": {
+        "silver": 22,
+        "merit": 0,
+        "herbs": 0,
+        "materials": 1
+      },
+      "isOriginal": true
+    },
+    {
+      "id": "disp_trade_luoyang_porcelain",
+      "category": "trade",
+      "title": "洛水青瓷周转队",
+      "desc": "在中州大城间周转洛水青瓷，兼带市集行情消息（需镖局）。",
+      "requireBuilding": "escort",
+      "durationDays": 3,
+      "recommendedTier": 0,
+      "minUnits": 1,
+      "maxUnits": 2,
+      "preferredTags": [
+        "merchant",
+        "escort"
+      ],
+      "baseRate": 0.72,
+      "hazard": 0.03,
+      "goodId": "trade_luoyang_porcelain",
+      "rewards": {
+        "silver": 16,
+        "merit": 0,
+        "herbs": 0,
+        "materials": 0
+      },
+      "isOriginal": true
+    },
+    {
+      "id": "disp_explore_zhongzhou_ruin",
+      "category": "explore",
+      "title": "中州古道遗迹勘察",
+      "desc": "沿中州旧驿与废刹寻访前人遗留锻材与名物线索。",
+      "durationDays": 3,
+      "recommendedTier": 0,
+      "minUnits": 1,
+      "maxUnits": 2,
+      "preferredTags": [
+        "scholar",
+        "martial",
+        "merchant"
+      ],
+      "baseRate": 0.7,
+      "hazard": 0.04,
+      "rewards": {
+        "silver": 7,
+        "merit": 4,
+        "herbs": 1,
+        "materials": 1
+      },
+      "isOriginal": true
+    },
+    {
+      "id": "disp_explore_songshan_herbs",
+      "category": "explore",
+      "title": "嵩山幽谷采药寻矿",
+      "desc": "深入少林周边幽谷采集灵草与精铁原矿，补足镇中建筑耗材。",
+      "durationDays": 2,
+      "recommendedTier": 0,
+      "minUnits": 1,
+      "maxUnits": 2,
+      "preferredTags": [
+        "herbal",
+        "escort"
+      ],
+      "baseRate": 0.74,
+      "hazard": 0.03,
+      "rewards": {
+        "silver": 5,
+        "merit": 2,
+        "herbs": 1,
+        "materials": 1
+      },
+      "isOriginal": true
+    },
+    {
+      "id": "disp_explore_jiangdong_curio",
+      "category": "explore",
+      "title": "江东名物暗访",
+      "desc": "派遣熟稔江湖门路的客卿远赴江东打探神兵拓片与奇珍下落。",
+      "durationDays": 4,
+      "recommendedTier": 1,
+      "minUnits": 1,
+      "maxUnits": 3,
+      "preferredTags": [
+        "scholar",
+        "merchant",
+        "constable"
+      ],
+      "baseRate": 0.64,
+      "hazard": 0.05,
+      "rewards": {
+        "silver": 10,
+        "merit": 8,
+        "herbs": 1,
+        "materials": 1
+      },
+      "isOriginal": true
+    }
+  ]
+}

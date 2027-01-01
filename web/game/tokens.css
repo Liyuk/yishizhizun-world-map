@@ -1,0 +1,233 @@
+@font-face {
+  font-family: 'LXGWWenKaiLite';
+  src: url('../vendor/fonts/LXGWWenKaiLite-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* 《一世之尊》游戏化界面 · 宋画卷轴暗金玄墨 Design Tokens */
+@font-face {
+  font-family: 'MaShanZhengLocal';
+  src: url('../../assets/fonts/MaShanZheng-Subset.woff2') format('woff2'),
+       url('../assets/fonts/MaShanZheng-Subset.woff2') format('woff2');
+  font-display: swap;
+}
+
+:root {
+  --ink-bg: #0e1211;
+  --ink-deep: #090c0b;
+  --ink-surface: rgba(19, 17, 14, 0.90);
+  --ink-panel: rgba(24, 20, 16, 0.94);
+  --ink-panel-solid: #181410;
+  --ink-elev: rgba(34, 28, 21, 0.95);
+
+  --gold: #d4af67;
+  --gold-bright: #f2d590;
+  --gold-dim: rgba(212, 175, 103, 0.28);
+  --gold-line: rgba(212, 175, 103, 0.42);
+  --gold-glow: rgba(212, 175, 103, 0.22);
+
+  --paper: #ede3cf;
+  --paper-soft: #cfc2a8;
+  --paper-mute: #968971;
+
+  --crimson: #b83a2d;
+  --crimson-bright: #e05344;
+  --jade: #5ea38c;
+  --jade-bright: #7dd1b5;
+  --azure: #5c90b8;
+  --violet: #9e75c9;
+
+  --hud-inset: clamp(8px, 1.7vw, 26px);
+  --hud-top-clearance: 122px;
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='144' height='144'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.73' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath d='M0 0h144v144H0z' filter='url(%23g)' opacity='.17'/%3E%3C/svg%3E");
+  --wood-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='62'%3E%3Cpath d='M0 4q55 2 110 0t110 0M0 11q70 -4 135 0t85 0M0 25q60 4 140 0t80 0M0 38q95 -6 148 0t72 0M0 52q45 2 110 0t110 0M0 60q95 -5 161 0t59 0' fill='none' stroke='%23d6a16a' stroke-opacity='.12'/%3E%3C/svg%3E");
+  --lacquer: linear-gradient(165deg, rgba(40,28,20,0.68), rgba(22,15,11,0.82)), url('../../assets/ui/tex_dark_wood.webp') center/512px repeat;
+  --xuan: radial-gradient(ellipse at 50% 28%, rgba(246,236,210,0.52) 15%, rgba(208,176,126,0.58) 100%), url('../../assets/ui/tex_xuan_paper.webp') center/512px repeat;
+  --ink-on-xuan: #322117;
+  --bronze: #af854e;
+
+  --tablet-shimmer: linear-gradient(116deg, transparent 25%, #ffe9ad42 45%, transparent 68%);
+  --font-brush: 'MaShanZhengLocal', 'STKaiti', 'KaiTi', serif;
+  --font-serif: "Songti SC", "STSong", "Noto Serif SC", "PingFang SC", "Microsoft YaHei", serif;
+  --font-body: 'LXGWWenKaiLite', "Songti SC", "STSong", "Noto Serif SC", "PingFang SC", "Microsoft YaHei", serif;
+  --font-display: var(--font-brush);
+  --font-title: var(--font-display);
+  --font-banner: var(--font-display);
+  --font-menu: var(--font-display);
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --shadow-scroll: 0 18px 48px rgba(0, 0, 0, 0.62), inset 0 0 0 1px rgba(212, 175, 103, 0.22);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body, #gameRoot {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--ink-bg);
+  color: var(--paper);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: var(--gold-bright);
+  text-decoration: none;
+}
+
+.serif {
+  font-family: var(--font-serif);
+}
+
+.seal-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 7px;
+  border-radius: 3px;
+  background: var(--crimson);
+  color: #fff3da;
+  border: 1px solid rgba(242, 213, 144, 0.55);
+  font-family: var(--font-serif);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.25;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+.seal-tag.gold {
+  background: rgba(212, 175, 103, 0.16);
+  color: var(--gold-bright);
+  border-color: var(--gold-line);
+}
+
+.seal-tag.jade {
+  background: rgba(94, 163, 140, 0.18);
+  color: var(--jade-bright);
+  border-color: rgba(94, 163, 140, 0.5);
+}
+
+.btn-gold {
+  background: linear-gradient(180deg, #e0bd74 0%, #b99043 100%);
+  color: #19120a;
+  border: 1px solid #f4dc9e;
+  border-radius: var(--radius-sm);
+  padding: 8px 16px;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 248, 224, 0.65);
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+.btn-gold:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.btn-gold:active {
+  transform: translateY(0);
+}
+
+.btn-gold:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-crimson {
+  background: linear-gradient(180deg, #c94435 0%, #8f261c 100%);
+  color: #fff2d8;
+  border: 1px solid rgba(242, 213, 144, 0.55);
+  border-radius: var(--radius-sm);
+  padding: 8px 16px;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+.btn-crimson:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+.btn-ink {
+  background: rgba(255, 244, 214, 0.06);
+  color: var(--paper);
+  border: 1px solid var(--gold-dim);
+  border-radius: var(--radius-sm);
+  padding: 7px 14px;
+  font-size: 13px;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.btn-ink:hover {
+  background: rgba(212, 175, 103, 0.14);
+  border-color: var(--gold-line);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.25);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 103, 0.35);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 175, 103, 0.6);
+}
+
+.gi {
+  display: inline-block;
+  width: 1.18em;
+  height: 1.18em;
+  flex: none;
+  vertical-align: -.23em;
+}
+:focus-visible {
+  outline: 2px solid var(--jade-bright);
+  outline-offset: 2px;
+}
+button:disabled { cursor: not-allowed; }
+[hidden] { display: none !important; }
+.btn-gold {
+  background-image: var(--tablet-shimmer), linear-gradient(180deg, #e0bd74, #a47a38);
+  background-size: 230% 100%, 100% 100%;
+  background-position: 100% 0, 0 0;
+  outline: 1px solid #785322a8;
+  outline-offset: -4px;
+  transition: background-position .45s ease, transform .14s ease, filter .14s ease;
+}
+.btn-gold:hover:not(:disabled) { background-position: 0 0, 0 0; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}

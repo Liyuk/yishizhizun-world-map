@@ -1,0 +1,1475 @@
+{
+  "pack": "npcs",
+  "events": [
+    {
+      "id": "npc_jiangzhiwei",
+      "isOriginal": true,
+      "region": "zone_zhongzhou",
+      "npcName": "江芷微",
+      "weight": 1.25,
+      "cooldown": 16,
+      "title": "剑鸣松间",
+      "body": "山道古松下青衣女子负手听风，腰间长剑未出鞘已有清越剑意。江芷微见你步履沉稳，微微颔首，似有意以剑试锋，切磋三招。天色流转间路旁行人各怀心思，你略一驻足，心里已盘算起应对之策。",
+      "conditions": {
+        "regions": [
+          "zone_zhongzhou"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "请教剑意切磋三招",
+          "req": {
+            "attr": "agi",
+            "dc": 13
+          },
+          "success": {
+            "text": "剑光如练点到即止，江芷微赞你根骨不俗，随口指点两句步法诀窍，令你大有所获。",
+            "silver": 20,
+            "practice": 8,
+            "npcName": "江芷微",
+            "affinity": 10
+          },
+          "fail": {
+            "text": "你虽竭力拆招仍慢了半拍，衣袖被剑风划开一道口子，却也摸到几分剑意门径。",
+            "hpPct": -0.05,
+            "npcName": "江芷微",
+            "affinity": 5
+          }
+        },
+        {
+          "label": "拱手问候互道江湖见闻",
+          "success": {
+            "text": "你以礼相见谈起近来中洲风波，江芷微神色温和，赠你一瓶上等金疮药。",
+            "ration": 1,
+            "npcName": "江芷微",
+            "affinity": 7
+          }
+        }
+      ]
+    },
+    {
+      "id": "npc_qizhengyan",
+      "isOriginal": true,
+      "region": "zone_zhongzhou",
+      "npcName": "齐正言",
+      "weight": 1.25,
+      "cooldown": 16,
+      "title": "寒剑独行",
+      "body": "官道茶棚风尘仆仆，一名玄衣青年独自擦拭长剑，神色冷峻如铁。齐正言瞥见你行囊兵刃，淡淡开口问起前方山道有无魔道踪迹。远处官道烟尘隐隐，过往旅人皆放缓脚步暗中打量，一时进退全看你的决断。",
+      "conditions": {
+        "regions": [
+          "zone_zhongzhou"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ]
+      },
+      "choices": [
+        {
+          "label": "如实相告沿途所见异动",
+          "req": {
+            "attr": "per",
+            "dc": 12
+          },
+          "success": {
+            "text": "齐正言听罢微微点头，将一份手绘的周边险地标记递给你，言简意赅却字字实用。",
+            "silver": 20,
+            "practice": 8,
+            "npcName": "齐正言",
+            "affinity": 8
+          },
+          "fail": {
+            "text": "你所知有限，齐正言未多言，只嘱咐你夜行多加小心便拂袖起身。",
+            "hpPct": -0.05,
+            "npcName": "齐正言",
+            "affinity": 4
+          }
+        },
+        {
+          "label": "邀其共饮一壶粗茶",
+          "success": {
+            "text": "齐正言虽话少却未推辞，饮罢一碗热茶留下十两茶资，对你好感增进。",
+            "ration": 1,
+            "npcName": "齐正言",
+            "affinity": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "npc_ruanyushu",
+      "isOriginal": true,
+      "region": "zone_jiangdong",
+      "npcName": "阮玉书",
+      "weight": 1.25,
+      "cooldown": 16,
+      "title": "琴声渡口",
+      "body": "江东细雨沾衣，渡口画亭内素衣少女抱琴小憩，指尖轻拨便有清音涤荡水雾。阮玉书见你驻足聆听，轻声问起江北近来有何新奇风物。细雨微风掠过青石与江面，江东地界人情世故最重分寸，你从容思量对策。",
+      "conditions": {
+        "regions": [
+          "zone_jiangdong"
+        ],
+        "routeTypes": [
+          "river_waterway"
+        ]
+      },
+      "choices": [
+        {
+          "label": "细赏琴音并附和两句韵律",
+          "req": {
+            "attr": "int",
+            "dc": 12
+          },
+          "success": {
+            "text": "阮玉书眉眼舒展，轻弹一曲静心古调相赠，听罢顿觉灵台清明、真气顺畅。",
+            "silver": 20,
+            "practice": 8,
+            "npcName": "阮玉书",
+            "affinity": 10
+          },
+          "fail": {
+            "text": "你虽不通音律却态度诚恳，阮玉书莞尔一笑，赠你两块江东桂花糕。",
+            "hpPct": -0.05,
+            "npcName": "阮玉书",
+            "affinity": 5
+          }
+        },
+        {
+          "label": "奉上沿途所见风物见闻",
+          "success": {
+            "text": "你娓娓道来沿途山水趣事，阮玉书听得津津有味，临别赠你一囊安神香。",
+            "ration": 1,
+            "npcName": "阮玉书",
+            "affinity": 7
+          }
+        }
+      ]
+    },
+    {
+      "id": "npc_zhangyuanshan",
+      "isOriginal": true,
+      "region": "zone_zhongzhou",
+      "npcName": "张远山",
+      "weight": 1.25,
+      "cooldown": 16,
+      "title": "道袍问路",
+      "body": "官道槐荫下，真武派弟子张远山正替一名跌伤脚踝的挑夫正骨疗伤，见你路过便温声借一步清水与干净布条，举止端方有礼。洛水风尘扑面而来，眼前这番光景若处理得当，或许能换来意外机缘或人情。",
+      "conditions": {
+        "regions": [
+          "zone_zhongzhou"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ]
+      },
+      "choices": [
+        {
+          "label": "递上清水布条并搭手相助",
+          "req": {
+            "attr": "con",
+            "dc": 11
+          },
+          "success": {
+            "text": "二人合力安顿好挑夫，张远山拱手致谢，与你交流半刻吐纳养气心得。",
+            "silver": 20,
+            "practice": 8,
+            "npcName": "张远山",
+            "affinity": 9
+          },
+          "fail": {
+            "text": "你手脚略显笨拙，幸好张远山手法娴熟，仍顺利帮挑夫包扎妥当。",
+            "hpPct": -0.05,
+            "npcName": "张远山",
+            "affinity": 4
+          }
+        },
+        {
+          "label": "留下些许碎银托其转交挑夫",
+          "success": {
+            "text": "张远山赞你仁厚，记下你的名号，言道他日真武山麓相见必当扫榻相迎。",
+            "ration": 1,
+            "npcName": "张远山",
+            "affinity": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": "npc_qingjing",
+      "isOriginal": true,
+      "region": "zone_zhongzhou",
+      "npcName": "清景",
+      "weight": 1.25,
+      "cooldown": 16,
+      "title": "山亭论道",
+      "body": "莲台山外石亭雾气缭绕，清景道长手持拂尘遥望群峰，见你行色匆匆，笑问红尘奔波究竟图个安稳还是图个痛快。天色流转间路旁行人各怀心思，你略一驻足，心里已盘算起应对之策。",
+      "conditions": {
+        "regions": [
+          "zone_zhongzhou"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "坐下与清景品茶论道",
+          "req": {
+            "attr": "wil",
+            "dc": 12
+          },
+          "success": {
+            "text": "一番机锋往来，清景抚掌而笑，顺手点拨你一处心境滞涩之处，修为微增。",
+            "silver": 20,
+            "practice": 8,
+            "npcName": "清景",
+            "affinity": 8
+          },
+          "fail": {
+            "text": "你一时答不上道长玄机，只觉云里雾里，却也歇足了脚力。",
+            "hpPct": -0.05,
+            "npcName": "清景",
+            "affinity": 4
+          }
+        },
+        {
+          "label": "躬身行礼请教前方山路",
+          "success": {
+            "text": "清景指明一条避风近道，让你省去不少赶路干粮与气力。",
+            "ration": 1,
+            "npcName": "清景",
+            "affinity": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "npc_qixia",
+      "isOriginal": true,
+      "region": "zone_huanzhou_longxi",
+      "npcName": "戚夏",
+      "weight": 1.25,
+      "cooldown": 16,
+      "title": "剑气穿林",
+      "body": "涣洲竹林风声骤紧，红衣女子一剑削落半空枯叶，身姿飒爽。戚夏收剑回眸，见你并非宵小，爽朗一笑问你可愿同行一程避开山匪。涣洲地势险峻而风物厚重，此刻风声穿林而过，你手按兵刃静观其变。",
+      "conditions": {
+        "regions": [
+          "zone_huanzhou_longxi"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "欣然同行并切磋身法",
+          "req": {
+            "attr": "agi",
+            "dc": 13
+          },
+          "success": {
+            "text": "林间并肩疾行十里，戚夏见你轻功不俗颇为欣赏，分享了半囊上好干粮与江湖消息。",
+            "silver": 20,
+            "practice": 8,
+            "npcName": "戚夏",
+            "affinity": 8
+          },
+          "fail": {
+            "text": "山路崎岖你略显吃力，戚夏放慢步子照应一程，临别笑言让你多练腿功。",
+            "hpPct": -0.05,
+            "npcName": "戚夏",
+            "affinity": 4
+          }
+        },
+        {
+          "label": "婉言谢绝并互换前路情报",
+          "success": {
+            "text": "你告知林外官兵巡查方位，戚夏拱手谢过，顺手抛给你一小瓶解毒散。",
+            "ration": 1,
+            "npcName": "戚夏",
+            "affinity": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "npc_xuanbei",
+      "isOriginal": true,
+      "region": "zone_zhongzhou",
+      "npcName": "玄悲",
+      "weight": 1.25,
+      "cooldown": 16,
+      "title": "古寺逢僧",
+      "body": "少林山麓青石阶上，玄悲神僧步履从容，袈裟不染尘埃。行经你身侧时，玄悲慈目微垂，察觉你气息略有浮躁，出言问询近况。中洲地界向来暗流涌动，此刻四下风声微紧，你下意识按住腰间兵刃权衡利弊。",
+      "conditions": {
+        "regions": [
+          "zone_zhongzhou"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "合十请教静心凝神之法",
+          "req": {
+            "attr": "wil",
+            "dc": 13
+          },
+          "success": {
+            "text": "玄悲口诵四句禅偈，声如古钟涤荡胸臆，你只觉内息骤然沉凝，获益匪浅。",
+            "silver": 20,
+            "practice": 8,
+            "npcName": "玄悲",
+            "affinity": 9
+          },
+          "fail": {
+            "text": "你心念杂乱未能尽悟禅意，但得高僧提点，也平复了不少焦躁。",
+            "hpPct": -0.05,
+            "npcName": "玄悲",
+            "affinity": 4
+          }
+        },
+        {
+          "label": "恭敬礼佛献上微薄香火",
+          "success": {
+            "text": "玄悲合十还礼，嘱你行走江湖莫忘本心，赠你一包少林素斋干粮。",
+            "ration": 1,
+            "npcName": "玄悲",
+            "affinity": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": "npc_xinji",
+      "isOriginal": true,
+      "region": "zone_zhongzhou",
+      "npcName": "心寂",
+      "weight": 1.25,
+      "cooldown": 16,
+      "title": "少林化缘",
+      "body": "官道古柳下，少林僧人心寂托钵而行，见路边饥民便将钵中干饼尽数分出。瞥见你腰间兵刃，心寂合十问询是否也是往中洲历练的同道。洛水风尘扑面而来，眼前这番光景若处理得当，或许能换来意外机缘或人情。",
+      "conditions": {
+        "regions": [
+          "zone_zhongzhou"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ]
+      },
+      "choices": [
+        {
+          "label": "分出两份干粮共济饥民",
+          "req": {
+            "attr": "con",
+            "dc": 11
+          },
+          "success": {
+            "text": "心寂欢喜赞叹，与你结伴走过五里官道，顺口谈起少林外院近来趣闻。",
+            "silver": 20,
+            "practice": 8,
+            "npcName": "心寂",
+            "affinity": 8
+          },
+          "fail": {
+            "text": "你行囊干粮所剩不多，只匀出半块，心寂仍温言称谢。",
+            "hpPct": -0.05,
+            "npcName": "心寂",
+            "affinity": 4
+          }
+        },
+        {
+          "label": "向心寂打听少林周边商旅消息",
+          "success": {
+            "text": "心寂详述附近城镇市集近况，临别还赠你一枚平安木符。",
+            "ration": 1,
+            "npcName": "心寂",
+            "affinity": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "npc_zhenhui",
+      "isOriginal": true,
+      "region": "zone_zhongzhou",
+      "npcName": "真慧",
+      "weight": 1.25,
+      "cooldown": 16,
+      "title": "山门听禅",
+      "body": "莲台山半山亭台，真慧小师父正对着一局残棋苦思，听见脚步声抬头笑道，正愁无人对弈，不知施主可愿指点一二。天色流转间路旁行人各怀心思，你略一驻足，心里已盘算起应对之策。",
+      "conditions": {
+        "regions": [
+          "zone_zhongzhou"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "落子手谈破开残局",
+          "req": {
+            "attr": "int",
+            "dc": 12
+          },
+          "success": {
+            "text": "你连落三子盘活死棋，真慧拍手叫绝，欢喜奉上一包寺中特制伤药与素饼。",
+            "silver": 20,
+            "practice": 8,
+            "npcName": "真慧",
+            "affinity": 9
+          },
+          "fail": {
+            "text": "你棋艺平平反被真慧反杀一角，二人哈哈大笑，倒也交了个好朋友。",
+            "hpPct": -0.05,
+            "npcName": "真慧",
+            "affinity": 4
+          }
+        },
+        {
+          "label": "陪坐片刻闲聊江湖轶事",
+          "success": {
+            "text": "真慧听得双目发亮，临别送你一壶山泉清茶解渴提神。",
+            "ration": 1,
+            "npcName": "真慧",
+            "affinity": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": "npc_zhenyong",
+      "isOriginal": true,
+      "region": "zone_zhongzhou",
+      "npcName": "真永",
+      "weight": 1.25,
+      "cooldown": 16,
+      "title": "驿道巡僧",
+      "body": "少林外围官道上，武僧真永提着齐眉禅杖巡查山匪踪迹，见你气息沉稳便拱手见礼，邀你一同排查前方废弃砖窑里的可疑动静。远处官道烟尘隐隐，过往旅人皆放缓脚步暗中打量，一时进退全看你的决断。",
+      "conditions": {
+        "regions": [
+          "zone_zhongzhou"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ]
+      },
+      "choices": [
+        {
+          "label": "随真永排查废弃砖窑",
+          "req": {
+            "attr": "str",
+            "dc": 12
+          },
+          "success": {
+            "text": "二人联手惊走几名偷鸡摸狗的流寇，追回被抢的二十两商银分润于你。",
+            "silver": 20,
+            "practice": 8,
+            "npcName": "真永",
+            "affinity": 8
+          },
+          "fail": {
+            "text": "窑内虚惊一场只是野狗作祟，不过你与真永一路并肩颇为投缘。",
+            "hpPct": -0.05,
+            "npcName": "真永",
+            "affinity": 4
+          }
+        },
+        {
+          "label": "告知官道西侧并无异状",
+          "success": {
+            "text": "真永合十道谢，嘱咐你天黑前早些投宿，免遭宵小暗算。",
+            "ration": 1,
+            "npcName": "真永",
+            "affinity": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "npc_yanwujiang",
+      "isOriginal": true,
+      "region": "zone_zhongzhou",
+      "npcName": "言无疆",
+      "weight": 1.25,
+      "cooldown": 16,
+      "title": "六扇门急骑",
+      "body": "官道烟尘滚滚，六扇门捕头言无疆勒马驻足，目光如鹰隼般扫过路人。他正追查一桩连环劫镖案，见你像是常走江湖之人，便开口询问线索。",
+      "conditions": {
+        "regions": [
+          "zone_zhongzhou"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ]
+      },
+      "choices": [
+        {
+          "label": "细述沿途所见可疑车马",
+          "req": {
+            "attr": "per",
+            "dc": 13
+          },
+          "success": {
+            "text": "你点出几处车辙与茶摊异常，言无疆眼前一亮，赏你二十两线人银并记下人情。",
+            "silver": 20,
+            "practice": 8,
+            "npcName": "言无疆",
+            "affinity": 7
+          },
+          "fail": {
+            "text": "你未曾留意细节，言无疆略显遗憾，嘱你若见异动可报官府。",
+            "hpPct": -0.05,
+            "npcName": "言无疆",
+            "affinity": 3
+          }
+        },
+        {
+          "label": "拱手避让不卷入公门查案",
+          "success": {
+            "text": "言无疆未作勉强，策马扬尘而去，只留下一句江湖路险各自珍重。",
+            "ration": 1,
+            "npcName": "言无疆",
+            "affinity": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "npc_duhuaishang",
+      "isOriginal": true,
+      "region": "zone_beizhou",
+      "npcName": "杜怀伤",
+      "weight": 1.25,
+      "cooldown": 16,
+      "title": "朔风刀客",
+      "body": "北周风雪亭外，大汉杜怀伤背负厚重长刀大口饮酒，豪气干云。见你顶风冒雪赶路，他朗声大笑，招手邀你同烤篝火驱寒。北周朔风刮过衣襟，雪原苍茫无际，此处前不着村后不着店，须得早作打算。",
+      "conditions": {
+        "regions": [
+          "zone_beizhou"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ]
+      },
+      "choices": [
+        {
+          "label": "接过酒囊痛饮并论刀法",
+          "req": {
+            "attr": "body",
+            "dc": 13
+          },
+          "success": {
+            "text": "烈酒入喉豪情顿生，杜怀伤拍案叫好，顺手演示一式刚猛发力诀窍，让你筋骨舒展。",
+            "silver": 20,
+            "practice": 8,
+            "npcName": "杜怀伤",
+            "affinity": 10
+          },
+          "fail": {
+            "text": "北周烧刀子烈得呛人，你咳得满脸通红，引得杜怀伤哈哈大笑递来烤肉压惊。",
+            "hpPct": -0.05,
+            "npcName": "杜怀伤",
+            "affinity": 5
+          }
+        },
+        {
+          "label": "谢绝烈酒只烤火取暖",
+          "success": {
+            "text": "杜怀伤也不勉强，分你两块热腾腾的风干牛肉，助你恢复不少气力。",
+            "ration": 1,
+            "npcName": "杜怀伤",
+            "affinity": 7
+          }
+        }
+      ]
+    },
+    {
+      "id": "npc_wangzai",
+      "isOriginal": true,
+      "region": "zone_jiangdong",
+      "npcName": "王载",
+      "weight": 1.25,
+      "cooldown": 16,
+      "title": "世家车驾",
+      "body": "江东青石官道上，江东王氏子弟王载轻摇折扇立于车驾旁，正为渡口船期延误蹙眉。见你气度不凡，便拱手问询前方水路是否有快舟可雇。细雨微风掠过青石与江面，江东地界人情世故最重分寸，你从容思量对策。",
+      "conditions": {
+        "regions": [
+          "zone_jiangdong"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ]
+      },
+      "choices": [
+        {
+          "label": "指点附近渔村私渡捷径",
+          "req": {
+            "attr": "int",
+            "dc": 12
+          },
+          "success": {
+            "text": "王载依言果然省下半日脚程，大悦之下赠你二十五两酬银与一枚王氏客卿名帖。",
+            "silver": 20,
+            "practice": 8,
+            "npcName": "王载",
+            "affinity": 8
+          },
+          "fail": {
+            "text": "渔村今日恰逢休渔，王载虽白跑一趟，却仍客气谢过你的好意。",
+            "hpPct": -0.05,
+            "npcName": "王载",
+            "affinity": 4
+          }
+        },
+        {
+          "label": "顺口打听江东近来丝茶市价",
+          "success": {
+            "text": "王载随口点出两处行市涨跌，让你往后跑商心里有了底。",
+            "ration": 1,
+            "npcName": "王载",
+            "affinity": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "npc_cuixu",
+      "isOriginal": true,
+      "region": "zone_jiangdong",
+      "npcName": "崔栩",
+      "weight": 1.25,
+      "cooldown": 16,
+      "title": "竹筏清谈",
+      "body": "清河水路雾色淡雅，崔栩乘一叶竹筏顺流而下，身旁只放一壶酒与一卷古书。两船交错之际，他举杯相邀，问你可愿共议当世武林格局。烟波浩渺间过往客商络绎不绝，你驻足片刻，细细衡量眼前得失。",
+      "conditions": {
+        "regions": [
+          "zone_jiangdong"
+        ],
+        "routeTypes": [
+          "river_waterway"
+        ]
+      },
+      "choices": [
+        {
+          "label": "纵论天下格局各抒己见",
+          "req": {
+            "attr": "int",
+            "dc": 13
+          },
+          "success": {
+            "text": "二人谈锋甚健，崔栩赞你见识独到，临别赠你一卷前人游记残篇与二十两盘缠。",
+            "silver": 20,
+            "practice": 8,
+            "npcName": "崔栩",
+            "affinity": 8
+          },
+          "fail": {
+            "text": "你言辞略显生涩，崔栩笑而不语，仍请你喝了一盏清酒。",
+            "hpPct": -0.05,
+            "npcName": "崔栩",
+            "affinity": 4
+          }
+        },
+        {
+          "label": "拱手致意各自顺流赶路",
+          "success": {
+            "text": "崔栩含笑还礼，竹筏轻摇远去，水面余留一阵淡淡茶香。",
+            "ration": 1,
+            "npcName": "崔栩",
+            "affinity": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "npc_gaolan",
+      "isOriginal": true,
+      "region": "zone_beizhou",
+      "npcName": "高览",
+      "weight": 1.25,
+      "cooldown": 16,
+      "title": "皇室巡骑",
+      "body": "北周官道旌旗猎猎，长乐高氏宗室高览率轻骑巡边归来，铠甲映雪威仪赫赫。行至隘口时，高览勒马向路旁避让的你微微致意，询问北疆民情。",
+      "conditions": {
+        "regions": [
+          "zone_beizhou"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ]
+      },
+      "choices": [
+        {
+          "label": "直言沿途驿站与商旅疾苦",
+          "req": {
+            "attr": "wil",
+            "dc": 13
+          },
+          "success": {
+            "text": "高览神色凝重颔首称善，当即命随从记下整顿，赐你三十两赏银与北周通行手令。",
+            "silver": 20,
+            "practice": 8,
+            "npcName": "高览",
+            "affinity": 8
+          },
+          "fail": {
+            "text": "你言辞谨慎未敢多说，高览微微一笑策马继续前行。",
+            "hpPct": -0.05,
+            "npcName": "高览",
+            "affinity": 4
+          }
+        },
+        {
+          "label": "垂手立于道旁恭送巡骑",
+          "success": {
+            "text": "高览赞你守礼，随从顺手抛来一囊军中精制干粮。",
+            "ration": 1,
+            "npcName": "高览",
+            "affinity": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "npc_zhaoheng",
+      "isOriginal": true,
+      "region": "zone_zhongzhou",
+      "npcName": "赵恒",
+      "weight": 1.25,
+      "cooldown": 16,
+      "title": "神都贵胄",
+      "body": "中洲官道柳堤旁，锦衣公子赵恒微服出游，正与随从在茶摊细观过往商旅。见你行囊整洁且带江湖英气，便微笑邀你拼桌一叙。远处官道烟尘隐隐，过往旅人皆放缓脚步暗中打量，一时进退全看你的决断。",
+      "conditions": {
+        "regions": [
+          "zone_zhongzhou"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ]
+      },
+      "choices": [
+        {
+          "label": "不卑不亢畅谈江湖商道",
+          "req": {
+            "attr": "int",
+            "dc": 13
+          },
+          "success": {
+            "text": "赵恒听得频频点头，赞你眼光毒辣，结账时替你添满干粮并赠二十五两碎银。",
+            "silver": 20,
+            "practice": 8,
+            "npcName": "赵恒",
+            "affinity": 7
+          },
+          "fail": {
+            "text": "你略显拘谨，赵恒也未介意，闲聊几句风土人情便各自起身。",
+            "hpPct": -0.05,
+            "npcName": "赵恒",
+            "affinity": 3
+          }
+        },
+        {
+          "label": "拱手谢绝继续赶路",
+          "success": {
+            "text": "赵恒含笑目送，随从却暗中记下了你的沉稳气度。",
+            "ration": 1,
+            "npcName": "赵恒",
+            "affinity": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "npc_heqi",
+      "isOriginal": true,
+      "region": "zone_huanzhou_longxi",
+      "npcName": "何七",
+      "weight": 1.25,
+      "cooldown": 16,
+      "title": "荒原怪客",
+      "body": "陇西荒原风沙扑面，蓬头垢面的何七蹲在枯树下烤着一只野兔，嘴里哼着不成调的小曲。见你路过，他斜眼嘿嘿一笑，问你要不要拿十两银换个真消息。",
+      "conditions": {
+        "regions": [
+          "zone_huanzhou_longxi"
+        ],
+        "routeTypes": [
+          "wilds_track"
+        ]
+      },
+      "choices": [
+        {
+          "label": "掏出十两银听他道破玄机",
+          "req": {
+            "attr": "per",
+            "dc": 12
+          },
+          "success": {
+            "text": "何七收钱办事绝不含糊，竟点出前方峡谷埋伏着一伙马贼，让你绕道避开大祸还捡到遗落财物。",
+            "silver": 20,
+            "practice": 8,
+            "npcName": "何七",
+            "affinity": 9
+          },
+          "fail": {
+            "text": "何七说的消息半真半假，你多绕了二里路才明白被他戏耍了一番。",
+            "hpPct": -0.05,
+            "npcName": "何七",
+            "affinity": 4
+          }
+        },
+        {
+          "label": "分他一口清水换半块烤兔",
+          "success": {
+            "text": "何七大笑称你懂规矩，慷慨分你半只烤兔，吃罢气血充盈。",
+            "ration": 1,
+            "npcName": "何七",
+            "affinity": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": "npc_wangsiyuan",
+      "isOriginal": true,
+      "region": "zone_jiangdong",
+      "npcName": "王思远",
+      "weight": 1.25,
+      "cooldown": 16,
+      "title": "折扇算计",
+      "body": "江东古桥烟柳依依，王思远凭栏而立，眸光深邃似在推演棋局。你刚踏上桥头，他竟准确叫出你的来路方向，微笑问你可愿替他捎一封无字书信去前镇茶馆。",
+      "conditions": {
+        "regions": [
+          "zone_jiangdong"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ]
+      },
+      "choices": [
+        {
+          "label": "细察书信玄机后接下委托",
+          "req": {
+            "attr": "int",
+            "dc": 14
+          },
+          "success": {
+            "text": "你看出信纸夹层藏着商行暗印却不动声色，按约送达后竟得三十五两丰厚酬劳。",
+            "silver": 20,
+            "practice": 8,
+            "npcName": "王思远",
+            "affinity": 7
+          },
+          "fail": {
+            "text": "你虽顺利送达书信，却隐约觉得自己成了他棋盘上的一枚顺手棋子。",
+            "hpPct": -0.05,
+            "npcName": "王思远",
+            "affinity": 3
+          }
+        },
+        {
+          "label": "婉拒捎信免惹世家是非",
+          "success": {
+            "text": "王思远折扇轻合淡然一笑，赞你警觉非常，转身没入人群。",
+            "ration": 1,
+            "npcName": "王思远",
+            "affinity": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "npc_qingyu",
+      "isOriginal": true,
+      "region": "zone_kunlun_snow",
+      "npcName": "清余",
+      "weight": 1.25,
+      "cooldown": 16,
+      "title": "雪岭清修",
+      "body": "昆仑雪山石径寒气逼人，清余道人迎雪盘坐吐纳，周身三尺积雪不近。见你顶寒前行，他睁眼微微稽首，指点你前方冰坡暗藏雪崩隐患。漫天冰霜映得山道雪亮，此处步步皆有险机，你运起内息稳住心神细察。",
+      "conditions": {
+        "regions": [
+          "zone_kunlun_snow"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "依言绕道并请教御寒吐纳",
+          "req": {
+            "attr": "qi",
+            "dc": 13
+          },
+          "success": {
+            "text": "清余传你一段粗浅却极实用的运功御寒口诀，你照做之下顿觉四肢回暖、真气精进。",
+            "silver": 20,
+            "practice": 8,
+            "npcName": "清余",
+            "affinity": 9
+          },
+          "fail": {
+            "text": "雪风太急你一时未能领悟要领，只得谢过道长快步下坡。",
+            "hpPct": -0.05,
+            "npcName": "清余",
+            "affinity": 4
+          }
+        },
+        {
+          "label": "献上随身干粮聊表敬意",
+          "success": {
+            "text": "清余淡然收下两块干饼，回赠你一粒温阳丹丸。",
+            "ration": 1,
+            "npcName": "清余",
+            "affinity": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": "npc_guchangqing",
+      "isOriginal": true,
+      "region": "zone_gezhou_hexi",
+      "npcName": "顾长青",
+      "weight": 1.25,
+      "cooldown": 16,
+      "title": "河西旧客",
+      "body": "河西驿道夕阳西斜，顾长青独坐残碑旁擦拭旧剑，神色沧桑。见你驻足打量碑文，他低声讲述当年河西武林一桩旧案，叹息世事无常。风沙吹过残壁与驼铃声交织，你略作停顿，心中已有了几分计较。",
+      "conditions": {
+        "regions": [
+          "zone_gezhou_hexi"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ]
+      },
+      "choices": [
+        {
+          "label": "静听往事并共饮一碗浊酒",
+          "req": {
+            "attr": "wil",
+            "dc": 12
+          },
+          "success": {
+            "text": "顾长青难得觅得知音，临别将一页标注河西暗道的手抄图塞进你怀中。",
+            "silver": 20,
+            "practice": 8,
+            "npcName": "顾长青",
+            "affinity": 8
+          },
+          "fail": {
+            "text": "你听得心生唏嘘，虽无额外收获，心境却沉稳了几分。",
+            "hpPct": -0.05,
+            "npcName": "顾长青",
+            "affinity": 4
+          }
+        },
+        {
+          "label": "拱手告辞趁天黑前赶路",
+          "success": {
+            "text": "顾长青挥手送别，嘱咐你夜间莫在低洼河床扎营。",
+            "ration": 1,
+            "npcName": "顾长青",
+            "affinity": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "npc_duanrui",
+      "isOriginal": true,
+      "region": "zone_hanhai",
+      "npcName": "段瑞",
+      "weight": 1.25,
+      "cooldown": 16,
+      "title": "沙海游侠",
+      "body": "瀚海沙丘背风处，段瑞正替坐骑包扎蹄伤，见你背着水囊走近，爽快抱拳借半口清水，言明绝不白占便宜。瀚海黄沙滚烫，水源与干粮比金银更贵重，你眯眼抵住风沙细细盘算。",
+      "conditions": {
+        "regions": [
+          "zone_hanhai"
+        ],
+        "routeTypes": [
+          "desert_shortcut"
+        ]
+      },
+      "choices": [
+        {
+          "label": "爽快分出清水并帮手治伤",
+          "req": {
+            "attr": "con",
+            "dc": 12
+          },
+          "success": {
+            "text": "段瑞感激不尽，不仅还你二十两碎银，还画下瀚海三处隐秘甜水泉眼。",
+            "silver": 20,
+            "practice": 8,
+            "npcName": "段瑞",
+            "affinity": 9
+          },
+          "fail": {
+            "text": "水囊本就不多，分完后你唇干舌燥，好在段瑞送了你两块胡饼充饥。",
+            "hpPct": -0.05,
+            "npcName": "段瑞",
+            "affinity": 4
+          }
+        },
+        {
+          "label": "只借水囊不留姓名",
+          "success": {
+            "text": "段瑞豪迈大笑，高呼江湖再会，对你颇具好感。",
+            "ration": 1,
+            "npcName": "段瑞",
+            "affinity": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": "npc_simashi",
+      "isOriginal": true,
+      "region": "zone_beizhou",
+      "npcName": "司马石",
+      "weight": 1.25,
+      "cooldown": 16,
+      "title": "铁掌山行",
+      "body": "北周山道乱石嶙峋，司马石赤手推开挡路巨岩，掌力刚猛无匹。见你目露赞叹，他咧嘴一笑，问你可敢硬接他三成力道一掌试试筋骨。关外寒风卷着细雪打在脸上，眼前局面容不得半点犹豫，你沉住气细细端详。",
+      "conditions": {
+        "regions": [
+          "zone_beizhou"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "运足气血接他三成掌力",
+          "req": {
+            "attr": "body",
+            "dc": 13
+          },
+          "success": {
+            "text": "砰然一声你稳稳退后两步不曾跌倒，司马石竖起大拇指，传你几句护体硬功法门。",
+            "silver": 20,
+            "practice": 8,
+            "npcName": "司马石",
+            "affinity": 8
+          },
+          "fail": {
+            "text": "掌风如铁震得你气血翻腾，司马石急忙收力扶住你，连声赔不是并赠伤药。",
+            "hpPct": -0.05,
+            "npcName": "司马石",
+            "affinity": 4
+          }
+        },
+        {
+          "label": "拱手赞叹不作无谓争胜",
+          "success": {
+            "text": "司马石爽朗大笑，与你结伴走完山路，沿途山贼望风而逃。",
+            "ration": 1,
+            "npcName": "司马石",
+            "affinity": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "npc_xuanxin",
+      "isOriginal": true,
+      "region": "zone_lingshan",
+      "npcName": "玄心",
+      "weight": 1.25,
+      "cooldown": 16,
+      "title": "灵山问禅",
+      "body": "灵山云海翻涌，高僧玄心立于松崖观云，气度渊渟岳峙。你行经石阶时他回首合十，问你一路奔波所求善功，是为己身还是为苍生。山雾在石阶间缓缓流淌，此刻动静皆在眼底，你暗自思忖如何应对最妥。",
+      "conditions": {
+        "regions": [
+          "zone_lingshan"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "坦然作答守住本心",
+          "req": {
+            "attr": "wil",
+            "dc": 13
+          },
+          "success": {
+            "text": "玄心微笑颔首，轻拂衣袖间一股平和禅意渡入经脉，令你伤势与疲惫一扫而空。",
+            "silver": 20,
+            "practice": 8,
+            "npcName": "玄心",
+            "affinity": 9
+          },
+          "fail": {
+            "text": "你一时语塞，玄心笑言无妨，路还长着，慢慢参悟便是。",
+            "hpPct": -0.05,
+            "npcName": "玄心",
+            "affinity": 4
+          }
+        },
+        {
+          "label": "躬身一礼默默继续登阶",
+          "success": {
+            "text": "玄心目送你远去，留下一句莫急莫躁在耳畔回响。",
+            "ration": 1,
+            "npcName": "玄心",
+            "affinity": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": "npc_kongwen",
+      "isOriginal": true,
+      "region": "zone_zhongzhou",
+      "npcName": "空闻",
+      "weight": 1.25,
+      "cooldown": 16,
+      "title": "少林知客",
+      "body": "中洲官道茶肆里，少林僧人空闻正与几名香客清谈佛理。见你风尘仆仆，他笑着添上一碗热茶，询问近来各处城镇民生可还安稳。洛水风尘扑面而来，眼前这番光景若处理得当，或许能换来意外机缘或人情。",
+      "conditions": {
+        "regions": [
+          "zone_zhongzhou"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ]
+      },
+      "choices": [
+        {
+          "label": "细谈沿途城镇见闻与物价",
+          "req": {
+            "attr": "int",
+            "dc": 11
+          },
+          "success": {
+            "text": "空闻听罢合十念佛，赠你一包少林素斋与十五两盘缠作路费。",
+            "silver": 20,
+            "practice": 8,
+            "npcName": "空闻",
+            "affinity": 8
+          },
+          "fail": {
+            "text": "你所知零碎，空闻依然温言宽慰，请你喝完热茶再走。",
+            "hpPct": -0.05,
+            "npcName": "空闻",
+            "affinity": 4
+          }
+        },
+        {
+          "label": "合十谢茶匆匆赶路",
+          "success": {
+            "text": "空闻递来两块干饼让你路上垫腹，颇显佛门温厚。",
+            "ration": 1,
+            "npcName": "空闻",
+            "affinity": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "npc_chonghe",
+      "isOriginal": true,
+      "region": "zone_huanzhou_longxi",
+      "npcName": "冲和",
+      "weight": 1.25,
+      "cooldown": 16,
+      "title": "云游道长",
+      "body": "涣洲山谷雾霭沉沉，冲和道长采药归来，药篓里满是带露灵草。见你袖口沾有草药灰尘，他饶有兴致地考校起你对寻常毒草的辨识。涣洲地势险峻而风物厚重，此刻风声穿林而过，你手按兵刃静观其变。",
+      "conditions": {
+        "regions": [
+          "zone_huanzhou_longxi"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "细数几味山中毒草与解法",
+          "req": {
+            "attr": "int",
+            "dc": 12
+          },
+          "success": {
+            "text": "冲和道长抚须赞许，分你两包秘制驱瘴散，行走荒野再不怕毒虫。",
+            "silver": 20,
+            "practice": 8,
+            "npcName": "冲和",
+            "affinity": 9
+          },
+          "fail": {
+            "text": "你认错了一味断肠草，冲和耐心指正，顺手替你添了一壶清水。",
+            "hpPct": -0.05,
+            "npcName": "冲和",
+            "affinity": 4
+          }
+        },
+        {
+          "label": "谦称不通药理只求指点前路",
+          "success": {
+            "text": "道长指明前方避开泥沼的山脊小道，让你少走十里弯路。",
+            "ration": 1,
+            "npcName": "冲和",
+            "affinity": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": "npc_ludaxiansheng",
+      "isOriginal": true,
+      "region": "zone_jiangdong",
+      "npcName": "陆大先生",
+      "weight": 1.25,
+      "cooldown": 16,
+      "title": "书生问字",
+      "body": "江东古镇牌坊下，陆大先生负手端详一块残破石碑，似在考证前朝典故。见你路过，他温润一笑，邀你一同辨认碑尾模糊铭文。烟波浩渺间过往客商络绎不绝，你驻足片刻，细细衡量眼前得失。",
+      "conditions": {
+        "regions": [
+          "zone_jiangdong"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ]
+      },
+      "choices": [
+        {
+          "label": "凝神辨识石碑残字",
+          "req": {
+            "attr": "per",
+            "dc": 13
+          },
+          "success": {
+            "text": "你眼力过人补全三字，陆大先生大喜，赠你二十五两润笔银与一页江湖秘闻。",
+            "silver": 20,
+            "practice": 8,
+            "npcName": "陆大先生",
+            "affinity": 8
+          },
+          "fail": {
+            "text": "碑文风化过甚你也无从辨认，二人只得相视一笑共饮清茶。",
+            "hpPct": -0.05,
+            "npcName": "陆大先生",
+            "affinity": 4
+          }
+        },
+        {
+          "label": "拱手致意请教江东掌故",
+          "success": {
+            "text": "陆大先生随口讲起江东旧事，听得你心境豁然开朗。",
+            "ration": 1,
+            "npcName": "陆大先生",
+            "affinity": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "npc_suwuming",
+      "isOriginal": true,
+      "region": "zone_zhongzhou",
+      "npcName": "苏无名",
+      "weight": 1.25,
+      "cooldown": 16,
+      "title": "神捕勘痕",
+      "body": "神都近郊官道旁发现一辆被弃马车，名捕苏无名正俯身查验车轮泥痕。见你驻足未乱踩现场，他目光微亮，问你可看出马车从何方向驶来。中洲地界向来暗流涌动，此刻四下风声微紧，你下意识按住腰间兵刃权衡利弊。",
+      "conditions": {
+        "regions": [
+          "zone_zhongzhou"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ]
+      },
+      "choices": [
+        {
+          "label": "观察泥色与辙印推断来向",
+          "req": {
+            "attr": "per",
+            "dc": 14
+          },
+          "success": {
+            "text": "你一眼辨出红泥出自在东郊砖窑，苏无名击节称赞，予你三十两协查赏银。",
+            "silver": 20,
+            "practice": 8,
+            "npcName": "苏无名",
+            "affinity": 9
+          },
+          "fail": {
+            "text": "你推断偏了方向，苏无名淡然纠正，顺带教你两招验痕常识。",
+            "hpPct": -0.05,
+            "npcName": "苏无名",
+            "affinity": 4
+          }
+        },
+        {
+          "label": "退开三步免碍公门办案",
+          "success": {
+            "text": "苏无名拱手谢你知礼，嘱咐你近日神都周边多有暗流。",
+            "ration": 1,
+            "npcName": "苏无名",
+            "affinity": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": "npc_guxiaosang",
+      "isOriginal": true,
+      "region": "zone_east_sea",
+      "npcName": "顾小桑",
+      "weight": 1.25,
+      "cooldown": 16,
+      "title": "雾海巧遇",
+      "body": "东海轻雾笼罩甲板，白衣女子倚栏赏浪，笑靥如花却令人捉摸不透。顾小桑回眸瞥你一眼，轻笑着抛出一个两难猜谜，言道答对便送你一份机缘。",
+      "conditions": {
+        "regions": [
+          "zone_east_sea"
+        ],
+        "routeTypes": [
+          "sea_route"
+        ]
+      },
+      "choices": [
+        {
+          "label": "沉心拆解谜面反客为主",
+          "req": {
+            "attr": "wil",
+            "dc": 14
+          },
+          "success": {
+            "text": "你不动声色化解话中机锋，顾小桑掩口轻笑，抛来一只绣囊内藏三十两碎金与奇闻纸条。",
+            "silver": 20,
+            "practice": 8,
+            "npcName": "顾小桑",
+            "affinity": 7
+          },
+          "fail": {
+            "text": "你被她几句巧言绕得微愣，回神时她已乘小舟没入海雾，只留一缕幽香。",
+            "hpPct": -0.05,
+            "npcName": "顾小桑",
+            "affinity": 3
+          }
+        },
+        {
+          "label": "拱手敷衍绝不深谈",
+          "success": {
+            "text": "顾小桑似笑非笑叹你无趣，转身临风而立，未再纠缠。",
+            "ration": 1,
+            "npcName": "顾小桑",
+            "affinity": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "npc_hanguang",
+      "isOriginal": true,
+      "region": "zone_south_wildlands",
+      "npcName": "韩广",
+      "weight": 1.25,
+      "cooldown": 16,
+      "title": "幽林暗影",
+      "body": "南荒古林暮色压顶，黑衣男子立于断木之上把玩一枚玉扳指，气机隐晦莫测。韩广似笑非笑打量着你，随口问你觉得正道规矩重还是活命重。",
+      "conditions": {
+        "regions": [
+          "zone_south_wildlands"
+        ],
+        "routeTypes": [
+          "wilds_track"
+        ]
+      },
+      "choices": [
+        {
+          "label": "不卑不亢守住自身立场",
+          "req": {
+            "attr": "wil",
+            "dc": 14
+          },
+          "success": {
+            "text": "韩广微微挑眉赞你骨头够硬，随手弹来一瓶疗伤丹药便踏影离去。",
+            "silver": 20,
+            "practice": 8,
+            "npcName": "韩广",
+            "affinity": 6
+          },
+          "fail": {
+            "text": "对方威压深沉令你呼吸微滞，幸好韩广并无杀意，冷笑一声转身没入深林。",
+            "hpPct": -0.05,
+            "npcName": "韩广",
+            "affinity": 3
+          }
+        },
+        {
+          "label": "沉默拱手缓缓退开",
+          "success": {
+            "text": "韩广嗤笑一声未再理会，林间压迫感很快消散无踪。",
+            "ration": 1,
+            "npcName": "韩广",
+            "affinity": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "npc_jiangdong_wang",
+      "isOriginal": true,
+      "region": "zone_jiangdong",
+      "npcName": "江东王氏",
+      "weight": 1.25,
+      "cooldown": 16,
+      "title": "世家商船",
+      "body": "江东运河水阔风平，一艘悬挂江东王氏大旗的商船与你并行。船头管事见你气息不凡，抱拳相邀护送穿过前方水匪出没的狭湾，酬劳现结。细雨微风掠过青石与江面，江东地界人情世故最重分寸，你从容思量对策。",
+      "conditions": {
+        "regions": [
+          "zone_jiangdong"
+        ],
+        "routeTypes": [
+          "river_waterway"
+        ]
+      },
+      "choices": [
+        {
+          "label": "应邀站立船头护航过湾",
+          "req": {
+            "attr": "str",
+            "dc": 12
+          },
+          "success": {
+            "text": "你气息外放震慑两岸探头水匪，商船安然过湾，管事爽快奉上三十两酬银。",
+            "silver": 20,
+            "practice": 8,
+            "npcName": "江东王氏",
+            "affinity": 8
+          },
+          "fail": {
+            "text": "狭湾果然有水匪放箭试探，你挥兵格挡耗去些许气力，仍赚得二十两护航银。",
+            "hpPct": -0.05,
+            "npcName": "江东王氏",
+            "affinity": 4
+          }
+        },
+        {
+          "label": "婉拒护航只顺道搭个便风",
+          "success": {
+            "text": "管事客气拱手，顺手分你一壶江东新茶解乏。",
+            "ration": 1,
+            "npcName": "江东王氏",
+            "affinity": 5
+          }
+        }
+      ]
+    }
+  ]
+}

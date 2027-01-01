@@ -29,6 +29,7 @@ WEB_FILES = [
 ]
 TEXT_EXTS = {".html", ".js", ".css", ".json"}
 REF_PATTERN = re.compile(r"\.\./assets/[A-Za-z0-9_./\-]+")
+DATA_REF_PATTERN = re.compile(r"\.\./data/[A-Za-z0-9_./\-]+\.json")
 CACHE_BUST_FILES = {"index.html", "wiki.html", "app.js", "wiki.js"}
 CACHE_BUST_RE = re.compile(r"\?v=\d+")
 JS_VER_CONST_RE = re.compile(r'const (ASSET_VER|CODEX_ICON_VER) = "[^"]+";')
@@ -87,6 +88,11 @@ def main() -> int:
     file_count += c
     total_bytes += b
 
+    # Copy engine/ (zero-build generic engine core)
+    c, b = copy_tree(ROOT / "engine", DIST_DIR / "engine")
+    file_count += c
+    total_bytes += b
+
     # 2. Collect all ../assets/... references from runtime web files
     direct_refs: set[str] = set()
     for name in WEB_FILES:
@@ -139,20 +145,80 @@ def main() -> int:
         copied_rel.add("og_cover.jpg")
         file_count += 1
 
+    # 3b. Game runtime (web/game.html + web/game/) and game-only data/assets.
+    #     游戏版专属扩展：data/game_*.json 与 assets/game/（如反派 L2 内城）随游戏一起打包。
+    game_html = WEB_DIR / "game.html"
+    if game_html.is_file():
+        total_bytes += copy_file(game_html, DIST_DIR / "game.html")
+        file_count += 1
+        c, b = copy_tree(WEB_DIR / "game", DIST_DIR / "game")
+        file_count += c
+        total_bytes += b
+
+        game_texts = [game_html] + [f for f in (WEB_DIR / "game").rglob("*") if f.is_file()]
+        game_asset_refs: set[str] = set()
+        game_data_refs: set[str] = set()
+        for f in game_texts:
+            if f.suffix.lower() not in TEXT_EXTS:
+                continue
+            txt = f.read_text(encoding="utf-8", errors="ignore")
+            for m in REF_PATTERN.findall(txt):
+                if not m.endswith("/") and "." in pathlib.PurePosixPath(m).name:
+                    game_asset_refs.add(m[len("../assets/"):])
+            for m in DATA_REF_PATTERN.findall(txt):
+                game_data_refs.add(m[len("../data/"):])
+        # data/game_*.json 全部打包，并顺带收集其中引用的资产（如游戏专属内城底图）
+        for f in sorted((ROOT / "data").glob("game_*.json")):
+            game_data_refs.add(f.name)
+        for name in sorted(game_data_refs):
+            src = ROOT / "data" / name
+            if not src.is_file():
+                missing.append("data/" + name)
+                continue
+            total_bytes += copy_file(src, DIST_DIR / "data" / name)
+            file_count += 1
+            for m in REF_PATTERN.findall(src.read_text(encoding="utf-8", errors="ignore")):
+                if not m.endswith("/"):
+                    game_asset_refs.add(m[len("../assets/"):])
+        for rel in sorted(game_asset_refs):
+            if rel in copied_rel:
+                continue
+            src = (ASSETS_DIR / rel).resolve()
+            if not src.is_relative_to(assets_root):
+                print(f"[ERROR] Asset reference escapes assets/: {rel}", file=sys.stderr)
+                return 1
+            if src.is_file():
+                total_bytes += copy_file(src, DIST_DIR / "assets" / rel)
+                copied_rel.add(rel)
+                file_count += 1
+            elif not src.exists():
+                missing.append(rel)
+        for sub in ("game", "game_ui", "audio", "fonts", "ui"):
+            src_dir = ASSETS_DIR / sub
+            if not src_dir.exists():
+                continue
+            for f in src_dir.rglob("*"):
+                if f.is_file():
+                    rel = str(f.relative_to(ASSETS_DIR)).replace("\\", "/")
+                    if rel not in copied_rel:
+                        total_bytes += copy_file(f, DIST_DIR / "assets" / rel)
+                        copied_rel.add(rel)
+                        file_count += 1
+
     # 4. Rewrite ../assets/ -> ./assets/ in all dist text files & unify ?v= cache-buster
     build_ver = get_build_ver()
     leftover = []
-    for f in DIST_DIR.iterdir():
+    for f in sorted(DIST_DIR.rglob("*")):
         if f.is_file() and f.suffix.lower() in TEXT_EXTS:
             txt = f.read_text(encoding="utf-8")
-            updated = txt.replace("../assets/", "./assets/")
+            updated = txt.replace("../assets/", "./assets/").replace("../engine/", "./engine/").replace("../data/", "./data/")
             if f.name in CACHE_BUST_FILES:
                 updated = CACHE_BUST_RE.sub(f"?v={build_ver}", updated)
                 updated = JS_VER_CONST_RE.sub(rf'const \1 = "{build_ver}";', updated)
             if updated != txt:
                 f.write_text(updated, encoding="utf-8")
             if "../assets/" in updated:
-                leftover.append(f.name)
+                leftover.append(str(f.relative_to(DIST_DIR)))
 
     # 5. Disable Jekyll on GitHub Pages
     (DIST_DIR / ".nojekyll").write_text("", encoding="utf-8")

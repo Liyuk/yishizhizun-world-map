@@ -1,0 +1,2132 @@
+{
+  "pack": "zhongzhou",
+  "events": [
+    {
+      "id": "zz_01",
+      "isOriginal": true,
+      "region": "zone_zhongzhou",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "暴雨官道泥车",
+      "body": "中洲官道突降瓢泼大雨，一辆满载瓷器的商车陷进泥坑动弹不得，车夫淋得浑身透湿，高声喊着若有人肯搭手推车便奉上谢银。天色流转间路旁行人各怀心思，你略一驻足，心里已盘算起应对之策。",
+      "conditions": {
+        "regions": [
+          "zone_zhongzhou"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ],
+        "weathers": [
+          "rain",
+          "storm"
+        ]
+      },
+      "choices": [
+        {
+          "label": "运劲帮推商车脱困",
+          "req": {
+            "attr": "str",
+            "dc": 12
+          },
+          "success": {
+            "text": "你双臂运劲抵住车尾，一声低喝便将商车推出泥潭，商主大喜奉上二十两碎银。",
+            "silver": 18,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "泥泞太滑你脚下打趔趄，折腾半晌才推出车轮，衣衫尽湿。",
+            "hpPct": -0.05,
+            "silver": 0
+          }
+        },
+        {
+          "label": "递上雨笠指点前方避雨茶棚",
+          "success": {
+            "text": "商主感念你热心，赠你两块防潮油纸裹着的干饼。",
+            "silver": 4,
+            "ration": 1,
+            "karma": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "zz_02",
+      "isOriginal": true,
+      "region": "zone_zhongzhou",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "神都暗桩盘查",
+      "body": "官道牌坊下两名便衣捕快目光锐利地扫过行人腰间兵刃，显然已收到风声，正在排查近期中洲杀业过重的江湖客。远处官道烟尘隐隐，过往旅人皆放缓脚步暗中打量，一时进退全看你的决断。",
+      "conditions": {
+        "regions": [
+          "zone_zhongzhou"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ],
+        "minKarma": 30
+      },
+      "choices": [
+        {
+          "label": "亮出稳重气度从容应对盘问",
+          "req": {
+            "attr": "wil",
+            "dc": 13
+          },
+          "success": {
+            "text": "你面不改色对答如流，捕快一时找不到破绽只得挥手放行。",
+            "silver": 18,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "捕快抓住你口风破绽步步紧逼，你只得塞了二十五两打点才脱身。",
+            "hpPct": -0.05,
+            "silver": 0
+          }
+        },
+        {
+          "label": "借道旁树林绕开官道关卡",
+          "success": {
+            "text": "你提前拐进林间小径绕出三里，虽多费半个时辰与一份干粮，却避开了正面冲突。",
+            "silver": 4,
+            "ration": 0,
+            "karma": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "zz_03",
+      "isOriginal": true,
+      "region": "zone_zhongzhou",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "洛水税卡刁难",
+      "body": "行至洛水桥头税卡，几名油滑税吏盯着你满载的商货不放，借口封条模糊要额外加收三成过桥费，引得后面商旅议论纷纷。中洲地界向来暗流涌动，此刻四下风声微紧，你下意识按住腰间兵刃权衡利弊。",
+      "conditions": {
+        "regions": [
+          "zone_zhongzhou"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ],
+        "hasCargo": true
+      },
+      "choices": [
+        {
+          "label": "据理力争援引大晋商律",
+          "req": {
+            "attr": "int",
+            "dc": 12
+          },
+          "success": {
+            "text": "你张口道出大晋商税明文条例，税吏心虚不敢造次，只按常例放行。",
+            "silver": 18,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "税吏胡搅蛮缠硬扣半刻，你无奈交了十五两疏通费才过桥。",
+            "hpPct": -0.05,
+            "silver": 0
+          }
+        },
+        {
+          "label": "花钱消灾速速过桥赶路",
+          "success": {
+            "text": "你丢下十二两碎银不想耽搁行程，税吏笑眯眯地立刻抬杆放行。",
+            "silver": 4,
+            "ration": 0,
+            "karma": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "zz_04",
+      "isOriginal": true,
+      "region": "zone_zhongzhou",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "莲台山麓古钟",
+      "body": "行经莲台山麓青石小径，山风送来少林寺悠扬暮钟，林间几名采樵山民正歇脚纳凉，谈论起山后新近发现的一处野茶丛。洛水风尘扑面而来，眼前这番光景若处理得当，或许能换来意外机缘或人情。",
+      "conditions": {
+        "regions": [
+          "zone_zhongzhou"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "随山民探寻野茶顺带吐纳",
+          "req": {
+            "attr": "per",
+            "dc": 11
+          },
+          "success": {
+            "text": "你在崖畔采得一包清香野茶，借着钟声调息半刻，真气颇为充盈。",
+            "silver": 18,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "山路湿滑你未能找到茶丛，反倒磨破草鞋耗了点气力。",
+            "hpPct": -0.05,
+            "silver": 0
+          }
+        },
+        {
+          "label": "向山民买下两捆干柴换些路况",
+          "success": {
+            "text": "山民爽快告知前方塌方绕行法，省去你不少冤枉路。",
+            "silver": 4,
+            "ration": 0,
+            "karma": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "zz_05",
+      "isOriginal": true,
+      "region": "zone_zhongzhou",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "洛河浓雾渔火",
+      "body": "洛河江面大雾弥漫，伸手不见五指，前方忽亮起一盏孤零零的赤红渔灯，隐约有船桨划水声逼近，船老大脸色微变低呼小心水耗子。天色流转间路旁行人各怀心思，你略一驻足，心里已盘算起应对之策。",
+      "conditions": {
+        "regions": [
+          "zone_zhongzhou"
+        ],
+        "routeTypes": [
+          "river_waterway"
+        ],
+        "weathers": [
+          "fog",
+          "rain"
+        ]
+      },
+      "choices": [
+        {
+          "label": "凝目听风辨别来船方位",
+          "req": {
+            "attr": "per",
+            "dc": 13
+          },
+          "success": {
+            "text": "你提前听出那是三艘借雾摸黑的盗船，高声喝破其方位，盗船见有备立刻调头遁走。",
+            "silver": 18,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "雾太浓你判断稍迟，船舷被钩爪勾住，费了一番手脚才斩断缆绳。",
+            "hpPct": -0.05,
+            "silver": 0
+          }
+        },
+        {
+          "label": "让船老大靠岸暂避等雾散",
+          "success": {
+            "text": "渡船贴着芦苇岸停泊半个时辰，雾散后再行，虽慢些却平安无事。",
+            "silver": 4,
+            "ration": 0,
+            "karma": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "zz_06",
+      "isOriginal": true,
+      "region": "zone_zhongzhou",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "中洲粮商急询",
+      "body": "官道驿馆外，一名满头大汗的粮商正四处寻人打听周边城镇米价涨跌，见你身带商帮气息，忙拱手求教行市风向。远处官道烟尘隐隐，过往旅人皆放缓脚步暗中打量，一时进退全看你的决断。",
+      "conditions": {
+        "regions": [
+          "zone_zhongzhou"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ],
+        "professions": [
+          "merchant"
+        ]
+      },
+      "choices": [
+        {
+          "label": "结合见闻为其点破米价走势",
+          "req": {
+            "attr": "int",
+            "dc": 12
+          },
+          "success": {
+            "text": "你条分缕析道出旱涝与漕运影响，粮商佩服得五体投地，奉上二十五两咨询酬银。",
+            "silver": 18,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "你记忆略有偏差，粮商半信半疑，只请你喝了一壶热茶。",
+            "hpPct": -0.05,
+            "silver": 0
+          }
+        },
+        {
+          "label": "顺势与其互通特产渠道",
+          "success": {
+            "text": "二人交换了各自熟识的货栈门路，往来跑商更添几分便利。",
+            "silver": 4,
+            "ration": 0,
+            "karma": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "zz_07",
+      "isOriginal": true,
+      "region": "zone_zhongzhou",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "同行镖车断轴",
+      "body": "官道坡道旁，一支同行的中小镖局车队断了主轴，镖头急得直搓手，担心天黑前赶不到神都驿站会招来劫匪。中洲地界向来暗流涌动，此刻四下风声微紧，你下意识按住腰间兵刃权衡利弊。",
+      "conditions": {
+        "regions": [
+          "zone_zhongzhou"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ],
+        "professions": [
+          "escort"
+        ]
+      },
+      "choices": [
+        {
+          "label": "以镖师规矩搭手修轴护送一程",
+          "req": {
+            "attr": "str",
+            "dc": 12
+          },
+          "success": {
+            "text": "你帮忙垫木换轴又陪护五里，镖头感激不尽，奉上二十两同行礼银。",
+            "silver": 18,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "车轴裂得太狠，忙活半个时辰才勉强缚牢，耗去不少气力。",
+            "hpPct": -0.05,
+            "silver": 0
+          }
+        },
+        {
+          "label": "借出备用绳索祝其一路顺风",
+          "success": {
+            "text": "镖头拱手记下你的情分，塞给你两份上好干粮。",
+            "silver": 4,
+            "ration": 1,
+            "karma": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "zz_08",
+      "isOriginal": true,
+      "region": "zone_zhongzhou",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "驿道私逃案犯",
+      "body": "路过官道草市，你一眼认出人群中低头买饼的疤脸汉子正是六扇门画影图形里的逃犯，此刻他手按腰间短刀正欲混入人流。洛水风尘扑面而来，眼前这番光景若处理得当，或许能换来意外机缘或人情。",
+      "conditions": {
+        "regions": [
+          "zone_zhongzhou"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ],
+        "professions": [
+          "constable"
+        ]
+      },
+      "choices": [
+        {
+          "label": "疾步出手点穴擒拿逃犯",
+          "req": {
+            "attr": "agi",
+            "dc": 13
+          },
+          "success": {
+            "text": "你身形如电绕至其身后一指制住肩井穴，送交就近衙门领得三十两赏银。",
+            "silver": 18,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "疤脸汉子反应极快推翻饼摊逃入小巷，你追出二里才将其制服，略有擦伤。",
+            "hpPct": -0.05,
+            "silver": 0
+          }
+        },
+        {
+          "label": "悄悄尾随待其出市再动手",
+          "success": {
+            "text": "你在无人荒道稳稳将其拿下，未伤及无辜百姓，赢得官府嘉许。",
+            "silver": 4,
+            "ration": 0,
+            "karma": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "zz_09",
+      "isOriginal": true,
+      "region": "zone_zhongzhou",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "荒庙避风残碑",
+      "body": "中洲山径骤起疾风，你躲进一座破败土地庙避风，竟发现神案底下压着半块刻满内功经脉图的石碑，字迹虽残却暗合吐纳至理。天色流转间路旁行人各怀心思，你略一驻足，心里已盘算起应对之策。",
+      "conditions": {
+        "regions": [
+          "zone_zhongzhou"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "拂尘细研碑上经脉走向",
+          "req": {
+            "attr": "int",
+            "dc": 13
+          },
+          "success": {
+            "text": "你静心推演半刻，打通自身一处微末滞碍，武学修为悄然增长。",
+            "silver": 18,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "石碑缺字太多，你强行照练反觉胸口微闷，急忙收功。",
+            "hpPct": -0.05,
+            "silver": 0
+          }
+        },
+        {
+          "label": "拾些枯枝生火暖身歇脚",
+          "success": {
+            "text": "火堆驱散山间寒气，你吃罢干粮恢复精神后再度启程。",
+            "silver": 4,
+            "ration": 0,
+            "karma": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "zz_10",
+      "isOriginal": true,
+      "region": "zone_zhongzhou",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "茶棚说书风波",
+      "body": "官道大茶棚里，白胡子说书人正唾沫横飞讲起近年中洲正魔交锋的轶事，邻桌两名佩刀汉子听得不悦，拍案怒喝要掀摊子。远处官道烟尘隐隐，过往旅人皆放缓脚步暗中打量，一时进退全看你的决断。",
+      "conditions": {
+        "regions": [
+          "zone_zhongzhou"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ]
+      },
+      "choices": [
+        {
+          "label": "出言圆场顺带震慑闹事汉子",
+          "req": {
+            "attr": "wil",
+            "dc": 12
+          },
+          "success": {
+            "text": "你沉声一句喝住二人，气息隐而不发，两汉子见惹不起便丢下铜钱悻悻离去，茶棚东家免了你茶饭还赠十两谢银。",
+            "silver": 18,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "两汉子酒劲上头不服管教，推搡间你只得出手教训一番，耽搁了半刻。",
+            "hpPct": -0.05,
+            "silver": 0
+          }
+        },
+        {
+          "label": "低头喝茶不理江湖口角",
+          "success": {
+            "text": "你静坐一旁冷眼旁观，待风波平息后结账上路。",
+            "silver": 4,
+            "ration": 0,
+            "karma": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "zz_11",
+      "isOriginal": true,
+      "region": "zone_zhongzhou",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "洗剑阁弟子试锋",
+      "body": "华洲北山岭雾散云开，一名年轻的洗剑阁弟子立于青石上练剑，见你背负兵刃路过，拱手请求点到为止切磋三招以验所学。中洲地界向来暗流涌动，此刻四下风声微紧，你下意识按住腰间兵刃权衡利弊。",
+      "conditions": {
+        "regions": [
+          "zone_zhongzhou"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ],
+        "weathers": [
+          "clear",
+          "overcast"
+        ]
+      },
+      "choices": [
+        {
+          "label": "应邀拆招三合指点一二",
+          "req": {
+            "attr": "agi",
+            "dc": 12
+          },
+          "success": {
+            "text": "你招式沉稳点到即止，年轻弟子心悦诚服，赠你一瓶洗剑阁伤药与十五两盘缠。",
+            "silver": 18,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "对方剑速奇快，你仓促格挡略显狼狈，但也磨砺了临敌反应。",
+            "hpPct": -0.05,
+            "silver": 0
+          }
+        },
+        {
+          "label": "拱手赞其剑法婉言辞谢",
+          "success": {
+            "text": "年轻弟子收剑还礼，指点你一条少走弯路的下山石阶。",
+            "silver": 4,
+            "ration": 0,
+            "karma": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "zz_12",
+      "isOriginal": true,
+      "region": "zone_zhongzhou",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "漕运货船争道",
+      "body": "洛水河道狭窄处，一艘官府漕船与两艘民商货船挤成一团，船夫们拿着竹篙互骂眼看就要动武，渡船也被堵在中间进退不得。洛水风尘扑面而来，眼前这番光景若处理得当，或许能换来意外机缘或人情。",
+      "conditions": {
+        "regions": [
+          "zone_zhongzhou"
+        ],
+        "routeTypes": [
+          "river_waterway"
+        ]
+      },
+      "choices": [
+        {
+          "label": "跃上船头协调错船让道",
+          "req": {
+            "attr": "int",
+            "dc": 12
+          },
+          "success": {
+            "text": "你三言两语理清顺水逆水顺序，双方服气依言错船，商船东家塞给你十五两谢银。",
+            "silver": 18,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "双方火气正旺不听劝，你费了半天嗓子才把船挪开。",
+            "hpPct": -0.05,
+            "silver": 0
+          }
+        },
+        {
+          "label": "趁乱让自家小船贴岸滑过",
+          "success": {
+            "text": "你帮船老大撑篙贴着浅滩绕出拥堵，省下不少等待时辰。",
+            "silver": 4,
+            "ration": 0,
+            "karma": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "zz_13",
+      "isOriginal": true,
+      "region": "zone_zhongzhou",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "夜行灯笼怪影",
+      "body": "暮色四合，中洲官道槐树林间忽飘起两盏青白灯笼，无风自动缓缓贴地而来，同行脚夫吓得两股战战，口呼撞见鬼魅。天色流转间路旁行人各怀心思，你略一驻足，心里已盘算起应对之策。",
+      "conditions": {
+        "regions": [
+          "zone_zhongzhou"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ],
+        "periods": [
+          "dusk",
+          "night"
+        ]
+      },
+      "choices": [
+        {
+          "label": "运目细看戳破装神弄鬼",
+          "req": {
+            "attr": "per",
+            "dc": 12
+          },
+          "success": {
+            "text": "你一眼看穿竹竿挑灯的把戏，挥石击落灯笼，几名想吓跑路人捡包袱的毛贼抱头鼠窜，留下十八两赃银。",
+            "silver": 18,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "林间太暗你扑了个空，反被绊马索绊了一跤，气得毛贼哈哈大笑遁去。",
+            "hpPct": -0.05,
+            "silver": 0
+          }
+        },
+        {
+          "label": "高声念诵佛号快步穿过槐林",
+          "success": {
+            "text": "你气定神闲大步穿林，那灯笼见吓不住你便自行熄灭。",
+            "silver": 4,
+            "ration": 0,
+            "karma": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "zz_14",
+      "isOriginal": true,
+      "region": "zone_zhongzhou",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "深秋野猪拦道",
+      "body": "秋深叶落，中洲山径一头獠牙外露的壮硕野猪受了箭伤正狂性大发，横冲直撞堵住狭窄山道，几名采药村妇吓得躲上树梢。远处官道烟尘隐隐，过往旅人皆放缓脚步暗中打量，一时进退全看你的决断。",
+      "conditions": {
+        "regions": [
+          "zone_zhongzhou"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ],
+        "seasons": [
+          "autumn",
+          "winter"
+        ]
+      },
+      "choices": [
+        {
+          "label": "正面迎击震退狂暴野猪",
+          "req": {
+            "attr": "str",
+            "dc": 12
+          },
+          "success": {
+            "text": "你借山石侧身避过冲撞，一击将其击倒，村妇下树千恩万谢，赠你一包刚采的止血草药。",
+            "silver": 18,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "野猪皮糙肉厚撞得你小腿生疼，费了一番力气才将其赶入深沟。",
+            "hpPct": -0.05,
+            "silver": 0
+          }
+        },
+        {
+          "label": "掷石引开野猪护送村妇下山",
+          "success": {
+            "text": "你连掷数石将野猪引向荒坡，平安护送众人脱险。",
+            "silver": 4,
+            "ration": 0,
+            "karma": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "zz_15",
+      "isOriginal": true,
+      "region": "zone_zhongzhou",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "书生盘缠被窃",
+      "body": "官道长亭旁，一名赴神都赶考的穷书生急得满头大汗，称方才打盹时被人摸走了装有路引与盘缠的蓝布包袱。中洲地界向来暗流涌动，此刻四下风声微紧，你下意识按住腰间兵刃权衡利弊。",
+      "conditions": {
+        "regions": [
+          "zone_zhongzhou"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ]
+      },
+      "choices": [
+        {
+          "label": "沿路追查扒手踪迹夺回包袱",
+          "req": {
+            "attr": "per",
+            "dc": 12
+          },
+          "success": {
+            "text": "你在半里外柳林堵住正分赃的两名扒手，夺回原物归还，书生感激涕零赠你一幅墨宝与十二两谢银。",
+            "silver": 18,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "官道人来人往早已不见贼影，你只得安慰书生几句。",
+            "hpPct": -0.05,
+            "silver": 0
+          }
+        },
+        {
+          "label": "分出十两碎银接济书生赶考",
+          "success": {
+            "text": "书生深深一揖记下你的姓名，虽损了些银两，你心头却觉畅快。",
+            "silver": 4,
+            "ration": 0,
+            "karma": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "zz_16",
+      "isOriginal": true,
+      "region": "zone_zhongzhou",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "渡口老翁垂钓",
+      "body": "洛水渡口青石矶上，白须老翁独坐垂钓，鱼钩竟是直的。见你好奇驻足，老翁笑道钓的不是鱼，是过往江湖客的一份耐性。洛水风尘扑面而来，眼前这番光景若处理得当，或许能换来意外机缘或人情。",
+      "conditions": {
+        "regions": [
+          "zone_zhongzhou"
+        ],
+        "routeTypes": [
+          "river_waterway"
+        ]
+      },
+      "choices": [
+        {
+          "label": "陪老翁静坐垂钓半刻",
+          "req": {
+            "attr": "wil",
+            "dc": 12
+          },
+          "success": {
+            "text": "你按捺浮躁静观水面涟漪，竟觉心神合一、内息圆融，武学体悟大增。",
+            "silver": 18,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "你坐了不到半刻便心神不宁，老翁笑着摇了摇头。",
+            "hpPct": -0.05,
+            "silver": 0
+          }
+        },
+        {
+          "label": "向老翁买两条鲜鱼路上烤食",
+          "success": {
+            "text": "你花五两买下鲜鱼烤得外焦里嫩，吃罢气血饱满。",
+            "silver": 4,
+            "ration": 0,
+            "karma": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "zz_17",
+      "isOriginal": true,
+      "region": "zone_zhongzhou",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "黑风岭劫道伏兵",
+      "body": "官道两旁土坡忽滚下几根圆木截断去路，七八名蒙面山贼跳出草丛，目光直勾勾盯着你的商货车厢，喝令留下买路财。天色流转间路旁行人各怀心思，你略一驻足，心里已盘算起应对之策。",
+      "conditions": {
+        "regions": [
+          "zone_zhongzhou"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ],
+        "hasCargo": true
+      },
+      "choices": [
+        {
+          "label": "拔兵迎战击溃劫道山贼",
+          "req": {
+            "attr": "str",
+            "dc": 13
+          },
+          "success": {
+            "text": "你身先士卒连伤两名贼目，群贼见点子扎手丢下兵刃逃入荒坡，你顺手收缴二十五两贼银。",
+            "silver": 25,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "山贼人多势众，一番混战虽守住商货，你却挨了一记闷棍。",
+            "hpPct": -0.1,
+            "silver": 0
+          }
+        },
+        {
+          "label": "交出十五两买路钱息事宁人",
+          "success": {
+            "text": "你衡量利弊丢下一袋碎银，山贼掂了掂分量便搬开圆木放行。",
+            "silver": -15,
+            "ration": 0,
+            "karma": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "zz_18",
+      "isOriginal": true,
+      "region": "zone_zhongzhou",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "迷雾采菌中毒",
+      "body": "山径雾重，两名外乡客商误食路边鲜艳山菌，此刻正捂腹呕吐面色发青，同伴急得团团转却不知如何急救。远处官道烟尘隐隐，过往旅人皆放缓脚步暗中打量，一时进退全看你的决断。",
+      "conditions": {
+        "regions": [
+          "zone_zhongzhou"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ],
+        "weathers": [
+          "fog",
+          "rain"
+        ]
+      },
+      "choices": [
+        {
+          "label": "以江湖草药常识催吐解毒",
+          "req": {
+            "attr": "int",
+            "dc": 12
+          },
+          "success": {
+            "text": "你采来苦草捣汁灌下，很快稳住二人毒性，客商千恩万谢奉上二十两诊金。",
+            "silver": 18,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "你不太熟此地菌毒，胡乱喂了些清水只勉强缓住症状。",
+            "hpPct": -0.05,
+            "silver": 0
+          }
+        },
+        {
+          "label": "背负伤者送到三里外村医处",
+          "success": {
+            "text": "你耗费些许气力将人背到山村医馆，获赠十五两酬谢。",
+            "silver": 4,
+            "ration": 0,
+            "karma": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "zz_19",
+      "isOriginal": true,
+      "region": "zone_zhongzhou",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "官驿换马风波",
+      "body": "中洲官驿院内，几名世家豪奴仗势插队抢夺商旅预定的健马，驿丞敢怒不敢言，被抢马的老药商气得浑身发抖。中洲地界向来暗流涌动，此刻四下风声微紧，你下意识按住腰间兵刃权衡利弊。",
+      "conditions": {
+        "regions": [
+          "zone_zhongzhou"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ]
+      },
+      "choices": [
+        {
+          "label": "挺身而出替老药商讨回公道",
+          "req": {
+            "attr": "wil",
+            "dc": 12
+          },
+          "success": {
+            "text": "你步履沉稳上前理论，气场逼得豪奴不敢造次，老药商得以顺利启程，赠你两瓶上等金疮药。",
+            "silver": 18,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "豪奴人多嘴杂纠缠半刻，虽抢回马匹却也惹了一肚子气。",
+            "hpPct": -0.05,
+            "silver": 0
+          }
+        },
+        {
+          "label": "悄悄让出自己半程雇车拼行",
+          "success": {
+            "text": "老药商感激不尽，一路与你分享了不少中洲草药门道。",
+            "silver": 4,
+            "ration": 0,
+            "karma": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "zz_20",
+      "isOriginal": true,
+      "region": "zone_zhongzhou",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "古道悬棺秘闻",
+      "body": "行经中洲峡谷小径，抬头见绝壁石缝里嵌着一具千年朽木悬棺，棺角垂下一截褪色丝绦，山风吹过隐隐有玉佩撞击声。洛水风尘扑面而来，眼前这番光景若处理得当，或许能换来意外机缘或人情。",
+      "conditions": {
+        "regions": [
+          "zone_zhongzhou"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "施展轻功攀壁一探究竟",
+          "req": {
+            "attr": "agi",
+            "dc": 14
+          },
+          "success": {
+            "text": "你借岩缝纵跃而上，在棺外石台上拾得一枚无主古玉环，折算三十两银且未惊扰亡者。",
+            "silver": 18,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "崖壁风化碎石滑落，你急忙退回地面，擦伤掌心。",
+            "hpPct": -0.05,
+            "silver": 0
+          }
+        },
+        {
+          "label": "敬畏先人匆匆通过峡谷",
+          "success": {
+            "text": "你目不斜视快步走出峡谷，心安理得。",
+            "silver": 4,
+            "ration": 0,
+            "karma": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "zz_21",
+      "isOriginal": true,
+      "region": "zone_zhongzhou",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "酷暑义茶棚",
+      "body": "盛夏官道暑气蒸人，一位银发老妪在古槐下摆起免费凉茶摊，却有两名地痞赖在摊前白喝还顺手摸走桌上铜钱罐。天色流转间路旁行人各怀心思，你略一驻足，心里已盘算起应对之策。",
+      "conditions": {
+        "regions": [
+          "zone_zhongzhou"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ],
+        "seasons": [
+          "summer"
+        ]
+      },
+      "choices": [
+        {
+          "label": "出手赶走地痞护住茶摊",
+          "req": {
+            "attr": "str",
+            "dc": 11
+          },
+          "success": {
+            "text": "你一把拧住地痞手腕将其推倒在地，二人见碰上硬茬连滚带爬逃走，老妪感激地送你一壶清暑凉茶与干粮。",
+            "silver": 18,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "地痞见势不妙撒腿就跑，你追出半里夺回铜钱罐。",
+            "hpPct": -0.05,
+            "silver": 0
+          }
+        },
+        {
+          "label": "补上几两碎银替老妪添置茶叶",
+          "success": {
+            "text": "老妪连声道谢，过路商旅也对你投来赞许目光。",
+            "silver": 4,
+            "ration": 1,
+            "karma": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "zz_22",
+      "isOriginal": true,
+      "region": "zone_zhongzhou",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "清波赛舟会",
+      "body": "恰逢中洲河镇端午余韵，江面上数艘龙舟正击鼓竞渡，岸边欢声雷动，有船东见你体格健壮，愿出彩头请你临时替补划桨。远处官道烟尘隐隐，过往旅人皆放缓脚步暗中打量，一时进退全看你的决断。",
+      "conditions": {
+        "regions": [
+          "zone_zhongzhou"
+        ],
+        "routeTypes": [
+          "river_waterway"
+        ],
+        "weathers": [
+          "clear"
+        ]
+      },
+      "choices": [
+        {
+          "label": "上舟助阵奋力夺魁",
+          "req": {
+            "attr": "body",
+            "dc": 12
+          },
+          "success": {
+            "text": "你臂力惊人节奏稳健，助龙舟一举拔得头筹，分得二十五两彩头银。",
+            "silver": 18,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "你初次划龙舟配合略差，虽未夺魁也领了十两辛苦钱。",
+            "hpPct": -0.05,
+            "silver": 0
+          }
+        },
+        {
+          "label": "在岸边观赛喝彩小憩片刻",
+          "success": {
+            "text": "吹着江风看罢龙舟竞渡，旅途疲惫消散大半。",
+            "silver": 4,
+            "ration": 0,
+            "karma": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "zz_23",
+      "isOriginal": true,
+      "region": "zone_zhongzhou",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "马车惊马冲街",
+      "body": "集镇官道口一匹拉车骏马受鞭炮惊吓发狂狂奔，车辕直冲路边玩耍的孩童而去，周围行人惊呼却无人来得及阻拦。中洲地界向来暗流涌动，此刻四下风声微紧，你下意识按住腰间兵刃权衡利弊。",
+      "conditions": {
+        "regions": [
+          "zone_zhongzhou"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ]
+      },
+      "choices": [
+        {
+          "label": "疾掠上前勒缰制住惊马",
+          "req": {
+            "attr": "agi",
+            "dc": 13
+          },
+          "success": {
+            "text": "你纵身跃上车辕稳稳拉住马缰，骏马长嘶一声停在孩童三步之外，车厢内富商惊魂甫定奉上三十两重谢。",
+            "silver": 18,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "骏马力道极大拽得你虎口生疼，勉强偏转车头避免惨剧。",
+            "hpPct": -0.05,
+            "silver": 0
+          }
+        },
+        {
+          "label": "抱起孩童翻滚避开马车",
+          "success": {
+            "text": "你飞身扑救护住孩童滚到路边，衣袍沾满尘土却救下一命，赢得满街喝彩。",
+            "silver": 4,
+            "ration": 0,
+            "karma": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "zz_24",
+      "isOriginal": true,
+      "region": "zone_zhongzhou",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "山涧断桥渡险",
+      "body": "连日山洪冲垮了涧上木桥，只剩两根碗口粗的湿滑独木架在湍流之上，若绕行官道需多走一整日。洛水风尘扑面而来，眼前这番光景若处理得当，或许能换来意外机缘或人情。",
+      "conditions": {
+        "regions": [
+          "zone_zhongzhou"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "运起轻功踏独木疾渡山涧",
+          "req": {
+            "attr": "agi",
+            "dc": 12
+          },
+          "success": {
+            "text": "你足尖轻点稳如平地，眨眼便跃至对岸，省下半日行程与干粮。",
+            "silver": 18,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "独木青苔湿滑你险些坠水，急忙抓紧对岸树根爬上，湿透鞋袜。",
+            "hpPct": -0.05,
+            "silver": 0
+          }
+        },
+        {
+          "label": "稳妥起见多花时辰寻浅滩涉水",
+          "success": {
+            "text": "你在下游找到一处齐膝浅滩平安涉过，虽费些体力却无闪失。",
+            "silver": 4,
+            "ration": 0,
+            "karma": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "zz_25",
+      "isOriginal": true,
+      "region": "zone_zhongzhou",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "正道同门问讯",
+      "body": "官道茶肆里偶遇两名正道宗门游历弟子，见你举止合度、气机纯正，便主动上前见礼，谈起近日中洲魔道暗桩蠢蠢欲动的传闻。天色流转间路旁行人各怀心思，你略一驻足，心里已盘算起应对之策。",
+      "conditions": {
+        "regions": [
+          "zone_zhongzhou"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ],
+        "sects": [
+          "fac_shaolin",
+          "fac_zhenwu",
+          "fac_xijiange"
+        ]
+      },
+      "choices": [
+        {
+          "label": "互通情报并切磋两招防身法",
+          "req": {
+            "attr": "qi",
+            "dc": 12
+          },
+          "success": {
+            "text": "一番交流印证，你对正道内功运劲有了新体会，临别对方还赠你一包干粮。",
+            "silver": 18,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "对方见闻有限，聊了几句便各自起身赶路。",
+            "hpPct": -0.05,
+            "silver": 0
+          }
+        },
+        {
+          "label": "互道珍重留份江湖善缘",
+          "success": {
+            "text": "双方拱手告别，日后中洲行走又多了几分照应。",
+            "silver": 4,
+            "ration": 0,
+            "karma": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "zz_26",
+      "isOriginal": true,
+      "region": "zone_zhongzhou",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "赏金猎人拦路",
+      "body": "黄昏荒道上，三名眼神阴鸷的赏金猎人手持通缉画像挡住去路，冷笑言道你人头如今在黑市和官府都值不少银子。远处官道烟尘隐隐，过往旅人皆放缓脚步暗中打量，一时进退全看你的决断。",
+      "conditions": {
+        "regions": [
+          "zone_zhongzhou"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ],
+        "minKarma": 45
+      },
+      "choices": [
+        {
+          "label": "果断出手击溃赏金猎人",
+          "req": {
+            "attr": "str",
+            "dc": 14
+          },
+          "success": {
+            "text": "你抢占先机一举打伤领头猎人，其余两人见讨不到便宜立刻撤退，留下二十两盘缠。",
+            "silver": 25,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "对方配合默契让你吃了些苦头，拼力突围后气血损了小半。",
+            "hpPct": -0.1,
+            "silver": 0
+          }
+        },
+        {
+          "label": "掷出烟尘借暮色甩开追踪",
+          "success": {
+            "text": "你趁天黑钻入麦田绕出五里，顺利甩掉这批麻烦。",
+            "silver": 4,
+            "ration": 0,
+            "karma": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "zz_27",
+      "isOriginal": true,
+      "region": "zone_zhongzhou",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "猎户陷阱救鹿",
+      "body": "山林小径草丛里，一头梅花鹿误踩猎户铁夹哀鸣不止，旁边却竖着山村猎户的木牌，写明猎物归属。中洲地界向来暗流涌动，此刻四下风声微紧，你下意识按住腰间兵刃权衡利弊。",
+      "conditions": {
+        "regions": [
+          "zone_zhongzhou"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "替梅花鹿解夹上药放归山林",
+          "req": {
+            "attr": "per",
+            "dc": 11
+          },
+          "success": {
+            "text": "梅花鹿脱困后回头轻鸣一声跃入林间，你在草丛下意外发现一株成熟野参，值二十两银。",
+            "silver": 18,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "解夹时梅花鹿受惊踢了你一脚，幸好只是皮外青紫。",
+            "hpPct": -0.05,
+            "silver": 0
+          }
+        },
+        {
+          "label": "留下十两银买下铁夹再放生",
+          "success": {
+            "text": "既不亏待山民生计又救下一命，你心境平和，步伐轻快。",
+            "silver": 4,
+            "ration": 0,
+            "karma": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "zz_28",
+      "isOriginal": true,
+      "region": "zone_zhongzhou",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "画舫才子斗诗",
+      "body": "洛水画舫停泊岸边，几名锦衣文士正设擂斗诗，声称凡能接上下联者无论出身皆赏纹银二十两与美酒一壶。洛水风尘扑面而来，眼前这番光景若处理得当，或许能换来意外机缘或人情。",
+      "conditions": {
+        "regions": [
+          "zone_zhongzhou"
+        ],
+        "routeTypes": [
+          "river_waterway"
+        ]
+      },
+      "choices": [
+        {
+          "label": "略作思索对出工整下联",
+          "req": {
+            "attr": "int",
+            "dc": 13
+          },
+          "success": {
+            "text": "你出口成章意境豪迈，画舫上传来满堂喝彩，书童立刻捧上二十两赏银与桂花酿。",
+            "silver": 18,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "你所对略显生硬，文士们礼貌一笑送你一碟点心作罢。",
+            "hpPct": -0.05,
+            "silver": 0
+          }
+        },
+        {
+          "label": "笑看风雅径直登船赶路",
+          "success": {
+            "text": "你无意争名，伴着江上丝竹声悠然前行。",
+            "silver": 4,
+            "ration": 0,
+            "karma": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "zz_29",
+      "isOriginal": true,
+      "region": "zone_zhongzhou",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "风雪破庙分炭",
+      "body": "大雪封道，七八名素不相识的旅人挤在破庙里瑟瑟发抖，墙角仅剩半筐湿柴，一名冻得嘴唇发紫的商贩愿出高价买你随身火折与干柴。天色流转间路旁行人各怀心思，你略一驻足，心里已盘算起应对之策。",
+      "conditions": {
+        "regions": [
+          "zone_zhongzhou"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ],
+        "weathers": [
+          "snow",
+          "blizzard"
+        ]
+      },
+      "choices": [
+        {
+          "label": "生起旺火与众人同暖不分彼此",
+          "req": {
+            "attr": "con",
+            "dc": 11
+          },
+          "success": {
+            "text": "你以真气烘干湿柴燃起暖火，众旅人感激涕零，凑出十五两碎银与两块干粮硬塞给你。",
+            "silver": 18,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "柴实在太湿熏得满庙浓烟，折腾半天好歹燃起小火。",
+            "hpPct": -0.05,
+            "silver": 0
+          }
+        },
+        {
+          "label": "收下十五两银让出半份干柴",
+          "success": {
+            "text": "商贩连声道谢，你也顺手赚了笔雪中炭钱。",
+            "silver": 4,
+            "ration": 0,
+            "karma": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "zz_30",
+      "isOriginal": true,
+      "region": "zone_zhongzhou",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "古碑残剑谱",
+      "body": "山崖背阴处一块风化青石上隐约刻着三式古拙刀剑拆招图，似是昔年某位路过前辈兴之所至随手留痕。远处官道烟尘隐隐，过往旅人皆放缓脚步暗中打量，一时进退全看你的决断。",
+      "conditions": {
+        "regions": [
+          "zone_zhongzhou"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "停步临摹比划领悟招意",
+          "req": {
+            "attr": "mind",
+            "dc": 13
+          },
+          "success": {
+            "text": "你反复演练半个时辰，豁然贯通一处发力诀窍，武学造诣扎实精进。",
+            "silver": 18,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "刻痕太过斑驳，你比划半天毫无头绪，只多耗了些体力。",
+            "hpPct": -0.05,
+            "silver": 0
+          }
+        },
+        {
+          "label": "记下地点日后再来细观",
+          "success": {
+            "text": "你默默记下山崖特征，趁天色尚早继续赶路。",
+            "silver": 4,
+            "ration": 0,
+            "karma": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "zz_31",
+      "isOriginal": true,
+      "region": "zone_zhongzhou",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "算命瞎子拦路",
+      "body": "集镇口摆摊的算命瞎子忽叫住你，抚须叹道你眉宇间隐有血光与财气并存，愿免费送你一卦，只求听你讲一段近期见闻。中洲地界向来暗流涌动，此刻四下风声微紧，你下意识按住腰间兵刃权衡利弊。",
+      "conditions": {
+        "regions": [
+          "zone_zhongzhou"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ]
+      },
+      "choices": [
+        {
+          "label": "坐下听他拆字算上一卦",
+          "req": {
+            "attr": "wil",
+            "dc": 12
+          },
+          "success": {
+            "text": "瞎子几句箴言竟暗合你近来心境，听罢豁然开朗，顺手留下几两卦资心情大好。",
+            "silver": 18,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "瞎子满嘴江湖套话，你听了两句便识破套路笑着起身。",
+            "hpPct": -0.05,
+            "silver": 0
+          }
+        },
+        {
+          "label": "婉拒算命只买两张平安符",
+          "success": {
+            "text": "你花五两银图个吉利，步伐更显从容。",
+            "silver": 4,
+            "ration": 0,
+            "karma": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "zz_32",
+      "isOriginal": true,
+      "region": "zone_zhongzhou",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "水鬼摸船虚惊",
+      "body": "夜渡洛水，船底忽传来咚咚闷响，船夫脸色煞白以为撞上水鬼索命，乘客们顿时慌乱挤向一侧，小船眼看就要倾覆。洛水风尘扑面而来，眼前这番光景若处理得当，或许能换来意外机缘或人情。",
+      "conditions": {
+        "regions": [
+          "zone_zhongzhou"
+        ],
+        "routeTypes": [
+          "river_waterway"
+        ]
+      },
+      "choices": [
+        {
+          "label": "稳住船身俯身查明水下异动",
+          "req": {
+            "attr": "per",
+            "dc": 12
+          },
+          "success": {
+            "text": "你探头一看原是一根下游冲来的沉木卡住舵叶，运劲挑开沉木，船夫感激不尽免了船资还赠十两谢银。",
+            "silver": 18,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "水色太黑你险些失手滑入江中，好在众人很快稳住船身。",
+            "hpPct": -0.05,
+            "silver": 0
+          }
+        },
+        {
+          "label": "高声安抚乘客均衡坐姿",
+          "success": {
+            "text": "众人听你指挥稳住重心，沉木自行滑开，小船安然靠岸。",
+            "silver": 4,
+            "ration": 0,
+            "karma": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "zz_33",
+      "isOriginal": true,
+      "region": "zone_zhongzhou",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "沿途茶商询价",
+      "body": "行经中洲大集，一名外地茶商看中你行囊中附带的几包土产，愿以略高于市价的现银当场收购一小批应急。天色流转间路旁行人各怀心思，你略一驻足，心里已盘算起应对之策。",
+      "conditions": {
+        "regions": [
+          "zone_zhongzhou"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ],
+        "hasCargo": true
+      },
+      "choices": [
+        {
+          "label": "巧言议价高价脱手一笔散货",
+          "req": {
+            "attr": "int",
+            "dc": 12
+          },
+          "success": {
+            "text": "你三言两语摸清对方急需，顺势加价成交，净赚二十五两银子。",
+            "silver": 18,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "对方也是老江湖，一番讨价还价只按平价成交，赚了十两辛苦钱。",
+            "hpPct": -0.05,
+            "silver": 0
+          }
+        },
+        {
+          "label": "婉拒零卖留待大城货栈",
+          "success": {
+            "text": "你礼貌谢绝，打算等到了大城再统一出货。",
+            "silver": 4,
+            "ration": 0,
+            "karma": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "zz_34",
+      "isOriginal": true,
+      "region": "zone_zhongzhou",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "野果林遇猿群",
+      "body": "山谷野果成熟飘香，一群灵猿正占据树冠摘果，见你踏入领地便吱吱怪叫着朝下方投掷青果驱赶。远处官道烟尘隐隐，过往旅人皆放缓脚步暗中打量，一时进退全看你的决断。",
+      "conditions": {
+        "regions": [
+          "zone_zhongzhou"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "轻身避果顺手采摘成熟山果",
+          "req": {
+            "attr": "agi",
+            "dc": 12
+          },
+          "success": {
+            "text": "你身法灵巧闪开抛掷，顺手摘下几枚甘甜山果装满干粮袋，猿群见讨不到好便退入树梢。",
+            "silver": 18,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "一颗硬青果正好砸中肩头，你只得护头快步离开果林。",
+            "hpPct": -0.05,
+            "silver": 0
+          }
+        },
+        {
+          "label": "丢出半块干饼示好借道",
+          "success": {
+            "text": "领头老猿嗅了嗅干饼竟挥手散开猿群，让你安稳穿林而过。",
+            "silver": 4,
+            "ration": 0,
+            "karma": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "zz_35",
+      "isOriginal": true,
+      "region": "zone_zhongzhou",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "落魄武师卖艺",
+      "body": "集市空地上一名头发花白的老武师正演练一套虎虎生风的拳法，却围观者众、打赏者寡，老武师收势时气息微喘，眉宇落寞。中洲地界向来暗流涌动，此刻四下风声微紧，你下意识按住腰间兵刃权衡利弊。",
+      "conditions": {
+        "regions": [
+          "zone_zhongzhou"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ]
+      },
+      "choices": [
+        {
+          "label": "上前拱手捧场并赏十五两银",
+          "req": {
+            "attr": "wil",
+            "dc": 11
+          },
+          "success": {
+            "text": "老武师见你识货感动不已，私下传你一招压箱底的近身擒拿巧劲，收益远超银两。",
+            "silver": 18,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "老武师连声道谢，赠你一瓶祖传跌打药酒。",
+            "hpPct": -0.05,
+            "silver": 0
+          }
+        },
+        {
+          "label": "静静看完演武鼓掌叫好",
+          "success": {
+            "text": "你的喝彩带动周围行人纷纷解囊，老武师向你深深一揖。",
+            "silver": 4,
+            "ration": 0,
+            "karma": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "zz_36",
+      "isOriginal": true,
+      "region": "zone_zhongzhou",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "山体滑坡阻道",
+      "body": "暴雨冲刷下，山径上方轰隆滚落大片碎石泥浆将道路堵死，几名过路行商被困在崖下进退两难。洛水风尘扑面而来，眼前这番光景若处理得当，或许能换来意外机缘或人情。",
+      "conditions": {
+        "regions": [
+          "zone_zhongzhou"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ],
+        "weathers": [
+          "storm",
+          "rain"
+        ]
+      },
+      "choices": [
+        {
+          "label": "寻得岩壁支点开辟临时通道",
+          "req": {
+            "attr": "str",
+            "dc": 13
+          },
+          "success": {
+            "text": "你搬开几块关键巨石清出一人窄道，行商们感激涕零凑出二十两谢银。",
+            "silver": 18,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "碎石湿滑搬运极耗气力，你累得满身泥浆才勉强开通。",
+            "hpPct": -0.05,
+            "silver": 0
+          }
+        },
+        {
+          "label": "带众人退回半里外山洞避雨",
+          "success": {
+            "text": "待雨势稍歇再另寻山脊小径，虽耗半日却全员平安。",
+            "silver": 4,
+            "ration": 0,
+            "karma": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "zz_37",
+      "isOriginal": true,
+      "region": "zone_zhongzhou",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "古井打水拾遗",
+      "body": "官道旁一口青石古井边，有人遗落了一只绣着商行徽记的皮囊，里面装着几张汇票与二十余两碎银，四下无人。天色流转间路旁行人各怀心思，你略一驻足，心里已盘算起应对之策。",
+      "conditions": {
+        "regions": [
+          "zone_zhongzhou"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ]
+      },
+      "choices": [
+        {
+          "label": "原地等候失主归来物归原主",
+          "req": {
+            "attr": "wil",
+            "dc": 11
+          },
+          "success": {
+            "text": "不到一盏茶工夫，一名满头大汗的伙计疾奔回来，见财物分毫未动，当场奉上十五两酬谢并感念正道善功。",
+            "silver": 18,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "等了半个时辰不见人影，你只得将皮囊转交前方官驿登记。",
+            "hpPct": -0.05,
+            "silver": 0
+          }
+        },
+        {
+          "label": "收入行囊当作无主之财",
+          "success": {
+            "text": "你掂了掂碎银收起皮囊，虽得二十两银，心头却添了些许杀业愧意。",
+            "silver": 20,
+            "ration": 0,
+            "karma": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": "zz_38",
+      "isOriginal": true,
+      "region": "zone_zhongzhou",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "纤夫号子拉船",
+      "body": "逆水行舟至浅滩急流，岸边纤夫们喊着苍凉号子奋力拉纤，领头老纤夫脚下一滑险些摔倒，纤绳眼看就要脱手。远处官道烟尘隐隐，过往旅人皆放缓脚步暗中打量，一时进退全看你的决断。",
+      "conditions": {
+        "regions": [
+          "zone_zhongzhou"
+        ],
+        "routeTypes": [
+          "river_waterway"
+        ]
+      },
+      "choices": [
+        {
+          "label": "跃上河岸接过纤绳稳住船势",
+          "req": {
+            "attr": "body",
+            "dc": 12
+          },
+          "success": {
+            "text": "你脚扎马步稳稳扯住纤绳，助商船顺利闯过急滩，船主大喜奉上二十两赏银。",
+            "silver": 18,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "急流拉力惊人勒得掌心发红，好在最终撑过险滩。",
+            "hpPct": -0.05,
+            "silver": 0
+          }
+        },
+        {
+          "label": "在船头撑篙借力帮衬一程",
+          "success": {
+            "text": "船身减轻阻力顺利通过浅滩，老纤夫冲你竖起大拇指。",
+            "silver": 4,
+            "ration": 0,
+            "karma": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "zz_39",
+      "isOriginal": true,
+      "region": "zone_zhongzhou",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "游方郎中义诊",
+      "body": "村口大树下，一名背着药箱的游方郎中正给农人免费诊脉，却缺一味止血草药，见你背着江湖行囊便试探询问有无多余伤药。中洲地界向来暗流涌动，此刻四下风声微紧，你下意识按住腰间兵刃权衡利弊。",
+      "conditions": {
+        "regions": [
+          "zone_zhongzhou"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ]
+      },
+      "choices": [
+        {
+          "label": "赠出一份伤药换取脉理调养",
+          "req": {
+            "attr": "int",
+            "dc": 11
+          },
+          "success": {
+            "text": "郎中大喜过望，替你细细把脉开出一副固本方子，令你气血内息皆恢复不少。",
+            "silver": 18,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "你手头药材不多，只匀出一点药粉，郎中仍诚恳致谢。",
+            "hpPct": -0.05,
+            "silver": 0
+          }
+        },
+        {
+          "label": "留下十两银助其采买药材",
+          "success": {
+            "text": "郎中连声赞叹侠义心肠，你的江湖善名又添一笔。",
+            "silver": 4,
+            "ration": 0,
+            "karma": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "zz_40",
+      "isOriginal": true,
+      "region": "zone_zhongzhou",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "山贼哨塔试探",
+      "body": "山径拐弯处一座简陋木哨塔上，两名放风小贼正打瞌睡，塔下却堆着几袋刚抢来的粮食与酒坛。洛水风尘扑面而来，眼前这番光景若处理得当，或许能换来意外机缘或人情。",
+      "conditions": {
+        "regions": [
+          "zone_zhongzhou"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "悄声摸上哨塔夺回民粮",
+          "req": {
+            "attr": "agi",
+            "dc": 13
+          },
+          "success": {
+            "text": "你如狸猫般潜上塔顶放倒二贼，将粮食藏于显眼路旁并拿走贼人二十两赃银。",
+            "silver": 18,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "木梯吱呀作响惊醒小贼，你只得正面击退二人匆匆撤离。",
+            "hpPct": -0.05,
+            "silver": 0
+          }
+        },
+        {
+          "label": "绕开哨塔免惊动大股匪徒",
+          "success": {
+            "text": "你贴着山壁无声绕行，平安穿过匪区。",
+            "silver": 4,
+            "ration": 0,
+            "karma": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "zz_41",
+      "isOriginal": true,
+      "region": "zone_zhongzhou",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "驿站飞鸽迷途",
+      "body": "官道古亭顶上落下一只羽翼受伤的传信白鸽，脚筒里塞着半截未封口的商行行情密报，似是逃避老鹰追捕时偏离航线。天色流转间路旁行人各怀心思，你略一驻足，心里已盘算起应对之策。",
+      "conditions": {
+        "regions": [
+          "zone_zhongzhou"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ]
+      },
+      "choices": [
+        {
+          "label": "替白鸽包扎并读完行情密报",
+          "req": {
+            "attr": "per",
+            "dc": 12
+          },
+          "success": {
+            "text": "你小心护好白鸽并顺眼记下两地紧俏货品行情，放飞白鸽后心里已有商机。",
+            "silver": 18,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "白鸽受惊啄了你一口，挣脱飞走，只留几根白羽。",
+            "hpPct": -0.05,
+            "silver": 0
+          }
+        },
+        {
+          "label": "只替白鸽治伤绝不偷看密报",
+          "success": {
+            "text": "你恪守江湖道义喂水放飞，心境澄明自得其乐。",
+            "silver": 4,
+            "ration": 0,
+            "karma": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "zz_42",
+      "isOriginal": true,
+      "region": "zone_zhongzhou",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "渔女卖鲜莲藕",
+      "body": "洛水荷塘边，撑着小木盆的渔女正叫卖刚采的嫩藕与莲蓬，清香扑鼻，价格公道。远处官道烟尘隐隐，过往旅人皆放缓脚步暗中打量，一时进退全看你的决断。",
+      "conditions": {
+        "regions": [
+          "zone_zhongzhou"
+        ],
+        "routeTypes": [
+          "river_waterway"
+        ]
+      },
+      "choices": [
+        {
+          "label": "买下几节鲜藕与莲蓬充作干粮",
+          "req": {
+            "attr": "con",
+            "dc": 10
+          },
+          "success": {
+            "text": "你花八两银买下满袋鲜藕莲蓬，清甜解渴，赶路气力大增。",
+            "silver": 18,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "莲藕虽嫩却不易久放，你只挑了两根当场吃下。",
+            "hpPct": -0.05,
+            "silver": 0
+          }
+        },
+        {
+          "label": "向渔女打听下游水路深浅",
+          "success": {
+            "text": "渔女笑着告诉你下游暗沙方位，省去渡船搁浅之忧。",
+            "silver": 4,
+            "ration": 0,
+            "karma": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "zz_43",
+      "isOriginal": true,
+      "region": "zone_zhongzhou",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "豪客赌骰邀局",
+      "body": "路边客栈大堂里，几名江湖豪客围着木碗掷骰子赌彩头，见你进来便起哄邀你押上一把试试手气。中洲地界向来暗流涌动，此刻四下风声微紧，你下意识按住腰间兵刃权衡利弊。",
+      "conditions": {
+        "regions": [
+          "zone_zhongzhou"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ]
+      },
+      "choices": [
+        {
+          "label": "听声辨点小押一注赢个彩头",
+          "req": {
+            "attr": "per",
+            "dc": 13
+          },
+          "success": {
+            "text": "你耳力过人听出骰子落点，连押两把净赢二十五两见好就收。",
+            "silver": 18,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "骰子在碗底多转了半圈，你押错了大小输掉十二两碎银。",
+            "hpPct": -0.05,
+            "silver": -12
+          }
+        },
+        {
+          "label": "摆手谢绝只安心吃碗热面",
+          "success": {
+            "text": "你稳住心神不沾赌局，吃饱喝足便起身赶路。",
+            "silver": 4,
+            "ration": 0,
+            "karma": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "zz_44",
+      "isOriginal": true,
+      "region": "zone_zhongzhou",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "悬崖老松灵芝",
+      "body": "山径绝壁一棵虬曲老松的树根下，竟长着一朵拳头大小的紫红灵芝，崖下便是深谷，采摘颇具风险。洛水风尘扑面而来，眼前这番光景若处理得当，或许能换来意外机缘或人情。",
+      "conditions": {
+        "regions": [
+          "zone_zhongzhou"
+        ],
+        "routeTypes": [
+          "mountain_trail"
+        ]
+      },
+      "choices": [
+        {
+          "label": "借藤蔓垂降采下野生灵芝",
+          "req": {
+            "attr": "agi",
+            "dc": 13
+          },
+          "success": {
+            "text": "你身手矫健稳稳采得灵芝，既可换得三十两银又可补益气血。",
+            "silver": 18,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "藤蔓半途松动险些坠崖，你急忙攀回崖顶惊出一身冷汗。",
+            "hpPct": -0.05,
+            "silver": 0
+          }
+        },
+        {
+          "label": "见险而止不拿性命冒险",
+          "success": {
+            "text": "你叹息一声继续赶路，安稳为上。",
+            "silver": 4,
+            "ration": 0,
+            "karma": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "zz_45",
+      "isOriginal": true,
+      "region": "zone_zhongzhou",
+      "weight": 1,
+      "cooldown": 8,
+      "title": "夕阳驼队借火",
+      "body": "夕阳西下，一支来自西域的驼队在中洲官道旁扎营，领队胡商不懂中原火石用法，正对着冷锅发愁。天色流转间路旁行人各怀心思，你略一驻足，心里已盘算起应对之策。",
+      "conditions": {
+        "regions": [
+          "zone_zhongzhou"
+        ],
+        "routeTypes": [
+          "imperial_road"
+        ]
+      },
+      "choices": [
+        {
+          "label": "上前帮忙生火换取西域干果",
+          "req": {
+            "attr": "con",
+            "dc": 11
+          },
+          "success": {
+            "text": "你利索生起旺火，胡商大喜过望，赠你一大袋西域葡萄干与十五两银。",
+            "silver": 18,
+            "practice": 4,
+            "merit": 2
+          },
+          "fail": {
+            "text": "风太大火星屡屡吹灭，折腾半刻才生着火堆。",
+            "hpPct": -0.05,
+            "silver": 0
+          }
+        },
+        {
+          "label": "指点前方三里便有官道客栈",
+          "success": {
+            "text": "胡商连声致谢，起身拔营赶往客栈投宿。",
+            "silver": 4,
+            "ration": 0,
+            "karma": 0
+          }
+        }
+      ]
+    }
+  ]
+}

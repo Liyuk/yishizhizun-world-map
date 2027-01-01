@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#261d16"/>
+      <stop offset="100%" stop-color="#110d09"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f0d28b"/>
+      <stop offset="50%" stop-color="#c99c4e"/>
+      <stop offset="100%" stop-color="#8b6226"/>
+    </linearGradient>
+    <linearGradient id="seal" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#c83d2e"/>
+      <stop offset="100%" stop-color="#8c1f16"/>
+    </linearGradient>
+  </defs>
+  <circle cx="32" cy="32" r="30" fill="url(#bg)" stroke="url(#gold)" stroke-width="2.4"/>
+  <circle cx="32" cy="32" r="24.5" fill="none" stroke="#c99c4e" stroke-width="1" stroke-dasharray="4 3" opacity="0.8"/>
+  <rect x="16" y="16" width="32" height="32" rx="5" fill="url(#seal)" stroke="#e7c77f" stroke-width="1.2"/>
+  <text x="32" y="40.5" text-anchor="middle" font-family="'Songti SC','STSong','Noto Serif SC','PingFang SC',serif" font-size="25" font-weight="700" fill="#f7e9cb">尊</text>
+</svg>

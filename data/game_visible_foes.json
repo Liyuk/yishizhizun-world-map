@@ -1,0 +1,368 @@
+{
+  "version": 1,
+  "l2DailyCount": {
+    "min": 1,
+    "max": 3
+  },
+  "l1DailyCount": {
+    "min": 4,
+    "max": 6
+  },
+  "l2ForbiddenKeywords": [
+    "皇宫",
+    "正殿",
+    "大雄宝殿",
+    "三清",
+    "玉清",
+    "法王殿",
+    "真武大殿",
+    "纯阳大殿",
+    "天命观正殿",
+    "六扇门",
+    "政事堂",
+    "府衙",
+    "方丈",
+    "禅堂",
+    "宗祠",
+    "祖宅",
+    "白玉广场",
+    "六道",
+    "禁地",
+    "大阵",
+    "棺柩",
+    "骸骨",
+    "秘道",
+    "宝库"
+  ],
+  "l2AllowedKeywords": [
+    "演武",
+    "试剑",
+    "校场",
+    "剑坪",
+    "山门",
+    "石阶",
+    "武馆",
+    "码头",
+    "渡口",
+    "长街",
+    "市集",
+    "南门",
+    "牌坊",
+    "水关",
+    "牌阙",
+    "义庄",
+    "客院",
+    "水榭",
+    "观景",
+    "东门",
+    "杂役院",
+    "酒楼",
+    "商坊",
+    "驼队",
+    "街口",
+    "街"
+  ],
+  "l2Overrides": {
+    "poi_shaolin": {
+      "theme": "shaolin",
+      "spots": [
+        {
+          "buildingId": "sl_wuseng",
+          "du": 0.055,
+          "dv": 0.035,
+          "zone": "武僧院演武场"
+        },
+        {
+          "buildingId": "sl_gate",
+          "du": 0.06,
+          "dv": -0.025,
+          "zone": "少林山门石阶"
+        },
+        {
+          "buildingId": "sl_zayi",
+          "du": -0.05,
+          "dv": 0.04,
+          "zone": "杂役院外空地"
+        }
+      ]
+    },
+    "poi_xijiange": {
+      "theme": "sword_sect",
+      "spots": [
+        {
+          "buildingId": "xj_court",
+          "du": 0.055,
+          "dv": 0.03,
+          "zone": "试剑演武台"
+        },
+        {
+          "buildingId": "xj_gate",
+          "du": 0.06,
+          "dv": -0.02,
+          "zone": "洗剑山门"
+        }
+      ]
+    },
+    "poi_shendu": {
+      "theme": "city",
+      "spots": [
+        {
+          "buildingId": "sd_gate",
+          "du": 0.075,
+          "dv": 0.02,
+          "zone": "望天门外街坊"
+        }
+      ]
+    }
+  },
+  "l2Archetypes": {
+    "shaolin": [
+      {
+        "id": "sl_zhenmiao",
+        "name": "真妙师兄",
+        "title": "少林外院武僧",
+        "weaponKind": "staff",
+        "realmOffset": 0,
+        "quote": "师弟既来演武场，不妨过上几招，彼此印证棍法。"
+      },
+      {
+        "id": "sl_zhende",
+        "name": "真德师兄",
+        "title": "罗汉堂执棍僧",
+        "weaponKind": "fist",
+        "realmOffset": 0,
+        "quote": "拳脚功夫贵在实战拆招，点到为止，请！"
+      },
+      {
+        "id": "sl_zhenliang",
+        "name": "真量师兄",
+        "title": "戒律院行者",
+        "weaponKind": "blade",
+        "realmOffset": 0,
+        "quote": "近日刀意略有阻塞，还望师弟不吝赐教。"
+      },
+      {
+        "id": "sl_wuseng_jiaotou",
+        "name": "演武堂武僧",
+        "title": "少林武僧",
+        "weaponKind": "staff",
+        "realmOffset": 1,
+        "quote": "少林武学重在根基扎实，让我试一试你的火候。"
+      }
+    ],
+    "sword_sect": [
+      {
+        "id": "sw_disciple",
+        "name": "试剑同门",
+        "title": "剑阁弟子",
+        "weaponKind": "sword",
+        "realmOffset": 0,
+        "quote": "剑锋须以剑磨，道友可愿登台一试？"
+      },
+      {
+        "id": "sw_elder_apprentice",
+        "name": "执剑师兄",
+        "title": "内门剑修",
+        "weaponKind": "sword",
+        "realmOffset": 1,
+        "quote": "点到为止，只论剑理，不论生死。"
+      },
+      {
+        "id": "sw_wanderer",
+        "name": "问剑浪客",
+        "title": "云游剑修",
+        "weaponKind": "sword",
+        "realmOffset": 0,
+        "quote": "久闻贵派剑法精妙，特来请教高招。"
+      }
+    ],
+    "city": [
+      {
+        "id": "ct_blade",
+        "name": "云游刀客",
+        "title": "江湖散修",
+        "weaponKind": "blade",
+        "realmOffset": 0,
+        "quote": "路经此城手痒难耐，阁下可敢切磋一番？"
+      },
+      {
+        "id": "ct_sword",
+        "name": "剑修浪客",
+        "title": "游方剑客",
+        "weaponKind": "sword",
+        "realmOffset": 0,
+        "quote": "萍水相逢以剑会友，点到为止如何？"
+      },
+      {
+        "id": "ct_fist",
+        "name": "行脚拳师",
+        "title": "武馆客卿",
+        "weaponKind": "fist",
+        "realmOffset": 0,
+        "quote": "切磋交流不伤和气，赢了在下奉上茶水银。"
+      },
+      {
+        "id": "ct_escort",
+        "name": "镖局趟子手",
+        "title": "走镖好手",
+        "weaponKind": "blade",
+        "realmOffset": 0,
+        "quote": "闲来无事活动筋骨，请阁下指点几手。"
+      },
+      {
+        "id": "ct_noble",
+        "name": "世家旁支子弟",
+        "title": "名门剑客",
+        "weaponKind": "sword",
+        "realmOffset": 1,
+        "quote": "正想寻个同道印证家传绝学，请赐教！"
+      }
+    ]
+  },
+  "l1CandidatePois": [
+    {
+      "poiId": "poi_licheng",
+      "theme": "bandit",
+      "minRealmIdx": 0
+    },
+    {
+      "poiId": "poi_lulong",
+      "theme": "wanderer",
+      "minRealmIdx": 0
+    },
+    {
+      "poiId": "poi_yangxia",
+      "theme": "bandit",
+      "minRealmIdx": 0
+    },
+    {
+      "poiId": "poi_qinshan",
+      "theme": "wanderer",
+      "minRealmIdx": 0
+    },
+    {
+      "poiId": "poi_kanli",
+      "theme": "bandit",
+      "minRealmIdx": 0
+    },
+    {
+      "poiId": "poi_wuliang",
+      "theme": "bandit",
+      "minRealmIdx": 1
+    },
+    {
+      "poiId": "poi_hechuan",
+      "theme": "wanderer",
+      "minRealmIdx": 1
+    },
+    {
+      "poiId": "poi_gezhou",
+      "theme": "wanderer",
+      "minRealmIdx": 1
+    },
+    {
+      "poiId": "poi_xiliang",
+      "theme": "raider",
+      "minRealmIdx": 1
+    },
+    {
+      "poiId": "poi_yumenguan",
+      "theme": "raider",
+      "minRealmIdx": 1
+    },
+    {
+      "poiId": "poi_liushaji",
+      "theme": "raider",
+      "minRealmIdx": 1
+    },
+    {
+      "poiId": "poi_linhai",
+      "theme": "pirate",
+      "minRealmIdx": 1
+    },
+    {
+      "poiId": "poi_jingbo",
+      "theme": "pirate",
+      "minRealmIdx": 1
+    },
+    {
+      "poiId": "poi_bayangu",
+      "theme": "raider",
+      "minRealmIdx": 2
+    }
+  ],
+  "l1Archetypes": {
+    "bandit": [
+      {
+        "id": "roam_bandit_1",
+        "name": "绿林悍匪",
+        "title": "官道剪径",
+        "weaponKind": "blade",
+        "mode": "campaign",
+        "quote": "此路是我开，留下买路财，还是手底下见真章？"
+      },
+      {
+        "id": "roam_bandit_2",
+        "name": "黑风山匪首",
+        "title": "山寨头目",
+        "weaponKind": "blade",
+        "mode": "campaign",
+        "quote": "看你身手不弱，正好拿来给弟兄们开开眼！"
+      }
+    ],
+    "raider": [
+      {
+        "id": "roam_raider_1",
+        "name": "大漠马贼",
+        "title": "沙道游寇",
+        "weaponKind": "blade",
+        "mode": "campaign",
+        "quote": "进了沙道便由不得你，亮兵器吧！"
+      },
+      {
+        "id": "roam_raider_2",
+        "name": "赤沙游骑",
+        "title": "塞外悍匪",
+        "weaponKind": "blade",
+        "mode": "campaign",
+        "quote": "中原武人？正好领教领教你的刀法！"
+      }
+    ],
+    "pirate": [
+      {
+        "id": "roam_pirate_1",
+        "name": "东海海寇",
+        "title": "黑帆水匪",
+        "weaponKind": "blade",
+        "mode": "campaign",
+        "quote": "海上风浪大，识相的把行囊交出来！"
+      },
+      {
+        "id": "roam_pirate_2",
+        "name": "礁石刀客",
+        "title": "海外散匪",
+        "weaponKind": "sword",
+        "mode": "campaign",
+        "quote": "少废话，赢了我再谈过路！"
+      }
+    ],
+    "wanderer": [
+      {
+        "id": "roam_wanderer_1",
+        "name": "游方武者",
+        "title": "江湖行客",
+        "weaponKind": "sword",
+        "mode": "free",
+        "quote": "途经官道见阁下步履沉稳，可愿切磋三合？"
+      },
+      {
+        "id": "roam_wanderer_2",
+        "name": "落拓刀客",
+        "title": "云游高手",
+        "weaponKind": "blade",
+        "mode": "free",
+        "quote": "独行千里难逢对手，阁下请赐教！"
+      }
+    ]
+  }
+}

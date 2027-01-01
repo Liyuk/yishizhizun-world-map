@@ -1,0 +1,293 @@
+/* 成就系统：青烟墨玉哑光风格 */
+.ach-banner-host {
+  position: fixed;
+  top: 66px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4200;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+  width: min(440px, calc(100vw - 32px));
+}
+
+.ach-banner {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  background: rgba(18, 21, 24, 0.96);
+  border: 1px solid rgba(212, 175, 103, 0.62);
+  border-radius: 6px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.56), inset 0 0 0 1px rgba(212, 175, 103, 0.18);
+  color: var(--paper, #ede3cf);
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 0.24s ease, transform 0.24s ease;
+}
+
+.ach-banner.is-show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ach-banner.is-leaving {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+.ach-banner-seal {
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  border-radius: 4px;
+  background: rgba(143, 35, 25, 0.26);
+  border: 1px solid rgba(212, 175, 103, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #e6c684;
+  font-family: var(--font-serif, "Songti SC", serif);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.ach-banner-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.ach-banner-kicker {
+  font-size: 11px;
+  color: #d4af67;
+  letter-spacing: 0.12em;
+  margin-bottom: 2px;
+}
+
+.ach-banner-title {
+  font-family: var(--font-serif, "Songti SC", serif);
+  font-size: 15px;
+  font-weight: 700;
+  color: #f4ebd8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ach-banner-sub {
+  font-size: 12px;
+  color: rgba(237, 227, 207, 0.78);
+  margin-top: 2px;
+}
+
+/* 成就录面板（卷轴页签） */
+.ach-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ach-summary-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 18px;
+  padding: 14px 16px;
+  background: rgba(20, 24, 28, 0.88);
+  border: 1px solid rgba(212, 175, 103, 0.28);
+  border-radius: 8px;
+}
+
+.ach-summary-main {
+  flex: 1 1 260px;
+}
+
+.ach-summary-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 8px;
+  font-family: var(--font-serif, "Songti SC", serif);
+  font-size: 17px;
+  color: #f3e8d2;
+}
+
+.ach-summary-count {
+  font-size: 13px;
+  color: #d4af67;
+  font-weight: 600;
+}
+
+.ach-progress-track {
+  width: 100%;
+  height: 7px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid rgba(212, 175, 103, 0.22);
+}
+
+.ach-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #8b6d34 0%, #d4af67 100%);
+  transition: width 0.25s ease;
+}
+
+.ach-titles-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.ach-title-chip {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 3px;
+  background: rgba(94, 163, 140, 0.16);
+  border: 1px solid rgba(94, 163, 140, 0.42);
+  color: #a9dbc9;
+}
+
+.ach-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ach-filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ach-filter-btn {
+  padding: 5px 11px;
+  font-size: 12px;
+  border-radius: 4px;
+  background: rgba(26, 30, 34, 0.85);
+  border: 1px solid rgba(212, 175, 103, 0.22);
+  color: rgba(237, 227, 207, 0.82);
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.ach-filter-btn:hover {
+  border-color: rgba(212, 175, 103, 0.5);
+  color: #f4ebd8;
+}
+
+.ach-filter-btn.is-active {
+  background: rgba(212, 175, 103, 0.18);
+  border-color: rgba(212, 175, 103, 0.65);
+  color: #f3d796;
+  font-weight: 600;
+}
+
+.ach-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+  gap: 10px;
+}
+
+.ach-card {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 12px 14px;
+  border-radius: 7px;
+  background: rgba(18, 22, 26, 0.86);
+  border: 1px solid rgba(237, 227, 207, 0.12);
+}
+
+.ach-card.is-unlocked {
+  background: rgba(24, 28, 30, 0.94);
+  border-color: rgba(212, 175, 103, 0.44);
+}
+
+.ach-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ach-card-name {
+  margin: 0;
+  font-family: var(--font-serif, "Songti SC", serif);
+  font-size: 15px;
+  color: #f0e4cc;
+}
+
+.ach-card:not(.is-unlocked) .ach-card-name {
+  color: rgba(237, 227, 207, 0.72);
+}
+
+.ach-card-badge {
+  flex: 0 0 auto;
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 3px;
+  border: 1px solid rgba(237, 227, 207, 0.2);
+  color: rgba(237, 227, 207, 0.62);
+}
+
+.ach-card.is-unlocked .ach-card-badge {
+  background: rgba(212, 175, 103, 0.16);
+  border-color: rgba(212, 175, 103, 0.55);
+  color: #e6c684;
+}
+
+.ach-card-desc {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: rgba(237, 227, 207, 0.76);
+}
+
+.ach-card-prog-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: rgba(237, 227, 207, 0.68);
+}
+
+.ach-card-prog-row .ach-progress-track {
+  flex: 1;
+  height: 5px;
+}
+
+.ach-card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 4px;
+  border-top: 1px solid rgba(237, 227, 207, 0.08);
+  font-size: 11px;
+  color: rgba(237, 227, 207, 0.62);
+}
+
+.ach-reward-pill {
+  color: #d4af67;
+}
+
+.ach-date-pill {
+  color: #8cc4b0;
+}
+
+.ach-empty {
+  padding: 28px 16px;
+  text-align: center;
+  color: rgba(237, 227, 207, 0.62);
+  font-size: 13px;
+}

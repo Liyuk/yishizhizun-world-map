@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <title>一世之尊 · 大晋江湖志</title>
+  <meta name="description" content="踏足大晋江湖，游历真实界，结伴闯荡六道轮回。" />
+  <meta name="theme-color" content="#0f1215" />
+  <link rel="stylesheet" href="vendor/leaflet.css" />
+  <link rel="stylesheet" href="game/tokens.css?v=8" />
+  <link rel="stylesheet" href="game/shell.css?v=8" />
+  <link rel="stylesheet" href="game/battle.css?v=13" />
+  <link rel="stylesheet" href="game/xianxia.css?v=13" />
+  <link rel="stylesheet" href="game/title.css?v=13" />
+  <link rel="stylesheet" href="game/talents.css?v=1">
+  <link rel="stylesheet" href="game/weather.css?v=1" />
+  <link rel="stylesheet" href="game/trade.css?v=2" />
+  <link rel="stylesheet" href="game/taiko_systems.css?v=1" />
+  <link rel="stylesheet" href="game/doudizhu.css?v=1" />
+  <link rel="stylesheet" href="game/ui_controls.css?v=1" />
+  <link rel="stylesheet" href="game/achievements.css?v=1" />
+  <link rel="stylesheet" href="game/visible_foes.css?v=1" />
+  <link rel="stylesheet" href="game/relations.css?v=1" />
+  <link rel="stylesheet" href="game/timeline.css?v=1" />
+  <link rel="stylesheet" href="game/travel_events.css?v=1" />
+  <link rel="stylesheet" href="game/town.css?v=1" />
+  <link rel="stylesheet" href="game/town_view.css?v=1" />
+</head>
+<body>
+  <div id="gameRoot" class="game-root">
+    <!-- Decorative antique frame corners -->
+    <div class="frame-ornament" aria-hidden="true">
+      <i class="corner tl"></i><i class="corner tr"></i>
+      <i class="corner bl"></i><i class="corner br"></i>
+    </div>
+
+    <!-- Persistent Top HUD -->
+    <header id="gameTopbar" class="game-topbar"></header>
+
+    <!-- Full-viewport Scene Host -->
+    <main id="sceneHost" class="scene-host">
+      <section id="scene-map" class="game-scene is-active" data-scene="map" aria-label="真实界大地图探索"></section>
+      <section id="scene-battle" class="game-scene" data-scene="battle" aria-label="演武战斗舞台"></section>
+    </main>
+
+    <dialog id="gameScroll" class="game-scroll" aria-labelledby="gameScrollTitle">
+      <div class="game-scroll-paper">
+        <header class="game-scroll-head">
+          <h2 id="gameScrollTitle"></h2>
+          <button type="button" class="btn-ink" data-close-scroll autofocus>收卷返回</button>
+        </header>
+        <div class="game-scroll-scenes">
+          <section id="scene-hub" class="game-scene" aria-label="六道轮回广场"></section>
+          <section id="scene-codex" class="game-scene" aria-label="轮回者命格与功法"></section>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Quick Party Drawer -->
+    <aside id="partyDrawer" class="party-drawer" aria-hidden="true" inert></aside>
+    <div id="drawerBackdrop" class="drawer-backdrop"></div>
+
+    <!-- Centered Song-Scroll Event Modal -->
+    <div id="eventModal" class="event-modal" aria-hidden="true" inert></div>
+
+    <dialog id="saveLoadDialog" class="title-scroll save-scroll" aria-labelledby="saveLoadHeading"></dialog>
+
+    <!-- Toast Notification Stack -->
+    <div id="gameToastHost" class="toast-host" aria-live="polite"></div>
+
+    <!-- Ink Curtain Transition -->
+    <div id="inkTransition" class="ink-transition" aria-hidden="true">
+      <div class="ink-seal"><span>六道</span></div>
+    </div>
+
+    <!-- Title Screen -->
+    <div id="titleScreen" class="title-screen is-open"></div>
+  </div>
+
+  <!-- Local Vendor Libraries (Zero CDN runtime dependency) -->
+  <script src="vendor/leaflet.js"></script>
+  <script src="vendor/howler.min.js"></script>
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/pixi.min.js"></script>
+
+  <!-- Shared Static Canon Datasets -->
+  <script src="data.js"></script>
+  <script src="wiki_data.js"></script>
+  <script src="codex_data.js"></script>
+  <!-- 游戏版专属 L2 内城扩展（只读叠加，不改舆图数据） -->
+  <script src="game/game_interiors.js?v=1"></script>
+
+  <!-- Zero-Build Generic Engine Core (M1) -->
+  <script type="module" src="../engine/index.js?v=1"></script>
+
+  <!-- Hybrid Game Shell Modules -->
+  <script defer src="game/icons.js?v=8"></script>
+  <script defer src="game/ui_controls.js?v=1"></script>
+  <script defer src="game/calendar.js?v=8"></script>
+  <script defer src="game/weather.js?v=1"></script>
+  <script defer src="game/audio.js?v=9"></script>
+  <script defer src="game/fx.js?v=8"></script>
+  <script defer src="game/talents.js?v=1"></script>
+  <script defer src="game/items.js?v=8"></script>
+  <script defer src="game/story_director.js?v=1"></script>
+  <script defer src="game/state.js?v=15"></script>
+  <script defer src="game/world_roam.js?v=1"></script>
+  <script defer src="game/timeline.js?v=1"></script>
+  <script defer src="game/trade.js?v=2"></script>
+  <script defer src="game/achievements.js?v=1"></script>
+  <script defer src="game/visible_foes.js?v=1"></script>
+  <script defer src="game/taiko_systems.js?v=1"></script>
+  <script defer src="game/towns.js?v=1"></script>
+  <script defer src="game/save.js?v=8"></script>
+  <script defer src="game/event_engine.js?v=9"></script>
+  <script defer src="game/story_vol2_8.js?v=1"></script>
+  <script defer src="game/missions.js?v=14"></script>
+  <script defer src="game/services.js?v=13"></script>
+  <script defer src="game/hud.js?v=13"></script>
+  <script defer src="game/hub.js?v=13"></script>
+  <script defer src="game/town_view.js?v=1"></script>
+  <script defer src="game/map.js?v=13"></script>
+  <script defer src="game/combat_engine.js?v=13"></script>
+  <script defer src="game/events.js?v=9"></script>
+  <script defer src="game/travel_events.js?v=1"></script>
+  <script defer src="game/battle.js?v=14"></script>
+  <script defer src="game/doudizhu_rules.js?v=1"></script>
+  <script defer src="game/doudizhu.js?v=1"></script>
+  <script defer src="game/battle_modes.js?v=1"></script>
+  <script defer src="game/codex.js?v=14"></script>
+  <script defer src="game/title-ambience.js?v=8"></script>
+  <script defer src="game/title.js?v=9"></script>
+  <script defer src="game/main.js?v=12"></script>
+  <script defer src="game/relations.js?v=1"></script>
+  <script defer src="game/town.js?v=1"></script>
+  <script defer src="game/dispatch.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+/* 行程选路卡与赶路条件事件 — 青烟墨玉哑光风格 */
+.te-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(14, 18, 20, 0.72);
+  backdrop-filter: blur(3px);
+  padding: 20px;
+}
+.te-card {
+  width: min(740px, 94vw);
+  max-height: 88vh;
+  overflow-y: auto;
+  background: #182022;
+  color: #e6dfd1;
+  border: 1px solid rgba(188, 174, 146, 0.34);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55), inset 0 0 0 3px rgba(24, 32, 34, 0.9), inset 0 0 0 4px rgba(188, 174, 146, 0.16);
+  border-radius: 4px;
+  padding: 22px 24px 20px;
+  font-family: var(--font-body, "LXGW WenKai", serif);
+}
+.te-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid rgba(188, 174, 146, 0.2);
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+}
+.te-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #efe7d6;
+  letter-spacing: 0.04em;
+}
+.te-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.te-tag {
+  font-size: 0.76rem;
+  padding: 2px 8px;
+  border-radius: 2px;
+  background: rgba(140, 168, 162, 0.14);
+  color: #b8ccc6;
+  border: 1px solid rgba(140, 168, 162, 0.28);
+}
+.te-tag.is-original {
+  background: rgba(168, 142, 102, 0.12);
+  color: #cbb894;
+  border-color: rgba(168, 142, 102, 0.28);
+}
+.te-tag.is-chain {
+  background: rgba(176, 118, 92, 0.16);
+  color: #e2b49d;
+  border-color: rgba(176, 118, 92, 0.34);
+}
+.te-sub {
+  margin: 0 0 14px;
+  font-size: 0.9rem;
+  color: #aeb8b4;
+  line-height: 1.6;
+}
+.te-routes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.te-route {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  background: #1f292c;
+  border: 1px solid rgba(188, 174, 146, 0.22);
+  border-radius: 3px;
+  cursor: pointer;
+  text-align: left;
+  color: inherit;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+.te-route:hover {
+  background: #253135;
+  border-color: rgba(196, 179, 142, 0.5);
+}
+.te-route.is-selected {
+  background: #273438;
+  border-color: #c8b07e;
+  box-shadow: inset 0 0 0 1px rgba(200, 176, 126, 0.35);
+}
+.te-route-name {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: #f0e8d8;
+}
+.te-risk {
+  font-size: 0.74rem;
+  padding: 1px 6px;
+  border-radius: 2px;
+  border: 1px solid rgba(188, 174, 146, 0.25);
+  color: #c5cfc9;
+}
+.te-risk.is-high { color: #dfb09a; border-color: rgba(205, 114, 92, 0.45); background: rgba(176, 88, 70, 0.14); }
+.te-risk.is-mid { color: #d8c89c; border-color: rgba(196, 174, 112, 0.38); background: rgba(168, 144, 86, 0.12); }
+.te-route-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 8px;
+  font-size: 0.84rem;
+  color: #c4ccc8;
+}
+.te-route-hint {
+  font-size: 0.8rem;
+  color: #96a49f;
+  line-height: 1.45;
+  border-top: 1px dashed rgba(188, 174, 146, 0.16);
+  padding-top: 6px;
+}
+.te-body {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: #e9e2d4;
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  background: rgba(15, 21, 23, 0.55);
+  border-left: 2px solid rgba(188, 174, 146, 0.45);
+}
+.te-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.te-choice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 11px 14px;
+  background: #202a2d;
+  border: 1px solid rgba(188, 174, 146, 0.26);
+  border-radius: 3px;
+  color: #ece5d7;
+  font-size: 0.94rem;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.te-choice:hover:not(:disabled) {
+  background: #2a373b;
+  border-color: #c8b07e;
+}
+.te-choice:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+.te-choice-meta {
+  font-size: 0.8rem;
+  color: #c4b38c;
+  white-space: nowrap;
+}
+.te-outcome {
+  padding: 14px;
+  background: rgba(25, 36, 38, 0.8);
+  border: 1px solid rgba(188, 174, 146, 0.28);
+  border-radius: 3px;
+  margin-bottom: 14px;
+}
+.te-outcome-text {
+  margin: 0 0 10px;
+  line-height: 1.75;
+  color: #eee7d9;
+}
+.te-deltas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.te-delta {
+  font-size: 0.82rem;
+  padding: 2px 8px;
+  border-radius: 2px;
+  background: rgba(132, 166, 152, 0.16);
+  color: #b7d7c8;
+  border: 1px solid rgba(132, 166, 152, 0.3);
+}
+.te-delta.is-neg {
+  background: rgba(176, 94, 78, 0.16);
+  color: #e3afa3;
+  border-color: rgba(176, 94, 78, 0.34);
+}
+.te-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 10px;
+}
+.te-btn {
+  padding: 8px 18px;
+  border-radius: 3px;
+  border: 1px solid rgba(188, 174, 146, 0.36);
+  background: #233034;
+  color: #efe7d8;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.te-btn:hover { background: #2d3d42; border-color: #c8b07e; }
+.te-btn.is-primary {
+  background: #3a4f4a;
+  border-color: #c8b07e;
+  color: #f6efe0;
+}
+.te-btn.is-primary:hover { background: #46605a; }

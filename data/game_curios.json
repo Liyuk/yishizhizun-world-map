@@ -1,0 +1,305 @@
+{
+  "version": 1,
+  "note": "《一世之尊》名物志（21件神兵残件/典籍拓本/奇珍名物）；仿品与残卷均标明考据出处与 isOriginal: true，收集里程碑仅给克制微幅加成防通胀。",
+  "categories": [
+    {
+      "id": "all",
+      "label": "全部名物"
+    },
+    {
+      "id": "weapon",
+      "label": "神兵拓片"
+    },
+    {
+      "id": "manual",
+      "label": "典籍残卷"
+    },
+    {
+      "id": "relic",
+      "label": "奇珍名物"
+    }
+  ],
+  "milestones": [
+    {
+      "count": 3,
+      "title": "初窥奇珍",
+      "desc": "悟性 +1，气血上限 +6",
+      "bonuses": {
+        "wuxing": 1,
+        "maxHp": 6
+      }
+    },
+    {
+      "count": 6,
+      "title": "博物行家",
+      "desc": "定力 +1，护体真气 +8",
+      "bonuses": {
+        "dingli": 1,
+        "maxGuard": 8
+      }
+    },
+    {
+      "count": 10,
+      "title": "名物鉴藏",
+      "desc": "根骨 +1，真气 +1，外功威力 +4",
+      "bonuses": {
+        "gengu": 1,
+        "zhenqi": 1,
+        "outerAtk": 4
+      }
+    },
+    {
+      "count": 15,
+      "title": "诸界藏锋",
+      "desc": "身法 +1，内功威力 +5，气血上限 +10",
+      "bonuses": {
+        "shenfa": 1,
+        "innerAtk": 5,
+        "maxHp": 10
+      }
+    },
+    {
+      "count": 21,
+      "title": "万界博物宗师",
+      "desc": "臂力 +1，悟性 +1，护体真气 +12",
+      "bonuses": {
+        "bili": 1,
+        "wuxing": 1,
+        "maxGuard": 12
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "curio_leidao_pu",
+      "name": "雷刀残谱",
+      "category": "weapon",
+      "rarity": "珍品",
+      "channel": "explore",
+      "channelLabel": "据点探索 / 奇遇",
+      "provenance": "考据：孟奇早年所得《雷刀》刀意残谱摹本",
+      "desc": "泛黄宣纸上仅存三笔劈雷刀意，观之犹闻隐隐风雷之声。",
+      "isOriginal": true
+    },
+    {
+      "id": "curio_anan_rubbing",
+      "name": "阿难破戒刀拓本",
+      "category": "weapon",
+      "rarity": "绝品",
+      "channel": "commission",
+      "channelLabel": "高阶委托奖励",
+      "provenance": "考据：少林绝学《阿难破戒刀法》石壁刀痕拓本",
+      "desc": "自莲台古壁拓下的半道刀痕，蕴含斩断因果执念之锋芒。",
+      "isOriginal": true
+    },
+    {
+      "id": "curio_jietian_scroll",
+      "name": "截天七剑残卷",
+      "category": "weapon",
+      "rarity": "绝品",
+      "channel": "combat",
+      "channelLabel": "强敌 / 小世界通关",
+      "provenance": "考据：洗剑阁镇派神功《截天七剑》外院残卷",
+      "desc": "寥寥数行剑诀摹本，隐约勾勒截取一线生机之剑道真意。",
+      "isOriginal": true
+    },
+    {
+      "id": "curio_tianzi_qi",
+      "name": "天子剑气拓片",
+      "category": "weapon",
+      "rarity": "珍品",
+      "channel": "commission",
+      "channelLabel": "高阶委托奖励",
+      "provenance": "考据：大晋皇室《天子剑》碑刻拓片",
+      "desc": "神都古碑拓印，笔画间自有一股堂皇威严的人道剑气。",
+      "isOriginal": true
+    },
+    {
+      "id": "curio_renhuang_sheath",
+      "name": "人皇剑鞘纹摹本",
+      "category": "weapon",
+      "rarity": "绝品",
+      "channel": "explore",
+      "channelLabel": "据点探索 / 奇遇",
+      "provenance": "考据：北周长乐人皇剑古纹临摹图",
+      "desc": "绘有山河日月与先民祭祀古纹，传为上古人皇剑鞘局部纹样。",
+      "isOriginal": true
+    },
+    {
+      "id": "curio_zilei_shard",
+      "name": "紫雷刀鞘残片",
+      "category": "weapon",
+      "rarity": "良品",
+      "channel": "trade",
+      "channelLabel": "跑商黑市 / 异域奇货",
+      "provenance": "考据：大晋江湖紫雷名刀遗落鞘片",
+      "desc": "玄铁混入雷击木锻造的残片，触手微麻，颇具收藏价值。",
+      "isOriginal": true
+    },
+    {
+      "id": "curio_jueshi_edge",
+      "name": "绝世神兵残锋",
+      "category": "weapon",
+      "rarity": "绝品",
+      "channel": "combat",
+      "channelLabel": "强敌 / 小世界通关",
+      "provenance": "考据：上古神兵崩裂后的寸许锋芒残铁",
+      "desc": "历经万载不锈的寸铁残锋，虽失神兵灵性，仍锐不可当。",
+      "isOriginal": true
+    },
+    {
+      "id": "curio_tiandi_yuce",
+      "name": "天帝玉册拓片",
+      "category": "manual",
+      "rarity": "绝品",
+      "channel": "combat",
+      "channelLabel": "强敌 / 小世界通关",
+      "provenance": "考据：太古天庭《天帝玉册》残缺道纹拓片",
+      "desc": "玉色拓纸上篆刻先天神文，非悟性过人者难窥其一二。",
+      "isOriginal": true
+    },
+    {
+      "id": "curio_wuji_seal",
+      "name": "无极印拓纹",
+      "category": "manual",
+      "rarity": "珍品",
+      "channel": "explore",
+      "channelLabel": "据点探索 / 奇遇",
+      "provenance": "考据：真武派无极大道古印拓纹",
+      "desc": "圆融无碍的阴阳太极拓印，静心凝视可稳固神魂。",
+      "isOriginal": true
+    },
+    {
+      "id": "curio_bajiu_copy",
+      "name": "八九玄功残页摹本",
+      "category": "manual",
+      "rarity": "绝品",
+      "channel": "combat",
+      "channelLabel": "强敌 / 小世界通关",
+      "provenance": "考据：玉虚宫无上神功《八九玄功》肉身图解摹本",
+      "desc": "仅录半幅锻骨行气图，已足见三界第一护体神功之气象。",
+      "isOriginal": true
+    },
+    {
+      "id": "curio_rulai_stele",
+      "name": "如来神掌残碑拓片",
+      "category": "manual",
+      "rarity": "绝品",
+      "channel": "explore",
+      "channelLabel": "据点探索 / 奇遇",
+      "provenance": "考据：佛门四寺所传《如来神掌》古碑掌印拓片",
+      "desc": "掌印深沉如渊，仿佛一掌之中包藏须弥芥子。",
+      "isOriginal": true
+    },
+    {
+      "id": "curio_daojing_notes",
+      "name": "道经注疏古钞",
+      "category": "manual",
+      "rarity": "良品",
+      "channel": "trade",
+      "channelLabel": "跑商黑市 / 异域奇货",
+      "provenance": "考据：大晋道门先贤手抄注疏孤本",
+      "desc": "字迹隽永清逸，对行气调息与吐纳关窍多有精辟批注。",
+      "isOriginal": true
+    },
+    {
+      "id": "curio_xinji_bamboo",
+      "name": "心寂物外篇残简",
+      "category": "manual",
+      "rarity": "珍品",
+      "channel": "commission",
+      "channelLabel": "高阶委托奖励",
+      "provenance": "考据：北周皇室《心寂物外篇》竹简残抄",
+      "desc": "三枚墨竹残简，记述澄心静虑、不为外物所动之要诀。",
+      "isOriginal": true
+    },
+    {
+      "id": "curio_shengsi_leaf",
+      "name": "生死簿残页仿本",
+      "category": "manual",
+      "rarity": "珍品",
+      "channel": "trade",
+      "channelLabel": "跑商黑市 / 异域奇货",
+      "provenance": "考据：幽冥传说奇物《生死簿》江湖仿绘残页",
+      "desc": "墨色幽暗似有阴风扑面，虽属后人仿本，亦令魔道中人趋之若鹜。",
+      "isOriginal": true
+    },
+    {
+      "id": "curio_qingdeng_relic",
+      "name": "青灯古佛舍利摹件",
+      "category": "relic",
+      "rarity": "绝品",
+      "channel": "explore",
+      "channelLabel": "据点探索 / 奇遇",
+      "provenance": "考据：青灯古佛法相琉璃舍利仿制供器",
+      "desc": "琉璃净瓶内封存一粒微光青珠，佛门禅意宁静安神。",
+      "isOriginal": true
+    },
+    {
+      "id": "curio_jiuyou_jade",
+      "name": "九幽寒玉",
+      "category": "relic",
+      "rarity": "珍品",
+      "channel": "trade",
+      "channelLabel": "跑商黑市 / 异域奇货",
+      "provenance": "考据：九幽裂隙边缘凝结的玄阴寒玉",
+      "desc": "通体漆黑透蓝，寒气彻骨，乃西域与黑市罕见奇货。",
+      "isOriginal": true
+    },
+    {
+      "id": "curio_qinglian_petal",
+      "name": "混沌青莲瓣化石",
+      "category": "relic",
+      "rarity": "绝品",
+      "channel": "combat",
+      "channelLabel": "强敌 / 小世界通关",
+      "provenance": "考据：神话传说混沌青莲遗韵石刻标本",
+      "desc": "青石纹理天然呈莲瓣之形，隐隐蕴含一丝生机道韵。",
+      "isOriginal": true
+    },
+    {
+      "id": "curio_tianting_sand",
+      "name": "太古天庭星砂",
+      "category": "relic",
+      "rarity": "珍品",
+      "channel": "explore",
+      "channelLabel": "据点探索 / 奇遇",
+      "provenance": "考据：古天庭残墟散落的星辰微砂",
+      "desc": "细如尘埃却在暗处泛起清冷银辉，装于墨玉瓶中尤显雅致。",
+      "isOriginal": true
+    },
+    {
+      "id": "curio_fengshen_jade",
+      "name": "封神台碎玉",
+      "category": "relic",
+      "rarity": "珍品",
+      "channel": "commission",
+      "channelLabel": "高阶委托奖励",
+      "provenance": "考据：上古封神台遗址流落民间的残玉",
+      "desc": "残玉边缘微有焦痕，似曾承受天雷敕封之威。",
+      "isOriginal": true
+    },
+    {
+      "id": "curio_samsara_seal",
+      "name": "六道轮回石拓印",
+      "category": "relic",
+      "rarity": "良品",
+      "channel": "explore",
+      "channelLabel": "据点探索 / 奇遇",
+      "provenance": "考据：轮回者私下摹绘的六道轮回纹印",
+      "desc": "六道纹路首尾相衔，凡踏足轮回者见之皆觉心神一凛。",
+      "isOriginal": true
+    },
+    {
+      "id": "curio_changsheng_vial",
+      "name": "长生界灵乳瓶",
+      "category": "relic",
+      "rarity": "良品",
+      "channel": "trade",
+      "channelLabel": "跑商黑市 / 异域奇货",
+      "provenance": "考据：草原长生天界流传出的白玉小瓶",
+      "desc": "瓶中灵乳早已干涸，仅余一缕清冽药香经年不散。",
+      "isOriginal": true
+    }
+  ]
+}
