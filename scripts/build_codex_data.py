@@ -599,18 +599,52 @@ def main() -> int:
             "era_arc": era_arc, "desc": desc,
         })
 
+    # Load Grok 1,397-chapter full enumeration extras (weapons/medicines/items/foods/prices)
+    extra_items_path = ROOT / "data" / "codex_items_extra.json"
+    extra_ip = json.loads(extra_items_path.read_text(encoding="utf-8")) if extra_items_path.is_file() else {}
+    existing_w_keys = {w["name"].split("（")[0].strip() for w in weapons}
+    for idx, ew in enumerate(extra_ip.get("extra_weapons", []), start=1):
+        wname = ew.get("name", "").strip()
+        wkey = wname.split("（")[0].strip()
+        if not wname or wkey in existing_w_keys:
+            continue
+        existing_w_keys.add(wkey)
+        weapons.append({
+            "id": f"wp_ex_{idx:03d}",
+            "name": wname,
+            "tier": ew.get("tier") or "宝兵",
+            "title": ew.get("tier") or "原著收录",
+            "owners": ew.get("owners") or [],
+            "poi_id": "",
+            "poi_name": "",
+            "first_chapter": "全书枚举",
+            "traits": ew.get("traits") or "",
+            "mentions": count_hits(wname),
+        })
+    medicines = extra_ip.get("medicines") or []
+    misc_items = extra_ip.get("items") or []
+    foods = extra_ip.get("foods") or []
+    prices = extra_ip.get("prices") or {"secular": [], "samsara": [], "tiers": []}
+
     out = {
         "meta": {
-            "version": "v7.7.1",
+            "version": "v7.8.0",
             "weapons_count": len(weapons),
             "manuals_count": len(manuals),
+            "medicines_count": len(medicines),
+            "items_count": len(misc_items),
+            "foods_count": len(foods),
             "ranking_volumes": len(rankings),
             "factions_count": len(factions),
-            "note": "v7.7.1 全书 8 卷榜单精确对齐版（零原文段落）。",
+            "note": "v7.8.0 百物图鉴与全书物价善功全量收录版（零原文段落）。",
         },
         "arsenal": {
             "weapons": weapons,
             "manuals": manuals,
+            "medicines": medicines,
+            "items": misc_items,
+            "foods": foods,
+            "prices": prices,
             "excluded_note": lore.get("artifacts_and_laws", {}).get("excluded_non_canon_note", ""),
         },
         "rankings": rankings,

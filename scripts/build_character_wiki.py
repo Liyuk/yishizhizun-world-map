@@ -1249,7 +1249,20 @@ def main():
     chapters = load_chapters()
     print(f"Loaded {len(pois)} POIs and {len(chapters)} chapters.")
 
-    base_chars = CURATED_CHARS + GROK_EXPANDED_CHARS
+    base_chars = list(CURATED_CHARS) + list(GROK_EXPANDED_CHARS)
+    extra_chars_path = ROOT / "data" / "grok_extra_chars.json"
+    if extra_chars_path.is_file():
+        known_char_names = set()
+        for ec in base_chars:
+            known_char_names.add(ec["name"])
+            for al in ec.get("aliases") or []:
+                known_char_names.add(al)
+        for ec in json.loads(extra_chars_path.read_text(encoding="utf-8")):
+            if ec["name"] not in known_char_names:
+                base_chars.append(ec)
+                known_char_names.add(ec["name"])
+    grok_narr_path = ROOT / "data" / "grok_career_narratives.json"
+    grok_narratives = json.loads(grok_narr_path.read_text(encoding="utf-8")) if grok_narr_path.is_file() else {}
     known_names = set()
     for ch in base_chars:
         known_names.add(ch["name"])
@@ -1557,9 +1570,10 @@ def main():
             loc_str = "、".join(x["poi_name"] for x in slocs) if slocs else "诸界隐秘之地"
             comp_str = "、".join(scomps) if scomps else "独立行事"
             kc_str = "、".join(f"《{t}》" for t in top_kc) if top_kc else ""
-            narr = f"在「{vtitle}」（{vera}）阶段，共登场 {vs['chaps']} 章（提及 {vs['mentions']} 次），主要现身于{loc_str}，同章交集较多的人物为{comp_str}。"
-            if kc_str:
-                narr += f"关键节点章节包括{kc_str}。"
+            narr = grok_narratives.get(c["name"], {}).get(str(vn)) or (
+                f"在「{vtitle}」（{vera}）阶段，共登场 {vs['chaps']} 章（提及 {vs['mentions']} 次），主要现身于{loc_str}，同章交集较多的人物为{comp_str}。"
+                + (f"关键节点章节包括{kc_str}。" if kc_str else "")
+            )
             career_stages.append({
                 "volume": vn,
                 "vol_title": vtitle,

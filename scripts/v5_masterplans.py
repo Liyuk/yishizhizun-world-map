@@ -305,6 +305,7 @@ def add_six_new_l2_interiors(interiors: dict) -> dict:
             {"id": "zw_cliff_arena", "name": "悬崖太极演武台", "layer": "sect", "sprite": sp("l2_dharma_hall"), "scale": 0.92, "u": 0.20, "v": 0.37, "first_chapter": "第3卷第22章", "desc": "挑出云海的太极石坪，弟子演练剑阵之所。"},
             {"id": "zw_east_yard", "name": "掌教与弟子道院", "layer": "clan", "sprite": sp("l2_courtyard_quarters"), "scale": 0.88, "u": 0.83, "v": 0.53, "first_chapter": "第2卷第42章", "desc": "张远山、符真真等门人清修居所。"},
             {"id": "zw_west_yard", "name": "真武西院", "layer": "clan", "sprite": sp("l2_courtyard_quarters"), "scale": 0.84, "u": 0.14, "v": 0.73, "first_chapter": "第2卷第41章", "desc": "山下接引来客之清幽偏院。"},
+            {"id": "zw_zhangshi", "name": "张氏府", "layer": "clan", "sprite": sp("l2_imperial_yamen"), "scale": 0.84, "u": 0.30, "v": 0.72, "first_chapter": "第3卷第12章", "desc": "真武一带世家张氏宅第，六扇门总捕头一线亦有关联。"},
         ],
         "paths": [[[0.47, 0.80], [0.50, 0.56], [0.57, 0.28], [0.84, 0.21]], [[0.57, 0.28], [0.20, 0.37]], [[0.50, 0.56], [0.83, 0.53]], [[0.47, 0.80], [0.14, 0.73]]],
     }

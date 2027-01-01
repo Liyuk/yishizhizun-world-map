@@ -112,6 +112,10 @@ HEAVEN_POS = {
 UNDERWORLD_POS = {
     "poi_u_huangquan": (0.18, 0.42),
     "poi_u_xuehai": (0.28, 0.72),
+    "poi_u_minghai": (0.15, 0.78),
+    "poi_u_xuehuang": (0.36, 0.56),
+    "poi_u_suming": (0.62, 0.44),
+    "poi_u_mengjing": (0.66, 0.78),
     "poi_u_luofeng": (0.50, 0.18),
     "poi_u_redmt": (0.45, 0.82),
     "poi_u_origin": (0.76, 0.24),
@@ -951,6 +955,182 @@ def main():
             "travel_days": 0.0,
         })
         existing_pairs.add(key)
+
+    # Phase 3: Full 1,397-chapter Grok Geography & Town Expansion (42 POIs + 宁州 + 11 L2 buildings)
+    if "zone_ningzhou" not in existing_rids:
+        regions.append({
+            "id": "zone_ningzhou",
+            "name": "宁州",
+            "short_name": "宁州",
+            "layer": "real_world",
+            "plane": "real",
+            "zone_polygon": [[0.60, 0.56], [0.68, 0.56], [0.68, 0.65], [0.60, 0.65]],
+            "summary": "大晋东部州域，卷三开篇及江芷微线索所涉地域（全书提及 21 次）。",
+        })
+        existing_rids.add("zone_ningzhou")
+        reg_plane["zone_ningzhou"] = "real"
+
+    full_geo_pois = [
+        # --- 3 Real-World Towns / Cities ---
+        ("poi_hongrizhen", "红日镇", "zone_huanzhou_longxi", "real", "city", "city", "l2_courtyard_quarters", 0.57, 0.55, None, "第1卷第81章", "孟奇下山后长期落脚的周郡边镇，市井、魔坟与齐正言线重要锚点（51次/29章）。", "蓄气—开窍", "大晋"),
+        ("poi_shangying", "上营城", "zone_beizhou", "real", "city", "city", "bldg_prefecture_city", 0.54, 0.25, None, "第4卷第260章", "北地边城重镇，孟奇北行刷声望与军镇交接之所。", "外景—法身", "北周"),
+        ("poi_luocheng", "罗城", "zone_zhongzhou", "real", "city", "city", "bldg_water_city", 0.63, 0.45, None, "第6卷第76章", "碧月剑仙、调虎离山等情节反复出现的城池（19次/17章）。", "法身—传说", "大晋"),
+        # --- 7 East Sea & Overseas Islands ---
+        ("poi_shijuedao", "十绝岛", "zone_east_sea", "real", "dungeon", "ruin", "bldg_sea_island", 0.96, 0.62, None, "第6卷第40章", "海外仙岛，夜帝与十绝阵核心舞台（31次/11章）。", "法身—传说", "海外"),
+        ("poi_qianlidao", "潜离岛", "zone_east_sea", "real", "dungeon", "ruin", "bldg_sea_island", 0.89, 0.47, None, "第4卷第115章", "东海岛屿，何九灵堂异变发生地（13次/6章）。", "外景", "东海"),
+        ("poi_changhuadao", "长华岛", "zone_east_sea", "real", "dungeon", "ruin", "bldg_sea_island", 0.95, 0.45, None, "第6卷第39章", "海外仙境岛屿，承接十绝岛前后航线（12次/4章）。", "法身", "海外"),
+        ("poi_tianyidao", "天一岛", "zone_east_sea", "real", "dungeon", "ruin", "bldg_sea_island", 0.96, 0.55, None, "第6卷第80章", "扶桑古树与炼制之事所在海外岛屿。", "法身—传说", "海外"),
+        ("poi_chixiadao", "赤霞岛", "zone_east_sea", "real", "dungeon", "ruin", "bldg_sea_island", 0.93, 0.36, None, "第6卷第42章", "海外岛链配岛，夜帝一线所涉。", "法身", "海外"),
+        ("poi_guijianchou", "鬼见愁岛", "zone_east_sea", "real", "dungeon", "ruin", "bldg_sea_island", 0.86, 0.82, None, "第6卷第52章", "东海之约与血月异象所在之险岛。", "法身—传说", "东海"),
+        ("poi_xiaodao", "霄岛", "zone_east_sea", "real", "dungeon", "ruin", "bldg_sea_island", 0.96, 0.72, None, "第6卷第38章", "跨卷反复出现的海外仙岛（38次/24章）。", "法身—造化", "海外"),
+        # --- 9 Real-World Mountains / Rivers / Lakes ---
+        ("poi_dangshan", "砀山", "zone_zhongzhou", "real", "dungeon", "ruin", "bldg_ancient_ruin", 0.49, 0.47, None, "第3卷第180章", "中原名山，跨卷多次出现（42次/9章）。", "外景—法身", "中原"),
+        ("poi_yanyushan", "烟雨山", "zone_jiangdong", "real", "dungeon", "ruin", "bldg_ancient_ruin", 0.73, 0.68, None, "第3卷第150章", "江东名山，十里天秀与初见何九之地（14次/10章）。", "外景", "江东"),
+        ("poi_longyanshan", "龙岩山", "zone_qinzhou", "real", "dungeon", "ruin", "bldg_ancient_ruin", 0.40, 0.56, None, "第3卷第183章", "秦州龙岩城外险山，人榜排位与将计就计发生地。", "外景", "秦州"),
+        ("poi_nujiang", "怒江", "zone_south_wildlands", "real", "pass", "ruin", "prop_stone_bridge", 0.52, 0.79, None, "第4卷第200章", "南境湍急大江，顽石真人请托与神魔传闻所涉（19次/10章）。", "外景—法身", "南荒"),
+        ("poi_dixianhu", "地仙湖", "zone_jiangdong", "real", "dungeon", "ruin", "bldg_langya_lake", 0.78, 0.58, None, "第4卷第210章", "神秘大湖，杨戬去向与因果线索所涉（17次/7章）。", "外景—法身", "江东"),
+        ("poi_tianzhushan", "天柱山", "zone_zhongzhou", "real", "dungeon", "ruin", "bldg_ancient_ruin", 0.51, 0.37, None, "第6卷第110章", "不死妖神一线所在巍峨神山（20次/7章）。", "法身—传说", "中原"),
+        ("poi_meishan", "梅山", "zone_beizhou", "real", "dungeon", "ruin", "bldg_ancient_ruin", 0.60, 0.24, None, "第6卷第120章", "大能余波与梅山一脉因果所涉之山。", "法身—传说", "北周"),
+        ("poi_fahualin", "法华林", "zone_zhongzhou", "real", "dungeon", "ruin", "bldg_liuli_pagoda", 0.46, 0.42, None, "第7卷第45章", "一身挡四使大战发生之佛门古林（21次/11章）。", "法身—传说", "佛门"),
+        ("poi_chengtianshan", "撑天神山", "zone_kunlun_snow", "real", "dungeon", "ruin", "bldg_jianmu_pillar", 0.14, 0.24, None, "第7卷第60章", "历经波劫与四剑并立所涉之太古神山。", "传说—造化", "上古"),
+        # --- 11 Real-World Sects / Estates / Ruins ---
+        ("poi_xueshengong", "雪神宫", "zone_steppe", "real", "sect", "sect", "bldg_daoist_palace", 0.38, 0.14, None, "第1卷第58章", "北地古老宫观势力，关联十二相神与雪神掌（64次/21章）。", "外景—法身", "北地"),
+        ("poi_jinguangdong", "金光洞", "zone_kunlun_snow", "real", "dungeon", "ruin", "l2_secret_cave", 0.21, 0.20, None, "第4卷第91章", "玉虚一脉洞府遗迹（57次/21章）。", "外景—法身", "道门"),
+        ("poi_jushenzhuang", "聚神庄", "zone_jiangdong", "real", "clan", "clan", "l2_courtyard_quarters", 0.70, 0.73, None, "第3卷第145章", "九乡一带重要庄院（52次/16章）。", "外景", "世家"),
+        ("poi_xingyunzhuang", "兴云庄", "zone_jiangdong", "real", "clan", "clan", "l2_courtyard_quarters", 0.76, 0.63, None, "第3卷第237章", "兴云之宴与十里天秀发生地（38次/19章）。", "外景", "世家"),
+        ("poi_huangfuzhuang", "皇甫庄", "zone_beizhou", "real", "clan", "clan", "l2_courtyard_quarters", 0.67, 0.28, None, "第3卷第223章", "皇甫庄主与皇甫夫人坐镇，雪夜一线舞台（22次/7章）。", "外景—法身", "北周"),
+        ("poi_yuanjuesi", "圆觉寺", "zone_zhongzhou", "real", "sect", "sect", "bldg_liuli_pagoda", 0.56, 0.43, None, "第3卷第110章", "中原佛门古刹（11次/3章）。", "外景", "佛门"),
+        ("poi_huguoguan", "护国观", "zone_zhongzhou", "real", "sect", "sect", "bldg_daoist_palace", 0.62, 0.39, None, "第6卷第180章", "大晋皇朝护国道观，涉神仙业位图与观想元始（28次/6章）。", "法身—传说", "大晋"),
+        ("poi_dasheng_yifu", "大圣遗府", "zone_south_wildlands", "real", "dungeon", "ruin", "bldg_ancient_ruin", 0.60, 0.76, None, "第7卷第55章", "九头大圣一线之古老妖族遗府。", "传说—造化", "妖族"),
+        ("poi_jiutouchong_dong", "九头虫洞府", "zone_south_wildlands", "real", "dungeon", "ruin", "l2_secret_cave", 0.56, 0.82, None, "第7卷第58章", "九头大圣遗藏洞府。", "法身—传说", "妖族"),
+        ("poi_qinghui_shimiao", "青灰石庙", "zone_hanhai", "real", "dungeon", "ruin", "bldg_ancient_ruin", 0.29, 0.58, None, "第7卷第68章", "荒野中神秘古老石庙（16次/5章）。", "传说—彼岸", "未知"),
+        ("poi_yuqinggong", "玉清宫", "zone_kunlun_snow", "real", "sect", "sect", "bldg_daoist_palace", 0.17, 0.31, None, "第6卷第1章", "道门玉清一脉圣地宫观（14次/7章）。", "造化—彼岸", "道门"),
+        # --- 8 Cosmos / Multiverse Nodes ---
+        ("poi_mw_wanjie_mall", "万界商城", "multiverse_samsara", "cosmos", "city", "city", "bldg_imperial_capital", None, None, (0.24, 0.28), "第6卷第151章", "贯穿卷6–9的跨界交易枢纽，附万界论坛与武林驿（49次/26章）。", "全境", "诸天"),
+        ("poi_mw_28realms", "二十八界", "multiverse_worlds", "cosmos", "dungeon", "ruin", "bldg_ancient_ruin", None, None, (0.25, 0.28), "第6卷第40章", "诸天二十八界格局节点（50次/31章）。", "法身—彼岸", "诸天"),
+        ("poi_mw_liuli", "琉璃世界", "multiverse_worlds", "cosmos", "sect", "sect", "bldg_vajra_temple", None, None, (0.78, 0.68), "第4卷第230章", "佛门药师琉璃净土（19次/16章）。", "造化—彼岸", "佛门"),
+        ("poi_mw_feixiang", "非想界", "multiverse_worlds", "cosmos", "sect", "sect", "bldg_daoist_palace", None, None, (0.22, 0.72), "第6卷第190章", "佛门天界之一（11次/8章）。", "传说—彼岸", "佛门"),
+        ("poi_mw_emeng", "噩梦世界", "multiverse_dungeons", "cosmos", "dungeon", "ruin", "prop_jiuyou_rift", None, None, (0.68, 0.32), "第7卷第42章", "六道轮回高危噩梦副本（26次/5章）。", "法身—传说", "六道"),
+        ("poi_mw_kunlunjie", "昆仑界", "multiverse_worlds", "cosmos", "sect", "sect", "bldg_daoist_palace", None, None, (0.50, 0.16), "第8卷第10章", "新纪元昆仑位面（14次/10章）。", "传说—彼岸", "玉虚"),
+        ("poi_mw_xumishan", "须弥山", "multiverse_worlds", "cosmos", "sect", "sect", "bldg_liuli_pagoda", None, None, (0.82, 0.20), "第3卷第190章", "佛门宇宙神山（14次/13章）。", "造化—彼岸", "佛门"),
+        ("poi_mw_suse", "素色云界", "multiverse_worlds", "cosmos", "dungeon", "ruin", "bldg_daoist_palace", None, None, (0.50, 0.84), "第7卷第120章", "后期特殊界域（12次/8章）。", "传说—彼岸", "道门"),
+        # --- 4 Underworld Nodes ---
+        ("poi_u_minghai", "冥海", "underworld_jiuyou", "underworld", "dungeon", "ruin", "bldg_sea_island", UNDERWORLD_POS["poi_u_minghai"][0], UNDERWORLD_POS["poi_u_minghai"][1], None, "第1卷第15章", "九幽幽冥之海，贯通全书多卷（36次/25章）。", "法身—彼岸", "九幽"),
+        ("poi_u_xuehuang", "血黄长河", "underworld_jiuyou", "underworld", "dungeon", "ruin", "prop_jiuyou_rift", UNDERWORLD_POS["poi_u_xuehuang"][0], UNDERWORLD_POS["poi_u_xuehuang"][1], None, "第4卷第280章", "幽冥血黄长河（23次/14章）。", "传说—彼岸", "九幽"),
+        ("poi_u_suming", "宿命之河", "underworld_jiuyou", "underworld", "dungeon", "ruin", "bldg_jianmu_pillar", UNDERWORLD_POS["poi_u_suming"][0], UNDERWORLD_POS["poi_u_suming"][1], None, "第7卷第80章", "牵涉众生宿命与一线生机之神秘长河（41次/6章）。", "造化—彼岸", "九幽"),
+        ("poi_u_mengjing", "梦境地府", "underworld_jiuyou", "underworld", "dungeon", "ruin", "bldg_ancient_ruin", UNDERWORLD_POS["poi_u_mengjing"][0], UNDERWORLD_POS["poi_u_mengjing"][1], None, "第6卷第160章", "王家隐脉与地府幻境交汇处。", "法身—造化", "九幽"),
+    ]
+    for pid, pname, rid, pl, cat, layer, sk, u, v, local_uv, ch, note, rtier, fac in full_geo_pois:
+        if pid in poi_by_id or rid not in reg_by_id:
+            continue
+        sp_path = f"../assets/v3/sprites/{sk}.png"
+        if not (ROOT / "assets" / "v3" / "sprites" / f"{sk}.png").exists():
+            sp_path = v5_sp(sk)
+        if pl == "cosmos" and local_uv:
+            bx, by, bw, bh = reg_by_id[rid]["box"]
+            lu, lv = local_uv
+            px, py = round(bx + bw * lu), round(by + bh * lv)
+        else:
+            lu, lv = None, None
+            px, py = round(W * u), round(H * v)
+        np_obj = {
+            "id": pid,
+            "name": pname,
+            "region_id": rid,
+            "plane": pl,
+            "category": cat,
+            "building_layer": layer,
+            "sprite_key": sk,
+            "sprite": sp_path,
+            "sprite_scale": 0.84 if pl == "real" else 0.90,
+            "x": px,
+            "y": py,
+            "first_chapter": ch,
+            "canon_note": note,
+            "realm_tier": rtier,
+            "faction": fac,
+            "tier": 2,
+            "has_interior": False,
+        }
+        if lu is not None:
+            np_obj["local_x"] = lu
+            np_obj["local_y"] = lv
+        pois.append(np_obj)
+        poi_by_id[pid] = np_obj
+        pmap[pid] = np_obj
+
+    full_geo_links = [
+        ("poi_u_huangquan", "poi_u_minghai", "mountain_trail", "黄泉入冥海"),
+        ("poi_u_minghai", "poi_u_xuehai", "mountain_trail", "冥海血潮"),
+        ("poi_u_xuehai", "poi_u_xuehuang", "mountain_trail", "血黄支流"),
+        ("poi_u_xuehuang", "poi_u_suming", "mountain_trail", "宿命之渡"),
+        ("poi_u_suming", "poi_u_mengjing", "mountain_trail", "梦境幽径"),
+        ("poi_u_mengjing", "poi_u_dizang", "mountain_trail", "净土接引"),
+        ("poi_ms_plaza", "poi_mw_wanjie_mall", "dimensional_portal", "万界商城传送"),
+        ("poi_mw_hub", "poi_mw_28realms", "dimensional_portal", "二十八界通道"),
+        ("poi_mw_hub", "poi_mw_liuli", "dimensional_portal", "琉璃净土"),
+        ("poi_mw_hub", "poi_mw_feixiang", "dimensional_portal", "非想天界"),
+        ("poi_mw_hub", "poi_mw_kunlunjie", "dimensional_portal", "昆仑界门"),
+        ("poi_mw_hub", "poi_mw_xumishan", "dimensional_portal", "须弥佛国"),
+        ("poi_mw_hub", "poi_mw_suse", "dimensional_portal", "素色云界"),
+        ("poi_donghai_jianzhuang", "poi_qianlidao", "sea_route", "潜离航线"),
+        ("poi_sanxiandao", "poi_shijuedao", "sea_route", "十绝航道"),
+        ("poi_shijuedao", "poi_tianyidao", "sea_route", "天一航线"),
+        ("poi_shijuedao", "poi_xiaodao", "sea_route", "霄岛航线"),
+        ("poi_sanxiandao", "poi_changhuadao", "sea_route", "长华航线"),
+        ("poi_tieyilou", "poi_chixiadao", "sea_route", "赤霞航线"),
+        ("poi_haiyan", "poi_guijianchou", "sea_route", "鬼见愁海域"),
+    ]
+    for idx, (u_id, v_id, rtype, rlabel) in enumerate(full_geo_links):
+        key = frozenset((u_id, v_id))
+        if key in existing_pairs or u_id not in poi_by_id or v_id not in poi_by_id:
+            continue
+        pa, pb = poi_by_id[u_id], poi_by_id[v_id]
+        routes.append({
+            "id": f"rt_geo_full_{idx + 1:02d}",
+            "from": u_id,
+            "to": v_id,
+            "from_plane": pa["plane"],
+            "to_plane": pb["plane"],
+            "type": rtype,
+            "label": rlabel,
+            "waypoints": [[pa["x"], pa["y"]], [pb["x"], pb["y"]]],
+            "distance_li": 0,
+            "travel_days": 0.0,
+        })
+        existing_pairs.add(key)
+
+    # Inject 11 additional canon buildings into existing L2 interior maps (deduped by name)
+    extra_l2_bldgs = {
+        "poi_shendu": [
+            {"id": "sd_jinwangfu", "name": "晋王府", "layer": "clan", "sprite": v5_sp("l2_imperial_yamen"), "scale": 0.88, "u": 0.24, "v": 0.66, "first_chapter": "第3卷第323章", "desc": "大晋三皇子晋王赵恒在神都府邸（25次/11章）。"},
+            {"id": "sd_taizifu", "name": "太子府", "layer": "clan", "sprite": v5_sp("l2_imperial_yamen"), "scale": 0.88, "u": 0.72, "v": 0.34, "first_chapter": "第3卷第29章", "desc": "神都东宫太子府邸，夺嫡风波核心。"},
+            {"id": "sd_sihuangzi", "name": "四皇子府", "layer": "clan", "sprite": v5_sp("l2_courtyard_quarters"), "scale": 0.84, "u": 0.80, "v": 0.44, "first_chapter": "第3卷第30章", "desc": "大晋四皇子府邸。"},
+            {"id": "sd_weiwangfu", "name": "魏王府", "layer": "clan", "sprite": v5_sp("l2_courtyard_quarters"), "scale": 0.86, "u": 0.16, "v": 0.56, "first_chapter": "第3卷第88章", "desc": "神都魏王府邸，跨卷多次出现。"},
+            {"id": "sd_shenwei", "name": "神威侯府", "layer": "clan", "sprite": v5_sp("l2_courtyard_quarters"), "scale": 0.84, "u": 0.82, "v": 0.64, "first_chapter": "第3卷第165章", "desc": "神威侯府邸，负尽狂名一线。"},
+            {"id": "sd_huanhou", "name": "桓侯府", "layer": "clan", "sprite": v5_sp("l2_courtyard_quarters"), "scale": 0.84, "u": 0.44, "v": 0.82, "first_chapter": "第3卷第329章", "desc": "神都桓侯府邸，圣皇魔令一线。"},
+            {"id": "sd_qinzheng", "name": "勤政殿", "layer": "city", "sprite": v5_sp("l2_main_hall"), "scale": 0.90, "u": 0.58, "v": 0.28, "first_chapter": "第3卷第36章", "desc": "神都宫城内大晋天子批政之殿。"},
+            {"id": "sd_liushoufu", "name": "留守府", "layer": "city", "sprite": v5_sp("l2_imperial_yamen"), "scale": 0.86, "u": 0.26, "v": 0.22, "first_chapter": "第3卷第282章", "desc": "官署重府，大宁与异人一线所涉（29次/12章）。"},
+        ],
+        "poi_shaolin": [
+            {"id": "sl_yanwu", "name": "演武大殿", "layer": "sect", "sprite": v5_sp("l2_dharma_hall"), "scale": 0.90, "u": 0.48, "v": 0.70, "first_chapter": "第1卷第21章", "desc": "少林弟子比武较技与武学演练大殿（18次/4章）。"},
+        ],
+        "poi_langya": [
+            {"id": "ly_ruanfu", "name": "阮府", "layer": "clan", "sprite": v5_sp("l2_imperial_yamen"), "scale": 0.92, "u": 0.68, "v": 0.56, "first_chapter": "第3卷第17章", "desc": "琅琊阮氏核心府邸，阮玉书家族所在。"},
+        ],
+        "poi_yuxugong": [
+            {"id": "yx_yuqing", "name": "玉清殿", "layer": "sect", "sprite": v5_sp("bldg_daoist_palace"), "scale": 0.94, "u": 0.50, "v": 0.26, "first_chapter": "第7卷第22章", "desc": "玉虚宫核心道殿，元始一脉无上法理所在（32次/17章）。"},
+        ],
+    }
+    for tpid, new_bs in extra_l2_bldgs.items():
+        im = interiors.get(tpid)
+        if not im:
+            continue
+        existing_bnames = {b.get("name", "") for b in im.get("buildings", [])}
+        for nb in new_bs:
+            if nb["name"] not in existing_bnames:
+                im.setdefault("buildings", []).append(nb)
+                existing_bnames.add(nb["name"])
 
     # Merge non-verbatim canon metadata enrichment (if generated)
     enrich_path = ROOT / "data" / "canon_enrichment.json"

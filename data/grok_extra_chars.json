@@ -1,0 +1,972 @@
+[
+  {
+    "name": "百花夫人",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷4「幻焉？真焉？」一线江湖女修，与毒手先生、端木楼主同场（原著出现：卷4，69次/10章）",
+    "curated_relations": []
+  },
+  {
+    "name": "百丈道人",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷3「绝世」高手、夜守残垣一线的道人（原著出现：卷3，53次/6章）",
+    "curated_relations": []
+  },
+  {
+    "name": "红线夫人",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷3雪夜、皇甫庄一线女修（原著出现：卷3,卷4，51次/9章）",
+    "curated_relations": []
+  },
+  {
+    "name": "赤霞道人",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷4元磁之域一线道人（原著出现：卷4，37次/5章）",
+    "curated_relations": []
+  },
+  {
+    "name": "天命道人",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "持「悉由命定」之说的道人（含「天命道长」）（原著出现：卷3,卷4,卷6，35次/11章）",
+    "curated_relations": []
+  },
+  {
+    "name": "费正涛",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷6传道诸界、拜师一线人物（原著出现：卷6，28次/6章）",
+    "curated_relations": []
+  },
+  {
+    "name": "长孙景",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷3「三个消息」「纵论」中出场的江湖人物（原著出现：卷3，23次/6章）",
+    "curated_relations": []
+  },
+  {
+    "name": "离殇公子",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷6「不诉离殇」、夜帝一线人物（原著出现：卷6，23次/12章）",
+    "curated_relations": []
+  },
+  {
+    "name": "戒杀道人",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷3「戒杀」一线道人，与天命道人先后出场（原著出现：卷3,卷4,卷5，22次/7章）",
+    "curated_relations": []
+  },
+  {
+    "name": "皇甫夫人",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "皇甫庄女主人，雪夜一线（原著出现：卷3，21次/6章）",
+    "curated_relations": []
+  },
+  {
+    "name": "皇甫庄主",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "皇甫庄之主，雪夜一线（原著出现：卷3，8次/5章）",
+    "curated_relations": []
+  },
+  {
+    "name": "邱非",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "邺都「诡异的尸体」案相关人物（原著出现：卷3，20次/8章）",
+    "curated_relations": []
+  },
+  {
+    "name": "上官横",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷3「江湖多苦」一线人物（原著出现：卷3，17次/7章）",
+    "curated_relations": []
+  },
+  {
+    "name": "米子敬",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷3刀法指点一线人物（原著出现：卷3，16次/9章）",
+    "curated_relations": []
+  },
+  {
+    "name": "左寒风",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "大宁、巫术人偶一线人物（原著出现：卷3，16次/10章）",
+    "curated_relations": []
+  },
+  {
+    "name": "守拙道人",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷1少林前后出场的道人（原著出现：卷1,卷3，15次/3章）",
+    "curated_relations": []
+  },
+  {
+    "name": "守静道人",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "道人，卷1至卷6间有出场（原著出现：卷1,卷4,卷6，7次/7章）",
+    "curated_relations": []
+  },
+  {
+    "name": "不仁楼楼主",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "不仁楼之主，狂客与狂刀一线（原著出现：卷4,卷5，15次/8章）",
+    "curated_relations": []
+  },
+  {
+    "name": "柳漱玉",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷3总捕头一线相关人物（原著出现：卷3,卷4，14次/8章）",
+    "curated_relations": []
+  },
+  {
+    "name": "张家老祖",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷4请柬、作弊一线的张家老祖（原著出现：卷4，14次/3章）",
+    "curated_relations": []
+  },
+  {
+    "name": "月落先生",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷7九头大圣、妖族一线人物（原著出现：卷7，14次/9章）",
+    "curated_relations": []
+  },
+  {
+    "name": "费正青",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷1市井、六扇门一线人物（含「费总捕头」）（原著出现：卷1，13次/5章）",
+    "curated_relations": []
+  },
+  {
+    "name": "尤同光",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "白衣剑神事件相关江湖人物（原著出现：卷1,卷2，13次/7章）",
+    "curated_relations": []
+  },
+  {
+    "name": "俞景华",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷7神魔级、大周防卫手册一线人物（原著出现：卷7，13次/5章）",
+    "curated_relations": []
+  },
+  {
+    "name": "毒手先生",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷4「仇人见面」、炉鼎一线人物（原著出现：卷4，12次/5章）",
+    "curated_relations": []
+  },
+  {
+    "name": "司马总捕头",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "六扇门总捕头一级人物（原著出现：卷4,卷6，12次/8章）",
+    "curated_relations": []
+  },
+  {
+    "name": "单秀眉",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷3围观、招揽一线女修（原著出现：卷3，11次/7章）",
+    "curated_relations": []
+  },
+  {
+    "name": "吕见",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷3「青衫薄」一线人物（含「青衫公子」）（原著出现：卷3,卷4，11次/5章）",
+    "curated_relations": []
+  },
+  {
+    "name": "血杀道人",
+    "aliases": [],
+    "camp": "佛门圣地",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷7「愿者上钩」、佛祖当年一线道人（原著出现：卷7，11次/5章）",
+    "curated_relations": []
+  },
+  {
+    "name": "许玄",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷6横渡星河、宿世姻缘一线人物（原著出现：卷6，10次/6章）",
+    "curated_relations": []
+  },
+  {
+    "name": "吴季真",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷4过门而不入、狂客与狂刀一线（原著出现：卷4，9次/4章）",
+    "curated_relations": []
+  },
+  {
+    "name": "刘泽君",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷4「有缘」、卷6冰雪仙宫一线（原著出现：卷4,卷6，9次/4章）",
+    "curated_relations": []
+  },
+  {
+    "name": "古越",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷7妖族、九头大圣一线人物（原著出现：卷7，9次/4章）",
+    "curated_relations": []
+  },
+  {
+    "name": "上官寒",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷3天外奇石一线人物（原著出现：卷3，8次/4章）",
+    "curated_relations": []
+  },
+  {
+    "name": "乌琴心",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷3天外奇石一线人物（原著出现：卷3，8次/5章）",
+    "curated_relations": []
+  },
+  {
+    "name": "明虚",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷4风波起、因果缠身一线（原著出现：卷4，8次/3章）",
+    "curated_relations": []
+  },
+  {
+    "name": "公羊增",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷4上营、杀之无罪一线人物（原著出现：卷4，8次/5章）",
+    "curated_relations": []
+  },
+  {
+    "name": "苗聪",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷4枭雄一线，后有「疯狂的苗聪」（原著出现：卷4，8次/5章）",
+    "curated_relations": []
+  },
+  {
+    "name": "苗虎",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷4打草惊蛇一线，与苗聪同弧（原著出现：卷4，6次/5章）",
+    "curated_relations": []
+  },
+  {
+    "name": "刘韵陶",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷4经验一线、卷6仍有出场（原著出现：卷4,卷6，8次/6章）",
+    "curated_relations": []
+  },
+  {
+    "name": "朱龙真人",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷8明霞仙子、天尊降临一线真人（原著出现：卷8，8次/2章）",
+    "curated_relations": []
+  },
+  {
+    "name": "宁几",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷3切磋、剑法扬威一线人物（原著出现：卷3，7次/5章）",
+    "curated_relations": []
+  },
+  {
+    "name": "谢弦",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷4机关术、上古练气士一线（原著出现：卷4，7次/3章）",
+    "curated_relations": []
+  },
+  {
+    "name": "卢江",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷4知进退、合纵连横一线（原著出现：卷4，7次/3章）",
+    "curated_relations": []
+  },
+  {
+    "name": "罗睺",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "上古魔祖，卷4他心通、震撼消息中被提及（原著出现：卷4，7次/4章）",
+    "curated_relations": []
+  },
+  {
+    "name": "云集真人",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷7耽搁一下、一步一劫一线真人（原著出现：卷7，7次/5章）",
+    "curated_relations": []
+  },
+  {
+    "name": "孙武",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷7「孙武之见」一线人物（原著出现：卷7,卷8，7次/3章）",
+    "curated_relations": []
+  },
+  {
+    "name": "明霞仙子",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷8开篇核心女修（原著出现：卷8，7次/2章）",
+    "curated_relations": []
+  },
+  {
+    "name": "华纶",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷3切磋、病急乱投医一线（原著出现：卷3，6次/5章）",
+    "curated_relations": []
+  },
+  {
+    "name": "萧镇海",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷3剑快近音、喂招一线剑客（原著出现：卷3，6次/4章）",
+    "curated_relations": []
+  },
+  {
+    "name": "越子倾",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷3真实不虚、卷7人不可貌相一线（原著出现：卷3,卷7，6次/4章）",
+    "curated_relations": []
+  },
+  {
+    "name": "厉行空",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷3北街、两名护法一线（原著出现：卷3，6次/3章）",
+    "curated_relations": []
+  },
+  {
+    "name": "左依倩",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷3江湖骗子小孟一线人物（原著出现：卷3，6次/3章）",
+    "curated_relations": []
+  },
+  {
+    "name": "白老夫人",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷3两份请帖一线（原著出现：卷3，6次/2章）",
+    "curated_relations": []
+  },
+  {
+    "name": "大日散人",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷4开篇奸诈、终下黑手一线散人（原著出现：卷4，6次/6章）",
+    "curated_relations": []
+  },
+  {
+    "name": "周秋山",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷4知进退、另辟蹊径一线（原著出现：卷4，6次/4章）",
+    "curated_relations": []
+  },
+  {
+    "name": "田横",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷4刷声望、三策除危一线（原著出现：卷4，6次/3章）",
+    "curated_relations": []
+  },
+  {
+    "name": "愚僧大师",
+    "aliases": [],
+    "camp": "佛门圣地",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷4被推迟的缘分、主动逼迫一线僧人（原著出现：卷4，6次/6章）",
+    "curated_relations": []
+  },
+  {
+    "name": "张东海",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷4宣传手法、证据一线人物（原著出现：卷4，6次/2章）",
+    "curated_relations": []
+  },
+  {
+    "name": "宋蒹葭",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷6四帝成员一线（原著出现：卷6，6次/2章）",
+    "curated_relations": []
+  },
+  {
+    "name": "焦离",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷7神魔级、打探一线（原著出现：卷7，6次/3章）",
+    "curated_relations": []
+  },
+  {
+    "name": "毕重德",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷7耽搁一下、一步一劫一线（原著出现：卷7，6次/5章）",
+    "curated_relations": []
+  },
+  {
+    "name": "夏秀",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷8明霞仙子一线人物（原著出现：卷8，6次/5章）",
+    "curated_relations": []
+  },
+  {
+    "name": "饿鬼散人",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷3入神都时出场的散人（原著出现：卷3，5次/1章）",
+    "curated_relations": []
+  },
+  {
+    "name": "顽石真君",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷4两大邪魔之一（原著出现：卷4，5次/3章）",
+    "curated_relations": []
+  },
+  {
+    "name": "王家老祖",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷4两道因果一线的王家老祖（原著出现：卷4，4次/1章）",
+    "curated_relations": []
+  },
+  {
+    "name": "法证大师",
+    "aliases": [],
+    "camp": "佛门圣地",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷4何九异常、剑庄支脉一线僧人（原著出现：卷4，4次/2章）",
+    "curated_relations": []
+  },
+  {
+    "name": "紫月散人",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷4苍天已死、黄天一线散人（原著出现：卷4，4次/1章）",
+    "curated_relations": []
+  },
+  {
+    "name": "始母元君",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷4梅妃一线元君（原著出现：卷4，4次/2章）",
+    "curated_relations": []
+  },
+  {
+    "name": "玄武道人",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷8明霞仙子、天尊降临一线道人（原著出现：卷8，4次/2章）",
+    "curated_relations": []
+  },
+  {
+    "name": "闭目教主",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷3虚与委蛇一线教主（原著出现：卷3，3次/1章）",
+    "curated_relations": []
+  },
+  {
+    "name": "余生居士",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷4知进退、合纵连横一线居士（原著出现：卷4，3次/2章）",
+    "curated_relations": []
+  },
+  {
+    "name": "端木楼主",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷4毒手请托、幻焉真焉一线楼主（原著出现：卷4，3次/3章）",
+    "curated_relations": []
+  },
+  {
+    "name": "心寂大师",
+    "aliases": [],
+    "camp": "佛门圣地",
+    "faction": "真实界·少林",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "少林僧人，卷1支线核心人物（原著出现：卷1，4次/3章）",
+    "curated_relations": []
+  },
+  {
+    "name": "安国邪",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界·西域",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷2戈壁一线人物，后文仍有出场（原著出现：卷2,卷3,卷4，14次/11章）",
+    "curated_relations": []
+  },
+  {
+    "name": "夏丹丹",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界·西域",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "风云庄一线人物（原著出现：卷2，8次/6章）",
+    "curated_relations": []
+  },
+  {
+    "name": "元孟支",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界·西域",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "沈醉遗产、马匪一线人物（原著出现：卷2，8次/5章）",
+    "curated_relations": []
+  },
+  {
+    "name": "谢酒鬼",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界·西域",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷2西域江湖人物（原著出现：卷2,卷4，7次/7章）",
+    "curated_relations": []
+  },
+  {
+    "name": "陶格斯",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界·西域",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷4调查团成员（原著出现：卷4，12次/5章）",
+    "curated_relations": []
+  },
+  {
+    "name": "巴图",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界·草原",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷3三个消息一线草原人物（原著出现：卷3,卷4，7次/6章）",
+    "curated_relations": []
+  },
+  {
+    "name": "石晓秀",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界·草原",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "卷4金帐奸细一线人物（原著出现：卷4，10次/4章）",
+    "curated_relations": []
+  },
+  {
+    "name": "敖贞",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界·东海",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "龙族，卷6横渡星河、宿世姻缘（原著出现：卷6，15次/6章）",
+    "curated_relations": []
+  },
+  {
+    "name": "敖秦",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界·东海",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "龙族，卷7天之骄子们一线（原著出现：卷7，9次/6章）",
+    "curated_relations": []
+  },
+  {
+    "name": "叶三公子",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界·神都",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "神都叶氏公子，独孤天刀战浑天一线（原著出现：卷3，19次/7章）",
+    "curated_relations": []
+  },
+  {
+    "name": "唐二公子",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界·神都",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "神都唐氏公子（含「唐二爷」「唐姓公子」）（原著出现：卷3，14次/7章）",
+    "curated_relations": []
+  },
+  {
+    "name": "凌大公子",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界·神都",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "神都凌氏公子，刀震四家一线（原著出现：卷3，3次/2章）",
+    "curated_relations": []
+  },
+  {
+    "name": "崔衍",
+    "aliases": [],
+    "camp": "世家江湖",
+    "faction": "真实界·神都",
+    "realm": "江湖人物",
+    "tier": "supporting",
+    "bio": "玉林苑之变一线人物（原著出现：卷3,卷4，10次/4章）",
+    "curated_relations": []
+  },
+  {
+    "name": "闲隐先生",
+    "aliases": [],
+    "camp": "诸天小世界",
+    "faction": "天定城·十二相神世界",
+    "realm": "诸天群雄",
+    "tier": "supporting",
+    "bio": "天定城任务知情者、接引人（原著出现：卷1,卷2，15次/7章）",
+    "curated_relations": []
+  },
+  {
+    "name": "段向非",
+    "aliases": [],
+    "camp": "诸天小世界",
+    "faction": "天定城·十二相神世界",
+    "realm": "诸天群雄",
+    "tier": "supporting",
+    "bio": "天定城一线人物，报酬、两只老狐狸相关（原著出现：卷1,卷2,卷6，21次/8章）",
+    "curated_relations": []
+  },
+  {
+    "name": "申猴先生",
+    "aliases": [],
+    "camp": "诸天小世界",
+    "faction": "天定城·十二相神世界",
+    "realm": "诸天群雄",
+    "tier": "supporting",
+    "bio": "十二相神中的申猴（原著出现：卷1，13次/4章）",
+    "curated_relations": []
+  },
+  {
+    "name": "梁九州",
+    "aliases": [],
+    "camp": "诸天小世界",
+    "faction": "少华山世界",
+    "realm": "诸天群雄",
+    "tier": "supporting",
+    "bio": "卷5残灯、倾塌山门一线人物（原著出现：卷5，11次/6章）",
+    "curated_relations": []
+  },
+  {
+    "name": "白虎妖王",
+    "aliases": [],
+    "camp": "诸天小世界",
+    "faction": "西游世界",
+    "realm": "诸天群雄",
+    "tier": "supporting",
+    "bio": "卷4天庭碎片、冲和一线妖王（原著出现：卷4，12次/5章）",
+    "curated_relations": []
+  },
+  {
+    "name": "夔牛妖王",
+    "aliases": [],
+    "camp": "诸天小世界",
+    "faction": "西游世界",
+    "realm": "诸天群雄",
+    "tier": "supporting",
+    "bio": "卷4天庭碎片一线妖王，卷6仍有出场（原著出现：卷4,卷6，12次/9章）",
+    "curated_relations": []
+  },
+  {
+    "name": "黑袍妖王",
+    "aliases": [],
+    "camp": "诸天小世界",
+    "faction": "西游世界",
+    "realm": "诸天群雄",
+    "tier": "supporting",
+    "bio": "卷4南天门一线妖王（原著出现：卷4，9次/3章）",
+    "curated_relations": []
+  },
+  {
+    "name": "大鹏妖王",
+    "aliases": [],
+    "camp": "诸天小世界",
+    "faction": "西游世界",
+    "realm": "诸天群雄",
+    "tier": "supporting",
+    "bio": "卷4天河浮岛、杀妖一线妖王（原著出现：卷4，6次/2章）",
+    "curated_relations": []
+  },
+  {
+    "name": "隐皇堡堡主",
+    "aliases": [],
+    "camp": "诸天小世界",
+    "faction": "隐皇堡世界",
+    "realm": "诸天群雄",
+    "tier": "supporting",
+    "bio": "卷一第一场轮回任务中的堡主（原著出现：卷1，4次/3章）",
+    "curated_relations": []
+  },
+  {
+    "name": "金鳌岛岛主",
+    "aliases": [],
+    "camp": "诸天小世界",
+    "faction": "封神世界",
+    "realm": "诸天群雄",
+    "tier": "supporting",
+    "bio": "卷6摘星高楼、殷商再临一线岛主（原著出现：卷6，3次/3章）",
+    "curated_relations": []
+  }
+]

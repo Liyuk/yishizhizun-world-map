@@ -11582,6 +11582,801 @@
       "faction": "东海",
       "tier": 2,
       "has_interior": false
+    },
+    {
+      "id": "poi_hongrizhen",
+      "name": "红日镇",
+      "region_id": "zone_huanzhou_longxi",
+      "plane": "real",
+      "category": "city",
+      "building_layer": "city",
+      "sprite_key": "l2_courtyard_quarters",
+      "sprite": "../assets/v3/sprites/l2_courtyard_quarters.png",
+      "sprite_scale": 0.84,
+      "x": 3502,
+      "y": 1901,
+      "first_chapter": "第1卷第81章",
+      "canon_note": "孟奇下山后长期落脚的周郡边镇，市井、魔坟与齐正言线重要锚点（51次/29章）。",
+      "realm_tier": "蓄气—开窍",
+      "faction": "大晋",
+      "tier": 2,
+      "has_interior": false
+    },
+    {
+      "id": "poi_shangying",
+      "name": "上营城",
+      "region_id": "zone_beizhou",
+      "plane": "real",
+      "category": "city",
+      "building_layer": "city",
+      "sprite_key": "bldg_prefecture_city",
+      "sprite": "../assets/v3/sprites/bldg_prefecture_city.png",
+      "sprite_scale": 0.84,
+      "x": 3318,
+      "y": 864,
+      "first_chapter": "第4卷第260章",
+      "canon_note": "北地边城重镇，孟奇北行刷声望与军镇交接之所。",
+      "realm_tier": "外景—法身",
+      "faction": "北周",
+      "tier": 2,
+      "has_interior": false
+    },
+    {
+      "id": "poi_luocheng",
+      "name": "罗城",
+      "region_id": "zone_zhongzhou",
+      "plane": "real",
+      "category": "city",
+      "building_layer": "city",
+      "sprite_key": "bldg_water_city",
+      "sprite": "../assets/v3/sprites/bldg_water_city.png",
+      "sprite_scale": 0.84,
+      "x": 3871,
+      "y": 1555,
+      "first_chapter": "第6卷第76章",
+      "canon_note": "碧月剑仙、调虎离山等情节反复出现的城池（19次/17章）。",
+      "realm_tier": "法身—传说",
+      "faction": "大晋",
+      "tier": 2,
+      "has_interior": false
+    },
+    {
+      "id": "poi_shijuedao",
+      "name": "十绝岛",
+      "region_id": "zone_east_sea",
+      "plane": "real",
+      "category": "dungeon",
+      "building_layer": "ruin",
+      "sprite_key": "bldg_sea_island",
+      "sprite": "../assets/v3/sprites/bldg_sea_island.png",
+      "sprite_scale": 0.84,
+      "x": 5898,
+      "y": 2143,
+      "first_chapter": "第6卷第40章",
+      "canon_note": "海外仙岛，夜帝与十绝阵核心舞台（31次/11章）。",
+      "realm_tier": "法身—传说",
+      "faction": "海外",
+      "tier": 2,
+      "has_interior": false
+    },
+    {
+      "id": "poi_qianlidao",
+      "name": "潜离岛",
+      "region_id": "zone_east_sea",
+      "plane": "real",
+      "category": "dungeon",
+      "building_layer": "ruin",
+      "sprite_key": "bldg_sea_island",
+      "sprite": "../assets/v3/sprites/bldg_sea_island.png",
+      "sprite_scale": 0.84,
+      "x": 5468,
+      "y": 1624,
+      "first_chapter": "第4卷第115章",
+      "canon_note": "东海岛屿，何九灵堂异变发生地（13次/6章）。",
+      "realm_tier": "外景",
+      "faction": "东海",
+      "tier": 2,
+      "has_interior": false
+    },
+    {
+      "id": "poi_changhuadao",
+      "name": "长华岛",
+      "region_id": "zone_east_sea",
+      "plane": "real",
+      "category": "dungeon",
+      "building_layer": "ruin",
+      "sprite_key": "bldg_sea_island",
+      "sprite": "../assets/v3/sprites/bldg_sea_island.png",
+      "sprite_scale": 0.84,
+      "x": 5837,
+      "y": 1555,
+      "first_chapter": "第6卷第39章",
+      "canon_note": "海外仙境岛屿，承接十绝岛前后航线（12次/4章）。",
+      "realm_tier": "法身",
+      "faction": "海外",
+      "tier": 2,
+      "has_interior": false
+    },
+    {
+      "id": "poi_tianyidao",
+      "name": "天一岛",
+      "region_id": "zone_east_sea",
+      "plane": "real",
+      "category": "dungeon",
+      "building_layer": "ruin",
+      "sprite_key": "bldg_sea_island",
+      "sprite": "../assets/v3/sprites/bldg_sea_island.png",
+      "sprite_scale": 0.84,
+      "x": 5898,
+      "y": 1901,
+      "first_chapter": "第6卷第80章",
+      "canon_note": "扶桑古树与炼制之事所在海外岛屿。",
+      "realm_tier": "法身—传说",
+      "faction": "海外",
+      "tier": 2,
+      "has_interior": false
+    },
+    {
+      "id": "poi_chixiadao",
+      "name": "赤霞岛",
+      "region_id": "zone_east_sea",
+      "plane": "real",
+      "category": "dungeon",
+      "building_layer": "ruin",
+      "sprite_key": "bldg_sea_island",
+      "sprite": "../assets/v3/sprites/bldg_sea_island.png",
+      "sprite_scale": 0.84,
+      "x": 5714,
+      "y": 1244,
+      "first_chapter": "第6卷第42章",
+      "canon_note": "海外岛链配岛，夜帝一线所涉。",
+      "realm_tier": "法身",
+      "faction": "海外",
+      "tier": 2,
+      "has_interior": false
+    },
+    {
+      "id": "poi_guijianchou",
+      "name": "鬼见愁岛",
+      "region_id": "zone_east_sea",
+      "plane": "real",
+      "category": "dungeon",
+      "building_layer": "ruin",
+      "sprite_key": "bldg_sea_island",
+      "sprite": "../assets/v3/sprites/bldg_sea_island.png",
+      "sprite_scale": 0.84,
+      "x": 5284,
+      "y": 2834,
+      "first_chapter": "第6卷第52章",
+      "canon_note": "东海之约与血月异象所在之险岛。",
+      "realm_tier": "法身—传说",
+      "faction": "东海",
+      "tier": 2,
+      "has_interior": false
+    },
+    {
+      "id": "poi_xiaodao",
+      "name": "霄岛",
+      "region_id": "zone_east_sea",
+      "plane": "real",
+      "category": "dungeon",
+      "building_layer": "ruin",
+      "sprite_key": "bldg_sea_island",
+      "sprite": "../assets/v3/sprites/bldg_sea_island.png",
+      "sprite_scale": 0.84,
+      "x": 5898,
+      "y": 2488,
+      "first_chapter": "第6卷第38章",
+      "canon_note": "跨卷反复出现的海外仙岛（38次/24章）。",
+      "realm_tier": "法身—造化",
+      "faction": "海外",
+      "tier": 2,
+      "has_interior": false
+    },
+    {
+      "id": "poi_dangshan",
+      "name": "砀山",
+      "region_id": "zone_zhongzhou",
+      "plane": "real",
+      "category": "dungeon",
+      "building_layer": "ruin",
+      "sprite_key": "bldg_ancient_ruin",
+      "sprite": "../assets/v3/sprites/bldg_ancient_ruin.png",
+      "sprite_scale": 0.84,
+      "x": 3011,
+      "y": 1624,
+      "first_chapter": "第3卷第180章",
+      "canon_note": "中原名山，跨卷多次出现（42次/9章）。",
+      "realm_tier": "外景—法身",
+      "faction": "中原",
+      "tier": 2,
+      "has_interior": false
+    },
+    {
+      "id": "poi_yanyushan",
+      "name": "烟雨山",
+      "region_id": "zone_jiangdong",
+      "plane": "real",
+      "category": "dungeon",
+      "building_layer": "ruin",
+      "sprite_key": "bldg_ancient_ruin",
+      "sprite": "../assets/v3/sprites/bldg_ancient_ruin.png",
+      "sprite_scale": 0.84,
+      "x": 4485,
+      "y": 2350,
+      "first_chapter": "第3卷第150章",
+      "canon_note": "江东名山，十里天秀与初见何九之地（14次/10章）。",
+      "realm_tier": "外景",
+      "faction": "江东",
+      "tier": 2,
+      "has_interior": false
+    },
+    {
+      "id": "poi_nujiang",
+      "name": "怒江",
+      "region_id": "zone_south_wildlands",
+      "plane": "real",
+      "category": "pass",
+      "building_layer": "ruin",
+      "sprite_key": "prop_stone_bridge",
+      "sprite": "../assets/v3/sprites/prop_stone_bridge.png",
+      "sprite_scale": 0.84,
+      "x": 3195,
+      "y": 2730,
+      "first_chapter": "第4卷第200章",
+      "canon_note": "南境湍急大江，顽石真人请托与神魔传闻所涉（19次/10章）。",
+      "realm_tier": "外景—法身",
+      "faction": "南荒",
+      "tier": 2,
+      "has_interior": false
+    },
+    {
+      "id": "poi_dixianhu",
+      "name": "地仙湖",
+      "region_id": "zone_jiangdong",
+      "plane": "real",
+      "category": "dungeon",
+      "building_layer": "ruin",
+      "sprite_key": "bldg_langya_lake",
+      "sprite": "../assets/v3/sprites/bldg_langya_lake.png",
+      "sprite_scale": 0.84,
+      "x": 4792,
+      "y": 2004,
+      "first_chapter": "第4卷第210章",
+      "canon_note": "神秘大湖，杨戬去向与因果线索所涉（17次/7章）。",
+      "realm_tier": "外景—法身",
+      "faction": "江东",
+      "tier": 2,
+      "has_interior": false
+    },
+    {
+      "id": "poi_tianzhushan",
+      "name": "天柱山",
+      "region_id": "zone_zhongzhou",
+      "plane": "real",
+      "category": "dungeon",
+      "building_layer": "ruin",
+      "sprite_key": "bldg_ancient_ruin",
+      "sprite": "../assets/v3/sprites/bldg_ancient_ruin.png",
+      "sprite_scale": 0.84,
+      "x": 3133,
+      "y": 1279,
+      "first_chapter": "第6卷第110章",
+      "canon_note": "不死妖神一线所在巍峨神山（20次/7章）。",
+      "realm_tier": "法身—传说",
+      "faction": "中原",
+      "tier": 2,
+      "has_interior": false
+    },
+    {
+      "id": "poi_meishan",
+      "name": "梅山",
+      "region_id": "zone_beizhou",
+      "plane": "real",
+      "category": "dungeon",
+      "building_layer": "ruin",
+      "sprite_key": "bldg_ancient_ruin",
+      "sprite": "../assets/v3/sprites/bldg_ancient_ruin.png",
+      "sprite_scale": 0.84,
+      "x": 3686,
+      "y": 829,
+      "first_chapter": "第6卷第120章",
+      "canon_note": "大能余波与梅山一脉因果所涉之山。",
+      "realm_tier": "法身—传说",
+      "faction": "北周",
+      "tier": 2,
+      "has_interior": false
+    },
+    {
+      "id": "poi_fahualin",
+      "name": "法华林",
+      "region_id": "zone_zhongzhou",
+      "plane": "real",
+      "category": "dungeon",
+      "building_layer": "ruin",
+      "sprite_key": "bldg_liuli_pagoda",
+      "sprite": "../assets/v3/sprites/bldg_liuli_pagoda.png",
+      "sprite_scale": 0.84,
+      "x": 2826,
+      "y": 1452,
+      "first_chapter": "第7卷第45章",
+      "canon_note": "一身挡四使大战发生之佛门古林（21次/11章）。",
+      "realm_tier": "法身—传说",
+      "faction": "佛门",
+      "tier": 2,
+      "has_interior": false
+    },
+    {
+      "id": "poi_chengtianshan",
+      "name": "撑天神山",
+      "region_id": "zone_kunlun_snow",
+      "plane": "real",
+      "category": "dungeon",
+      "building_layer": "ruin",
+      "sprite_key": "bldg_jianmu_pillar",
+      "sprite": "../assets/v3/sprites/bldg_jianmu_pillar.png",
+      "sprite_scale": 0.84,
+      "x": 860,
+      "y": 829,
+      "first_chapter": "第7卷第60章",
+      "canon_note": "历经波劫与四剑并立所涉之太古神山。",
+      "realm_tier": "传说—造化",
+      "faction": "上古",
+      "tier": 2,
+      "has_interior": false
+    },
+    {
+      "id": "poi_xueshengong",
+      "name": "雪神宫",
+      "region_id": "zone_steppe",
+      "plane": "real",
+      "category": "sect",
+      "building_layer": "sect",
+      "sprite_key": "bldg_daoist_palace",
+      "sprite": "../assets/v3/sprites/bldg_daoist_palace.png",
+      "sprite_scale": 0.84,
+      "x": 2335,
+      "y": 484,
+      "first_chapter": "第1卷第58章",
+      "canon_note": "北地古老宫观势力，关联十二相神与雪神掌（64次/21章）。",
+      "realm_tier": "外景—法身",
+      "faction": "北地",
+      "tier": 2,
+      "has_interior": false
+    },
+    {
+      "id": "poi_jinguangdong",
+      "name": "金光洞",
+      "region_id": "zone_kunlun_snow",
+      "plane": "real",
+      "category": "dungeon",
+      "building_layer": "ruin",
+      "sprite_key": "l2_secret_cave",
+      "sprite": "../assets/v3/sprites/l2_secret_cave.png",
+      "sprite_scale": 0.84,
+      "x": 1290,
+      "y": 691,
+      "first_chapter": "第4卷第91章",
+      "canon_note": "玉虚一脉洞府遗迹（57次/21章）。",
+      "realm_tier": "外景—法身",
+      "faction": "道门",
+      "tier": 2,
+      "has_interior": false
+    },
+    {
+      "id": "poi_jushenzhuang",
+      "name": "聚神庄",
+      "region_id": "zone_jiangdong",
+      "plane": "real",
+      "category": "clan",
+      "building_layer": "clan",
+      "sprite_key": "l2_courtyard_quarters",
+      "sprite": "../assets/v3/sprites/l2_courtyard_quarters.png",
+      "sprite_scale": 0.84,
+      "x": 4301,
+      "y": 2523,
+      "first_chapter": "第3卷第145章",
+      "canon_note": "九乡一带重要庄院（52次/16章）。",
+      "realm_tier": "外景",
+      "faction": "世家",
+      "tier": 2,
+      "has_interior": false
+    },
+    {
+      "id": "poi_xingyunzhuang",
+      "name": "兴云庄",
+      "region_id": "zone_jiangdong",
+      "plane": "real",
+      "category": "clan",
+      "building_layer": "clan",
+      "sprite_key": "l2_courtyard_quarters",
+      "sprite": "../assets/v3/sprites/l2_courtyard_quarters.png",
+      "sprite_scale": 0.84,
+      "x": 4669,
+      "y": 2177,
+      "first_chapter": "第3卷第237章",
+      "canon_note": "兴云之宴与十里天秀发生地（38次/19章）。",
+      "realm_tier": "外景",
+      "faction": "世家",
+      "tier": 2,
+      "has_interior": false
+    },
+    {
+      "id": "poi_huangfuzhuang",
+      "name": "皇甫庄",
+      "region_id": "zone_beizhou",
+      "plane": "real",
+      "category": "clan",
+      "building_layer": "clan",
+      "sprite_key": "l2_courtyard_quarters",
+      "sprite": "../assets/v3/sprites/l2_courtyard_quarters.png",
+      "sprite_scale": 0.84,
+      "x": 4116,
+      "y": 968,
+      "first_chapter": "第3卷第223章",
+      "canon_note": "皇甫庄主与皇甫夫人坐镇，雪夜一线舞台（22次/7章）。",
+      "realm_tier": "外景—法身",
+      "faction": "北周",
+      "tier": 2,
+      "has_interior": false
+    },
+    {
+      "id": "poi_yuanjuesi",
+      "name": "圆觉寺",
+      "region_id": "zone_zhongzhou",
+      "plane": "real",
+      "category": "sect",
+      "building_layer": "sect",
+      "sprite_key": "bldg_liuli_pagoda",
+      "sprite": "../assets/v3/sprites/bldg_liuli_pagoda.png",
+      "sprite_scale": 0.84,
+      "x": 3441,
+      "y": 1486,
+      "first_chapter": "第3卷第110章",
+      "canon_note": "中原佛门古刹（11次/3章）。",
+      "realm_tier": "外景",
+      "faction": "佛门",
+      "tier": 2,
+      "has_interior": false
+    },
+    {
+      "id": "poi_huguoguan",
+      "name": "护国观",
+      "region_id": "zone_zhongzhou",
+      "plane": "real",
+      "category": "sect",
+      "building_layer": "sect",
+      "sprite_key": "bldg_daoist_palace",
+      "sprite": "../assets/v3/sprites/bldg_daoist_palace.png",
+      "sprite_scale": 0.84,
+      "x": 3809,
+      "y": 1348,
+      "first_chapter": "第6卷第180章",
+      "canon_note": "大晋皇朝护国道观，涉神仙业位图与观想元始（28次/6章）。",
+      "realm_tier": "法身—传说",
+      "faction": "大晋",
+      "tier": 2,
+      "has_interior": false
+    },
+    {
+      "id": "poi_dasheng_yifu",
+      "name": "大圣遗府",
+      "region_id": "zone_south_wildlands",
+      "plane": "real",
+      "category": "dungeon",
+      "building_layer": "ruin",
+      "sprite_key": "bldg_ancient_ruin",
+      "sprite": "../assets/v3/sprites/bldg_ancient_ruin.png",
+      "sprite_scale": 0.84,
+      "x": 3686,
+      "y": 2627,
+      "first_chapter": "第7卷第55章",
+      "canon_note": "九头大圣一线之古老妖族遗府。",
+      "realm_tier": "传说—造化",
+      "faction": "妖族",
+      "tier": 2,
+      "has_interior": false
+    },
+    {
+      "id": "poi_jiutouchong_dong",
+      "name": "九头虫洞府",
+      "region_id": "zone_south_wildlands",
+      "plane": "real",
+      "category": "dungeon",
+      "building_layer": "ruin",
+      "sprite_key": "l2_secret_cave",
+      "sprite": "../assets/v3/sprites/l2_secret_cave.png",
+      "sprite_scale": 0.84,
+      "x": 3441,
+      "y": 2834,
+      "first_chapter": "第7卷第58章",
+      "canon_note": "九头大圣遗藏洞府。",
+      "realm_tier": "法身—传说",
+      "faction": "妖族",
+      "tier": 2,
+      "has_interior": false
+    },
+    {
+      "id": "poi_qinghui_shimiao",
+      "name": "青灰石庙",
+      "region_id": "zone_hanhai",
+      "plane": "real",
+      "category": "dungeon",
+      "building_layer": "ruin",
+      "sprite_key": "bldg_ancient_ruin",
+      "sprite": "../assets/v3/sprites/bldg_ancient_ruin.png",
+      "sprite_scale": 0.84,
+      "x": 1782,
+      "y": 2004,
+      "first_chapter": "第7卷第68章",
+      "canon_note": "荒野中神秘古老石庙（16次/5章）。",
+      "realm_tier": "传说—彼岸",
+      "faction": "未知",
+      "tier": 2,
+      "has_interior": false
+    },
+    {
+      "id": "poi_yuqinggong",
+      "name": "玉清宫",
+      "region_id": "zone_kunlun_snow",
+      "plane": "real",
+      "category": "sect",
+      "building_layer": "sect",
+      "sprite_key": "bldg_daoist_palace",
+      "sprite": "../assets/v3/sprites/bldg_daoist_palace.png",
+      "sprite_scale": 0.84,
+      "x": 1044,
+      "y": 1071,
+      "first_chapter": "第6卷第1章",
+      "canon_note": "道门玉清一脉圣地宫观（14次/7章）。",
+      "realm_tier": "造化—彼岸",
+      "faction": "道门",
+      "tier": 2,
+      "has_interior": false
+    },
+    {
+      "id": "poi_mw_wanjie_mall",
+      "name": "万界商城",
+      "region_id": "multiverse_samsara",
+      "plane": "cosmos",
+      "category": "city",
+      "building_layer": "city",
+      "sprite_key": "bldg_imperial_capital",
+      "sprite": "../assets/v3/sprites/bldg_imperial_capital.png",
+      "sprite_scale": 0.9,
+      "x": 2932,
+      "y": 1553,
+      "first_chapter": "第6卷第151章",
+      "canon_note": "贯穿卷6–9的跨界交易枢纽，附万界论坛与武林驿（49次/26章）。",
+      "realm_tier": "全境",
+      "faction": "诸天",
+      "tier": 2,
+      "has_interior": false,
+      "local_x": 0.24,
+      "local_y": 0.28
+    },
+    {
+      "id": "poi_mw_28realms",
+      "name": "二十八界",
+      "region_id": "multiverse_worlds",
+      "plane": "cosmos",
+      "category": "dungeon",
+      "building_layer": "ruin",
+      "sprite_key": "bldg_ancient_ruin",
+      "sprite": "../assets/v3/sprites/bldg_ancient_ruin.png",
+      "sprite_scale": 0.9,
+      "x": 4965,
+      "y": 1622,
+      "first_chapter": "第6卷第40章",
+      "canon_note": "诸天二十八界格局节点（50次/31章）。",
+      "realm_tier": "法身—彼岸",
+      "faction": "诸天",
+      "tier": 2,
+      "has_interior": false,
+      "local_x": 0.25,
+      "local_y": 0.28
+    },
+    {
+      "id": "poi_mw_liuli",
+      "name": "琉璃世界",
+      "region_id": "multiverse_worlds",
+      "plane": "cosmos",
+      "category": "sect",
+      "building_layer": "sect",
+      "sprite_key": "bldg_vajra_temple",
+      "sprite": "../assets/v3/sprites/bldg_vajra_temple.png",
+      "sprite_scale": 0.9,
+      "x": 5251,
+      "y": 1814,
+      "first_chapter": "第4卷第230章",
+      "canon_note": "佛门药师琉璃净土（19次/16章）。",
+      "realm_tier": "造化—彼岸",
+      "faction": "佛门",
+      "tier": 2,
+      "has_interior": false,
+      "local_x": 0.78,
+      "local_y": 0.68
+    },
+    {
+      "id": "poi_mw_feixiang",
+      "name": "非想界",
+      "region_id": "multiverse_worlds",
+      "plane": "cosmos",
+      "category": "sect",
+      "building_layer": "sect",
+      "sprite_key": "bldg_daoist_palace",
+      "sprite": "../assets/v3/sprites/bldg_daoist_palace.png",
+      "sprite_scale": 0.9,
+      "x": 4949,
+      "y": 1834,
+      "first_chapter": "第6卷第190章",
+      "canon_note": "佛门天界之一（11次/8章）。",
+      "realm_tier": "传说—彼岸",
+      "faction": "佛门",
+      "tier": 2,
+      "has_interior": false,
+      "local_x": 0.22,
+      "local_y": 0.72
+    },
+    {
+      "id": "poi_mw_emeng",
+      "name": "噩梦世界",
+      "region_id": "multiverse_dungeons",
+      "plane": "cosmos",
+      "category": "dungeon",
+      "building_layer": "ruin",
+      "sprite_key": "prop_jiuyou_rift",
+      "sprite": "../assets/v3/sprites/prop_jiuyou_rift.png",
+      "sprite_scale": 0.9,
+      "x": 3845,
+      "y": 709,
+      "first_chapter": "第7卷第42章",
+      "canon_note": "六道轮回高危噩梦副本（26次/5章）。",
+      "realm_tier": "法身—传说",
+      "faction": "六道",
+      "tier": 2,
+      "has_interior": false,
+      "local_x": 0.68,
+      "local_y": 0.32
+    },
+    {
+      "id": "poi_mw_kunlunjie",
+      "name": "昆仑界",
+      "region_id": "multiverse_worlds",
+      "plane": "cosmos",
+      "category": "sect",
+      "building_layer": "sect",
+      "sprite_key": "bldg_daoist_palace",
+      "sprite": "../assets/v3/sprites/bldg_daoist_palace.png",
+      "sprite_scale": 0.9,
+      "x": 5100,
+      "y": 1565,
+      "first_chapter": "第8卷第10章",
+      "canon_note": "新纪元昆仑位面（14次/10章）。",
+      "realm_tier": "传说—彼岸",
+      "faction": "玉虚",
+      "tier": 2,
+      "has_interior": false,
+      "local_x": 0.5,
+      "local_y": 0.16
+    },
+    {
+      "id": "poi_mw_xumishan",
+      "name": "须弥山",
+      "region_id": "multiverse_worlds",
+      "plane": "cosmos",
+      "category": "sect",
+      "building_layer": "sect",
+      "sprite_key": "bldg_liuli_pagoda",
+      "sprite": "../assets/v3/sprites/bldg_liuli_pagoda.png",
+      "sprite_scale": 0.9,
+      "x": 5273,
+      "y": 1584,
+      "first_chapter": "第3卷第190章",
+      "canon_note": "佛门宇宙神山（14次/13章）。",
+      "realm_tier": "造化—彼岸",
+      "faction": "佛门",
+      "tier": 2,
+      "has_interior": false,
+      "local_x": 0.82,
+      "local_y": 0.2
+    },
+    {
+      "id": "poi_mw_suse",
+      "name": "素色云界",
+      "region_id": "multiverse_worlds",
+      "plane": "cosmos",
+      "category": "dungeon",
+      "building_layer": "ruin",
+      "sprite_key": "bldg_daoist_palace",
+      "sprite": "../assets/v3/sprites/bldg_daoist_palace.png",
+      "sprite_scale": 0.9,
+      "x": 5100,
+      "y": 1891,
+      "first_chapter": "第7卷第120章",
+      "canon_note": "后期特殊界域（12次/8章）。",
+      "realm_tier": "传说—彼岸",
+      "faction": "道门",
+      "tier": 2,
+      "has_interior": false,
+      "local_x": 0.5,
+      "local_y": 0.84
+    },
+    {
+      "id": "poi_u_minghai",
+      "name": "冥海",
+      "region_id": "underworld_jiuyou",
+      "plane": "underworld",
+      "category": "dungeon",
+      "building_layer": "ruin",
+      "sprite_key": "bldg_sea_island",
+      "sprite": "../assets/v3/sprites/bldg_sea_island.png",
+      "sprite_scale": 0.9,
+      "x": 922,
+      "y": 2696,
+      "first_chapter": "第1卷第15章",
+      "canon_note": "九幽幽冥之海，贯通全书多卷（36次/25章）。",
+      "realm_tier": "法身—彼岸",
+      "faction": "九幽",
+      "tier": 2,
+      "has_interior": false
+    },
+    {
+      "id": "poi_u_xuehuang",
+      "name": "血黄长河",
+      "region_id": "underworld_jiuyou",
+      "plane": "underworld",
+      "category": "dungeon",
+      "building_layer": "ruin",
+      "sprite_key": "prop_jiuyou_rift",
+      "sprite": "../assets/v3/sprites/prop_jiuyou_rift.png",
+      "sprite_scale": 0.9,
+      "x": 2212,
+      "y": 1935,
+      "first_chapter": "第4卷第280章",
+      "canon_note": "幽冥血黄长河（23次/14章）。",
+      "realm_tier": "传说—彼岸",
+      "faction": "九幽",
+      "tier": 2,
+      "has_interior": false
+    },
+    {
+      "id": "poi_u_suming",
+      "name": "宿命之河",
+      "region_id": "underworld_jiuyou",
+      "plane": "underworld",
+      "category": "dungeon",
+      "building_layer": "ruin",
+      "sprite_key": "bldg_jianmu_pillar",
+      "sprite": "../assets/v3/sprites/bldg_jianmu_pillar.png",
+      "sprite_scale": 0.9,
+      "x": 3809,
+      "y": 1521,
+      "first_chapter": "第7卷第80章",
+      "canon_note": "牵涉众生宿命与一线生机之神秘长河（41次/6章）。",
+      "realm_tier": "造化—彼岸",
+      "faction": "九幽",
+      "tier": 2,
+      "has_interior": false
+    },
+    {
+      "id": "poi_u_mengjing",
+      "name": "梦境地府",
+      "region_id": "underworld_jiuyou",
+      "plane": "underworld",
+      "category": "dungeon",
+      "building_layer": "ruin",
+      "sprite_key": "bldg_ancient_ruin",
+      "sprite": "../assets/v3/sprites/bldg_ancient_ruin.png",
+      "sprite_scale": 0.9,
+      "x": 4055,
+      "y": 2696,
+      "first_chapter": "第6卷第160章",
+      "canon_note": "王家隐脉与地府幻境交汇处。",
+      "realm_tier": "法身—造化",
+      "faction": "九幽",
+      "tier": 2,
+      "has_interior": false
     }
   ],
   "routes": [
@@ -28389,6 +29184,426 @@
       ],
       "distance_li": 0,
       "travel_days": 0.0
+    },
+    {
+      "id": "rt_geo_full_01",
+      "from": "poi_u_huangquan",
+      "to": "poi_u_minghai",
+      "from_plane": "underworld",
+      "to_plane": "underworld",
+      "type": "mountain_trail",
+      "label": "黄泉入冥海",
+      "waypoints": [
+        [
+          1106,
+          1452
+        ],
+        [
+          922,
+          2696
+        ]
+      ],
+      "distance_li": 0,
+      "travel_days": 0.0
+    },
+    {
+      "id": "rt_geo_full_02",
+      "from": "poi_u_minghai",
+      "to": "poi_u_xuehai",
+      "from_plane": "underworld",
+      "to_plane": "underworld",
+      "type": "mountain_trail",
+      "label": "冥海血潮",
+      "waypoints": [
+        [
+          922,
+          2696
+        ],
+        [
+          1720,
+          2488
+        ]
+      ],
+      "distance_li": 0,
+      "travel_days": 0.0
+    },
+    {
+      "id": "rt_geo_full_03",
+      "from": "poi_u_xuehai",
+      "to": "poi_u_xuehuang",
+      "from_plane": "underworld",
+      "to_plane": "underworld",
+      "type": "mountain_trail",
+      "label": "血黄支流",
+      "waypoints": [
+        [
+          1720,
+          2488
+        ],
+        [
+          2212,
+          1935
+        ]
+      ],
+      "distance_li": 0,
+      "travel_days": 0.0
+    },
+    {
+      "id": "rt_geo_full_04",
+      "from": "poi_u_xuehuang",
+      "to": "poi_u_suming",
+      "from_plane": "underworld",
+      "to_plane": "underworld",
+      "type": "mountain_trail",
+      "label": "宿命之渡",
+      "waypoints": [
+        [
+          2212,
+          1935
+        ],
+        [
+          3809,
+          1521
+        ]
+      ],
+      "distance_li": 0,
+      "travel_days": 0.0
+    },
+    {
+      "id": "rt_geo_full_05",
+      "from": "poi_u_suming",
+      "to": "poi_u_mengjing",
+      "from_plane": "underworld",
+      "to_plane": "underworld",
+      "type": "mountain_trail",
+      "label": "梦境幽径",
+      "waypoints": [
+        [
+          3809,
+          1521
+        ],
+        [
+          4055,
+          2696
+        ]
+      ],
+      "distance_li": 0,
+      "travel_days": 0.0
+    },
+    {
+      "id": "rt_geo_full_06",
+      "from": "poi_u_mengjing",
+      "to": "poi_u_dizang",
+      "from_plane": "underworld",
+      "to_plane": "underworld",
+      "type": "mountain_trail",
+      "label": "净土接引",
+      "waypoints": [
+        [
+          4055,
+          2696
+        ],
+        [
+          5161,
+          2350
+        ]
+      ],
+      "distance_li": 0,
+      "travel_days": 0.0
+    },
+    {
+      "id": "rt_geo_full_07",
+      "from": "poi_ms_plaza",
+      "to": "poi_mw_wanjie_mall",
+      "from_plane": "cosmos",
+      "to_plane": "cosmos",
+      "type": "dimensional_portal",
+      "label": "万界商城传送",
+      "waypoints": [
+        [
+          3072,
+          1659
+        ],
+        [
+          2932,
+          1553
+        ]
+      ],
+      "distance_li": 0,
+      "travel_days": 0.0
+    },
+    {
+      "id": "rt_geo_full_08",
+      "from": "poi_mw_hub",
+      "to": "poi_mw_28realms",
+      "from_plane": "cosmos",
+      "to_plane": "cosmos",
+      "type": "dimensional_portal",
+      "label": "二十八界通道",
+      "waypoints": [
+        [
+          5100,
+          1728
+        ],
+        [
+          4965,
+          1622
+        ]
+      ],
+      "distance_li": 0,
+      "travel_days": 0.0
+    },
+    {
+      "id": "rt_geo_full_09",
+      "from": "poi_mw_hub",
+      "to": "poi_mw_liuli",
+      "from_plane": "cosmos",
+      "to_plane": "cosmos",
+      "type": "dimensional_portal",
+      "label": "琉璃净土",
+      "waypoints": [
+        [
+          5100,
+          1728
+        ],
+        [
+          5251,
+          1814
+        ]
+      ],
+      "distance_li": 0,
+      "travel_days": 0.0
+    },
+    {
+      "id": "rt_geo_full_10",
+      "from": "poi_mw_hub",
+      "to": "poi_mw_feixiang",
+      "from_plane": "cosmos",
+      "to_plane": "cosmos",
+      "type": "dimensional_portal",
+      "label": "非想天界",
+      "waypoints": [
+        [
+          5100,
+          1728
+        ],
+        [
+          4949,
+          1834
+        ]
+      ],
+      "distance_li": 0,
+      "travel_days": 0.0
+    },
+    {
+      "id": "rt_geo_full_11",
+      "from": "poi_mw_hub",
+      "to": "poi_mw_kunlunjie",
+      "from_plane": "cosmos",
+      "to_plane": "cosmos",
+      "type": "dimensional_portal",
+      "label": "昆仑界门",
+      "waypoints": [
+        [
+          5100,
+          1728
+        ],
+        [
+          5100,
+          1565
+        ]
+      ],
+      "distance_li": 0,
+      "travel_days": 0.0
+    },
+    {
+      "id": "rt_geo_full_12",
+      "from": "poi_mw_hub",
+      "to": "poi_mw_xumishan",
+      "from_plane": "cosmos",
+      "to_plane": "cosmos",
+      "type": "dimensional_portal",
+      "label": "须弥佛国",
+      "waypoints": [
+        [
+          5100,
+          1728
+        ],
+        [
+          5273,
+          1584
+        ]
+      ],
+      "distance_li": 0,
+      "travel_days": 0.0
+    },
+    {
+      "id": "rt_geo_full_13",
+      "from": "poi_mw_hub",
+      "to": "poi_mw_suse",
+      "from_plane": "cosmos",
+      "to_plane": "cosmos",
+      "type": "dimensional_portal",
+      "label": "素色云界",
+      "waypoints": [
+        [
+          5100,
+          1728
+        ],
+        [
+          5100,
+          1891
+        ]
+      ],
+      "distance_li": 0,
+      "travel_days": 0.0
+    },
+    {
+      "id": "rt_geo_full_14",
+      "from": "poi_donghai_jianzhuang",
+      "to": "poi_qianlidao",
+      "from_plane": "real",
+      "to_plane": "real",
+      "type": "sea_route",
+      "label": "潜离航线",
+      "waypoints": [
+        [
+          5530,
+          1486
+        ],
+        [
+          5468,
+          1624
+        ]
+      ],
+      "distance_li": 0,
+      "travel_days": 0.0
+    },
+    {
+      "id": "rt_geo_full_15",
+      "from": "poi_sanxiandao",
+      "to": "poi_shijuedao",
+      "from_plane": "real",
+      "to_plane": "real",
+      "type": "sea_route",
+      "label": "十绝航道",
+      "waypoints": [
+        [
+          5775,
+          1762
+        ],
+        [
+          5898,
+          2143
+        ]
+      ],
+      "distance_li": 0,
+      "travel_days": 0.0
+    },
+    {
+      "id": "rt_geo_full_16",
+      "from": "poi_shijuedao",
+      "to": "poi_tianyidao",
+      "from_plane": "real",
+      "to_plane": "real",
+      "type": "sea_route",
+      "label": "天一航线",
+      "waypoints": [
+        [
+          5898,
+          2143
+        ],
+        [
+          5898,
+          1901
+        ]
+      ],
+      "distance_li": 0,
+      "travel_days": 0.0
+    },
+    {
+      "id": "rt_geo_full_17",
+      "from": "poi_shijuedao",
+      "to": "poi_xiaodao",
+      "from_plane": "real",
+      "to_plane": "real",
+      "type": "sea_route",
+      "label": "霄岛航线",
+      "waypoints": [
+        [
+          5898,
+          2143
+        ],
+        [
+          5898,
+          2488
+        ]
+      ],
+      "distance_li": 0,
+      "travel_days": 0.0
+    },
+    {
+      "id": "rt_geo_full_18",
+      "from": "poi_sanxiandao",
+      "to": "poi_changhuadao",
+      "from_plane": "real",
+      "to_plane": "real",
+      "type": "sea_route",
+      "label": "长华航线",
+      "waypoints": [
+        [
+          5775,
+          1762
+        ],
+        [
+          5837,
+          1555
+        ]
+      ],
+      "distance_li": 0,
+      "travel_days": 0.0
+    },
+    {
+      "id": "rt_geo_full_19",
+      "from": "poi_tieyilou",
+      "to": "poi_chixiadao",
+      "from_plane": "real",
+      "to_plane": "real",
+      "type": "sea_route",
+      "label": "赤霞航线",
+      "waypoints": [
+        [
+          5837,
+          1313
+        ],
+        [
+          5714,
+          1244
+        ]
+      ],
+      "distance_li": 0,
+      "travel_days": 0.0
+    },
+    {
+      "id": "rt_geo_full_20",
+      "from": "poi_haiyan",
+      "to": "poi_guijianchou",
+      "from_plane": "real",
+      "to_plane": "real",
+      "type": "sea_route",
+      "label": "鬼见愁海域",
+      "waypoints": [
+        [
+          5222,
+          2592
+        ],
+        [
+          5284,
+          2834
+        ]
+      ],
+      "distance_li": 0,
+      "travel_days": 0.0
     }
   ],
   "props": [],
@@ -29105,6 +30320,17 @@
               "hits": 14
             }
           ]
+        },
+        {
+          "id": "sl_yanwu",
+          "name": "演武大殿",
+          "layer": "sect",
+          "sprite": "../assets/v3/sprites/l2_dharma_hall.png",
+          "scale": 0.9,
+          "u": 0.48,
+          "v": 0.7,
+          "first_chapter": "第1卷第21章",
+          "desc": "少林弟子比武较技与武学演练大殿（18次/4章）。"
         }
       ],
       "paths": [
@@ -30003,6 +31229,83 @@
               "hits": 3
             }
           ]
+        },
+        {
+          "id": "sd_taizifu",
+          "name": "太子府",
+          "layer": "clan",
+          "sprite": "../assets/v3/sprites/l2_imperial_yamen.png",
+          "scale": 0.88,
+          "u": 0.72,
+          "v": 0.34,
+          "first_chapter": "第3卷第29章",
+          "desc": "神都东宫太子府邸，夺嫡风波核心。"
+        },
+        {
+          "id": "sd_sihuangzi",
+          "name": "四皇子府",
+          "layer": "clan",
+          "sprite": "../assets/v3/sprites/l2_courtyard_quarters.png",
+          "scale": 0.84,
+          "u": 0.8,
+          "v": 0.44,
+          "first_chapter": "第3卷第30章",
+          "desc": "大晋四皇子府邸。"
+        },
+        {
+          "id": "sd_weiwangfu",
+          "name": "魏王府",
+          "layer": "clan",
+          "sprite": "../assets/v3/sprites/l2_courtyard_quarters.png",
+          "scale": 0.86,
+          "u": 0.16,
+          "v": 0.56,
+          "first_chapter": "第3卷第88章",
+          "desc": "神都魏王府邸，跨卷多次出现。"
+        },
+        {
+          "id": "sd_shenwei",
+          "name": "神威侯府",
+          "layer": "clan",
+          "sprite": "../assets/v3/sprites/l2_courtyard_quarters.png",
+          "scale": 0.84,
+          "u": 0.82,
+          "v": 0.64,
+          "first_chapter": "第3卷第165章",
+          "desc": "神威侯府邸，负尽狂名一线。"
+        },
+        {
+          "id": "sd_huanhou",
+          "name": "桓侯府",
+          "layer": "clan",
+          "sprite": "../assets/v3/sprites/l2_courtyard_quarters.png",
+          "scale": 0.84,
+          "u": 0.44,
+          "v": 0.82,
+          "first_chapter": "第3卷第329章",
+          "desc": "神都桓侯府邸，圣皇魔令一线。"
+        },
+        {
+          "id": "sd_qinzheng",
+          "name": "勤政殿",
+          "layer": "city",
+          "sprite": "../assets/v3/sprites/l2_main_hall.png",
+          "scale": 0.9,
+          "u": 0.58,
+          "v": 0.28,
+          "first_chapter": "第3卷第36章",
+          "desc": "神都宫城内大晋天子批政之殿。"
+        },
+        {
+          "id": "sd_liushoufu",
+          "name": "留守府",
+          "layer": "city",
+          "sprite": "../assets/v3/sprites/l2_imperial_yamen.png",
+          "scale": 0.86,
+          "u": 0.26,
+          "v": 0.22,
+          "first_chapter": "第3卷第282章",
+          "desc": "官署重府，大宁与异人一线所涉（29次/12章）。"
         }
       ],
       "paths": [
@@ -30847,6 +32150,70 @@
             "高览"
           ],
           "chapter_events": []
+        },
+        {
+          "id": "yx_yuqing",
+          "name": "玉清殿",
+          "layer": "sect",
+          "sprite": "../assets/v3/sprites/bldg_daoist_palace.png",
+          "scale": 0.94,
+          "u": 0.5,
+          "v": 0.26,
+          "first_chapter": "第7卷第22章",
+          "desc": "玉虚宫核心道殿，元始一脉无上法理所在（32次/17章）。",
+          "mentions": 78,
+          "volumes": [
+            4,
+            6,
+            7,
+            8
+          ],
+          "key_figures": [
+            "元始天尊",
+            "孟奇",
+            "魔佛",
+            "天帝",
+            "杨戬",
+            "苏孟",
+            "灵宝天尊",
+            "阿弥陀佛",
+            "顾小桑",
+            "道德天尊",
+            "哪吒",
+            "弥勒"
+          ],
+          "chapter_events": [
+            {
+              "volume": 6,
+              "chapter": "第一百八十三章 观想元始",
+              "hits": 4
+            },
+            {
+              "volume": 6,
+              "chapter": "第一百六十一章 峥嵘偶露",
+              "hits": 5
+            },
+            {
+              "volume": 7,
+              "chapter": "第十三章 已是半凋零",
+              "hits": 4
+            },
+            {
+              "volume": 7,
+              "chapter": "第十四章 敌人由来",
+              "hits": 5
+            },
+            {
+              "volume": 8,
+              "chapter": "第十章 一声钟响召同门",
+              "hits": 4
+            },
+            {
+              "volume": 8,
+              "chapter": "第四十一章 越近道果越难言",
+              "hits": 5
+            }
+          ]
         }
       ],
       "paths": [
@@ -31732,6 +33099,17 @@
             "何九"
           ],
           "chapter_events": []
+        },
+        {
+          "id": "ly_ruanfu",
+          "name": "阮府",
+          "layer": "clan",
+          "sprite": "../assets/v3/sprites/l2_imperial_yamen.png",
+          "scale": 0.92,
+          "u": 0.68,
+          "v": 0.56,
+          "first_chapter": "第3卷第17章",
+          "desc": "琅琊阮氏核心府邸，阮玉书家族所在。"
         }
       ],
       "paths": [
@@ -36347,7 +37725,7 @@
       "poi_id": "poi_zhenwu",
       "region_id": "zone_huanzhou_longxi",
       "title": "华洲南·真武派全图",
-      "subtitle": "道门正宗剑派山门，含 7 栋独立建筑。",
+      "subtitle": "道门正宗剑派山门，含 8 栋独立建筑。",
       "image": "../assets/v6_bespoke/terrain/l2_zhenwu_ground.jpg",
       "scale_note": "山门牌坊—登天云梯—真武大殿—太极崖台",
       "spawn_point": [
@@ -36433,6 +37811,17 @@
           "v": 0.73,
           "first_chapter": "第2卷第41章",
           "desc": "山下接引来客之清幽偏院。"
+        },
+        {
+          "id": "zw_zhangshi",
+          "name": "张氏府",
+          "layer": "clan",
+          "sprite": "../assets/v3/sprites/l2_imperial_yamen.png",
+          "scale": 0.84,
+          "u": 0.3,
+          "v": 0.72,
+          "first_chapter": "第3卷第12章",
+          "desc": "真武一带世家张氏宅第，六扇门总捕头一线亦有关联。"
         }
       ],
       "paths": [

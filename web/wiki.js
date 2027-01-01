@@ -905,40 +905,84 @@
 
   function renderArsenal() {
     const box = document.getElementById("arsenalBody");
-    const A = CODEX.arsenal || { weapons: [], manuals: [] };
+    const A = CODEX.arsenal || { weapons: [], manuals: [], medicines: [], items: [], foods: [], prices: {} };
     const q = arsenalQuery.trim().toLowerCase();
-    const wList = (arsenalMode === "all" || arsenalMode === "weapons")
-      ? A.weapons.filter((w) => (wikiVolume >= 8 || parseWikiVol(w.first_chapter) <= wikiVolume) && (!q || (w.name + w.title + w.traits + w.owners.join(" ")).toLowerCase().includes(q)))
-      : [];
-    const mList = (arsenalMode === "all" || arsenalMode === "manuals")
-      ? A.manuals.filter((m) => (!q || (m.name + m.school + m.desc + m.practitioners.join(" ")).toLowerCase().includes(q)))
-      : [];
+    const match = (str) => !q || String(str || "").toLowerCase().includes(q);
+    const show = (k) => arsenalMode === "all" || arsenalMode === k;
+
+    const wAll = (A.weapons || []).filter((w) => (wikiVolume >= 8 || parseWikiVol(w.first_chapter) <= wikiVolume) && match(w.name + w.title + w.traits + (w.owners || []).join(" ")));
+    const mAll = (A.manuals || []).filter((m) => match(m.name + m.school + m.desc + (m.practitioners || []).join(" ")));
+    const medAll = (A.medicines || []).filter((x) => match(x.name + x.kind + x.desc));
+    const itAll = (A.items || []).filter((x) => match(x.name + x.kind + x.desc));
+    const fdAll = (A.foods || []).filter((x) => match(x.name + x.kind + x.origin));
+    const pr = A.prices || { secular: [], samsara: [], tiers: [] };
+    const secAll = (pr.secular || []).filter((x) => match((x.section || "") + x.item + x.price + (x.note || "")));
+    const samAll = (pr.samsara || []).filter((x) => match((x.section || "") + x.item + x.price + (x.note || "")));
+    const tierAll = (pr.tiers || []).filter((x) => match(x.stage + x.range + x.summary));
+
+    const wList = show("weapons") ? wAll : [];
+    const mList = show("manuals") ? mAll : [];
+    const medList = show("medicines") ? medAll : [];
+    const itList = show("items") ? itAll : [];
+    const fdList = show("foods") ? fdAll : [];
+    const showPrices = show("prices") && (secAll.length || samAll.length || tierAll.length);
     const spoilerNote = wikiVolume < 8 ? ` ｜ 已按「卷${wikiVolume}」防剧透筛选，切换右上角至卷八查看全书` : "";
+
+    const priceTbl = (title, cols, rowsHtml) => rowsHtml ? `
+      <h3 class="codex-sub-title">${title}</h3>
+      <div class="codex-table-wrap"><table class="codex-price-table">
+        <thead><tr>${cols.map((c) => `<th>${c}</th>`).join("")}</tr></thead>
+        <tbody>${rowsHtml}</tbody>
+      </table></div>` : "";
+
     box.innerHTML = `
       <div class="codex-head">
-        <h1>神兵绝学图鉴</h1>
-        <p class="codex-sub">收录 ${A.weapons.length} 件绝世神兵/彼岸奇物与 ${A.manuals.length} 门核心绝学功法。点击持有者/修炼者直达角色 Wiki，点击地标直达世界地图。${escapeHtml(spoilerNote)}${A.excluded_note ? `<br/>考据说明：${escapeHtml(A.excluded_note)}` : ""}</p>
+        <h1>百物图鉴 · 神兵 · 丹药 · 道具 · 美食 · 物价善功</h1>
+        <p class="codex-sub">全书 1,397 章全量枚举：神兵法宝 ${A.weapons.length} · 绝学功法 ${A.manuals.length} · 丹药灵草 ${(A.medicines || []).length} · 物品道具 ${(A.items || []).length} · 江湖美食 ${(A.foods || []).length} · 物价善功 ${((pr.secular || []).length + (pr.samsara || []).length)} 条。${escapeHtml(spoilerNote)}</p>
       </div>
       <div class="codex-filter-bar">
         <button class="codex-pill ${arsenalMode === "all" ? "active" : ""}" data-am="all" type="button">全部</button>
-        <button class="codex-pill ${arsenalMode === "weapons" ? "active" : ""}" data-am="weapons" type="button">神兵奇物 (${wList.length})</button>
-        <button class="codex-pill ${arsenalMode === "manuals" ? "active" : ""}" data-am="manuals" type="button">绝学功法 (${mList.length})</button>
-        <input id="arsenalSearch" class="codex-search" type="search" placeholder="搜索神兵 / 功法 / 持有者…" value="${escapeHtml(arsenalQuery)}" />
+        <button class="codex-pill ${arsenalMode === "weapons" ? "active" : ""}" data-am="weapons" type="button">神兵法宝 (${wAll.length})</button>
+        <button class="codex-pill ${arsenalMode === "manuals" ? "active" : ""}" data-am="manuals" type="button">武道绝学 (${mAll.length})</button>
+        <button class="codex-pill ${arsenalMode === "medicines" ? "active" : ""}" data-am="medicines" type="button">丹药灵草 (${medAll.length})</button>
+        <button class="codex-pill ${arsenalMode === "items" ? "active" : ""}" data-am="items" type="button">物品道具 (${itAll.length})</button>
+        <button class="codex-pill ${arsenalMode === "foods" ? "active" : ""}" data-am="foods" type="button">江湖美食 (${fdAll.length})</button>
+        <button class="codex-pill ${arsenalMode === "prices" ? "active" : ""}" data-am="prices" type="button">物价善功 (${secAll.length + samAll.length})</button>
+        <input id="arsenalSearch" class="codex-search" type="search" placeholder="搜索神兵 / 丹药 / 道具 / 美食 / 物价…" value="${escapeHtml(arsenalQuery)}" />
       </div>
-      ${wList.length ? `<h2 class="codex-sec-title">绝世神兵与彼岸奇物（${wList.length}）</h2><div class="codex-grid">${wList.map((w) => `
+      ${wList.length ? `<h2 class="codex-sec-title">神兵利器与法宝（${wList.length}）</h2><div class="codex-grid">${wList.map((w) => `
         <div class="codex-card">
-          <div class="codex-card-head"><h3>${w.name}</h3><span class="codex-badge ${w.tier === "彼岸奇物" ? "gold" : ""}">${w.tier}</span></div>
-          <div class="codex-meta">${w.title} ｜ ${w.first_chapter}${w.mentions ? ` ｜ 原著提及 ${w.mentions} 次` : ""}</div>
-          <p class="codex-desc">${w.traits}</p>
-          <div class="codex-links">${w.owners.map(charChip).join("")}${locChip(w.poi_id, w.poi_name)}</div>
+          <div class="codex-card-head"><h3>${escapeHtml(w.name)}</h3><span class="codex-badge ${/彼岸|造化/.test(w.tier) ? "gold" : ""}">${escapeHtml(w.tier)}</span></div>
+          <div class="codex-meta">${escapeHtml(w.title || "")} ｜ ${escapeHtml(w.first_chapter || "")}${w.mentions ? ` ｜ 原著提及 ${w.mentions} 次` : ""}</div>
+          <p class="codex-desc">${escapeHtml(w.traits || "")}</p>
+          <div class="codex-links">${(w.owners || []).map(charChip).join("")}${locChip(w.poi_id, w.poi_name)}</div>
         </div>`).join("")}</div>` : ""}
-      ${mList.length ? `<h2 class="codex-sec-title">绝学功法与传承总纲（${mList.length}）</h2><div class="codex-grid">${mList.map((m) => `
+      ${mList.length ? `<h2 class="codex-sec-title">武道绝学与传承总纲（${mList.length}）</h2><div class="codex-grid">${mList.map((m) => `
         <div class="codex-card">
-          <div class="codex-card-head"><h3>${m.name}</h3><span class="codex-badge jade">${m.school}</span></div>
-          <div class="codex-meta">${m.tier}${m.mentions ? ` ｜ 原著提及 ${m.mentions} 次` : ""}</div>
-          <p class="codex-desc">${m.desc}</p>
-          <div class="codex-links">${m.practitioners.map(charChip).join("")}${locChip(m.poi_id, m.poi_name)}</div>
+          <div class="codex-card-head"><h3>${escapeHtml(m.name)}</h3><span class="codex-badge jade">${escapeHtml(m.school)}</span></div>
+          <div class="codex-meta">${escapeHtml(m.tier)}${m.mentions ? ` ｜ 原著提及 ${m.mentions} 次` : ""}</div>
+          <p class="codex-desc">${escapeHtml(m.desc)}</p>
+          <div class="codex-links">${(m.practitioners || []).map(charChip).join("")}${locChip(m.poi_id, m.poi_name)}</div>
         </div>`).join("")}</div>` : ""}
+      ${medList.length ? `<h2 class="codex-sec-title">丹药、灵草与天材地宝（${medList.length}）</h2><div class="codex-grid">${medList.map((x) => `
+        <div class="codex-card">
+          <div class="codex-card-head"><h3>${escapeHtml(x.name)}</h3><span class="codex-badge jade">${escapeHtml(x.kind)}</span></div>
+          <p class="codex-desc">${escapeHtml(x.desc)}</p>
+        </div>`).join("")}</div>` : ""}
+      ${itList.length ? `<h2 class="codex-sec-title">物品、符箓与轮回道具（${itList.length}）</h2><div class="codex-grid">${itList.map((x) => `
+        <div class="codex-card">
+          <div class="codex-card-head"><h3>${escapeHtml(x.name)}</h3><span class="codex-badge gold">${escapeHtml(x.kind)}</span></div>
+          <p class="codex-desc">${escapeHtml(x.desc)}</p>
+        </div>`).join("")}</div>` : ""}
+      ${fdList.length ? `<h2 class="codex-sec-title">江湖美食、名菜、小吃与美酒名茶（${fdList.length}）</h2><div class="codex-grid">${fdList.map((x) => `
+        <div class="codex-card">
+          <div class="codex-card-head"><h3>${escapeHtml(x.name)}</h3><span class="codex-badge">${escapeHtml(x.kind)}</span></div>
+          <p class="codex-desc">${escapeHtml(x.origin)}</p>
+        </div>`).join("")}</div>` : ""}
+      ${showPrices ? `<h2 class="codex-sec-title">全书物价与货币 / 六道轮回善功兑换体系</h2>
+        ${priceTbl("善功量级速查", ["阶段", "善功量级", "典型购买力"], tierAll.map((x) => `<tr><td><strong>${escapeHtml(x.stage)}</strong></td><td class="cp-num">${escapeHtml(x.range)}</td><td>${escapeHtml(x.summary)}</td></tr>`).join(""))}
+        ${priceTbl(`真实界世俗货币与物价（${secAll.length}）`, ["分类", "项目", "价格", "说明"], secAll.map((x) => `<tr><td><small>${escapeHtml(x.section || "")}</small></td><td><strong>${escapeHtml(x.item)}</strong></td><td class="cp-num">${escapeHtml(x.price)}</td><td>${escapeHtml(x.note || "")}</td></tr>`).join(""))}
+        ${priceTbl(`六道轮回善功兑换价目（${samAll.length}）`, ["分类", "项目", "善功/区间", "说明"], samAll.map((x) => `<tr><td><small>${escapeHtml(x.section || "")}</small></td><td><strong>${escapeHtml(x.item)}</strong></td><td class="cp-num">${escapeHtml(x.price)}</td><td>${escapeHtml(x.note || "")}</td></tr>`).join(""))}` : ""}
     `;
     box.querySelectorAll("[data-am]").forEach((b) => { b.onclick = () => { arsenalMode = b.dataset.am; renderArsenal(); }; });
     const inp = document.getElementById("arsenalSearch");
