@@ -64,7 +64,7 @@
     adj.get(rt.to).push({ to: rt.from, rt });
   });
 
-  const ASSET_VER = "832";
+  const ASSET_VER = "833";
   const VOL_STORAGE_KEY = "yszz_vol";
   const SEAL_STORAGE_KEY = "yszz_seals_v1";
   const FEATURES = window.YSZZ_FEATURES || { loreQuotes: {}, samsaraMissions: [], karmaWeave: {} };
@@ -2458,6 +2458,8 @@
     if (e.key === "Escape") {
       const sbm = document.getElementById("sealBookModal");
       if (sbm && !sbm.classList.contains("hidden")) { sbm.classList.add("hidden"); return; }
+      const sm = document.getElementById("samsaraModal");
+      if (sm && !sm.classList.contains("hidden")) { sm.classList.add("hidden"); return; }
       const lb = document.getElementById("assetLightbox");
       if (lb && !lb.classList.contains("hidden")) { closeAssetLightbox(); return; }
       closePanel();
@@ -2943,7 +2945,7 @@
   };
   const btnExportMissionPng = document.getElementById("btnExportMissionPng");
   if (btnExportMissionPng) btnExportMissionPng.onclick = exportMissionPng;
-  ["sealBookModal"].forEach((mid) => {
+  ["sealBookModal", "samsaraModal"].forEach((mid) => {
     const mEl = document.getElementById(mid);
     if (mEl) mEl.addEventListener("click", (e) => { if (e.target === mEl) mEl.classList.add("hidden"); });
   });
@@ -3019,6 +3021,7 @@
   setVolume(activeVolume, true);
   if (!applyHash()) renderPlane();
   try {
-    /* samsara mission card moved to game.html */
+    const qMission = new URLSearchParams(location.search).get("mission");
+    if (qMission) openSamsaraModal(qMission);
   } catch (_) {}
 })();
