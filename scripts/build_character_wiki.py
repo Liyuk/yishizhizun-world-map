@@ -1298,6 +1298,341 @@ def main():
             "curated_relations": [],
         })
 
+    # ------------------------------------------------------------------
+    # Post-ID-assignment canon calibration (preserves all char_XXX IDs
+    # and portrait bindings while merging duplicates before text scan).
+    # ------------------------------------------------------------------
+    GARBAGE_ALIASES = {
+        "林风啸", "孙楚辞", "酆都大帝", "测测", "映照出", "征服",
+        "刚刚好", "天杀道人", "魔皇爪", "九幽魔皇", "万识魔君",
+    }
+    CANON_MERGES = {
+        "char_190": ("char_001", ["清源道长", "苏小孟", "君子剑", "狂刀"]),
+        "char_214": ("char_002", ["小紫", "玉珑紫", "大罗妖女", "大罗圣女", "白莲圣母"]),
+        "char_452": ("char_116", ["心寂大师", "少华山少林方丈"]),
+        "char_368": ("char_290", ["唐九", "唐九小姐"]),
+        "char_259": ("char_246", ["毗卢遮那", "毗卢遮那佛"]),
+        "char_189": ("char_054", ["寒冰仙子"]),
+        "char_183": ("char_054", ["斗姆元君"]),
+        "char_497": ("char_033", ["陆之平", "一心剑", "天下第一剑"]),
+        "char_426": ("char_144", ["明霞仙子"]),
+        "char_263": ("char_188", ["洗月真人", "闻好古"]),
+        "char_436": ("char_216", ["愚僧大师"]),
+        "char_287": ("char_387", ["戒杀", "萨仁高娃"]),
+        "char_445": ("char_334", ["法证大师"]),
+        "char_474": ("char_087", ["隐皇堡堡主"]),
+        "char_462": ("char_280", ["叶三公子", "叶孝杰"]),
+        "char_386": ("char_476", ["离殇公子", "夜帝", "花匠"]),
+        "char_451": ("char_224", ["端木楼主", "海纳百川"]),
+        "char_397": ("char_213", ["柳漱玉", "玄女传人"]),
+        "char_389": ("char_548", ["皇甫庄主", "天元皇者"]),
+        "char_081": ("char_181", ["西王母", "瑶池金母"]),
+        "char_063": ("char_181", ["无生老母", "真空无生"]),
+        "char_249": ("char_105", ["东王公", "太昊"]),
+        "char_131": ("char_032", ["黑帝", "荡魔天尊", "真武荡魔天尊"]),
+        "char_130": ("char_073", ["赤帝", "火皇", "凤兮"]),
+        "char_077": ("char_146", ["女娲", "女娲娘娘"]),
+    }
+    CANON_OVERRIDES = {
+        "char_001": {
+            "bio": "主角，地球穿越者魂穿大晋神都苏氏庶子苏子远，入少林法号真定，被逐后化名苏孟行走江湖（九乡世界曾化装清源道长）；在仙迹持元始天尊称号，终证元始道果开辟新纪元。",
+        },
+        "char_002": {
+            "realm": "彼岸（金皇做减求空产物）",
+            "bio": "罗教圣女、大罗妖女，实为金皇做减求空的独立产物；体内曾寄居金皇意志「小紫（玉珑紫）」与之争夺主导权，末劫反吞金皇证彼岸，独掌真空家乡。",
+        },
+        "char_003": {
+            "realm": "造化（新纪元剑神）",
+            "add_aliases": ["玉鼎真人（仙迹）"],
+        },
+        "char_004": {
+            "realm": "造化",
+            "bio": "浣花剑派出身，初修浑天宝鉴，后得魔主传承，证魔帝法身、造化果位，镇守九幽教化魔界。",
+        },
+        "char_006": {
+            "remove_aliases": ["晋王", "三皇子"],
+            "add_aliases": ["魏王", "五皇子"],
+            "bio": "大晋皇室五皇子、封号魏王（非三皇子晋王赵毅），后为皇太弟、大晋/大周皇帝，统理人道政务。",
+        },
+        "char_007": {
+            "realm": "开窍巅峰（卷四身亡）",
+            "bio": "真武派弟子、早期轮回小队队长，卷四西游死亡任务中身亡；后世转世为孟奇三弟子于半山。",
+        },
+        "char_008": {
+            "realm": "开窍巅峰（卷四身亡）",
+            "bio": "北周影华庵传人、张远山道侣，卷四西游死亡任务中身亡；后世转世为孟奇四弟子齐锦绣。",
+        },
+        "char_009": {
+            "camp": "道门昆仑",
+            "realm": "开窍（隐皇堡身亡）",
+            "bio": "玄天宗弟子，首个轮回任务（隐皇堡）中身亡。",
+        },
+        "char_010": {
+            "add_aliases": ["唐展", "七绝手"],
+            "realm": "造化（地藏金身）",
+            "bio": "少林菩提院高僧，出家前为七绝手唐展、苏子远之舅；观《地藏度魂经》证地藏菩萨金身，新纪元坐镇阴世地府。",
+        },
+        "char_011": {
+            "realm": "法身（罗汉·卷四圆寂）",
+            "bio": "少林方丈、降龙罗汉，早期天榜第三，卷四正邪大战后圆寂。",
+        },
+        "char_015": {
+            "add_aliases": ["方阿七"],
+            "realm": "外景",
+            "bio": "孟奇在少林的小师弟，俗名方阿七，实为杨戬封印记忆后化生之一缕分神。",
+        },
+        "char_020": {
+            "bio": "佛祖第二弟子阿难（雷神斩出之佛门身），逆练如来神掌入魔，参与共建六道轮回。",
+        },
+        "char_031": {
+            "faction": "纯阳宗",
+            "add_aliases": ["初阳真仙"],
+            "realm": "地仙",
+            "bio": "纯阳宗掌教、初阳真仙，纯阳道体，早期天榜第二，卷四正邪大战以死明志陨落，卷七末封神榜归位后始具复活契机。",
+        },
+        "char_032": {
+            "realm": "造化圆满（证彼岸陨落）",
+            "bio": "五方五帝之北方黑帝、真武荡魔天尊，造化圆满，证彼岸失败陨落。",
+        },
+        "char_033": {
+            "faction": "画眉山庄",
+            "realm": "造化",
+            "bio": "本名陆之平，绰号一心剑、天下第一剑，与夫人叶玉颜共建画眉山庄，本纪元自证的剑道造化大能。",
+        },
+        "char_037": {
+            "faction": "万象门",
+            "bio": "万象门法身符篆修士，卷六天榜第十。",
+        },
+        "char_041": {
+            "realm": "造化（大周人皇）",
+        },
+        "char_042": {
+            "faction": "洗剑阁",
+            "add_aliases": ["天外神剑"],
+            "realm": "造化",
+            "bio": "洗剑阁掌门、江芷微师尊，绰号天外神剑，早期地榜第一，后证太上道体晋天榜，终成造化剑道巨擘。",
+        },
+        "char_046": {
+            "faction": "周郡王氏",
+            "realm": "法身",
+            "bio": "桓州周郡王氏「守正剑」，早期人榜前十天骄，后证法身。",
+        },
+        "char_049": {
+            "camp": "玉虚主角团",
+            "faction": "玉虚宫",
+            "add_aliases": ["天缺剑"],
+            "realm": "地仙",
+            "bio": "邺都少年出身，孟奇大弟子、天缺剑，后证地仙，娶辉光小圣嫡女九璃。",
+        },
+        "char_054": {
+            "faction": "画眉山庄 / 仙迹",
+            "realm": "人仙",
+            "bio": "人称寒冰仙子，画眉山庄实际掌权人（陆之平妻妹），在仙迹持「斗姆元君」称号。",
+        },
+        "char_062": {
+            "faction": "灭天门",
+            "add_aliases": ["天帝（神话）"],
+        },
+        "char_065": {
+            "add_aliases": ["血海罗刹"],
+            "realm": "人仙",
+            "bio": "血衣教教主，号血海罗刹；瑶池之战欲借九幽血魔斩杀孟奇，失败身死。",
+        },
+        "char_068": {
+            "add_aliases": ["黄泉"],
+            "remove_aliases": ["酆都大帝"],
+            "bio": "九幽一侧之冥皇黄泉（与菩提三尸酆都大帝并非同一人）。",
+        },
+        "char_073": {
+            "faction": "妖族 / 天海源",
+            "bio": "五方五帝之南方火皇，本名凤兮，妖族第一圣，曾甘愿替代女娲为妖皇做减求空，早已坐化。",
+        },
+        "char_116": {
+            "camp": "诸天小世界",
+            "faction": "少华山世界 · 少林寺",
+            "bio": "少华山轮回世界的少林方丈（非真实界方丈空闻）。",
+        },
+        "char_127": {
+            "faction": "九幽 / 轮回",
+            "bio": "先天之土、大地之气化形，证彼岸后化为轮回印（非洪荒十二祖巫设定）。",
+        },
+        "char_144": {
+            "camp": "玉虚主角团",
+            "faction": "玉虚宫",
+            "bio": "孟奇二弟子，人称明霞仙子，洞府小南海万象岛。",
+        },
+        "char_146": {
+            "camp": "太古彼岸",
+            "faction": "太古彼岸 / 人族母神",
+            "realm": "彼岸",
+            "bio": "太古成道之妖皇，实为人族母神女娲娘娘，向来不理妖族尘事。",
+        },
+        "char_157": {
+            "camp": "玉虚主角团",
+            "faction": "玉虚宫",
+            "realm": "地仙",
+            "bio": "张远山转世，孟奇三弟子，后证地仙。",
+        },
+        "char_168": {
+            "camp": "玉虚主角团",
+            "faction": "玉虚宫",
+            "bio": "符真真转世，孟奇四弟子。",
+        },
+        "char_181": {
+            "bio": "五方五帝之西方金皇，即瑶池西王母，亦在罗教化名无生老母；顾小桑为其做减求空之独立产物。",
+        },
+        "char_182": {
+            "add_aliases": ["瞿九娘"],
+            "faction": "仙迹",
+            "bio": "仙迹成员瞿九娘（持「碧霞元君」称号），非上古东岳神。",
+        },
+        "char_184": {
+            "camp": "魔门九幽",
+            "faction": "罗教",
+            "realm": "地仙",
+            "bio": "前罗教法王，真空法体，地仙境，金鳌岛事件中身亡。",
+        },
+        "char_188": {
+            "camp": "诸天小世界",
+            "faction": "九乡世界 · 月之乡",
+            "realm": "外景",
+            "bio": "九乡任务世界「月之乡」当家，本名闻好古，初入外景。",
+        },
+        "char_213": {
+            "camp": "道门昆仑",
+            "faction": "素女道",
+            "realm": "外景",
+            "bio": "原名柳漱玉，素女道玄女传人，踏入外景未久，后被九天玄女回归替代。",
+        },
+        "char_216": {
+            "camp": "诸天小世界",
+            "faction": "兰若寺世界",
+            "bio": "兰若寺轮回世界三大宗师之一，与天师、女帝并称。",
+        },
+        "char_244": {
+            "add_aliases": ["九凤", "九头大圣"],
+            "realm": "造化圆满",
+            "bio": "太古九凤、上古九头虫，造化圆满，亡于万佛同坠。",
+        },
+        "char_246": {
+            "bio": "佛门法身佛号（密教大日如来 / 华严毗卢遮那佛）；正文中高频出现者多为《大日如来剑法》，非灵山释迦本尊。",
+        },
+        "char_280": {
+            "faction": "邑城叶家",
+            "realm": "普通武者",
+            "bio": "邑城叶家嫡子叶孝杰，曾求娶邑城唐家九小姐唐明月。",
+        },
+        "char_290": {
+            "faction": "邑城唐家",
+            "realm": "普通武者",
+            "bio": "邑城唐家长房嫡女，人称唐九小姐，曾在花月楼提醒孟奇。",
+        },
+        "char_321": {
+            "realm": "外景",
+            "bio": "长华寺方丈，遗言「灵山何处寻」。",
+        },
+        "char_334": {
+            "realm": "开窍 / 僧人",
+        },
+        "char_351": {
+            "realm": "凡人 / 配角",
+        },
+        "char_387": {
+            "faction": "草原皓月家族",
+            "realm": "外景",
+            "bio": "本名萨仁高娃，草原皓月家族首领，执冥海剑而杀意入体。",
+        },
+        "char_425": {
+            "camp": "玉虚主角团",
+            "faction": "玉虚宫",
+            "bio": "罗胜衣转世，孟奇五弟子，铁拳无敌。",
+        },
+        "char_476": {
+            "camp": "魔门九幽",
+            "faction": "罗教 / 海外仙界",
+            "realm": "天仙",
+            "bio": "继任罗教法王，号夜帝、离殇公子，天仙境。",
+        },
+        "char_504": {
+            "camp": "太古彼岸",
+            "faction": "梅山 / 妖族",
+            "realm": "造化",
+        },
+        "char_514": {
+            "name": "阮瑶光",
+            "add_aliases": ["阮摇光"],
+        },
+        "char_548": {
+            "camp": "诸天小世界",
+            "faction": "九乡世界 · 聚神庄",
+            "realm": "外景",
+            "bio": "九乡任务世界聚神庄庄主，历代最强天元皇者，突破外景后发疯入山。",
+        },
+    }
+
+    r_by_id = {c["id"]: c for c in roster}
+    # Strip extraction garbage aliases across entire roster first
+    for c in roster:
+        c["aliases"] = [a for a in (c.get("aliases") or []) if a not in GARBAGE_ALIASES]
+
+    # Track merged duplicate name -> primary name for relation rewriting
+    dup_name_to_primary = {}
+    for dup_id, (pri_id, extra_aliases) in CANON_MERGES.items():
+        dup = r_by_id.get(dup_id)
+        pri = r_by_id.get(pri_id)
+        if not dup or not pri:
+            raise ValueError(f"CANON_MERGES missing id: {dup_id} -> {pri_id}")
+        dup_name_to_primary[dup["name"]] = pri["name"]
+        seen = set(pri["aliases"])
+        for tok in [dup["name"]] + list(extra_aliases) + list(dup.get("aliases") or []):
+            if tok and tok != pri["name"] and tok not in GARBAGE_ALIASES and tok not in seen:
+                pri["aliases"].append(tok)
+                seen.add(tok)
+        # Migrate curated relations
+        for rel in dup.get("curated_relations") or []:
+            if rel not in pri["curated_relations"]:
+                pri["curated_relations"].append(rel)
+
+    # Remove merged duplicates from roster
+    roster = [c for c in roster if c["id"] not in CANON_MERGES]
+    r_by_id = {c["id"]: c for c in roster}
+
+    # Rewrite curated_relations targeting merged duplicate names, dedup, drop self-loops
+    for c in roster:
+        new_rels = []
+        seen_rel = set()
+        for rel in c.get("curated_relations") or []:
+            if isinstance(rel, (tuple, list)) and len(rel) >= 2:
+                tgt = dup_name_to_primary.get(rel[0], rel[0])
+                if tgt == c["name"]:
+                    continue
+                key = (tgt, rel[1])
+                if key not in seen_rel:
+                    seen_rel.add(key)
+                    new_rels.append((tgt, rel[1]))
+            else:
+                new_rels.append(rel)
+        c["curated_relations"] = new_rels
+
+    # Apply canon bio/faction/camp/realm/alias overrides
+    for cid, ov in CANON_OVERRIDES.items():
+        c = r_by_id.get(cid)
+        if not c:
+            raise ValueError(f"CANON_OVERRIDES missing id: {cid}")
+        for field in ("name", "camp", "faction", "realm", "bio"):
+            if field in ov:
+                c[field] = ov[field]
+        if "remove_aliases" in ov:
+            rem = set(ov["remove_aliases"])
+            c["aliases"] = [a for a in c["aliases"] if a not in rem]
+        if "add_aliases" in ov:
+            seen = set(c["aliases"])
+            for a in ov["add_aliases"]:
+                if a and a != c["name"] and a not in seen:
+                    c["aliases"].append(a)
+                    seen.add(a)
+    print(f"Applied {len(CANON_MERGES)} merges and {len(CANON_OVERRIDES)} overrides -> {len(roster)} characters.")
+
     name_to_id = {}
     alias_to_id = {}
     for c in roster:
@@ -1616,7 +1951,7 @@ def main():
             "char_003": [(1, 6, "洗剑天骄", "char_003"), (7, 8, "剑道彼岸", "char_003_v7")],
             "char_004": [(1, 4, "浣花剑客", "char_004"), (5, 8, "魔君血穹苍", "char_004_v5")],
             "char_005": [(1, 6, "琅琊才女", "char_005"), (7, 8, "广寒仙子", "char_005_v7")],
-            "char_006": [(1, 5, "大晋晋王", "char_006"), (6, 8, "天子法身", "char_006_v6")],
+            "char_006": [(1, 5, "大晋魏王", "char_006"), (6, 8, "天子法身", "char_006_v6")],
             "char_007": [(1, 4, "真武弟子", "char_007"), (5, 8, "真武法身", "char_007_v6")],
             "char_008": [(1, 4, "真武女侠", "char_008"), (5, 8, "真武仙姿", "char_008_v6")],
             "char_009": [(1, 4, "玄天道童", "char_009"), (5, 8, "玄天真君", "char_009_v6")],
