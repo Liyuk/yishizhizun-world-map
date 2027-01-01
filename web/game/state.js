@@ -654,6 +654,7 @@
     syncCalendar(snapshot.calendar || (fresh ? defaults.calendar : legacyCalendar(snapshot.day, snapshot.shichen)));
     state.attrs = normalizeAttrs(snapshot.attrs, state.origin, state.originLabel);
     state.itemAffixes = (snapshot.itemAffixes && typeof snapshot.itemAffixes === "object") ? Object.assign({}, snapshot.itemAffixes) : (state.itemAffixes || {});
+    if (window.GameTalents && window.GameTalents.migrateItemAffixes) state.itemAffixes = window.GameTalents.migrateItemAffixes(state.itemAffixes);
     if (window.GameTalents) {
       state.innateTraits = window.GameTalents.normalizeTraits(snapshot.innateTraits, state.destinyTrait || state.originLabel);
       if (!state.innateTraits.length && fresh) {

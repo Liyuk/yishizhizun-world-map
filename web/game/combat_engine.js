@@ -432,6 +432,28 @@
     end(match, events, winner, reason, (reason === "time_limit" ? "时限已到，" : "") + outcome + "。");
   }
 
+  // Player-only balance for the three Shaolin martial-art archetypes.
+  const MARTIAL_BALANCE = {
+    "燃木刀法": { damage: 0.91, hp: 0.90 },
+    "阿难破戒刀法": { damage: 0.91, hp: 0.90 },
+    "罗汉拳": { damage: 0.95, hp: 0.91 },
+    "韦陀杵": { damage: 0.80, hp: 0.75 },
+    "伏魔杖法": { damage: 0.80, hp: 0.75 }
+  };
+
+  function applyMartialBalance(f, cfg) {
+    if (!cfg.isCampaignPlayer) return;
+    const art = [f.techniques.cuipo1, f.techniques.cuipo2].find(t => t && Object.hasOwn(MARTIAL_BALANCE, t.name));
+    if (!art) return;
+    const balance = MARTIAL_BALANCE[art.name];
+    f.attackPower *= balance.damage;
+    for (const [maxKey, damageKey] of [["maxOuter", "outerDamage"], ["maxInner", "innerDamage"]]) {
+      const before = f[maxKey];
+      f[maxKey] = Math.max(1, Math.round(before * balance.hp));
+      f[damageKey] = Math.round(f[damageKey] * f[maxKey] / before);
+    }
+  }
+
   function createMatch(opts = {}, legacyRight, legacyOptions) {
     if (legacyRight !== undefined) opts = { ...legacyOptions, left: opts, right: legacyRight };
     const { left = {}, right = {}, field = null } = opts;
@@ -442,6 +464,7 @@
       distance: clamp(opts.distance ?? 5.2, 2, 9), aiLeft: Boolean(opts.aiLeft), aiRight: opts.aiRight !== false, aiLeftProfile: opts.aiLeftProfile || "optimal", aiRightProfile: opts.aiRightProfile || "enemy",
       ended: false, winner: null, endReason: "", log: []
     };
+    applyMartialBalance(match.left, left);
     match.log.push(`${match.left.name} 对阵 ${match.right.name}，身距 ${match.distance.toFixed(1)} 丈。`);
     settle(match, []);
     return match;
@@ -913,7 +936,7 @@
     }
     const parts = s.parts || s.battle?.left?.parts;
     return {
-      id: s.protagonistId, char: gs.getPlayerChar(), realm: s.realm, outer: s.outerHp, inner: s.innerHp,
+      id: s.protagonistId, isCampaignPlayer: true, char: gs.getPlayerChar(), realm: s.realm, outer: s.outerHp, inner: s.innerHp,
       // Campaign saves store body-part severity in the legacy 0–3 scale.
       parts: partMap(id => clamp(parts?.[id] ?? 0, 0, 3) * 100 / 3),
       computedStats: stats,

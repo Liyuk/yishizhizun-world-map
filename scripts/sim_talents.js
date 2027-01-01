@@ -12,7 +12,7 @@ const T = require(path.join(ROOT, "web/game/talents.js"));
 const sandbox = {
   window: {},
   console,
-  Math,
+  Math: Object.create(Math),
   Date,
   Object, Array, Number, String, Boolean, Set, Map, JSON,
   isFinite, isNaN, parseInt, parseFloat
@@ -234,9 +234,22 @@ function makeNormalAffixSet() {
   ]];
 }
 
+function currentAffixes(sets, talents = T) {
+  if ((talents.getData().version || 1) < 2) return sets;
+  return sets.map(set => set.map(a => ({
+    ...a,
+    value: a.kind === "pct" ? Math.round(a.value * 0.35 * 1000) / 1000 : Math.max(1, Math.round(a.value * 0.35)),
+    balanceVersion: 2
+  })));
+}
+
 function simulateWinRate(build, mode, enemyType, trials) {
   let traitIds, activeTalents, affixSets;
-  if (mode === "normal") {
+  if (mode === "baseline") {
+    traitIds = [];
+    activeTalents = [];
+    affixSets = [];
+  } else if (mode === "normal") {
     traitIds = build.normalTraits;
     activeTalents = [];
     affixSets = makeNormalAffixSet();
@@ -250,6 +263,7 @@ function simulateWinRate(build, mode, enemyType, trials) {
     affixSets = [];
   }
 
+  affixSets = currentAffixes(affixSets);
   const mod = T.aggregateModifiers({
     traitIds,
     activeTalentIds: activeTalents,
@@ -280,6 +294,8 @@ function simulateWinRate(build, mode, enemyType, trials) {
         name: "主角·" + build.name,
         realmIdx: 0,
         computedStats: playerStats,
+        isCampaignPlayer: true,
+        techniques: {"blade":{"cuipo1":"燃木刀法","cuipo2":"阿难破戒刀法","huti":"铁布衫","qingling":"如影随形腿","tiaoxi":"吐纳诀"},"fist":{"cuipo1":"罗汉拳","cuipo2":"如影随形腿","huti":"金钟罩","qingling":"如影随形腿","tiaoxi":"吐纳诀"},"tank":{"cuipo1":"韦陀杵","cuipo2":"伏魔杖法","huti":"金钟罩","qingling":"如影随形腿","tiaoxi":"易筋调息"}}[build.id],
         weapons: build.weapons,
         equipment: { defOuter: build.id === "tank" ? 8 : 4, defInner: build.id === "tank" ? 6 : 3, reflect: build.id === "tank" ? 3 : 0 }
       },
@@ -307,15 +323,145 @@ function simulateWinRate(build, mode, enemyType, trials) {
   return ((wins / trials) * 100).toFixed(1) + "%";
 }
 
+
+// Campaign benchmark uses the approved Shaolin opponents, equipment and casual AI.
+function runCampaignBenchmark(trials) {
+  let seed = 20270101;
+  const ctx = {
+    console, Math, Date, Object, Array, Number, String, Boolean, Set, Map, JSON, RegExp, Error, parseInt, parseFloat, isNaN, isFinite,
+    localStorage: { _d: {}, getItem(k){ return this._d[k] ?? null; }, setItem(k,v){ this._d[k] = String(v); }, removeItem(k){ delete this._d[k]; } },
+    document: { addEventListener(){}, getElementById(){ return null; }, querySelector(){ return null; }, querySelectorAll(){ return []; } },
+    location: { search: "", hash: "" },
+    addEventListener(){},
+    setTimeout, clearTimeout,
+  };
+
+  ctx.Math=Object.create(Math);
+  ctx.Math.random=()=>{seed=(seed+0x6D2B79F5)|0;let t=Math.imul(seed^(seed>>>15),1|seed);t=(t+Math.imul(t^(t>>>7),61|t))^t;return ((t^(t>>>14))>>>0)/4294967296;};
+  ctx.window=ctx;
+  ctx.globalThis = ctx;
+  vm.createContext(ctx);
+
+  for (const f of [
+    "web/data.js",
+    "web/wiki_data.js",
+    "web/codex_data.js",
+    "web/game/talents.js", "web/game/calendar.js",
+    "web/game/items.js",
+    "web/game/state.js",
+    "web/game/combat_engine.js"
+  ]) {
+    vm.runInContext(fs.readFileSync(path.join(ROOT, f), "utf8"), ctx, { filename: f });
+  }
+
+  const gs = ctx.GameState;
+  const ce = ctx.GameCombatEngine;
+  const gi = ctx.GameItems;
+  gs.init();
+
+  const BUILDS = [
+    {
+    name: "刀法爆发流",
+    destiny: "刀骨天成",
+    weapon: "刀",
+    equipment: { weaponShort: "orig_river_blade", weaponMid: "orig_river_blade", armor: "orig_cotton_robe" },
+    techniques: { cuipo1: "燃木刀法", cuipo2: "阿难破戒刀法", huti: "铁布衫", qingling: "如影随形腿", tiaoxi: "吐纳诀" },
+    practice: { "燃木刀法": 60, "阿难破戒刀法": 40, "铁布衫": 30, "吐纳诀": 30 },
+    pill: "orig_med_bruise"
+    },
+    {
+    name: "拳腿身法流",
+    destiny: "江湖散修",
+    weapon: "拳掌",
+    equipment: { weaponMid: "orig_wood_staff", armor: "orig_cotton_robe" },
+    techniques: { cuipo1: "罗汉拳", cuipo2: "如影随形腿", huti: "金钟罩", qingling: "如影随形腿", tiaoxi: "吐纳诀" },
+    practice: { "罗汉拳": 60, "如影随形腿": 60, "金钟罩": 30, "吐纳诀": 30 },
+    pill: "orig_med_qi"
+    },
+    {
+    name: "金钟罩硬抗流",
+    destiny: "气海宽阔",
+    weapon: "棍杖",
+    equipment: { weaponMid: "orig_bell_staff", armor: "orig_cotton_robe" },
+    techniques: { cuipo1: "韦陀杵", cuipo2: "伏魔杖法", huti: "金钟罩", qingling: "如影随形腿", tiaoxi: "易筋调息" },
+    practice: { "韦陀杵": 50, "伏魔杖法": 40, "金钟罩": 75, "易筋调息": 50 },
+    pill: "orig_med_inner"
+    }
+  ];
+
+  function findChar(name) {
+    return (ctx.WIKI_DATA?.characters || []).find(c => c && c.name === name);
+  }
+
+  const MATCHUPS = [
+    { name: "同阶切磋(真慧)", foe: () => ({ id: findChar("真慧")?.id, char: findChar("真慧"), name: "真慧", realmIdx: 0, boss: false, sparScale: 1.03 }) },
+    { name: "首领战(邪派细作)", foe: () => ({ id: "foe_local", char: { id: "foe_local", name: "邪派细作", faction: "邪派", camp: "世家江湖" }, name: "邪派细作", realmIdx: 0, boss: true, sparScale: 1 }) },
+    { name: "高阶试炼(开窍真明)", foe: () => ({ id: findChar("真明")?.id, char: findChar("真明"), name: "真明", realmIdx: 1, boss: false, sparScale: 1.09 }) }
+  ];
+
+
+  const talents = ctx.GameTalents;
+  const sets = [{"normal": ["tr_iron_arm", "tr_lucky_star", "tr_reckless_chop", "tr_empty_purse"], "strongest": ["tr_blade_bone", "tr_innate_might", "tr_first_strike", "tr_lucky_star"], "negative": ["tr_frail_limbs", "tr_blade_shy", "tr_hesitant", "tr_lavish_hand"], "talents": ["lt_blade_1", "lt_blade_2"]}, {"normal": ["tr_iron_palm", "tr_jianghu_wanderer", "tr_nimble_frail", "tr_pampered"], "strongest": ["tr_wind_step", "tr_fist_spirit", "tr_first_strike", "tr_exquisite_heart"], "negative": ["tr_heavy_foot", "tr_soft_knuckle", "tr_hesitant", "tr_restless_mind"], "talents": ["lt_fist_1", "lt_light_1"]}, {"normal": ["tr_sturdy_frame", "tr_zen_mountain", "tr_thorn_shell", "tr_empty_purse"], "strongest": ["tr_vajra_body", "tr_subdue_staff", "tr_vast_qihai", "tr_buddha_fate"], "negative": ["tr_chronic_chill", "tr_thin_guard", "tr_clumsy_pole", "tr_medicine_reject"], "talents": ["lt_body_1", "lt_staff_1"]}];
+  const report = {};
+  BUILDS.forEach((build, bi) => {
+    const cfg = sets[bi];
+    report[build.name] = {};
+    for (const mode of ["baseline", "normal", "strongest", "negative"]) {
+      const run = (matchup, profile) => {
+        const index = MATCHUPS.indexOf(matchup);
+        seed = 20270101 + bi * 1000 + index * 100 + (profile === "optimal" ? 10 : 0);
+        let wins = 0;
+        for (let i = 0; i < trials; i++) {
+          gs.initNewGame({ name: "试剑客", destinyTrait: build.destiny, weapon: build.weapon, spawnPoiId: "poi_shaolin" });
+          const state = gs.get();
+          state.equipment = { ...state.equipment, ...build.equipment };
+          state.equippedTechniques = { ...state.equippedTechniques, ...build.techniques };
+          state.techniquePractice = { ...build.practice };
+          state.inventory = [{ id: build.pill, qty: 2 }];
+          state.itemAffixes = {};
+          state.activeTalents = mode === "strongest" ? cfg.talents.slice() : [];
+          if (mode === "baseline") { state.destinyTrait = null; state.originLabel = ""; state.innateTraits = []; }
+          else state.innateTraits = cfg[mode].slice();
+          if (mode === "normal" || mode === "strongest") {
+            const id = ["blade", "fist", "tank"][bi];
+            let setsForMode = mode === "normal" ? makeNormalAffixSet() : makeHighAffixSet(id);
+            // The campaign setup uses one equipped item in the middle weapon slot.
+            if (mode === "strongest") setsForMode = [[{ stat: "outerAtk", kind: "flat", value: 12 }, { stat: "critChance", kind: "pct", value: 0.05 }, { stat: "guardIgnorePct", kind: "pct", value: 0.06 }]];
+            state.itemAffixes = { [state.equipment.weaponMid]: { affixes: currentAffixes(setsForMode, talents)[0] } };
+          }
+          const left = ce.cfgFromGameState("left");
+          left.realmIdx = 0; left.outer = 100; left.inner = 100; left.parts = undefined;
+          const match = ce.createMatch({ left, right: matchup.foe(), aiLeft: true, aiRight: true, aiLeftProfile: profile, aiRightProfile: "enemy" });
+          match.paused = false;
+          let steps = 0;
+          while (!match.ended && steps < 2000) { ce.step(match, 60); steps++; }
+          if (match.winner === "left") wins++;
+        }
+        return ((wins / trials) * 100).toFixed(1) + "%";
+      };
+      const row = { sameTier: run(MATCHUPS[0], "casual"), boss: run(MATCHUPS[1], "casual") };
+      if (mode === "normal") row.higherCasual = run(MATCHUPS[2], "casual");
+      if (mode === "strongest" || mode === "normal") row.higherOptimal = run(MATCHUPS[2], "optimal");
+      report[build.name][mode] = row;
+    }
+  });
+  return report;
+}
+
 const TRIALS = 200;
 const battleReport = {};
-for (const b of BUILDS) {
-  battleReport[b.name] = {
-    normal:    { sameTier: simulateWinRate(b, "normal", "same", TRIALS),    boss: simulateWinRate(b, "normal", "boss", TRIALS) },
-    strongest: { sameTier: simulateWinRate(b, "strongest", "same", TRIALS), boss: simulateWinRate(b, "strongest", "boss", TRIALS) },
-    negative:  { sameTier: simulateWinRate(b, "negative", "same", TRIALS),  boss: simulateWinRate(b, "negative", "boss", TRIALS) }
-  };
-}
+BUILDS.forEach((b, bi) => {
+  battleReport[b.name] = {};
+  for (const mode of ["baseline", "normal", "strongest", "negative"]) {
+    const row = {};
+    for (const enemy of ["same", "boss"]) {
+      sandbox.Math.random = makeRng(555 + bi * 100 + (enemy === "boss" ? 10 : 0));
+      row[enemy === "same" ? "sameTier" : "boss"] = simulateWinRate(b, mode, enemy, TRIALS);
+    }
+    battleReport[b.name][mode] = row;
+  }
+});
+sandbox.Math.random = Math.random;
 
 console.log("=== 1. CHARACTER CREATION TRAIT ROLLS (N=" + N_CHARS + ") ===");
 const totalDrawn = N_CHARS * 4;
@@ -333,5 +479,23 @@ console.log("Cap violations:", capViolations.length);
 console.log("Capped pctStats:", maxComboMod.pctStats);
 console.log("Capped combat:", maxComboMod.combat);
 
-console.log("\n=== 4. SHAOLIN XUQI 3 BUILDS WIN RATES (N=" + TRIALS + " fights each) ===");
+console.log("\n=== 4. LEGACY SYNTHETIC SHAOLIN XUQI 3 BUILDS WIN RATES (N=" + TRIALS + " fights each) ===");
 console.log(JSON.stringify(battleReport, null, 2));
+
+const campaignReport = runCampaignBenchmark(TRIALS);
+console.log("\n=== 5. APPROVED SHAOLIN CAMPAIGN BENCHMARK (N=" + TRIALS + " fights each, casual AI) ===");
+console.log(JSON.stringify(campaignReport, null, 2));
+
+const failures = [];
+for (const [name, rows] of Object.entries(campaignReport)) {
+  const check = (ok, label, value) => { if (!ok) failures.push(name + " " + label + ": " + value); };
+  const same = parseFloat(rows.normal.sameTier);
+  check(same >= 60 && same <= 85, "normal same-tier (60-85%)", rows.normal.sameTier);
+  check(parseFloat(rows.normal.boss) >= 60, "normal boss (>=60%)", rows.normal.boss);
+  check(parseFloat(rows.strongest.boss) <= 95, "strongest boss (<=95%)", rows.strongest.boss);
+  check(parseFloat(rows.negative.boss) >= 35, "negative boss (>=35%)", rows.negative.boss);
+}
+console.log("\n=== CAMPAIGN TARGET CHECK ===");
+if (failures.length) { console.error(failures.join("\n")); process.exitCode = 1; }
+else console.log("All campaign targets met.");
+process.exit(process.exitCode || 0);

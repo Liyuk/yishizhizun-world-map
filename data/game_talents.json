@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "maxActiveTalents": 6,
   "creationRoll": {
     "traitCount": 4,
@@ -164,19 +164,19 @@
   "stackCaps": {
     "outerAtkPct": {
       "min": -0.25,
-      "max": 0.3
+      "max": 0.12
     },
     "innerAtkPct": {
       "min": -0.25,
-      "max": 0.3
+      "max": 0.12
     },
     "maxHpPct": {
       "min": -0.25,
-      "max": 0.35
+      "max": 0.12
     },
     "maxGuardPct": {
       "min": -0.25,
-      "max": 0.35
+      "max": 0.12
     },
     "speedPct": {
       "min": -0.2,
@@ -200,23 +200,23 @@
     },
     "weaponAtkPct": {
       "min": -0.15,
-      "max": 0.25
+      "max": 0.12
     },
     "critChance": {
       "min": -0.05,
-      "max": 0.18
+      "max": 0.06
     },
     "critDmgPct": {
       "min": -0.15,
-      "max": 0.28
+      "max": 0.1
     },
     "skillPowerPct": {
       "min": -0.15,
-      "max": 0.2
+      "max": 0.08
     },
     "guardIgnorePct": {
       "min": 0,
-      "max": 0.16
+      "max": 0.06
     },
     "reflectPct": {
       "min": 0,
@@ -224,7 +224,7 @@
     },
     "dmgReducePct": {
       "min": -0.12,
-      "max": 0.12
+      "max": 0.05
     },
     "healMul": {
       "min": -0.25,
@@ -246,7 +246,7 @@
       "min": -0.55,
       "max": 0.35
     },
-    "combinedOuterAtkCap": 0.35
+    "combinedOuterAtkCap": 0.16
   },
   "diminishingRule": {
     "sameStatOnItemAllowed": false,
@@ -276,9 +276,9 @@
       "legacyName": "天生神力",
       "desc": "自幼筋骨雄健，举鼎扛石如常，拳刀所至势大力沉。",
       "effects": {
-        "bili": 6,
-        "maxHpPct": 0.1,
-        "outerAtkPct": 0.1
+        "bili": 2,
+        "maxHpPct": 0.035,
+        "outerAtkPct": 0.035
       },
       "acquireHint": "先天命格"
     },
@@ -293,9 +293,9 @@
       "removable": false,
       "desc": "双臂修长有力，出招舒展，外功发力多出几分后劲。",
       "effects": {
-        "bili": 4,
-        "outerAtk": 6,
-        "piercePct": 0.04
+        "bili": 1,
+        "outerAtk": 2,
+        "piercePct": 0.014
       },
       "acquireHint": "先天命格"
     },
@@ -310,8 +310,8 @@
       "removable": false,
       "desc": "力大却不擅精微变化，挥砍凶猛而身法略显滞重。",
       "effects": {
-        "bili": 7,
-        "outerAtkPct": 0.08,
+        "bili": 2,
+        "outerAtkPct": 0.028,
         "shenfa": -4,
         "dodgePct": -0.05
       },
@@ -345,9 +345,9 @@
       "removable": false,
       "desc": "骨髓澄澈如玉，气血生生不息，受创亦能迅速复原。",
       "effects": {
-        "gengu": 8,
-        "maxHpPct": 0.12,
-        "healMul": 0.12
+        "gengu": 3,
+        "maxHpPct": 0.042,
+        "healMul": 0.042
       },
       "acquireHint": "先天或达摩院洗髓奇遇"
     },
@@ -362,9 +362,9 @@
       "removable": false,
       "desc": "历经风霜打磨，扛击打能力远胜寻常江湖客。",
       "effects": {
-        "gengu": 3,
-        "maxHp": 24,
-        "dmgReducePct": 0.03
+        "gengu": 1,
+        "maxHp": 8,
+        "dmgReducePct": 0.01
       },
       "acquireHint": "先天或历经十场恶战"
     },
@@ -379,8 +379,8 @@
       "removable": false,
       "desc": "经络敏感通透，催动内劲格外凌厉，但身躯不耐重击。",
       "effects": {
-        "zhenqi": 6,
-        "innerAtkPct": 0.09,
+        "zhenqi": 2,
+        "innerAtkPct": 0.032,
         "gengu": -5,
         "maxHpPct": -0.08
       },
@@ -414,9 +414,9 @@
       "removable": false,
       "desc": "足下轻灵飘忽，腾挪闪避间常令对手劈空。",
       "effects": {
-        "shenfa": 6,
-        "speedPct": 0.08,
-        "dodgePct": 0.07
+        "shenfa": 2,
+        "speedPct": 0.028,
+        "dodgePct": 0.025
       },
       "acquireHint": "先天或轻功圆满领悟"
     },
@@ -431,10 +431,10 @@
       "removable": false,
       "desc": "隐合太古缩地成寸之理，进退只在一瞬之间。",
       "effects": {
-        "shenfa": 9,
-        "speedPct": 0.12,
-        "dodgePct": 0.1,
-        "critChance": 0.03
+        "shenfa": 3,
+        "speedPct": 0.042,
+        "dodgePct": 0.035,
+        "critChance": 0.01
       },
       "acquireHint": "先天异数"
     },
@@ -449,8 +449,8 @@
       "removable": false,
       "desc": "身轻如燕、闪避极佳，却难蓄重势硬碰硬。",
       "effects": {
-        "shenfa": 6,
-        "dodgePct": 0.09,
+        "shenfa": 2,
+        "dodgePct": 0.032,
         "bili": -4,
         "outerAtkPct": -0.05
       },
@@ -485,9 +485,9 @@
       "legacyName": "气海宽阔",
       "desc": "丹田较常人宽广数分，真气浑厚绵长，护体不易枯竭。",
       "effects": {
-        "zhenqi": 6,
-        "maxGuardPct": 0.14,
-        "qiRatePct": 0.1
+        "zhenqi": 2,
+        "maxGuardPct": 0.049,
+        "qiRatePct": 0.035
       },
       "acquireHint": "先天命格"
     },
@@ -502,9 +502,9 @@
       "removable": false,
       "desc": "胎中自带一缕纯阳先天炁，内功威力与回气俱属上乘。",
       "effects": {
-        "zhenqi": 8,
-        "innerAtkPct": 0.11,
-        "qiRatePct": 0.12
+        "zhenqi": 3,
+        "innerAtkPct": 0.039,
+        "qiRatePct": 0.042
       },
       "acquireHint": "先天异数"
     },
@@ -519,8 +519,8 @@
       "removable": false,
       "desc": "真元如烈火烹油，摧破伤敌极痛，但自身护体消散更快。",
       "effects": {
-        "innerAtkPct": 0.11,
-        "critChance": 0.04,
+        "innerAtkPct": 0.039,
+        "critChance": 0.014,
         "maxGuardPct": -0.1
       },
       "acquireHint": "先天命格"
@@ -554,9 +554,9 @@
       "legacyName": "玲珑心窍",
       "desc": "七窍玲珑，观人出招即知破绽，学艺事半功倍。",
       "effects": {
-        "wuxing": 6,
-        "resistSealPct": 0.12,
-        "piercePct": 0.08,
+        "wuxing": 2,
+        "resistSealPct": 0.042,
+        "piercePct": 0.028,
         "meritMul": 0.08
       },
       "acquireHint": "先天命格"
@@ -572,7 +572,7 @@
       "removable": false,
       "desc": "典籍招式过眼即记，研习武学进度显著提升。",
       "effects": {
-        "wuxing": 5,
+        "wuxing": 2,
         "practiceMul": 0.18
       },
       "acquireHint": "先天命格"
@@ -588,7 +588,7 @@
       "removable": false,
       "desc": "熟读武经通晓法理，却临阵杀伐决断略迟。",
       "effects": {
-        "wuxing": 6,
+        "wuxing": 2,
         "practiceMul": 0.15,
         "outerAtkPct": -0.05,
         "critChance": -0.02
@@ -622,9 +622,9 @@
       "removable": false,
       "desc": "心如古井无波，邪魅魅惑与点穴震荡皆难动摇分毫。",
       "effects": {
-        "dingli": 8,
-        "resistSealPct": 0.15,
-        "dmgReducePct": 0.04
+        "dingli": 3,
+        "resistSealPct": 0.053,
+        "dmgReducePct": 0.014
       },
       "acquireHint": "先天或静室参禅奇遇"
     },
@@ -639,9 +639,9 @@
       "removable": false,
       "desc": "临危不乱，调息运功时极不易被外力打断。",
       "effects": {
-        "dingli": 4,
-        "resistSealPct": 0.08,
-        "healMul": 0.08
+        "dingli": 1,
+        "resistSealPct": 0.028,
+        "healMul": 0.028
       },
       "acquireHint": "先天或少林听经领悟"
     },
@@ -656,8 +656,8 @@
       "removable": true,
       "desc": "交手愈久杀意愈炽，暴击更狠，却难守心神抗封穴。",
       "effects": {
-        "critChance": 0.06,
-        "critDmgPct": 0.1,
+        "critChance": 0.021,
+        "critDmgPct": 0.035,
         "dingli": -5,
         "resistSealPct": -0.1
       },
@@ -692,11 +692,11 @@
       "legacyName": "刀骨天成",
       "desc": "握刀即有霸烈之气贯臂，刀法威力与悟性皆胜常人。",
       "effects": {
-        "bili": 4,
+        "bili": 1,
         "weaponKinds": [
           "blade"
         ],
-        "weaponAtkPct": 0.14,
+        "weaponAtkPct": 0.049,
         "practiceMul": 0.12
       },
       "acquireHint": "先天命格"
@@ -715,9 +715,9 @@
         "weaponKinds": [
           "blade"
         ],
-        "weaponAtkPct": 0.12,
-        "guardIgnorePct": 0.08,
-        "critDmgPct": 0.08
+        "weaponAtkPct": 0.042,
+        "guardIgnorePct": 0.028,
+        "critDmgPct": 0.028
       },
       "acquireHint": "先天或阿难破戒刀圆满"
     },
@@ -732,8 +732,8 @@
       "removable": false,
       "desc": "招招抢攻不留余地，外攻与破防俱增，闪避大减。",
       "effects": {
-        "outerAtkPct": 0.09,
-        "piercePct": 0.06,
+        "outerAtkPct": 0.032,
+        "piercePct": 0.021,
         "dodgePct": -0.08
       },
       "acquireHint": "先天命格"
@@ -766,12 +766,12 @@
       "legacyName": "剑心通明",
       "desc": "天生剑胎，持剑对敌如臂使指，研习剑谱一日千里。",
       "effects": {
-        "wuxing": 3,
+        "wuxing": 1,
         "weaponKinds": [
           "sword",
           "dagger"
         ],
-        "weaponAtkPct": 0.14,
+        "weaponAtkPct": 0.049,
         "practiceMul": 0.15
       },
       "acquireHint": "先天命格"
@@ -791,9 +791,9 @@
           "sword",
           "dagger"
         ],
-        "weaponAtkPct": 0.1,
-        "critChance": 0.06,
-        "piercePct": 0.06
+        "weaponAtkPct": 0.035,
+        "critChance": 0.021,
+        "piercePct": 0.021
       },
       "acquireHint": "先天或洗剑阁剑道奇遇"
     },
@@ -824,13 +824,13 @@
       "removable": false,
       "desc": "赤手空拳亦能打出雷霆暗劲，近身缠斗极占便宜。",
       "effects": {
-        "bili": 4,
-        "shenfa": 3,
+        "bili": 1,
+        "shenfa": 1,
         "weaponKinds": [
           "fist",
           "dagger"
         ],
-        "weaponAtkPct": 0.12
+        "weaponAtkPct": 0.042
       },
       "acquireHint": "先天或拳掌功法圆满"
     },
@@ -845,9 +845,9 @@
       "removable": false,
       "desc": "双掌久经沙石熬炼，外攻与护体皆有精进。",
       "effects": {
-        "outerAtk": 8,
-        "maxGuard": 18,
-        "pierce": 4
+        "outerAtk": 3,
+        "maxGuard": 6,
+        "pierce": 1
       },
       "acquireHint": "先天或罗汉堂苦修获得"
     },
@@ -878,14 +878,14 @@
       "removable": false,
       "desc": "擅使禅杖长棍，扫荡八方，守中带攻稳如磐石。",
       "effects": {
-        "gengu": 4,
+        "gengu": 1,
         "weaponKinds": [
           "staff",
           "spear",
           "polearm"
         ],
-        "weaponAtkPct": 0.13,
-        "maxGuardPct": 0.06
+        "weaponAtkPct": 0.046,
+        "maxGuardPct": 0.021
       },
       "acquireHint": "先天或少林棍法圆满"
     },
@@ -905,8 +905,8 @@
           "spear",
           "polearm"
         ],
-        "weaponAtkPct": 0.09,
-        "piercePct": 0.05
+        "weaponAtkPct": 0.032,
+        "piercePct": 0.017
       },
       "acquireHint": "先天命格"
     },
@@ -938,8 +938,8 @@
       "legacyName": "佛缘深厚",
       "desc": "宿具慧根，与佛门法脉契合，调息疗伤与善功皆得眷顾。",
       "effects": {
-        "dingli": 4,
-        "healMul": 0.2,
+        "dingli": 1,
+        "healMul": 0.07,
         "meritMul": 0.12
       },
       "acquireHint": "先天或少林达摩院印可"
@@ -955,10 +955,10 @@
       "removable": false,
       "desc": "清静自然，合乎玄门吐纳之理，内息绵延不绝。",
       "effects": {
-        "zhenqi": 5,
-        "wuxing": 4,
-        "qiRatePct": 0.11,
-        "innerAtkPct": 0.07
+        "zhenqi": 2,
+        "wuxing": 1,
+        "qiRatePct": 0.039,
+        "innerAtkPct": 0.025
       },
       "acquireHint": "先天命格"
     },
@@ -973,8 +973,8 @@
       "removable": true,
       "desc": "心底潜伏一缕魔性，摧破凌厉异常，却令调息效用折损。",
       "effects": {
-        "skillPowerPct": 0.12,
-        "critChance": 0.05,
+        "skillPowerPct": 0.042,
+        "critChance": 0.017,
         "healMul": -0.18,
         "resistSealPct": -0.06
       },
@@ -1007,10 +1007,10 @@
       "removable": false,
       "desc": "护体真气凝如钟鼎，受击时反震之力令强敌生畏。",
       "effects": {
-        "gengu": 6,
-        "maxGuardPct": 0.12,
-        "reflectPct": 0.06,
-        "dmgReducePct": 0.05
+        "gengu": 2,
+        "maxGuardPct": 0.042,
+        "reflectPct": 0.021,
+        "dmgReducePct": 0.017
       },
       "acquireHint": "先天或金钟罩圆满"
     },
@@ -1025,9 +1025,9 @@
       "removable": false,
       "desc": "经脉自成回旋，招架护体时可借力打力。",
       "effects": {
-        "maxGuard": 25,
-        "reflectPct": 0.05,
-        "resistSeal": 6
+        "maxGuard": 9,
+        "reflectPct": 0.017,
+        "resistSeal": 2
       },
       "acquireHint": "先天命格"
     },
@@ -1042,8 +1042,8 @@
       "removable": false,
       "desc": "不重躲闪而专修反震与拼命打法。",
       "effects": {
-        "reflectPct": 0.06,
-        "outerAtkPct": 0.06,
+        "reflectPct": 0.021,
+        "outerAtkPct": 0.021,
         "dodgePct": -0.08,
         "maxHpPct": -0.04
       },
@@ -1079,7 +1079,7 @@
       "effects": {
         "shopDiscountDelta": -0.1,
         "startSilver": 60,
-        "wuxing": 2
+        "wuxing": 1
       },
       "acquireHint": "先天命格"
     },
@@ -1145,8 +1145,8 @@
       "desc": "惯于风餐露宿、独行千里，最省干粮且步履轻快。",
       "effects": {
         "rationMulDelta": -0.35,
-        "speedPct": 0.08,
-        "shenfa": 3
+        "speedPct": 0.028,
+        "shenfa": 1
       },
       "acquireHint": "先天命格"
     },
@@ -1162,7 +1162,7 @@
       "desc": "脚力惊人，长途跋涉不易倦怠。",
       "effects": {
         "rationMulDelta": -0.2,
-        "speed": 10
+        "speed": 4
       },
       "acquireHint": "先天或长途跋涉获得"
     },
@@ -1194,9 +1194,9 @@
       "desc": "福缘深厚，常于绝处逢生，六道与奇遇回报俱佳。",
       "effects": {
         "meritMul": 0.14,
-        "critChance": 0.05,
-        "dodgePct": 0.05,
-        "wuxing": 3
+        "critChance": 0.017,
+        "dodgePct": 0.017,
+        "wuxing": 1
       },
       "acquireHint": "先天异数"
     },
@@ -1211,8 +1211,8 @@
       "removable": false,
       "desc": "逢凶化吉，危急关头总能避开要害。",
       "effects": {
-        "dodgePct": 0.05,
-        "dmgReducePct": 0.03,
+        "dodgePct": 0.017,
+        "dmgReducePct": 0.01,
         "meritMul": 0.05
       },
       "acquireHint": "先天命格"
@@ -1228,8 +1228,8 @@
       "removable": false,
       "desc": "大起大落之命，暴击极痛且善功丰厚，但护体不稳。",
       "effects": {
-        "critChance": 0.07,
-        "critDmgPct": 0.12,
+        "critChance": 0.025,
+        "critDmgPct": 0.042,
         "meritMul": 0.08,
         "maxGuardPct": -0.09
       },
@@ -1263,9 +1263,9 @@
       "removable": false,
       "desc": "五脏百脉对毒瘴封穴具天然抗性，战中续航极佳。",
       "effects": {
-        "gengu": 4,
-        "resistSealPct": 0.14,
-        "healMul": 0.1
+        "gengu": 1,
+        "resistSealPct": 0.049,
+        "healMul": 0.035
       },
       "acquireHint": "先天或试药奇遇获得"
     },
@@ -1280,8 +1280,8 @@
       "removable": false,
       "desc": "通晓药理经络，服药与调息疗效俱增。",
       "effects": {
-        "wuxing": 3,
-        "healMul": 0.18
+        "wuxing": 1,
+        "healMul": 0.063
       },
       "acquireHint": "先天或药王院历练获得"
     },
@@ -1312,8 +1312,8 @@
       "removable": false,
       "desc": "出手如电，抢占先机，暴击与身法速率俱佳。",
       "effects": {
-        "speedPct": 0.09,
-        "critChance": 0.05
+        "speedPct": 0.032,
+        "critChance": 0.017
       },
       "acquireHint": "先天或速胜五场领悟"
     },
@@ -1328,9 +1328,9 @@
       "removable": false,
       "desc": "沉稳观敌，待敌露破绽一击必中。",
       "effects": {
-        "dingli": 4,
-        "piercePct": 0.08,
-        "dmgReducePct": 0.04
+        "dingli": 1,
+        "piercePct": 0.028,
+        "dmgReducePct": 0.014
       },
       "acquireHint": "先天或切磋反杀领悟"
     },
@@ -1345,8 +1345,8 @@
       "removable": false,
       "desc": "舍生忘死，攻势猛烈却疏于防守。",
       "effects": {
-        "outerAtkPct": 0.1,
-        "innerAtkPct": 0.08,
+        "outerAtkPct": 0.035,
+        "innerAtkPct": 0.028,
         "dmgReducePct": -0.07,
         "maxGuardPct": -0.06
       },
@@ -1379,8 +1379,8 @@
       "removable": false,
       "desc": "似与六道轮回之主隐有渊源，善功与悟性得暗中垂青。",
       "effects": {
-        "wuxing": 5,
-        "zhenqi": 4,
+        "wuxing": 2,
+        "zhenqi": 1,
         "meritMul": 0.15,
         "practiceMul": 0.1
       },
@@ -1397,9 +1397,9 @@
       "removable": false,
       "desc": "前世残忆偶尔闪现，通晓诸界武理，内外兼修毫无滞碍。",
       "effects": {
-        "wuxing": 7,
-        "dingli": 6,
-        "skillPowerPct": 0.09,
+        "wuxing": 2,
+        "dingli": 2,
+        "skillPowerPct": 0.032,
         "practiceMul": 0.15
       },
       "acquireHint": "先天异数"
@@ -1415,8 +1415,8 @@
       "removable": false,
       "desc": "天资绝世却屡遭劫数，招式威力与悟性暴涨，气血偏薄。",
       "effects": {
-        "wuxing": 8,
-        "skillPowerPct": 0.12,
+        "wuxing": 3,
+        "skillPowerPct": 0.042,
         "practiceMul": 0.16,
         "maxHpPct": -0.1,
         "dmgReducePct": -0.05
@@ -1451,9 +1451,9 @@
       "removable": false,
       "desc": "历经生死搏杀而不倒，气血与抗封穴自成铁律。",
       "effects": {
-        "gengu": 4,
-        "maxHpPct": 0.07,
-        "resistSealPct": 0.08
+        "gengu": 1,
+        "maxHpPct": 0.025,
+        "resistSealPct": 0.028
       },
       "acquireHint": "累计赢得 8 场实战自动领悟"
     },
@@ -1468,9 +1468,9 @@
       "removable": false,
       "desc": "久历厮杀凝就森寒杀意，起手即压敌胆。",
       "effects": {
-        "critChance": 0.05,
-        "piercePct": 0.07,
-        "outerAtkPct": 0.05
+        "critChance": 0.017,
+        "piercePct": 0.025,
+        "outerAtkPct": 0.017
       },
       "acquireHint": "累计赢得 15 场实战自动领悟"
     },
@@ -1485,9 +1485,9 @@
       "removable": false,
       "desc": "少林禅理融入拳脚兵刃，护体、调息与定力俱得大成。",
       "effects": {
-        "dingli": 5,
-        "maxGuardPct": 0.08,
-        "healMul": 0.12
+        "dingli": 2,
+        "maxGuardPct": 0.028,
+        "healMul": 0.042
       },
       "acquireHint": "晋升少林罗汉堂或达摩院领悟"
     },
@@ -1502,9 +1502,9 @@
       "removable": false,
       "desc": "经瀚海风沙洗礼，行军省粮，内息绵长。",
       "effects": {
-        "gengu": 3,
+        "gengu": 1,
         "rationMulDelta": -0.25,
-        "resistSealPct": 0.07
+        "resistSealPct": 0.025
       },
       "acquireHint": "完成瀚海主线历练获得"
     },
@@ -1537,7 +1537,7 @@
       "effects": {
         "shopDiscountDelta": -0.06,
         "meritMul": 0.06,
-        "dingli": 2
+        "dingli": 1
       },
       "acquireHint": "完成 3 桩主支线任务后获得"
     }
@@ -1561,8 +1561,8 @@
         "weaponKinds": [
           "blade"
         ],
-        "weaponAtkPct": 0.06,
-        "outerAtk": 6
+        "weaponAtkPct": 0.021,
+        "outerAtk": 2
       }
     },
     {
@@ -1581,9 +1581,9 @@
         "weaponKinds": [
           "blade"
         ],
-        "weaponAtkPct": 0.08,
-        "guardIgnorePct": 0.08,
-        "pierce": 6
+        "weaponAtkPct": 0.028,
+        "guardIgnorePct": 0.028,
+        "pierce": 2
       }
     },
     {
@@ -1600,9 +1600,9 @@
       },
       "desc": "一刀既出有我无敌，暴击伤害与摧破威力俱增。",
       "effects": {
-        "critDmgPct": 0.12,
-        "skillPowerPct": 0.08,
-        "bili": 5
+        "critDmgPct": 0.042,
+        "skillPowerPct": 0.028,
+        "bili": 2
       }
     },
     {
@@ -1624,8 +1624,8 @@
           "sword",
           "dagger"
         ],
-        "weaponAtkPct": 0.06,
-        "critChance": 0.02
+        "weaponAtkPct": 0.021,
+        "critChance": 0.007
       }
     },
     {
@@ -1645,8 +1645,8 @@
           "sword",
           "dagger"
         ],
-        "speedPct": 0.06,
-        "critChance": 0.04
+        "speedPct": 0.021,
+        "critChance": 0.014
       }
     },
     {
@@ -1662,9 +1662,9 @@
       },
       "desc": "无招胜有招，穿透敌防并强化摧破。",
       "effects": {
-        "piercePct": 0.1,
-        "skillPowerPct": 0.08,
-        "wuxing": 5
+        "piercePct": 0.035,
+        "skillPowerPct": 0.028,
+        "wuxing": 2
       }
     },
     {
@@ -1681,9 +1681,9 @@
       },
       "desc": "近身寸劲爆发，破防与外攻小幅增强。",
       "effects": {
-        "pierce": 6,
-        "outerAtk": 6,
-        "bili": 2
+        "pierce": 2,
+        "outerAtk": 2,
+        "bili": 1
       }
     },
     {
@@ -1700,9 +1700,9 @@
       },
       "desc": "伏虎降龙之势，近身暴击与气血兼增。",
       "effects": {
-        "critChance": 0.04,
-        "maxHp": 28,
-        "outerAtkPct": 0.05
+        "critChance": 0.014,
+        "maxHp": 10,
+        "outerAtkPct": 0.017
       }
     },
     {
@@ -1719,9 +1719,9 @@
       },
       "desc": "掌劲化外为内，兼顾内外双伤与招式威力。",
       "effects": {
-        "outerAtkPct": 0.06,
-        "innerAtkPct": 0.06,
-        "skillPowerPct": 0.06
+        "outerAtkPct": 0.021,
+        "innerAtkPct": 0.021,
+        "skillPowerPct": 0.021
       }
     },
     {
@@ -1743,8 +1743,8 @@
           "spear",
           "polearm"
         ],
-        "weaponAtkPct": 0.06,
-        "maxGuard": 18
+        "weaponAtkPct": 0.021,
+        "maxGuard": 6
       }
     },
     {
@@ -1761,9 +1761,9 @@
       },
       "desc": "杖影护身，反震与破防同步增强。",
       "effects": {
-        "reflectPct": 0.04,
-        "piercePct": 0.06,
-        "gengu": 4
+        "reflectPct": 0.014,
+        "piercePct": 0.021,
+        "gengu": 1
       }
     },
     {
@@ -1779,9 +1779,9 @@
       },
       "desc": "任尔风浪滔天，我自巍然不动。",
       "effects": {
-        "dmgReducePct": 0.06,
-        "maxGuardPct": 0.08,
-        "bili": 4
+        "dmgReducePct": 0.021,
+        "maxGuardPct": 0.028,
+        "bili": 1
       }
     },
     {
@@ -1798,9 +1798,9 @@
       },
       "desc": "步法轻快，提升闪避与身法速率。",
       "effects": {
-        "dodge": 6,
-        "speed": 8,
-        "shenfa": 2
+        "dodge": 2,
+        "speed": 3,
+        "shenfa": 1
       }
     },
     {
@@ -1816,8 +1816,8 @@
       },
       "desc": "掠影生姿，大幅强化闪避与赶路省粮。",
       "effects": {
-        "dodgePct": 0.08,
-        "speedPct": 0.06,
+        "dodgePct": 0.028,
+        "speedPct": 0.021,
         "rationMulDelta": -0.15
       }
     },
@@ -1834,9 +1834,9 @@
       },
       "desc": "咫尺天涯，身法速率与暴击率齐升。",
       "effects": {
-        "speedPct": 0.08,
-        "critChance": 0.03,
-        "shenfa": 5
+        "speedPct": 0.028,
+        "critChance": 0.01,
+        "shenfa": 2
       }
     },
     {
@@ -1853,9 +1853,9 @@
       },
       "desc": "筋膜坚韧，气血与护体上限提升。",
       "effects": {
-        "maxHp": 26,
-        "maxGuard": 24,
-        "gengu": 2
+        "maxHp": 9,
+        "maxGuard": 8,
+        "gengu": 1
       }
     },
     {
@@ -1871,9 +1871,9 @@
       },
       "desc": "金钟嗡鸣，受击反震并小幅减伤。",
       "effects": {
-        "maxGuardPct": 0.08,
-        "reflectPct": 0.05,
-        "dmgReducePct": 0.04
+        "maxGuardPct": 0.028,
+        "reflectPct": 0.017,
+        "dmgReducePct": 0.014
       }
     },
     {
@@ -1890,9 +1890,9 @@
       },
       "desc": "身如金刚琉璃，减伤、护体与抗封穴全面跃升。",
       "effects": {
-        "dmgReducePct": 0.07,
-        "maxHpPct": 0.08,
-        "resistSealPct": 0.1
+        "dmgReducePct": 0.025,
+        "maxHpPct": 0.028,
+        "resistSealPct": 0.035
       }
     },
     {
@@ -1910,8 +1910,8 @@
       },
       "desc": "呼吸绵密深长，提气速率与真气增长。",
       "effects": {
-        "qiRate": 5,
-        "zhenqi": 3
+        "qiRate": 2,
+        "zhenqi": 1
       }
     },
     {
@@ -1927,9 +1927,9 @@
       },
       "desc": "窍穴呼应，内攻与回气速率显著强化。",
       "effects": {
-        "innerAtkPct": 0.08,
-        "qiRatePct": 0.09,
-        "maxGuard": 20
+        "innerAtkPct": 0.028,
+        "qiRatePct": 0.032,
+        "maxGuard": 7
       }
     },
     {
@@ -1946,9 +1946,9 @@
       },
       "desc": "内景外放，引动天地灵气灌体。",
       "effects": {
-        "innerAtkPct": 0.1,
-        "qiRatePct": 0.1,
-        "zhenqi": 6
+        "innerAtkPct": 0.035,
+        "qiRatePct": 0.035,
+        "zhenqi": 2
       }
     },
     {
@@ -1965,7 +1965,7 @@
       },
       "desc": "熟识药性，调息与丹药疗伤增益。",
       "effects": {
-        "healMul": 0.12,
+        "healMul": 0.042,
         "shopDiscountDelta": -0.05
       }
     },
@@ -1983,8 +1983,8 @@
       },
       "desc": "真元清冽，大幅提高抗封穴与定力。",
       "effects": {
-        "resistSealPct": 0.12,
-        "dingli": 4
+        "resistSealPct": 0.042,
+        "dingli": 1
       }
     },
     {
@@ -2003,7 +2003,7 @@
       "effects": {
         "meritMul": 0.1,
         "practiceMul": 0.12,
-        "wuxing": 3
+        "wuxing": 1
       }
     }
   ],
@@ -2019,8 +2019,8 @@
         "weaponLong"
       ],
       "baseRange": [
-        3,
-        6
+        1.05,
+        2.1
       ],
       "budget": 2
     },
@@ -2036,8 +2036,8 @@
         "treasure"
       ],
       "baseRange": [
-        3,
-        6
+        1.05,
+        2.1
       ],
       "budget": 2
     },
@@ -2052,8 +2052,8 @@
         "weaponLong"
       ],
       "baseRange": [
-        2,
-        4
+        0.7,
+        1.4
       ],
       "budget": 2
     },
@@ -2069,8 +2069,8 @@
         "armor"
       ],
       "baseRange": [
-        1,
-        3
+        0.35,
+        1.05
       ],
       "budget": 3
     },
@@ -2084,8 +2084,8 @@
         "treasure"
       ],
       "baseRange": [
-        1,
-        3
+        0.35,
+        1.05
       ],
       "budget": 3
     },
@@ -2100,8 +2100,8 @@
         "mask"
       ],
       "baseRange": [
-        1,
-        3
+        0.35,
+        1.05
       ],
       "budget": 3
     },
@@ -2117,8 +2117,8 @@
         "accessory"
       ],
       "baseRange": [
-        1,
-        3
+        0.35,
+        1.05
       ],
       "budget": 3
     },
@@ -2133,8 +2133,8 @@
         "mask"
       ],
       "baseRange": [
-        1,
-        3
+        0.35,
+        1.05
       ],
       "budget": 3
     },
@@ -2149,8 +2149,8 @@
         "mask"
       ],
       "baseRange": [
-        1,
-        3
+        0.35,
+        1.05
       ],
       "budget": 3
     },
@@ -2164,8 +2164,8 @@
         "treasure"
       ],
       "baseRange": [
-        12,
-        24
+        4.2,
+        8.4
       ],
       "budget": 2
     },
@@ -2179,8 +2179,8 @@
         "treasure"
       ],
       "baseRange": [
-        12,
-        24
+        4.2,
+        8.4
       ],
       "budget": 2
     },
@@ -2195,8 +2195,8 @@
         "armor"
       ],
       "baseRange": [
-        2,
-        4
+        0.7,
+        1.4
       ],
       "budget": 2
     },
@@ -2211,8 +2211,8 @@
         "accessory"
       ],
       "baseRange": [
-        3,
-        6
+        1.05,
+        2.1
       ],
       "budget": 2
     },
@@ -2226,8 +2226,8 @@
         "accessory"
       ],
       "baseRange": [
-        2,
-        4
+        0.7,
+        1.4
       ],
       "budget": 2
     },
@@ -2242,8 +2242,8 @@
         "mask"
       ],
       "baseRange": [
-        3,
-        6
+        1.05,
+        2.1
       ],
       "budget": 2
     },
@@ -2259,8 +2259,8 @@
         "accessory"
       ],
       "baseRange": [
-        0.015,
-        0.025
+        0.0052,
+        0.0087
       ],
       "budget": 4,
       "minTier": "liang"
@@ -2277,8 +2277,8 @@
         "mask"
       ],
       "baseRange": [
-        0.03,
-        0.05
+        0.0105,
+        0.0175
       ],
       "budget": 4,
       "minTier": "liang"
@@ -2293,8 +2293,8 @@
         "weaponLong"
       ],
       "baseRange": [
-        0.02,
-        0.035
+        0.007,
+        0.0123
       ],
       "budget": 5,
       "minTier": "jing"
@@ -2311,8 +2311,8 @@
         "treasure"
       ],
       "baseRange": [
-        0.02,
-        0.035
+        0.007,
+        0.0123
       ],
       "budget": 5,
       "minTier": "jing"
@@ -2327,8 +2327,8 @@
         "mask"
       ],
       "baseRange": [
-        0.015,
-        0.025
+        0.0052,
+        0.0087
       ],
       "budget": 4,
       "minTier": "liang"
@@ -2343,8 +2343,8 @@
         "treasure"
       ],
       "baseRange": [
-        0.015,
-        0.025
+        0.0052,
+        0.0087
       ],
       "budget": 5,
       "minTier": "jing"
