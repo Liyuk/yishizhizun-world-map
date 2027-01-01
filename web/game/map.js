@@ -87,6 +87,103 @@
     return list.find((c) => c.name === name || (Array.isArray(c.aliases) && c.aliases.indexOf(name) >= 0)) || null;
   }
 
+  function realRoutes() {
+    return (DATA().routes || []).filter(isRealRoute);
+  }
+
+  function routeBetween(a, b) {
+    return realRoutes().find((rt) =>
+      (rt.from === a && rt.to === b) || (rt.bidirectional !== false && rt.from === b && rt.to === a)
+    ) || null;
+  }
+
+  function hopCost(rt) {
+    const days = Math.max(1, Math.round(Number(rt.travel_days) || 1));
+    const silver = rt.travel_cost_silver != null
+      ? Math.max(0, Math.round(Number(rt.travel_cost_silver) || 0))
+      : Math.max(0, Math.round((rt.distance_li || 0) / 120));
+    return { days, silver, li: Number(rt.distance_li) || 0 };
+  }
+
+  function shortestPath(fromId, toId) {
+    const adj = {};
+    realRoutes().forEach((rt) => {
+      if (!adj[rt.from]) adj[rt.from] = [];
+      adj[rt.from].push(rt);
+      if (rt.bidirectional !== false) {
+        if (!adj[rt.to]) adj[rt.to] = [];
+        adj[rt.to].push({
+          from: rt.to,
+          to: rt.from,
+          travel_days: rt.travel_days,
+          travel_cost_silver: rt.travel_cost_silver,
+          distance_li: rt.distance_li,
+          label: rt.label,
+          type: rt.type,
+        });
+      }
+    });
+    const dist = { [fromId]: 0 };
+    const prev = {};
+    const hops = {};
+    const queue = [fromId];
+    while (queue.length) {
+      queue.sort((a, b) => (dist[a] || 0) - (dist[b] || 0));
+      const cur = queue.shift();
+      if (cur === toId) break;
+      (adj[cur] || []).forEach((rt) => {
+        const cost = hopCost(rt);
+        const next = (dist[cur] || 0) + cost.days;
+        if (dist[rt.to] == null || next < dist[rt.to]) {
+          dist[rt.to] = next;
+          prev[rt.to] = cur;
+          hops[rt.to] = { cost, label: rt.label || rt.type };
+          if (queue.indexOf(rt.to) < 0) queue.push(rt.to);
+        }
+      });
+    }
+    if (dist[toId] == null) return null;
+    let days = 0;
+    let silver = 0;
+    let li = 0;
+    let node = toId;
+    const labels = [];
+    while (node !== fromId) {
+      const hop = hops[node];
+      if (!hop) break;
+      days += hop.cost.days;
+      silver += hop.cost.silver;
+      li += hop.cost.li;
+      labels.unshift(hop.label);
+      node = prev[node];
+    }
+    return { days: Math.max(1, days), silver, li, via: labels.join(" → ") || "官道路网" };
+  }
+
+  function estimateTravel(fromId, toId) {
+    const from = poiById(fromId);
+    const to = poiById(toId);
+    const liPerPx = (DATA().meta && DATA().meta.li_per_px) || 2.1;
+    if (!from || !to) return { days: 1, silver: 0, li: 0, via: "未知" };
+    const direct = routeBetween(fromId, toId);
+    if (direct) {
+      const hop = hopCost(direct);
+      return { days: hop.days, silver: hop.silver, li: hop.li, via: direct.label || direct.type, route: direct };
+    }
+    const path = shortestPath(fromId, toId);
+    if (path) return path;
+    const distPx = Math.hypot((to.x || 0) - (from.x || 0), (to.y || 0) - (from.y || 0));
+    const li = Math.round(distPx * liPerPx);
+    const days = Math.max(1, Math.round(li / 260));
+    const silver = Math.max(0, Math.round(li / 140));
+    return { days, silver, li, via: "距离估算" };
+  }
+
+  function foodQty() {
+    if (!window.GameState || !window.GameState.getItemQty) return 0;
+    return window.GameState.getItemQty("food:军中干粮") || window.GameState.getItemQty("干粮") || 0;
+  }
+
   function portraitOf(ch) {
     if (window.GameState && window.GameState.getPortraitUrl) return window.GameState.getPortraitUrl(ch);
     return (ch && ch.portrait) || "";
@@ -234,14 +331,19 @@
     const bounds = l2Bounds();
     const { pxToLL } = proj();
     L.imageOverlay(im.image, bounds, { zIndex: 1 }).addTo(overlayLayer);
+    const quest = state().activeQuest;
+    const bossMeta = quest && window.GameEvents && window.GameEvents.QUEST_BOSSES
+      ? window.GameEvents.QUEST_BOSSES[quest.id]
+      : null;
     (im.buildings || []).forEach((bd) => {
+      const isBoss = !!(quest && quest.poiId === poiId && bossMeta && bossMeta.buildingId === bd.id);
       const marker = L.marker(pxToLL(bd.u * SUB_W, bd.v * SUB_H), {
         riseOnHover: true,
         icon: L.divIcon({
           className: "l2-bldg-icon",
-          html: `<div class="l2-bldg-marker" style="transform:translate(-50%,-50%)">
+          html: `<div class="l2-bldg-marker${isBoss ? " is-quest" : ""}" style="transform:translate(-50%,-50%)">
             <div class="l2-bldg-pin"></div>
-            <div class="l2-bldg-tag">${esc(bd.name)}</div>
+            <div class="l2-bldg-tag">${esc(bd.name)}${isBoss ? " · 首领" : ""}</div>
           </div>`,
           iconSize: [0, 0],
           iconAnchor: [0, 0],
@@ -266,9 +368,12 @@
       return;
     }
     const poi = poiById(quest.poiId);
+    const boss = (window.GameEvents && window.GameEvents.QUEST_BOSSES && window.GameEvents.QUEST_BOSSES[quest.id]) || {};
     el.innerHTML = `
       <h4>${esc(quest.title || "当前敕令")}</h4>
       <p>${esc(quest.desc || "赶赴目标地点，完成六道敕令。")}</p>
+      <p class="party-card-sub">目标首领：${esc(quest.bossName || boss.bossName || "待探")}</p>
+      <p class="party-card-sub">奖励：善功 ${esc(quest.meritReward != null ? quest.meritReward : (quest.reward || "—"))} · 银两 ${esc(quest.silverReward != null ? quest.silverReward : "—")}</p>
       <div class="mission-foot">
         <span>${esc((poi && poi.name) || quest.poiName || quest.poiId || "")}</span>
         ${quest.poiId ? `<button type="button" class="btn-gold" data-act="track-quest">追踪</button>` : ""}
@@ -298,6 +403,8 @@
     const s = state();
     const here = s.currentPoiId === poi.id;
     const hasL2 = !!interiorOf(poi.id);
+    const trip = here ? null : estimateTravel(s.currentPoiId, poi.id);
+    const travelLabel = here ? "已在此地" : `赶赴此地（${trip.days} 时辰 · ${trip.silver} 两 · 干粮×1）`;
     el.innerHTML = `
       <div class="panel-head">
         <h3>${esc(poi.name)}</h3>
@@ -311,8 +418,9 @@
         </div>
         <p class="mission-desc">${esc(poi.canon_note || "真实界一处可踏足之地。")}</p>
         <div class="party-card-sub">服务：${esc((poi.services || []).join(" · ") || "无")}</div>
+        ${trip ? `<div class="party-card-sub">路程：${esc(trip.via)} · ${esc(trip.li)} 里</div>` : ""}
         <div class="map-poi-figures">${figureChips(poi.key_figures)}</div>
-        <button type="button" class="btn-gold" data-act="travel" ${here ? "disabled" : ""}>${here ? "已在此地" : "赶赴此地（-1 时辰）"}</button>
+        <button type="button" class="btn-gold" data-act="travel" ${here ? "disabled" : ""}>${travelLabel}</button>
         ${hasL2 ? `<button type="button" class="btn-crimson" data-act="enter-l2">步入城内 / L2 探索</button>` : ""}
       </div>
     `;
@@ -382,14 +490,34 @@
       toast("已在「" + poi.name + "」");
       return;
     }
-    if ((s.shichen || 0) < 1) {
-      toast("时辰已尽，无法继续赶路");
+    const trip = estimateTravel(s.currentPoiId, poi.id);
+    if ((s.shichen || 0) < trip.days) {
+      toast("时辰不足，此程需 " + trip.days + " 时辰");
       return;
     }
-    window.GameState.consumeShichen(1);
+    if ((s.silver || 0) < trip.silver) {
+      toast("银两不足，此程需 " + trip.silver + " 两");
+      return;
+    }
+    if (trip.silver > 0 && !window.GameState.spendSilver(trip.silver, "赶路盘缠")) {
+      toast("银两不足，无法启程");
+      return;
+    }
+    window.GameState.consumeShichen(trip.days);
+    if (foodQty() > 0) {
+      window.GameState.removeItem("food:军中干粮", 1);
+    } else {
+      const hp = Math.max(1, (state().outerHp || 100) - 10);
+      window.GameState.set({ outerHp: hp });
+      toast("干粮已尽，空腹赶路，气血受损");
+    }
     window.GameState.set({ currentPoiId: poi.id });
-    toast("抵达「" + poi.name + "」，耗去一时辰");
+    toast("抵达「" + poi.name + "」，耗 " + trip.days + " 时辰、" + trip.silver + " 两");
     flyToPoi(poi.id, true);
+    if (window.GameEvents && window.GameEvents.rollRoadEncounter) {
+      const enc = window.GameEvents.rollRoadEncounter(poi, poi.zone_safety);
+      if (window.GameEvents.presentRoadEncounter) window.GameEvents.presentRoadEncounter(enc, poi);
+    }
   }
 
   function enterL2(poiId) {
@@ -417,67 +545,20 @@
     else map.fitBounds(fullBounds(), { padding: [18, 18], animate: false });
   }
 
-  function pickSparringId(names) {
-    const s = state();
-    const party = new Set(s.partyIds || []);
-    const list = Array.isArray(names) ? names : [];
-    for (let i = 0; i < list.length; i++) {
-      const ch = findCharByName(list[i]);
-      if (ch && ch.id !== s.protagonistId && !party.has(ch.id)) return ch.id;
-    }
-    for (let i = 0; i < list.length; i++) {
-      const ch = findCharByName(list[i]);
-      if (ch && ch.id !== s.protagonistId) return ch.id;
-    }
-    const fallback = ((window.WIKI_DATA && window.WIKI_DATA.characters) || []).find((c) => c.portrait && c.id !== s.protagonistId);
-    return fallback ? fallback.id : s.protagonistId;
-  }
-
   function openBuildingEvent(im, bd, poi) {
+    if (window.GameEvents && window.GameEvents.openServiceModal) {
+      const type = window.GameEvents.classifyService
+        ? window.GameEvents.classifyService(poi, bd)
+        : "explore";
+      window.GameEvents.openServiceModal(type, poi, bd);
+      return;
+    }
     if (!window.GameHUD) return;
-    const figs = (bd.key_figures && bd.key_figures.length) ? bd.key_figures : ((poi && poi.key_figures) || []);
     window.GameHUD.openEventModal({
       badge: "城内",
       title: bd.name,
-      body: `<p>${esc(bd.desc || im.subtitle || "城中一处可探之地。")}</p><p class="party-card-sub">${esc((im && im.title) || "")}</p>`,
-      choices: [
-        {
-          label: "打探情报",
-          tag: "+善功",
-          onClick: function () {
-            if (window.GameState && window.GameState.addMerit) window.GameState.addMerit(28, "打探情报");
-            else toast("探得一则江湖消息");
-          },
-        },
-        {
-          label: "疗伤调息",
-          tag: "恢复",
-          onClick: function () {
-            if (!window.GameState) return;
-            const s = state();
-            window.GameState.set({ outerHp: s.outerMax, innerHp: s.innerMax });
-            if (window.GameFX) window.GameFX.play("guard", { text: "调息" });
-            toast("气血真气已复");
-          },
-        },
-        {
-          label: "切磋演武",
-          tag: "战斗",
-          onClick: function () {
-            const s = state();
-            const rightId = pickSparringId(figs);
-            if (window.GameState && window.GameState.set) {
-              window.GameState.set({
-                battle: Object.assign({}, s.battle || {}, { leftId: s.protagonistId, rightId: rightId }),
-              });
-            }
-            if (window.GameBattle && window.GameBattle.setFighters) {
-              window.GameBattle.setFighters(s.protagonistId, rightId);
-            }
-            if (window.GameRouter) window.GameRouter.go("battle", { leftId: s.protagonistId, rightId: rightId });
-          },
-        },
-      ],
+      body: `<p>${esc(bd.desc || (im && im.subtitle) || "城中一处可探之地。")}</p>`,
+      choices: [{ label: "离开", tag: "", onClick: function () {} }],
     });
   }
 

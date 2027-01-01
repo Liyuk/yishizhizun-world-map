@@ -19,6 +19,9 @@
       difficulty: "普通",
       desc: "于寺外巡查三日，识破并擒获趁佛事混入山门的邪派细作。",
       reward: "善功 360",
+      bossName: "邪派细作",
+      meritReward: 360,
+      silverReward: 48,
     },
     {
       id: "m_maoling_01",
@@ -28,6 +31,9 @@
       difficulty: "普通",
       desc: "配合地方捕快彻查运河连环失踪案，截获幕后邪修的渡船。",
       reward: "善功 320",
+      bossName: "邪修渡船主",
+      meritReward: 320,
+      silverReward: 42,
     },
     {
       id: "m_shendu_01",
@@ -37,6 +43,9 @@
       difficulty: "困难",
       desc: "在宵禁钟敲响前截获混入东市的密折，安全交至六扇门暗桩。",
       reward: "善功 450",
+      bossName: "东市密使",
+      meritReward: 450,
+      silverReward: 60,
     },
     {
       id: "m_changle_01",
@@ -46,6 +55,9 @@
       difficulty: "困难",
       desc: "于北周长乐飞雁湖畔接应潜伏密探，并避开朝廷鹰犬追踪。",
       reward: "善功 1100",
+      bossName: "飞雁湖伏兵",
+      meritReward: 1100,
+      silverReward: 120,
     },
   ];
 
@@ -241,9 +253,14 @@
           <span class="seal-tag${m.difficulty === "困难" ? "" : " gold"}">${esc(m.difficulty)}</span>
         </div>
         <p class="mission-desc">${esc(m.desc)}</p>
+        <div class="mission-meta">
+          <span>目标首领 · ${esc(m.bossName || "待探")}</span>
+          <span>奖励银两 · ${esc(m.silverReward != null ? m.silverReward : "—")}</span>
+          <span>善功 · ${esc(m.meritReward != null ? m.meritReward : m.reward)}</span>
+        </div>
         <div class="mission-foot">
-          <span>${esc(m.poiName)} · ${esc(m.reward)}</span>
-          <button type="button" class="btn-gold" data-accept="${esc(m.id)}">接取并降临</button>
+          <span>${esc(m.poiName)} · 已了 ${esc((s.questStats && s.questStats.completed) || 0)} 桩</span>
+          <button type="button" class="btn-gold" data-accept="${esc(m.id)}">${activeId === m.id ? "追踪敕令" : "接取并降临"}</button>
         </div>
       </article>
     `).join("");
@@ -297,7 +314,7 @@
           </div>
           <div class="decree-banner">
             <h2>六道敕令</h2>
-            <p>${quest ? esc(quest.title) + " · 目标 " + esc(quest.poiName || quest.poiId || "") : "玉柱垂光，候轮回者领取此世任务。"}</p>
+            <p>${quest ? esc(quest.title) + " · 目标 " + esc(quest.poiName || quest.poiId || "") + (quest.bossName ? " · 首领 " + esc(quest.bossName) : "") : "玉柱垂光，候轮回者领取此世任务。已了 " + esc((s.questStats && s.questStats.completed) || 0) + " 桩。"}</p>
           </div>
           <div class="hub-actions">
             <button type="button" class="btn-gold" data-go="map">降临真实界</button>
@@ -334,6 +351,9 @@
         poiName: mission.poiName,
         desc: mission.desc,
         reward: mission.reward,
+        bossName: mission.bossName,
+        meritReward: mission.meritReward,
+        silverReward: mission.silverReward,
       });
     }
     if (window.GameHUD) window.GameHUD.toast("已接取「" + mission.title + "」，即将降临真实界");
