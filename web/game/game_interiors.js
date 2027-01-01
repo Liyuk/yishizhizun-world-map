@@ -83,9 +83,5 @@
     applyLivingAnchors: applyLivingAnchors
   };
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", applyLivingAnchors, { once: true });
-  } else {
-    applyLivingAnchors();
-  }
+  applyLivingAnchors();
 })();

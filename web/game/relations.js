@@ -719,54 +719,14 @@
     return false;
   }
 
-  // ---------- 卷轴「人脉」页签 ----------
-  var tabOn = false;
-  function mountTab() {
-    var head = document.querySelector("#gameScroll .game-scroll-head");
-    if (!head) return;
-    var top = head.querySelector(".scroll-top-tabs");
-    if (!top || top.querySelector('[data-tab="relations"]')) return;
-    var btn = document.createElement("button");
-    btn.type = "button";
-    btn.dataset.tab = "relations";
-    btn.textContent = "人脉";
-    top.append(btn);
-    top.addEventListener("click", function (e) {
-      var b = e.target.closest("button[data-tab]");
-      if (!b) return;
-      tabOn = b.dataset.tab === "relations";
-      if (tabOn) setTimeout(renderTab, 0);
-    });
-    head.addEventListener("click", function (e) {
-      if (e.target.closest("[data-close-scroll]")) tabOn = false;
-    });
-    var inner = document.querySelector("#scene-codex .panel-tabs");
-    if (inner && !inner.querySelector('[data-tab="relations"]')) {
-      var b2 = btn.cloneNode(true);
-      b2.className = "tab-chip";
-      inner.append(b2);
-      inner.addEventListener("click", function (e) {
-        var b = e.target.closest("button[data-tab]");
-        if (!b) return;
-        tabOn = b.dataset.tab === "relations";
-        if (tabOn) setTimeout(renderTab, 0);
-      });
-    }
+  // ---------- 卷轴「人脉」页签数据与纯文本视图（DOM 渲染由 ui_controls.js 表现层承接） ----------
+  var _openTabHook = null;
+  function setTabHook(fn) {
+    _openTabHook = typeof fn === "function" ? fn : null;
   }
 
-  function renderTab() {
-    if (!tabOn) return;
-    mountTab();
-    var content = document.querySelector("#scene-codex [data-content]");
-    if (!content) return;
+  function buildTabHtml() {
     var s = S();
-    document.querySelectorAll("#gameScroll [data-tab]").forEach(function (b) {
-      var on = b.dataset.tab === "relations";
-      b.classList.toggle("is-active", on);
-      b.setAttribute("aria-pressed", on);
-    });
-    var title = document.getElementById("gameScrollTitle");
-    if (title) title.textContent = "江湖人脉";
     var tier = karmaTier(s.karma);
     var ids = Object.keys(s.relations);
     var sworn = swornIds().length, master = masterOf();
@@ -800,28 +760,18 @@
       var v = Number((s.factionRep || {})[f.id]) || 0;
       return '<span class="rel-demon"><b>' + esc(f.name) + '</b><em>' + v + '</em></span>';
     }).join("") + '</div><p class="rel-muted">雪山派（大雪山）属持剑六派正道；九幽为独立界域，均不列入魔道。</p></section></div>';
-    content.innerHTML = html;
-    content.querySelectorAll(".rel-card-portrait img").forEach(function (img) { img.addEventListener("error", function () { img.remove(); }, { once: true }); });
-  }
-
-  function boot() {
-    S();
-    mountTab();
-    var scroll = document.getElementById("gameScroll");
-    if (scroll) new MutationObserver(function () { mountTab(); if (tabOn && scroll.open) renderTab(); }).observe(scroll, { childList: true, subtree: false });
-    gs().subscribe(function () { if (tabOn) setTimeout(renderTab, 0); });
+    return html;
   }
 
   window.GameRelations = {
     cfg: CFG, ensure: S, tierOf: tierOf, contactCheck: contactCheck, npcsAt: npcsAt,
     changeAffinity: changeAffinity, gift: gift, spar: spar, ask: ask, swear: swear, takeMaster: takeMaster, invite: invite,
     addKarma: addKarma, reduceKarma: reduceKarma, surrender: surrender, chant: chant, blackMarketClear: blackMarketClear,
-    karmaTier: karmaTier, swornBonus: swornBonus, openTab: function () { tabOn = true; renderTab(); },
+    karmaTier: karmaTier, swornBonus: swornBonus,
+    buildTabHtml: buildTabHtml, setTabHook: setTabHook,
+    openTab: function () { if (_openTabHook) _openTabHook(); },
     decorateEventModal: decorateEventModal, withBuildingContext: withBuildingContext, interceptRoadEncounter: interceptRoadEncounter,
     adjustShopDiscount: adjustShopDiscount, onBreakthroughSuccess: onBreakthroughSuccess, interceptMapTravel: interceptMapTravel,
     interceptEnterL2: interceptEnterL2, onBattleReturn: onBattleReturn
   };
-
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(boot, 0); }, { once: true });
-  else setTimeout(boot, 0);
 })();

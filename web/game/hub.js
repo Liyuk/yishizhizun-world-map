@@ -142,7 +142,7 @@
     const ids = ["sw_snow_temple", "sw_sword_tomb", "sw_goose_mist"];
     const cards = ids.map((id) => {
       const prof = gm.SAMSARA_LOOT_PROFILES[id];
-      const m = (gm.SAMSARA_MISSIONS || []).find((x) => x.id === id);
+      const m = (gm.list ? gm.list() : []).find((x) => x.id === id);
       if (!prof || !m) return "";
       const cd = gm.getSmallWorldCooldownRemaining ? gm.getSmallWorldCooldownRemaining(id) : 0;
       return '<article class="mission-slip">' +

@@ -1761,7 +1761,7 @@
         "name": "神话黑衣宗师",
         "realm": "外景",
         "weaponKind": "sword",
-        "sparScale": 1.33,
+        "sparScale": 1.38,
         "fieldId": "default",
         "isOriginal": true,
         "mechanics": [
@@ -2790,7 +2790,7 @@
         "name": "妖圣魔尊联手化身",
         "realm": "传说",
         "weaponKind": "blade",
-        "sparScale": 1.72,
+        "sparScale": 1.69,
         "fieldId": "default",
         "isOriginal": false,
         "mechanics": [
@@ -3188,7 +3188,7 @@
         "name": "太古天庭劫煞",
         "realm": "造化",
         "weaponKind": "sword",
-        "sparScale": 1.94,
+        "sparScale": 1.9,
         "fieldId": "default",
         "isOriginal": false,
         "mechanics": [

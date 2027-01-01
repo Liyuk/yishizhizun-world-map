@@ -1285,7 +1285,7 @@
     } else startCampaign(opts);
     fx()?.resize();
     if (window.GameBattleModes) {
-      window.GameBattleModes.afterEnter({ arena: arenaMode, resumed: canResume(opts.resume), doudizhuState: opts.resume?.doudizhu || null });
+      window.GameBattleModes.afterEnter({ bridge: window.GameBattle && window.GameBattle.modeBridge, arena: arenaMode, resumed: canResume(opts.resume), doudizhuState: opts.resume?.doudizhu || null });
     }
   }
 
