@@ -3739,3 +3739,101 @@ dialog#saveLoadDialog :is(button, .save-slot),
   margin: 10px 0 6px;
   line-height: 1.65;
 }
+
+/* === T-18: World Map Parity & Universal L2 Badges (Scheme A) === */
+#gameRoot .game-poi-l2-tag {
+  display: inline-block;
+  margin-left: 5px;
+  padding: 0 5px;
+  font-size: 9px;
+  line-height: 15px;
+  letter-spacing: 0.06em;
+  color: #d8c08a;
+  background: rgba(16, 22, 20, 0.94);
+  border: 1px solid rgba(201, 163, 90, 0.45);
+  border-radius: 2px;
+  vertical-align: 1px;
+}
+
+#gameRoot .is-l2-locked {
+  opacity: 0.62;
+  cursor: not-allowed;
+  border-style: dashed;
+  color: #a9a295;
+}
+
+#gameRoot .game-astrolabe-frame {
+  pointer-events: none;
+}
+
+#gameRoot .game-zone-title-wrap {
+  background: transparent;
+  border: none;
+  pointer-events: none;
+}
+
+#gameRoot .game-zone-calligraphy {
+  font-family: "ZCOOL XiaoWei", "Ma Shan Zheng", "Songti SC", "STSong", serif;
+  font-size: 20px;
+  letter-spacing: 0.34em;
+  color: rgba(232, 220, 194, 0.52);
+  text-shadow: 0 1px 6px rgba(10, 12, 11, 0.85);
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+  user-select: none;
+  pointer-events: none;
+}
+
+#gameRoot .game-portal-wrap {
+  background: transparent;
+  border: none;
+}
+
+#gameRoot .game-portal-medallion {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+#gameRoot .game-portal-medallion:hover {
+  transform: translate(-50%, -50%) scale(1.06);
+}
+
+#gameRoot .game-portal-img {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.72));
+}
+
+#gameRoot .game-portal-ribbon {
+  margin-top: -12px;
+  padding: 3px 10px;
+  background: #141918;
+  border: 1px solid rgba(201, 163, 90, 0.62);
+  border-radius: 2px;
+  text-align: center;
+  white-space: nowrap;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+#gameRoot .game-portal-ribbon strong {
+  font-family: "ZCOOL XiaoWei", "Songti SC", serif;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: #e6d5b2;
+  font-weight: 500;
+}
+
+#gameRoot .game-portal-ribbon small {
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  color: #9ba89f;
+}

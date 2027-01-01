@@ -304,6 +304,141 @@
     if (l2Layer) l2Layer.clearLayers();
   }
 
+  /* =========================================================
+   * World Map Parity: Scheme A Gold Astrolabe Frame, Zone Calligraphy & 3 Plane Portals
+   * ========================================================= */
+  const PLANE_PORTALS = [
+    {
+      id: "heaven",
+      name: "九重天",
+      sub: "天界 · 凌霄玉虚",
+      medallion: "../assets/v6_bespoke/portals/portal_heaven_medallion.png",
+      requiredRealmIdx: 3,
+      requiredRealmName: "法身",
+      lore: "九重天乃上古天庭旧址，凌霄宝殿与三十三天残界悬于星海之上。非「法身」境凝聚法相、足以横渡虚空罡风者，贸然踏入必为天威所噬。",
+      pos: (W, H) => [W * 0.06, H * 0.08]
+    },
+    {
+      id: "cosmos",
+      name: "诸天星海",
+      sub: "十八小世界",
+      medallion: "../assets/v6_bespoke/portals/portal_cosmos_medallion.png",
+      requiredRealmIdx: 1,
+      requiredRealmName: "开窍",
+      lore: "诸天万界散落于无垠星海，唯凭六道轮回光柱敕令或「开窍」以上大修破界而入。可通过右下「六道轮回」光柱接取诸天小世界任务。",
+      pos: (W, H) => [W * 0.94, H * 0.08]
+    },
+    {
+      id: "underworld",
+      name: "九幽地府",
+      sub: "幽冥 · 生死轮回",
+      medallion: "../assets/v6_bespoke/portals/portal_underworld_medallion.png",
+      requiredRealmIdx: 2,
+      requiredRealmName: "外景",
+      lore: "九幽裂隙沉沦于真实界极渊之下，黄泉奈何、酆都鬼城与生死簿残韵皆藏于此。须臻「外景」交感天地，方能抵御九幽阴煞侵蚀。",
+      pos: (W, H) => [W * 0.50, H * 0.95]
+    }
+  ];
+
+  function buildGameAstrolabeFrameSvg(W, H) {
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("xmlns", ns);
+    svg.setAttribute("viewBox", "-44 -44 " + (W + 88) + " " + (H + 88));
+    svg.setAttribute("preserveAspectRatio", "none");
+    let ticks = "";
+    for (let x = 200; x < W; x += 200) {
+      const major = x % 600 === 0;
+      const len = major ? 18 : 10;
+      const sw = major ? 2.4 : 1.4;
+      ticks += '<line x1="' + x + '" y1="-16" x2="' + x + '" y2="' + (-16 + len) + '" stroke="#c9a35a" stroke-width="' + sw + '" opacity="0.65"/>';
+      ticks += '<line x1="' + x + '" y1="' + (H + 16) + '" x2="' + x + '" y2="' + (H + 16 - len) + '" stroke="#c9a35a" stroke-width="' + sw + '" opacity="0.65"/>';
+    }
+    for (let y = 200; y < H; y += 200) {
+      const major = y % 600 === 0;
+      const len = major ? 18 : 10;
+      const sw = major ? 2.4 : 1.4;
+      ticks += '<line x1="-16" y1="' + y + '" x2="' + (-16 + len) + '" y2="' + y + '" stroke="#c9a35a" stroke-width="' + sw + '" opacity="0.65"/>';
+      ticks += '<line x1="' + (W + 16) + '" y1="' + y + '" x2="' + (W + 16 - len) + '" y2="' + y + '" stroke="#c9a35a" stroke-width="' + sw + '" opacity="0.65"/>';
+    }
+    const corner = (tx, ty, sx, sy) =>
+      '<g transform="translate(' + tx + ',' + ty + ') scale(' + sx + ',' + sy + ')">' +
+      '<path d="M -28,-28 L 130,-28 L 116,-8 L -8,-8 L -8,116 L -28,130 Z" fill="#181c1a" stroke="#c9a35a" stroke-width="3"/>' +
+      '<path d="M -14,-14 L 84,-14 L 74,-4 L -4,-4 L -4,74 L -14,84 Z" fill="none" stroke="#9e8048" stroke-width="1.6" opacity="0.85"/>' +
+      '<circle cx="-12" cy="-12" r="9" fill="#222a26" stroke="#d8b979" stroke-width="2"/>' +
+      '</g>';
+    svg.innerHTML =
+      '<rect x="-24" y="-24" width="' + (W + 48) + '" height="' + (H + 48) + '" fill="none" stroke="#181c1a" stroke-width="34"/>' +
+      '<rect x="-36" y="-36" width="' + (W + 72) + '" height="' + (H + 72) + '" fill="none" stroke="#c9a35a" stroke-width="2.6" opacity="0.82"/>' +
+      '<rect x="-8" y="-8" width="' + (W + 16) + '" height="' + (H + 16) + '" fill="none" stroke="#9e8048" stroke-width="2" opacity="0.72"/>' +
+      '<rect x="6" y="6" width="' + (W - 12) + '" height="' + (H - 12) + '" fill="none" stroke="#c9a35a" stroke-width="1.2" stroke-dasharray="14 10" opacity="0.38"/>' +
+      ticks +
+      corner(0, 0, 1, 1) + corner(W, 0, -1, 1) + corner(0, H, 1, -1) + corner(W, H, -1, -1);
+    return svg;
+  }
+
+  function openPlanePortalModal(portal) {
+    const s = state();
+    const realms = window.GameState?.REALMS || [];
+    const curIdx = Number(s.realmIndex || 0);
+    const curRealmName = realms[curIdx]?.name || "蓄气";
+    const unlocked = curIdx >= portal.requiredRealmIdx;
+    const body =
+      "<p>" + esc(portal.lore) + "</p>" +
+      '<p class="party-card-sub">当前境界：<strong>' + esc(curRealmName) + '</strong> · 破界门槛：<strong>' + esc(portal.requiredRealmName) + '</strong>（' + (unlocked ? "已达门槛" : "尚未圆满") + '）</p>';
+    const choices = [];
+    if (portal.id === "cosmos") {
+      choices.push({
+        label: "前往六道轮回光柱 · 接取诸天小世界敕令",
+        icon: "portal",
+        tag: "六道小世界",
+        onClick() {
+          window.GameHUD.closeEventModal();
+          window.GameRouter.go("hub");
+        }
+      });
+    }
+    choices.push({
+      label: "查览「" + portal.name + "」风物典故",
+      icon: "scroll",
+      tag: "界域纪略",
+      onClick() {
+        const regList = (DATA().regions || []).filter(r => r.plane === portal.id);
+        const listHtml = regList.length
+          ? '<ul class="service-stock">' + regList.slice(0, 6).map(r =>
+              '<li><div class="service-item-copy"><strong>' + esc(r.name) + '</strong><small>' + esc((r.summary || r.subtitle || "诸天秘境").slice(0, 68)) + '</small></div></li>'
+            ).join("") + '</ul>'
+          : "<p>此界域隐于太虚云霭深处，待更高境界方可一窥全貌。</p>";
+        window.GameHUD.openEventModal({
+          variant: "services",
+          badge: "界域纪略 · " + portal.sub,
+          title: portal.name + " · 舆图残卷",
+          body: "<p>" + esc(portal.lore) + "</p>" + listHtml,
+          choices: [{ label: "合上残卷", icon: "back", onClick: () => window.GameHUD.closeEventModal() }]
+        });
+      }
+    });
+    if (!unlocked) {
+      choices.push({
+        label: "前往「功法突破」参悟破境",
+        icon: "meditate",
+        tag: "需至" + portal.requiredRealmName,
+        onClick() {
+          window.GameHUD.closeEventModal();
+          window.GameRouter.go("codex", { tab: "cultivation" });
+        }
+      });
+    }
+    choices.push({ label: "退回真实界舆图", icon: "back", onClick: () => window.GameHUD.closeEventModal() });
+    window.GameHUD.openEventModal({
+      variant: "services",
+      badge: (unlocked ? "界门感应" : "境界未及") + " · " + portal.sub,
+      title: portal.name + "界门",
+      body,
+      choices
+    });
+  }
+
   function drawRealWorld() {
     if (!map) return;
     viewMode = "real";
@@ -324,6 +459,57 @@
     }).addTo(overlayLayer);
 
     const { pxToLL } = proj();
+    const { W, H } = meta();
+
+    // 乾坤仪轨仙金画框 (matte Scheme A champagne-gold border)
+    L.svgOverlay(buildGameAstrolabeFrameSvg(W, H), bounds, {
+      interactive: false,
+      className: "game-astrolabe-frame",
+      zIndex: 180
+    }).addTo(overlayLayer);
+
+    // Song-style zone calligraphy titles
+    (DATA().regions || []).filter(r => r.plane === "real" && Array.isArray(r.zone_polygon) && r.zone_polygon.length >= 3).forEach(r => {
+      const polyLL = r.zone_polygon.map(([u, v]) => pxToLL(W * u, H * v));
+      L.polygon(polyLL, {
+        color: "#6b4d2e", weight: 1.0, opacity: 0.16, dashArray: "6,8", fillOpacity: 0.01, interactive: false
+      }).addTo(overlayLayer);
+      const cx = polyLL.reduce((acc, a) => acc + a.lat, 0) / polyLL.length;
+      const cy = polyLL.reduce((acc, a) => acc + a.lng, 0) / polyLL.length;
+      L.marker(L.latLng(cx, cy), {
+        interactive: false,
+        icon: L.divIcon({
+          className: "game-zone-title-wrap",
+          html: '<div class="game-zone-calligraphy">' + esc(r.short_name || r.name) + '</div>',
+          iconSize: null
+        }),
+        zIndexOffset: -120
+      }).addTo(overlayLayer);
+    });
+
+    // 3 Plane Portal Medallions (九重天 / 诸天星海 / 九幽地府)
+    PLANE_PORTALS.forEach(portal => {
+      const [px, py] = portal.pos(W, H);
+      const pm = L.marker(pxToLL(px, py), {
+        riseOnHover: true,
+        title: portal.name + " · " + portal.sub,
+        zIndexOffset: 540,
+        icon: L.divIcon({
+          className: "game-portal-wrap",
+          html: '<div class="game-portal-medallion is-' + portal.id + '" data-portal-id="' + portal.id + '">' +
+            '<img class="game-portal-img" src="' + esc(portal.medallion) + '" alt="' + esc(portal.name) + '" draggable="false" />' +
+            '<div class="game-portal-ribbon"><strong>' + esc(portal.name) + '</strong><small>' + esc(portal.sub) + '</small></div>' +
+            '</div>',
+          iconSize: [0, 0],
+          iconAnchor: [0, 0]
+        })
+      }).addTo(poiLayer);
+      pm.on("click", e => {
+        L.DomEvent.stopPropagation(e);
+        window.GameAudio.play("click");
+        openPlanePortalModal(portal);
+      });
+    });
     (DATA().routes || []).forEach((rt) => {
       if (!isRealRoute(rt)) return;
       const pts = routePoints(rt);
@@ -358,7 +544,7 @@
         title: p.name,
         icon: L.divIcon({
           className: "game-poi-icon",
-          html: "<div class=\"game-poi-marker" + (spriteUrl ? " has-sprite" : "") + (hasL2 ? " has-l2" : "") + (isMajor ? " is-major" : " is-minor") + (isQuest ? " is-quest" : "") + (isHere ? " is-here" : "") + "\">" + badgeHtml + visualHtml + "<div class=\"game-poi-label\">" + esc(p.name) + "</div></div>",
+          html: "<div class=\"game-poi-marker" + (spriteUrl ? " has-sprite" : "") + (hasL2 ? " has-l2" : "") + (isMajor ? " is-major" : " is-minor") + (isQuest ? " is-quest" : "") + (isHere ? " is-here" : "") + "\">" + badgeHtml + visualHtml + "<div class=\"game-poi-label\">" + esc(p.name) + (hasL2 ? "<span class=\"game-poi-l2-tag\">含内城</span>" : "") + "</div></div>",
           iconSize: [0, 0],
           iconAnchor: [0, 0],
         }),
@@ -540,6 +726,7 @@
           ${poi.faction ? `<span class="seal-tag gold">${esc(poi.faction)}</span>` : ""}
           ${poi.zone_safety ? `<span class="seal-tag jade">${esc(poi.zone_safety)}</span>` : ""}
           ${poi.recommended_realm ? `<span class="seal-tag">${esc(poi.recommended_realm)}</span>` : ""}
+          ${hasL2 ? `<span class="seal-tag jade">含内城 · ${(interiorOf(poi.id)?.buildings?.length || 0)} 处</span>` : ""}
         </div>
         <p class="mission-desc">${esc(cleanDescription(poi.canon_note) || "真实界一处可踏足之地。")}</p>
         <div class="party-card-sub">服务：${esc(services.map(service => service.label).join(" · ") || "无")}</div>
@@ -547,7 +734,7 @@
         <div class="map-poi-figures">${figureChips(resolveCanonResidents(poi))}</div>
         <button type="button" class="btn-gold" data-act="travel" ${here ? "disabled" : ""}>${window.GameIcons.svg("compass")} ${travelLabel}</button>
         ${services.length ? `<button type="button" class="btn-gold" data-act="poi-services">${window.GameIcons.svg("scroll")} 据点服务</button>${here ? "" : ' <small class="service-lock-hint">抵达后方可使用</small>'}` : ""}
-        ${hasL2 && here ? `<button type="button" class="btn-crimson" data-act="enter-l2">${window.GameIcons.svg("portal")} 步入内城</button>` : ""}
+        ${hasL2 ? (here ? `<button type="button" class="btn-crimson" data-act="enter-l2">${window.GameIcons.svg("portal")} 步入内城</button>` : `<button type="button" class="btn-ink is-l2-locked" disabled title="先启程抵达此地，方可步入内城">${window.GameIcons.svg("portal")} 抵达后可入内城</button>`) : ""}
       </div>
     `;
   }
