@@ -1512,486 +1512,66 @@
 
   function hanhaiChoicesFor(poi, building) {
     if (!poi) return [];
+    const sv28 = window.GameStoryVol28;
+    if (!sv28 || typeof sv28.getActionsForContext !== "function") return [];
     const s = gs().get();
-    const hist = s.missionHistory || {};
     const bId = building?.id || "";
-    const out = [];
-    const food = window.GameEvents?.FOOD_ID || "food:军中干粮";
+    const specs = sv28.getActionsForContext({
+      poiId: poi.id,
+      buildingId: bId,
+      state: s,
+      scenarioId: s.scenarioId || "reincarnator"
+    });
+    if (!specs.length) return [];
 
-    // Act 1: 西出玉门 · 瀚海风声 (poi_yumenguan or poi_yuhai inn/market/gate/general)
-    if (!hist["m_hanhai_01"] && (poi.id === "poi_yumenguan" || (poi.id === "poi_yuhai" && (!bId || ["yh_inn", "yh_market", "yh_gate", "yh_lord"].includes(bId))))) {
-      out.push({
-        label: "【瀚海主线 · 幕一】补给干粮并打听沙盗与草原异动",
-        icon: "scroll",
-        tag: "主线推进",
-        onClick() {
-          gs().addItem(food, 2, "瀚海补给", { preserve: true });
-          gs().addFactionRep?.("fac_yuhai", 8, "鱼海打听风声");
-          window.GameMissions?.completeRealQuest?.("m_hanhai_01", {
-            summary: "你在鱼海驿肆与胡商口中探明：赤沙马贼近来盘踞落日海一带，专劫往来商队，背后隐约有草原金帐与魔门暗线牵连。干粮水囊已然备足，下一站直指落日海马匪哨！",
-            returnPoiId: poi.id
-          });
-        }
-      });
-    }
-
-    // Act 2: 沙海马贼 · 血战黄沙 (poi_luorihai or poi_yuhai yh_pass/yh_gate)
-    if (!hist["m_hanhai_02"] && (poi.id === "poi_luorihai" || (poi.id === "poi_yuhai" && (!bId || ["yh_pass", "yh_gate"].includes(bId))))) {
-      out.push({
-        label: "【瀚海主线 · 幕二】迎战赤沙马贼伏兵（实战）",
-        icon: "blade",
-        tag: "主线首领战",
-        onClick() {
-          window.GameMissions?.pinQuest?.("m_hanhai_02");
-          window.GameHUD.closeEventModal();
-          window.GameRouter.go("battle", {
-            mode: "campaign",
-            poiId: poi.id,
-            fieldId: "hanhai",
-            foeName: "赤沙马贼首领",
-            boss: true,
-            right: { name: "赤沙马贼首领", realm: "蓄气", weaponKind: "blade", boss: true, sparScale: 0.94 },
-            missionContext: {
-              type: "quest_boss",
-              questId: "m_hanhai_02",
-              poiId: poi.id,
-              bossName: "赤沙马贼首领",
-              victorySummary: "赤沙马贼首领伏诛！从其怀中搜出一封用火漆封口的密信，信中约定于鱼海湖心岛与西域密宗客院接头。"
-            }
-          });
-        }
-      });
-    }
-
-    // Act 3: 绿洲密探 · 魔门踪迹 (poi_yuhai yh_island / yh_temple / yh_lord)
-    if (!hist["m_hanhai_03"] && poi.id === "poi_yuhai" && (!bId || ["yh_island", "yh_temple", "yh_lord"].includes(bId))) {
-      out.push({
-        label: "【瀚海主线 · 幕三】潜察魔门密使线索（智取破局）",
-        icon: "scroll",
-        tag: "智取 · 正道声望 +12",
-        onClick() {
-          gs().addFactionRep?.("fac_shaolin", 6, "瀚海除魔情报");
-          gs().addFactionRep?.("fac_yuhai", 12, "鱼海清查暗桩");
-          window.GameMissions?.completeRealQuest?.("m_hanhai_03", {
-            summary: "你借夜色潜入水榭客院，未惊动城中百姓便截获密信副本并暗通知鱼海城主府，查明黑沙教护法沙罗陀已藏身城西绿洲清泉与北出贪汗古碑！",
-            returnPoiId: "poi_yuhai"
-          });
-        }
-      });
-      out.push({
-        label: "【瀚海主线 · 幕三】当场擒杀魔门暗桩（武力破局）",
-        icon: "sword",
-        tag: "实战 · 额外赏银",
-        onClick() {
-          window.GameMissions?.pinQuest?.("m_hanhai_03");
-          gs().addFactionRep?.("fac_shaolin", 8, "鱼海斩魔");
-          window.GameHUD.closeEventModal();
-          window.GameRouter.go("battle", {
-            mode: "campaign",
-            poiId: "poi_yuhai",
-            fieldId: "hanhai",
-            foeName: "魔门暗桩首领",
-            boss: true,
-            right: { name: "魔门暗桩首领", realm: "蓄气", weaponKind: "sword", boss: true, sparScale: 0.96 },
-            missionContext: {
-              type: "quest_boss",
-              questId: "m_hanhai_03",
-              poiId: "poi_yuhai",
-              bossName: "魔门暗桩首领",
-              victorySummary: "魔门暗桩被你当场击溃！审问余党得知：黑沙教护法沙罗陀正在城西绿洲清泉与贪汗古碑处主持秘境血祭。"
-            }
-          });
-        }
-      });
-    }
-
-    // Act 4: 瀚海古碑 · 开窍破关 (poi_yuhai yh_lvzhou / yh_pass or poi_tanhan)
-    if (!hist["m_hanhai_04"] && (poi.id === "poi_tanhan" || (poi.id === "poi_yuhai" && (!bId || ["yh_lvzhou", "yh_pass"].includes(bId))))) {
-      out.push({
-        label: "【瀚海主线 · 幕四】直面黑沙教护法 · 沙罗陀（开窍首领战）",
-        icon: "blade",
-        tag: "开窍破关",
-        onClick() {
-          window.GameMissions?.pinQuest?.("m_hanhai_04");
-          window.GameHUD.closeEventModal();
-          window.GameRouter.go("battle", {
-            mode: "campaign",
-            poiId: poi.id,
-            fieldId: "hanhai",
-            foeName: "黑沙教护法 · 沙罗陀",
-            boss: true,
-            right: { name: "黑沙教护法 · 沙罗陀", realm: "开窍", weaponKind: "blade", boss: true, sparScale: 0.82 },
-            missionContext: {
-              type: "quest_boss",
-              questId: "m_hanhai_04",
-              poiId: poi.id,
-              bossName: "黑沙教护法 · 沙罗陀",
-              victorySummary: "一番惊心动魄的大漠苦战，开窍强敌「黑沙教护法 · 沙罗陀」终被斩落马下！古碑阴煞尽散，瀚海西域危机暂平。"
-            }
-          });
-        }
-      });
-    }
-
-    // Side Quest 1: 驼铃暗契 · 胡商失货 (poi_yuhai yh_market)
-    if (!hist["m_hanhai_side_caravan"] && poi.id === "poi_yuhai" && (!bId || bId === "yh_market")) {
-      out.push({
-        label: "【瀚海支线】助胡商追回失落的西域药匣",
-        icon: "silver",
-        tag: "支线 · 赠骆驼",
-        onClick() {
-          gs().addFactionRep?.("fac_yuhai", 8, "护商追货");
-          window.GameMissions?.completeRealQuest?.("m_hanhai_side_caravan", {
-            summary: "你顺着驼队留下的记号截住流沙黑道，顺利夺回冰心雪莲药匣。胡商感激涕零，当场赠你一匹健硕沙驼与丰厚赏银！",
-            returnPoiId: "poi_yuhai"
-          });
-        }
-      });
-    }
-
-    // Side Quest 2: 金裟古井 · 顾堡旧闻 (poi_jinsha)
-    if (!hist["m_hanhai_side_gu"] && poi.id === "poi_jinsha") {
-      out.push({
-        label: "【瀚海支线】探查顾家堡古井异响并破除阴阵",
-        icon: "meditate",
-        tag: "支线 · 避水秘宝",
-        onClick() {
-          gs().addFactionRep?.("fac_yuhai", 10, "金裟绿洲解围");
-          window.GameMissions?.completeRealQuest?.("m_hanhai_side_gu", {
-            summary: "你跃入古井勘破邪修埋下的聚阴阵眼，以真气震碎阵盘。顾家堡长老大喜，奉上清脉解毒散与传家避水秘宝相谢！",
-            returnPoiId: "poi_jinsha"
-          });
-        }
-      });
-    }
-
-    // ===== 卷三～卷八 原著顺序主线与支线推进器 =====
-    const startStoryBoss = (questId, bossName, realm, weaponKind, sparScale, fieldId, victorySummary) => {
-      window.GameMissions?.pinQuest?.(questId);
+    const startStoryBoss = (spec) => {
+      const boss = spec.boss || {};
+      window.GameMissions?.pinQuest?.(spec.questId);
       window.GameHUD.closeEventModal();
       window.GameRouter.go("battle", {
         mode: "campaign",
         poiId: poi.id,
-        fieldId: fieldId || "default",
-        foeName: bossName,
+        fieldId: boss.fieldId || "default",
+        foeName: boss.name || "强敌",
         boss: true,
-        right: { name: bossName, realm, weaponKind, boss: true, sparScale },
+        right: {
+          name: boss.name || "强敌",
+          realm: boss.realm || "开窍",
+          weaponKind: boss.weaponKind || "blade",
+          boss: true,
+          sparScale: Number(boss.sparScale) || 0.82
+        },
         missionContext: {
           type: "quest_boss",
-          questId,
+          questId: spec.questId,
           poiId: poi.id,
-          bossName,
-          victorySummary
+          bossName: boss.name || "强敌",
+          victorySummary: spec.victoryLine || spec.summary
         }
       });
     };
 
-    // --- 卷三《满堂花醉三千客》（外景）---
-    if (hist["m_hanhai_04"] && !hist["m_vol3_01"] && poi.id === "poi_shendu") {
-      out.push({
-        label: "【卷三 · 幕一】凭狂刀之名直闯神都人榜论武",
-        icon: "sword", tag: "外景主线 · 实战",
-        onClick: () => startStoryBoss("m_vol3_01", "人榜挑战者", "外景", "sword", 0.91, "shendu", "你在神都人榜擂台一战成名，「狂刀苏孟」名动大晋！江芷微飞鸽传书，邀你赴华洲洗剑阁一晤。")
-      });
-      out.push({
-        label: "【卷三 · 幕一】借苏氏旧帖拜会六扇门朱衣楼（智取）",
-        icon: "scroll", tag: "外景主线 · 声望 +15",
-        onClick() {
-          gs().addFactionRep?.("fac_dajin", 15, "神都拜会朱衣楼");
-          window.GameMissions?.completeRealQuest?.("m_vol3_01", {
-            summary: "你借神威侯苏氏旧帖稳住局势，摸清神都世家暗流，随即收到江芷微邀约前往华洲洗剑阁。",
-            returnPoiId: "poi_shendu"
-          });
+    return specs.map((spec) => ({
+      label: spec.label,
+      icon: spec.icon || "scroll",
+      tag: spec.tag || "主线推进",
+      onClick() {
+        if (spec.kind === "battle" && spec.boss) {
+          startStoryBoss(spec);
+          return;
         }
-      });
-    }
-    if (hist["m_vol3_01"] && !hist["m_vol3_02"] && poi.id === "poi_xijiange") {
-      out.push({
-        label: "【卷三 · 幕二】登试剑演武台与洗剑阁执剑长老论剑",
-        icon: "sword", tag: "外景主线 · 实战",
-        onClick: () => {
-          gs().addFactionRep?.("fac_xijiange", 12, "洗剑阁论剑");
-          startStoryBoss("m_vol3_02", "洗剑阁执剑长老", "外景", "sword", 0.91, "default", "剑气纵横寒潭，你以刚猛刀意印证太上剑经，赢得洗剑阁满门敬重！北周长乐传来风云异动，该北上一行了。");
+        if (spec.factionRep && spec.factionRep.id) {
+          gs().addFactionRep?.(spec.factionRep.id, spec.factionRep.delta || 0, spec.factionRep.reason || spec.label);
         }
-      });
-    }
-    if (hist["m_vol3_02"] && !hist["m_vol3_03"] && (poi.id === "poi_changle" || poi.id === "poi_peijing")) {
-      out.push({
-        label: "【卷三 · 幕三】与疯王高览义结金兰 · 截杀罗教外景密使",
-        icon: "blade", tag: "外景主线 · 实战",
-        onClick: () => {
-          gs().addFactionRep?.("fac_beizhou", 15, "长乐结交高览");
-          startStoryBoss("m_vol3_03", "罗教外景密使", "外景", "blade", 0.91, "default", "你与高览联手破除陪京曹氏禁地暗局，斩杀罗教密使！线索直指西域大雪山九古墓与草原金帐。");
-        }
-      });
-    }
-    if (hist["m_vol3_03"] && !hist["m_vol3_04"] && (poi.id === "poi_xueshan" || poi.id === "poi_jinzhang")) {
-      out.push({
-        label: "【卷三 · 幕四】直面雪山魔宗护法 · 巴图尔（卷三首领战）",
-        icon: "blade", tag: "外景首领 · 仙迹引子",
-        onClick: () => startStoryBoss("m_vol3_04", "雪山魔宗护法 · 巴图尔", "外景", "blade", 0.92, "hanhai", "魔宗护法伏诛，大雪山九古墓秘辛水落石出！神秘组织「仙迹」递来玉符，赐你代号「元皇」——东海仙山风云正起。")
-      });
-    }
-    if (!hist["m_vol3_side_guangling"] && poi.id === "poi_guangling") {
-      out.push({
-        label: "【卷三支线】广陵水榭赴王思远棋局 · 擒杀白骨教刺客",
-        icon: "sword", tag: "外景支线",
-        onClick: () => {
-          gs().addFactionRep?.("fac_wangshi", 12, "广陵护局");
-          startStoryBoss("m_vol3_side_guangling", "白骨教刺客", "外景", "sword", 0.86, "default", "你识破棋局暗机击退白骨教刺客，王思远含笑相谢，江东王氏对你刮目相看。");
-        }
-      });
-    }
-    if (!hist["m_vol3_side_chunyang"] && poi.id === "poi_chunyang") {
-      out.push({
-        label: "【卷三支线】观云剑台拜会冲和道长 · 剑意问心",
-        icon: "meditate", tag: "外景支线",
-        onClick() {
-          gs().addFactionRep?.("fac_zhenwu", 10, "纯阳论道");
-          window.GameMissions?.completeRealQuest?.("m_vol3_side_chunyang", {
-            summary: "云海翻涌间与冲和道长论剑问心，你对道门剑意与外景天地交感豁然开朗！",
-            returnPoiId: "poi_chunyang"
-          });
-        }
-      });
-    }
-
-    // --- 卷四《二十年纵横间》（外景圆满 / 半步法身）---
-    if (hist["m_vol3_04"] && !hist["m_vol4_01"] && (poi.id === "poi_wangchaoshi" || poi.id === "poi_donghai_jianzhuang")) {
-      out.push({
-        label: "【卷四 · 幕一】助东海剑庄截杀悍寇 · 夺取海外仙山古玉简",
-        icon: "sword", tag: "卷四主线 · 实战",
-        onClick: () => startStoryBoss("m_vol4_01", "东海悍寇头目", "外景", "blade", 0.91, "default", "东海悍寇溃败，你夺得标注海眼妖皇殿与蓬莱古路的玉简，东海剑庄何家设宴相谢。")
-      });
-      out.push({
-        label: "【卷四 · 幕一】于望潮石重金竞拍海外仙山玉简（120 两）",
-        icon: "silver", tag: "卷四主线 · 竞拍", disabled: (s.silver || 0) < 120,
-        onClick() {
-          if (!gs().spendSilver(120, "望潮石竞拍古玉简")) return hud().toast("银两不足");
-          window.GameMissions?.completeRealQuest?.("m_vol4_01", {
-            summary: "你一掷百二十两拍下海外仙山古玉简，顺着海图直指东海海眼妖皇遗殿。",
-            returnPoiId: poi.id
-          });
-        }
-      });
-    }
-    if (hist["m_vol4_01"] && !hist["m_vol4_02"] && (poi.id === "poi_haiyan" || poi.id === "poi_longtai")) {
-      out.push({
-        label: "【卷四 · 幕二】闯入海眼妖皇殿 · 迎战海眼妖圣残卫",
-        icon: "blade", tag: "卷四主线 · 实战",
-        onClick: () => startStoryBoss("m_vol4_02", "海眼妖圣残卫", "外景", "staff", 0.91, "default", "海眼妖圣残卫被你震碎，秘殿深处竟查出南荒血衣教与神话组织合围齐正言的密信！")
-      });
-    }
-    if (hist["m_vol4_02"] && !hist["m_vol4_03"] && (poi.id === "poi_xueyijiao" || poi.id === "poi_luyang")) {
-      out.push({
-        label: "【卷四 · 幕三】驰援南荒十万大山 · 斩血衣教宗师血手罗刹",
-        icon: "sword", tag: "卷四主线 · 实战",
-        onClick: () => startStoryBoss("m_vol4_03", "血衣教宗师 · 血手罗刹", "外景", "blade", 0.91, "default", "血手罗刹伏诛，齐正言脱困！你于血战中隐约感应到霸王绝刀残韵与法身破关之机。")
-      });
-    }
-    if (hist["m_vol4_03"] && !hist["m_vol4_04"] && (poi.id === "poi_zhenwu" || poi.id === "poi_nanzhou")) {
-      out.push({
-        label: "【卷四 · 幕四】破神话黑衣宗师死局（卷四破关首领战）",
-        icon: "blade", tag: "半步法身首领",
-        onClick: () => startStoryBoss("m_vol4_04", "神话黑衣宗师", "外景", "sword", 0.92, "default", "神话黑衣宗师败走！生死一线间你悟透元始真意，昆仑玉虚宫的呼唤已响彻识海。")
-      });
-    }
-    if (!hist["m_vol4_side_langya"] && poi.id === "poi_langya") {
-      out.push({
-        label: "【卷四支线】琅嬛琴阁听琴 · 破除琴魔残影心魔阵",
-        icon: "meditate", tag: "卷四支线",
-        onClick: () => {
-          gs().addFactionRep?.("fac_ruanshi", 14, "琅琊护琴");
-          startStoryBoss("m_vol4_side_langya", "琴魔残影", "外景", "sword", 0.86, "default", "焦尾琴音清越如水，心魔残影消散，琅琊阮氏奉你为座上宾。");
-        }
-      });
-    }
-    if (!hist["m_vol4_side_yuhuang"] && poi.id === "poi_yuhuang") {
-      out.push({
-        label: "【卷四支线】玉皇山玄天丹阁护法论道",
-        icon: "scroll", tag: "卷四支线",
-        onClick() {
-          window.GameMissions?.completeRealQuest?.("m_vol4_side_yuhuang", {
-            summary: "你助玄天宗丹阁稳住炉火，获赠三瓶上等护脉灵丹。",
-            returnPoiId: "poi_yuhuang"
-          });
-        }
-      });
-    }
-
-    // --- 卷五《人有病，天知否？》（法身）---
-    if (hist["m_vol4_04"] && !hist["m_vol5_01"] && poi.id === "poi_yuxugong") {
-      out.push({
-        label: "【卷五 · 幕一】重开玉虚朱红大门 · 以清净玉清道意镇压三十六古井",
-        icon: "meditate", tag: "法身主线 · 立基",
-        onClick() {
-          gs().addFactionRep?.("fac_yuxugong", 20, "重立昆仑玉虚");
-          window.GameMissions?.completeRealQuest?.("m_vol5_01", {
-            summary: "昆仑玉虚宫朱红大门轰然洞开，三十六口古井星光重明！你以「元皇」之名重立玉虚道统，随即便感应到西域金刚寺与灵山的佛门异动。",
-            returnPoiId: "poi_yuxugong"
-          });
-        }
-      });
-      out.push({
-        label: "【卷五 · 幕一】强炼古井镇守傀儡 · 以霸刀立玉虚之威",
-        icon: "blade", tag: "法身主线 · 实战",
-        onClick: () => {
-          gs().addFactionRep?.("fac_yuxugong", 20, "重立昆仑玉虚");
-          startStoryBoss("m_vol5_01", "古井镇守傀儡", "法身", "staff", 0.91, "default", "你以雷霆刀意降服古井镇守傀儡，昆仑玉虚宫重现真实界！");
-        }
-      });
-    }
-    if (hist["m_vol5_01"] && !hist["m_vol5_02"] && (poi.id === "poi_jingangsi" || poi.id === "poi_bomi")) {
-      out.push({
-        label: "【卷五 · 幕二】登葬神山金顶法王殿 · 与金刚寺密宗法王法身印证",
-        icon: "sword", tag: "法身主线 · 实战",
-        onClick: () => {
-          gs().addFactionRep?.("fac_jingangsi", 15, "金刚寺论禅");
-          startStoryBoss("m_vol5_02", "金刚寺密宗法王", "法身", "staff", 0.91, "hanhai", "大日金身与如来神掌轰然交击，密宗法王合十赞叹，道出西极灵山万佛逆转大阵的惊天隐秘。");
-        }
-      });
-    }
-    if (hist["m_vol5_02"] && !hist["m_vol5_03"] && (poi.id === "poi_lingshan_ruin" || poi.id === "poi_sw_xiyou_lingshan_daxiong")) {
-      out.push({
-        label: "【卷五 · 幕三】踏入西极灵山残墟 · 斩灭阿难魔念化身",
-        icon: "blade", tag: "法身主线 · 实战",
-        onClick: () => startStoryBoss("m_vol5_03", "阿难魔念化身", "法身", "blade", 0.91, "hanhai", "万佛逆转残阵崩裂，阿难魔念化身消散！但更凶险的因果反噬已直扑昆仑玉虚宫。")
-      });
-    }
-    if (hist["m_vol5_03"] && !hist["m_vol5_04"] && poi.id === "poi_yuxugong") {
-      out.push({
-        label: "【卷五 · 幕四】于玄冰灵池逆斩「魔佛阿难 · 因果投影」（卷五首领战）",
-        icon: "blade", tag: "法身首领 · 诸果之因",
-        onClick: () => startStoryBoss("m_vol5_04", "魔佛阿难 · 因果投影", "法身", "blade", 0.92, "default", "青莲绽放、诸果之因圆融无瑕！你一刀逆斩魔佛因果投影，法身圆满，正式开启万界通识大时代。")
-      });
-    }
-    if (!hist["m_vol5_side_lankesi"] && poi.id === "poi_lankesi") {
-      out.push({
-        label: "【卷五支线】兰柯古刹听禅印心 · 平复法身业火",
-        icon: "meditate", tag: "法身支线",
-        onClick() {
-          window.GameMissions?.completeRealQuest?.("m_vol5_side_lankesi", {
-            summary: "兰柯古刹梵音荡涤心神，你的法身业火尽消，道心愈发通透。",
-            returnPoiId: "poi_lankesi"
-          });
-        }
-      });
-    }
-
-    // --- 卷六《东风夜放花千树》（传说）---
-    if (hist["m_vol5_04"] && !hist["m_vol6_01"] && (poi.id === "poi_mw_wanjie_mall" || poi.id === "poi_yuxugong")) {
-      out.push({
-        label: "【卷六 · 幕一】点亮万界通识符因果光脉 · 广开众生愿力网",
-        icon: "portal", tag: "传说主线 · 推演",
-        onClick() {
-          gs().addFactionRep?.("fac_yuxugong", 20, "万界通识符落成");
-          window.GameMissions?.completeRealQuest?.("m_vol6_01", {
-            summary: "万界通识符光脉照亮诸天万界！无数他我坐标在识海中浮现，该赴彼岸星海总枢收束他我了。",
-            returnPoiId: poi.id
-          });
-        }
-      });
-    }
-    if (hist["m_vol6_01"] && !hist["m_vol6_02"] && (poi.id === "poi_mw_hub" || poi.id === "poi_mw_kunlunjie")) {
-      out.push({
-        label: "【卷六 · 幕二】于诸天星海收束他我 · 斩杀宙光截道使",
-        icon: "sword", tag: "传说主线 · 实战",
-        onClick: () => startStoryBoss("m_vol6_02", "宙光截道使", "传说", "sword", 0.91, "default", "宙光截道使崩灭，万界他我归于一念！北周长乐封天台正值人皇登坛，大劫将至。")
-      });
-    }
-    if (hist["m_vol6_02"] && !hist["m_vol6_03"] && (poi.id === "poi_changle" || poi.id === "poi_mw_hub")) {
-      out.push({
-        label: "【卷六 · 幕三】镇守长乐封天台 · 击溃妖圣魔尊联手化身（卷六首领战）",
-        icon: "blade", tag: "传说首领 · 诸界唯一",
-        onClick: () => {
-          gs().addFactionRep?.("fac_beizhou", 25, "封天台护道");
-          startStoryBoss("m_vol6_03", "妖圣魔尊联手化身", "传说", "blade", 0.92, "default", "封天台金光冲霄！人皇大势已成，你亦借此一战证得「诸界唯一」传说境。此时九幽血海骤起异变……");
-        }
-      });
-    }
-    if (!hist["m_vol6_side_fusang"] && (poi.id === "poi_haiyan" || poi.id === "poi_sw_fusang_tree")) {
-      out.push({
-        label: "【卷六支线】平息扶桑神树妖界异动 · 结下妖族善缘",
-        icon: "scroll", tag: "传说支线",
-        onClick() {
-          window.GameMissions?.completeRealQuest?.("m_vol6_side_fusang", {
-            summary: "你安抚扶桑古树炎煞，妖族古部承诺于末劫中守望相助。",
-            returnPoiId: poi.id
-          });
-        }
-      });
-    }
-
-    // --- 卷七《天意自古高难问》（造化）---
-    if (hist["m_vol6_03"] && !hist["m_vol7_01"] && (poi.id === "poi_u_xuehai" || poi.id === "poi_u_huangquan")) {
-      out.push({
-        label: "【卷七 · 幕一】深入九幽血海暗面 · 斩灭九幽血海魔尊",
-        icon: "blade", tag: "造化主线 · 实战",
-        onClick: () => startStoryBoss("m_vol7_01", "九幽血海魔尊", "造化", "blade", 0.91, "default", "九幽血海魔尊陨落！你顺着血海因果线识破无生老母与魔佛在赤色山脉与真空家乡的联手暗局。")
-      });
-    }
-    if (hist["m_vol7_01"] && !hist["m_vol7_02"] && (poi.id === "poi_u_redmt" || poi.id === "poi_sw_zhenkong_white_lotus")) {
-      out.push({
-        label: "【卷七 · 幕二】以元始九印反制真空家乡 · 破白莲无生法相",
-        icon: "sword", tag: "造化主线 · 实战",
-        onClick: () => startStoryBoss("m_vol7_02", "白莲无生法相", "造化", "staff", 0.91, "default", "白莲无生法相崩碎！你彻底看破魔佛「做减求空」的万古棋局，九重天太古天庭遗迹随之剧烈共振。")
-      });
-    }
-    if (hist["m_vol7_02"] && !hist["m_vol7_03"] && (poi.id === "poi_h_nantianmen" || poi.id === "poi_h_yaochi")) {
-      out.push({
-        label: "【卷七 · 幕三】登临九重天阙 · 斩灭太古天庭劫煞（卷七首领战）",
-        icon: "blade", tag: "造化首领 · 占据时光",
-        onClick: () => startStoryBoss("m_vol7_03", "太古天庭劫煞", "造化", "sword", 0.92, "default", "南天门雷云散尽，你占据过去未来时光长河，踏入半步彼岸！纪元终局的大幕已彻底拉开。")
-      });
-    }
-    if (!hist["m_vol7_side_dizang"] && poi.id === "poi_u_dizang") {
-      out.push({
-        label: "【卷七支线】护持阴世地藏渡魂法阵",
-        icon: "meditate", tag: "造化支线",
-        onClick() {
-          window.GameMissions?.completeRealQuest?.("m_vol7_side_dizang", {
-            summary: "幽冥渡魂金光稳固，九幽魔潮的戾气大为削减。",
-            returnPoiId: "poi_u_dizang"
-          });
-        }
-      });
-    }
-
-    // --- 卷八《苍茫大地谁主沉浮》（彼岸终章）---
-    if (hist["m_vol7_03"] && !hist["m_vol8_01"] && (poi.id === "poi_h_doushuai" || poi.id === "poi_mw_hub")) {
-      out.push({
-        label: "【卷八 · 幕一】于三十三天兜率宫定住元始道心 · 收束终极因果",
-        icon: "portal", tag: "彼岸终卷 · 破劫",
-        onClick() {
-          window.GameMissions?.completeRealQuest?.("m_vol8_01", {
-            summary: "诸世之外苦海平息，你借地球锚点与诸果之因稳住真灵，直奔生死原点与九重天建木，迎接与魔佛阿难的终局一战！",
-            returnPoiId: poi.id
-          });
-        }
-      });
-    }
-    if (hist["m_vol8_01"] && !hist["m_vol8_02"] && (poi.id === "poi_u_origin" || poi.id === "poi_h_jianmu")) {
-      out.push({
-        label: "【卷八 · 幕二】生死原点终局决战 · 逆斩「魔佛阿难 · 终局法身」",
-        icon: "blade", tag: "全书终局首领战",
-        onClick: () => startStoryBoss("m_vol8_02", "魔佛阿难 · 终局法身", "彼岸", "blade", 0.92, "default", "一刀断尽万古算计！魔佛阿难终局法身烟消云散，纪元末劫化解，万界重归清明。请往现代都市紫霄宫或莲台山少林故地见证完满终章。")
-      });
-    }
-    if (hist["m_vol8_02"] && !hist["m_vol8_03"] && (poi.id === "poi_me_city" || poi.id === "poi_shaolin")) {
-      out.push({
-        label: "【卷八 · 终章】烟雨归舟 · 见证「一世为尊」完满结局",
-        icon: "meditate", tag: "全书终章 · 圆满",
-        onClick() {
+        if (spec.questId === "m_vol8_03") {
           gs().set({ originLabel: "元始天尊 · 一世为尊" });
-          window.GameMissions?.completeRealQuest?.("m_vol8_03", {
-            summary: "不问前尘，不求来世，只一世为尊！你已走完《一世之尊》全书八卷征程，证道元始彼岸，解锁终极称号「元始天尊 · 一世为尊」，此后可自在云游真实界与诸天万界。",
-            returnPoiId: poi.id
-          });
         }
-      });
-    }
-
-    return out;
+        window.GameMissions?.completeRealQuest?.(spec.questId, {
+          summary: spec.summary || spec.victoryLine,
+          returnPoiId: spec.returnPoiId || poi.id
+        });
+      }
+    }));
   }
 
   function openUniversalL2Building(poi, building) {
