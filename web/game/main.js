@@ -25,6 +25,8 @@
     for (const scene of ["hub", "codex"]) {
       document.getElementById(`scene-${scene}`).classList.toggle("is-active", scene === name);
     }
+    const topTabs = scroll.querySelector(".scroll-top-tabs");
+    if (topTabs) topTabs.style.display = name === "codex" ? "flex" : "none";
     if (name === "codex") window.GameCodex.onEnter(opts);
     else window.GameHub.render();
     if (!scroll.open) {

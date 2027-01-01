@@ -840,11 +840,15 @@
     showMemberSwitcher(s);
     if (focusedMember != null) root.querySelector(`[data-member="${CSS.escape(focusedMember)}"]`)?.focus({ preventScroll: true });
     showProfile(target, ch);
-    root.querySelectorAll("[data-tab]").forEach(btn => {
+    document.querySelectorAll("#gameScroll [data-tab]").forEach(btn => {
       const active = btn.dataset.tab === tab;
       btn.classList.toggle("is-active", active);
       btn.setAttribute("aria-pressed", active);
     });
+    const scrollTitle = document.getElementById("gameScrollTitle");
+    if (scrollTitle && root.classList.contains("is-active")) {
+      scrollTitle.textContent = tabs[tab] || "命格行囊";
+    }
     const focus = document.activeElement;
     const focusAttr = ["data-practice", "data-acupoint", "data-breakthrough"].find(attr => focus?.hasAttribute(attr));
     const focusValue = focusAttr && focus.getAttribute(focusAttr);
@@ -873,7 +877,7 @@
         <div class="panel-body" data-profile></div>
       </aside>
       <section class="scroll-panel">
-        <div class="panel-head" style="flex-wrap:wrap;gap:8px">
+        <div class="panel-head codex-right-head" style="flex-wrap:wrap;gap:8px">
           <h3>命格行囊</h3>
           <div class="panel-tabs" style="flex-wrap:wrap"></div>
         </div>
@@ -883,10 +887,31 @@
     profile = root.querySelector("[data-profile]");
     content = root.querySelector("[data-content]");
     const nav = root.querySelector(".panel-tabs");
+    const scrollHead = document.querySelector("#gameScroll .game-scroll-head");
+    let topTabs = scrollHead && scrollHead.querySelector(".scroll-top-tabs");
+    if (scrollHead && !topTabs) {
+      topTabs = node("nav", "scroll-top-tabs");
+      topTabs.setAttribute("aria-label", "命格页签");
+      scrollHead.insertBefore(topTabs, scrollHead.querySelector("[data-close-scroll]"));
+      topTabs.addEventListener("click", event => {
+        const btn = event.target.closest("button[data-tab]");
+        if (!btn) return;
+        window.GameFX.play("page");
+        tab = btn.dataset.tab;
+        content.scrollTop = 0;
+        render();
+      });
+    }
     for (const [key, label] of Object.entries(tabs)) {
       const btn = node("button", "tab-chip", label);
       btn.dataset.tab = key;
       nav.append(btn);
+      if (topTabs) {
+        const topBtn = node("button", "", label);
+        topBtn.type = "button";
+        topBtn.dataset.tab = key;
+        topTabs.append(topBtn);
+      }
     }
     function updateHover(event, leaving) {
       const from = event.target.closest("[data-preview-item]");

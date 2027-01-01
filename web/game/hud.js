@@ -165,7 +165,7 @@
                   ${leader ? '<span class="seal-tag gold">队长</span>' : ""}
                 </div>
                 <div class="party-card-sub">${esc(ch.faction || ch.camp || "")}${aliasOf(ch) ? " · " + esc(aliasOf(ch)) : ""}</div>
-                <div class="party-card-sub">${esc(ch.realm || s.realm || "")}</div>
+                <div class="party-card-sub">${esc(leader ? (s.realm || window.GameState.getCanonEraRealm(ch)) : window.GameState.getCanonEraRealm(ch))}</div>
               </div>
             </article>
           `;
