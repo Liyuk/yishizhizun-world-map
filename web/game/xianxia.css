@@ -3837,3 +3837,39 @@ dialog#saveLoadDialog :is(button, .save-slot),
   letter-spacing: 0.08em;
   color: #9ba89f;
 }
+
+/* Story guide, long-term goal & original-content matte tags */
+.quest-origin-tag {
+  display: inline-block;
+  padding: 1px 6px;
+  margin-left: 6px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: #cbb893;
+  background: rgba(180, 156, 112, 0.12);
+  border: 1px solid rgba(180, 156, 112, 0.36);
+  border-radius: 3px;
+  vertical-align: middle;
+}
+.quest-cat-tag.is-long_term {
+  color: #b7d0c4;
+  background: rgba(102, 138, 124, 0.18);
+  border: 1px solid rgba(132, 174, 156, 0.35);
+}
+.quest-card-guide {
+  margin: 4px 0 0;
+  padding: 5px 8px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #d6c8a8;
+  background: rgba(24, 30, 34, 0.72);
+  border-left: 2px solid #b59b6b;
+  border-radius: 2px;
+}
+.story-guide-banner {
+  padding: 6px 10px;
+  margin-bottom: 10px;
+  background: rgba(24, 30, 34, 0.78);
+  border-left: 2px solid #b59b6b;
+  color: #dfd2b6;
+}

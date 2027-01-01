@@ -119,7 +119,7 @@
             <span class="hud-comp-hp"><i style="width:${pct(cHp, cMax)}%"></i></span>
           </button>`;
         }).join("")}</div>` : ""}
-        <button type="button" class="hud-quest" id="hudQuestPill" data-act="track" title="${quest ? ("任务志 · " + esc(quest.title)) : "打开任务志"}">
+        <button type="button" class="hud-quest" id="hudQuestPill" data-act="track" title="${quest ? esc("任务志 · " + quest.title + (window.GameStoryDirector?.formatGuideText?.(quest) ? (" | " + window.GameStoryDirector.formatGuideText(quest)) : "")) : "打开任务志"}">
           ${icon("quest")}<span>${esc(quest ? (quest.title || "当前敕令") : "任务志 · 查看敕令")}</span>
         </button>
       </div>

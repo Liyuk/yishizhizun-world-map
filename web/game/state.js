@@ -149,6 +149,8 @@
     learnedTalents: [],
     activeTalents: [],
     itemAffixes: {},
+    scenarioId: "reincarnator",
+    storyStage: 0,
     timelineMode: "main_shaolin",
     activeL2Id: null,
     ownedIds: [],
@@ -351,8 +353,18 @@
     "真永": "外景", "玄悲": "法身", "玄心": "法身", "空闻": "外景·方丈",
     "顾小桑": "开窍", "王载": "开窍"
   };
+  function getStoryStage(snapshot) {
+    var s = snapshot || state;
+    if (window.GameStoryDirector && window.GameStoryDirector.getStoryStage) {
+      return window.GameStoryDirector.getStoryStage(s);
+    }
+    return (s && Number(s.storyStage)) || 1;
+  }
   function getCanonEraRealm(charOrName, stage) {
-    var stg = stage || (state && state.storyStage) || 1;
+    var stg = typeof stage === "number" ? stage : getStoryStage(state);
+    if (window.GameStoryDirector && window.GameStoryDirector.getCanonRealmForStage) {
+      return window.GameStoryDirector.getCanonRealmForStage(charOrName, stg);
+    }
     var name = typeof charOrName === "string" ? charOrName : (charOrName && charOrName.name) || "";
     var rawRealm = (typeof charOrName === "object" && charOrName && charOrName.realm) || "";
     if (stg <= 1) {
@@ -580,16 +592,25 @@
 
   function initNewGame(profile) {
     profile = profile || {};
-    var sandbox = ["name", "attrs", "destinyTrait", "spawnPoiId", "timelineMode"].some(function (key) {
+    var scenarioId = profile.scenarioId || (window.GameStoryDirector ? window.GameStoryDirector.DEFAULT_SCENARIO_ID : "reincarnator");
+    if (window.GameStoryDirector && window.GameStoryDirector.buildScenarioProfile) {
+      profile = window.GameStoryDirector.buildScenarioProfile(scenarioId, profile);
+      scenarioId = profile.scenarioId || scenarioId;
+    }
+    var isMengqi = scenarioId === "mengqi";
+    var sandbox = isMengqi || ["name", "attrs", "destinyTrait", "spawnPoiId", "timelineMode", "scenarioId"].some(function (key) {
       return Object.prototype.hasOwnProperty.call(profile, key);
     });
     var spawnPoiId = profile.spawnPoiId || "poi_shaolin";
     var cfg = sandbox ? {
-      portrait: getCreationPortraits().some(function (ch) { return ch.portrait === profile.portrait; }) ? profile.portrait : "",
-      name: Array.from(String(profile.name || "").trim()).slice(0, 16).join("") || "无名客",
-      origin: "sandbox",
-      originLabel: profile.destinyTrait || "江湖散修",
-      protagonistId: "player_custom",
+      scenarioId: scenarioId,
+      portrait: isMengqi
+        ? (profile.portrait || "../assets/v6_bespoke/portraits/char_001.webp")
+        : (getCreationPortraits().some(function (ch) { return ch.portrait === profile.portrait; }) ? profile.portrait : ""),
+      name: isMengqi ? (profile.name || "真定") : (Array.from(String(profile.name || "").trim()).slice(0, 16).join("") || "无名客"),
+      origin: isMengqi ? "shaolin" : "sandbox",
+      originLabel: isMengqi ? (profile.originLabel || "少林杂役 · 真定") : (profile.destinyTrait || "江湖散修"),
+      protagonistId: isMengqi ? (profile.protagonistId || "char_001") : "player_custom",
       weapon: profile.weapon || "刀",
       currentPoiId: spawnPoiId,
       activeL2Id: window.WORLD_DATA?.interior_maps?.[spawnPoiId] ? spawnPoiId : null,
@@ -599,16 +620,18 @@
       learnedTalents: [],
       activeTalents: [],
       itemAffixes: {},
-      timelineMode: profile.timelineMode === "free_wanderer" ? "free_wanderer" : "main_shaolin"
-    } : resolveLegacyProfile(profile);
+      timelineMode: isMengqi ? "main_shaolin" : (profile.timelineMode === "free_wanderer" ? "free_wanderer" : "main_shaolin")
+    } : Object.assign({ scenarioId: scenarioId }, resolveLegacyProfile(profile));
     if (cfg.currentPoiId === "poi_shaolin") {
-      if (!cfg.activeQuest && window.GameMissions?.getRealWorldQuests) {
-        var starterQ = window.GameMissions.getRealWorldQuests().find(function (q) { return q.id === "m_shaolin_01"; });
+      if (!cfg.activeQuest && cfg.timelineMode !== "free_wanderer" && window.GameMissions?.getRealWorldQuests) {
+        var realQuests = window.GameMissions.getRealWorldQuests();
+        var starterQ = realQuests.find(function (q) { return q.id === "m_shaolin_00"; }) || realQuests.find(function (q) { return q.id === "m_shaolin_01"; });
         if (starterQ) { cfg.activeQuest = starterQ; cfg.missionProgress = { id: starterQ.id, status: "arrived" }; }
       }
       cfg.activeL2Id = cfg.currentPoiId;
       cfg.realm = "蓄气";
     }
+    cfg.storyStage = cfg.timelineMode === "free_wanderer" ? 0 : 1;
     var party = newGameParty(cfg.protagonistId);
     return restore(Object.assign(cfg, {
       partyIds: party,
@@ -639,9 +662,12 @@
       }
     }
     ensurePackFields();
+    var maxParty = (window.GameStoryDirector && window.GameStoryDirector.MAX_PARTY_SIZE) || 4;
+    state.scenarioId = snapshot.scenarioId || state.scenarioId || "reincarnator";
     state.partyIds = Array.from(new Set([state.protagonistId].concat(
       Array.isArray(state.partyIds) ? state.partyIds.filter(findChar) : []
-    )));
+    ))).slice(0, maxParty);
+    state.storyStage = getStoryStage(state);
     state.companions = Object.fromEntries(state.partyIds.slice(1).map(function (id) {
       var member = state.companions?.[id];
       return [id, { ...member, equipment: hydrateCompanionEquipment(id, member?.equipment),
@@ -853,11 +879,10 @@
     if (!ch) return null;
     var saved = state.companions[id] || {};
     var eraRealm = getCanonEraRealm(ch);
-    var safeRealm = (saved.realm && !/彼岸|造化|元始|道果/.test(saved.realm)) ? saved.realm : eraRealm;
     return {
       attrs: ch.attrs, equipment: hydrateCompanionEquipment(id, saved.equipment), equippedTechniques: emptyTechniques(),
       ...saved,
-      realm: safeRealm
+      realm: eraRealm
     };
   }
 
@@ -873,12 +898,22 @@
     return "邀约条件：得胜一次、拥有 200 善功或拥有 30 门派贡献，满足其一即可。";
   }
 
+  function recruitCompanion(charId) {
+    var maxParty = (window.GameStoryDirector && window.GameStoryDirector.MAX_PARTY_SIZE) || 4;
+    if (!charId || charId === state.protagonistId || !findChar(charId)) return { ok: false, message: "未找到该角色" };
+    if (state.partyIds.includes(charId)) return { ok: false, message: "该同伴已在队中" };
+    if (state.partyIds.length >= maxParty) return { ok: false, message: "小队已满（最多 " + maxParty + " 人：主角 + " + (maxParty - 1) + " 名队友）" };
+    set({
+      partyIds: state.partyIds.concat(charId),
+      companions: { ...state.companions, [charId]: { equipment: defaultCompanionEquipment(charId), equippedTechniques: emptyTechniques() } }
+    });
+    emit("party", state.partyIds);
+    return { ok: true, partyIds: state.partyIds.slice() };
+  }
+
   function inviteShaolinCompanion() {
     if (shaolinInviteStatus() || !findChar("char_015")) return false;
-    set({ partyIds: state.partyIds.concat("char_015"),
-      companions: { ...state.companions, char_015: { equipment: defaultCompanionEquipment("char_015"), equippedTechniques: emptyTechniques() } } });
-    emit("party", state.partyIds);
-    return true;
+    return recruitCompanion("char_015").ok;
   }
 
   function getPortraitUrl(ch) {
@@ -1669,6 +1704,8 @@
     getMember: getMember,
     shaolinInviteStatus: shaolinInviteStatus,
     inviteShaolinCompanion: inviteShaolinCompanion,
+    recruitCompanion: recruitCompanion,
+    getStoryStage: getStoryStage,
     getPlayerChar: getPlayerChar,
     getCreationPortraits: getCreationPortraits,
     consumeShichen: consumeShichen,
@@ -1694,6 +1731,7 @@
     DESTINY_PERKS: DESTINY_PERKS,
     getDestinyPerk: getDestinyPerk,
     getCanonEraRealm: getCanonEraRealm,
+    MAX_PARTY_SIZE: (window.GameStoryDirector && window.GameStoryDirector.MAX_PARTY_SIZE) || 4,
     getShopDiscount: getShopDiscount,
     getTravelRationFactor: getTravelRationFactor,
     sellItem: sellItem,

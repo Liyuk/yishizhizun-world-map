@@ -1279,6 +1279,7 @@
     const filters = [
       { id: "all", label: "全部任务" },
       { id: "sect", label: "门派与主线" },
+      { id: "long_term", label: "长期目标" },
       { id: "samsara", label: "六道轮回" },
       { id: "side", label: "江湖奇遇 · 支线" }
     ];
@@ -1308,16 +1309,22 @@
         const titleWrap = node("div", "quest-card-title-wrap");
         titleWrap.append(node("span", "quest-cat-tag is-" + q.category, q.categoryLabel));
         titleWrap.append(node("h5", "quest-card-title", q.title));
+        if (q.isOriginal) {
+          const origTag = node("span", "quest-origin-tag", "同人原创");
+          if (q.originalNote) origTag.title = q.originalNote;
+          titleWrap.append(origTag);
+        }
         head.append(titleWrap);
         head.append(node("span", "quest-status-pill" + (q.isPinned ? " is-pinned" : ""), q.isPinned ? "当前追踪" : q.difficulty));
         card.append(head);
 
         card.append(node("p", "quest-card-desc", q.desc));
         card.append(node("p", "quest-card-meta", "目标：" + q.objective + " · 状态：" + q.progressText));
+        if (q.guideText) card.append(node("p", "quest-card-guide", "指引：" + q.guideText));
         card.append(node("p", "quest-card-reward", "赏格：善功 " + (q.meritReward || 0) + " · 银两 " + (q.silverReward || 0) + " · 地点：" + (q.worldName || q.poiName || "")));
 
         const actions = node("div", "quest-card-actions");
-        if (!q.isPinned) {
+        if (!q.isPinned && !q.isLongTerm) {
           const pinBtn = node("button", "btn-ink", "设为追踪");
           pinBtn.type = "button";
           pinBtn.dataset.pinQuest = q.id;

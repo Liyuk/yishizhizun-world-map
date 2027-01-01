@@ -418,14 +418,19 @@
 
   function startShaolinBattle(poi, opts) {
     const s = gs().get();
+    const o = opts || {};
     window.GameHUD.closeEventModal();
+    const missionCtx = o.questId
+      ? { type: "quest_boss", questId: o.questId, poiId: poi.id, bossName: o.enemyName || "外院武僧", victorySummary: o.onWinSummary || "" }
+      : { type: "sect_spar", poiId: poi.id };
     window.GameRouter.go("battle", Object.assign({
-      mode: "free",
+      mode: o.questId ? "campaign" : "free",
       poiId: poi.id,
       leftId: s.protagonistId,
-      sparIntensity: "peer",
-      missionContext: { type: "sect_spar", poiId: poi.id }
-    }, opts || {}));
+      sparIntensity: o.sparIntensity || "peer",
+      foeName: o.enemyName || undefined,
+      missionContext: missionCtx
+    }, o));
   }
 
   /* =========================================================
@@ -707,6 +712,10 @@
           }
         });
       }
+      if (isShaolin && window.GameStoryDirector?.getShaolinStoryActions) {
+        const slActs = window.GameStoryDirector.getShaolinStoryActions(poi, anchor.id, s, { reopen: () => openCustomAnchor(poi, anchor) });
+        if (slActs.length) choices.unshift(...slActs);
+      }
       choices.push({ label: returnLabel, icon: "back", onClick: () => window.GameHUD.closeEventModal() });
       hud().openEventModal({
         variant: "services",
@@ -765,6 +774,10 @@
         },
         { label: returnLabel, icon: "back", onClick: () => window.GameHUD.closeEventModal() }
       ];
+      if (isShaolin && window.GameStoryDirector?.getShaolinStoryActions) {
+        const slActs = window.GameStoryDirector.getShaolinStoryActions(poi, anchor.id, s, { reopen: () => openCustomAnchor(poi, anchor) });
+        if (slActs.length) choices.unshift(...slActs);
+      }
       hud().openEventModal({
         variant: "services",
         badge: "住 · " + anchor.name,
@@ -853,6 +866,30 @@
     const rankInfo = gs().getSectRankInfo ? gs().getSectRankInfo() : { current: { name: "杂役僧", perk: "" }, next: null, canPromote: false, reason: "", contrib: s.sectContrib || 0 };
     const reopen = () => openShaolinBuilding(poi, building);
     const backChoice = { label: "返回少林全图", icon: "back", onClick: () => window.GameHUD.closeEventModal() };
+    const startShaolinStoryBoss = (questId, bossName, realm, weaponKind, sparScale, fieldId, victorySummary) => {
+      window.GameMissions?.pinQuest?.(questId);
+      window.GameHUD.closeEventModal();
+      window.GameRouter.go("battle", {
+        mode: "campaign",
+        poiId: poi.id,
+        fieldId: fieldId || "shaolin",
+        foeName: bossName,
+        boss: true,
+        right: { name: bossName, realm: realm || "蓄气", weaponKind: weaponKind || "blade", boss: true, sparScale: sparScale || 0.85 },
+        missionContext: { type: "quest_boss", questId, poiId: poi.id, bossName, victorySummary }
+      });
+    };
+    const shaolinStoryActs = window.GameStoryDirector?.getShaolinStoryActions
+      ? window.GameStoryDirector.getShaolinStoryActions(poi, id, s, { reopen, startShaolinBattle, startStoryBoss: startShaolinStoryBoss })
+      : [];
+    const activeGuide = s.activeQuest && window.GameStoryDirector?.formatGuideText ? window.GameStoryDirector.formatGuideText(s.activeQuest) : "";
+    const openShaolinModal = (cfg) => {
+      const nextChoices = shaolinStoryActs.length ? [...shaolinStoryActs, ...(cfg.choices || [])] : (cfg.choices || []);
+      const guideBar = shaolinStoryActs.length && activeGuide
+        ? '<p class="party-card-sub story-guide-banner">当前主线指引：' + esc(activeGuide) + '</p>'
+        : '';
+      return hud().openEventModal({ ...cfg, body: guideBar + (cfg.body || ""), choices: nextChoices });
+    };
 
     if (id === "sl_gate") {
       const rumors = [
@@ -860,7 +897,7 @@
         "北周与大晋边关暗流渐起，六扇门金章捕头频频南下查案。",
         "江湖传言西域魔门在暗中搜寻前代法身遗蜕，正道诸派已起戒心。"
       ];
-      hud().openEventModal({
+      openShaolinModal({
         variant: "services", badge: "少林山门", title: building.name,
         npc: npcOf("迎客知客僧 · 真永", "山门乃少林门户，迎往来香客，亦守莲台安宁。", "compass", "真永"),
         body: '<p>' + esc(building.desc || "石阶千级通山门，晨钟暮鼓声彻四野。") + '</p><p class="party-card-sub">当前银两 ' + (s.silver ?? 0) + ' 两 · 门派贡献 ' + (s.sectContrib ?? 0) + '</p>',
@@ -897,7 +934,7 @@
     if (id === "sl_zayi") {
       const day = Math.floor((Number(s.timeShichen) || 0) / 12);
       const claimed = Boolean(s.storyFlags && s.storyFlags.lastRationDay === day);
-      hud().openEventModal({
+      openShaolinModal({
         variant: "services", badge: "杂役院", title: building.name,
         npc: npcOf("杂役院执事", "挑水劈柴皆是修行，干完差事银两与贡献一分不少。", "scroll"),
         body: '<p>' + esc(building.desc || "新入门弟子历练之所，日常杂务源源不断，最宜积累银两与门派贡献。") + '</p><p class="party-card-sub">当前银两 ' + (s.silver ?? 0) + ' 两 · 门派贡献 ' + (s.sectContrib ?? 0) + '</p>',
@@ -937,7 +974,7 @@
     }
 
     if (id === "sl_yanwu") {
-      hud().openEventModal({
+      openShaolinModal({
         variant: "services", badge: "演武大殿", title: building.name,
         npc: npcOf("演武师兄 · 真明", "刀剑无眼、切磋点到为止。选好对手便上场罢！", "battle", "真明"),
         body: '<p>' + esc(building.desc || "少林诸院弟子论武校技之大殿，可自由挑选同阶或越阶对手切磋，胜则增门派贡献。") + '</p><p class="party-card-sub">当前门派贡献：' + (s.sectContrib ?? 0) + ' · 气血 ' + s.outerHp + '/' + (s.outerMax || 100) + '</p>',
@@ -952,7 +989,7 @@
     }
 
     if (id === "sl_wuseng") {
-      hud().openEventModal({
+      openShaolinModal({
         variant: "services", badge: "武僧院", title: building.name,
         npc: npcOf("武僧教头", "根基不牢，地动山摇。先拆招练桩，再谈绝学！", "battle"),
         body: '<p>' + esc(building.desc || "少林武僧日日操演拳脚棍棒之处，可拆解招式提升功法熟练度，或操练体魄积攒贡献。") + '</p>',
@@ -983,7 +1020,7 @@
     }
 
     if (id === "sl_jielv") {
-      hud().openEventModal({
+      openShaolinModal({
         variant: "services", badge: "戒律院", title: building.name,
         npc: npcOf("戒律院首座", "门规森严，功过分明。持戒护法者，寺中必有厚报。", "scroll"),
         body: '<p>' + esc(building.desc || "执掌少林戒律清规、查验门人功过，并派发护法缉邪差事。") + '</p><p class="party-card-sub">当前阶位：<strong>' + esc(rankInfo.current.name) + '</strong> · 门派贡献 <strong>' + (s.sectContrib ?? 0) + '</strong> · 少林声望 <strong>' + gs().getFactionRep("fac_shaolin") + '</strong></p>',
@@ -1019,7 +1056,7 @@
 
     if (id === "sl_daxiong") {
       const quest = s.activeQuest;
-      hud().openEventModal({
+      openShaolinModal({
         variant: "services", badge: "大雄宝殿", title: building.name,
         npc: npcOf("方丈侍者", "阿弥陀佛，礼佛净心，方能明见本性。", "scroll"),
         body: '<p>' + esc(building.desc || "少林寺中轴主殿，供奉三世佛祖，香火绵延千年。") + '</p><p class="party-card-sub">当前追踪：' + (quest ? esc(quest.title || quest.name) : "暂无门派主线，可先历练积累贡献或步入六道") + ' · 阶位：<strong>' + esc(rankInfo.current.name) + '</strong></p>',
@@ -1047,7 +1084,7 @@
 
     if (id === "sl_fangzhang") {
       const inviteStatus = gs().shaolinInviteStatus();
-      hud().openEventModal({
+      openShaolinModal({
         variant: "services", badge: "方丈院", title: building.name,
         npc: npcOf("少林方丈 · 空闻", "阿弥陀佛，你近来修行勤勉，有何困惑且道来。", "scroll", "空闻"),
         body: '<p>' + esc(building.desc || "方丈静修与接见本门俊杰之院落。贡献与境界达标者，可在此请方丈册封晋升。") + '</p><p class="party-card-sub">当前阶位：<strong>' + esc(rankInfo.current.name) + '</strong>（' + esc(rankInfo.current.perk) + '）<br/>下一阶：' + (rankInfo.next ? esc(rankInfo.next.name) + " — " + esc(rankInfo.reason) : "已达最高阶位") + '</p>',
@@ -1081,7 +1118,7 @@
     }
 
     if (id === "sl_luohan") {
-      hud().openEventModal({
+      openShaolinModal({
         variant: "services", badge: "罗汉堂", title: building.name,
         npc: npcOf("罗汉堂首座 · 真慧", "想练就金刚不坏之躯，先过我罗汉堂铜人阵再说！", "battle", "真慧"),
         body: '<p>' + esc(building.desc || "少林外功重镇，金钟罩、铁布衫、罗汉拳皆出于此。") + '</p>',
@@ -1104,7 +1141,7 @@
     }
 
     if (id === "sl_bore") {
-      hud().openEventModal({
+      openShaolinModal({
         variant: "services", badge: "般若堂", title: building.name,
         npc: npcOf("般若堂长老", "禅武一如，心不乱则招自活。且坐下参悟片刻。", "book"),
         body: '<p>' + esc(building.desc || "少林精研禅理与武学总纲之所，在此参悟可大幅加速功法熟练。") + '</p>',
@@ -1165,7 +1202,7 @@
         }
       });
       choices.push(backChoice);
-      hud().openEventModal({
+      openShaolinModal({
         variant: "services", badge: "藏经阁", title: building.name,
         npc: npcOf("藏经阁首座 · 玄悲", "藏经阁中一卷一世界，须凭本门贡献与定力方能取阅。", "book", "玄悲"),
         body, choices
@@ -1177,7 +1214,7 @@
       const gate = gs().breakthroughGate ? gs().breakthroughGate() : null;
       const guide = gate ? (gate.ok ? "破境机缘已熟，可即刻冲击下一境！" : (gate.reasons || [gate.message]).filter(Boolean).join("；")) : "勤修功法、点亮窍穴、备足善功即可破境";
       const body = '<p>' + esc(building.desc || "达摩院与菩提院乃少林最高武学圣地，高僧云集，专司指点破境关隘。") + '</p><p class="party-card-sub">当前境界：<strong>' + esc(s.realm || "蓄气") + '</strong> · 破境指引：' + esc(guide) + '</p>';
-      hud().openEventModal({
+      openShaolinModal({
         variant: "services", badge: "达摩院 · 菩提院", title: building.name,
         npc: npcOf("达摩院高僧", "蓄气夯基，开窍通幽，外景交感天地——切莫好高骛远。", "breakthrough"),
         body,
@@ -1202,7 +1239,7 @@
     }
 
     if (id === "sl_pagoda") {
-      hud().openEventModal({
+      openShaolinModal({
         variant: "services", badge: "七层琉璃舍利塔", title: building.name,
         npc: npcOf("守塔老僧", "舍利塔下佛光澄澈，静心调息或可偶得佛缘机缘。", "meditate"),
         body: '<p>' + esc(building.desc || "七层琉璃古塔供奉历代高僧舍利，塔下灵气清冽，最宜吐纳提纯真气。") + '</p>',
@@ -1277,7 +1314,7 @@
         }
       });
       choices.push(backChoice);
-      hud().openEventModal({
+      openShaolinModal({
         variant: "services", badge: "药王院", title: building.name,
         npc: npcOf("药王院执事僧", "只炼济世恢复之药，不碰虚妄增幅邪丹。哪里受了伤且伸手过来。", "pill"),
         body, choices
@@ -1287,7 +1324,7 @@
 
     if (id === "sl_cave") {
       const unlocked = (s.sectContrib || 0) >= 20 || gs().realmIndex(s.realm) >= 1;
-      hud().openEventModal({
+      openShaolinModal({
         variant: "services", badge: "后山禁地", title: building.name,
         npc: npcOf("石门碑影", "阿难净土石门森严，非具修为或门派资历者不可轻入。", "sword"),
         body: '<p>' + esc(building.desc || "少林后山幽谷石门，隐约透出古拙凌厉的刀意与佛韵。") + '</p><p class="party-card-sub">探查门槛：门派贡献 ≥ 20 或境界达开窍（当前贡献 ' + (s.sectContrib ?? 0) + '，境界 ' + esc(s.realm || "蓄气") + '）</p>',
@@ -1327,7 +1364,7 @@
         if (!it || (it.category !== "weapon" && it.category !== "armor")) return acc;
         return acc + Math.max(0, (row.qty || 0) - (eqCounts[row.id] || 0));
       }, 0);
-      hud().openEventModal({
+      openShaolinModal({
         variant: "services", badge: "山下不仁楼", title: building.name,
         npc: npcOf("茶肆掌柜 · 江湖暗线", "山上清净，山下热闹。魔门动向、黑市典当，坐下喝壶粗茶慢慢聊。", "silver"),
         body: '<p>' + esc(building.desc || "莲台山脚三教九流汇聚之茶肆酒楼，可打探魔门黑市消息、典当战利品或采买江湖杂货。") + '</p><p class="party-card-sub">当前银两 <strong>' + (s.silver ?? 0) + '</strong> 两 · 可典当多余装备 <strong>' + spareCount + '</strong> 件</p>',
