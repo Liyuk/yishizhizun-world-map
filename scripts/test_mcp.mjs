@@ -103,13 +103,13 @@ async function run() {
       const toolNames = listRes.result.tools.map((t) => t.name);
       const expected = [
         "get_state", "list_actions", "travel", "choose_event", "quest",
-        "trade", "equip", "cultivate", "battle", "advance_day", "save", "load",
+        "trade", "equip", "cultivate", "battle", "advance_day", "town_status", "town_upgrade", "dispatch_list", "dispatch_send", "dispatch_collect", "save", "load",
       ];
       for (const name of expected) {
         assert.ok(toolNames.includes(name), "Missing tool: " + name);
       }
       assert.ok(!toolNames.includes("dev_give_silver"), "dev_give_silver must NOT register by default");
-      console.log("  [PASS] tools/list exposes 12 core tools and hides dev tools");
+      console.log("  [PASS] tools/list exposes 17 core tools and hides dev tools");
 
       const st0 = (await client.callTool("get_state")).parsed;
       assert.equal(st0.ok, true);
@@ -142,6 +142,34 @@ async function run() {
       assert.ok(btl.winner === "left" || btl.winner === "right");
       console.log("  [PASS] advance_day -> cultivate -> battle");
 
+      // Town & Dispatch MCP tools
+      const ts0 = (await client.callTool("town_status")).parsed;
+      assert.equal(ts0.ok, true);
+      assert.equal(ts0.owned, false);
+      const buyFail = (await client.callTool("town_upgrade", { action: "buy", siteId: "town_luoxi_hamlet" })).parsed;
+      assert.equal(buyFail.ok, false);
+      assert.equal(buyFail.reason, "insufficient_silver");
+      const curSt = (await client.callTool("get_state")).parsed.state;
+      curSt.silver = 900;
+      await client.callTool("load", { data: curSt });
+      const buyOk = (await client.callTool("town_upgrade", { action: "buy", siteId: "town_luoxi_hamlet", name: "测试镇" })).parsed;
+      assert.equal(buyOk.ok, true);
+      assert.equal(buyOk.name, "测试镇");
+      const upOk = (await client.callTool("town_upgrade", { action: "upgrade", buildingId: "smithy" })).parsed;
+      assert.equal(upOk.ok, true);
+      assert.equal(upOk.targetLevel, 1);
+      const dl0 = (await client.callTool("dispatch_list")).parsed;
+      assert.equal(dl0.ok, true);
+      assert.ok(dl0.tasks.length >= 2 && dl0.units.length >= 2);
+      const firstTask = dl0.tasks.find((t) => !t.locked);
+      const sendOk = (await client.callTool("dispatch_send", { taskId: firstTask.id, unitIds: [dl0.units[0].id] })).parsed;
+      assert.equal(sendOk.ok, true);
+      assert.ok(sendOk.ratePct >= 12 && sendOk.ratePct <= 96);
+      await client.callTool("advance_day", { days: firstTask.durationDays + 1 });
+      const colOk = (await client.callTool("dispatch_collect")).parsed;
+      assert.equal(colOk.ok, true);
+      assert.ok(colOk.collected.completedCount >= 1);
+      console.log("  [PASS] town_status / town_upgrade / dispatch_list / dispatch_send / dispatch_collect");
       const saved = (await client.callTool("save", { slot: "slot_1", label: "Test Slot" })).parsed;
       assert.equal(saved.ok, true);
       assert.equal(saved.schemaVersion, 3);

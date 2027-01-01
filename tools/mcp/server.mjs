@@ -347,6 +347,54 @@ const CORE_TOOLS = [
     },
   },
   {
+    name: "town_status",
+    description: "Inspect player town ownership, candidate sites, building levels, upgrade timers, vault stock, and caps.",
+    inputSchema: { type: "object", properties: {}, additionalProperties: false },
+    handler: () => session.townStatus(),
+  },
+  {
+    name: "town_upgrade",
+    description: "Buy a candidate town site (action=buy), upgrade a town building (action=upgrade), or toggle AI auto-management (action=toggle_auto) with full rule validation.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        action: { type: "string", enum: ["buy", "upgrade", "toggle_auto"], description: "Operation mode." },
+        siteId: { type: "string", description: "Candidate site ID when action=buy." },
+        name: { type: "string", description: "Optional custom town name when action=buy." },
+        buildingId: { type: "string", enum: ["training", "herbary", "smithy", "escort", "inn", "post"], description: "Building ID when action=upgrade." },
+        autoManage: { type: "boolean", description: "Target auto-manage flag when action=toggle_auto." },
+      },
+      additionalProperties: false,
+    },
+    handler: (args) => session.townUpgrade(args),
+  },
+  {
+    name: "dispatch_list",
+    description: "List available dispatch missions, eligible squad units, active dispatches, and completed dispatches ready to collect.",
+    inputSchema: { type: "object", properties: {}, additionalProperties: false },
+    handler: () => session.dispatchList(),
+  },
+  {
+    name: "dispatch_send",
+    description: "Assign 1-3 available squad units to a dispatch task with full slot and prerequisite validation.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        taskId: { type: "string", description: "Dispatch task ID from dispatch_list." },
+        unitIds: { type: "array", items: { type: "string" }, minItems: 1, maxItems: 3, description: "1 to 3 available unit IDs." },
+      },
+      required: ["taskId", "unitIds"],
+      additionalProperties: false,
+    },
+    handler: (args) => session.dispatchSend(String(args.taskId || ""), Array.isArray(args.unitIds) ? args.unitIds.map(String) : []),
+  },
+  {
+    name: "dispatch_collect",
+    description: "Collect all completed dispatch rewards and town vault production into player silver/merit/vault.",
+    inputSchema: { type: "object", properties: {}, additionalProperties: false },
+    handler: () => session.dispatchCollect(),
+  },
+  {
     name: "save",
     description: "Export a web-compatible ys_saves_v2 (schemaVersion 3) save bundle and optionally write it to tools/mcp/saves/<slot>.json.",
     inputSchema: {

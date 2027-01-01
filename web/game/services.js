@@ -2496,6 +2496,9 @@
 
   function openBuildingInteraction(poi, building) {
     if (!poi || !building) return false;
+    if (poi.isPlayerTown && window.GameTown && window.GameTown.openTownBuildingModal) {
+      return window.GameTown.openTownBuildingModal(poi, building);
+    }
     if (poi.id === "poi_shaolin" && SHAOLIN_HINTS[building.id]) {
       return openShaolinBuilding(poi, building);
     }

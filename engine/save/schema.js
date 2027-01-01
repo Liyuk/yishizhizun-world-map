@@ -171,6 +171,76 @@ function normalizeV3Containers(state) {
   if (!isRecord(state.curios)) {
     state.curios = {};
   }
+  if (!isRecord(state.town)) {
+    state.town = {
+      owned: false,
+      siteId: null,
+      name: "",
+      level: 0,
+      purchasedDay: 0,
+      buildings: { training: 0, herbary: 0, smithy: 0, escort: 0, inn: 0, post: 0 },
+      upgrades: {},
+      vault: { silver: 0, merit: 0, herbs: 0, materials: 0, items: {} },
+      residents: [],
+      lastProcessedDay: 0,
+      lastOfflineTs: 0,
+      offlineEnabled: true,
+      banditEvents: 0,
+    };
+  } else {
+    state.town.owned = Boolean(state.town.owned);
+    if (typeof state.town.siteId !== "string") state.town.siteId = null;
+    if (typeof state.town.name !== "string") state.town.name = "";
+    const rawLvl = Number(state.town.level);
+    state.town.level = Number.isFinite(rawLvl) && rawLvl >= 0 ? Math.min(3, Math.floor(rawLvl)) : 0;
+    const rawPDay = Number(state.town.purchasedDay);
+    state.town.purchasedDay = Number.isFinite(rawPDay) && rawPDay >= 0 ? Math.floor(rawPDay) : 0;
+    if (!isRecord(state.town.buildings)) state.town.buildings = {};
+    for (const bKey of ["training", "herbary", "smithy", "escort", "inn", "post"]) {
+      const lv = Number(state.town.buildings[bKey]);
+      state.town.buildings[bKey] = Number.isFinite(lv) && lv >= 0 ? Math.min(3, Math.floor(lv)) : 0;
+    }
+    if (!isRecord(state.town.upgrades)) state.town.upgrades = {};
+    if (!isRecord(state.town.vault)) state.town.vault = {};
+    for (const vKey of ["silver", "merit", "herbs", "materials"]) {
+      const v = Number(state.town.vault[vKey]);
+      state.town.vault[vKey] = Number.isFinite(v) && v >= 0 ? Math.floor(v) : 0;
+    }
+    if (!isRecord(state.town.vault.items)) state.town.vault.items = {};
+    if (!Array.isArray(state.town.residents)) state.town.residents = [];
+    const rawLpd = Number(state.town.lastProcessedDay);
+    state.town.lastProcessedDay = Number.isFinite(rawLpd) && rawLpd >= 0 ? Math.floor(rawLpd) : 0;
+    const rawLts = Number(state.town.lastOfflineTs);
+    state.town.lastOfflineTs = Number.isFinite(rawLts) && rawLts >= 0 ? Math.floor(rawLts) : 0;
+    if (typeof state.town.offlineEnabled !== "boolean") state.town.offlineEnabled = true;
+    const rawBandit = Number(state.town.banditEvents);
+    state.town.banditEvents = Number.isFinite(rawBandit) && rawBandit >= 0 ? Math.floor(rawBandit) : 0;
+  }
+  if (!isRecord(state.dispatch)) {
+    state.dispatch = {
+      active: [],
+      completed: [],
+      history: [],
+      autoManage: false,
+      injuredUntil: {},
+      seed: 1,
+      totalCompleted: 0,
+      totalSilver: 0,
+      totalMerit: 0,
+    };
+  } else {
+    if (!Array.isArray(state.dispatch.active)) state.dispatch.active = [];
+    if (!Array.isArray(state.dispatch.completed)) state.dispatch.completed = [];
+    if (!Array.isArray(state.dispatch.history)) state.dispatch.history = [];
+    state.dispatch.autoManage = Boolean(state.dispatch.autoManage);
+    if (!isRecord(state.dispatch.injuredUntil)) state.dispatch.injuredUntil = {};
+    const rawSeed = Number(state.dispatch.seed);
+    state.dispatch.seed = Number.isFinite(rawSeed) && rawSeed > 0 ? Math.floor(rawSeed) : 1;
+    for (const k of ["totalCompleted", "totalSilver", "totalMerit"]) {
+      const n = Number(state.dispatch[k]);
+      state.dispatch[k] = Number.isFinite(n) && n >= 0 ? Math.floor(n) : 0;
+    }
+  }
   if (isRecord(state.taiko)) {
     if (!isRecord(state.taiko.professions)) state.taiko.professions = {};
     if (!isRecord(state.taiko.betrayedSects)) state.taiko.betrayedSects = {};

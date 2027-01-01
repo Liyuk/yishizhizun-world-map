@@ -455,6 +455,8 @@
         <button type="button" data-dev="realm">破境 (+1 阶)</button>
         <button type="button" data-dev="god">无敌模式: 关</button>
         <button type="button" data-dev="ohko">一刀秒杀: 关</button>
+        <button type="button" data-dev="town_ready">置业就绪</button>
+        <button type="button" data-dev="next_day">过 1 日</button>
       </div>`;
     drawer.addEventListener("click", (e) => {
       if (e.target.closest("[data-dev-toggle]")) {
@@ -497,6 +499,15 @@
         window.GameDevCheats.oneHitKo = !window.GameDevCheats.oneHitKo;
         btn.classList.toggle("is-on", window.GameDevCheats.oneHitKo);
         btn.textContent = "一刀秒杀: " + (window.GameDevCheats.oneHitKo ? "开" : "关");
+      } else if (act === "town_ready") {
+        const flags = Object.assign({}, s.storyFlags || {}, { "vol1:completed": true, "town:realm_ready": true });
+        const hist = Object.assign({}, s.missionHistory || {}, { m_shaolin_05: { id: "m_shaolin_05", at: Date.now() } });
+        gs.set({ storyFlags: flags, missionHistory: hist, storyStage: Math.max(2, Number(s.storyStage) || 2), realm: s.realm === "蓄气" ? "开窍" : s.realm });
+        gs.addSilver(1200, "天道调试·置业资金");
+        toast("天道调试：已满足置业条件（卷一完结·开窍·+1200银两）");
+      } else if (act === "next_day") {
+        if (gs.advanceTime) gs.advanceTime(12, "天道调试·过一日");
+        toast("天道调试：已推进 1 游戏日");
       }
       render();
     });

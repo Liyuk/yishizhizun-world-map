@@ -1,6 +1,6 @@
 // @ts-check
 /**
- * Generic zero-build game engine entrypoint (M1/M2 core, quest engine, world sim & save schema).
+ * Generic zero-build game engine entrypoint (M1/M2 core, quest engine, world sim, dispatch & save schema).
  * Domain-neutral: content packs inject all setting-specific data and rules.
  * @module engine
  */
@@ -10,6 +10,12 @@ import { createSignalBus } from "./core/signal_bus.js";
 import { createPluginHost, STANDARD_HOOKS, hookSignalName } from "./core/plugin_host.js";
 import { createQuestEngine, QUEST_ACTIONS, isQuestAction } from "./core/quest_engine.js";
 import { stepNpcRoaming, convergeNpcs } from "./core/world_sim.js";
+import {
+  calculateSuccessRate,
+  resolveDispatch,
+  pickAutoDispatchPlan,
+  stepDispatches,
+} from "./core/dispatch.js";
 import {
   CURRENT_SAVE_SCHEMA_VERSION,
   getSaveSchemaVersion,
@@ -46,6 +52,10 @@ export {
   isQuestAction,
   stepNpcRoaming,
   convergeNpcs,
+  calculateSuccessRate,
+  resolveDispatch,
+  pickAutoDispatchPlan,
+  stepDispatches,
   CURRENT_SAVE_SCHEMA_VERSION,
   getSaveSchemaVersion,
   migrateSavePayload,
@@ -70,6 +80,16 @@ export const EngineCore = Object.freeze({
   isQuestAction,
   stepNpcRoaming,
   convergeNpcs,
+  calculateSuccessRate,
+  resolveDispatch,
+  pickAutoDispatchPlan,
+  stepDispatches,
+  dispatch: Object.freeze({
+    calculateSuccessRate,
+    resolveDispatch,
+    pickAutoDispatchPlan,
+    stepDispatches,
+  }),
   CURRENT_SAVE_SCHEMA_VERSION,
   getSaveSchemaVersion,
   migrateSavePayload,
