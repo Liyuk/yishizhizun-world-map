@@ -2889,3 +2889,10 @@ dialog#gameScroll.game-scroll {
   min-width: 0 !important;
   height: 3.5px !important;
 }
+
+/* Neutralize shell.css CSS translate property so left:50% + translateX(-50%) isn't doubled */
+.hud-calendar {
+  translate: none !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+}
