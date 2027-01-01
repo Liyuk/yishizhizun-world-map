@@ -57,6 +57,18 @@
   const recovery = [["orig_med_bruise", 8], ["orig_med_qi", 12], ["orig_med_inner", 14], ["orig_med_detox", 16]];
   const gs = () => window.GameState;
   const hud = () => window.GameHUD;
+  function itemArtUrl(item) {
+    if (!item) return "../assets/ui/items/token.webp";
+    const id = String(item.id || "");
+    const cat = String(item.category || "");
+    if (cat === "food" || /ration|water|camel/.test(id)) return "../assets/ui/items/ration.webp";
+    if (cat === "medicine" || /pill|herb|balm|powder|tonic/.test(id)) return "../assets/ui/items/pill.webp";
+    if (cat === "weapon") return "../assets/ui/items/blade.webp";
+    if (cat === "armor") return "../assets/ui/items/armor.webp";
+    if (cat === "manual") return "../assets/ui/items/manual.webp";
+    return "../assets/ui/items/token.webp";
+  }
+
   const poiById = id => window.WORLD_DATA?.pois?.find(poi => poi.id === id);
 
   function tierOf(poi) {
@@ -98,7 +110,10 @@
     };
     return (stock[serviceId] || []).map(([id, price]) => {
       const item = items.getItem(id);
-      return item && { ...item, item, price, currency: serviceId === "steward" ? "sectContrib" : "silver" };
+      const currency = serviceId === "steward" ? "sectContrib" : "silver";
+      const discount = currency === "silver" && gs().getShopDiscount ? gs().getShopDiscount() : 1;
+      const finalPrice = Math.max(1, Math.round(price * discount));
+      return item && { ...item, item, price: finalPrice, currency };
     }).filter(Boolean);
   }
 
@@ -141,12 +156,18 @@
       };
     });
     let body = stock.length ? '<ul class="service-stock">' + stock.map(({ item }) =>
-      `<li><strong>${esc(item.name)}</strong>${window.GameItems.originalBadge(item)}
-        <small>${esc(item.desc || item.tier)}</small></li>`).join("") + "</ul>" : "";
+      `<li><img class="service-item-thumb" src="${itemArtUrl(item)}" alt="" loading="lazy"><div class="service-item-copy"><strong>${esc(item.name)}</strong>${window.GameItems.originalBadge(item)}
+        <small>${esc(item.desc || item.tier)}</small></div></li>`).join("") + "</ul>" : "";
 
     if (id === "steward" && poi.id === "poi_shaolin") {
       const status = gs().shaolinInviteStatus();
-      body = "<p>" + esc(status || "真慧愿与同门结伴游历。") + "</p>" + body;
+      body = "<p>" + esc(status || "真慧愿与同门结伴游历。") + " 亦可承接门内杂务赚取银两与贡献。</p>" + body;
+      choices.unshift(
+        { label: "护山巡逻", icon: "compass", tag: "2 时辰 · +25 两 · +15 贡献",
+          effects: [{ type: "advanceShichen", value: 2 }, { type: "silver", value: 25 }, { type: "sectContrib", value: 15 }, { type: "toast", value: "巡山一匝无事，获赏银 25 两、门派贡献 15" }] },
+        { label: "抄录经卷", icon: "scroll", tag: "2 时辰 · +20 两 · +20 贡献",
+          effects: [{ type: "advanceShichen", value: 2 }, { type: "silver", value: 20 }, { type: "sectContrib", value: 20 }, { type: "toast", value: "抄经完毕，获香火补贴 20 两、门派贡献 20" }] }
+      );
     }
 
     if (id === "library") {
@@ -176,6 +197,14 @@
           time(id === "rest" ? 2 : 6),
           { type: "toast", value: id === "rest" ? "入室调息两时辰，气血内外伤俱已平复" : "歇脚一夜，气血内外伤俱已平复" }]
       });
+      if (id === "rest" && poi.id === "poi_shaolin") {
+        const day = Math.floor((Number(s.timeShichen) || 0) / 12);
+        const claimed = s.storyFlags && s.storyFlags.lastRationDay === day;
+        choices.push({
+          label: "伙房领斋粮", icon: "rations", tag: claimed ? "今日已领" : "免费 · +2 干粮", owned: claimed,
+          customRun() { const res = gs().claimDailyRations(); hud().toast(res.ok ? "自少林伙房领得斋粮 ×2" : res.message); return res; }
+        });
+      }
       if (id === "inn") choices.push(
         { label: "点菜肴", tag: "6 两", cost: { silver: 6 }, effects: [heal({ healOuter: 28, healInner: 16 })] },
         { label: "打探线索", tag: "4 两", cost: { silver: 4 }, effects: [{ type: "merit", value: 10 },
@@ -186,6 +215,25 @@
         choices.unshift({ label: "敷药包扎", tag: "8 两", cost: { silver: 8 },
           effects: [heal({ healPart: 1, healOuter: 10 })] });
       }
+    } else if (["goods", "trade", "weapons", "merchant"].includes(id)) {
+      const equipped = new Set(Object.values(s.equipment || {}).filter(Boolean));
+      const sellables = (s.inventory || []).filter(row => {
+        const it = window.GameItems?.getItem(row.id);
+        if (!it || it.category === "manual" || /通识符|敕令/.test(it.name || "")) return false;
+        const eqCount = equipped.has(row.id) ? 1 : 0;
+        return (row.qty || 0) > eqCount;
+      }).slice(0, 4);
+      sellables.forEach(row => {
+        const it = window.GameItems.getItem(row.id);
+        let sellPrice = Math.max(2, Math.round((Number(it.price || it.silver || 12) || 12) * 0.5));
+        if (it.category === "weapon") sellPrice = Math.max(sellPrice, 15);
+        if (it.category === "armor") sellPrice = Math.max(sellPrice, 12);
+        if (it.category === "medicine") sellPrice = Math.max(sellPrice, 5);
+        choices.push({
+          label: "典当 · " + it.name, icon: "silver", tag: "+" + sellPrice + " 两",
+          customRun() { const res = gs().sellItem(row.id); hud().toast(res.ok ? "典当「" + it.name + "」，得银 " + res.price + " 两" : res.message); return res; }
+        });
+      });
     } else if (id === "horse") {
       choices.push({ label: "换乘驿马", tag: "10 两", owned: s.storyFlags.postHorse, cost: { silver: 10 },
         effects: [{ type: "setFlag", id: "postHorse" }, { type: "toast", value: "下段陆路行程缩短四分之一。" }] });
@@ -200,8 +248,8 @@
           tag: check.ok ? choice.tag : check.message,
           onClick() {
             if (gs().get().currentPoiId !== poi.id) return;
-            const result = engine.runChoice(choice, { poi, reason: service.label });
-            if (!result.ok) hud().toast(result.message);
+            const result = choice.customRun ? choice.customRun() : engine.runChoice(choice, { poi, reason: service.label });
+            if (result && !result.ok && !choice.customRun) hud().toast(result.message);
             else if (choice.item && id !== "library") hud().toast("已取得「" + choice.item.name + "」");
             if (!result.samsaraTrigger && id !== "spar") openService(poi, id);
           }

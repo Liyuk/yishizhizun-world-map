@@ -63,42 +63,58 @@
   }
 
   function silhouetteBody(kind) {
-    const ink = '#0a0a0b';
+    const ink = "#0c0a09";
+    const rim = "rgba(222,188,122,0.42)";
+    const sash = kind.monk ? "#7a3b1e" : kind.female ? "#8c2c26" : "#4a3320";
     const { age, female, monk } = kind;
-    const s = age === "child" ? 0.78 : 1;
-    const shoulder = age === "middle" ? 20 : age === "child" ? 13 : female ? 14 : 17;
-    const hip = female && age !== "middle" ? 15 : shoulder - 2;
-    const hem = age === "elder" ? 30 : female ? 28 : 25;
-    const headR = age === "child" ? 12 : 10.5;
-    const top = age === "child" ? 50 : 40;
-    const headCy = top - headR + 2;
-    const lean = age === "elder" ? 4 : 0;
+    const s = age === "child" ? 0.80 : 1;
+    const headR = age === "child" ? 11.2 : 9.8;
+    const hx = 74, hy = age === "child" ? 41 : 31;
+    const [handX, handY] = SIL_HAND[age];
     let hair = "";
     if (monk && age !== "child") {
-      hair = `<path d="M ${70 - headR} ${headCy - 1} Q 70 ${headCy - headR - 3} ${70 + headR} ${headCy - 1}" fill="none"/>`;
+      hair = `<path d="M ${hx - 5} ${hy - 4} Q ${hx} ${hy - 8} ${hx + 5} ${hy - 4}" stroke="rgba(235,205,148,0.45)" stroke-width="1" fill="none"/>`;
     } else if (female && age === "child") {
-      hair = `<circle cx="57" cy="${headCy - 6}" r="4.5" fill="${ink}"/><circle cx="83" cy="${headCy - 6}" r="4.5" fill="${ink}"/>`;
+      hair = `<circle cx="${hx - 9}" cy="${hy - 5}" r="4.4" fill="${ink}" stroke="${rim}" stroke-width="0.7"/><circle cx="${hx + 7}" cy="${hy - 7}" r="4.0" fill="${ink}" stroke="${rim}" stroke-width="0.7"/>`;
     } else if (female && age === "youth") {
-      hair = `<path d="M 59 ${headCy} Q 50 ${headCy + 22} 54 ${headCy + 44} Q 60 ${headCy + 30} 62 ${headCy + 12} Z" fill="${ink}"/>
-        <path d="M 62 ${headCy - 8} Q 48 ${headCy - 2} 40 ${headCy + 10}" stroke="#7d2a24" stroke-width="2" fill="none"/>`;
+      hair = `<circle cx="${hx - 5}" cy="${hy - 8}" r="5.2" fill="${ink}" stroke="${rim}" stroke-width="0.7"/>
+        <path d="M ${hx - 8} ${hy - 6} Q ${hx - 24} ${hy + 12} ${hx - 28} ${hy + 38} Q ${hx - 15} ${hy + 26} ${hx - 9} ${hy + 6} Z" fill="${ink}" stroke="${rim}" stroke-width="0.7"/>
+        <path d="M ${hx - 7} ${hy - 8} Q ${hx - 26} ${hy - 2} ${hx - 36} ${hy + 10}" stroke="#9a2f26" stroke-width="2" fill="none" stroke-linecap="round"/>`;
     } else if (female) {
-      hair = `<circle cx="70" cy="${headCy - headR - 2}" r="6" fill="${ink}"/>`;
+      hair = `<circle cx="${hx - 4}" cy="${hy - 9}" r="5.6" fill="${ink}" stroke="${rim}" stroke-width="0.7"/>
+        <path d="M ${hx - 8} ${hy - 4} Q ${hx - 20} ${hy + 8} ${hx - 22} ${hy + 24} Q ${hx - 12} ${hy + 14} ${hx - 8} ${hy + 4} Z" fill="${ink}"/>`;
     } else if (age === "child") {
-      hair = `<circle cx="63" cy="${headCy - headR}" r="4" fill="${ink}"/><circle cx="77" cy="${headCy - headR}" r="4" fill="${ink}"/>`;
+      hair = `<circle cx="${hx - 6}" cy="${hy - 9}" r="4" fill="${ink}"/><circle cx="${hx + 5}" cy="${hy - 9}" r="3.6" fill="${ink}"/>`;
     } else {
-      hair = `<circle cx="68" cy="${headCy - headR - 3}" r="5" fill="${ink}"/>
-        <path d="M 66 ${headCy - headR - 4} Q 52 ${headCy - headR + 2} 44 ${headCy + 6}" stroke="${ink}" stroke-width="2.2" fill="none"/>`;
+      hair = `<circle cx="${hx - 4}" cy="${hy - 10}" r="4.8" fill="${ink}" stroke="${rim}" stroke-width="0.8"/>
+        <path d="M ${hx - 8} ${hy - 9} Q ${hx - 24} ${hy - 2} ${hx - 34} ${hy + 8}" stroke="${ink}" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+        <path d="M ${hx - 8} ${hy - 9} Q ${hx - 22} ${hy - 1} ${hx - 30} ${hy + 6}" stroke="${rim}" stroke-width="0.9" fill="none" stroke-linecap="round"/>`;
     }
-    const beard = age === "elder" ? `<path d="M 64 ${headCy + 6} Q 70 ${headCy + 30} 77 ${headCy + 7} Z" fill="${ink}"/>` : "";
-    const sleeve = age === "elder" || age === "middle" ? 9 : 7;
-    return `<g transform="translate(${70 * (1 - s) + lean} ${180 * (1 - s)}) scale(${s})" fill="${ink}">
-      <path d="M ${70 - shoulder} ${top + 14} Q ${70 - shoulder - 6} ${top + 50} ${70 - hem} 132 L ${70 - 8} 136 L ${70 - 6} 166 L ${70 - 16} 168 L ${70 - 14} 136 L ${70 + 2} 136 L ${70 + 8} 168 L ${70 + 18} 166 L ${70 + 12} 134 L ${70 + hem} 132 Q ${70 + hip + 6} ${top + 50} ${70 + shoulder} ${top + 14} Q 70 ${top + 6} ${70 - shoulder} ${top + 14} Z"/>
-      <path d="M ${70 - shoulder + 2} ${top + 18} Q ${70 - shoulder - 12} ${top + 34} ${70 - shoulder - 8} ${top + 50} L ${70 - shoulder + sleeve} ${top + 48} Z"/>
-      <path d="M ${70 + shoulder - 4} ${top + 17} Q ${70 + shoulder + 12} ${top + 22} ${SIL_HAND[age][0] - lean} ${SIL_HAND[age][1] + 2}" stroke="${ink}" stroke-width="${sleeve}" fill="none" stroke-linecap="round"/>
-      <rect x="${66}" y="${top + 4}" width="8" height="10" rx="3"/>
-      <circle cx="70" cy="${headCy}" r="${headR}"/>
+    const beard = age === "elder" ? `<path d="M ${hx + 3} ${hy + 6} Q ${hx + 9} ${hy + 25} ${hx + 1} ${hy + 32} Q ${hx - 2} ${hy + 18} ${hx} ${hy + 7} Z" fill="${ink}" stroke="${rim}" stroke-width="0.6"/>` : "";
+    const robeWidth = female ? 28 : age === "elder" ? 30 : 25;
+    return `<g transform="translate(${70 * (1 - s)} ${178 * (1 - s)}) scale(${s})">
+      <!-- 墨气微晕 -->
+      <ellipse cx="70" cy="96" rx="34" ry="56" fill="rgba(212,175,103,0.06)"/>
+      <!-- 后飘衣带 -->
+      <path d="M 60 88 Q 38 98 26 118 Q 40 112 56 100 Z" fill="${sash}" opacity="0.88"/>
+      <path d="M 58 92 Q 34 108 22 132 Q 38 122 54 106 Z" fill="${ink}" stroke="${rim}" stroke-width="0.7"/>
+      <!-- 弓步双腿（后蹬前弓） -->
+      <path d="M 64 114 L 46 142 L 36 167 L 48 168 L 57 146 L 70 122 Z" fill="${ink}" stroke="${rim}" stroke-width="0.85" stroke-linejoin="round"/>
+      <path d="M 74 114 L 92 138 L 96 167 L 109 167 L 103 134 L 84 112 Z" fill="${ink}" stroke="${rim}" stroke-width="0.85" stroke-linejoin="round"/>
+      <!-- 后手护势 -->
+      <path d="M 62 56 Q 46 66 44 82 Q 48 86 55 81 Q 56 71 66 64 Z" fill="${ink}" stroke="${rim}" stroke-width="0.8"/>
+      <!-- 侧身武侠长袍躯干与飘逸衣摆 -->
+      <path d="M 60 50 Q 72 44 84 52 Q 87 72 82 92 Q ${82 + robeWidth * 0.6} 114 ${86 + robeWidth * 0.55} 136 Q 74 132 68 124 Q 58 134 ${58 - robeWidth * 0.65} 138 Q 50 112 58 90 Q 54 70 60 50 Z" fill="${ink}" stroke="${rim}" stroke-width="1.05" stroke-linejoin="round"/>
+      <!-- 束腰玉带 -->
+      <path d="M 57 88 Q 71 92 83 87" stroke="${sash}" stroke-width="4.2" fill="none" stroke-linecap="round"/>
+      <path d="M 58 88 Q 71 91 82 87" stroke="rgba(232,196,120,0.55)" stroke-width="1" fill="none"/>
+      <!-- 颈与头 -->
+      <path d="M 68 41 L 77 41 L 76 50 L 66 50 Z" fill="${ink}"/>
+      <circle cx="${hx}" cy="${hy}" r="${headR}" fill="${ink}" stroke="${rim}" stroke-width="0.9"/>
       ${hair}${beard}
-      <path d="M ${70 - shoulder + 1} ${top + 44} L ${70 + shoulder - 1} ${top + 44}" stroke="#3b2a1c" stroke-width="3"/>
+      <!-- 前手持械臂 -->
+      <path d="M 78 55 Q 88 64 ${handX} ${handY}" stroke="${ink}" stroke-width="8.5" fill="none" stroke-linecap="round"/>
+      <path d="M 78 55 Q 88 64 ${handX} ${handY}" stroke="${rim}" stroke-width="0.9" fill="none" stroke-linecap="round"/>
     </g>`;
   }
 
@@ -422,6 +438,13 @@
     pauseBtn.innerHTML = match.paused
       ? `${icon("play")} 继续`
       : `${icon("pause")} 暂停`;
+    const autoBtn = root.querySelector("[data-auto-toggle]");
+    if (autoBtn) {
+      autoBtn.disabled = ended || waitingArena || arenaMode;
+      autoBtn.setAttribute("aria-pressed", String(Boolean(match.aiLeft)));
+      autoBtn.classList.toggle("is-active", Boolean(match.aiLeft));
+      autoBtn.innerHTML = match.aiLeft ? `${icon("spark")} 宗师代打·开` : `${icon("spark")} 宗师代打`;
+    }
 
     root.querySelectorAll("[data-speed]").forEach((btn) => {
       const val = Number(btn.dataset.speed);
@@ -661,7 +684,7 @@
   }
 
   const FOE_BLACKLIST = /魔佛|元始天尊|灵宝天尊|道德天尊|阿弥陀佛|菩提古佛|陆压|欢喜菩萨|无生老母|霸王|六道轮回之主|青帝|天帝|妖圣|真武大帝|多宝天尊|魔主/;
-  const FIXED_FOE_REALM = { "邪派细作": 1, "邪修渡船主": 1, "东市密使": 1, "飞雁湖伏兵": 2, "截道山匪": 0 };
+  const FIXED_FOE_REALM = { "邪派细作": 0, "邪修渡船主": 1, "东市密使": 1, "飞雁湖伏兵": 2, "截道山匪": 0 };
   let lastCampaignOpts = null;
   let sparIntensity = "peer";
 
@@ -735,7 +758,7 @@
       cfg.name = cfg.char.name;
     }
     if (opts.foeName) cfg.name = opts.foeName;
-    if (spar && (opts.sparIntensity || sparIntensity) === "high") cfg.sparScale = 1.12;
+    if (spar && (opts.sparIntensity || sparIntensity) === "high") cfg.sparScale = 1.02;
     else if (spar) cfg.sparScale = 1;
     return cfg;
   }
@@ -939,6 +962,7 @@
           <span class="field-bonus">${icon("spark")} <span data-field-bonus></span></span>
           <div class="battle-timeline" aria-label="实时时间轴控制">
             <button type="button" class="timeline-btn" data-pause-toggle title="空格键切换暂停">${icon("pause")} 暂停</button>
+            <button type="button" class="timeline-btn auto-ai-btn" data-auto-toggle aria-pressed="false" title="开启宗师代打自动战斗">${icon("spark")} 宗师代打</button>
             <div class="speed-group" role="group" aria-label="倍速">
               <button type="button" class="speed-btn" data-speed="1" aria-pressed="true">1x</button>
               <button type="button" class="speed-btn" data-speed="1.5" aria-pressed="false">1.5x</button>
@@ -1025,6 +1049,16 @@
     });
     root.querySelector("[data-arena-return]").addEventListener("click", leaveArena);
 
+    const autoBtnEl = root.querySelector("[data-auto-toggle]");
+    if (autoBtnEl) {
+      autoBtnEl.addEventListener("click", () => {
+        if (!match || match.ended || arenaMode) return;
+        match.aiLeft = !match.aiLeft;
+        match.aiLeftProfile = "optimal";
+        if (window.GameHUD?.toast) window.GameHUD.toast(match.aiLeft ? "已开启「宗师代打」托管" : "已切回手动操作");
+        render();
+      });
+    }
     pauseBtn.addEventListener("click", () => {
       if (!match || match.ended || (arenaMode && !arenaStarted)) return;
       engine().togglePause(match);

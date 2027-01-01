@@ -396,7 +396,75 @@
         }
       });
     }
+    initDevDrawer();
     render();
+  }
+
+  // Hidden ?dev=1 Debug Drawer (zero trace without ?dev=1)
+  function initDevDrawer() {
+    if (new URLSearchParams(location.search).get("dev") !== "1") return;
+    window.GameDevCheats = window.GameDevCheats || { active: true, godMode: false, oneHitKo: false };
+    window.GameDevCheats.active = true;
+    if (document.getElementById("gameDevDrawer")) return;
+    const drawer = document.createElement("aside");
+    drawer.id = "gameDevDrawer";
+    drawer.className = "dev-drawer";
+    drawer.innerHTML = `<div class="dev-drawer-head" data-dev-toggle><span>天道调试</span><span>收起/展开</span></div>
+      <div class="dev-drawer-body">
+        <button type="button" data-dev="heal">满血满气</button>
+        <button type="button" data-dev="silver">+1000 银两</button>
+        <button type="button" data-dev="merit">+5000 善功</button>
+        <button type="button" data-dev="rations">+20 干粮</button>
+        <button type="button" data-dev="master">全功法+10窍</button>
+        <button type="button" data-dev="realm">破境 (+1 阶)</button>
+        <button type="button" data-dev="god">无敌模式: 关</button>
+        <button type="button" data-dev="ohko">一刀秒杀: 关</button>
+      </div>`;
+    drawer.addEventListener("click", (e) => {
+      if (e.target.closest("[data-dev-toggle]")) {
+        drawer.classList.toggle("is-collapsed");
+        return;
+      }
+      const btn = e.target.closest("[data-dev]");
+      if (!btn || !window.GameState) return;
+      const gs = window.GameState;
+      const s = gs.get();
+      const act = btn.dataset.dev;
+      if (act === "heal") {
+        gs.applyHeal({ healOuter: 99999, healInner: 99999, restoreBreath: 100, healPart: 99 });
+        toast("天道调试：气血内外伤全满");
+      } else if (act === "silver") {
+        gs.addSilver(1000, "天道调试");
+      } else if (act === "merit") {
+        gs.addMerit(5000, "天道调试");
+      } else if (act === "rations") {
+        gs.addItem((window.GameEventEngine && window.GameEventEngine.FOOD_ID) || "food:军中干粮", 20, "天道调试");
+        toast("天道调试：干粮 +20");
+      } else if (act === "master") {
+        const tp = Object.assign({}, s.techniquePractice || {});
+        (gs.listPracticeTechniques ? gs.listPracticeTechniques() : []).forEach((t) => { tp[t.id || t.name] = 100; });
+        const pts = Object.assign({}, s.acupoints || {});
+        for (let i = 1; i <= 10; i++) pts["ac_" + i] = true;
+        gs.set({ techniquePractice: tp, acupoints: pts, acupointCount: 10 });
+        toast("天道调试：已习功法圆满 · 10 窍全开");
+      } else if (act === "realm") {
+        const order = gs.realmOrder || ["蓄气", "开窍", "外景", "法身", "传说", "造化", "彼岸"];
+        const idx = gs.realmIndex ? gs.realmIndex(s.realm) : 0;
+        const next = order[Math.min(order.length - 1, idx + 1)];
+        gs.set({ realm: next });
+        toast("天道调试：破境至「" + next + "」");
+      } else if (act === "god") {
+        window.GameDevCheats.godMode = !window.GameDevCheats.godMode;
+        btn.classList.toggle("is-on", window.GameDevCheats.godMode);
+        btn.textContent = "无敌模式: " + (window.GameDevCheats.godMode ? "开" : "关");
+      } else if (act === "ohko") {
+        window.GameDevCheats.oneHitKo = !window.GameDevCheats.oneHitKo;
+        btn.classList.toggle("is-on", window.GameDevCheats.oneHitKo);
+        btn.textContent = "一刀秒杀: " + (window.GameDevCheats.oneHitKo ? "开" : "关");
+      }
+      render();
+    });
+    document.body.appendChild(drawer);
   }
 
   window.GameHUD = {

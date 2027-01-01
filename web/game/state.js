@@ -198,6 +198,41 @@
     tiaoxi: { dingli: 1, qiRate: 2, resistSeal: 2 }
   };
 
+  var DESTINY_PERKS = {
+    "佛缘深厚": { summary: "调息回血 +25% · 善功获取 +15%", healMul: 0.25, meritMul: 0.15 },
+    "剑心通明": { summary: "剑/短兵外功 +15% · 功法研习 +20%", weaponKinds: ["sword", "dagger"], weaponAtkMul: 0.15, practiceMul: 0.20 },
+    "世家遗孤": { summary: "商铺采购九折 · 初始银两 +60", shopDiscount: 0.9, startSilver: 60 },
+    "江湖散修": { summary: "赶路耗粮减半 · 身法速率 +10%", rationMul: 0.5, speedMul: 0.10 },
+    "天生神力": { summary: "气血上限 +15% · 外功威力 +12%", maxHpMul: 0.15, outerAtkMul: 0.12 },
+    "气海宽阔": { summary: "护体真气 +20% · 提气速率 +15%", maxGuardMul: 0.20, qiRateMul: 0.15 },
+    "玲珑心窍": { summary: "抗封脉 +25% · 破防 +12% · 善功 +10%", resistSealMul: 0.25, pierceMul: 0.12, meritMul: 0.10 },
+    "刀骨天成": { summary: "刀/中兵外功 +18% · 功法研习 +15%", weaponKinds: ["blade"], weaponAtkMul: 0.18, practiceMul: 0.15 }
+  };
+  function getDestinyPerk(traitName) {
+    var key = traitName || state.destinyTrait || state.originLabel;
+    return DESTINY_PERKS[key] ? Object.assign({ name: key }, DESTINY_PERKS[key]) : null;
+  }
+  function getShopDiscount() { var p = getDestinyPerk(); return (p && p.shopDiscount) ? p.shopDiscount : 1; }
+  function getTravelRationFactor() { var p = getDestinyPerk(); return (p && p.rationMul) ? p.rationMul : 1; }
+  var STAGE1_CANON_REALMS = {
+    "孟奇": "蓄气", "苏孟": "蓄气", "真定": "蓄气",
+    "江芷微": "开窍", "齐正言": "开窍", "阮玉书": "开窍",
+    "张远山": "开窍", "清景": "开窍", "戚夏": "开窍",
+    "真慧": "蓄气", "真明": "开窍", "真量": "开窍", "真常": "开窍",
+    "真永": "外景", "玄悲": "法身", "玄心": "法身", "空闻": "外景·方丈",
+    "顾小桑": "开窍", "王载": "开窍"
+  };
+  function getCanonEraRealm(charOrName, stage) {
+    var stg = stage || (state && state.storyStage) || 1;
+    var name = typeof charOrName === "string" ? charOrName : (charOrName && charOrName.name) || "";
+    var rawRealm = (typeof charOrName === "object" && charOrName && charOrName.realm) || "";
+    if (stg <= 1) {
+      if (STAGE1_CANON_REALMS[name]) return STAGE1_CANON_REALMS[name];
+      if (/彼岸|造化|元始|道果|传说/.test(rawRealm)) return "外景";
+    }
+    return rawRealm || "开窍";
+  }
+
   function normalizeAttrs(attrs, origin, originLabel) {
     var bonus = ORIGIN_ATTRS[origin];
     if (!bonus && /宗门外门/.test(originLabel || origin || "")) bonus = ORIGIN_ATTRS.sect;
@@ -407,7 +442,7 @@
       weapon: profile.weapon || "刀",
       currentPoiId: spawnPoiId,
       activeL2Id: window.WORLD_DATA?.interior_maps?.[spawnPoiId] ? spawnPoiId : null,
-      attrs: profile.attrs,
+      attrs: profile.attrs || { gengu: 56, bili: 56, shenfa: 56, zhenqi: 56, wuxing: 56, dingli: 56 },
       destinyTrait: profile.destinyTrait || null,
       timelineMode: profile.timelineMode === "free_wanderer" ? "free_wanderer" : "main_shaolin"
     } : resolveLegacyProfile(profile);
@@ -598,10 +633,13 @@
     if (!state.partyIds.includes(id)) return null;
     var ch = findChar(id);
     if (!ch) return null;
+    var saved = state.companions[id] || {};
+    var eraRealm = getCanonEraRealm(ch);
+    var safeRealm = (saved.realm && !/彼岸|造化|元始|道果/.test(saved.realm)) ? saved.realm : eraRealm;
     return {
-      realm: id === "char_015" ? "蓄气" : ch.realm,
       attrs: ch.attrs, equipment: emptyEquipment(), equippedTechniques: emptyTechniques(),
-      ...state.companions[id]
+      ...saved,
+      realm: safeRealm
     };
   }
 
@@ -1001,6 +1039,30 @@
     Object.keys(result).forEach(function (key) {
       if (typeof result[key] === "number") result[key] += (gear[key] || 0) + (art[key] || 0);
     });
+    if (!memberId || memberId === state.protagonistId) {
+      var dp = getDestinyPerk();
+      if (dp) {
+        if (dp.maxHpMul) result.maxHp = Math.round(result.maxHp * (1 + dp.maxHpMul));
+        if (dp.maxGuardMul) result.maxGuard = Math.round(result.maxGuard * (1 + dp.maxGuardMul));
+        if (dp.outerAtkMul) result.outerAtk = Math.round(result.outerAtk * (1 + dp.outerAtkMul));
+        if (dp.innerAtkMul) result.innerAtk = Math.round(result.innerAtk * (1 + dp.innerAtkMul));
+        if (dp.speedMul) result.speed = Math.round(result.speed * (1 + dp.speedMul));
+        if (dp.qiRateMul) result.qiRate = Math.round(result.qiRate * (1 + dp.qiRateMul));
+        if (dp.pierceMul) result.pierce = Math.round(result.pierce * (1 + dp.pierceMul));
+        if (dp.resistSealMul) result.resistSeal = Math.round(result.resistSeal * (1 + dp.resistSealMul));
+        if (dp.weaponAtkMul && dp.weaponKinds && dp.weaponKinds.length) {
+          var wIds = [weapons.weaponShort?.id, weapons.weaponMid?.id, weapons.weaponLong?.id].filter(Boolean);
+          var matched = wIds.some(function (wid) {
+            var it = itemsApi()?.getItem(wid);
+            var blob = ((it && it.name) || "") + " " + ((it && it.weaponKind) || "");
+            return dp.weaponKinds.some(function (k) {
+              return (k === "blade" && /刀|blade/i.test(blob)) || (k === "sword" && /剑|sword/i.test(blob)) || (k === "dagger" && /匕|短|dagger/i.test(blob));
+            });
+          });
+          if (matched) result.outerAtk = Math.round(result.outerAtk * (1 + dp.weaponAtkMul));
+        }
+      }
+    }
     return result;
   }
 
@@ -1046,7 +1108,7 @@
     if (!technique) return { ok: false, message: "尚未习得此功法" };
     var before = getTechniquePractice(id);
     if (before >= 100) return { ok: false, message: "此功法已修至圆满" };
-    var gain = Math.max(1, Math.floor(Number(options?.gain) || 10));
+    var _pp = getDestinyPerk(); var _baseGain = Math.max(1, Math.floor(Number(options?.gain) || 10)); var gain = (_pp && _pp.practiceMul) ? Math.round(_baseGain * (1 + _pp.practiceMul)) : _baseGain;
     var shichen = Math.max(1, Math.floor(Number(options?.shichen) || 1));
     var practice = Math.min(100, before + gain);
     var elapsed = advanceTime(shichen, "practice", {
@@ -1208,6 +1270,31 @@
     return battle;
   }
 
+  function sellItem(itemId) {
+    var item = itemsApi()?.getItem(itemId);
+    if (!item || getItemQty(itemId) <= 0) return { ok: false, message: "行囊中无此物" };
+    if (item.category === "manual" || /通识符|敕令/.test(item.name || "")) return { ok: false, message: "此物不可典当" };
+    var eqCount = Object.values(state.equipment || {}).filter(function (id) { return id === itemId; }).length;
+    if (getItemQty(itemId) <= eqCount) return { ok: false, message: "请先卸下装备再典当" };
+    var price = Math.max(2, Math.round((Number(item.price || item.silver || 12) || 12) * 0.5));
+    if (item.category === "weapon") price = Math.max(price, 15);
+    if (item.category === "armor") price = Math.max(price, 12);
+    if (item.category === "medicine") price = Math.max(price, 5);
+    if (!removeItem(itemId, 1)) return { ok: false, message: "典当失败" };
+    addSilver(price, "典当 " + item.name);
+    return { ok: true, price: price, item: item };
+  }
+  function claimDailyRations() {
+    if (state.currentPoiId !== "poi_shaolin") return { ok: false, message: "须在少林寺伙房领取" };
+    var day = Math.floor((Number(state.timeShichen) || 0) / 12);
+    var flags = Object.assign({}, state.storyFlags || {});
+    if (flags.lastRationDay === day) return { ok: false, message: "今日已领过斋粮，明日再来" };
+    flags.lastRationDay = day;
+    set({ storyFlags: flags });
+    addItem((window.GameEventEngine && window.GameEventEngine.FOOD_ID) || "food:军中干粮", 2, "少林伙房斋粮");
+    return { ok: true, qty: 2 };
+  }
+
   window.GameState = {
     get: get,
     set: set,
@@ -1255,6 +1342,13 @@
     equipTechnique: equipTechnique,
     attemptBreakthrough: attemptBreakthrough,
     breakthroughGate: breakthroughGate,
+    DESTINY_PERKS: DESTINY_PERKS,
+    getDestinyPerk: getDestinyPerk,
+    getCanonEraRealm: getCanonEraRealm,
+    getShopDiscount: getShopDiscount,
+    getTravelRationFactor: getTravelRationFactor,
+    sellItem: sellItem,
+    claimDailyRations: claimDailyRations,
     realmOrder: REALM_ORDER.slice(),
     breakthroughCost: function (realm) {
       var idx = realmIndex(realm || state.realm);

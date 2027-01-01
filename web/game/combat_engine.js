@@ -2,8 +2,8 @@
   "use strict";
 
   var REALMS = [
-    { id: 0, name: "蓄气", key: "xuqi_kaiqiao", mul: 0.72 },
-    { id: 1, name: "开窍", key: "xuqi_kaiqiao", mul: 0.94 },
+    { id: 0, name: "蓄气", key: "xuqi_kaiqiao", mul: 0.82 },
+    { id: 1, name: "开窍", key: "xuqi_kaiqiao", mul: 0.96 },
     { id: 2, name: "外景", key: "waijing", mul: 1.28 },
     { id: 3, name: "法身", key: "fashen", mul: 1.76 },
     { id: 4, name: "传说", key: "chuanshuo_zaohua_bian", mul: 2.34 },
@@ -565,6 +565,11 @@
   }
 
   function hurt(f, id, outer, inner) {
+    const cheats = typeof window !== "undefined" && window.GameDevCheats;
+    if (cheats && cheats.active) {
+      if (cheats.godMode && f.side === "left") return { outerDmg: 0, innerDmg: 0, damage: 0, severity: 0 };
+      if (cheats.oneHitKo && f.side === "right" && (outer > 0 || inner > 0)) { outer = f.maxOuter; inner = f.maxInner; }
+    }
     const outerDmg = Math.min(f.maxOuter - f.outerDamage, Math.round(Math.max(0, outer)));
     const innerDmg = Math.min(f.maxInner - f.innerDamage, Math.round(Math.max(0, inner)));
     f.outerDamage += outerDmg;
@@ -732,31 +737,67 @@
     return stride * direction;
   }
 
-  function decideAI(match, f, events, dt) {
+  function decideAI(match, f, events, dt, profile) {
     f.aiThinkMs -= dt;
     if (f.aiThinkMs > 0 || f.casting || f.stunMs > 0) return;
-    f.aiThinkMs = 250;
+    const tier = profile || (f.side === "left" ? (match.aiLeftProfile || "optimal") : (match.aiRightProfile || "enemy"));
+    if (tier === "casual") {
+      f.aiThinkMs = 1800 + Math.round(rand() * 700);
+    } else if (tier === "optimal") {
+      f.aiThinkMs = 200;
+    } else {
+      f.aiThinkMs = 460;
+    }
     const distance = match.distance;
     const enemy = match[opponent(f.side)];
     const enemyWeapon = weaponOf(enemy);
+    const worn = Math.max(f.outerDamage / f.maxOuter, f.innerDamage / f.maxInner);
+
+    // Optimal AI uses recovery pill if player has one and is wounded
+    if (tier === "optimal" && f.side === "left" && worn > 0.45 && window.GameState) {
+      const inv = window.GameState.get()?.inventory || [];
+      const pillRow = inv.find(r => r.qty > 0 && isRecoveryPill(window.GameItems?.getItem(r.id)));
+      if (pillRow && f.pillCdMs === 0) {
+        const res = useRecoveryPill(match, f.side, pillRow.id);
+        if (res.ok) { events.push(...res.events); return; }
+      }
+    }
+
     if (!inRange(distance, weaponOf(f)) && f.switchCdMs === 0) {
-      const index = f.weapons.findIndex(w => inRange(distance, w));
-      if (index >= 0) events.push(...switchWeapon(match, f.side, index).events);
+      const shouldSwitch = tier !== "casual" || Math.abs(distance - weaponOf(f).rangeMax) > 1.2;
+      if (shouldSwitch) {
+        const index = f.weapons.findIndex(w => inRange(distance, w));
+        if (index >= 0) events.push(...switchWeapon(match, f.side, index).events);
+      }
     }
     const weapon = weaponOf(f);
-    const worn = Math.max(f.outerDamage / f.maxOuter, f.innerDamage / f.maxInner);
     const min = weapon.rangeMin + 0.12;
     const max = weapon.rangeMax - 0.12;
-    const kite = max > enemyWeapon.rangeMax + 0.32 && (f.wepIdx === 2 || worn > 0.45);
+    const kite = tier === "optimal" && max > enemyWeapon.rangeMax + 0.32 && (f.wepIdx === 2 || worn > 0.45);
     const intent = distance > max ? "advance" :
       (distance < min || (kite && distance < enemyWeapon.rangeMax + 0.25)) ? "retreat" : "hold";
     setMoveIntent(match, f.side, intent);
     const candidates = [];
-    if (worn > 0.48 && enemy.atkProgress < 72) candidates.push("tiaoxi");
-    if (inRange(distance, weapon)) {
-      candidates.push(enemy.guardOuter > enemy.guardInner ? "cuipo2" : "cuipo1");
-      if (worn > 0.23 && f.guardBuffMs === 0) candidates.push("huti");
-    } else if (f.footworkBuffMs === 0) candidates.push("qingling");
+    if (tier === "optimal") {
+      if (enemy.casting?.interruptible && inRange(distance, weapon)) {
+        candidates.push("cuipo1", "cuipo2");
+      }
+      if (worn > 0.38 && enemy.atkProgress < 75) candidates.push("tiaoxi");
+      if (inRange(distance, weapon)) {
+        candidates.push(enemy.guardOuter > enemy.guardInner ? "cuipo2" : "cuipo1");
+        if (worn > 0.20 && f.guardBuffMs === 0) candidates.push("huti");
+      } else if (f.footworkBuffMs === 0) candidates.push("qingling");
+    } else if (tier === "casual") {
+      if (worn > 0.55) candidates.push("tiaoxi");
+      if (inRange(distance, weapon) && rand() < 0.55) candidates.push(rand() < 0.5 ? "cuipo1" : "cuipo2");
+      if (worn > 0.40 && f.guardBuffMs === 0 && rand() < 0.45) candidates.push("huti");
+    } else {
+      if (worn > 0.52 && enemy.atkProgress < 70) candidates.push("tiaoxi");
+      if (inRange(distance, weapon) && rand() < 0.72) {
+        candidates.push(enemy.guardOuter > enemy.guardInner ? "cuipo2" : "cuipo1");
+        if (worn > 0.30 && f.guardBuffMs === 0) candidates.push("huti");
+      } else if (f.footworkBuffMs === 0 && rand() < 0.5) candidates.push("qingling");
+    }
     const ready = candidates.find(slot => skillStatus(match, f.side, slot).ready);
     if (ready) events.push(...castSkill(match, f.side, ready).events);
   }
@@ -773,8 +814,8 @@
       match.elapsedMs += slice;
       const fighters = [match.left, match.right];
       for (const f of fighters) tickFighter(match, f, slice, slice / 1000);
-      if (match.aiLeft) decideAI(match, match.left, events, slice);
-      if (match.aiRight) decideAI(match, match.right, events, slice);
+      if (match.aiLeft) decideAI(match, match.left, events, slice, match.aiLeftProfile || "optimal");
+      if (match.aiRight) decideAI(match, match.right, events, slice, match.aiRightProfile || "enemy");
       const [leftMove, rightMove] = fighters.map(f => moveFighter(f, slice / 1000));
       match.distance = clamp(match.distance + leftMove + rightMove, 2, 9);
       // Ready actions resolve in order of initiative. A strike can interrupt a ready cast.

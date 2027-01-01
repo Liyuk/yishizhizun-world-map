@@ -86,6 +86,18 @@
     return window.GameItems.listByCategory("manual").find(item => item.id === key || item.name === key) || entry;
   }
 
+  function itemArtUrl(item) {
+    if (!item) return "../assets/ui/items/token.webp";
+    const id = String(item.id || "");
+    const cat = String(item.category || "");
+    if (cat === "food" || /ration|water|camel/.test(id)) return "../assets/ui/items/ration.webp";
+    if (cat === "medicine" || /pill|herb|balm|powder|tonic/.test(id)) return "../assets/ui/items/pill.webp";
+    if (cat === "weapon") return "../assets/ui/items/blade.webp";
+    if (cat === "armor") return "../assets/ui/items/armor.webp";
+    if (cat === "manual") return "../assets/ui/items/manual.webp";
+    return "../assets/ui/items/token.webp";
+  }
+
   function itemOf(id) {
     return window.GameItems && id ? window.GameItems.getItem(id) : null;
   }
@@ -124,9 +136,13 @@
     box.append(portrait(ch));
     const name = node("div", "doll-name", ch?.name || "轮回者");
     name.append(node("span", "seal-tag gold", s.realm));
-    const body = node("div", "meridian-body");
+    const body = node("div", "meridian-body has-art");
     body.setAttribute("aria-label", "五部经络与伤势");
     body.setAttribute("role", "group");
+    const artImg = node("img", "meridian-art");
+    artImg.src = "../assets/ui/paperdoll_meridian.png";
+    artImg.alt = "经络铜人图";
+    body.append(artImg);
     const parts = s.parts || s.battle?.left?.parts || {};
     for (const [id, label, glyph] of MERIDIANS) {
       const injury = Number(parts[id]) || 0;
@@ -158,6 +174,14 @@
       ? `气血 ${stats.maxHp}/${stats.maxHp} · 护体真气 ${stats.maxGuard}/${stats.maxGuard}`
       : `气血 ${s.outerHp}/${s.outerMax} · 护体真气 ${s.innerHp}/${s.innerMax}`);
     doll.append(box, name, vitals);
+    if (!memberId && window.GameState.getDestinyPerk) {
+      const dp = window.GameState.getDestinyPerk();
+      if (dp) {
+        const dpEl = node("div", "destiny-perk-banner");
+        dpEl.append(node("span", "seal-tag", "先天命格 · " + dp.name), node("small", "", dp.summary));
+        doll.append(dpEl);
+      }
+    }
     if (memberId) doll.append(node("p", "party-card-sub", "同行者的装备与功法可在交战时助阵。"));
     doll.append(grid);
     profile.replaceChildren(doll);
@@ -279,9 +303,12 @@
       card.dataset.itemCard = row.id;
       if (canEquip(item)) card.dataset.previewItem = row.id;
       const head = node("div", "shop-item-head");
+      const thumb = node("img", "bag-item-icon");
+      thumb.src = itemArtUrl(item);
+      thumb.alt = "";
+      thumb.loading = "lazy";
       const label = node(canEquip(item) ? "button" : "span", "shop-item-name item-preview");
-      label.innerHTML = icon(item.slot || (item.category === "food" ? "rations" : item.category === "medicine" ? "pill" : "scroll"));
-      label.append(item.name);
+      label.append(thumb, item.name);
       appendOriginal(label, item);
       if (canEquip(item)) {
         label.type = "button";
@@ -327,21 +354,30 @@
     const slots = node("div", "quick-slots");
     (s.quickSlots || [null, null, null, null]).forEach((id, i) => {
       const item = itemOf(id);
+      const cell = node("div", "quick-cell");
       const btn = node("button", "quick-slot" + (item ? " is-filled" : ""));
       btn.type = "button";
       btn.dataset.quickUse = String(i);
-      btn.append(node("span", "equip-slot-label", "快捷 " + (i + 1)));
-      const slotName = node("strong", "", item ? item.name + " ×" + qtyOf(id) : "空位");
-      if (!item) slotName.insertAdjacentHTML("afterbegin", icon("pill"));
-      btn.append(slotName);
-      appendOriginal(btn, item);
       btn.disabled = !item;
-      const cell = node("div", "quick-cell");
+      btn.title = item ? (item.name + " ×" + qtyOf(id) + (item.desc ? " — " + item.desc : "")) : ("快捷槽 " + (i + 1) + "（空）");
+      const frame = node("span", "quick-tile-frame");
+      if (item) {
+        const img = node("img", "quick-tile-img");
+        img.src = itemArtUrl(item);
+        img.alt = item.name;
+        frame.append(img, node("span", "quick-qty-badge", "×" + qtyOf(id)));
+      } else {
+        const emptyIcon = node("span", "quick-empty-glyph");
+        emptyIcon.innerHTML = icon("pill");
+        frame.append(emptyIcon);
+      }
+      btn.append(frame, node("span", "quick-tile-name", item ? item.name : ("槽 " + (i + 1))));
       cell.append(btn);
       if (item) {
-        const clear = node("button", "btn-ink quick-clear", "卸下");
+        const clear = node("button", "quick-clear-x", "×");
         clear.type = "button";
         clear.dataset.quickClear = String(i);
+        clear.title = "卸下 " + item.name;
         clear.setAttribute("aria-label", "卸下快捷栏 " + (i + 1) + " 的" + item.name);
         cell.append(clear);
       }

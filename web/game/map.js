@@ -192,7 +192,9 @@
 
   function estimateTravel(fromId, toId) {
     const trip = routeCost(fromId, toId);
-    return { ...trip, rations: Math.max(1, Math.ceil(trip.totalShichen / 12)) };
+    const rf = window.GameState?.getTravelRationFactor ? window.GameState.getTravelRationFactor() : 1;
+    const rawR = Math.max(1, Math.ceil(trip.totalShichen / 12));
+    return { ...trip, rations: Math.max(0, Math.floor(rawR * rf + (rf >= 1 ? 0 : 0.49))) };
   }
 
   function tripPreview(trip, calendar) {
@@ -323,20 +325,27 @@
       const hasL2 = !!(p.has_interior && interiorOf(p.id));
       const isQuest = questPoi === p.id;
       const isHere = p.id === state().currentPoiId;
-      const showLabel = hasL2 || isQuest || isHere || p.id === selectedPoiId;
+      const isMajor = hasL2 || (p.tier || 2) === 1 || isQuest || isHere || p.id === selectedPoiId;
+      const spriteUrl = p.sprite ? esc(p.sprite) : "";
+      const baseSz = Math.round(Math.max(36, Math.min(64, (hasL2 ? 52 : 40) * (p.sprite_scale || 1))));
+      const visualHtml = spriteUrl
+        ? "<img class=\"game-poi-sprite\" src=\"" + spriteUrl + "\" alt=\"\" style=\"width:" + baseSz + "px;height:" + baseSz + "px\" loading=\"lazy\" />"
+        : "<div class=\"game-poi-dot\"></div>";
+      const badgeHtml = isQuest
+        ? "<span class=\"game-poi-badge is-quest-badge\">敕</span>"
+        : isHere
+          ? "<span class=\"game-poi-badge is-here-badge\">身</span>"
+          : "";
       const marker = L.marker(pxToLL(p.x, p.y), {
         riseOnHover: true,
         title: p.name,
         icon: L.divIcon({
           className: "game-poi-icon",
-          html: `<div class="game-poi-marker${hasL2 ? " has-l2" : ""}${isQuest ? " is-quest" : ""}${isHere ? " is-here" : ""}">
-            <div class="game-poi-dot"></div>
-            ${showLabel ? `<div class="game-poi-label">${esc(p.name)}</div>` : ""}
-          </div>`,
+          html: "<div class=\"game-poi-marker" + (spriteUrl ? " has-sprite" : "") + (hasL2 ? " has-l2" : "") + (isMajor ? " is-major" : " is-minor") + (isQuest ? " is-quest" : "") + (isHere ? " is-here" : "") + "\">" + badgeHtml + visualHtml + "<div class=\"game-poi-label\">" + esc(p.name) + "</div></div>",
           iconSize: [0, 0],
           iconAnchor: [0, 0],
         }),
-        zIndexOffset: isQuest ? 800 : hasL2 ? 400 : 200,
+        zIndexOffset: isQuest ? 900 : isHere ? 800 : hasL2 ? 500 : 250,
       }).addTo(poiLayer);
       marker.on("click", (e) => {
         L.DomEvent.stopPropagation(e);
