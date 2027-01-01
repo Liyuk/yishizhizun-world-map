@@ -938,7 +938,7 @@
     return m ? Math.min(8, Math.max(1, parseInt(m[1], 10))) : 8;
   }
 
-  const CODEX_ICON_VER = "828";
+  const CODEX_ICON_VER = "829";
   const CODEX_BESPOKE_IDS = new Set([
     "wp_zhuguo_zhiyin",
     "wp_bawang_juedao",
@@ -991,6 +991,17 @@
     "fac_donghai_sword",
     "fac_yinghua",
     "fac_beizhou_clans",
+    "fac_pingjin_cui",
+    "fac_mietianmen",
+    "fac_xueyijiao",
+    "fac_xiuluosi",
+    "fac_huanximiao",
+    "fac_shengsi",
+    "fac_changshengjiao",
+    "fac_wanxiangmen",
+    "fac_jiejiao",
+    "fac_yaozu",
+    "fac_shenhua",
   ]);
 
   function codexIconFile(item, section) {
