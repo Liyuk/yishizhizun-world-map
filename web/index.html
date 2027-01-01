@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>一世之尊 · 诸天万界舆图志</title>
-  <meta name="description" content="《一世之尊》诸天万界交互式舆图志：覆盖真实界、九重天、九幽地府与诸天星海（35 域界 · 180 地标 · 19 精绘城池宗门内图 · 18 诸天小世界），联动 272 位角色 Wiki 与全书逆向大纲。" />
+  <meta name="description" content="《一世之尊》诸天万界交互式舆图志：覆盖真实界、九重天、九幽地府与诸天星海（38 域界 · 228 地标 · 28 精绘城池宗门内图 · 18 诸天小世界），联动 515 位角色 Wiki 与全书逆向大纲。" />
   <meta name="keywords" content="一世之尊,交互式地图,舆图志,世界观,角色Wiki,关系图谱,Leaflet,诸天万界" />
   <meta name="author" content="Liyuk" />
   <meta name="referrer" content="no-referrer" />
@@ -15,15 +15,18 @@
   <meta property="og:locale" content="zh_CN" />
   <meta property="og:site_name" content="一世之尊 · 诸天万界舆图志" />
   <meta property="og:title" content="一世之尊 · 诸天万界交互式舆图志" />
-  <meta property="og:description" content="35 域界 · 180 地标 · 19 精绘城池宗门内图 · 18 诸天小世界 · 联动 272 角色 Wiki 与关系图谱。" />
+  <meta property="og:description" content="38 域界 · 228 地标 · 28 精绘城池宗门内图 · 18 诸天小世界 · 联动 515 角色 Wiki 与关系图谱。" />
   <meta property="og:url" content="https://liyuk.github.io/yishizhizun-world-map/" />
   <meta property="og:image" content="https://liyuk.github.io/yishizhizun-world-map/assets/og_cover.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="一世之尊 · 诸天万界交互式舆图志" />
-  <meta name="twitter:description" content="35 域界 · 180 地标 · 19 精绘城池宗门内图 · 18 诸天小世界 · 272 角色图谱。" />
+  <meta name="twitter:description" content="38 域界 · 228 地标 · 28 精绘城池宗门内图 · 18 诸天小世界 · 515 角色图谱。" />
   <meta name="twitter:image" content="https://liyuk.github.io/yishizhizun-world-map/assets/og_cover.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap" />
   <link rel="stylesheet" href="vendor/leaflet.css" />
-  <link rel="stylesheet" href="style.css?v=807" />
+  <link rel="stylesheet" href="style.css?v=832" />
 </head>
 <body>
   <div id="gameViewport">
@@ -83,25 +86,25 @@
             <button id="btnSealBook" class="wd-item" type="button" role="menuitem" title="城池与小世界印玺收集册（自动盖印，支持导出 PNG）"><span>诸天印谱</span><small id="sealMenuCount">0 枚印玺</small></button>
             <button id="btnSamsara" class="wd-item" type="button" role="menuitem" title="六道轮回空间单人任务卡抽取（支持深链分享与导出 PNG）"><span>六道轮回</span><small>抽任务卡</small></button>
             <div class="wd-sep" role="separator"></div>
-            <a class="wd-item wd-highlight" href="wiki.html?v=807#/arena" data-wiki-link="1" role="menuitem"><span>⚔ 竞技场</span><small>赛博斗蛐蛐</small></a>
+            <a class="wd-item wd-highlight" href="wiki.html?v=832#/arena" data-wiki-link="1" role="menuitem"><span>⚔ 竞技场</span><small>赛博斗蛐蛐</small></a>
           </div>
         </div>
         <div class="wiki-menu-wrap" id="wikiMenuWrap">
           <button class="hud-btn wiki-trigger" id="btnWikiMenu" type="button" aria-haspopup="menu" aria-expanded="false" title="打开典籍百科（人物 · 图谱 · 因果 · 神兵 · 榜单 · 势力 · 纪元 · 大纲）">典籍百科 ▾</button>
           <div class="wiki-dropdown" role="menu">
             <div class="wd-group-title">人物与因果</div>
-            <a class="wd-item" href="wiki.html?v=807#/wiki" data-wiki-link="1" role="menuitem"><span>人物志</span><small>人物库</small></a>
-            <a class="wd-item" href="wiki.html?v=807#/graph" data-wiki-link="1" role="menuitem"><span>关系图谱</span><small>力导向</small></a>
-            <a class="wd-item" href="wiki.html?v=807#/karma" data-wiki-link="1" role="menuitem"><span>因果织网</span><small>三身线</small></a>
+            <a class="wd-item" href="wiki.html?v=832#/wiki" data-wiki-link="1" role="menuitem"><span>人物志</span><small>人物库</small></a>
+            <a class="wd-item" href="wiki.html?v=832#/graph" data-wiki-link="1" role="menuitem"><span>关系图谱</span><small>力导向</small></a>
+            <a class="wd-item" href="wiki.html?v=832#/karma" data-wiki-link="1" role="menuitem"><span>因果织网</span><small>三身线</small></a>
             <div class="wd-sep" role="separator"></div>
             <div class="wd-group-title">武道与江湖</div>
-            <a class="wd-item" href="wiki.html?v=807#/arsenal" data-wiki-link="1" role="menuitem"><span>百物图鉴</span><small>器药食价</small></a>
-            <a class="wd-item" href="wiki.html?v=807#/rankings" data-wiki-link="1" role="menuitem"><span>江湖榜单</span><small>天/人榜</small></a>
-            <a class="wd-item" href="wiki.html?v=807#/factions" data-wiki-link="1" role="menuitem"><span>势力版图</span><small>宗门世家</small></a>
+            <a class="wd-item" href="wiki.html?v=832#/arsenal" data-wiki-link="1" role="menuitem"><span>百物图鉴</span><small>器药食价</small></a>
+            <a class="wd-item" href="wiki.html?v=832#/rankings" data-wiki-link="1" role="menuitem"><span>江湖榜单</span><small>天/人榜</small></a>
+            <a class="wd-item" href="wiki.html?v=832#/factions" data-wiki-link="1" role="menuitem"><span>势力版图</span><small>宗门世家</small></a>
             <div class="wd-sep" role="separator"></div>
             <div class="wd-group-title">编年与大纲</div>
-            <a class="wd-item" href="wiki.html?v=807#/chronicle" data-wiki-link="1" role="menuitem"><span>纪元彼岸</span><small>大事记</small></a>
-            <a class="wd-item" href="wiki.html?v=807#/outline" data-wiki-link="1" role="menuitem"><span>全书大纲</span><small>分卷索引</small></a>
+            <a class="wd-item" href="wiki.html?v=832#/chronicle" data-wiki-link="1" role="menuitem"><span>纪元彼岸</span><small>大事记</small></a>
+            <a class="wd-item" href="wiki.html?v=832#/outline" data-wiki-link="1" role="menuitem"><span>全书大纲</span><small>分卷索引</small></a>
           </div>
         </div>
         <button id="btnLayers" class="hud-btn" type="button">图层 ▾</button>
@@ -282,9 +285,9 @@
   </div>
 
   <script src="vendor/leaflet.js"></script>
-  <script src="data.js?v=807"></script>
-  <script src="codex_data.js?v=807"></script>
-  <script src="features_data.js?v=807"></script>
-  <script src="app.js?v=807"></script>
+  <script src="data.js?v=832"></script>
+  <script src="codex_data.js?v=832"></script>
+  <script src="features_data.js?v=832"></script>
+  <script src="app.js?v=832"></script>
 </body>
 </html>

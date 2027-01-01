@@ -56,11 +56,29 @@
     return 8;
   }
   let wikiVolume = getInitialVol();
+  let spoilerSafe = false;
+  try { spoilerSafe = localStorage.getItem("yszz_spoiler_safe") === "1"; } catch (_) {}
   let outlineVol = Math.min(9, wikiVolume);
   const volSel = document.getElementById("wikiVolSelect");
   const btnBackToMap = document.getElementById("btnBackToMap");
+  if (volSel && volSel.parentElement) {
+    const spBtn = document.createElement("button");
+    spBtn.type = "button";
+    spBtn.id = "btnSpoilerSafe";
+    spBtn.className = "spoiler-toggle-btn" + (spoilerSafe ? " active" : "");
+    spBtn.textContent = spoilerSafe ? "防剧透: 开" : "防剧透: 关";
+    spBtn.title = "开启后按当前卷次折叠后续卷次的生平、时间线与足迹";
+    spBtn.onclick = () => {
+      spoilerSafe = !spoilerSafe;
+      try { localStorage.setItem("yszz_spoiler_safe", spoilerSafe ? "1" : "0"); } catch (_) {}
+      spBtn.classList.toggle("active", spoilerSafe);
+      spBtn.textContent = spoilerSafe ? "防剧透: 开" : "防剧透: 关";
+      if (activeView === "wiki" && activeCharId) renderProfile(activeCharId);
+    };
+    volSel.parentElement.insertBefore(spBtn, volSel.nextSibling);
+  }
   function syncBackLink() {
-    if (btnBackToMap) btnBackToMap.setAttribute("href", `index.html?v=794&vol=${wikiVolume}`);
+    if (btnBackToMap) btnBackToMap.setAttribute("href", `index.html?v=826&vol=${wikiVolume}`);
   }
   if (volSel) {
     volSel.value = String(wikiVolume);
@@ -339,7 +357,7 @@
       return `
       <div class="char-item${c.id === activeCharId ? " active" : ""}" data-cid="${c.id}">
         <div style="display:flex;align-items:center;min-width:0;flex:1;">
-          ${c.portrait ? `<img class="char-list-avatar" src="${escapeHtml(c.portrait)}?v=794" alt="" loading="lazy" decoding="async" />` : ""}
+          ${c.portrait ? `<img class="char-list-avatar" src="${escapeHtml(c.portrait)}?v=826" alt="" loading="lazy" decoding="async" />` : ""}
           <div style="min-width:0;">
             <div class="ci-name">${escapeHtml(c.name)}</div>
             <div class="ci-sub">${wTag}${dispCamp} · ${escapeHtml(c.faction)}</div>
@@ -386,8 +404,11 @@
     const tierLabel = { core: "核心人物", major: "重要人物", supporting: "原著配角", minor: "全书收录" }[c.tier] || "人物";
     const volRange = c.volumes.length ? `第 ${c.volumes.join("、")} 卷` : "暂未分卷";
 
-    const locCards = (c.locations || []).map((l) => `
-      <a class="loc-card" href="index.html?v=794&vol=${wikiVolume}#/poi/${encodeURIComponent(l.poi_id)}" title="在世界地图上定位">
+    const cnNumsVol = ["", "一", "二", "三", "四", "五", "六", "七", "八"];
+    const allLocs = c.locations || [];
+    const visLocs = spoilerSafe ? allLocs.filter((l) => !l.first_vol || l.first_vol <= wikiVolume) : allLocs;
+    const locCards = visLocs.map((l) => `
+      <a class="loc-card" href="index.html?v=826&vol=${wikiVolume}#/poi/${encodeURIComponent(l.poi_id)}" title="在世界地图上定位">
         <strong>${l.poi_name}</strong>
         <small>首现第 ${l.first_vol} 卷 · 共 ${l.hits} 处交集 → 定位地图</small>
       </a>
@@ -401,10 +422,15 @@
       </div>
     `).join("");
 
-    const visTimeline = (c.timeline || []).filter((t) => wikiVolume >= 8 || !t.volume || t.volume <= wikiVolume);
+    const allStages = c.career_stages || [];
+    const hiddenCount = (spoilerSafe ? (allLocs.length - visLocs.length) + allStages.filter((s) => s.volume && s.volume > wikiVolume).length + (c.timeline || []).filter((t) => t.volume && t.volume > wikiVolume).length : 0);
+    const spoilerBanner = hiddenCount > 0
+      ? `<div class="spoiler-banner">已开启防剧透（当前卷${cnNumsVol[wikiVolume] || wikiVolume}）：已折叠 ${hiddenCount} 项后续卷次的生平、时间线与足迹。</div>`
+      : "";
+    const visTimeline = (c.timeline || []).filter((t) => !spoilerSafe || wikiVolume >= 8 || !t.volume || t.volume <= wikiVolume);
     const tlItems = visTimeline.map((t) => {
       const locBadge = t.poi_id
-        ? `<a class="tl-loc-link" href="index.html?v=794&vol=${wikiVolume}#/poi/${encodeURIComponent(t.poi_id)}">⌖ ${t.poi_name}</a>`
+        ? `<a class="tl-loc-link" href="index.html?v=826&vol=${wikiVolume}#/poi/${encodeURIComponent(t.poi_id)}">⌖ ${t.poi_name}</a>`
         : "";
       const compBadges = (t.companions || []).map((nm) => {
         const tc = lookupMap.get(nm);
@@ -426,7 +452,7 @@
       ? `<div class="portrait-stage-pills">${unlockedStages.map((s) => `<button type="button" class="ps-pill${activeStage && s.url === activeStage.url ? " active" : ""}" data-pstage="${escapeHtml(s.url)}">${escapeHtml(s.label)}</button>`).join("")}</div>`
       : "";
     const portraitHtml = heroPortraitUrl
-      ? `<div class="profile-portrait-col"><img id="profilePortraitImg" class="profile-portrait" src="${escapeHtml(heroPortraitUrl)}?v=794" alt="${escapeHtml(c.name)}" loading="lazy" decoding="async" />${stagePillsHtml}</div>`
+      ? `<div class="profile-portrait-col"><img id="profilePortraitImg" class="profile-portrait" src="${escapeHtml(heroPortraitUrl)}?v=826" alt="${escapeHtml(c.name)}" loading="lazy" decoding="async" />${stagePillsHtml}</div>`
       : "";
     el.innerHTML = `
       <div class="profile-card">
@@ -447,6 +473,7 @@
           <div class="profile-seal">${tierLabel}</div>
         </div>
         <p class="profile-bio">${c.bio}</p>
+        ${spoilerBanner}
         <div class="profile-meta-line">活跃卷次：${volRange} ｜ 首见：${c.first_chapter || "—"} ｜ 末见：${c.last_chapter || "—"}</div>
       </div>
 
@@ -482,7 +509,7 @@
           }).join("") + `</div></div>`;
         })()}
         <div class="stage-grid">
-          ${(c.career_stages || []).filter((st) => wikiVolume >= 8 || !st.volume || st.volume <= wikiVolume).map((st) => `
+          ${(c.career_stages || []).filter((st) => !spoilerSafe || wikiVolume >= 8 || !st.volume || st.volume <= wikiVolume).map((st) => `
             <div class="stage-card">
               <div class="stage-head">
                 <span class="tl-vol">${st.volume === 9 ? "番外" : `第${st.volume}卷`}</span>
@@ -491,7 +518,7 @@
               </div>
               <p class="stage-narr">${st.narrative}</p>
               <div class="tl-tags">
-                ${(st.locations || []).map((l) => `<a class="tl-loc-link" href="index.html?v=794&vol=${wikiVolume}#/poi/${encodeURIComponent(l.poi_id)}">⌖ ${l.poi_name}</a>`).join("")}
+                ${(st.locations || []).map((l) => `<a class="tl-loc-link" href="index.html?v=826&vol=${wikiVolume}#/poi/${encodeURIComponent(l.poi_id)}">⌖ ${l.poi_name}</a>`).join("")}
                 ${(st.companions || []).map((nm) => { const tc = lookupMap.get(nm); return tc ? `<span class="tl-comp-link" data-cid="${tc.id}">${nm}</span>` : ""; }).join("")}
               </div>
             </div>
@@ -521,7 +548,7 @@
     el.querySelectorAll(".ps-pill").forEach((btn) => {
       btn.onclick = () => {
         const img = el.querySelector("#profilePortraitImg");
-        if (img) img.src = `${btn.dataset.pstage}?v=794`;
+        if (img) img.src = `${btn.dataset.pstage}?v=826`;
         el.querySelectorAll(".ps-pill").forEach((x) => x.classList.toggle("active", x === btn));
       };
     });
@@ -870,13 +897,13 @@
     const o = DATA.outline.find((x) => x.volume === vol) || DATA.outline[0];
     const body = document.getElementById("outlineBody");
     const cChips = o.top_characters.map((c) => `<a class="o-chip" href="#/char/${encodeURIComponent(c.name)}">${c.name}（${c.mentions}）</a>`).join("");
-    const lChips = o.top_locations.map((l) => `<a class="o-chip loc" href="index.html?v=794&vol=${wikiVolume}#/poi/${encodeURIComponent(l.poi_id)}">⌖ ${l.poi_name}（${l.hits}）</a>`).join("");
+    const lChips = o.top_locations.map((l) => `<a class="o-chip loc" href="index.html?v=826&vol=${wikiVolume}#/poi/${encodeURIComponent(l.poi_id)}">⌖ ${l.poi_name}（${l.hits}）</a>`).join("");
     const chapCards = o.key_chapters.map((kc) => `
       <div class="chap-card">
         <h4>${kc.chapter}</h4>
         <div class="outline-chip-grid">
           ${kc.characters.map((c) => `<a class="o-chip" href="#/char/${encodeURIComponent(c.name)}">${c.name}</a>`).join("")}
-          ${kc.locations.map((l) => `<a class="o-chip loc" href="index.html?v=794&vol=${wikiVolume}#/poi/${encodeURIComponent(l.poi_id)}">⌖ ${l.poi_name}</a>`).join("")}
+          ${kc.locations.map((l) => `<a class="o-chip loc" href="index.html?v=826&vol=${wikiVolume}#/poi/${encodeURIComponent(l.poi_id)}">⌖ ${l.poi_name}</a>`).join("")}
         </div>
       </div>
     `).join("");
@@ -900,15 +927,208 @@
     const clean = name.split("（")[0].trim();
     return lookupMap.has(clean)
       ? `<a class="codex-link" href="#/char/${encodeURIComponent(clean)}">${name}</a>`
-      : `<span class="codex-link">${name}</span>`;
+      : `<span class="codex-link is-plain">${name}</span>`;
   }
   function locChip(pid, pname) {
-    return pid ? `<a class="codex-link loc" href="index.html?v=794&vol=${wikiVolume}#/poi/${encodeURIComponent(pid)}">⌖ ${escapeHtml(pname || pid)}</a>` : "";
+    return pid ? `<a class="codex-link loc" href="index.html?v=826&vol=${wikiVolume}#/poi/${encodeURIComponent(pid)}">⌖ ${escapeHtml(pname || pid)}</a>` : "";
   }
 
   function parseWikiVol(str) {
     const m = /第(\d+)卷/.exec(String(str || ""));
     return m ? Math.min(8, Math.max(1, parseInt(m[1], 10))) : 8;
+  }
+
+  const CODEX_ICON_VER = "832";
+  const CODEX_BESPOKE_IDS = new Set([
+    "wp_zhuguo_zhiyin",
+    "wp_bawang_juedao",
+    "wp_ex_001",
+    "wp_wanjie_tongshi",
+    "wp_zhuxian_swords",
+    "wp_fengshen_bang",
+    "wp_mohuang_claw",
+    "wp_renhuang_sword",
+    "wp_tianzhu_axe",
+    "wp_lunhui_fu",
+    "wp_qisha_bei",
+    "wp_liuhuo",
+    "wp_ex_027",
+    "wp_yaosheng_qiang",
+    "wp_dinghai_zhu",
+    "wp_guangyin_dao",
+    "wp_luoshu",
+    "wp_foqian_qingdeng",
+    "mn_bajiu",
+    "mn_jinzhongzhao",
+    "mn_rulai_palm",
+    "mn_pojie_daofa",
+    "mn_wuji_yinfa",
+    "mn_yuanshi_jinzhang",
+    "fac_dajin",
+    "fac_dazhou",
+    "fac_liushanmen",
+    "fac_liudao",
+    "fac_yuxu",
+    "fac_shaolin",
+    "fac_xijiange",
+    "fac_wangshi",
+    "fac_ruanshi",
+    "fac_luojiao",
+    "fac_xianji",
+    "fac_steppe",
+    "fac_jingangsi",
+    "fac_shuiyue",
+    "fac_lankesi",
+    "fac_yinshi",
+    "fac_xuantian",
+    "fac_zhenwu",
+    "fac_chunyang",
+    "fac_sunv",
+    "fac_huamei",
+    "fac_huanhua",
+    "fac_cangjian",
+    "fac_xueshan",
+    "fac_donghai_sword",
+    "fac_yinghua",
+    "fac_beizhou_clans",
+    "fac_pingjin_cui",
+    "fac_mietianmen",
+    "fac_xueyijiao",
+    "fac_xiuluosi",
+    "fac_huanximiao",
+    "fac_shengsi",
+    "fac_changshengjiao",
+    "fac_wanxiangmen",
+    "fac_jiejiao",
+    "fac_yaozu",
+    "fac_shenhua",
+    "wp_ex_004",
+    "wp_ex_010",
+    "wp_ex_006",
+    "wp_ex_002",
+    "wp_ex_003",
+    "wp_ex_009",
+    "wp_ex_012",
+    "wp_ex_015",
+    "wp_huangquan_haigu",
+    "wp_dashen_bian",
+    "wp_haotian_mirror",
+    "wp_shanhe_sheji",
+    "wp_hunyuan_jindou",
+    "wp_puti_miaoshu",
+    "wp_zhutian_shengsilun",
+    "wp_pangu_banner",
+    "wp_taiji_tu",
+    "wp_jinsheng_jing",
+    "wp_liuhun_fan",
+    "wp_wuzhishan",
+    "wp_shengsi_bu",
+    "wp_panguan_bi",
+    "wp_xinghuang_qi",
+    "wp_sanbao_ruyi",
+    "wp_zhutian_qingyun",
+    "wp_lunhui_yin",
+    "wp_duren_qin",
+    "wp_donghuang_zhong",
+    "wp_minghai_sword",
+    "wp_ex_030",
+    "wp_ex_021",
+    "wp_qingping_sword",
+    "wp_ex_018",
+    "wp_ex_020",
+    "wp_baihong_sword",
+    "wp_fantian_yin",
+    "mn_huanxing_dafa",
+    "mn_busi_yinfa",
+    "mn_yijinjing",
+    "mn_fatian_xiangdi",
+    "mn_daoyi_yin",
+    "mn_biantian_jidi",
+    "mn_jietian_sword",
+    "mn_sheshen_jue",
+    "mn_jianchu_wuwo",
+    "mn_kaitian_yin",
+    "mn_yiqi_sanqing",
+    "mn_xiuli_qiankun",
+    "mn_tiebushan",
+    "mn_nianhua_zhi",
+    "mn_haoran_zhiqi",
+    "mn_yuanshi_jiuyin",
+    "mn_tianwai_feixian",
+    "mn_luohan_quan",
+  ]);
+
+  function codexIconFile(item, section) {
+    if (item && item.id && CODEX_BESPOKE_IDS.has(item.id)) {
+      return { file: `${item.id}.png`, bespoke: true };
+    }
+    if (section === "weapons") {
+      const s = `${item.name || ""}${item.title || ""}${item.traits || ""}`;
+      if (/面具/.test(s)) return { file: "cat_wp_mask.png", bespoke: false };
+      if (/针|弓|矢|箭|暗器/.test(s)) return { file: "cat_wp_ranged.png", bespoke: false };
+      if (/琴|笛|箫|笔|簿|尺|如意|树/.test(s)) return { file: "cat_wp_instrument.png", bespoke: false };
+      if (/钟|塔|鼎|灯|筏/.test(s)) return { file: "cat_wp_bell_pagoda.png", bespoke: false };
+      if (/镜|印|轮|盘|图|幡|旗|帖/.test(s)) return { file: "cat_wp_mirror_seal.png", bespoke: false };
+      if (/刀/.test(s)) return { file: "cat_wp_blade.png", bespoke: false };
+      if (/剑/.test(s)) return { file: "cat_wp_sword.png", bespoke: false };
+      if (/斧|枪|戟|锤|鞭|棍|矛|爪|棒/.test(s)) return { file: "cat_wp_heavy.png", bespoke: false };
+      if (/衣|袍|甲|冠|鞋|靴/.test(s)) return { file: "cat_wp_garment.png", bespoke: false };
+      return { file: "cat_wp_artifact.png", bespoke: false };
+    }
+    if (section === "manuals") {
+      const nm = String(item.name || "");
+      const txt = `${nm}${item.tier || ""}${item.desc || ""}`;
+      if (/剑/.test(nm)) return { file: "cat_mn_sword.png", bespoke: false };
+      if (/刀/.test(nm)) return { file: "cat_mn_blade.png", bespoke: false };
+      if (/身法|遁术|神行|筋斗|缩地|幻形|法天象地|袖里乾坤|三头六臂/.test(txt)) return { file: "cat_mn_movement.png", bespoke: false };
+      const sc = String(item.school || "");
+      if (/道门/.test(sc)) return { file: "cat_mn_dao.png", bespoke: false };
+      if (/佛门/.test(sc)) return { file: "cat_mn_buddha.png", bespoke: false };
+      if (/魔道/.test(sc)) return { file: "cat_mn_demon.png", bespoke: false };
+      return { file: "cat_mn_martial.png", bespoke: false };
+    }
+    if (section === "medicines") {
+      const s = `${item.name || ""}${item.kind || ""}`;
+      if (/毒|清风|饿鬼散|天崩散|紫月散/.test(s)) return { file: "cat_med_poison.png", bespoke: false };
+      if (/宝液|蟠桃|灵果|灌体/.test(s)) return { file: "cat_med_elixir.png", bespoke: false };
+      if (/舍利|凝材|炼材|升华|天材地宝/.test(s)) return { file: "cat_med_material.png", bespoke: false };
+      if (/草|芝/.test(s)) return { file: "cat_med_herb.png", bespoke: false };
+      return { file: "cat_med_pill.png", bespoke: false };
+    }
+    if (section === "items") {
+      const s = `${item.name || ""}${item.kind || ""}`;
+      if (/面具|易容/.test(s)) return { file: "cat_wp_mask.png", bespoke: false };
+      if (/符|阵|图|玉简|书册/.test(s)) return { file: "cat_item_talisman.png", bespoke: false };
+      if (/念珠|舍利|佛门|古灯|青灯|宝筏/.test(s)) return { file: "cat_item_buddha_relic.png", bespoke: false };
+      if (/牌|令|银票|书信|蜡丸|房契|帖|凭证/.test(s)) return { file: "cat_item_token.png", bespoke: false };
+      if (/马|脚力|储物/.test(s)) return { file: "cat_item_mount.png", bespoke: false };
+      if (/袍|衣|装束/.test(s)) return { file: "cat_wp_garment.png", bespoke: false };
+      if (/针|暗器/.test(s)) return { file: "cat_wp_ranged.png", bespoke: false };
+      if (/琴/.test(s)) return { file: "cat_wp_instrument.png", bespoke: false };
+      if (/塔/.test(s)) return { file: "cat_wp_bell_pagoda.png", bespoke: false };
+      if (/世俗/.test(s)) return { file: "cat_item_secular.png", bespoke: false };
+      return { file: "cat_item_samsara.png", bespoke: false };
+    }
+    if (section === "foods") {
+      const s = `${item.name || ""}${item.kind || ""}`;
+      if (/茶|茗/.test(s)) return { file: "cat_food_tea.png", bespoke: false };
+      if (/酒|酿/.test(s)) return { file: "cat_food_drink.png", bespoke: false };
+      if (/果|葡萄|乳|奶酪/.test(s)) return { file: "cat_food_fruit.png", bespoke: false };
+      if (/小吃|点心|馒头|包子|面|馄饨|烧饼|胡饼|馕|糕/.test(s)) return { file: "cat_food_snack.png", bespoke: false };
+      return { file: "cat_food_dish.png", bespoke: false };
+    }
+    if (section === "factions") {
+      const cp = String(item.camp || "");
+      if (/皇朝|执律|世家/.test(cp)) return { file: "cat_fac_imperial.png", bespoke: false };
+      if (/佛门|道门|持剑/.test(cp)) return { file: "cat_fac_orthodox.png", bespoke: false };
+      return { file: "cat_fac_heterodox.png", bespoke: false };
+    }
+    return { file: "cat_wp_artifact.png", bespoke: false };
+  }
+
+  function codexIconHtml(item, section) {
+    const info = codexIconFile(item || {}, section);
+    return `<img class="codex-icon${info.bespoke ? " is-bespoke" : ""}" src="../assets/v6_bespoke/codex/${escapeHtml(info.file)}?v=${CODEX_ICON_VER}" alt="" loading="lazy" decoding="async" />`;
   }
 
   function renderArsenal() {
@@ -949,7 +1169,7 @@
     box.innerHTML = `
       <div class="codex-head">
         <h1>百物图鉴 · 神兵 · 丹药 · 道具 · 美食 · 物价善功</h1>
-        <p class="codex-sub">全书 1,397 章全量枚举：神兵法宝 ${A.weapons.length} · 绝学功法 ${A.manuals.length} · 丹药灵草 ${(A.medicines || []).length} · 物品道具 ${(A.items || []).length} · 江湖美食 ${(A.foods || []).length} · 物价善功 ${((pr.secular || []).length + (pr.samsara || []).length)} 条。${escapeHtml(spoilerNote)}</p>
+        <p class="codex-sub">全书 1,325 章全量枚举：神兵法宝 ${A.weapons.length} · 绝学功法 ${A.manuals.length} · 丹药灵草 ${(A.medicines || []).length} · 物品道具 ${(A.items || []).length} · 江湖美食 ${(A.foods || []).length} · 物价善功 ${((pr.secular || []).length + (pr.samsara || []).length)} 条。${escapeHtml(spoilerNote)}</p>
       </div>
       <div class="codex-filter-bar">
         <button class="codex-pill ${arsenalMode === "all" ? "active" : ""}" data-am="all" type="button">全部</button>
@@ -963,7 +1183,7 @@
       </div>
       ${wList.length ? `<h2 class="codex-sec-title">神兵利器与法宝（${wList.length}）</h2><div class="codex-grid">${wList.map((w) => `
         <div class="codex-card">
-          <div class="codex-card-head"><h3>${escapeHtml(w.name)}</h3><span class="codex-badge ${/彼岸|造化/.test(w.tier) ? "gold" : ""}">${escapeHtml(w.tier)}</span></div>
+          <div class="codex-card-head"><div class="codex-head-main">${codexIconHtml(w, "weapons")}<div class="codex-head-title"><h3>${escapeHtml(w.name)}</h3><span class="codex-badge ${/彼岸|造化/.test(w.tier) ? "gold" : ""}">${escapeHtml(w.tier)}</span></div></div></div>
           <div class="codex-meta">${escapeHtml(w.title || "")} ｜ ${escapeHtml(w.first_chapter || "")}${w.mentions ? ` ｜ 原著提及 ${w.mentions} 次` : ""}</div>
           ${priceTag(w)}
           <p class="codex-desc">${escapeHtml(w.traits || "")}</p>
@@ -971,7 +1191,7 @@
         </div>`).join("")}</div>` : ""}
       ${mList.length ? `<h2 class="codex-sec-title">武道绝学与传承总纲（${mList.length}）</h2><div class="codex-grid">${mList.map((m) => `
         <div class="codex-card">
-          <div class="codex-card-head"><h3>${escapeHtml(m.name)}</h3><span class="codex-badge jade">${escapeHtml(m.school)}</span></div>
+          <div class="codex-card-head"><div class="codex-head-main">${codexIconHtml(m, "manuals")}<div class="codex-head-title"><h3>${escapeHtml(m.name)}</h3><span class="codex-badge jade">${escapeHtml(m.school)}</span></div></div></div>
           <div class="codex-meta">${escapeHtml(m.tier)}${m.mentions ? ` ｜ 原著提及 ${m.mentions} 次` : ""}</div>
           ${priceTag(m)}
           <p class="codex-desc">${escapeHtml(m.desc)}</p>
@@ -979,19 +1199,19 @@
         </div>`).join("")}</div>` : ""}
       ${medList.length ? `<h2 class="codex-sec-title">丹药、灵草与天材地宝（${medList.length}）</h2><div class="codex-grid">${medList.map((x) => `
         <div class="codex-card">
-          <div class="codex-card-head"><h3>${escapeHtml(x.name)}</h3><span class="codex-badge jade">${escapeHtml(x.kind)}</span></div>
+          <div class="codex-card-head"><div class="codex-head-main">${codexIconHtml(x, "medicines")}<div class="codex-head-title"><h3>${escapeHtml(x.name)}</h3><span class="codex-badge jade">${escapeHtml(x.kind)}</span></div></div></div>
           ${priceTag(x)}
           <p class="codex-desc">${escapeHtml(x.desc)}</p>
         </div>`).join("")}</div>` : ""}
       ${itList.length ? `<h2 class="codex-sec-title">物品、符箓与轮回道具（${itList.length}）</h2><div class="codex-grid">${itList.map((x) => `
         <div class="codex-card">
-          <div class="codex-card-head"><h3>${escapeHtml(x.name)}</h3><span class="codex-badge gold">${escapeHtml(x.kind)}</span></div>
+          <div class="codex-card-head"><div class="codex-head-main">${codexIconHtml(x, "items")}<div class="codex-head-title"><h3>${escapeHtml(x.name)}</h3><span class="codex-badge gold">${escapeHtml(x.kind)}</span></div></div></div>
           ${priceTag(x)}
           <p class="codex-desc">${escapeHtml(x.desc)}</p>
         </div>`).join("")}</div>` : ""}
       ${fdList.length ? `<h2 class="codex-sec-title">江湖美食、名菜、小吃与美酒名茶（${fdList.length}）</h2><div class="codex-grid">${fdList.map((x) => `
         <div class="codex-card">
-          <div class="codex-card-head"><h3>${escapeHtml(x.name)}</h3><span class="codex-badge">${escapeHtml(x.kind)}</span></div>
+          <div class="codex-card-head"><div class="codex-head-main">${codexIconHtml(x, "foods")}<div class="codex-head-title"><h3>${escapeHtml(x.name)}</h3><span class="codex-badge">${escapeHtml(x.kind)}</span></div></div></div>
           ${priceTag(x)}
           <p class="codex-desc">${escapeHtml(x.origin)}</p>
         </div>`).join("")}</div>` : ""}
@@ -1139,14 +1359,19 @@
         ${shown.map((f) => `
           <div class="codex-card">
             <div class="codex-card-head">
-              <h3><span class="fac-dot" style="background:${f.color};"></span>${f.name}</h3>
-              <span class="codex-badge ink">${f.camp}</span>
+              <div class="codex-head-main">
+                ${codexIconHtml(f, "factions")}
+                <div class="codex-head-title">
+                  <h3><span class="fac-dot" style="background:${f.color};"></span>${f.name}</h3>
+                  <span class="codex-badge ink">${f.camp}</span>
+                </div>
+              </div>
             </div>
             <div class="codex-meta">领袖/代表：${f.leader} ｜ ${f.era_arc}</div>
             <p class="codex-desc">${f.desc}</p>
             <div class="codex-links">${f.members.map(charChip).join("")}</div>
             <div class="codex-links">${f.pois.map((p) => locChip(p.id, p.name)).join("")}</div>
-            <a class="fac-hl-btn" href="index.html?v=794&vol=${wikiVolume}#/faction/${encodeURIComponent(f.id)}">⌖ 在世界地图高亮据点（${f.pois.length}）</a>
+            <a class="fac-hl-btn" href="index.html?v=826&vol=${wikiVolume}#/faction/${encodeURIComponent(f.id)}">⌖ 在世界地图高亮据点（${f.pois.length}）</a>
           </div>`).join("")}
       </div>
     `;
@@ -1304,7 +1529,7 @@
       }).join("");
       const cChips = (activeSel.chars || []).map((cn) => charChip(cn)).join("");
       const mapBtn = activeSel.mapTarget
-        ? `<a class="codex-link loc" href="index.html?v=794&vol=${wikiVolume}#/${activeSel.mapTarget.type}/${encodeURIComponent(activeSel.mapTarget.id)}">⌖ 定位地图：${escapeHtml(activeSel.mapTarget.label)}</a>`
+        ? `<a class="codex-link loc" href="index.html?v=826&vol=${wikiVolume}#/${activeSel.mapTarget.type}/${encodeURIComponent(activeSel.mapTarget.id)}">⌖ 定位地图：${escapeHtml(activeSel.mapTarget.label)}</a>`
         : "";
       inspHtml = `
         <div class="km-inspector">
@@ -1359,6 +1584,69 @@
       b.onclick = () => { karmaSelectedId = b.dataset.kmJump; renderKarma(); };
     });
   }
+
+  // Global Quick-Search Modal (Cmd/Ctrl + K)
+  (function initWikiCmdK() {
+    let overlay = null;
+    let selIdx = 0;
+    let results = [];
+    const buildIndex = () => {
+      const items = [];
+      (DATA.characters || []).forEach((c) => {
+        const als = (c.aliases || []).join(" ");
+        items.push({ kind: "人物", label: c.name, sub: `${c.faction || c.camp || ""}${als ? " · " + als : ""}`, run: () => { activeCharId = c.id; setView("wiki", true); } });
+      });
+      const A = CODEX.arsenal || {};
+      (A.weapons || []).forEach((w) => items.push({ kind: "神兵", label: w.name, sub: w.tier || w.desc || "", run: () => { arsenalMode = "weapons"; arsenalQuery = w.name; setView("arsenal", true); } }));
+      (A.manuals || []).forEach((m) => items.push({ kind: "绝学", label: m.name, sub: m.school || m.tier || "", run: () => { arsenalMode = "manuals"; arsenalQuery = m.name; setView("arsenal", true); } }));
+      (CODEX.factions || []).forEach((f) => items.push({ kind: "势力", label: f.name, sub: f.group || "", run: () => { factionCamp = "all"; setView("factions", true); } }));
+      (CODEX.rankings || []).forEach((r) => items.push({ kind: "榜单", label: r.title, sub: `卷${r.volume}天地人榜`, run: () => { rankingVol = r.volume; setView("rankings", true); } }));
+      return items;
+    };
+    const renderList = (ul) => {
+      if (!results.length) { ul.innerHTML = `<div class="cmdk-empty">未找到匹配结果</div>`; return; }
+      ul.innerHTML = results.map((it, i) => `<div class="cmdk-item${i === selIdx ? " active" : ""}" data-ci="${i}"><span class="cmdk-kind">${escapeHtml(it.kind)}</span><span class="cmdk-label">${escapeHtml(it.label)}</span><span class="cmdk-sub">${escapeHtml(String(it.sub).slice(0, 44))}</span></div>`).join("");
+      ul.querySelectorAll(".cmdk-item").forEach((el) => {
+        el.onclick = () => { const it = results[parseInt(el.dataset.ci, 10)]; close(); if (it) it.run(); };
+      });
+    };
+    const close = () => { if (overlay) overlay.classList.remove("open"); };
+    const open = () => {
+      if (!overlay) {
+        const all = buildIndex();
+        overlay = document.createElement("div");
+        overlay.id = "cmdkOverlay";
+        overlay.className = "cmdk-overlay";
+        overlay.innerHTML = `<div class="cmdk-box" role="dialog" aria-modal="true"><input class="cmdk-input" type="text" placeholder="速查人物、神兵、绝学、势力、榜单… (ESC 关闭)" /><div class="cmdk-list"></div></div>`;
+        document.body.appendChild(overlay);
+        const inp = overlay.querySelector(".cmdk-input");
+        const ul = overlay.querySelector(".cmdk-list");
+        const update = () => {
+          const q = inp.value.trim().toLowerCase();
+          results = (q ? all.filter((it) => it.label.toLowerCase().includes(q) || String(it.sub).toLowerCase().includes(q)) : all).slice(0, 12);
+          selIdx = 0;
+          renderList(ul);
+        };
+        inp.addEventListener("input", update);
+        inp.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowDown") { e.preventDefault(); selIdx = Math.min(results.length - 1, selIdx + 1); renderList(ul); }
+          else if (e.key === "ArrowUp") { e.preventDefault(); selIdx = Math.max(0, selIdx - 1); renderList(ul); }
+          else if (e.key === "Enter" && results[selIdx]) { e.preventDefault(); const it = results[selIdx]; close(); it.run(); }
+        });
+        overlay.addEventListener("click", (e) => { if (e.target === overlay) close(); });
+        overlay._update = update;
+        overlay._inp = inp;
+      }
+      overlay.classList.add("open");
+      overlay._inp.value = "";
+      overlay._update();
+      overlay._inp.focus();
+    };
+    document.addEventListener("keydown", (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); if (overlay && overlay.classList.contains("open")) close(); else open(); }
+      else if (e.key === "Escape" && overlay && overlay.classList.contains("open")) close();
+    });
+  })();
 
   // Boot
   resolveHash();
