@@ -122,6 +122,23 @@ UNDERWORLD_POS = {
     "poi_u_dizang": (0.84, 0.68),
 }
 
+# Canon-verified coordinate overrides for existing real-world POIs (from Grok audit + novel quotes)
+REAL_POS_OVERRIDES = {
+    "poi_ganzhou": (0.500, 0.560),      # 洗剑阁北、神都南
+    "poi_gezhou": (0.385, 0.365),       # 北周西陲、洗剑阁西北
+    "poi_juyuan": (0.500, 0.390),       # 晋周国界、长乐南
+    "poi_licheng": (0.465, 0.380),      # 晋周界、近巨原
+    "poi_huamei": (0.625, 0.248),       # 北周卢龙近郊
+    "poi_qinshan": (0.450, 0.642),      # 邺都东北、华洲西南
+    "poi_kanli": (0.228, 0.448),        # 玉门关以西
+    "poi_xuanwu": (0.502, 0.728),       # 真武正南二十里
+    "poi_sixiushan": (0.375, 0.688),    # 近桓州府邺都
+    "poi_yicheng": (0.418, 0.678),      # 邺都东南近郊
+    "poi_oasis1": (0.242, 0.425),       # 出玉门关首个绿洲
+    "poi_maoling": (0.655, 0.525),      # 广陵西南江东境内
+    "poi_changmendao": (0.905, 0.400),  # 江东海外东海面
+}
+
 # Pixel-snapped (local_x, local_y) anchors for all 16 Small Worlds (single source of truth)
 SW_LOCAL_OVERRIDES = {
     # sw_yinhuangbao (4:3 full-bleed)
@@ -529,6 +546,9 @@ def main():
         rid = p["region_id"]
         pl = reg_plane[rid]
         if pl == "real":
+            if p["id"] in REAL_POS_OVERRIDES:
+                u, v = REAL_POS_OVERRIDES[p["id"]]
+                return round(W * u), round(H * v), pl
             u = (p["x"] - OLD_CX0) / float(OLD_CW)
             v = (p["y"] - OLD_CY0) / float(OLD_CH)
             u = max(0.04, min(0.96, u))
@@ -856,8 +876,8 @@ def main():
             "short_name": "甘州",
             "layer": "real_world",
             "plane": "real",
-            "zone_polygon": [[0.23, 0.18], [0.31, 0.18], [0.31, 0.28], [0.23, 0.28]],
-            "summary": "北周西陲河西重州，后期北境化作无尽渊海缺口，直连九幽边缘。",
+            "zone_polygon": [[0.46, 0.52], [0.54, 0.52], [0.54, 0.60], [0.46, 0.60]],
+            "summary": "大晋北方重州，紧邻华洲北与西州，洗剑阁坐落于甘州南、华洲北交界处。",
         },
     ]
     for ez in extra_pref_zones:
@@ -972,9 +992,9 @@ def main():
 
     full_geo_pois = [
         # --- 3 Real-World Towns / Cities ---
-        ("poi_hongrizhen", "红日镇", "zone_huanzhou_longxi", "real", "city", "city", "l2_courtyard_quarters", 0.57, 0.55, None, "第1卷第81章", "孟奇下山后长期落脚的周郡边镇，市井、魔坟与齐正言线重要锚点（51次/29章）。", "蓄气—开窍", "大晋"),
+        ("poi_hongrizhen", "红日镇", "zone_huanzhou_longxi", "real", "city", "city", "l2_courtyard_quarters", 0.545, 0.655, None, "第1卷第81章", "孟奇下山后长期落脚的周郡边镇，市井、魔坟与齐正言线重要锚点（51次/29章）。", "蓄气—开窍", "大晋"),
         ("poi_shangying", "上营城", "zone_beizhou", "real", "city", "city", "bldg_prefecture_city", 0.54, 0.25, None, "第4卷第260章", "北地边城重镇，孟奇北行刷声望与军镇交接之所。", "外景—法身", "北周"),
-        ("poi_luocheng", "罗城", "zone_zhongzhou", "real", "city", "city", "bldg_water_city", 0.63, 0.45, None, "第6卷第76章", "碧月剑仙、调虎离山等情节反复出现的城池（19次/17章）。", "法身—传说", "大晋"),
+        ("poi_luocheng", "罗城", "zone_zhongzhou", "real", "city", "city", "bldg_water_city", 0.550, 0.495, None, "第6卷第76章", "碧月剑仙、调虎离山等情节反复出现的城池，近神都京畿（19次/17章）。", "法身—传说", "大晋"),
         # --- 7 East Sea & Overseas Islands ---
         ("poi_shijuedao", "十绝岛", "zone_east_sea", "real", "dungeon", "ruin", "bldg_sea_island", 0.96, 0.62, None, "第6卷第40章", "海外仙岛，夜帝与十绝阵核心舞台（31次/11章）。", "法身—传说", "海外"),
         ("poi_qianlidao", "潜离岛", "zone_east_sea", "real", "dungeon", "ruin", "bldg_sea_island", 0.89, 0.47, None, "第4卷第115章", "东海岛屿，何九灵堂异变发生地（13次/6章）。", "外景", "东海"),
@@ -982,29 +1002,29 @@ def main():
         ("poi_tianyidao", "天一岛", "zone_east_sea", "real", "dungeon", "ruin", "bldg_sea_island", 0.96, 0.55, None, "第6卷第80章", "扶桑古树与炼制之事所在海外岛屿。", "法身—传说", "海外"),
         ("poi_chixiadao", "赤霞岛", "zone_east_sea", "real", "dungeon", "ruin", "bldg_sea_island", 0.93, 0.36, None, "第6卷第42章", "海外岛链配岛，夜帝一线所涉。", "法身", "海外"),
         ("poi_guijianchou", "鬼见愁岛", "zone_east_sea", "real", "dungeon", "ruin", "bldg_sea_island", 0.86, 0.82, None, "第6卷第52章", "东海之约与血月异象所在之险岛。", "法身—传说", "东海"),
-        ("poi_xiaodao", "霄岛", "zone_east_sea", "real", "dungeon", "ruin", "bldg_sea_island", 0.96, 0.72, None, "第6卷第38章", "跨卷反复出现的海外仙岛（38次/24章）。", "法身—造化", "海外"),
+        ("poi_xiaodao", "霄岛", "zone_east_sea", "real", "dungeon", "ruin", "bldg_sea_island", 0.948, 0.695, None, "第6卷第38章", "跨卷反复出现的海外仙岛，紧邻三霄岛（38次/24章）。", "法身—造化", "海外"),
         # --- 9 Real-World Mountains / Rivers / Lakes ---
         ("poi_dangshan", "砀山", "zone_zhongzhou", "real", "dungeon", "ruin", "bldg_ancient_ruin", 0.49, 0.47, None, "第3卷第180章", "中原名山，跨卷多次出现（42次/9章）。", "外景—法身", "中原"),
-        ("poi_yanyushan", "烟雨山", "zone_jiangdong", "real", "dungeon", "ruin", "bldg_ancient_ruin", 0.73, 0.68, None, "第3卷第150章", "江东名山，十里天秀与初见何九之地（14次/10章）。", "外景", "江东"),
+        ("poi_yanyushan", "烟雨山", "zone_jiangdong", "real", "dungeon", "ruin", "bldg_ancient_ruin", 0.695, 0.492, None, "第3卷第150章", "江东名山，郢城西北、越湖左近（14次/10章）。", "外景", "江东"),
         ("poi_longyanshan", "龙岩山", "zone_qinzhou", "real", "dungeon", "ruin", "bldg_ancient_ruin", 0.40, 0.56, None, "第3卷第183章", "秦州龙岩城外险山，人榜排位与将计就计发生地。", "外景", "秦州"),
         ("poi_nujiang", "怒江", "zone_south_wildlands", "real", "pass", "ruin", "prop_stone_bridge", 0.52, 0.79, None, "第4卷第200章", "南境湍急大江，顽石真人请托与神魔传闻所涉（19次/10章）。", "外景—法身", "南荒"),
-        ("poi_dixianhu", "地仙湖", "zone_jiangdong", "real", "dungeon", "ruin", "bldg_langya_lake", 0.78, 0.58, None, "第4卷第210章", "神秘大湖，杨戬去向与因果线索所涉（17次/7章）。", "外景—法身", "江东"),
-        ("poi_tianzhushan", "天柱山", "zone_zhongzhou", "real", "dungeon", "ruin", "bldg_ancient_ruin", 0.51, 0.37, None, "第6卷第110章", "不死妖神一线所在巍峨神山（20次/7章）。", "法身—传说", "中原"),
+        ("poi_dixianhu", "地仙湖", "zone_beizhou", "real", "dungeon", "ruin", "bldg_langya_lake", 0.475, 0.335, None, "第4卷第210章", "北周陪京曹氏地仙湖，紧邻陪京（原文「陪京地仙湖」）。", "外景—法身", "北周"),
+        ("poi_tianzhushan", "天柱山", "zone_zhongzhou", "real", "dungeon", "ruin", "bldg_ancient_ruin", 0.495, 0.425, None, "第6卷第110章", "不死妖神一线所在巍峨神山（20次/7章）。", "法身—传说", "中原"),
         ("poi_meishan", "梅山", "zone_beizhou", "real", "dungeon", "ruin", "bldg_ancient_ruin", 0.60, 0.24, None, "第6卷第120章", "大能余波与梅山一脉因果所涉之山。", "法身—传说", "北周"),
-        ("poi_fahualin", "法华林", "zone_zhongzhou", "real", "dungeon", "ruin", "bldg_liuli_pagoda", 0.46, 0.42, None, "第7卷第45章", "一身挡四使大战发生之佛门古林（21次/11章）。", "法身—传说", "佛门"),
+        ("poi_fahualin", "法华林", "zone_zhongzhou", "real", "dungeon", "ruin", "bldg_liuli_pagoda", 0.475, 0.465, None, "第7卷第45章", "一身挡四使大战发生之佛门古林，近神都与少林（21次/11章）。", "法身—传说", "佛门"),
         ("poi_chengtianshan", "撑天神山", "zone_kunlun_snow", "real", "dungeon", "ruin", "bldg_jianmu_pillar", 0.14, 0.24, None, "第7卷第60章", "历经波劫与四剑并立所涉之太古神山。", "传说—造化", "上古"),
         # --- 11 Real-World Sects / Estates / Ruins ---
         ("poi_xueshengong", "雪神宫", "zone_steppe", "real", "sect", "sect", "bldg_daoist_palace", 0.38, 0.14, None, "第1卷第58章", "北地古老宫观势力，关联十二相神与雪神掌（64次/21章）。", "外景—法身", "北地"),
         ("poi_jinguangdong", "金光洞", "zone_kunlun_snow", "real", "dungeon", "ruin", "l2_secret_cave", 0.21, 0.20, None, "第4卷第91章", "玉虚一脉洞府遗迹（57次/21章）。", "外景—法身", "道门"),
-        ("poi_jushenzhuang", "聚神庄", "zone_jiangdong", "real", "clan", "clan", "l2_courtyard_quarters", 0.70, 0.73, None, "第3卷第145章", "九乡一带重要庄院（52次/16章）。", "外景", "世家"),
-        ("poi_xingyunzhuang", "兴云庄", "zone_jiangdong", "real", "clan", "clan", "l2_courtyard_quarters", 0.76, 0.63, None, "第3卷第237章", "兴云之宴与十里天秀发生地（38次/19章）。", "外景", "世家"),
+        ("poi_jushenzhuang", "聚神庄", "zone_jiangdong", "real", "clan", "clan", "l2_courtyard_quarters", 0.705, 0.635, None, "第3卷第145章", "江东腹地重要庄院（52次/16章）。", "外景", "世家"),
+        ("poi_xingyunzhuang", "兴云庄", "zone_jiangdong", "real", "clan", "clan", "l2_courtyard_quarters", 0.708, 0.508, None, "第3卷第237章", "兴云之宴与十里天秀发生地，位于越湖烟雨山左近（38次/19章）。", "外景", "世家"),
         ("poi_huangfuzhuang", "皇甫庄", "zone_beizhou", "real", "clan", "clan", "l2_courtyard_quarters", 0.67, 0.28, None, "第3卷第223章", "皇甫庄主与皇甫夫人坐镇，雪夜一线舞台（22次/7章）。", "外景—法身", "北周"),
-        ("poi_yuanjuesi", "圆觉寺", "zone_zhongzhou", "real", "sect", "sect", "bldg_liuli_pagoda", 0.56, 0.43, None, "第3卷第110章", "中原佛门古刹（11次/3章）。", "外景", "佛门"),
-        ("poi_huguoguan", "护国观", "zone_zhongzhou", "real", "sect", "sect", "bldg_daoist_palace", 0.62, 0.39, None, "第6卷第180章", "大晋皇朝护国道观，涉神仙业位图与观想元始（28次/6章）。", "法身—传说", "大晋"),
-        ("poi_dasheng_yifu", "大圣遗府", "zone_south_wildlands", "real", "dungeon", "ruin", "bldg_ancient_ruin", 0.60, 0.76, None, "第7卷第55章", "九头大圣一线之古老妖族遗府。", "传说—造化", "妖族"),
+        ("poi_yuanjuesi", "圆觉寺", "zone_zhongzhou", "real", "sect", "sect", "bldg_liuli_pagoda", 0.538, 0.445, None, "第3卷第110章", "神都京畿佛门古刹（11次/3章）。", "外景", "佛门"),
+        ("poi_huguoguan", "护国观", "zone_zhongzhou", "real", "sect", "sect", "bldg_daoist_palace", 0.565, 0.468, None, "第6卷第180章", "大晋皇朝护国道观，位于神都正东郊（原文「京城东面的护国观」）。", "法身—传说", "大晋"),
+        ("poi_dasheng_yifu", "大圣遗府", "zone_south_wildlands", "real", "dungeon", "ruin", "bldg_ancient_ruin", 0.545, 0.775, None, "第7卷第55章", "九头大圣一线之古老妖族遗府，南州北缘。", "传说—造化", "妖族"),
         ("poi_jiutouchong_dong", "九头虫洞府", "zone_south_wildlands", "real", "dungeon", "ruin", "l2_secret_cave", 0.56, 0.82, None, "第7卷第58章", "九头大圣遗藏洞府。", "法身—传说", "妖族"),
-        ("poi_qinghui_shimiao", "青灰石庙", "zone_hanhai", "real", "dungeon", "ruin", "bldg_ancient_ruin", 0.29, 0.58, None, "第7卷第68章", "荒野中神秘古老石庙（16次/5章）。", "传说—彼岸", "未知"),
-        ("poi_yuqinggong", "玉清宫", "zone_kunlun_snow", "real", "sect", "sect", "bldg_daoist_palace", 0.17, 0.31, None, "第6卷第1章", "道门玉清一脉圣地宫观（14次/7章）。", "造化—彼岸", "道门"),
+        ("poi_qinghui_shimiao", "青灰石庙", "zone_hanhai", "real", "dungeon", "ruin", "bldg_ancient_ruin", 0.235, 0.575, None, "第7卷第68章", "瀚海险地神秘古老石庙（16次/5章）。", "传说—彼岸", "未知"),
+        ("poi_yuqinggong", "玉清宫", "zone_kunlun_snow", "real", "sect", "sect", "bldg_daoist_palace", 0.165, 0.185, None, "第6卷第1章", "道门玉清一脉圣地宫观，紧邻昆仑玉虚宫（14次/7章）。", "造化—彼岸", "道门"),
         # --- 8 Cosmos / Multiverse Nodes ---
         ("poi_mw_wanjie_mall", "万界商城", "multiverse_samsara", "cosmos", "city", "city", "bldg_imperial_capital", None, None, (0.24, 0.28), "第6卷第151章", "贯穿卷6–9的跨界交易枢纽，附万界论坛与武林驿（49次/26章）。", "全境", "诸天"),
         ("poi_mw_28realms", "二十八界", "multiverse_worlds", "cosmos", "dungeon", "ruin", "bldg_ancient_ruin", None, None, (0.25, 0.28), "第6卷第40章", "诸天二十八界格局节点（50次/31章）。", "法身—彼岸", "诸天"),
@@ -1080,33 +1100,35 @@ def main():
         ("poi_sanxiandao", "poi_changhuadao", "sea_route", "长华航线"),
         ("poi_tieyilou", "poi_chixiadao", "sea_route", "赤霞航线"),
         ("poi_haiyan", "poi_guijianchou", "sea_route", "鬼见愁海域"),
-        # Connect all 22 previously isolated real-world POIs into 1 connected network
+        # Connect all 22 previously isolated real-world POIs into 1 canon-aligned connected network
         ("poi_chengtianshan", "poi_weishan", "mountain_trail", "撑天神山古道"),
         ("poi_dangshan", "poi_shendu", "imperial_road", "砀山官道"),
         ("poi_dangshan", "poi_shaolin", "mountain_trail", "砀山少林道"),
-        ("poi_dasheng_yifu", "poi_xuanwu", "mountain_trail", "大圣遗府山道"),
-        ("poi_dixianhu", "poi_linhai", "imperial_road", "地仙湖临海路"),
-        ("poi_dixianhu", "poi_anjun", "mountain_trail", "地仙湖安郡径"),
+        ("poi_dasheng_yifu", "poi_nanzhou", "mountain_trail", "大圣遗府南州径"),
+        ("poi_dasheng_yifu", "poi_nujiang", "mountain_trail", "大圣怒江径"),
+        ("poi_dixianhu", "poi_peijing", "imperial_road", "陪京地仙湖道"),
         ("poi_fahualin", "poi_shaolin", "mountain_trail", "法华林佛径"),
-        ("poi_hongrizhen", "poi_yangxia", "imperial_road", "红日镇阳夏道"),
-        ("poi_hongrizhen", "poi_maoling", "imperial_road", "红日镇茂陵道"),
+        ("poi_ganzhou", "poi_xijiange", "imperial_road", "甘州洗剑道"),
+        ("poi_hongrizhen", "poi_xijiange", "imperial_road", "红日镇洗剑道"),
+        ("poi_hongrizhen", "poi_zhenwu", "imperial_road", "红日镇真武道"),
+        ("poi_huamei", "poi_lulong", "imperial_road", "画眉卢龙道"),
         ("poi_huangfuzhuang", "poi_lulong", "imperial_road", "皇甫庄卢龙道"),
-        ("poi_huguoguan", "poi_daxing", "imperial_road", "护国观大兴道"),
+        ("poi_huguoguan", "poi_shendu", "imperial_road", "神都东郊护国道"),
         ("poi_jinguangdong", "poi_weishan", "mountain_trail", "金光洞山径"),
         ("poi_jiutouchong_dong", "poi_xueyijiao", "mountain_trail", "九头虫荒山径"),
         ("poi_jushenzhuang", "poi_longtai", "imperial_road", "聚神庄龙台道"),
-        ("poi_luocheng", "poi_daxing", "imperial_road", "罗城大兴官道"),
-        ("poi_luocheng", "poi_pingjin", "imperial_road", "罗城平津官道"),
+        ("poi_luocheng", "poi_shendu", "imperial_road", "罗城神都官道"),
         ("poi_meishan", "poi_chunyang", "mountain_trail", "梅山纯阳径"),
         ("poi_nujiang", "poi_nanzhou", "mountain_trail", "怒江南州古道"),
         ("poi_qinghui_shimiao", "poi_tanhan", "mountain_trail", "青灰石庙沙径"),
         ("poi_shangying", "poi_changle", "imperial_road", "上营城长乐道"),
         ("poi_tianzhushan", "poi_shuiyue", "mountain_trail", "天柱山云径"),
-        ("poi_xingyunzhuang", "poi_anjun", "imperial_road", "兴云庄安郡道"),
+        ("poi_xingyunzhuang", "poi_yanyushan", "imperial_road", "兴云庄越湖道"),
+        ("poi_xingyunzhuang", "poi_yingcheng", "imperial_road", "兴云庄郢城道"),
         ("poi_xueshengong", "poi_bayangu", "mountain_trail", "雪神宫雪道"),
-        ("poi_yanyushan", "poi_longtai", "mountain_trail", "烟雨山径"),
+        ("poi_yanyushan", "poi_yingcheng", "mountain_trail", "烟雨山郢城径"),
         ("poi_yuanjuesi", "poi_shendu", "imperial_road", "圆觉寺官道"),
-        ("poi_yuqinggong", "poi_xueshan", "mountain_trail", "玉清宫雪山径"),
+        ("poi_yuqinggong", "poi_yuxugong", "mountain_trail", "玉清玉虚仙道"),
     ]
     for idx, (u_id, v_id, rtype, rlabel) in enumerate(full_geo_links):
         key = frozenset((u_id, v_id))
