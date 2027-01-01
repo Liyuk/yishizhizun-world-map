@@ -108,7 +108,7 @@
         { id: "hanhai_oasis", w: 16 },
         { id: "hanhai_raider", w: 16 }
       ];
-      var hKind = weightedPick(hTable);
+      var hKind = weightedPick(window.GameWeather ? window.GameWeather.adjustEncounterTable(hTable, null, poi) : hTable);
       var hPlace = (poi && poi.name) || "瀚海沙道";
       var hCat = {
         peace: { kind: "peace", title: "大漠安行", body: "风沙暂歇，驼铃悠远，你平安抵达「" + hPlace + "」。" },
@@ -149,7 +149,7 @@
         { id: "bandit", w: 15 }
       ];
     }
-    var kind = weightedPick(table);
+    var kind = weightedPick(window.GameWeather ? window.GameWeather.adjustEncounterTable(table, null, poi) : table);
     var place = (poi && poi.name) || "官道";
     var catalog = {
       peace: {
