@@ -53,6 +53,8 @@
   let tab = "inventory";
   let memberId;
   let bagFilter = "all";
+  let arsenalFilter = "all";
+  let arsenalOwnedOnly = false;
   let selectedItemId = null;
   let selectedTechSlot = "neigong";
   let hoveredItemId = null;
@@ -638,12 +640,27 @@
     return owned.has(id) || owned.has(item.id) || owned.has(`medicine:${item.name}`);
   }
 
+  const ARSENAL_FILTERS = [
+    { id: "all", label: "全部" },
+    { id: "weapons", label: "兵器神兵" },
+    { id: "manuals", label: "功法典籍" },
+    { id: "medicine", label: "丹药" },
+    { id: "misc", label: "宝物道具" }
+  ];
+
+  function arsenalGroup(label) {
+    if (label === "神兵" || label === "兵器") return "weapons";
+    if (label === "功法") return "manuals";
+    if (label === "丹药") return "medicine";
+    return "misc";
+  }
+
   function showArsenal(s) {
     const arsenal = window.CODEX_DATA.arsenal;
     const items = [];
     for (const [key, label] of [["weapons", "神兵"], ["medicines", "丹药"], ["manuals", "功法"]]) {
       arsenal[key].forEach(item => {
-        const id = item.id || `medicine:${item.name}`;
+        const id = item.id || ("medicine:" + item.name);
         const acquired = isOwned(s, { ...item, id, category: key === "medicines" ? "medicine" : key === "manuals" ? "manual" : "weapon" });
         items.push({ item, label, acquired, id });
       });
@@ -656,19 +673,41 @@
       }
     }
     items.sort((a, b) => Number(b.acquired) - Number(a.acquired));
-    content.append(node("div", "mission-title", `已拥有 ${items.filter(row => row.acquired).length} 件 · 共 ${items.length} 件`));
+    const ownedTotal = items.filter(row => row.acquired).length;
+
+    const toolbar = node("div", "arsenal-toolbar");
+    const filters = node("div", "arsenal-filters panel-tabs");
+    ARSENAL_FILTERS.forEach(f => {
+      const count = f.id === "all" ? items.length : items.filter(row => arsenalGroup(row.label) === f.id).length;
+      const btn = node("button", "tab-chip" + (f.id === arsenalFilter ? " is-active" : ""), f.label + " " + count);
+      btn.type = "button";
+      btn.dataset.arsenal = f.id;
+      btn.setAttribute("aria-pressed", String(f.id === arsenalFilter));
+      filters.append(btn);
+    });
+    const toggle = node("button", "tab-chip arsenal-owned-toggle" + (arsenalOwnedOnly ? " is-active" : ""), "仅看已录");
+    toggle.type = "button";
+    toggle.dataset.arsenalOwned = "1";
+    toggle.setAttribute("aria-pressed", String(arsenalOwnedOnly));
+    filters.append(toggle);
+    toolbar.append(filters);
+    const visible = items.filter(row => (arsenalFilter === "all" || arsenalGroup(row.label) === arsenalFilter) && (!arsenalOwnedOnly || row.acquired));
+    toolbar.append(node("div", "mission-title arsenal-count",
+      "已录 " + ownedTotal + " 件 · 共 " + items.length + " 件" + (visible.length !== items.length ? " · 当前显示 " + visible.length + " 件" : "")));
+    content.append(toolbar);
+
     const grid = node("div", "codex-grid");
-    for (const { item, label, acquired, id } of items) {
-      const card = node("article", "shop-item");
+    if (!visible.length) grid.append(node("p", "shop-item-desc", "此分类下暂无已录条目。"));
+    for (const { item, label, acquired, id } of visible) {
+      const card = node("article", "shop-item codex-entry " + (acquired ? "is-owned" : "is-unowned"));
       const head = node("div", "shop-item-head");
       const qty = qtyOf(id);
-      const name = node("span", "shop-item-name", item.name + (qty ? ` ×${qty}` : ""));
+      const name = node("span", "shop-item-name", item.name + (qty ? " ×" + qty : ""));
       appendOriginal(name, itemOf(id) || item);
-      head.append(name,
-        node("span", acquired ? "seal-tag jade" : "seal-tag gold", acquired ? "已拥有" : label));
+      head.append(name, node("span", "codex-stamp " + (acquired ? "is-owned" : "is-unowned"), acquired ? "已录" : "未获"));
       const source = item.poi_name || item.school || item.kind || "轮回兑换 / 江湖流传";
       const foot = node("div", "shop-item-foot");
-      foot.append(node("span", "", item.tier || item.kind), node("span", "", item.price));
+      foot.append(node("span", "codex-kind", label + (item.tier || item.kind ? " · " + (item.tier || item.kind) : "")), node("span", "", item.price));
       card.append(head, node("div", "shop-item-desc", item.traits || item.desc),
         node("div", "shop-item-desc", "来源：" + source), foot);
       grid.append(card);

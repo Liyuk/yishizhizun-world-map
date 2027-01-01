@@ -506,3 +506,77 @@
 @media (max-width: 520px) {
   .save-slot-list { grid-template-columns: 1fr; }
 }
+
+
+/* title entry: one-shot, settles still. Audio control inset from the top edge. */
+.title-audio {
+  top: 16px;
+  right: 20px;
+  inset: 16px 20px auto auto;
+}
+
+@keyframes titleWashIn {
+  from { opacity: 0; transform: scaleX(0.72); }
+  to { opacity: .77; transform: scaleX(1); }
+}
+@keyframes titleNameIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes titleSealIn {
+  from { opacity: 0; transform: translateY(-12px) scale(1.08); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes titleRiseIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.title-screen.is-open .title-lockup .title-logo-wash {
+  transform-origin: 50% 50%;
+  animation: titleWashIn 0.45s ease backwards;
+}
+.title-screen.is-open .title-name {
+  animation: titleNameIn 0.5s ease 0.2s backwards;
+}
+.title-screen.is-open .title-lockup .title-logo-seal {
+  animation: titleSealIn 0.3s ease 0.55s backwards;
+}
+.title-screen.is-open .title-sub {
+  animation: titleRiseIn 0.32s ease 0.65s backwards;
+}
+.title-screen.is-open .title-menu .title-btn {
+  animation: titleRiseIn 0.28s ease backwards;
+}
+.title-screen.is-open .title-menu .title-btn:nth-child(1) { animation-delay: 0.72s; }
+.title-screen.is-open .title-menu .title-btn:nth-child(2) { animation-delay: 0.80s; }
+.title-screen.is-open .title-menu .title-btn:nth-child(3) { animation-delay: 0.88s; }
+.title-screen.is-open .title-menu .title-btn:nth-child(4) { animation-delay: 0.96s; }
+.title-screen.is-open .title-menu .title-btn:nth-child(5) { animation-delay: 1.04s; }
+.title-screen.is-open .title-menu .title-btn:nth-child(6) { animation-delay: 1.07s; }
+
+.title-btn {
+  transition: color 220ms ease, transform 220ms ease;
+}
+.title-btn::before {
+  transition: opacity 220ms ease;
+}
+.title-btn:is(:hover, :focus-visible):not(:disabled) {
+  color: #fff6dc;
+  transform: translateX(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .title-screen.is-open .title-lockup .title-logo-wash,
+  .title-screen.is-open .title-name,
+  .title-screen.is-open .title-lockup .title-logo-seal,
+  .title-screen.is-open .title-sub,
+  .title-screen.is-open .title-menu .title-btn {
+    animation: none !important;
+  }
+  .title-btn,
+  .title-btn:is(:hover, :focus-visible):not(:disabled) {
+    transition: none !important;
+    transform: none !important;
+  }
+}

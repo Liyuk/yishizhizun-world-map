@@ -107,13 +107,30 @@
     ) || null;
   }
 
+  // distance_li is 0 on many routes in WORLD_DATA; derive it from the drawn path (or endpoints) so trips never show 0 里.
+  function hopLi(rt) {
+    const given = Number(rt.distance_li) || 0;
+    if (given > 0) return given;
+    const liPerPx = (DATA().meta && DATA().meta.li_per_px) || 2.1;
+    const pts = Array.isArray(rt.waypoints) ? rt.waypoints.filter(pt => Array.isArray(pt)) : [];
+    let px = 0;
+    for (let i = 1; i < pts.length; i++) px += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+    if (!px) {
+      const a = poiById(rt.from), b = poiById(rt.to);
+      if (a && b) px = Math.hypot((b.x || 0) - (a.x || 0), (b.y || 0) - (a.y || 0));
+    }
+    if (px > 0) return Math.max(1, Math.round(px * liPerPx));
+    const days = Number(rt.travel_days);
+    return Math.max(1, Math.round((Number.isFinite(days) && days > 0 ? days : 1) * 260));
+  }
+
   function hopCost(rt) {
     const days = Number(rt.travel_days);
     const totalShichen = Number.isFinite(days) && days > 0 ? Math.max(1, Math.round(days * 12)) : 4;
     const silver = rt.travel_cost_silver != null
       ? Math.max(0, Math.round(Number(rt.travel_cost_silver) || 0))
       : Math.max(0, Math.round((rt.distance_li || 0) / 120));
-    return { totalShichen, silver, li: Number(rt.distance_li) || 0 };
+    return { totalShichen, silver, li: hopLi(rt) };
   }
 
   function shortestPath(fromId, toId) {
@@ -435,6 +452,7 @@
     return String(value || "")
       .replace(/[（(]\s*双击步入\s*L[2][^）)]*[）)]|双击步入\s*L[2][^。；，）)]*内图/gi, "")
       .replace(/L[2]\s*建筑群内图|L[2]\s*内图/gi, "内城")
+      .replace(/[（(]\s*\d+\s*次\s*\/\s*\d+\s*章\s*[）)]/g, "")
       .replace(/L[2]|P[O]I|\u592a\u543e|D[e]mo|Sl[i]ce/gi, "")
       .trim();
   }
