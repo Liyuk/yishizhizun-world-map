@@ -2,8 +2,8 @@
 
 > 更新时间：2026-12-31  
 > 适用分支：`feat/web-game`  
-> 独立工作区（Worktree）：`/Users/kunli/Documents/Repos/yishizhizun-game`  
-> 隔离主仓库（**请勿在主仓库直接写游戏代码**）：`/Users/kunli/Documents/Repos/yishizhizun-world-map`（`main` 分支，正在并行跑立绘/地图素材批量生成）
+> 独立工作区（Worktree）：`<game-worktree>`  
+> 隔离主仓库（**请勿在主仓库直接写游戏代码**）：`<main-repo>`（`main` 分支，正在并行跑立绘/地图素材批量生成）
 
 ---
 
@@ -23,11 +23,11 @@
 
 ## 二、隔离与协作规则（必读）
 
-1. **只改独立 worktree**：所有开发、测试、提交必须在 `/Users/kunli/Documents/Repos/yishizhizun-game`（分支 `feat/web-game`）内进行。
+1. **只改独立 worktree**：所有开发、测试、提交必须在 `<game-worktree>`（分支 `feat/web-game`）内进行。
 2. **保护原百科站文件**：尽量不要修改 `web/index.html`、`web/wiki.html`、`web/app.js`、`web/wiki.js`、`web/arena.js`、`web/style.css`、`web/wiki.css`、`web/data.js`、`web/wiki_data.js`、`web/codex_data.js`。
 3. **同步最新立绘/精灵美术资产**：等主仓库 `main` 的画图批次提交后，在 `yishizhizun-game` 执行：
    ```bash
-   cd /Users/kunli/Documents/Repos/yishizhizun-game
+   cd <game-worktree>
    git merge main
    ```
    因游戏代码仅新增 `index.html`、`worker/`、`docs/GAME_HANDOFF.md`、`web/game.html`、`web/game/*` 与 3 个 vendor JS，合并零冲突。
@@ -73,10 +73,10 @@
 
 ## 四、Cloudflare Worker + KV 云存档信息
 
-- **线上 Worker 地址**：`https://yishizhizun-save.try7loving.workers.dev`
-- **Cloudflare Account ID**：`0b1d154227ab1748885e6a189b144e9b`（`try7loving@gmail.com`）
+- **线上 Worker 地址**：`https://<your-worker-subdomain>.workers.dev`
+- **Cloudflare Account ID**：`<YOUR_CLOUDFLARE_ACCOUNT_ID>`（`<your-email>`）
 - **Worker 名称**：`yishizhizun-save`
-- **KV 绑定名 / 命名空间**：`SAVE_KV` → `yishizhizun_saves`（ID：`3e4be8ae9f99405683117fc367e1dbbb`）
+- **KV 绑定名 / 命名空间**：`SAVE_KV` → `yishizhizun_saves`（ID：`<YOUR_KV_NAMESPACE_ID>`）
 - **单份存档大小上限**：`256 KB`
 - **接口说明**：
   - `GET /api/health` → `{ ok: true, service: "yishizhizun-save", ts }`
@@ -88,14 +88,14 @@
 
 ```bash
 # 本地预览（注意避开主仓库占用的 8789 端口）
-python3 -m http.server 8790 -d /Users/kunli/Documents/Repos/yishizhizun-game
+python3 -m http.server 8790 -d <game-worktree>
 # 访问：http://127.0.0.1:8790/
 
 # 验证云存档后端健康
-curl -sS https://yishizhizun-save.try7loving.workers.dev/api/health
+curl -sS https://<your-worker-subdomain>.workers.dev/api/health
 
 # 若未来修改了 worker/src/index.js（需本机登录 wrangler）
-cd /Users/kunli/Documents/Repos/yishizhizun-game/worker && npx wrangler deploy
+cd <game-worktree>/worker && npx wrangler deploy
 ```
 
 ---
@@ -129,7 +129,7 @@ cd /Users/kunli/Documents/Repos/yishizhizun-game/worker && npx wrangler deploy
 ## 七、可直接复制给 Grok Bot 的启动提示词
 
 ```text
-请先完整阅读 /Users/kunli/Documents/Repos/yishizhizun-game/docs/GAME_HANDOFF.md，严格遵守工作区隔离规则（仅修改 /Users/kunli/Documents/Repos/yishizhizun-game 分支 feat/web-game，绝对不要改动 /Users/kunli/Documents/Repos/yishizhizun-world-map）。
+请先完整阅读 <game-worktree>/docs/GAME_HANDOFF.md，严格遵守工作区隔离规则（仅修改 <game-worktree> 分支 feat/web-game，绝对不要改动 <main-repo>）。
 
 当前游戏已完成 Title Screen、浏览器 UID + Cloudflare KV 云存档、331 道具映射与 7 槽装备行囊、4+1 功法突破、真·太吾演武内核、双货币赶路与 L2 服务闭环。
 

@@ -11,7 +11,7 @@
   "kv_namespaces": [
     {
       "binding": "SAVE_KV",
-      "id": "3e4be8ae9f99405683117fc367e1dbbb"
+      "id": "<YOUR_KV_NAMESPACE_ID>"
     }
   ]
 }

@@ -1441,7 +1441,7 @@
             fieldId: "hanhai",
             foeName: "黑沙教护法 · 沙罗陀",
             boss: true,
-            right: { name: "黑沙教护法 · 沙罗陀", realm: "开窍", weaponKind: "blade", boss: true, sparScale: 0.88 },
+            right: { name: "黑沙教护法 · 沙罗陀", realm: "开窍", weaponKind: "blade", boss: true, sparScale: 0.82 },
             missionContext: {
               type: "quest_boss",
               questId: "m_hanhai_04",

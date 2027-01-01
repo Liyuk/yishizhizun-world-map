@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var CLOUD_BASE = "https://yishizhizun-save.try7loving.workers.dev";
+  var CLOUD_BASE = (typeof window !== "undefined" && window.GAME_CLOUD_SAVE_URL) || "";
   var KEY_UID = "ys_uid_v1";
   var KEY_LEGACY = "ys_save_v1";
   var KEY_SAVE = "ys_saves_v2";
