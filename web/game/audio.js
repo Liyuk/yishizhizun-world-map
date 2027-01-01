@@ -87,6 +87,19 @@
   }
 
   const synth = {
+    hover: (() => {
+      let lastAt = 0;
+      const notes = [392.0, 440.0, 523.25, 587.33]; // G4 A4 C5 D5 pentatonic
+      let step = 0;
+      return (t) => {
+        const now = performance.now();
+        if (now - lastAt < 75) return;
+        lastAt = now;
+        const f = notes[step++ % notes.length];
+        tone(f, t, 0.09, "triangle", 0.045, f * 0.992);
+        tone(f * 2, t, 0.045, "sine", 0.015);
+      };
+    })(),
     click(t) {
       rustle(t, .035, 1650, .075, .002);
       tone(t, 670, .06, .065, 480);

@@ -88,6 +88,14 @@
       '</div><div class="title-modal" id="titleModal"></div>';
     modal = $("titleModal");
     renderAudio();
+    root.querySelectorAll(".title-menu .title-btn").forEach(function (btn) {
+      btn.addEventListener("pointerenter", function (ev) {
+        if (ev.pointerType !== "touch") window.GameAudio?.play("hover");
+      });
+      btn.addEventListener("focus", function () {
+        if (btn.matches(":focus-visible")) window.GameAudio?.play("hover");
+      });
+    });
   }
 
   function closeModal(restoreFocus = true) {
