@@ -15,6 +15,7 @@ import { createSignalBus } from "./signal_bus.js";
 export const STANDARD_HOOKS = Object.freeze([
   "onTick",
   "onDayPass",
+  "onTimeSkip",
   "onTravel",
   "onEnterPoi",
   "onBattleStart",

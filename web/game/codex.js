@@ -9,6 +9,7 @@
     curios: "名物志",
     factions: "势力门派",
     quests: "任务志",
+    town: "置业派遣",
     achievements: "成就录",
     guide: "玩法说明"
   };
@@ -1359,6 +1360,7 @@
     if (tab === "curios" && window.GameTaiko) window.GameTaiko.renderCuriosTab(content, s);
     if (tab === "factions") showFactions(s);
     if (tab === "quests") showQuests(s);
+    if (tab === "town" && window.GameTown) window.GameTown.renderPanel(content);
     if (tab === "achievements" && window.GameAchievements) window.GameAchievements.renderPanel(content);
     if (tab === "guide") showGuide();
     if (focusAttr) content.querySelector(`[${focusAttr}="${CSS.escape(focusValue)}"]`)?.focus({ preventScroll: true });

@@ -542,18 +542,18 @@
       const baseSz = Math.round(Math.max(36, Math.min(64, (hasL2 ? 52 : 40) * (p.sprite_scale || 1))));
       const visualHtml = spriteUrl
         ? "<img class=\"game-poi-sprite\" src=\"" + spriteUrl + "\" alt=\"\" style=\"width:" + baseSz + "px;height:" + baseSz + "px\" loading=\"lazy\" />"
-        : "<div class=\"game-poi-dot\"></div>";
+        : (p.isPlayerTown ? "<div class=\"game-poi-dot\">镇</div>" : "<div class=\"game-poi-dot\"></div>");
       const badgeHtml = isQuest
         ? "<span class=\"game-poi-badge is-quest-badge\">敕</span>"
         : isHere
           ? "<span class=\"game-poi-badge is-here-badge\">身</span>"
-          : "";
+          : (p.isPlayerTown ? "<span class=\"game-poi-badge is-town-badge\">镇</span>" : "");
       const marker = L.marker(pxToLL(p.x, p.y), {
         riseOnHover: true,
         title: p.name,
         icon: L.divIcon({
           className: "game-poi-icon",
-          html: "<div class=\"game-poi-marker" + (spriteUrl ? " has-sprite" : "") + (hasL2 ? " has-l2" : "") + (isMajor ? " is-major" : " is-minor") + (isQuest ? " is-quest" : "") + (isHere ? " is-here" : "") + "\">" + badgeHtml + visualHtml + "<div class=\"game-poi-label\">" + esc(p.name) + (hasL2 ? "<span class=\"game-poi-l2-tag\">含内城</span>" : "") + "</div></div>",
+          html: "<div class=\"game-poi-marker" + (p.isPlayerTown ? " is-player-town" : "") + (spriteUrl ? " has-sprite" : "") + (hasL2 ? " has-l2" : "") + (isMajor ? " is-major" : " is-minor") + (isQuest ? " is-quest" : "") + (isHere ? " is-here" : "") + "\">" + badgeHtml + visualHtml + "<div class=\"game-poi-label\">" + esc(p.name) + (hasL2 ? "<span class=\"game-poi-l2-tag\">含内城</span>" : "") + "</div></div>",
           iconSize: [0, 0],
           iconAnchor: [0, 0],
         }),
@@ -1052,9 +1052,13 @@
     }
   }
 
+  function refresh() { if (!map) return; if (viewMode === "real") drawRealWorld(); else if (selectedPoiId && interiorOf(selectedPoiId)) drawL2(selectedPoiId); }
+
   window.GameMap = {
     init,
     onEnter,
+    refresh,
+    selectPoi,
     flyToPoi,
     openCurrent,
     hasInteriorServices: () => Boolean(interiorServicesPoi()),

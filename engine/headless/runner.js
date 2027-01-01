@@ -14,6 +14,7 @@ import { createSignalBus } from "../core/signal_bus.js";
 import { createPluginHost } from "../core/plugin_host.js";
 import { createQuestEngine } from "../core/quest_engine.js";
 import { stepNpcRoaming } from "../core/world_sim.js";
+import { calculateSuccessRate, pickAutoDispatchPlan, stepDispatches } from "../core/dispatch.js";
 import { CURRENT_SAVE_SCHEMA_VERSION, migrateSavePayload } from "../save/schema.js";
 
 /**
@@ -57,6 +58,8 @@ import { CURRENT_SAVE_SCHEMA_VERSION, migrateSavePayload } from "../save/schema.
  * @property {HeadlessEvent[]} events
  * @property {string} defaultStartNodeId
  * @property {string} defaultScenarioId
+ * @property {Record<string, any> | null} [townConfig]
+ * @property {Record<string, any> | null} [dispatchConfig]
  */
 
 /**
@@ -222,6 +225,8 @@ export function loadContentPack(contentDir) {
     },
   ];
 
+  const townConfig = readJsonIfExists(path.join(dir, "game_town.json"));
+  const dispatchConfig = readJsonIfExists(path.join(dir, "game_dispatch.json"));
   return {
     nodes,
     goods,
@@ -230,6 +235,8 @@ export function loadContentPack(contentDir) {
     events,
     defaultStartNodeId,
     defaultScenarioId,
+    townConfig,
+    dispatchConfig,
   };
 }
 
@@ -251,6 +258,8 @@ export function createSession(options = {}) {
     events: options.contentPack?.events || basePack.events,
     defaultStartNodeId: options.contentPack?.defaultStartNodeId || basePack.defaultStartNodeId,
     defaultScenarioId: options.contentPack?.defaultScenarioId || basePack.defaultScenarioId,
+    townConfig: options.contentPack?.townConfig !== undefined ? options.contentPack.townConfig : basePack.townConfig,
+    dispatchConfig: options.contentPack?.dispatchConfig !== undefined ? options.contentPack.dispatchConfig : basePack.dispatchConfig,
   };
 
   const nodeById = new Map(pack.nodes.map((n) => [n.id, n]));
@@ -326,6 +335,439 @@ export function createSession(options = {}) {
     return Math.min(6, Math.max(1, stage));
   }
 
+
+  /** @returns {Record<string, any>} */
+  function getTownConfig() {
+    if (pack.townConfig && Array.isArray(pack.townConfig.sites)) return pack.townConfig;
+    return {
+      unlock: { requireVol1: false, minSilver: 280 },
+      townLevels: [
+        { level: 1, title: "Outpost", minTotalBuildingLv: 0, maxDispatches: 1, vaultScale: 1.0 },
+        { level: 2, title: "Town", minTotalBuildingLv: 7, maxDispatches: 2, vaultScale: 1.5 },
+        { level: 3, title: "Stronghold", minTotalBuildingLv: 13, maxDispatches: 3, vaultScale: 2.2 },
+      ],
+      vaultCaps: { silver: 420, merit: 240, herbs: 12, materials: 12 },
+      sites: [
+        { id: "site_road", poiId: "town_road", name: "Road Post", defaultPlayerName: "Road Post", price: 320, perks: { tradeRewardBonus: 0.2, vaultCapBonus: 0.2 } },
+      ],
+      buildings: [
+        { id: "training", name: "Training Hall", levels: [{ level: 1, silver: 120, materials: 0, days: 1, rateBonus: 0.02 }, { level: 2, silver: 240, materials: 4, days: 2, rateBonus: 0.04 }, { level: 3, silver: 420, materials: 8, days: 3, rateBonus: 0.07 }] },
+        { id: "herbary", name: "Herbary", levels: [{ level: 1, silver: 110, materials: 0, days: 1, dailyHerbs: 1 }, { level: 2, silver: 220, materials: 3, days: 2, dailyHerbs: 2 }, { level: 3, silver: 380, materials: 6, days: 3, dailyHerbs: 3 }] },
+        { id: "smithy", name: "Smithy", levels: [{ level: 1, silver: 120, materials: 0, days: 1, dailyMaterials: 1, dailySilver: 1 }, { level: 2, silver: 240, materials: 3, days: 2, dailyMaterials: 2, dailySilver: 2 }, { level: 3, silver: 400, materials: 7, days: 3, dailyMaterials: 3, dailySilver: 3 }] },
+        { id: "escort", name: "Escort Bureau", levels: [{ level: 1, silver: 140, materials: 0, days: 1, tradeRateBonus: 0.04, tradeRewardBonus: 0.1, dailySilver: 1 }, { level: 2, silver: 280, materials: 4, days: 2, tradeRateBonus: 0.08, tradeRewardBonus: 0.2, dailySilver: 2 }, { level: 3, silver: 460, materials: 8, days: 3, tradeRateBonus: 0.12, tradeRewardBonus: 0.3, dailySilver: 3 }] },
+        { id: "inn", name: "Guest Inn", levels: [{ level: 1, silver: 100, materials: 0, days: 1, maxResidents: 2, dailySilver: 0 }, { level: 2, silver: 220, materials: 3, days: 2, maxResidents: 4, dailySilver: 1 }, { level: 3, silver: 380, materials: 6, days: 3, maxResidents: 6, dailySilver: 2 }] },
+        { id: "post", name: "Courier Post", levels: [{ level: 1, silver: 90, materials: 0, days: 1, remoteAccess: true, vaultCapBonus: 0.1 }, { level: 2, silver: 210, materials: 3, days: 2, remoteAccess: true, vaultCapBonus: 0.3, speedBonusDays: 1 }, { level: 3, silver: 360, materials: 6, days: 3, remoteAccess: true, vaultCapBonus: 0.6, speedBonusDays: 1 }] },
+      ],
+    };
+  }
+
+  /** @returns {Record<string, any>} */
+  function getDispatchConfig() {
+    if (pack.dispatchConfig && Array.isArray(pack.dispatchConfig.tasks)) return pack.dispatchConfig;
+    return {
+      config: { maxSquadSize: 3, injuryDays: 3, autoMinRate: 0.6 },
+      tasks: [
+        { id: "disp_patrol", category: "commission", title: "Road Patrol", durationDays: 2, recommendedTier: 0, minUnits: 1, maxUnits: 2, preferredTags: ["escort"], baseRate: 0.72, hazard: 0.03, rewards: { silver: 10, merit: 4, herbs: 0, materials: 1 } },
+        { id: "disp_explore", category: "explore", title: "Valley Survey", durationDays: 3, recommendedTier: 0, minUnits: 1, maxUnits: 2, preferredTags: ["scholar"], baseRate: 0.70, hazard: 0.03, rewards: { silver: 8, merit: 4, herbs: 1, materials: 1 } },
+      ],
+    };
+  }
+
+  /** @returns {{ level: number, title: string, maxDispatches: number, vaultScale: number }} */
+  function computeTownLevelRow() {
+    const cfg = getTownConfig();
+    const blds = (state.town && state.town.buildings) || {};
+    const totalLv = Object.values(blds).reduce((a, b) => a + (Number(b) || 0), 0);
+    let row = cfg.townLevels[0];
+    for (const r of cfg.townLevels) {
+      if (totalLv >= r.minTotalBuildingLv) row = r;
+    }
+    if (state.town && state.town.owned) state.town.level = row.level;
+    return row;
+  }
+
+  /** @returns {{ silver: number, merit: number, herbs: number, materials: number }} */
+  function computeVaultCaps() {
+    const cfg = getTownConfig();
+    const row = computeTownLevelRow();
+    const site = (cfg.sites || []).find((/** @type {any} */ s) => s.id === state.town.siteId);
+    const postLv = Number(state.town.buildings.post) || 0;
+    const postDef = (cfg.buildings || []).find((/** @type {any} */ b) => b.id === "post");
+    const postBonus = postLv > 0 && postDef && postDef.levels[postLv - 1] ? (Number(postDef.levels[postLv - 1].vaultCapBonus) || 0) : 0;
+    const mult = row.vaultScale * (1 + (site && site.perks ? Number(site.perks.vaultCapBonus) || 0 : 0) + postBonus);
+    return {
+      silver: Math.round((cfg.vaultCaps.silver || 420) * mult),
+      merit: Math.round((cfg.vaultCaps.merit || 240) * mult),
+      herbs: Math.round((cfg.vaultCaps.herbs || 12) * mult),
+      materials: Math.round((cfg.vaultCaps.materials || 12) * mult),
+    };
+  }
+
+  /** @returns {Array<{ id: string, name: string, tier: number, tags: string[], busy: boolean, injuredUntilDay: number, available: boolean }>} */
+  function listDispatchUnits() {
+    const day = currentDay();
+    const busySet = new Set();
+    for (const a of (state.dispatch && state.dispatch.active) || []) {
+      for (const uid of a.unitIds || []) busySet.add(uid);
+    }
+    const injuredMap = (state.dispatch && state.dispatch.injuredUntil) || {};
+    /** @type {Map<string, { id: string, name: string, tier: number, tags: string[] }>} */
+    const pool = new Map();
+    const residents = (state.town && Array.isArray(state.town.residents)) ? state.town.residents : [];
+    for (const rid of residents) {
+      const npc = /** @type {any} */ (pack.npcs.find((n) => n.id === rid));
+      pool.set(rid, {
+        id: rid,
+        name: npc && typeof npc.name === "string" ? npc.name : rid,
+        tier: Math.min(tierCeiling(), npc ? Math.max(0, Number(npc.baseTier ?? npc.tier) || 0) : 0),
+        tags: ["martial", "escort"],
+      });
+    }
+    if (state.town && state.town.owned && pool.size < 2) {
+      const defaults = [
+        { id: "retainer_guard", name: "Town Guard", tier: Math.min(tierCeiling(), 1), tags: ["martial", "escort", "constable"] },
+        { id: "retainer_steward", name: "Town Steward", tier: Math.min(tierCeiling(), 1), tags: ["merchant", "scholar", "herbal"] },
+      ];
+      for (const d of defaults) {
+        if (!pool.has(d.id)) pool.set(d.id, d);
+      }
+    }
+    return Array.from(pool.values()).map((u) => ({
+      id: u.id,
+      name: u.name,
+      tier: u.tier,
+      tags: u.tags,
+      busy: busySet.has(u.id),
+      injuredUntilDay: Number(injuredMap[u.id]) || 0,
+      available: !busySet.has(u.id) && (Number(injuredMap[u.id]) || 0) <= day,
+    }));
+  }
+
+  /** @param {Record<string, any>} task */
+  function dispatchModifiersFor(task) {
+    const cfg = getTownConfig();
+    const blds = state.town.buildings || {};
+    const site = (cfg.sites || []).find((/** @type {any} */ s) => s.id === state.town.siteId);
+    const findLv = (/** @type {string} */ bid) => {
+      const lv = Number(blds[bid]) || 0;
+      const def = (cfg.buildings || []).find((/** @type {any} */ b) => b.id === bid);
+      return lv > 0 && def && def.levels[lv - 1] ? def.levels[lv - 1] : null;
+    };
+    const trainL = findLv("training");
+    const escortL = findLv("escort");
+    let facilityBonus = trainL ? (Number(trainL.rateBonus) || 0) : 0;
+    let siteBonus = 0;
+    let rewardMultiplier = 1.0;
+    if (task.category === "trade" || task.category === "commission") {
+      if (escortL) {
+        facilityBonus += Number(escortL.tradeRateBonus) || 0;
+        rewardMultiplier += Number(escortL.tradeRewardBonus) || 0;
+      }
+    }
+    if (site && site.perks) {
+      if (task.category === "trade") rewardMultiplier += Number(site.perks.tradeRewardBonus) || 0;
+      if (task.category === "samsara") siteBonus += Number(site.perks.samsaraRateBonus) || 0;
+      if (task.category === "explore") rewardMultiplier += Number(site.perks.exploreRewardBonus) || 0;
+    }
+    return { facilityBonus, siteBonus, rewardMultiplier };
+  }
+
+  /** Advances town upgrades, daily production (capped), and active dispatches for one day. */
+  function stepTownAndDispatchOneDay() {
+    if (!state.town || !state.town.owned) return;
+    const day = currentDay();
+    const cfg = getTownConfig();
+    const dispCfg = getDispatchConfig();
+    const caps = computeVaultCaps();
+
+    for (const bid of Object.keys(state.town.upgrades || {})) {
+      const up = state.town.upgrades[bid];
+      if (up && Number(up.completeDay) <= day) {
+        state.town.buildings[bid] = Math.min(3, Number(up.targetLevel) || ((Number(state.town.buildings[bid]) || 0) + 1));
+        delete state.town.upgrades[bid];
+      }
+    }
+    computeTownLevelRow();
+
+    const findLv = (/** @type {string} */ bid) => {
+      const lv = Number(state.town.buildings[bid]) || 0;
+      const def = (cfg.buildings || []).find((/** @type {any} */ b) => b.id === bid);
+      return lv > 0 && def && def.levels[lv - 1] ? def.levels[lv - 1] : null;
+    };
+    const smithL = findLv("smithy");
+    const escortL = findLv("escort");
+    const innL = findLv("inn");
+    const herbL = findLv("herbary");
+
+    const addSilver = (smithL ? Number(smithL.dailySilver) || 0 : 0) + (escortL ? Number(escortL.dailySilver) || 0 : 0) + (innL ? Number(innL.dailySilver) || 0 : 0);
+    const addHerbs = herbL ? Number(herbL.dailyHerbs) || 0 : 0;
+    const addMats = smithL ? Number(smithL.dailyMaterials) || 0 : 0;
+
+    state.town.vault.silver = Math.min(caps.silver, (Number(state.town.vault.silver) || 0) + addSilver);
+    state.town.vault.herbs = Math.min(caps.herbs, (Number(state.town.vault.herbs) || 0) + addHerbs);
+    state.town.vault.materials = Math.min(caps.materials, (Number(state.town.vault.materials) || 0) + addMats);
+    state.town.lastProcessedDay = day;
+
+    const units = listDispatchUnits();
+    const stepped = stepDispatches(state.dispatch.active || [], day, rng.fork("disp:" + day), (rec) => {
+      const task = (dispCfg.tasks || []).find((/** @type {any} */ t) => t.id === rec.taskId) || rec.taskSnapshot || dispCfg.tasks[0];
+      const squad = (rec.unitIds || []).map((uid) => units.find((u) => u.id === uid) || { id: uid, tier: 0, tags: [] });
+      return { task, squad, modifiers: dispatchModifiersFor(task) };
+    });
+    state.dispatch.active = stepped.remaining;
+    for (const done of stepped.completed) {
+      const entry = {
+        instanceId: done.record.instanceId,
+        taskId: done.record.taskId,
+        title: done.record.title,
+        category: done.record.category,
+        completedDay: day,
+        outcome: done.result.outcome,
+        rewards: done.result.rewards,
+        injuredIds: done.result.injuredIds,
+      };
+      state.dispatch.completed.push(entry);
+      state.dispatch.history.unshift(entry);
+      if (state.dispatch.history.length > 30) state.dispatch.history.length = 30;
+      for (const injId of done.result.injuredIds || []) {
+        state.dispatch.injuredUntil[injId] = day + (Number(dispCfg.config && dispCfg.config.injuryDays) || 3);
+      }
+    }
+
+    if (state.dispatch.autoManage) {
+      dispatchCollect();
+      const row = computeTownLevelRow();
+      const availTasks = (dispCfg.tasks || []).filter((/** @type {any} */ t) => !t.requireBuilding || (Number(state.town.buildings[t.requireBuilding]) || 0) >= 1);
+      const idle = listDispatchUnits().filter((u) => !u.busy && u.injuredUntilDay <= day);
+      const plan = pickAutoDispatchPlan(availTasks, idle, row.maxDispatches, state.dispatch.active.length, {
+        minRate: Number(dispCfg.config && dispCfg.config.autoMinRate) || 0.6,
+        getModifiers: dispatchModifiersFor,
+      });
+      for (const p of plan) {
+        dispatchSend(p.taskId, p.unitIds);
+      }
+    }
+  }
+
+  /** Returns full town status, unlock eligibility, candidate sites, buildings, and vault caps. */
+  function townStatus() {
+    const cfg = getTownConfig();
+    const row = computeTownLevelRow();
+    const caps = computeVaultCaps();
+    return {
+      ok: true,
+      owned: Boolean(state.town.owned),
+      town: JSON.parse(JSON.stringify(state.town)),
+      townLevelRow: row,
+      vaultCaps: caps,
+      silver: Number(state.silver) || 0,
+      merit: Number(state.merit) || 0,
+      day: currentDay(),
+      sites: (cfg.sites || []).map((/** @type {any} */ s) => ({
+        id: s.id,
+        name: s.name,
+        price: s.price,
+        pros: s.pros || "",
+        cons: s.cons || "",
+      })),
+      buildings: (cfg.buildings || []).map((/** @type {any} */ b) => {
+        const lv = Number(state.town.buildings[b.id]) || 0;
+        const nextDef = lv < 3 ? b.levels[lv] : null;
+        return {
+          id: b.id,
+          name: b.name,
+          level: lv,
+          upgrading: Boolean(state.town.upgrades && state.town.upgrades[b.id]),
+          nextCost: nextDef ? { silver: nextDef.silver, materials: nextDef.materials, days: nextDef.days } : null,
+        };
+      }),
+    };
+  }
+
+  /**
+   * Purchases a town site or upgrades a town building with full validation.
+   * @param {{ action?: "buy" | "upgrade" | "toggle_auto", siteId?: string, name?: string, buildingId?: string, autoManage?: boolean }} [params]
+   */
+  function townUpgrade(params = {}) {
+    const cfg = getTownConfig();
+    const action = params.action || (params.siteId && !state.town.owned ? "buy" : "upgrade");
+
+    if (action === "toggle_auto") {
+      state.dispatch.autoManage = typeof params.autoManage === "boolean" ? params.autoManage : !state.dispatch.autoManage;
+      return { ok: true, autoManage: state.dispatch.autoManage };
+    }
+
+    if (action === "buy") {
+      if (state.town.owned) return { ok: false, reason: "already_owned" };
+      const site = (cfg.sites || []).find((/** @type {any} */ s) => s.id === params.siteId) || cfg.sites[0];
+      if (!site) return { ok: false, reason: "unknown_site" };
+      const price = Number(site.price) || 280;
+      if ((Number(state.silver) || 0) < price) {
+        return { ok: false, reason: "insufficient_silver", required: price, silver: Number(state.silver) || 0 };
+      }
+      state.silver -= price;
+      state.town.owned = true;
+      state.town.siteId = site.id;
+      state.town.name = (typeof params.name === "string" && params.name.trim()) ? params.name.trim().slice(0, 16) : (site.defaultPlayerName || site.name);
+      state.town.level = 1;
+      state.town.purchasedDay = currentDay();
+      state.town.lastProcessedDay = currentDay();
+      state.town.buildings.post = Math.max(1, Number(state.town.buildings.post) || 0);
+      computeTownLevelRow();
+      return { ok: true, action: "buy", siteId: site.id, name: state.town.name, silver: state.silver, town: JSON.parse(JSON.stringify(state.town)) };
+    }
+
+    if (!state.town.owned) return { ok: false, reason: "town_not_owned" };
+    const bid = typeof params.buildingId === "string" ? params.buildingId : "";
+    const bDef = (cfg.buildings || []).find((/** @type {any} */ b) => b.id === bid);
+    if (!bid || !bDef) return { ok: false, reason: "unknown_building" };
+    const curLv = Number(state.town.buildings[bid]) || 0;
+    if (curLv >= 3) return { ok: false, reason: "max_level" };
+    if (state.town.upgrades && state.town.upgrades[bid]) return { ok: false, reason: "already_upgrading" };
+    const nextDef = bDef.levels[curLv];
+    const silverCost = Number(nextDef.silver) || 0;
+    const matCost = Number(nextDef.materials) || 0;
+    if ((Number(state.silver) || 0) < silverCost) {
+      return { ok: false, reason: "insufficient_silver", required: silverCost, silver: Number(state.silver) || 0 };
+    }
+    if ((Number(state.town.vault.materials) || 0) < matCost) {
+      return { ok: false, reason: "insufficient_materials", required: matCost, materials: Number(state.town.vault.materials) || 0 };
+    }
+    state.silver -= silverCost;
+    state.town.vault.materials -= matCost;
+    const daysNeeded = Math.max(1, Number(nextDef.days) || 1);
+    state.town.upgrades[bid] = {
+      targetLevel: curLv + 1,
+      startDay: currentDay(),
+      completeDay: currentDay() + daysNeeded,
+    };
+    return {
+      ok: true,
+      action: "upgrade",
+      buildingId: bid,
+      targetLevel: curLv + 1,
+      completeDay: currentDay() + daysNeeded,
+      silver: state.silver,
+    };
+  }
+
+  /** Lists available dispatch tasks, units, active queue, and completed queue. */
+  function dispatchList() {
+    const dispCfg = getDispatchConfig();
+    const row = computeTownLevelRow();
+    const units = listDispatchUnits();
+    const tasks = (dispCfg.tasks || []).map((/** @type {any} */ t) => {
+      const locked = Boolean(t.requireBuilding && (Number(state.town.buildings[t.requireBuilding]) || 0) < 1);
+      return {
+        id: t.id,
+        category: t.category,
+        title: t.title,
+        durationDays: t.durationDays,
+        recommendedTier: t.recommendedTier,
+        minUnits: t.minUnits || 1,
+        maxUnits: t.maxUnits || 3,
+        rewards: t.rewards,
+        locked,
+      };
+    });
+    return {
+      ok: true,
+      owned: Boolean(state.town.owned),
+      maxConcurrent: state.town.owned ? row.maxDispatches : 0,
+      autoManage: Boolean(state.dispatch.autoManage),
+      day: currentDay(),
+      tasks,
+      units,
+      active: JSON.parse(JSON.stringify(state.dispatch.active || [])),
+      completed: JSON.parse(JSON.stringify(state.dispatch.completed || [])),
+    };
+  }
+
+  /**
+   * Sends a squad of 1-3 units on a dispatch task.
+   * @param {string} taskId
+   * @param {string[]} unitIds
+   */
+  function dispatchSend(taskId, unitIds) {
+    if (!state.town.owned) return { ok: false, reason: "town_not_owned" };
+    const dispCfg = getDispatchConfig();
+    const task = (dispCfg.tasks || []).find((/** @type {any} */ t) => t.id === taskId);
+    if (!task) return { ok: false, reason: "unknown_task" };
+    if (task.requireBuilding && (Number(state.town.buildings[task.requireBuilding]) || 0) < 1) {
+      return { ok: false, reason: "building_required", buildingId: task.requireBuilding };
+    }
+    const row = computeTownLevelRow();
+    if ((state.dispatch.active || []).length >= row.maxDispatches) {
+      return { ok: false, reason: "slots_full", maxConcurrent: row.maxDispatches };
+    }
+    const ids = Array.isArray(unitIds) ? Array.from(new Set(unitIds.filter((id) => typeof id === "string" && id))) : [];
+    const minU = Math.max(1, Number(task.minUnits) || 1);
+    const maxU = Math.min(3, Math.max(minU, Number(task.maxUnits) || 3));
+    if (ids.length < minU || ids.length > maxU) {
+      return { ok: false, reason: "invalid_squad_size", minUnits: minU, maxUnits: maxU };
+    }
+    const units = listDispatchUnits();
+    const squad = [];
+    for (const uid of ids) {
+      const u = units.find((x) => x.id === uid);
+      if (!u) return { ok: false, reason: "unknown_unit", unitId: uid };
+      if (!u.available) return { ok: false, reason: "unit_unavailable", unitId: uid };
+      squad.push(u);
+    }
+    const mods = dispatchModifiersFor(task);
+    const calc = calculateSuccessRate(task, squad, mods);
+    const postLv = Number(state.town.buildings.post) || 0;
+    const dur = postLv >= 2 && Number(task.durationDays) >= 4 ? Number(task.durationDays) - 1 : Number(task.durationDays);
+    const rec = {
+      instanceId: "disp_" + currentDay() + "_" + (state.dispatch.totalCompleted + state.dispatch.active.length + 1),
+      taskId: task.id,
+      category: task.category,
+      title: task.title,
+      unitIds: ids,
+      startDay: currentDay(),
+      endDay: currentDay() + Math.max(1, dur),
+      rate: calc.rate,
+    };
+    state.dispatch.active.push(rec);
+    return { ok: true, record: rec, ratePct: calc.pct };
+  }
+
+  /** Collects all completed dispatch rewards and town vault production. */
+  function dispatchCollect() {
+    if (!state.town.owned) return { ok: false, reason: "town_not_owned" };
+    let silver = Number(state.town.vault.silver) || 0;
+    let merit = Number(state.town.vault.merit) || 0;
+    let herbs = Number(state.town.vault.herbs) || 0;
+    const materialsKept = Number(state.town.vault.materials) || 0;
+    let completedCount = 0;
+
+    state.town.vault.silver = 0;
+    state.town.vault.merit = 0;
+    state.town.vault.herbs = 0;
+
+    const done = state.dispatch.completed || [];
+    for (const entry of done) {
+      completedCount += 1;
+      const r = entry.rewards || {};
+      silver += Number(r.silver) || 0;
+      merit += Number(r.merit) || 0;
+      herbs += Number(r.herbs) || 0;
+      state.town.vault.materials = (Number(state.town.vault.materials) || 0) + (Number(r.materials) || 0);
+    }
+    state.dispatch.completed = [];
+    state.dispatch.totalCompleted = (Number(state.dispatch.totalCompleted) || 0) + completedCount;
+    state.dispatch.totalSilver = (Number(state.dispatch.totalSilver) || 0) + silver;
+    state.dispatch.totalMerit = (Number(state.dispatch.totalMerit) || 0) + merit;
+
+    state.silver = (Number(state.silver) || 0) + silver;
+    state.merit = (Number(state.merit) || 0) + merit;
+    return {
+      ok: true,
+      collected: { silver, merit, herbs, materialsInVault: state.town.vault.materials, materialsAdded: state.town.vault.materials - materialsKept, completedCount },
+      silver: state.silver,
+      merit: state.merit,
+    };
+  }
   /**
    * Advances the simulation clock by N days and triggers onDayPass + NPC roaming.
    * @param {number} [days]
@@ -345,6 +787,7 @@ export function createSession(options = {}) {
         rng.fork("roam:" + state.day),
         { day: state.day }
       );
+      stepTownAndDispatchOneDay();
       plugins.runHook("onDayPass", { prevDay: state.day - 1, nextDay: state.day, deltaDays: 1, state });
     }
     return { ok: true, prevDay, nextDay: state.day, deltaDays: delta };
@@ -637,6 +1080,11 @@ export function createSession(options = {}) {
     cultivate,
     battle,
     advanceDay,
+    townStatus,
+    townUpgrade,
+    dispatchList,
+    dispatchSend,
+    dispatchCollect,
     save,
     load,
   };

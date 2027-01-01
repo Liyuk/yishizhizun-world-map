@@ -1,0 +1,374 @@
+{
+  "version": 1,
+  "isOriginal": true,
+  "tag": "同人原创",
+  "note": "游戏版专属镇子置业与经营数据（只读叠加于游戏图层，绝不回写舆图与百科）。",
+  "unlock": {
+    "requireVol1": true,
+    "minRealmIdx": 0,
+    "requireRealmFullOrHigher": true,
+    "minSilver": 280,
+    "desc": "须完成卷一主线（少林卷结案）、蓄气圆满（或已入开窍以上）并备齐地契银两。"
+  },
+  "townLevels": [
+    {
+      "level": 1,
+      "title": "初立草镇",
+      "minTotalBuildingLv": 0,
+      "maxDispatches": 1,
+      "vaultScale": 1
+    },
+    {
+      "level": 2,
+      "title": "兴旺集镇",
+      "minTotalBuildingLv": 7,
+      "maxDispatches": 2,
+      "vaultScale": 1.5
+    },
+    {
+      "level": 3,
+      "title": "一方重镇",
+      "minTotalBuildingLv": 13,
+      "maxDispatches": 3,
+      "vaultScale": 2.2
+    }
+  ],
+  "vaultCaps": {
+    "silver": 420,
+    "merit": 240,
+    "herbs": 12,
+    "materials": 12
+  },
+  "offline": {
+    "enabledByDefault": true,
+    "realMinutesPerGameDay": 30,
+    "maxOfflineDays": 7
+  },
+  "sites": [
+    {
+      "id": "town_guandao_post",
+      "poiId": "poi_town_guandao",
+      "name": "清风官道镇",
+      "defaultPlayerName": "清风镇",
+      "region": "zone_zhongzhou",
+      "regionLabel": "中州 · 官道要冲",
+      "x": 2948,
+      "y": 1692,
+      "price": 420,
+      "connects": [
+        "poi_shaolin",
+        "poi_shendu",
+        "poi_luocheng"
+      ],
+      "isOriginal": true,
+      "isGameOnly": true,
+      "pros": "官道商旅络绎，商队跑商收益 +22%，驿站库存上限 +20%。",
+      "cons": "地契较贵，武道静修气息不如名山脚下。",
+      "perks": {
+        "tradeRewardBonus": 0.22,
+        "vaultCapBonus": 0.2,
+        "practiceBonus": 0,
+        "samsaraRateBonus": 0,
+        "exploreRewardBonus": 0,
+        "banditRiskPer10Days": 0
+      },
+      "desc": "位于莲台山与神都官道之间的一处古驿废集，修整后可成商旅必经之地。"
+    },
+    {
+      "id": "town_liantai_foot",
+      "poiId": "poi_town_liantai",
+      "name": "莲台麓隐镇",
+      "defaultPlayerName": "麓隐镇",
+      "region": "zone_zhongzhou",
+      "regionLabel": "中州 · 莲台山麓",
+      "x": 2795,
+      "y": 1745,
+      "price": 480,
+      "connects": [
+        "poi_shaolin",
+        "poi_luocheng"
+      ],
+      "isOriginal": true,
+      "isGameOnly": true,
+      "pros": "背靠名山古刹，练功房闭关熟练度额外 +30%，六道派遣成功率 +6%。",
+      "cons": "地价最高，商队往来较官道稍缓。",
+      "perks": {
+        "tradeRewardBonus": 0,
+        "vaultCapBonus": 0,
+        "practiceBonus": 0.3,
+        "samsaraRateBonus": 0.06,
+        "exploreRewardBonus": 0.05,
+        "banditRiskPer10Days": 0
+      },
+      "desc": "隐于莲台山南麓松林间的清幽庄集，晨钟暮鼓相闻，最宜养气习武。"
+    },
+    {
+      "id": "town_luoxi_hamlet",
+      "poiId": "poi_town_luoxi",
+      "name": "洛西荒峪镇",
+      "defaultPlayerName": "洛西镇",
+      "region": "zone_zhongzhou",
+      "regionLabel": "中州 · 洛西僻谷",
+      "x": 3168,
+      "y": 1852,
+      "price": 280,
+      "connects": [
+        "poi_luocheng",
+        "poi_shaolin"
+      ],
+      "isOriginal": true,
+      "isGameOnly": true,
+      "pros": "地价最廉，铁匠铺锻材与舆图探索产出 +25%，早期即可起步。",
+      "cons": "地处偏僻，每 10 日可能遭遇山贼侵扰（有镖局或守镇人手可击退）。",
+      "perks": {
+        "tradeRewardBonus": 0.05,
+        "vaultCapBonus": 0,
+        "practiceBonus": 0.05,
+        "samsaraRateBonus": 0,
+        "exploreRewardBonus": 0.25,
+        "banditRiskPer10Days": 0.3
+      },
+      "desc": "罗城西南荒谷外的一座旧铁矿村落，虽时有流匪出没，却盛产矿石与山野灵草。"
+    }
+  ],
+  "buildings": [
+    {
+      "id": "training",
+      "name": "练功房",
+      "short": "演武静室",
+      "u": 0.24,
+      "v": 0.38,
+      "desc": "供镇主与门客闭关演武。提升闭关熟练度获取，并微幅提高派遣小队默契。",
+      "levels": [
+        {
+          "level": 1,
+          "silver": 120,
+          "materials": 0,
+          "days": 1,
+          "effect": "闭关熟练度 +15%，全派遣成功率 +2%",
+          "practiceBonus": 0.15,
+          "rateBonus": 0.02
+        },
+        {
+          "level": 2,
+          "silver": 240,
+          "materials": 4,
+          "days": 2,
+          "effect": "闭关熟练度 +30%，全派遣成功率 +4%",
+          "practiceBonus": 0.3,
+          "rateBonus": 0.04
+        },
+        {
+          "level": 3,
+          "silver": 420,
+          "materials": 8,
+          "days": 3,
+          "effect": "闭关熟练度 +50%，全派遣成功率 +7%",
+          "practiceBonus": 0.5,
+          "rateBonus": 0.07
+        }
+      ]
+    },
+    {
+      "id": "herbary",
+      "name": "药圃丹房",
+      "short": "采药炼丹",
+      "u": 0.74,
+      "v": 0.34,
+      "desc": "种植止血回气草药并炼制恢复丹药（仅产恢复类丹药，满仓停产）。",
+      "levels": [
+        {
+          "level": 1,
+          "silver": 110,
+          "materials": 0,
+          "days": 1,
+          "effect": "每日产草药 1 份（可兑金疮药/回气散）",
+          "dailyHerbs": 1,
+          "medicineItem": "med:金疮药"
+        },
+        {
+          "level": 2,
+          "silver": 220,
+          "materials": 3,
+          "days": 2,
+          "effect": "每日产草药 2 份，可提炼回气丹药",
+          "dailyHerbs": 2,
+          "medicineItem": "med:小还丹"
+        },
+        {
+          "level": 3,
+          "silver": 380,
+          "materials": 6,
+          "days": 3,
+          "effect": "每日产草药 3 份，伤员休养缩短 1 日",
+          "dailyHerbs": 3,
+          "medicineItem": "med:大还丹",
+          "healSpeedup": 1
+        }
+      ]
+    },
+    {
+      "id": "smithy",
+      "name": "铁匠铺",
+      "short": "锻材修兵",
+      "u": 0.22,
+      "v": 0.68,
+      "desc": "每日熔炼精铁锻材供建筑升级与装备修补，并带来少量市集工钱（满仓停产）。",
+      "levels": [
+        {
+          "level": 1,
+          "silver": 120,
+          "materials": 0,
+          "days": 1,
+          "effect": "每日产锻材 1 份、工钱 1 两",
+          "dailyMaterials": 1,
+          "dailySilver": 1
+        },
+        {
+          "level": 2,
+          "silver": 240,
+          "materials": 3,
+          "days": 2,
+          "effect": "每日产锻材 2 份、工钱 2 两",
+          "dailyMaterials": 2,
+          "dailySilver": 2
+        },
+        {
+          "level": 3,
+          "silver": 400,
+          "materials": 7,
+          "days": 3,
+          "effect": "每日产锻材 3 份、工钱 3 两",
+          "dailyMaterials": 3,
+          "dailySilver": 3
+        }
+      ]
+    },
+    {
+      "id": "escort",
+      "name": "镇中镖局",
+      "short": "商队押镖",
+      "u": 0.52,
+      "v": 0.74,
+      "desc": "解锁并强化商队跑商与江湖押镖派遣，联动镖师与行商职业，亦可镇压偏僻选址山贼。",
+      "levels": [
+        {
+          "level": 1,
+          "silver": 140,
+          "materials": 0,
+          "days": 1,
+          "effect": "解锁商队派遣，商队/委托收益 +10%",
+          "tradeRateBonus": 0.04,
+          "tradeRewardBonus": 0.1,
+          "dailySilver": 1
+        },
+        {
+          "level": 2,
+          "silver": 280,
+          "materials": 4,
+          "days": 2,
+          "effect": "商队/委托成功率 +8%、收益 +20%",
+          "tradeRateBonus": 0.08,
+          "tradeRewardBonus": 0.2,
+          "dailySilver": 2
+        },
+        {
+          "level": 3,
+          "silver": 460,
+          "materials": 8,
+          "days": 3,
+          "effect": "商队/委托成功率 +12%、收益 +30%，免山贼洗劫",
+          "tradeRateBonus": 0.12,
+          "tradeRewardBonus": 0.3,
+          "dailySilver": 3
+        }
+      ]
+    },
+    {
+      "id": "inn",
+      "name": "聚贤客舍",
+      "short": "安顿侠客",
+      "u": 0.5,
+      "v": 0.34,
+      "desc": "安置招募与结交而来的江湖侠客（不含彼岸大能），入住者可直接编入派遣小队。",
+      "levels": [
+        {
+          "level": 1,
+          "silver": 100,
+          "materials": 0,
+          "days": 1,
+          "effect": "最多安顿 2 名客卿，客卿可编入派遣",
+          "maxResidents": 2,
+          "dailySilver": 0
+        },
+        {
+          "level": 2,
+          "silver": 220,
+          "materials": 3,
+          "days": 2,
+          "effect": "最多安顿 4 名客卿，每日微利 1 两、好感 +1",
+          "maxResidents": 4,
+          "dailySilver": 1
+        },
+        {
+          "level": 3,
+          "silver": 380,
+          "materials": 6,
+          "days": 3,
+          "effect": "最多安顿 6 名客卿，每日微利 2 两、好感 +1",
+          "maxResidents": 6,
+          "dailySilver": 2
+        }
+      ]
+    },
+    {
+      "id": "post",
+      "name": "飞鸽驿站",
+      "short": "远程收发",
+      "u": 0.76,
+      "v": 0.66,
+      "desc": "飞鸽传书与商队代运：1 级即解锁身在野外远程收取产出与下达派遣，无需回镇。",
+      "levels": [
+        {
+          "level": 1,
+          "silver": 90,
+          "materials": 0,
+          "days": 1,
+          "effect": "解锁野外远程收菜与派遣面板",
+          "remoteAccess": true,
+          "vaultCapBonus": 0.1
+        },
+        {
+          "level": 2,
+          "silver": 210,
+          "materials": 3,
+          "days": 2,
+          "effect": "驿站库存上限 +30%，派遣耗时满 4 日减 1 日",
+          "remoteAccess": true,
+          "vaultCapBonus": 0.3,
+          "speedBonusDays": 1
+        },
+        {
+          "level": 3,
+          "silver": 360,
+          "materials": 6,
+          "days": 3,
+          "effect": "驿站库存上限 +60%，解锁高阶托管调度",
+          "remoteAccess": true,
+          "vaultCapBonus": 0.6,
+          "speedBonusDays": 1
+        }
+      ]
+    }
+  ],
+  "l2Interior": {
+    "image": "../assets/v3/terrain/l2_shaolin_ground.jpg",
+    "subtitle": "同人原创 · 玩家自建领地"
+  },
+  "sectUpgradePreview": {
+    "title": "开宗立派（后期预留）",
+    "tag": "同人原创 · 预留入口",
+    "lockedReason": "须满足：镇子全部 6 座建筑升至 3 级满级 + 主线推进至第五卷以后 + 江湖声望达标。",
+    "desc": "镇业大成后可将本镇升格为自创宗门，开山收徒、立定门规、与正魔各大宗门往来交涉。本切片仅开放条件预览，宗门系统将于后续版本实装。"
+  }
+}
