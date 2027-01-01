@@ -1,0 +1,129 @@
+/* 战斗方式接口：注册多种战斗模式，共用 battle.js 的结算出口 */
+(function () {
+  "use strict";
+  const modes = new Map();
+  const icon = (n, c) => window.GameIcons ? window.GameIcons.svg(n, c) : "";
+  let sessionChoice = null;
+  let pending = false;
+
+  function register(mode) {
+    if (!mode || !mode.id || typeof mode.start !== "function") throw new Error("战斗模式需要 id 与 start");
+    modes.set(mode.id, mode);
+  }
+
+  function settings() {
+    const s = window.GameState && window.GameState.get();
+    const st = (s && s.settings && typeof s.settings === "object") ? s.settings : {};
+    return {
+      battleMode: modes.has(st.battleMode) ? st.battleMode : "taiwu",
+      rememberBattleMode: st.rememberBattleMode === true
+    };
+  }
+
+  function saveSettings(patch) {
+    const s = window.GameState.get();
+    const st = (s.settings && typeof s.settings === "object") ? s.settings : {};
+    window.GameState.set({ settings: Object.assign({}, st, patch) });
+  }
+
+  function choose(root) {
+    return new Promise(resolve => {
+      const pref = settings();
+      const box = document.createElement("div");
+      box.className = "ddz-choice";
+      box.setAttribute("role", "dialog");
+      box.setAttribute("aria-modal", "true");
+      box.setAttribute("aria-label", "选择战斗方式");
+      const opt = (id, title, desc) => `<button type="button" class="ddz-choice-opt${pref.battleMode === id ? " is-last" : ""}" data-mode="${id}">
+          <strong>${title}</strong><small>${desc}</small></button>`;
+      box.innerHTML = `<div class="ddz-choice-panel">
+        <h3>选择战斗方式</h3>
+        <div class="ddz-choice-list">
+          ${opt("taiwu", icon("battle") + " 太吾式对决", "即时交锋，可暂停、施展招式")}
+          ${opt("doudizhu", icon("party") + " 斗地主轮椅", "与队友合力斗地主，五局三胜，每局定 34% 气血")}
+        </div>
+        <label class="ddz-choice-remember"><input type="checkbox" data-remember ${pref.rememberBattleMode ? "checked" : ""}> 记住选择（可在「存/读档」里更改）</label>
+      </div>`;
+      root.appendChild(box);
+      box.addEventListener("click", ev => {
+        const b = ev.target.closest("[data-mode]");
+        if (!b) return;
+        const id = b.dataset.mode;
+        const remember = box.querySelector("[data-remember]").checked;
+        saveSettings({ rememberBattleMode: remember, battleMode: remember ? id : settings().battleMode });
+        box.remove();
+        resolve(id);
+      });
+      const first = box.querySelector(".ddz-choice-opt");
+      if (first) first.focus();
+    });
+  }
+
+  async function afterEnter(info) {
+    const bridge = window.GameBattle && window.GameBattle.modeBridge;
+    if (!bridge || info.arena || !bridge.getMatch()) return;
+    if (info.resumed) return;
+    if (pending) return;
+    pending = true;
+    try {
+      const pref = settings();
+      let id;
+      if (info.restart && sessionChoice) id = sessionChoice;
+      else if (pref.rememberBattleMode) id = pref.battleMode;
+      else id = await choose(bridge.root());
+      sessionChoice = id;
+      if (!bridge.getMatch()) return;
+      const mode = modes.get(id);
+      if (!mode || id === "taiwu") return;
+      const result = await mode.start({ bridge, mode: bridge.getMode(), missionContext: bridge.getMissionContext() });
+      if (!result || result.aborted) return;
+      bridge.settleExternal(result);
+    } finally {
+      pending = false;
+    }
+  }
+
+  function onLeave() {
+    if (window.GameDoudizhu && window.GameDoudizhu.isActive()) window.GameDoudizhu.abort();
+    document.querySelectorAll(".ddz-choice").forEach(e => e.remove());
+    pending = false;
+  }
+
+  // 设置入口：挂在「存/读档」面板顶部
+  function injectSettings() {
+    const dialog = document.getElementById("saveLoadDialog");
+    if (!dialog || !dialog.open || dialog.querySelector(".ddz-settings")) return;
+    const pref = settings();
+    const row = document.createElement("div");
+    row.className = "ddz-settings";
+    row.innerHTML = `<span>战斗方式</span>
+      <select data-ddz-setting aria-label="默认战斗方式">
+        <option value="taiwu">太吾式对决</option>
+        <option value="doudizhu">斗地主轮椅</option>
+      </select>
+      <label><input type="checkbox" data-ddz-remember ${pref.rememberBattleMode ? "checked" : ""}> 开战时不再询问</label>`;
+    const head = dialog.querySelector(".title-scroll-head");
+    if (head) head.after(row); else dialog.prepend(row);
+    row.querySelector("[data-ddz-setting]").value = pref.battleMode;
+    row.addEventListener("change", () => {
+      saveSettings({
+        battleMode: row.querySelector("[data-ddz-setting]").value,
+        rememberBattleMode: row.querySelector("[data-ddz-remember]").checked
+      });
+    });
+  }
+
+  function initSettingsHook() {
+    const dialog = document.getElementById("saveLoadDialog");
+    if (!dialog) return;
+    new MutationObserver(() => injectSettings()).observe(dialog, { childList: true, attributes: true, attributeFilter: ["open"] });
+  }
+
+  window.GameBattleModes = { register, afterEnter, onLeave, settings, list: () => [...modes.values()].map(m => ({ id: m.id, label: m.label })) };
+
+  register({ id: "taiwu", label: "太吾式对决", start: async () => null });
+  if (window.GameDoudizhu) register({ id: "doudizhu", label: "斗地主轮椅", start: ctx => window.GameDoudizhu.start(ctx) });
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initSettingsHook);
+  else initSettingsHook();
+})();
