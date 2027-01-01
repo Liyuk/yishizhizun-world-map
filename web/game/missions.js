@@ -1291,22 +1291,37 @@
     return SAMSARA_MISSIONS.map(m => ({ ...m }));
   }
 
+  function getAcceptedSet(s) {
+    const hist = s.missionHistory || {};
+    const acc = new Set(Array.isArray(s.acceptedQuests) ? s.acceptedQuests : []);
+    if (s.activeQuest && s.activeQuest.id) acc.add(s.activeQuest.id);
+    Object.keys(s.storyFlags || {}).forEach(k => {
+      const m = /^mission:([^:]+):accepted$/.exec(k);
+      if (m && s.storyFlags[k]) acc.add(m[1]);
+    });
+    Object.keys(hist).forEach(k => acc.delete(k));
+    return acc;
+  }
+
   function listAllQuests() {
     const s = gs().get();
     const hist = s.missionHistory || {};
     const activeId = s.activeQuest?.id || null;
+    const accepted = getAcceptedSet(s);
     const all = [...getRealWorldQuests(), ...SAMSARA_MISSIONS];
-    return all.map(q => {
-      const done = Object.hasOwn(hist, q.id);
-      const isPinned = activeId === q.id;
-      let status = done ? "completed" : isPinned ? "active" : "available";
-      let progressText = done ? "已了结" : isPinned ? (statusLabel(s) || "追踪中") : (q.isSmallWorld ? "六道光柱可接取" : "可设为追踪");
-      if (!done && q.id === "m_shaolin_02") {
-        const met = (Number(s.combatWins) || 0) >= 1 || (Number(s.sectContrib) || 0) >= 30;
-        if (met) progressText = "目标已达成 · 可结清";
-      }
-      return { ...q, status, isPinned, progressText, completedInfo: hist[q.id] || null };
-    });
+    return all
+      .filter(q => Object.hasOwn(hist, q.id) || accepted.has(q.id))
+      .map(q => {
+        const done = Object.hasOwn(hist, q.id);
+        const isPinned = activeId === q.id;
+        let status = done ? "completed" : "active";
+        let progressText = done ? "已了结" : isPinned ? (statusLabel(s) || "追踪中") : "进行中（未追踪）";
+        if (!done && q.id === "m_shaolin_02") {
+          const met = (Number(s.combatWins) || 0) >= 1 || (Number(s.sectContrib) || 0) >= 30;
+          if (met) progressText = "目标已达成 · 可结清";
+        }
+        return { ...q, status, isPinned, progressText, completedInfo: hist[q.id] || null };
+      });
   }
 
   function pinQuest(questId) {
@@ -1315,13 +1330,27 @@
     if (!q) return fail("未找到该任务");
     if (Object.hasOwn(s.missionHistory || {}, questId)) return fail("此任务已了结");
     const status = q.isSmallWorld ? "accepted" : (s.currentPoiId === q.poiId ? "arrived" : "accepted");
+    const acc = Array.from(new Set([...(Array.isArray(s.acceptedQuests) ? s.acceptedQuests : []), q.id]));
     gs().set({
       activeQuest: q,
+      acceptedQuests: acc,
       missionProgress: { id: q.id, status },
       storyFlags: { ...(s.storyFlags || {}), ["mission:" + q.id + ":accepted"]: true }
     });
     gs().emit("quest", q);
     return { ok: true, mission: q };
+  }
+
+  function unpinQuest() {
+    const s = gs().get();
+    if (!s.activeQuest) return { ok: true };
+    const acc = Array.from(new Set([...(Array.isArray(s.acceptedQuests) ? s.acceptedQuests : []), s.activeQuest.id]));
+    gs().set({
+      activeQuest: null,
+      acceptedQuests: acc
+    });
+    gs().emit("quest", null);
+    return { ok: true };
   }
 
   function draw() {
@@ -1346,8 +1375,10 @@
     const mission = [...SAMSARA_MISSIONS, ...getRealWorldQuests()].find(q => q.id === id);
     if (!mission) return fail("未找到此敕令");
     const status = mission.isSmallWorld ? "small_world" : (s.currentPoiId === mission.poiId ? "arrived" : "accepted");
+    const acc = Array.from(new Set([...(Array.isArray(s.acceptedQuests) ? s.acceptedQuests : []), id]));
     gs().set({
       activeQuest: mission,
+      acceptedQuests: acc,
       drawnMissionId: null,
       missionProgress: { id, status },
       storyFlags: { ...(s.storyFlags || {}), ["mission:" + id + ":accepted"]: true }
@@ -1464,12 +1495,18 @@
         failed: s.questStats?.failed || 0
       }
     };
+    const nextAcc = (Array.isArray(s.acceptedQuests) ? s.acceptedQuests : []).filter(id => id !== quest.id);
     if (nextQuest) {
+      if (!nextAcc.includes(nextQuest.id)) nextAcc.push(nextQuest.id);
+      patch.acceptedQuests = nextAcc;
       patch.activeQuest = nextQuest;
       patch.missionProgress = { id: nextQuest.id, status: gs().get().currentPoiId === nextQuest.poiId ? "arrived" : "accepted" };
-    } else if (s.activeQuest?.id === quest.id) {
-      patch.activeQuest = null;
-      patch.missionProgress = null;
+    } else {
+      patch.acceptedQuests = nextAcc;
+      if (s.activeQuest?.id === quest.id) {
+        patch.activeQuest = null;
+        patch.missionProgress = null;
+      }
     }
     gs().set(patch);
     if (nextQuest) gs().emit("quest", nextQuest);
@@ -1670,6 +1707,7 @@
     listAllQuests,
     getRealWorldQuests,
     pinQuest,
+    unpinQuest,
     draw,
     accept,
     arrive,

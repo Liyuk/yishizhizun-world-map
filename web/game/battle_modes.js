@@ -98,14 +98,16 @@
     const row = document.createElement("div");
     row.className = "ddz-settings";
     row.innerHTML = `<span>战斗方式</span>
-      <select data-ddz-setting aria-label="默认战斗方式">
+      <select data-ddz-setting data-ui-variant="segmented" aria-label="默认战斗方式">
         <option value="taiwu">太吾式对决</option>
         <option value="doudizhu">斗地主轮椅</option>
       </select>
       <label><input type="checkbox" data-ddz-remember ${pref.rememberBattleMode ? "checked" : ""}> 开战时不再询问</label>`;
     const head = dialog.querySelector(".title-scroll-head");
     if (head) head.after(row); else dialog.prepend(row);
-    row.querySelector("[data-ddz-setting]").value = pref.battleMode;
+    const modeSel = row.querySelector("[data-ddz-setting]");
+    modeSel.value = pref.battleMode;
+    if (window.GameUI && window.GameUI.enhanceSelect) window.GameUI.enhanceSelect(modeSel);
     row.addEventListener("change", () => {
       saveSettings({
         battleMode: row.querySelector("[data-ddz-setting]").value,

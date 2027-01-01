@@ -6,12 +6,15 @@
     techniques: "功法突破",
     arsenal: "神兵典籍",
     factions: "势力门派",
-    quests: "任务志"
+    quests: "任务志",
+    guide: "玩法说明"
   };
   const realms = {
-    xuqi_kaiqiao: "蓄气·开窍", waijing: "外景", fashen: "法身",
-    chuanshuo_zaohua_bian: "传说·造化·彼岸"
+    xuqi: "蓄气", kaiqiao: "开窍", waijing: "外景", fashen: "法身",
+    chuanshuo: "传说", zaohua: "造化", bian: "彼岸"
   };
+  let guideCache = null;
+  let guideLoading = false;
   const categories = { cuipo: "摧破", huti: "护体", qingling: "轻灵", tiaoxi: "调息" };
   const EQUIP_SLOTS = [
     { id: "weaponShort", label: "短兵" },
@@ -150,10 +153,13 @@
 
   function unlockedRealmKeys(realm) {
     const idx = realmIndex(realm);
-    const keys = ["xuqi_kaiqiao"];
+    const keys = ["xuqi", "xuqi_kaiqiao"];
+    if (idx >= 1) keys.push("kaiqiao");
     if (idx >= 2) keys.push("waijing");
     if (idx >= 3) keys.push("fashen");
-    if (idx >= 4) keys.push("chuanshuo_zaohua_bian");
+    if (idx >= 4) keys.push("chuanshuo", "chuanshuo_zaohua_bian");
+    if (idx >= 5) keys.push("zaohua");
+    if (idx >= 6) keys.push("bian");
     return keys;
   }
 
@@ -711,26 +717,103 @@
     panel.append(go);
     content.append(panel);
 
-    const lore = node("div", "codex-grid");
+    const CROSS_REALM_CAP = {
+      "金钟罩": "外景", "阿难破戒刀": "法身", "阿难破戒刀法": "法身",
+      "如来神掌": "彼岸", "八九玄功": "彼岸", "元始九印": "彼岸",
+      "截天七剑": "彼岸", "道心种魔大法": "造化", "天帝玉册": "彼岸",
+      "易筋经": "法身", "洗髓经": "法身", "拈花指": "外景", "降龙十八掌": "外景"
+    };
+    function inferTechRealmKey(art, name) {
+      const blob = `${art?.minRealm || ""} ${art?.realm || ""} ${art?.tier || ""} ${art?.desc || ""} ${name || ""}`;
+      if (/彼岸|道果|元始|绝世神功|天仙绝学/.test(blob)) return "bian";
+      if (/造化/.test(blob)) return "zaohua";
+      if (/传说/.test(blob)) return "chuanshuo";
+      if (/法身|人仙|地仙/.test(blob)) return "fashen";
+      if (/外景|宗师|半步外景/.test(blob)) return "waijing";
+      if (/开窍|蓄气圆满|小成/.test(blob)) return "kaiqiao";
+      return "xuqi";
+    }
+    function inferTechGroup(art, name, fallback) {
+      if (fallback && categories[fallback]) return fallback;
+      const k = art?.techniqueKind || "";
+      if (categories[k]) return k;
+      const blob = `${name || ""} ${art?.desc || ""}`;
+      if (/步|身法|轻功|缩地|筋斗|幻魔|梯云/.test(blob)) return "qingling";
+      if (/钟|护体|金身|铁布|玄功|不坏|甲/.test(blob)) return "huti";
+      if (/经|心法|内功|吐纳|调息|疗|长春|易筋|洗髓/.test(blob)) return "tiaoxi";
+      return "cuipo";
+    }
+    // Collect ONLY techniques learned/owned/equipped by the inspected character (player or companion)
+    const byRealm = {};
+    Object.keys(realms).forEach(k => { byRealm[k] = { cuipo: [], huti: [], qingling: [], tiaoxi: [] }; });
+    const seenLearned = new Set();
+    function addLearned(entry, hintGroup) {
+      const art = techniqueInfo(entry);
+      const nm = (art && art.name) || (typeof entry === "string" ? entry : "");
+      if (!nm || seenLearned.has(nm)) return;
+      seenLearned.add(nm);
+      const rk = inferTechRealmKey(art, nm);
+      const gp = inferTechGroup(art, nm, hintGroup);
+      byRealm[rk][gp].push({ name: nm, art, cap: CROSS_REALM_CAP[nm] || null });
+    }
+    Object.entries(s.equippedTechniques || {}).forEach(([slotId, val]) => {
+      if (!val) return;
+      const g = slotId === "neigong" || slotId === "tiaoxi" ? "tiaoxi" : slotId === "huti" ? "huti" : slotId === "qingling" ? "qingling" : "cuipo";
+      addLearned(val, g);
+    });
+    Object.keys(s.techniquePractice || {}).forEach(nm => addLearned(nm));
+    ownedManuals(s).forEach(m => addLearned(m, m.techniqueKind));
+    if (s !== window.GameState.get()) {
+      techniqueCandidates(s, ch).forEach(c => addLearned(c.item || c.name, c.group));
+    }
+
+    const lore = node("div", "codex-grid realm7-grid");
+    const emptyRealms = [];
     for (const [key, label] of Object.entries(realms)) {
-      const techniques = ch?.techniques_by_realm?.[key];
-      const card = node("article", "mission-slip");
-      card.append(node("span", "seal-tag gold", label));
+      const bucket = byRealm[key];
+      const totalInRealm = Object.values(bucket).reduce((sum, arr) => sum + arr.length, 0);
+      if (!totalInRealm) {
+        emptyRealms.push({ key, label });
+        continue;
+      }
+      const card = node("article", "mission-slip realm7-card");
+      const headRow = node("div", "realm7-card-head");
+      headRow.append(node("span", "seal-tag gold", label + "境"), node("span", "realm7-count", totalInRealm + " 门已习"));
+      card.append(headRow);
       for (const [group, title] of Object.entries(categories)) {
+        const entries = bucket[group] || [];
+        if (!entries.length) continue;
         const row = node("div", "mission-desc");
         row.append(node("strong", "serif", `${title}　`));
-        const entries = techniques?.[group] || [];
-        if (!entries.length) row.append("暂无记载");
-        entries.forEach((entry, index) => {
-          const art = techniqueInfo(entry);
-          row.append((index ? "、" : "") + (art?.name || entry));
-          appendOriginal(row, art);
+        entries.forEach((item, index) => {
+          row.append((index ? "、" : "") + item.name);
+          if (item.cap && item.cap !== label) {
+            row.append(node("span", "realm7-cap", `（可修至${item.cap}）`));
+          }
+          appendOriginal(row, item.art);
         });
         card.append(row);
       }
       lore.append(card);
     }
-    content.append(node("div", "mission-title", "分境界功法"), lore);
+    if (!lore.children.length) {
+      const emptyHint = node("p", "party-card-sub", "尚未习得任何功法，可在藏经阁、门派执事或六道光柱处参悟秘籍。");
+      lore.append(emptyHint);
+    }
+    content.append(node("div", "mission-title", "分境界功法（独立七境 · 仅显已习）"), lore);
+    if (emptyRealms.length) {
+      const fold = document.createElement("details");
+      fold.className = "realm7-fold";
+      const sum = document.createElement("summary");
+      sum.textContent = "尚未涉足之境（" + emptyRealms.map(r => r.label).join(" · ") + "）";
+      fold.append(sum);
+      const body = node("div", "realm7-fold-body");
+      emptyRealms.forEach(r => {
+        body.append(node("span", "realm7-pill", r.label + "境 · 尚未涉足"));
+      });
+      fold.append(body);
+      content.append(fold);
+    }
   }
 
   function techniqueBonusText(art) {
@@ -1097,6 +1180,12 @@
       } else toast(res.message || "无法追踪");
       return true;
     }
+    if (btn.dataset.unpinQuest && window.GameMissions?.unpinQuest) {
+      window.GameMissions.unpinQuest();
+      toast("已取消任务追踪");
+      if (window.GameHUD?.render) window.GameHUD.render();
+      return true;
+    }
     if (btn.dataset.enterSmallWorld && window.GameMissions?.openSmallWorld) {
       const dlg = document.getElementById("gameScroll");
       if (dlg && dlg.open) dlg.close();
@@ -1264,6 +1353,7 @@
     if (tab === "arsenal") showArsenal(s);
     if (tab === "factions") showFactions(s);
     if (tab === "quests") showQuests(s);
+    if (tab === "guide") showGuide();
     if (focusAttr) content.querySelector(`[${focusAttr}="${CSS.escape(focusValue)}"]`)?.focus({ preventScroll: true });
   }
 
@@ -1297,9 +1387,9 @@
 
     // Active / Available section
     const secActive = node("section", "quest-section");
-    secActive.append(node("h4", "quest-section-title", "进行中与可接取（" + activeAndOpen.length + "）"));
+    secActive.append(node("h4", "quest-section-title", "进行中（" + activeAndOpen.length + "）"));
     if (!activeAndOpen.length) {
-      secActive.append(node("p", "party-card-sub", "此分类暂无未了任务。"));
+      secActive.append(node("p", "party-card-sub", "当前暂无已接取的进行中任务，可在据点人物、门派执事或六道光柱处接取。"));
     } else {
       const listEl = node("div", "quest-list");
       activeAndOpen.forEach(q => {
@@ -1317,7 +1407,12 @@
         card.append(node("p", "quest-card-reward", "赏格：善功 " + (q.meritReward || 0) + " · 银两 " + (q.silverReward || 0) + " · 地点：" + (q.worldName || q.poiName || "")));
 
         const actions = node("div", "quest-card-actions");
-        if (!q.isPinned) {
+        if (q.isPinned) {
+          const unpinBtn = node("button", "btn-ink", "取消追踪");
+          unpinBtn.type = "button";
+          unpinBtn.dataset.unpinQuest = "1";
+          actions.append(unpinBtn);
+        } else {
           const pinBtn = node("button", "btn-ink", "设为追踪");
           pinBtn.type = "button";
           pinBtn.dataset.pinQuest = q.id;
@@ -1364,6 +1459,52 @@
       secDone.append(doneList);
     }
     wrap.append(secDone);
+    content.append(wrap);
+  }
+
+  function showGuide() {
+    const wrap = node("div", "guide-wrap");
+    if (!guideCache) {
+      wrap.append(node("p", "party-card-sub", "正在展阅《大晋江湖行止录》……"));
+      content.append(wrap);
+      if (!guideLoading) {
+        guideLoading = true;
+        fetch("../data/game_guide.json")
+          .then(r => (r.ok ? r.json() : null))
+          .then(data => {
+            guideCache = data || { title: "玩法说明", subtitle: "", sections: [] };
+            guideLoading = false;
+            if (tab === "guide") render();
+          })
+          .catch(() => {
+            guideCache = { title: "玩法说明", subtitle: "暂无法读取玩法典籍。", sections: [] };
+            guideLoading = false;
+            if (tab === "guide") render();
+          });
+      }
+      return;
+    }
+    const head = node("div", "guide-head");
+    head.append(node("h4", "guide-title", guideCache.title || "玩法说明"));
+    if (guideCache.subtitle) head.append(node("p", "guide-sub", guideCache.subtitle));
+    wrap.append(head);
+    const grid = node("div", "guide-grid");
+    (guideCache.sections || []).forEach(sec => {
+      const card = node("article", "guide-card");
+      const top = node("div", "guide-card-head");
+      if (sec.tag) top.append(node("span", "seal-tag gold", sec.tag));
+      top.append(node("h5", "guide-card-title", sec.title || ""));
+      card.append(top);
+      if (sec.summary) card.append(node("p", "guide-card-summary", sec.summary));
+      if (Array.isArray(sec.points) && sec.points.length) {
+        const ul = document.createElement("ul");
+        ul.className = "guide-points";
+        sec.points.forEach(pt => ul.append(node("li", "", pt)));
+        card.append(ul);
+      }
+      grid.append(card);
+    });
+    wrap.append(grid);
     content.append(wrap);
   }
 

@@ -122,6 +122,7 @@
     companions: {},
     portrait: "",
     activeQuest: null,
+    acceptedQuests: [],
     missionProgress: null,
     missionHistory: {},
     drawnMissionId: null,
@@ -604,7 +605,7 @@
     if (cfg.currentPoiId === "poi_shaolin") {
       if (!cfg.activeQuest && window.GameMissions?.getRealWorldQuests) {
         var starterQ = window.GameMissions.getRealWorldQuests().find(function (q) { return q.id === "m_shaolin_01"; });
-        if (starterQ) { cfg.activeQuest = starterQ; cfg.missionProgress = { id: starterQ.id, status: "arrived" }; }
+        if (starterQ) { cfg.activeQuest = starterQ; cfg.acceptedQuests = [starterQ.id]; cfg.missionProgress = { id: starterQ.id, status: "arrived" }; }
       }
       cfg.activeL2Id = cfg.currentPoiId;
       cfg.realm = "蓄气";
@@ -655,6 +656,16 @@
     }).map(function (point) { return point.id; });
     state.storyFlags = { ...state.storyFlags };
     state.missionHistory = { ...state.missionHistory };
+    {
+      const acc = new Set(Array.isArray(state.acceptedQuests) ? state.acceptedQuests : []);
+      if (state.activeQuest && state.activeQuest.id) acc.add(state.activeQuest.id);
+      Object.keys(state.storyFlags || {}).forEach(function (k) {
+        const m = /^mission:([^:]+):accepted$/.exec(k);
+        if (m && state.storyFlags[k]) acc.add(m[1]);
+      });
+      Object.keys(state.missionHistory || {}).forEach(function (k) { acc.delete(k); });
+      state.acceptedQuests = Array.from(acc);
+    }
     state.sectContrib = Math.max(0, Number(state.sectContrib) || 0);
     state.sectId = state.sectId || "fac_shaolin";
     state.sectRank = Math.max(0, Math.min(SECT_RANKS.length - 1, Math.floor(Number(state.sectRank) || 0)));

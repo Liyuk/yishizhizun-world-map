@@ -119,9 +119,9 @@
             <span class="hud-comp-hp"><i style="width:${pct(cHp, cMax)}%"></i></span>
           </button>`;
         }).join("")}</div>` : ""}
-        <button type="button" class="hud-quest" id="hudQuestPill" data-act="track" title="${quest ? ("任务志 · " + esc(quest.title)) : "打开任务志"}">
-          ${icon("quest")}<span>${esc(quest ? (quest.title || "当前敕令") : "任务志 · 查看敕令")}</span>
-        </button>
+        ${quest ? `<button type="button" class="hud-quest" id="hudQuestPill" data-act="track" title="任务志 · ${esc(quest.title)}">
+          ${icon("quest")}<span>${esc(quest.title || "当前敕令")}</span>
+        </button>` : ""}
       </div>
       <div class="hud-cluster hud-calendar">
         ${icon(period.icon)}

@@ -2458,8 +2458,6 @@
     if (e.key === "Escape") {
       const sbm = document.getElementById("sealBookModal");
       if (sbm && !sbm.classList.contains("hidden")) { sbm.classList.add("hidden"); return; }
-      const sm = document.getElementById("samsaraModal");
-      if (sm && !sm.classList.contains("hidden")) { sm.classList.add("hidden"); return; }
       const lb = document.getElementById("assetLightbox");
       if (lb && !lb.classList.contains("hidden")) { closeAssetLightbox(); return; }
       closePanel();
@@ -2945,7 +2943,7 @@
   };
   const btnExportMissionPng = document.getElementById("btnExportMissionPng");
   if (btnExportMissionPng) btnExportMissionPng.onclick = exportMissionPng;
-  ["sealBookModal", "samsaraModal"].forEach((mid) => {
+  ["sealBookModal"].forEach((mid) => {
     const mEl = document.getElementById(mid);
     if (mEl) mEl.addEventListener("click", (e) => { if (e.target === mEl) mEl.classList.add("hidden"); });
   });
@@ -3021,7 +3019,6 @@
   setVolume(activeVolume, true);
   if (!applyHash()) renderPlane();
   try {
-    const qMission = new URLSearchParams(location.search).get("mission");
-    if (qMission) openSamsaraModal(qMission);
+    /* samsara mission card moved to game.html */
   } catch (_) {}
 })();

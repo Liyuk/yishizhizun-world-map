@@ -447,6 +447,7 @@
   function drawRealWorld() {
     if (!map) return;
     viewMode = "real";
+    if (root) root.classList.remove("is-l2-mode");
     clearPlayLayers();
     const bounds = fullBounds();
     const { MAX_ZOOM } = meta();
@@ -570,6 +571,7 @@
     const poi = poiById(poiId);
     if (!im || !map) return;
     viewMode = "L2";
+    if (root) root.classList.add("is-l2-mode");
     selectedPoiId = poiId;
     clearPlayLayers();
     const bounds = l2Bounds();
@@ -648,9 +650,9 @@
         zIndexOffset: 520,
         icon: L.divIcon({
           className: "interior-icon is-living-anchor",
-          html: '<div class="living-anchor is-' + esc(anchor.kind) + '" data-living-id="' + esc(anchor.id) + '">' +
-            '<div class="living-seal"><span class="living-tag">' + esc(anchor.tag) + '</span></div>' +
-            '<span class="living-name">' + esc(anchor.name) + '</span>' +
+          html: '<div class="interior-marker living-orb-marker is-' + esc(anchor.kind) + '" data-living-id="' + esc(anchor.id) + '">' +
+            '<span class="l2-orb-wrap"><img class="l2-orb living-orb-img" src="../assets/game_ui/anchor_' + esc(anchor.kind) + '.png" alt="' + esc(anchor.name) + '" /><i class="living-orb-tag">' + esc(anchor.tag) + '</i></span>' +
+            '<span class="l2-label living-orb-name">' + esc(anchor.name) + '</span>' +
             '<span class="living-hint" aria-hidden="true">' + esc(anchor.hint) + '</span></div>',
           iconSize: [0, 0], iconAnchor: [0, 0]
         })

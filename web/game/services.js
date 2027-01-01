@@ -371,7 +371,7 @@
     poi_shaolin: [
       { id: "sl_living_yi",   tag: "衣", name: "执事库房", u: 0.80, v: 0.50, hint: "兵器防具·典当", kind: "yi" },
       { id: "sl_living_shi",  tag: "食", name: "大斋堂",   u: 0.75, v: 0.65, hint: "素斋·一键满干粮", kind: "shi" },
-      { id: "sl_living_zhu",  tag: "住", name: "客僧禅房", u: 0.68, v: 0.78, hint: "免费歇息·存档", kind: "zhu" },
+      { id: "sl_living_zhu",  tag: "住", name: "客僧禅房", u: 0.68, v: 0.78, hint: "免费歇息·候天色", kind: "zhu" },
       { id: "sl_living_xing", tag: "行", name: "山门驿道", u: 0.48, v: 0.85, hint: "路程估算·出山", kind: "xing" }
     ]
   };
@@ -464,37 +464,37 @@
       buddhist: [
         { tag: "衣", name: "寺内库房", hint: "僧衣兵刃·折银", kind: "yi" },
         { tag: "食", name: "佛门大斋堂", hint: "素斋·免费满干粮", kind: "shi" },
-        { tag: "住", name: "客僧禅房", hint: "挂单调息·存档", kind: "zhu" },
+        { tag: "住", name: "客僧禅房", hint: "挂单调息·候天色", kind: "zhu" },
         { tag: "行", name: "山门石阶", hint: "路程估算·下山", kind: "xing" }
       ],
       taoist: [
         { tag: "衣", name: "器阁剑库", hint: "剑器道袍·折银", kind: "yi" },
         { tag: "食", name: "道观清斋", hint: "辟谷丹粮·满干粮", kind: "shi" },
-        { tag: "住", name: "静修丹房", hint: "打坐调息·存档", kind: "zhu" },
+        { tag: "住", name: "静修丹房", hint: "打坐调息·候天色", kind: "zhu" },
         { tag: "行", name: "山门玉阶", hint: "路程估算·出山", kind: "xing" }
       ],
       sect: [
         { tag: "衣", name: "执事库房", hint: "兵器防具·折银", kind: "yi" },
         { tag: "食", name: "门派膳堂", hint: "清膳·一键满干粮", kind: "shi" },
-        { tag: "住", name: "客院静室", hint: "歇息疗伤·存档", kind: "zhu" },
+        { tag: "住", name: "客院静室", hint: "歇息疗伤·听传闻", kind: "zhu" },
         { tag: "行", name: "山门驿道", hint: "路程估算·下山", kind: "xing" }
       ],
       desert: [
         { tag: "衣", name: "沙海商坊", hint: "兵甲采买·典当", kind: "yi" },
         { tag: "食", name: "胡饼茶肆", hint: "大漠补给·满干粮", kind: "shi" },
-        { tag: "住", name: "大漠客栈", hint: "歇息疗伤·存档", kind: "zhu" },
+        { tag: "住", name: "大漠客栈", hint: "歇息疗伤·听传闻", kind: "zhu" },
         { tag: "行", name: "驼队驿站", hint: "路程估算·启程", kind: "xing" }
       ],
       ruin: [
         { tag: "衣", name: "秘境整备点", hint: "兵甲修整·清理遗物", kind: "yi" },
         { tag: "食", name: "清泉干粮点", hint: "灵泉分装·满干粮", kind: "shi" },
-        { tag: "住", name: "隐蔽石室", hint: "结界调息·存档", kind: "zhu" },
+        { tag: "住", name: "隐蔽石室", hint: "结界调息·候天色", kind: "zhu" },
         { tag: "行", name: "古阵界门", hint: "感应界门·撤离", kind: "xing" }
       ],
       city: [
         { tag: "衣", name: "兵器衣坊", hint: "兵甲采买·典当", kind: "yi" },
         { tag: "食", name: "茶饭酒肆", hint: "热食·一键满干粮", kind: "shi" },
-        { tag: "住", name: "迎客栈房", hint: "歇息疗伤·存档", kind: "zhu" },
+        { tag: "住", name: "迎客栈房", hint: "歇息疗伤·听传闻", kind: "zhu" },
         { tag: "行", name: "城门车马行", hint: "路程估算·出城", kind: "xing" }
       ]
     };
@@ -760,8 +760,28 @@
           }
         },
         {
-          label: "记入游历存档", icon: "save", tag: "存/读档",
-          onClick() { window.GameHUD.closeEventModal(); window.GameSave?.openSaveLoadModal?.(); }
+          label: "过日候天色（推进 1 日 · 刷新天候与商市）", icon: "compass", tag: "1 日",
+          onClick() {
+            gs().advanceShichen(12);
+            if (window.GameWeather && window.GameWeather.rollForCurrentPoi) window.GameWeather.rollForCurrentPoi();
+            if (window.GameHUD?.render) window.GameHUD.render();
+            hud().toast("一宿安歇，天色已明，城中行情与天候随之更迭");
+            openCustomAnchor(poi, anchor);
+          }
+        },
+        {
+          label: "向掌柜/知客打听江湖传闻", icon: "scroll", tag: "风闻",
+          onClick() {
+            const rumors = [
+              "近来官道商旅往来频繁，各城特产行情常随天时起落，跨区贩运最易获利。",
+              "传闻六道轮回光柱每过数日便会降下新敕令，入界前最好备齐干粮与疗伤丹药。",
+              "江湖中人切磋较技最忌急躁，待内息圆融、功法纯熟再行破境方能稳妥。",
+              "听说东海、西域与南荒各地风物迥异，若遇黄沙暴或瘴气，不妨先在客栈暂避一日。",
+              "此地风平浪静，往来侠客多在演武场或酒肆茶楼落脚，偶有高手愿拆招指点。"
+            ];
+            const pick = rumors[(Number(gs().get().day) || 1 + String(poi.id || "").length) % rumors.length];
+            hud().toast("【风闻】" + pick);
+          }
         },
         { label: returnLabel, icon: "back", onClick: () => window.GameHUD.closeEventModal() }
       ];

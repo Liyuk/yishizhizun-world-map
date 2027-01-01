@@ -1,0 +1,466 @@
+/* 《一世之尊》统一「青烟墨玉」自定义游戏控件（封装全部原生 HTML 控件） */
+
+/* 1. 全局焦点框与滚动条：去除浏览器青绿/蓝默认光圈，改克制香槟金细边 */
+:where(button, a, input, select, textarea, [tabindex]):focus {
+  outline: none;
+}
+:where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 1px solid rgba(212, 175, 103, 0.78);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 1px rgba(14, 18, 17, 0.85);
+}
+
+/* 全游戏细墨金滚动条 */
+#gameRoot,
+#gameRoot *,
+dialog.game-scroll,
+dialog.game-scroll *,
+dialog.save-scroll,
+dialog.save-scroll *,
+.ui-select-menu {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(212, 175, 103, 0.36) rgba(11, 14, 13, 0.45);
+}
+#gameRoot ::-webkit-scrollbar,
+dialog.game-scroll ::-webkit-scrollbar,
+dialog.save-scroll ::-webkit-scrollbar,
+.ui-select-menu::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+#gameRoot ::-webkit-scrollbar-track,
+dialog.game-scroll ::-webkit-scrollbar-track,
+dialog.save-scroll ::-webkit-scrollbar-track,
+.ui-select-menu::-webkit-scrollbar-track {
+  background: rgba(11, 14, 13, 0.52);
+  border-radius: 3px;
+}
+#gameRoot ::-webkit-scrollbar-thumb,
+dialog.game-scroll ::-webkit-scrollbar-thumb,
+dialog.save-scroll ::-webkit-scrollbar-thumb,
+.ui-select-menu::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(212, 175, 103, 0.48), rgba(150, 121, 66, 0.42));
+  border-radius: 3px;
+  border: 1px solid rgba(14, 18, 17, 0.65);
+}
+#gameRoot ::-webkit-scrollbar-thumb:hover,
+dialog.game-scroll ::-webkit-scrollbar-thumb:hover,
+dialog.save-scroll ::-webkit-scrollbar-thumb:hover,
+.ui-select-menu::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 175, 103, 0.72);
+}
+
+/* 2. 原生 select 隐藏壳 + 哑光烟墨浮层选择器 */
+select.ui-select-native {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+}
+
+.ui-select {
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+  min-width: 132px;
+  max-width: 100%;
+  vertical-align: middle;
+}
+.title-field .ui-select,
+.ddz-save-pref .ui-select {
+  width: 100%;
+}
+
+.ui-select-trigger {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 34px;
+  padding: 6px 11px 6px 12px;
+  background: linear-gradient(180deg, rgba(24, 29, 27, 0.96), rgba(15, 19, 18, 0.98));
+  color: var(--paper, #ede3cf);
+  border: 1px solid rgba(212, 175, 103, 0.36);
+  border-radius: 3px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+.ui-select-trigger:hover {
+  border-color: rgba(212, 175, 103, 0.68);
+  background: linear-gradient(180deg, rgba(30, 36, 33, 0.98), rgba(18, 23, 21, 0.98));
+}
+.ui-select.is-open .ui-select-trigger {
+  border-color: var(--gold, #d4af67);
+}
+.ui-select-label {
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ui-select-caret {
+  flex: 0 0 auto;
+  width: 12px;
+  height: 12px;
+  color: var(--gold, #d4af67);
+  transition: transform 0.16s ease;
+}
+.ui-select.is-open .ui-select-caret {
+  transform: rotate(180deg);
+}
+
+.ui-select-menu {
+  position: fixed;
+  z-index: 12000;
+  min-width: 148px;
+  max-height: 260px;
+  overflow-y: auto;
+  padding: 4px;
+  background: #141817;
+  border: 1px solid rgba(212, 175, 103, 0.52);
+  border-radius: 4px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72), inset 0 0 0 1px rgba(212, 175, 103, 0.12);
+}
+.ui-select-group {
+  padding: 6px 9px 3px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--paper-mute, #968971);
+  border-top: 1px solid rgba(212, 175, 103, 0.12);
+  margin-top: 3px;
+}
+.ui-select-group:first-child {
+  border-top: none;
+  margin-top: 0;
+}
+.ui-select-opt {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--paper, #ede3cf);
+  font-family: var(--font-body);
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+.ui-select-opt:hover,
+.ui-select-opt.is-active {
+  background: rgba(212, 175, 103, 0.12);
+  border-color: rgba(212, 175, 103, 0.28);
+  color: var(--gold-bright, #f2d590);
+}
+.ui-select-opt.is-selected {
+  background: rgba(94, 163, 140, 0.16);
+  border-color: rgba(212, 175, 103, 0.48);
+  color: var(--gold-bright, #f2d590);
+}
+.ui-select-opt.is-selected::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  transform: rotate(45deg);
+  background: var(--gold, #d4af67);
+  flex: 0 0 auto;
+}
+.ui-select-opt:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+/* 3. 横向切换牌（2-3 项选择器，如战斗方式、时间线） */
+.ui-seg {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 4px;
+  padding: 3px;
+  background: rgba(12, 15, 14, 0.92);
+  border: 1px solid rgba(212, 175, 103, 0.34);
+  border-radius: 4px;
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+.title-field .ui-seg,
+.ddz-save-pref .ui-seg {
+  display: flex;
+  width: 100%;
+}
+.ui-seg-btn {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 6px 12px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--paper-soft, #cfc2a8);
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.3;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+.ui-seg-btn:hover {
+  color: var(--paper, #ede3cf);
+  background: rgba(212, 175, 103, 0.08);
+}
+.ui-seg-btn.is-selected {
+  background: linear-gradient(180deg, rgba(64, 52, 34, 0.92), rgba(38, 31, 21, 0.96));
+  border-color: rgba(212, 175, 103, 0.65);
+  color: var(--gold-bright, #f2d590);
+}
+
+/* 4. 墨玉方印复选框（全局替换全部原生 checkbox） */
+#gameRoot input[type="checkbox"],
+dialog.save-scroll input[type="checkbox"],
+dialog.game-scroll input[type="checkbox"] {
+  -webkit-appearance: none;
+  appearance: none;
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  margin: 0 6px 0 0;
+  vertical-align: -3px;
+  background: #121716;
+  border: 1px solid rgba(212, 175, 103, 0.48);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+  flex: 0 0 auto;
+}
+#gameRoot input[type="checkbox"]:hover,
+dialog.save-scroll input[type="checkbox"]:hover,
+dialog.game-scroll input[type="checkbox"]:hover {
+  border-color: var(--gold-bright, #f2d590);
+}
+#gameRoot input[type="checkbox"]::after,
+dialog.save-scroll input[type="checkbox"]::after,
+dialog.game-scroll input[type="checkbox"]::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 1px;
+  background: transparent;
+  transform: scale(0.4) rotate(45deg);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+#gameRoot input[type="checkbox"]:checked,
+dialog.save-scroll input[type="checkbox"]:checked,
+dialog.game-scroll input[type="checkbox"]:checked {
+  background: rgba(94, 163, 140, 0.22);
+  border-color: var(--gold, #d4af67);
+}
+#gameRoot input[type="checkbox"]:checked::after,
+dialog.save-scroll input[type="checkbox"]:checked::after,
+dialog.game-scroll input[type="checkbox"]:checked::after {
+  background: var(--gold-bright, #f2d590);
+  transform: scale(1) rotate(45deg);
+}
+
+/* 5. 细金轨 + 菱形墨玉滑块（全局替换全部 range 音量滑条） */
+#gameRoot input[type="range"],
+dialog.save-scroll input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 18px;
+  background: transparent;
+  cursor: pointer;
+  vertical-align: middle;
+  --range-pct: 50%;
+}
+#gameRoot input[type="range"]::-webkit-slider-runnable-track,
+dialog.save-scroll input[type="range"]::-webkit-slider-runnable-track {
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--gold, #d4af67) 0%,
+    var(--gold, #d4af67) var(--range-pct),
+    rgba(212, 175, 103, 0.22) var(--range-pct),
+    rgba(212, 175, 103, 0.22) 100%
+  );
+}
+#gameRoot input[type="range"]::-webkit-slider-thumb,
+dialog.save-scroll input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 11px;
+  height: 11px;
+  margin-top: -4.5px;
+  background: #1a2421;
+  border: 1.5px solid var(--gold-bright, #f2d590);
+  border-radius: 1px;
+  transform: rotate(45deg);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+#gameRoot input[type="range"]:hover::-webkit-slider-thumb,
+dialog.save-scroll input[type="range"]:hover::-webkit-slider-thumb {
+  background: var(--jade, #5ea38c);
+}
+#gameRoot input[type="range"]::-moz-range-track {
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(212, 175, 103, 0.24);
+}
+#gameRoot input[type="range"]::-moz-range-progress {
+  height: 2px;
+  border-radius: 2px;
+  background: var(--gold, #d4af67);
+}
+#gameRoot input[type="range"]::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  background: #1a2421;
+  border: 1.5px solid var(--gold-bright, #f2d590);
+  border-radius: 1px;
+  transform: rotate(45deg);
+}
+
+/* 6. 文本输入框与多行文本框：哑光墨底 + 细金边 */
+#gameRoot input[type="text"],
+#gameRoot input[type="search"],
+#gameRoot textarea,
+dialog.save-scroll input[type="text"],
+dialog.save-scroll textarea,
+dialog.game-scroll input[type="text"],
+dialog.game-scroll textarea {
+  background: #121615;
+  color: var(--paper, #ede3cf);
+  border: 1px solid rgba(212, 175, 103, 0.36);
+  border-radius: 3px;
+  padding: 7px 10px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.45;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+#gameRoot input[type="text"]::placeholder,
+#gameRoot textarea::placeholder,
+dialog.save-scroll input[type="text"]::placeholder,
+dialog.save-scroll textarea::placeholder {
+  color: rgba(150, 137, 113, 0.72);
+}
+#gameRoot input[type="text"]:focus,
+#gameRoot textarea:focus,
+dialog.save-scroll input[type="text"]:focus,
+dialog.save-scroll textarea:focus {
+  border-color: var(--gold, #d4af67);
+  background: #161c1a;
+}
+#gameRoot input[readonly],
+dialog.save-scroll input[readonly] {
+  color: var(--gold-bright, #f2d590);
+  background: rgba(18, 22, 21, 0.72);
+  border-style: dashed;
+  border-color: rgba(212, 175, 103, 0.32);
+}
+
+/* 7. 游戏内统一哑光确认弹窗（取代 window.confirm） */
+.ui-confirm-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 13000;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(7, 10, 9, 0.74);
+}
+.ui-confirm-box {
+  width: min(420px, 92vw);
+  padding: 20px 22px 18px;
+  background: linear-gradient(180deg, #1a1d1b 0%, #121514 100%);
+  border: 1px solid rgba(212, 175, 103, 0.55);
+  border-radius: 5px;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.78), inset 0 0 0 1px rgba(212, 175, 103, 0.12);
+  color: var(--paper, #ede3cf);
+}
+.ui-confirm-title {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  letter-spacing: 0.06em;
+  color: var(--gold-bright, #f2d590);
+}
+.ui-confirm-body {
+  margin: 0 0 18px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--paper-soft, #cfc2a8);
+}
+.ui-confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.ui-confirm-btn {
+  padding: 7px 16px;
+  border-radius: 3px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  cursor: pointer;
+  border: 1px solid rgba(212, 175, 103, 0.42);
+  background: #1a1f1d;
+  color: var(--paper, #ede3cf);
+}
+.ui-confirm-btn:hover {
+  border-color: var(--gold, #d4af67);
+}
+.ui-confirm-btn.is-primary {
+  background: linear-gradient(180deg, #cfa65a 0%, #9f7935 100%);
+  border-color: #ebd08c;
+  color: #16110a;
+  font-weight: 600;
+}
+.ui-confirm-btn.is-danger {
+  background: linear-gradient(180deg, #9d3428 0%, #73231a 100%);
+  border-color: rgba(242, 213, 144, 0.5);
+  color: #fff3da;
+}
+
+/* 存/读档内的战斗方式区微调 */
+.ddz-save-pref {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  background: rgba(18, 22, 21, 0.72);
+  border: 1px solid rgba(212, 175, 103, 0.24);
+  border-radius: 4px;
+}
+.ddz-save-pref-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.ddz-save-pref-title {
+  font-size: 13px;
+  color: var(--gold-bright, #f2d590);
+}
+.ddz-save-pref-check {
+  display: inline-flex;
+  align-items: center;
+  font-size: 13px;
+  color: var(--paper-soft, #cfc2a8);
+  cursor: pointer;
+}

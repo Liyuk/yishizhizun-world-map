@@ -49,24 +49,100 @@
     </div>`;
   }
 
+  const BIAN_BLACKLIST = new Set([
+    "元始天尊", "灵宝天尊", "道德天尊", "阿弥陀佛", "菩提古佛", "如来", "魔佛", "陆压",
+    "欢喜菩萨", "无生老母", "霸王", "六道轮回之主", "青帝", "天帝", "金皇", "妖圣",
+    "真武大帝", "多宝天尊", "魔主", "伏羲", "女娲", "昊天上帝", "广成子", "道德",
+    "玉皇", "太上老君", "通天教主", "接引", "准提", "东皇太一", "帝俊", "盘古"
+  ]);
+
+  function isEligiblePartner(ch, heroId, heroName, foeId, foeName) {
+    if (!ch || !ch.name) return false;
+    if (ch.id && (ch.id === heroId || ch.id === foeId)) return false;
+    if (ch.name === heroName || ch.name === foeName) return false;
+    if (BIAN_BLACKLIST.has(ch.name)) return false;
+    if (ch.camp === "太古彼岸") return false;
+    if (/彼岸/.test(String(ch.realm || ""))) return false;
+    return true;
+  }
+
+  function pickNearbyNpc(s, heroId, heroName, foeId, foeName) {
+    const chars = (window.WIKI_DATA && Array.isArray(window.WIKI_DATA.characters)) ? window.WIKI_DATA.characters : [];
+    const pois = (window.WORLD_DATA && Array.isArray(window.WORLD_DATA.pois)) ? window.WORLD_DATA.pois : [];
+    const curPoi = pois.find(p => p && p.id === (s && s.currentPoiId)) || null;
+    const byName = new Map();
+    const byId = new Map();
+    chars.forEach(c => {
+      if (!c) return;
+      if (c.name) byName.set(c.name, c);
+      if (c.id) byId.set(c.id, c);
+    });
+    const collectFromPoi = (poi) => {
+      const out = [];
+      if (!poi) return out;
+      const refs = [].concat(poi.notable_chars || [], poi.characters || [], poi.npcs || [], poi.key_chars || []);
+      refs.forEach(ref => {
+        const key = typeof ref === "string" ? ref : (ref && (ref.id || ref.name));
+        const c = byId.get(key) || byName.get(key);
+        if (c && isEligiblePartner(c, heroId, heroName, foeId, foeName)) out.push(c);
+      });
+      const fac = String(poi.faction || "").replace(/[派宗寺阁庵楼庄府城山]$/, "");
+      if (fac && fac.length >= 2) {
+        chars.forEach(c => {
+          if (String(c.faction || "").includes(fac) && isEligiblePartner(c, heroId, heroName, foeId, foeName)) out.push(c);
+        });
+      }
+      return out;
+    };
+    const dedupeAndSort = (list) => {
+      const seen = new Set();
+      const uniq = [];
+      list.forEach(c => {
+        const k = c.id || c.name;
+        if (!seen.has(k)) { seen.add(k); uniq.push(c); }
+      });
+      uniq.sort((a, b) => (portraitUrlFor(b) ? 1 : 0) - (portraitUrlFor(a) ? 1 : 0));
+      return uniq;
+    };
+    let pool = dedupeAndSort(collectFromPoi(curPoi));
+    if (!pool.length && curPoi && curPoi.region) {
+      const regList = [];
+      pois.filter(p => p && p.region === curPoi.region && p.id !== curPoi.id).forEach(p => regList.push(...collectFromPoi(p)));
+      pool = dedupeAndSort(regList);
+    }
+    if (!pool.length) {
+      pool = dedupeAndSort(chars.filter(c => isEligiblePartner(c, heroId, heroName, foeId, foeName)));
+    }
+    if (!pool.length) return { name: "真慧", portrait: "" };
+    const topWithArt = pool.filter(c => Boolean(portraitUrlFor(c)));
+    const pickFrom = topWithArt.length ? topWithArt.slice(0, 8) : pool.slice(0, 8);
+    const seed = ((s && s.day) || 1) + String(curPoi ? curPoi.id : "").length + String(foeName || "").length;
+    return pickFrom[seed % pickFrom.length];
+  }
+
   function resolveSeats(match) {
     const st = window.GameState;
     const s = st && st.get();
     const heroChar = (s && st.getChar && st.getChar(s.protagonistId)) || match.left.char || { name: match.left.name || "你" };
     const foeChar = match.right.char || (st && st.getChar && st.getChar(match.right.id)) || { name: match.right.name || "敌人" };
-    let mateName = "路人";
-    let mateUrl = "";
+    const heroName = match.left.name || heroChar.name || "你";
+    const foeName = match.right.name || foeChar.name || "敌人";
+    let mateChar = null;
     if (s && Array.isArray(s.partyIds)) {
       const cid = s.partyIds.find(x => x !== s.protagonistId && st.getMember && st.getMember(x));
       if (cid) {
         const ch = (st.getChar && st.getChar(cid)) || null;
         const m = st.getMember(cid);
-        mateName = (ch && ch.name) || (m && m.name) || "路人";
-        mateUrl = portraitUrlFor(ch || m);
+        mateChar = ch || m;
       }
     }
+    if (!mateChar) {
+      mateChar = pickNearbyNpc(s, s && s.protagonistId, heroName, match.right.id || foeChar.id, foeName);
+    }
+    const mateName = (mateChar && mateChar.name) || "真慧";
+    const mateUrl = portraitUrlFor(mateChar);
     return {
-      names: [match.left.name || heroChar.name || "你", match.right.name || foeChar.name || "敌人", mateName],
+      names: [heroName, foeName, mateName],
       portraits: [portraitUrlFor(heroChar), portraitUrlFor(foeChar), mateUrl]
     };
   }
@@ -445,9 +521,20 @@
     }, 850);
   }
 
-  function quit() {
+  async function quit() {
     if (!S) return;
-    if (!S.over && !window.confirm("撤出斗牌？当前伤势会记入此身。")) return;
+    if (!S.over) {
+      const ok = window.GameUI && window.GameUI.confirm
+        ? await window.GameUI.confirm({
+            title: "撤出斗牌",
+            body: "此刻离席撤出斗牌，当前伤势会记入此身，且判本场落败。可要撤出？",
+            confirmText: "撤出离席",
+            cancelText: "继续斗牌",
+            danger: true
+          })
+        : true;
+      if (!ok || !S) return;
+    }
     clearTimeout(S.timer);
     const res = { winner: "right", retreat: true, playerHpRatio: S.php, enemyHpRatio: S.ehp };
     const resolve = S.resolve;

@@ -3837,3 +3837,81 @@ dialog#saveLoadDialog :is(button, .save-slot),
   letter-spacing: 0.08em;
   color: #9ba89f;
 }
+
+/* 独立七境功法与玩法说明页签 */
+.realm7-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.realm7-count { font-size: 12px; color: var(--paper-mute, #968971); }
+.realm7-cap { font-size: 11px; color: var(--jade-bright, #7dd1b5); margin-left: 2px; }
+.realm7-fold { margin-top: 10px; padding: 8px 12px; background: rgba(16, 20, 19, 0.72); border: 1px solid rgba(212, 175, 103, 0.24); border-radius: 4px; }
+.realm7-fold > summary { cursor: pointer; font-size: 13px; color: var(--paper-mute, #968971); list-style: none; }
+.realm7-fold > summary::before { content: "▸ "; color: var(--gold, #d4af67); }
+.realm7-fold[open] > summary::before { content: "▾ "; }
+.realm7-fold-body { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.realm7-pill { padding: 3px 9px; font-size: 12px; color: var(--paper-mute, #968971); background: rgba(12, 15, 14, 0.78); border: 1px solid rgba(212, 175, 103, 0.18); border-radius: 3px; }
+.guide-wrap { display: flex; flex-direction: column; gap: 14px; }
+.guide-head { padding: 12px 14px; background: rgba(18, 22, 21, 0.82); border: 1px solid rgba(212, 175, 103, 0.3); border-radius: 4px; }
+.guide-title { margin: 0 0 4px; font-family: var(--font-display); font-size: 20px; color: var(--gold-bright, #f2d590); letter-spacing: 0.06em; }
+.guide-sub { margin: 0; font-size: 13px; color: var(--paper-soft, #cfc2a8); line-height: 1.6; }
+.guide-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
+.guide-card { padding: 12px 14px; background: rgba(17, 21, 20, 0.88); border: 1px solid rgba(212, 175, 103, 0.24); border-radius: 4px; display: flex; flex-direction: column; gap: 7px; }
+.guide-card-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.guide-card-title { margin: 0; font-size: 15px; color: var(--gold-bright, #f2d590); font-weight: 600; }
+.guide-card-summary { margin: 0; font-size: 13px; color: var(--paper, #ede3cf); line-height: 1.6; }
+.guide-points { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; color: var(--paper-soft, #cfc2a8); line-height: 1.55; }
+
+/* L2 内城：统一细金墨古画边框 + 两侧哑光青烟墨纹过渡 */
+#scene-map.is-l2-mode .leaflet-container {
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(28, 35, 32, 0.35) 0%, rgba(12, 16, 15, 0.94) 72%, #0a0d0c 100%),
+    repeating-linear-gradient(135deg, rgba(212, 175, 103, 0.025) 0px, rgba(212, 175, 103, 0.025) 2px, transparent 2px, transparent 14px),
+    #0b0f0e !important;
+}
+#scene-map.is-l2-mode img.leaflet-image-layer {
+  box-sizing: border-box;
+  border: 2px solid rgba(212, 175, 103, 0.62);
+  outline: 6px solid rgba(16, 20, 19, 0.92);
+  box-shadow: 0 0 0 7px rgba(212, 175, 103, 0.24), 0 24px 64px rgba(0, 0, 0, 0.78);
+  border-radius: 2px;
+}
+/* 衣食住行统一圆形工笔水墨锚点 */
+.living-orb-marker .l2-orb {
+  border: 2px solid rgba(212, 175, 103, 0.82) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55) !important;
+  background: #1a1f1d;
+}
+.living-orb-marker .l2-orb-wrap::after {
+  border-top-color: rgba(212, 175, 103, 0.88) !important;
+}
+.living-orb-tag {
+  position: absolute;
+  right: -4px;
+  top: -4px;
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  background: #141a18;
+  color: var(--gold-bright, #f2d590);
+  border: 1px solid rgba(212, 175, 103, 0.75);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.55);
+}
+.living-orb-marker.is-zhu .living-orb-tag { background: #26332e; color: #f2d590; }
+.living-orb-marker.is-shi .living-orb-tag { background: #30281d; color: #f2d590; }
+.living-orb-marker.is-yi .living-orb-tag { background: #1e2c2a; color: #7dd1b5; }
+.living-orb-marker.is-xing .living-orb-tag { background: #361e1b; color: #f6d5c8; }
+.living-orb-marker .living-hint {
+  margin-top: 2px;
+  padding: 1px 6px;
+  border-radius: 2px;
+  background: rgba(14, 18, 17, 0.82);
+  border: 1px solid rgba(212, 175, 103, 0.24);
+  color: var(--paper-soft, #cfc2a8);
+  font-size: 10.5px;
+  white-space: nowrap;
+  opacity: 0.92;
+}

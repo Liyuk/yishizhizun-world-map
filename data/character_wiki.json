@@ -141,10 +141,9 @@
         "八九玄功·自愈"
       ],
       "techniques_by_realm": {
-        "xuqi_kaiqiao": {
+        "xuqi": {
           "cuipo": [
-            "燃木刀法",
-            "阿难破戒刀法"
+            "燃木刀法"
           ],
           "huti": [
             "金钟罩"
@@ -155,6 +154,14 @@
           "tiaoxi": [
             "少林易筋调息"
           ]
+        },
+        "kaiqiao": {
+          "cuipo": [
+            "阿难破戒刀法"
+          ],
+          "huti": [],
+          "qingling": [],
+          "tiaoxi": []
         },
         "waijing": {
           "cuipo": [
@@ -190,10 +197,24 @@
             "法身滴血重生"
           ]
         },
-        "chuanshuo_zaohua_bian": {
+        "chuanshuo": {
           "cuipo": [
-            "诸果之因",
-            "无极印",
+            "诸果之因"
+          ],
+          "huti": [],
+          "qingling": [],
+          "tiaoxi": []
+        },
+        "zaohua": {
+          "cuipo": [
+            "无极印"
+          ],
+          "huti": [],
+          "qingling": [],
+          "tiaoxi": []
+        },
+        "bian": {
+          "cuipo": [
             "元始一印"
           ],
           "huti": [
@@ -970,10 +991,9 @@
         "长生剑"
       ],
       "techniques_by_realm": {
-        "xuqi_kaiqiao": {
+        "xuqi": {
           "cuipo": [
-            "浣花剑法",
-            "太上剑经"
+            "浣花剑法"
           ],
           "huti": [
             "守中剑幕"
@@ -984,6 +1004,14 @@
           "tiaoxi": [
             "剑心息气"
           ]
+        },
+        "kaiqiao": {
+          "cuipo": [
+            "太上剑经"
+          ],
+          "huti": [],
+          "qingling": [],
+          "tiaoxi": []
         },
         "waijing": {
           "cuipo": [
@@ -1015,9 +1043,16 @@
             "剑意涤伤"
           ]
         },
-        "chuanshuo_zaohua_bian": {
+        "chuanshuo": {
           "cuipo": [
-            "截天七剑·极致",
+            "截天七剑·极致"
+          ],
+          "huti": [],
+          "qingling": [],
+          "tiaoxi": []
+        },
+        "zaohua": {
+          "cuipo": [
             "太上忘情剑"
           ],
           "huti": [
@@ -1753,21 +1788,6 @@
         "白莲回春"
       ],
       "techniques_by_realm": {
-        "xuqi_kaiqiao": {
-          "cuipo": [
-            "无生剑法",
-            "罗教幻刃"
-          ],
-          "huti": [
-            "白莲幻雾"
-          ],
-          "qingling": [
-            "轻烟踏莲"
-          ],
-          "tiaoxi": [
-            "无生调息"
-          ]
-        },
         "waijing": {
           "cuipo": [
             "无生剑法",
@@ -1797,21 +1817,6 @@
           ],
           "tiaoxi": [
             "太古莲台愈伤"
-          ]
-        },
-        "chuanshuo_zaohua_bian": {
-          "cuipo": [
-            "金皇大道",
-            "真空家乡"
-          ],
-          "huti": [
-            "彼岸莲华障"
-          ],
-          "qingling": [
-            "一念归墟"
-          ],
-          "tiaoxi": [
-            "莲华不灭"
           ]
         }
       },
@@ -2574,21 +2579,6 @@
         "太极归元"
       ],
       "techniques_by_realm": {
-        "xuqi_kaiqiao": {
-          "cuipo": [
-            "浑天宝鉴·白云烟",
-            "太极剑"
-          ],
-          "huti": [
-            "玫霞荡"
-          ],
-          "qingling": [
-            "寒梅步"
-          ],
-          "tiaoxi": [
-            "浣花心法"
-          ]
-        },
         "waijing": {
           "cuipo": [
             "浑天宝鉴·土昆仑",
@@ -2617,20 +2607,6 @@
           ],
           "tiaoxi": [
             "玄阴自愈"
-          ]
-        },
-        "chuanshuo_zaohua_bian": {
-          "cuipo": [
-            "浑天宝鉴·圆满"
-          ],
-          "huti": [
-            "玄穹护道"
-          ],
-          "qingling": [
-            "虚空步"
-          ],
-          "tiaoxi": [
-            "本源复原"
           ]
         }
       },
@@ -3365,10 +3341,9 @@
         "素女清音"
       ],
       "techniques_by_realm": {
-        "xuqi_kaiqiao": {
+        "xuqi": {
           "cuipo": [
-            "琅琊琴艺",
-            "天魔琴音"
+            "琅琊琴艺"
           ],
           "huti": [
             "清音障壁"
@@ -3379,6 +3354,14 @@
           "tiaoxi": [
             "静心曲"
           ]
+        },
+        "kaiqiao": {
+          "cuipo": [
+            "天魔琴音"
+          ],
+          "huti": [],
+          "qingling": [],
+          "tiaoxi": []
         },
         "waijing": {
           "cuipo": [
@@ -3410,7 +3393,7 @@
             "瑶台仙露"
           ]
         },
-        "chuanshuo_zaohua_bian": {
+        "chuanshuo": {
           "cuipo": [
             "广寒仙乐·绝响",
             "音律大道"
@@ -4065,20 +4048,6 @@
         "玉虚法域"
       ],
       "techniques_by_realm": {
-        "xuqi_kaiqiao": {
-          "cuipo": [
-            "玉虚基础道法"
-          ],
-          "huti": [
-            "清气护身"
-          ],
-          "qingling": [
-            "驾云"
-          ],
-          "tiaoxi": [
-            "三清吐纳"
-          ]
-        },
         "waijing": {
           "cuipo": [
             "玉虚仙法"
@@ -4105,21 +4074,6 @@
           ],
           "tiaoxi": [
             "造化回元"
-          ]
-        },
-        "chuanshuo_zaohua_bian": {
-          "cuipo": [
-            "诸果之因",
-            "元始一印"
-          ],
-          "huti": [
-            "混沌青莲"
-          ],
-          "qingling": [
-            "诸天一步"
-          ],
-          "tiaoxi": [
-            "道果永存"
           ]
         }
       },
@@ -4828,20 +4782,6 @@
         "佛魔金身"
       ],
       "techniques_by_realm": {
-        "xuqi_kaiqiao": {
-          "cuipo": [
-            "阿难破戒刀法·本源"
-          ],
-          "huti": [
-            "佛魔护体"
-          ],
-          "qingling": [
-            "魔步"
-          ],
-          "tiaoxi": [
-            "禅魔调息"
-          ]
-        },
         "waijing": {
           "cuipo": [
             "阿难破戒刀法",
@@ -4870,21 +4810,6 @@
           ],
           "tiaoxi": [
             "吞元复原"
-          ]
-        },
-        "chuanshuo_zaohua_bian": {
-          "cuipo": [
-            "他化自在天魔刀",
-            "佛魔大道"
-          ],
-          "huti": [
-            "魔佛不灭"
-          ],
-          "qingling": [
-            "诸天投影"
-          ],
-          "tiaoxi": [
-            "一念佛魔生"
           ]
         }
       },
@@ -6401,20 +6326,6 @@
         "杀伐法身"
       ],
       "techniques_by_realm": {
-        "xuqi_kaiqiao": {
-          "cuipo": [
-            "北周军中刀法"
-          ],
-          "huti": [
-            "铁血战甲"
-          ],
-          "qingling": [
-            "行军轻身"
-          ],
-          "tiaoxi": [
-            "战阵调息"
-          ]
-        },
         "waijing": {
           "cuipo": [
             "杀伐武道",
@@ -6443,20 +6354,6 @@
           ],
           "tiaoxi": [
             "战意重塑"
-          ]
-        },
-        "chuanshuo_zaohua_bian": {
-          "cuipo": [
-            "人皇镇世印"
-          ],
-          "huti": [
-            "人道长河护体"
-          ],
-          "qingling": [
-            "山河一步"
-          ],
-          "tiaoxi": [
-            "九州生机"
           ]
         }
       },
@@ -7177,20 +7074,6 @@
         "魔主法身绝学"
       ],
       "techniques_by_realm": {
-        "xuqi_kaiqiao": {
-          "cuipo": [
-            "韩氏家传武学"
-          ],
-          "huti": [
-            "魔元护体"
-          ],
-          "qingling": [
-            "幽影步"
-          ],
-          "tiaoxi": [
-            "魔门吐纳"
-          ]
-        },
         "waijing": {
           "cuipo": [
             "魔师宫绝学",
@@ -7218,20 +7101,6 @@
           ],
           "tiaoxi": [
             "九幽回元"
-          ]
-        },
-        "chuanshuo_zaohua_bian": {
-          "cuipo": [
-            "灭天魔道"
-          ],
-          "huti": [
-            "万魔不灭"
-          ],
-          "qingling": [
-            "魔光横渡"
-          ],
-          "tiaoxi": [
-            "真魔复生"
           ]
         }
       },
@@ -7969,10 +7838,9 @@
         "气运调息"
       ],
       "techniques_by_realm": {
-        "xuqi_kaiqiao": {
+        "xuqi": {
           "cuipo": [
-            "神都皇族剑法",
-            "天子剑法·初式"
+            "神都皇族剑法"
           ],
           "huti": [
             "龙气护体"
@@ -7983,6 +7851,14 @@
           "tiaoxi": [
             "皇道吐纳"
           ]
+        },
+        "kaiqiao": {
+          "cuipo": [
+            "天子剑法·初式"
+          ],
+          "huti": [],
+          "qingling": [],
+          "tiaoxi": []
         },
         "waijing": {
           "cuipo": [
@@ -8014,7 +7890,7 @@
             "国运愈体"
           ]
         },
-        "chuanshuo_zaohua_bian": {
+        "chuanshuo": {
           "cuipo": [
             "天子之道",
             "人皇气象"
@@ -8673,20 +8549,6 @@
         "太古神衣"
       ],
       "techniques_by_realm": {
-        "xuqi_kaiqiao": {
-          "cuipo": [
-            "金皇初印"
-          ],
-          "huti": [
-            "金光护体"
-          ],
-          "qingling": [
-            "流光步"
-          ],
-          "tiaoxi": [
-            "太古调息"
-          ]
-        },
         "waijing": {
           "cuipo": [
             "金皇古印"
@@ -8713,20 +8575,6 @@
           ],
           "tiaoxi": [
             "神血愈伤"
-          ]
-        },
-        "chuanshuo_zaohua_bian": {
-          "cuipo": [
-            "金皇大道"
-          ],
-          "huti": [
-            "彼岸金光"
-          ],
-          "qingling": [
-            "无界穿梭"
-          ],
-          "tiaoxi": [
-            "道果长青"
           ]
         }
       },
@@ -9469,20 +9317,6 @@
         "纯阳剑道"
       ],
       "techniques_by_realm": {
-        "xuqi_kaiqiao": {
-          "cuipo": [
-            "纯阳剑法"
-          ],
-          "huti": [
-            "纯阳真气"
-          ],
-          "qingling": [
-            "鹤行步"
-          ],
-          "tiaoxi": [
-            "纯阳息气"
-          ]
-        },
         "waijing": {
           "cuipo": [
             "纯阳无极功",
@@ -9511,20 +9345,6 @@
           ],
           "tiaoxi": [
             "太清回元"
-          ]
-        },
-        "chuanshuo_zaohua_bian": {
-          "cuipo": [
-            "纯阳仙道"
-          ],
-          "huti": [
-            "清虚护道"
-          ],
-          "qingling": [
-            "一步仙途"
-          ],
-          "tiaoxi": [
-            "仙元复始"
           ]
         }
       },
@@ -10202,20 +10022,6 @@
         "天机算尽"
       ],
       "techniques_by_realm": {
-        "xuqi_kaiqiao": {
-          "cuipo": [
-            "江东王氏家学"
-          ],
-          "huti": [
-            "星棋护身"
-          ],
-          "qingling": [
-            "从容步法"
-          ],
-          "tiaoxi": [
-            "静算调息"
-          ]
-        },
         "waijing": {
           "cuipo": [
             "天机算术",
@@ -10244,20 +10050,6 @@
           ],
           "tiaoxi": [
             "天机续命"
-          ]
-        },
-        "chuanshuo_zaohua_bian": {
-          "cuipo": [
-            "天机大道"
-          ],
-          "huti": [
-            "因果迷障"
-          ],
-          "qingling": [
-            "乾坤一瞬"
-          ],
-          "tiaoxi": [
-            "大道推演"
           ]
         }
       },
@@ -10931,21 +10723,6 @@
         "纯阳剑道"
       ],
       "techniques_by_realm": {
-        "xuqi_kaiqiao": {
-          "cuipo": [
-            "纯阳剑法",
-            "纯阳无极功"
-          ],
-          "huti": [
-            "纯阳护体"
-          ],
-          "qingling": [
-            "梯云步"
-          ],
-          "tiaoxi": [
-            "纯阳导引"
-          ]
-        },
         "waijing": {
           "cuipo": [
             "纯阳无极功",
@@ -10974,20 +10751,6 @@
           ],
           "tiaoxi": [
             "元气归元"
-          ]
-        },
-        "chuanshuo_zaohua_bian": {
-          "cuipo": [
-            "纯阳仙道"
-          ],
-          "huti": [
-            "太上清辉"
-          ],
-          "qingling": [
-            "逍遥游"
-          ],
-          "tiaoxi": [
-            "纯阳复始"
           ]
         }
       },
@@ -12204,21 +11967,6 @@
         "太上剑道"
       ],
       "techniques_by_realm": {
-        "xuqi_kaiqiao": {
-          "cuipo": [
-            "浣花剑法",
-            "太上剑经"
-          ],
-          "huti": [
-            "剑心护体"
-          ],
-          "qingling": [
-            "流云步"
-          ],
-          "tiaoxi": [
-            "剑息归元"
-          ]
-        },
         "waijing": {
           "cuipo": [
             "太上剑经",
@@ -12247,20 +11995,6 @@
           ],
           "tiaoxi": [
             "剑意愈体"
-          ]
-        },
-        "chuanshuo_zaohua_bian": {
-          "cuipo": [
-            "截天七剑·通神"
-          ],
-          "huti": [
-            "无上剑障"
-          ],
-          "qingling": [
-            "一剑破空"
-          ],
-          "tiaoxi": [
-            "剑心不灭"
           ]
         }
       },
@@ -12981,20 +12715,6 @@
         "万仙阵影"
       ],
       "techniques_by_realm": {
-        "xuqi_kaiqiao": {
-          "cuipo": [
-            "截教剑法"
-          ],
-          "huti": [
-            "剑气护身"
-          ],
-          "qingling": [
-            "流云遁"
-          ],
-          "tiaoxi": [
-            "剑元调息"
-          ]
-        },
         "waijing": {
           "cuipo": [
             "青萍剑意"
@@ -13021,21 +12741,6 @@
           ],
           "tiaoxi": [
             "上清复元"
-          ]
-        },
-        "chuanshuo_zaohua_bian": {
-          "cuipo": [
-            "截天大道",
-            "诛仙四剑意"
-          ],
-          "huti": [
-            "剑开混沌"
-          ],
-          "qingling": [
-            "纵横诸天"
-          ],
-          "tiaoxi": [
-            "大道长存"
           ]
         }
       },
@@ -17349,20 +17054,6 @@
         "玄黄玲珑意"
       ],
       "techniques_by_realm": {
-        "xuqi_kaiqiao": {
-          "cuipo": [
-            "道门玄法"
-          ],
-          "huti": [
-            "紫气护体"
-          ],
-          "qingling": [
-            "清风步"
-          ],
-          "tiaoxi": [
-            "无为调息"
-          ]
-        },
         "waijing": {
           "cuipo": [
             "一气化三清·初"
@@ -17389,21 +17080,6 @@
           ],
           "tiaoxi": [
             "阴阳调和"
-          ]
-        },
-        "chuanshuo_zaohua_bian": {
-          "cuipo": [
-            "道德大道",
-            "太极图意"
-          ],
-          "huti": [
-            "万法归虚"
-          ],
-          "qingling": [
-            "道化十方"
-          ],
-          "tiaoxi": [
-            "无极复始"
           ]
         }
       },
@@ -18755,20 +18431,6 @@
         "长生青莲"
       ],
       "techniques_by_realm": {
-        "xuqi_kaiqiao": {
-          "cuipo": [
-            "乙木剑气"
-          ],
-          "huti": [
-            "生机护体"
-          ],
-          "qingling": [
-            "木影步"
-          ],
-          "tiaoxi": [
-            "青木回春"
-          ]
-        },
         "waijing": {
           "cuipo": [
             "青帝长生功"
@@ -18795,20 +18457,6 @@
           ],
           "tiaoxi": [
             "生生不息"
-          ]
-        },
-        "chuanshuo_zaohua_bian": {
-          "cuipo": [
-            "建木大道"
-          ],
-          "huti": [
-            "万古长青"
-          ],
-          "qingling": [
-            "岁月穿梭"
-          ],
-          "tiaoxi": [
-            "生机永驻"
           ]
         }
       },
@@ -21198,20 +20846,6 @@
         "大金刚掌"
       ],
       "techniques_by_realm": {
-        "xuqi_kaiqiao": {
-          "cuipo": [
-            "少林罗汉拳"
-          ],
-          "huti": [
-            "金钟罩"
-          ],
-          "qingling": [
-            "禅步"
-          ],
-          "tiaoxi": [
-            "易筋吐纳"
-          ]
-        },
         "waijing": {
           "cuipo": [
             "拈花指",
@@ -21240,20 +20874,6 @@
           ],
           "tiaoxi": [
             "佛光普照"
-          ]
-        },
-        "chuanshuo_zaohua_bian": {
-          "cuipo": [
-            "佛门法印"
-          ],
-          "huti": [
-            "万法不侵"
-          ],
-          "qingling": [
-            "虚空禅步"
-          ],
-          "tiaoxi": [
-            "金身复原"
           ]
         }
       },
@@ -21973,20 +21593,6 @@
         "金帐护体"
       ],
       "techniques_by_realm": {
-        "xuqi_kaiqiao": {
-          "cuipo": [
-            "草原刀术"
-          ],
-          "huti": [
-            "狼皮铁身"
-          ],
-          "qingling": [
-            "逐日步"
-          ],
-          "tiaoxi": [
-            "狂血调息"
-          ]
-        },
         "waijing": {
           "cuipo": [
             "草原杀伐武学"
@@ -22013,20 +21619,6 @@
           ],
           "tiaoxi": [
             "巨灵愈伤"
-          ]
-        },
-        "chuanshuo_zaohua_bian": {
-          "cuipo": [
-            "长生天杀伐印"
-          ],
-          "huti": [
-            "苍穹战体"
-          ],
-          "qingling": [
-            "草原风雷"
-          ],
-          "tiaoxi": [
-            "不灭战血"
           ]
         }
       },
@@ -23135,21 +22727,6 @@
         "洗髓易筋"
       ],
       "techniques_by_realm": {
-        "xuqi_kaiqiao": {
-          "cuipo": [
-            "罗汉拳",
-            "少林棍法"
-          ],
-          "huti": [
-            "金钟罩"
-          ],
-          "qingling": [
-            "少林身法"
-          ],
-          "tiaoxi": [
-            "易筋调息"
-          ]
-        },
         "waijing": {
           "cuipo": [
             "拈花指",
@@ -23177,20 +22754,6 @@
           ],
           "tiaoxi": [
             "佛光愈体"
-          ]
-        },
-        "chuanshuo_zaohua_bian": {
-          "cuipo": [
-            "掌中佛国"
-          ],
-          "huti": [
-            "不动明王身"
-          ],
-          "qingling": [
-            "一苇渡虚"
-          ],
-          "tiaoxi": [
-            "净土复元"
           ]
         }
       },
@@ -24397,20 +23960,6 @@
         "纯阳法身障"
       ],
       "techniques_by_realm": {
-        "xuqi_kaiqiao": {
-          "cuipo": [
-            "纯阳剑法"
-          ],
-          "huti": [
-            "纯阳护体"
-          ],
-          "qingling": [
-            "云鹤步"
-          ],
-          "tiaoxi": [
-            "纯阳吐纳"
-          ]
-        },
         "waijing": {
           "cuipo": [
             "纯阳无极功",
@@ -24439,20 +23988,6 @@
           ],
           "tiaoxi": [
             "道元归宗"
-          ]
-        },
-        "chuanshuo_zaohua_bian": {
-          "cuipo": [
-            "纯阳仙道"
-          ],
-          "huti": [
-            "太极护道"
-          ],
-          "qingling": [
-            "虚空踏风"
-          ],
-          "tiaoxi": [
-            "纯阳不灭"
           ]
         }
       },
@@ -28386,20 +27921,6 @@
         "霸王金身"
       ],
       "techniques_by_realm": {
-        "xuqi_kaiqiao": {
-          "cuipo": [
-            "霸王刀法"
-          ],
-          "huti": [
-            "霸体初成"
-          ],
-          "qingling": [
-            "踏山步"
-          ],
-          "tiaoxi": [
-            "狂战吐纳"
-          ]
-        },
         "waijing": {
           "cuipo": [
             "霸王绝刀·初"
@@ -28426,20 +27947,6 @@
           ],
           "tiaoxi": [
             "战神愈体"
-          ]
-        },
-        "chuanshuo_zaohua_bian": {
-          "cuipo": [
-            "无双霸道"
-          ],
-          "huti": [
-            "万法难折"
-          ],
-          "qingling": [
-            "气吞万里"
-          ],
-          "tiaoxi": [
-            "战意不灭"
           ]
         }
       },
