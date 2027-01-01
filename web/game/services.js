@@ -171,13 +171,41 @@
 
   function openPoiServices(poiId) {
     const poi = poiById(poiId);
+    if (!poi) return false;
+    const gt = window.GameTowns;
+    if (gt && !gt.isLoaded()) {
+      gt.ensureLoaded().then(() => openPoiServices(poiId));
+      return true;
+    }
+    const town = gt ? gt.getTown(poiId, gs().get()) : null;
+    const isWild = Boolean(town && town.tier === "wild_menu");
+    const wildEvents = isWild ? (town.events || []) : [];
     const services = getServicesForPoi(poi);
-    if (!services.length) return false;
+    if (!services.length && !wildEvents.length) return false;
     const here = gs().get().currentPoiId === poiId;
+    const esc = hud().escapeHtml;
+    let bodyHtml = here ? "" : "<p class='service-lock-hint'>抵达后方可使用</p>";
+    if (isWild && town.rumors && town.rumors.length) {
+      const rm = town.rumors[0];
+      bodyHtml += "<p class='town-wild-rumor-box'><span class='town-rumor-tag'>" + esc(rm.tag || "见闻") + "</span>" + esc(rm.text) + "</p>";
+    }
+    const wildChoices = (here && wildEvents.length) ? wildEvents.map(ev => ({
+      label: ev.title,
+      icon: "compass",
+      tag: ev.doneToday ? "今日已了" : (ev.tag || "同人原创"),
+      disabled: ev.doneToday,
+      onClick: () => window.GameTownView && window.GameTownView.openTownEventModal(poi.id, ev.id, () => openPoiServices(poi.id))
+    })) : [];
+    const baseHereChoices = here ? (
+      isWild ? wildChoices.concat(hanhaiChoicesFor(poi, null)) :
+      [{ label: "地域特产商行（跑商买卖）", icon: "silver", tag: "低买高卖", onClick: () => window.GameTrade && window.GameTrade.openMarketModal(poi.id, () => openPoiServices(poi.id)) }]
+        .concat(window.GameTaiko && window.GameTaiko.isBoardEligiblePoi(poi) ? [{ label: "城镇委托板（接取 / 交差）", icon: "scroll", tag: "每3日刷新", onClick: () => window.GameTaiko.openCommissionBoard(poi.id, () => openPoiServices(poi.id)) }] : [])
+        .concat(hanhaiChoicesFor(poi, null))
+    ) : [];
     hud().openEventModal({
       variant: "services", title: poi.name,
-      body: here ? "" : "<p class='service-lock-hint'>抵达后方可使用</p>",
-      choices: (here ? [{ label: "地域特产商行（跑商买卖）", icon: "silver", tag: "低买高卖", onClick: () => window.GameTrade && window.GameTrade.openMarketModal(poi.id, () => openPoiServices(poi.id)) }].concat(window.GameTaiko && window.GameTaiko.isBoardEligiblePoi(poi) ? [{ label: "城镇委托板（接取 / 交差）", icon: "scroll", tag: "每3日刷新", onClick: () => window.GameTaiko.openCommissionBoard(poi.id, () => openPoiServices(poi.id)) }] : []).concat(hanhaiChoicesFor(poi, null)) : []).concat(services.map(service => ({
+      body: bodyHtml,
+      choices: baseHereChoices.concat(services.map(service => ({
         ...service, disabled: !here, onClick: () => openService(poi, service.id)
       })).concat(here ? [] : [{
         label: "启程前往", icon: "compass",
