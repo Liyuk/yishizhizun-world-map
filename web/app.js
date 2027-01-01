@@ -64,7 +64,7 @@
     adj.get(rt.to).push({ to: rt.from, rt });
   });
 
-  const ASSET_VER = "817";
+  const ASSET_VER = "818";
   const VOL_STORAGE_KEY = "yszz_vol";
   const SEAL_STORAGE_KEY = "yszz_seals_v1";
   const FEATURES = window.YSZZ_FEATURES || { loreQuotes: {}, samsaraMissions: [], karmaWeave: {} };
