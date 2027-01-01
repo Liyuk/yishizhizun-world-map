@@ -156,75 +156,127 @@ body.plane-underworld #map {
 .hud-btn.accent { background: linear-gradient(180deg, #b8362a 0%, #832018 100%); border-color: var(--gold); color: #fff; }
 .hud-btn.active { background: var(--gold); color: #1a120b; border-color: #fff2cc; }
 
-/* WoW Argus-Invasion Style Celestial Rift Portals */
+/* 乾坤仪轨仙金画框 & Bespoke Celestial Portal Bezels */
+.map-astrolabe-frame {
+  pointer-events: none !important;
+  overflow: visible !important;
+  filter: drop-shadow(0 8px 22px rgba(8, 4, 2, 0.58));
+}
 @keyframes portalSpinCW { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 @keyframes portalSpinCCW { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
 @keyframes portalPulseRift {
-  0%, 100% { transform: scale(0.96); opacity: 0.78; }
+  0%, 100% { transform: scale(0.95); opacity: 0.78; }
   50% { transform: scale(1.06); opacity: 1; }
 }
 .wow-portal {
   position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  transform: translate(-50%, -50%); cursor: pointer; transition: transform 0.24s cubic-bezier(.22,1,.36,1);
+  transform: translate(-50%, -50%); cursor: pointer;
+  transition: transform 0.24s cubic-bezier(.22,1,.36,1), filter 0.24s ease;
 }
-.wow-portal:hover { transform: translate(-50%, -50%) scale(1.10); z-index: 9500; }
+.wow-portal:hover { transform: translate(-50%, -50%) scale(1.09); z-index: 9500; }
 .portal-rift-breach {
-  position: absolute; inset: -42px; border-radius: 50%; pointer-events: none;
-  filter: blur(22px); opacity: 0.85; animation: portalPulseRift 5.2s ease-in-out infinite;
+  position: absolute; inset: -44px; border-radius: 50%; pointer-events: none;
+  filter: blur(22px); opacity: 0.88; animation: portalPulseRift 5.2s ease-in-out infinite;
 }
 .wow-portal.orb-heaven .portal-rift-breach {
-  background: radial-gradient(circle, rgba(255,232,162,0.88) 0%, rgba(214,172,82,0.44) 42%, rgba(168,128,46,0.12) 70%, transparent 82%);
+  background: radial-gradient(circle, rgba(255,238,176,0.90) 0%, rgba(214,172,82,0.48) 38%, rgba(102,192,158,0.22) 64%, transparent 82%);
 }
 .wow-portal.orb-cosmos .portal-rift-breach {
-  background: radial-gradient(circle, rgba(110,178,255,0.88) 0%, rgba(44,86,168,0.46) 44%, rgba(24,42,96,0.14) 72%, transparent 84%);
+  background: radial-gradient(circle, rgba(110,178,255,0.88) 0%, rgba(92,78,196,0.44) 44%, rgba(24,42,96,0.16) 72%, transparent 84%);
 }
 .wow-portal.orb-underworld .portal-rift-breach {
-  background: radial-gradient(circle, rgba(218,62,48,0.86) 0%, rgba(124,22,26,0.52) 44%, rgba(36,10,16,0.16) 72%, transparent 84%);
+  background: radial-gradient(circle, rgba(224,58,44,0.88) 0%, rgba(124,20,24,0.56) 44%, rgba(36,8,14,0.18) 72%, transparent 84%);
 }
 .wow-portal.orb-real .portal-rift-breach {
-  background: radial-gradient(circle, rgba(232,194,118,0.80) 0%, rgba(142,100,46,0.38) 46%, transparent 78%);
+  background: radial-gradient(circle, rgba(232,194,118,0.82) 0%, rgba(142,100,46,0.40) 46%, transparent 78%);
 }
 .portal-vortex {
-  position: absolute; inset: -16px; border-radius: 50%; pointer-events: none;
-  opacity: 0.68; mix-blend-mode: screen; animation: portalSpinCW 18s linear infinite;
+  position: absolute; inset: -18px; border-radius: 50%; pointer-events: none;
+  opacity: 0.65; mix-blend-mode: screen; animation: portalSpinCW 20s linear infinite;
 }
 .wow-portal.orb-heaven .portal-vortex {
-  background: conic-gradient(from 0deg, transparent 0deg, rgba(255,238,184,0.65) 55deg, transparent 120deg, rgba(230,188,96,0.48) 210deg, transparent 285deg, rgba(255,244,204,0.55) 330deg, transparent 360deg);
+  background: conic-gradient(from 0deg, transparent 0deg, rgba(255,244,196,0.72) 55deg, transparent 120deg, rgba(112,216,182,0.42) 205deg, transparent 285deg, rgba(255,236,164,0.58) 330deg, transparent 360deg);
 }
 .wow-portal.orb-cosmos .portal-vortex {
   background: conic-gradient(from 0deg, transparent 0deg, rgba(128,196,255,0.72) 50deg, transparent 125deg, rgba(154,118,255,0.52) 205deg, transparent 280deg, rgba(96,174,255,0.62) 335deg, transparent 360deg);
 }
 .wow-portal.orb-underworld .portal-vortex {
-  background: conic-gradient(from 0deg, transparent 0deg, rgba(240,86,64,0.72) 52deg, transparent 125deg, rgba(182,36,44,0.58) 215deg, transparent 285deg, rgba(255,112,72,0.55) 338deg, transparent 360deg);
+  background: conic-gradient(from 0deg, transparent 0deg, rgba(242,84,60,0.76) 52deg, transparent 125deg, rgba(182,32,40,0.62) 215deg, transparent 285deg, rgba(255,108,68,0.56) 338deg, transparent 360deg);
 }
 .wow-portal.orb-real .portal-vortex {
   background: conic-gradient(from 0deg, transparent 0deg, rgba(240,206,128,0.60) 60deg, transparent 140deg, rgba(210,164,84,0.46) 240deg, transparent 360deg);
 }
 .portal-astrolabe {
-  position: absolute; inset: -14px; width: calc(100% + 28px); height: calc(100% + 28px);
-  pointer-events: none; overflow: visible;
+  position: absolute; inset: -16px; width: calc(100% + 32px); height: calc(100% + 32px);
+  pointer-events: none; overflow: visible; z-index: 3;
 }
-.portal-astrolabe .astro-outer { transform-origin: 100px 100px; animation: portalSpinCW 42s linear infinite; }
-.portal-astrolabe .astro-inner { transform-origin: 100px 100px; animation: portalSpinCCW 26s linear infinite; }
+.portal-astrolabe.bezel-heaven { filter: drop-shadow(0 0 8px rgba(255,222,126,0.55)); }
+.portal-astrolabe.bezel-cosmos { filter: drop-shadow(0 0 8px rgba(108,176,255,0.48)); }
+.portal-astrolabe.bezel-underworld { filter: drop-shadow(0 0 9px rgba(232,68,52,0.58)); }
+.portal-astrolabe .astro-outer { transform-origin: 120px 120px; animation: portalSpinCW 58s linear infinite; }
+.portal-astrolabe .astro-mid { transform-origin: 120px 120px; animation: portalSpinCCW 42s linear infinite; }
+.portal-astrolabe .astro-inner { transform-origin: 120px 120px; animation: portalSpinCCW 28s linear infinite; }
 .portal-frame {
-  position: relative; border-radius: 50%; overflow: hidden;
-  border: 2.5px solid rgba(226,188,108,0.88);
-  -webkit-mask-image: radial-gradient(circle, #000 68%, rgba(0,0,0,0.82) 86%, transparent 100%);
-  mask-image: radial-gradient(circle, #000 68%, rgba(0,0,0,0.82) 86%, transparent 100%);
-  box-shadow: 0 0 26px rgba(20,12,6,0.65), inset 0 0 22px rgba(0,0,0,0.45);
+  position: relative; border-radius: 50%; overflow: hidden; z-index: 2;
+  border: 2.5px solid rgba(236,198,118,0.94);
+  box-shadow: 0 0 24px rgba(18,10,4,0.72), inset 0 0 18px rgba(0,0,0,0.48);
 }
-.wow-portal.orb-cosmos .portal-frame { border-color: rgba(138,196,255,0.92); box-shadow: 0 0 28px rgba(48,118,224,0.55), inset 0 0 18px rgba(0,0,0,0.45); }
-.wow-portal.orb-underworld .portal-frame { border-color: rgba(232,88,72,0.92); box-shadow: 0 0 28px rgba(196,42,36,0.58), inset 0 0 20px rgba(0,0,0,0.52); }
+.wow-portal.orb-heaven .portal-frame {
+  border-color: rgba(252,226,144,0.96);
+  box-shadow: 0 0 26px rgba(242,202,102,0.56), inset 0 0 16px rgba(42,32,12,0.34);
+}
+.wow-portal.orb-cosmos .portal-frame {
+  border-color: rgba(212,172,96,0.94);
+  box-shadow: 0 0 28px rgba(56,120,232,0.58), inset 0 0 20px rgba(8,14,34,0.55);
+}
+.wow-portal.orb-underworld .portal-frame {
+  border-color: rgba(228,82,66,0.94);
+  box-shadow: 0 0 30px rgba(196,38,32,0.62), inset 0 0 22px rgba(22,4,6,0.62);
+}
 .portal-frame img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.06); }
 .portal-ribbon {
-  position: relative; margin-top: -14px; padding: 3px 13px; border-radius: 12px; text-align: center;
-  background: rgba(18,12,8,0.94); border: 1px solid rgba(222,182,102,0.90);
-  box-shadow: 0 4px 16px rgba(0,0,0,0.58); backdrop-filter: blur(6px); white-space: nowrap;
+  position: relative; z-index: 4; margin-top: -20px; padding: 3px 15px; border-radius: 4px; text-align: center;
+  background: linear-gradient(180deg, rgba(38,26,16,0.96) 0%, rgba(18,12,8,0.98) 100%);
+  border: 1.5px solid #e2bc6b;
+  box-shadow: 0 5px 16px rgba(0,0,0,0.68), inset 0 0 0 1px rgba(255,238,184,0.22);
+  backdrop-filter: blur(6px); white-space: nowrap;
 }
-.wow-portal.orb-cosmos .portal-ribbon { border-color: rgba(138,196,255,0.90); background: rgba(12,20,38,0.94); }
-.wow-portal.orb-underworld .portal-ribbon { border-color: rgba(232,96,80,0.90); background: rgba(30,12,14,0.94); }
-.portal-ribbon strong { display: block; font-size: 12px; color: var(--gold-bright); line-height: 1.25; letter-spacing: 0.6px; }
-.portal-ribbon small { display: block; font-size: 9px; color: var(--ivory-muted); line-height: 1.15; }
+.portal-ribbon::before, .portal-ribbon::after {
+  content: ""; position: absolute; top: 50%; width: 5px; height: 5px;
+  transform: translateY(-50%) rotate(45deg);
+  background: #f3d27d; border: 1px solid #3c2612;
+}
+.portal-ribbon::before { left: -3.5px; }
+.portal-ribbon::after { right: -3.5px; }
+.wow-portal.orb-heaven .portal-ribbon {
+  background: linear-gradient(180deg, rgba(24,52,44,0.96) 0%, rgba(14,30,26,0.98) 100%);
+  border-color: #f3d37e;
+  box-shadow: 0 5px 18px rgba(0,0,0,0.65), 0 0 12px rgba(242,208,118,0.32), inset 0 0 0 1px rgba(132,226,194,0.35);
+}
+.wow-portal.orb-cosmos .portal-ribbon {
+  background: linear-gradient(180deg, rgba(20,30,54,0.96) 0%, rgba(10,16,32,0.98) 100%);
+  border-color: #d8ad5e;
+  box-shadow: 0 5px 18px rgba(0,0,0,0.68), 0 0 12px rgba(96,164,255,0.32), inset 0 0 0 1px rgba(138,196,255,0.28);
+}
+.wow-portal.orb-underworld .portal-ribbon {
+  margin-top: -26px;
+  background: linear-gradient(180deg, rgba(44,14,16,0.97) 0%, rgba(20,8,9,0.99) 100%);
+  border-color: #d84c3e;
+  box-shadow: 0 5px 18px rgba(0,0,0,0.72), 0 0 14px rgba(212,56,42,0.36), inset 0 0 0 1px rgba(255,112,92,0.25);
+}
+.wow-portal.orb-underworld .portal-ribbon::before,
+.wow-portal.orb-underworld .portal-ribbon::after { background: #ff6e5a; border-color: #2c0c0c; }
+.wow-portal.orb-cosmos .portal-ribbon::before,
+.wow-portal.orb-cosmos .portal-ribbon::after { background: #9bd0ff; border-color: #162440; }
+.portal-ribbon strong { display: block; font-size: 12px; color: var(--gold-bright); line-height: 1.25; letter-spacing: 1px; }
+.wow-portal.orb-underworld .portal-ribbon strong { color: #ffcfc4; }
+.portal-ribbon small { display: block; font-size: 9px; color: var(--ivory-muted); line-height: 1.15; letter-spacing: 0.4px; }
+@media (prefers-reduced-motion: reduce) {
+  .portal-rift-breach, .portal-vortex,
+  .portal-astrolabe .astro-outer, .portal-astrolabe .astro-mid, .portal-astrolabe .astro-inner {
+    animation: none !important;
+  }
+}
 
 /* Canon enrichment chips inside dossier cards */
 .mentions-badge {
@@ -661,11 +713,14 @@ a.figure-chip:hover {
 
 /* Sprites, Props, Travelers & Animations */
 .bldg-icon-wrap, .prop-icon-wrap, .zone-title-wrap, .jump-icon-wrap { background: transparent !important; border: none !important; }
+.bldg-icon-wrap { pointer-events: none !important; }
+.bldg-icon-wrap:hover { z-index: 9500 !important; }
 .bldg-node {
   display: flex; flex-direction: column; align-items: center; transform: translate(-50%, -68%);
-  cursor: pointer; width: max-content; transition: transform 0.15s ease, opacity 0.16s ease;
+  cursor: pointer; width: max-content; pointer-events: none;
+  transition: transform 0.15s ease, opacity 0.16s ease;
 }
-.bldg-sprite { display: block; object-fit: contain; filter: drop-shadow(0 1px 2px rgba(42,26,12,0.20)); }
+.bldg-sprite { display: block; object-fit: contain; pointer-events: auto; cursor: pointer; filter: drop-shadow(0 1px 2px rgba(42,26,12,0.20)); }
 .bldg-node:hover { z-index: 9999 !important; transform: translate(-50%, -76%) scale(1.16); }
 .bldg-node:hover .bldg-sprite { filter: drop-shadow(0 0 10px rgba(242,198,86,0.96)) drop-shadow(0 6px 12px rgba(32,18,8,0.55)); }
 .bldg-node.state-damaged .bldg-sprite { filter: drop-shadow(0 0 6px rgba(200,50,36,0.75)); }
@@ -676,6 +731,14 @@ a.figure-chip:hover {
   margin-top: -3px; padding: 1px 6px; background: rgba(248,240,222,0.94);
   border: 1px solid rgba(72,50,28,0.55); border-radius: 3px; color: #2b1d11;
   font-size: 10.5px; font-weight: 700; white-space: nowrap; box-shadow: 0 1px 3px rgba(0,0,0,0.22);
+  pointer-events: auto; cursor: pointer;
+}
+body.zoom-overview .bldg-label {
+  font-size: 9.5px; padding: 1px 5px; max-width: 112px;
+  overflow: hidden; text-overflow: ellipsis; margin-top: -2px;
+}
+body.zoom-overview .bldg-node:hover .bldg-label {
+  max-width: none; overflow: visible;
 }
 .bldg-node.has-interior .bldg-label { border-color: var(--cinnabar); color: var(--cinnabar); }
 .bldg-node.is-l2-hub .bldg-label {

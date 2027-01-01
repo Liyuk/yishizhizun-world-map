@@ -494,13 +494,292 @@
     if (!keepSelection) layerSelection.clearLayers();
   }
 
+  function buildAstrolabeFrameSvg() {
+    const NS = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    svg.setAttribute("preserveAspectRatio", "none");
+    svg.setAttribute("overflow", "visible");
+    svg.setAttribute("aria-hidden", "true");
+    svg.style.pointerEvents = "none";
+    svg.style.overflow = "visible";
+
+    // Build repeating celestial degree tick marks & 28-mansion/Bagua rail markers
+    const topBotTicks = [];
+    for (let x = 160; x <= W - 160; x += 64) {
+      const major = (x - 160) % 256 === 0;
+      const len = major ? 18 : 9;
+      const sw = major ? 4 : 2;
+      const col = major ? "#f3d589" : "#b88d48";
+      topBotTicks.push(`<line x1="${x}" y1="${-28}" x2="${x}" y2="${-28 + len}" stroke="${col}" stroke-width="${sw}" opacity="${major ? 0.92 : 0.62}"/>`);
+      topBotTicks.push(`<line x1="${x}" y1="${H + 28}" x2="${x}" y2="${H + 28 - len}" stroke="${col}" stroke-width="${sw}" opacity="${major ? 0.92 : 0.62}"/>`);
+      if (major && x > 320 && x < W - 320) {
+        topBotTicks.push(`<circle cx="${x}" cy="${-38}" r="4.5" fill="#70c8ad" stroke="#f3d589" stroke-width="1.8" opacity="0.88"/>`);
+        topBotTicks.push(`<circle cx="${x}" cy="${H + 38}" r="4.5" fill="#70c8ad" stroke="#f3d589" stroke-width="1.8" opacity="0.88"/>`);
+      }
+    }
+    const sideTicks = [];
+    for (let y = 160; y <= H - 160; y += 64) {
+      const major = (y - 160) % 256 === 0;
+      const len = major ? 18 : 9;
+      const sw = major ? 4 : 2;
+      const col = major ? "#f3d589" : "#b88d48";
+      sideTicks.push(`<line x1="${-28}" y1="${y}" x2="${-28 + len}" y2="${y}" stroke="${col}" stroke-width="${sw}" opacity="${major ? 0.92 : 0.62}"/>`);
+      sideTicks.push(`<line x1="${W + 28}" y1="${y}" x2="${W + 28 - len}" y2="${y}" stroke="${col}" stroke-width="${sw}" opacity="${major ? 0.92 : 0.62}"/>`);
+      if (major && y > 320 && y < H - 320) {
+        sideTicks.push(`<circle cx="${-38}" cy="${y}" r="4.5" fill="#70c8ad" stroke="#f3d589" stroke-width="1.8" opacity="0.88"/>`);
+        sideTicks.push(`<circle cx="${W + 38}" cy="${y}" r="4.5" fill="#70c8ad" stroke="#f3d589" stroke-width="1.8" opacity="0.88"/>`);
+      }
+    }
+
+    const cornerBracket = (cx, cy, sx, sy) => `
+      <g transform="translate(${cx},${cy}) scale(${sx},${sy})">
+        <!-- Heavy mechanical bronze corner flange -->
+        <path d="M -52,-52 L 240,-52 L 266,-26 L 266,4 L 22,4 L 4,22 L 4,266 L -26,266 L -52,240 Z"
+              fill="url(#frameBronze)" stroke="#f0cc79" stroke-width="4" stroke-linejoin="round"/>
+        <!-- Inner recessed gilded bevel plate -->
+        <path d="M -38,-38 L 220,-38 L 242,-16 L 14,-16 L -16,14 L -16,242 L -38,220 Z"
+              fill="#22160c" fill-opacity="0.72" stroke="url(#frameGold)" stroke-width="2.6"/>
+        <!-- Auspicious cloud (祥云) scroll filigree -->
+        <path d="M 38,-22 C 62,-44 96,-34 108,-16 C 122,-32 152,-30 166,-14"
+              fill="none" stroke="#f4d68c" stroke-width="3.2" stroke-linecap="round" opacity="0.9"/>
+        <path d="M -22,38 C -44,62 -34,96 -16,108 C -32,122 -30,152 -14,166"
+              fill="none" stroke="#f4d68c" stroke-width="3.2" stroke-linecap="round" opacity="0.9"/>
+        <!-- Corner celestial hinge medallion & jade cabochon -->
+        <circle cx="-18" cy="-18" r="30" fill="url(#frameBronze)" stroke="#f7dc94" stroke-width="4"/>
+        <circle cx="-18" cy="-18" r="20" fill="none" stroke="#c89e4e" stroke-width="2" stroke-dasharray="5 4"/>
+        <circle cx="-18" cy="-18" r="12" fill="url(#frameJade)" stroke="#f8e3a8" stroke-width="2.5"/>
+        <circle cx="-22" cy="-22" r="3.5" fill="#d9fff0" opacity="0.82"/>
+        <!-- Rivets -->
+        <circle cx="52" cy="-40" r="4" fill="#f7dc94" stroke="#3c2612" stroke-width="1.5"/>
+        <circle cx="198" cy="-40" r="4" fill="#f7dc94" stroke="#3c2612" stroke-width="1.5"/>
+        <circle cx="-40" cy="52" r="4" fill="#f7dc94" stroke="#3c2612" stroke-width="1.5"/>
+        <circle cx="-40" cy="198" r="4" fill="#f7dc94" stroke="#3c2612" stroke-width="1.5"/>
+      </g>`;
+
+    const edgeClasp = (x, y, rot, col) => `
+      <g transform="translate(${x},${y}) rotate(${rot})">
+        <path d="M -180,-34 L 180,-34 L 154,8 L -154,8 Z" fill="url(#frameBronze)" stroke="${col}" stroke-width="3.2"/>
+        <path d="M -126,-24 L 126,-24 L 106,0 L -106,0 Z" fill="#1e140c" fill-opacity="0.72" stroke="${col}" stroke-width="1.8" opacity="0.9"/>
+        <circle cx="-132" cy="-14" r="5" fill="${col}"/>
+        <circle cx="132" cy="-14" r="5" fill="${col}"/>
+      </g>`;
+
+    svg.innerHTML = `
+      <defs>
+        <linearGradient id="frameBronze" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#2c1d11"/>
+          <stop offset="28%" stop-color="#75552d"/>
+          <stop offset="52%" stop-color="#b08a49"/>
+          <stop offset="76%" stop-color="#5d4020"/>
+          <stop offset="100%" stop-color="#291a0f"/>
+        </linearGradient>
+        <linearGradient id="frameGold" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#8e6426"/>
+          <stop offset="25%" stop-color="#f2d282"/>
+          <stop offset="50%" stop-color="#fff2c4"/>
+          <stop offset="75%" stop-color="#dfb562"/>
+          <stop offset="100%" stop-color="#8e6426"/>
+        </linearGradient>
+        <radialGradient id="frameJade" cx="38%" cy="35%" r="65%">
+          <stop offset="0%" stop-color="#9be8ce"/>
+          <stop offset="48%" stop-color="#3c8d75"/>
+          <stop offset="100%" stop-color="#194438"/>
+        </radialGradient>
+      </defs>
+      <!-- Outer drop bevel & heavy antique bronze frame -->
+      <rect x="-46" y="-46" width="${W + 92}" height="${H + 92}" rx="8" fill="none" stroke="#180f08" stroke-width="24" opacity="0.88"/>
+      <rect x="-26" y="-26" width="${W + 52}" height="${H + 52}" rx="4" fill="none" stroke="url(#frameBronze)" stroke-width="46"/>
+      <!-- Recessed dark-bronze coordinate channel -->
+      <rect x="-26" y="-26" width="${W + 52}" height="${H + 52}" fill="none" stroke="#23160c" stroke-width="22" opacity="0.72"/>
+      <!-- Engraved astrolabe degree ring rails -->
+      <rect x="-38" y="-38" width="${W + 76}" height="${H + 76}" fill="none" stroke="url(#frameGold)" stroke-width="3.6" opacity="0.92"/>
+      <rect x="-14" y="-14" width="${W + 28}" height="${H + 28}" fill="none" stroke="#c79e52" stroke-width="2" stroke-dasharray="14 8" opacity="0.72"/>
+      <!-- Inner crisp gilded hairline bordering original map canvas -->
+      <rect x="0" y="0" width="${W}" height="${H}" fill="none" stroke="#f0cd7e" stroke-width="5" opacity="0.96"/>
+      <rect x="6" y="6" width="${W - 12}" height="${H - 12}" fill="none" stroke="#3c2612" stroke-width="3" opacity="0.65"/>
+      <!-- Repeating degree ticks & jade constellation studs -->
+      <g>${topBotTicks.join("")}${sideTicks.join("")}</g>
+      <!-- Mid-edge celestial meridian clasps -->
+      ${edgeClasp(W * 0.5, -18, 0, "#f0cd7e")}
+      ${edgeClasp(W * 0.5, H + 18, 180, "#e25d4e")}
+      ${edgeClasp(-18, H * 0.5, -90, "#f0cd7e")}
+      ${edgeClasp(W + 18, H * 0.5, 90, "#8ac4ff")}
+      <!-- Four heavy mechanical bronze & jade corner brackets -->
+      ${cornerBracket(0, 0, 1, 1)}
+      ${cornerBracket(W, 0, -1, 1)}
+      ${cornerBracket(0, H, 1, -1)}
+      ${cornerBracket(W, H, -1, -1)}
+    `;
+    return svg;
+  }
+
+  function buildPortalBezelSvg(pk) {
+    if (pk === "heaven") {
+      // 玄门大阵·通天结界：金玉双环 + 八卦卦象 + 祥云符纹
+      const trigrams = ["☰", "☱", "☲", "☳", "☴", "☵", "☶", "☷"];
+      const trigramNodes = trigrams.map((g, i) => {
+        const a = (i * 45 - 90) * Math.PI / 180;
+        const x = (120 + Math.cos(a) * 97).toFixed(1);
+        const y = (120 + Math.sin(a) * 97).toFixed(1);
+        return `<text x="${x}" y="${y}" transform="rotate(${i * 45} ${x} ${y})" text-anchor="middle" dominant-baseline="central" font-size="13.5" font-weight="700" fill="#fff0be" stroke="#5b3e14" stroke-width="0.6" opacity="0.96">${g}</text>`;
+      }).join("");
+      const lotusStuds = [0, 45, 90, 135, 180, 225, 270, 315].map((deg) =>
+        `<polygon points="120,27 124,35 120,41 116,35" transform="rotate(${deg} 120 120)" fill="${deg % 90 === 0 ? "#85e3c6" : "#f7db8f"}" stroke="#3b260c" stroke-width="0.9"/>`
+      ).join("");
+      return `<svg class="portal-astrolabe bezel-heaven" viewBox="0 0 240 240" aria-hidden="true">
+        <defs>
+          <linearGradient id="bhGold" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fff4c8"/><stop offset="45%" stop-color="#e3b659"/><stop offset="100%" stop-color="#7c551c"/>
+          </linearGradient>
+          <linearGradient id="bhJade" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#aef4dc"/><stop offset="50%" stop-color="#459d82"/><stop offset="100%" stop-color="#1e4d3f"/>
+          </linearGradient>
+        </defs>
+        <!-- Outer rotating Bagua golden-jade seal ring -->
+        <g class="astro-outer">
+          <circle cx="120" cy="120" r="108" fill="none" stroke="url(#bhGold)" stroke-width="2.2" stroke-dasharray="14 6 3 6" opacity="0.88"/>
+          <circle cx="120" cy="120" r="97" fill="none" stroke="#1e3c34" stroke-opacity="0.72" stroke-width="17"/>
+          <circle cx="120" cy="120" r="105.5" fill="none" stroke="url(#bhJade)" stroke-width="2.2"/>
+          <circle cx="120" cy="120" r="88.5" fill="none" stroke="url(#bhGold)" stroke-width="2.4"/>
+          ${trigramNodes}
+        </g>
+        <!-- Counter-rotating inner cloud-scroll & lotus-diamond ring -->
+        <g class="astro-inner">
+          <circle cx="120" cy="120" r="82" fill="none" stroke="#f7e2a2" stroke-width="1.3" stroke-dasharray="5 5" opacity="0.85"/>
+          <circle cx="120" cy="120" r="78" fill="none" stroke="url(#bhJade)" stroke-width="1.6" opacity="0.75"/>
+          ${lotusStuds}
+        </g>
+        <!-- Static cardinal celestial anchors -->
+        <g class="astro-static" fill="none" stroke="url(#bhGold)">
+          <polygon points="120,2 126,15 114,15" fill="#fff0be" stroke="#5b3e14" stroke-width="1"/>
+          <polygon points="120,238 126,225 114,225" fill="#fff0be" stroke="#5b3e14" stroke-width="1"/>
+          <polygon points="2,120 15,126 15,114" fill="#fff0be" stroke="#5b3e14" stroke-width="1"/>
+          <polygon points="238,120 225,126 225,114" fill="#fff0be" stroke="#5b3e14" stroke-width="1"/>
+        </g>
+      </svg>`;
+    }
+
+    if (pk === "cosmos") {
+      // 浑天仪轨·星海透镜：古铜齿轮 + 刻度星环 + 浑天经纬指针
+      const gearTeeth = [];
+      for (let i = 0; i < 40; i++) {
+        const deg = i * 9;
+        gearTeeth.push(`<rect x="117.6" y="4" width="4.8" height="${i % 5 === 0 ? 11 : 7}" rx="0.8" transform="rotate(${deg} 120 120)" fill="${i % 5 === 0 ? "#e6be72" : "#9c7440"}" stroke="#2c1d10" stroke-width="0.6"/>`);
+      }
+      const ticks = [];
+      for (let i = 0; i < 72; i++) {
+        const deg = i * 5;
+        const major = i % 6 === 0;
+        ticks.push(`<line x1="120" y1="${major ? 22 : 25}" x2="120" y2="30" transform="rotate(${deg} 120 120)" stroke="${major ? "#9fd0ff" : "#d8b068"}" stroke-width="${major ? 1.8 : 0.9}" opacity="${major ? 0.95 : 0.65}"/>`);
+      }
+      return `<svg class="portal-astrolabe bezel-cosmos" viewBox="0 0 240 240" aria-hidden="true">
+        <defs>
+          <linearGradient id="bcBronze" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#f0cb82"/><stop offset="40%" stop-color="#9b6e35"/><stop offset="78%" stop-color="#5b3e1d"/><stop offset="100%" stop-color="#d2a458"/>
+          </linearGradient>
+        </defs>
+        <!-- Outer clockwork bronze gear teeth ring -->
+        <g class="astro-outer">
+          ${gearTeeth.join("")}
+          <circle cx="120" cy="120" r="103" fill="none" stroke="url(#bcBronze)" stroke-width="8"/>
+          <circle cx="120" cy="120" r="107" fill="none" stroke="#f5dc9f" stroke-width="1.2" opacity="0.85"/>
+          <circle cx="120" cy="120" r="99" fill="none" stroke="#2d1f12" stroke-width="1.6"/>
+        </g>
+        <!-- Mid degree-notch ring & constellation markers -->
+        <g class="astro-mid">
+          <circle cx="120" cy="120" r="94" fill="none" stroke="#182238" stroke-opacity="0.78" stroke-width="10"/>
+          <circle cx="120" cy="120" r="98" fill="none" stroke="url(#bcBronze)" stroke-width="1.5"/>
+          <circle cx="120" cy="120" r="89" fill="none" stroke="#85c1ff" stroke-width="1.2" stroke-dasharray="6 4 2 4" opacity="0.85"/>
+          ${ticks.join("")}
+        </g>
+        <!-- Inner counter-rotating oblique armillary meridian arcs -->
+        <g class="astro-inner" fill="none">
+          <ellipse cx="120" cy="120" rx="82" ry="30" transform="rotate(28 120 120)" stroke="#8ec8ff" stroke-width="1" stroke-dasharray="5 5" opacity="0.62"/>
+          <ellipse cx="120" cy="120" rx="82" ry="30" transform="rotate(-34 120 120)" stroke="#d9b468" stroke-width="1" opacity="0.52"/>
+          <circle cx="120" cy="120" r="81" stroke="url(#bcBronze)" stroke-width="2" stroke-dasharray="16 8"/>
+        </g>
+        <!-- Static cardinal astrolabe pointers & star jewels -->
+        <g class="astro-static">
+          <polygon points="120,0 126,18 120,14 114,18" fill="#9fd0ff" stroke="#1b2b4a" stroke-width="1"/>
+          <polygon points="120,240 126,222 120,226 114,222" fill="#9fd0ff" stroke="#1b2b4a" stroke-width="1"/>
+          <polygon points="0,120 18,126 14,120 18,114" fill="#9fd0ff" stroke="#1b2b4a" stroke-width="1"/>
+          <polygon points="240,120 222,126 226,120 222,114" fill="#9fd0ff" stroke="#1b2b4a" stroke-width="1"/>
+          <circle cx="48" cy="48" r="4" fill="#a8d4ff" stroke="#2c1d10" stroke-width="1.2"/>
+          <circle cx="192" cy="48" r="4" fill="#a8d4ff" stroke="#2c1d10" stroke-width="1.2"/>
+          <circle cx="48" cy="192" r="4" fill="#a8d4ff" stroke="#2c1d10" stroke-width="1.2"/>
+          <circle cx="192" cy="192" r="4" fill="#a8d4ff" stroke="#2c1d10" stroke-width="1.2"/>
+        </g>
+      </svg>`;
+    }
+
+    if (pk === "underworld") {
+      // 幽冥封印·九幽大阵：乌铁棘刺 + 血红符文 + 镇压断链
+      const spikes = [];
+      for (let i = 0; i < 12; i++) {
+        const deg = i * 30;
+        const len = i % 2 === 0 ? 18 : 11;
+        spikes.push(`<polygon points="120,${18 - len} 126,22 120,28 114,22" transform="rotate(${deg} 120 120)" fill="url(#buIron)" stroke="#e05344" stroke-width="${i % 2 === 0 ? 1.1 : 0.7}"/>`);
+      }
+      const runes = ["幽", "冥", "煞", "狱", "轮", "劫", "鬼", "封"];
+      const runeNodes = runes.map((ch, i) => {
+        const a = (i * 45 - 90) * Math.PI / 180;
+        const x = (120 + Math.cos(a) * 96).toFixed(1);
+        const y = (120 + Math.sin(a) * 96).toFixed(1);
+        return `<text x="${x}" y="${y}" transform="rotate(${i * 45} ${x} ${y})" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="800" fill="#ff7362" opacity="0.95">${ch}</text>`;
+      }).join("");
+      return `<svg class="portal-astrolabe bezel-underworld" viewBox="0 0 240 240" aria-hidden="true">
+        <defs>
+          <linearGradient id="buIron" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#5a433d"/><stop offset="45%" stop-color="#261918"/><stop offset="100%" stop-color="#120b0b"/>
+          </linearGradient>
+        </defs>
+        <!-- Outer rotating dark-iron & glowing crimson rune ring -->
+        <g class="astro-outer">
+          ${spikes.join("")}
+          <circle cx="120" cy="120" r="96" fill="none" stroke="url(#buIron)" stroke-width="18"/>
+          <circle cx="120" cy="120" r="105" fill="none" stroke="#c83d30" stroke-width="2" stroke-dasharray="18 6"/>
+          <circle cx="120" cy="120" r="87" fill="none" stroke="#e45344" stroke-width="1.8"/>
+          ${runeNodes}
+        </g>
+        <!-- Counter-rotating jagged seal arc -->
+        <g class="astro-inner" fill="none">
+          <circle cx="120" cy="120" r="80" stroke="#ff5c4a" stroke-width="1.6" stroke-dasharray="10 8 2 6" opacity="0.86"/>
+          <circle cx="120" cy="120" r="76" stroke="#6e1f1c" stroke-width="2.4" opacity="0.85"/>
+        </g>
+        <!-- Static iron ritual anchors -->
+        <g class="astro-static">
+          <circle cx="120" cy="12" r="4" fill="#ff6a56" stroke="#1e0d0c" stroke-width="1.2"/>
+          <circle cx="120" cy="228" r="4" fill="#ff6a56" stroke="#1e0d0c" stroke-width="1.2"/>
+          <circle cx="12" cy="120" r="4" fill="#ff6a56" stroke="#1e0d0c" stroke-width="1.2"/>
+          <circle cx="228" cy="120" r="4" fill="#ff6a56" stroke="#1e0d0c" stroke-width="1.2"/>
+        </g>
+      </svg>`;
+    }
+
+    // Default / Return to Real World bezel
+    return `<svg class="portal-astrolabe bezel-real" viewBox="0 0 240 240" aria-hidden="true">
+      <g class="astro-outer" fill="none">
+        <circle cx="120" cy="120" r="103" stroke="#e6c373" stroke-width="3" stroke-dasharray="14 6 3 6" opacity="0.9"/>
+        <circle cx="120" cy="120" r="95" stroke="#8a622e" stroke-width="8" opacity="0.78"/>
+        <circle cx="120" cy="120" r="89" stroke="#f6dfa0" stroke-width="1.6"/>
+      </g>
+      <g class="astro-inner" fill="none">
+        <circle cx="120" cy="120" r="81" stroke="#64be9f" stroke-width="1.4" stroke-dasharray="6 6" opacity="0.82"/>
+      </g>
+    </svg>`;
+  }
+
   function renderRealmPortals() {
     layerRealmPortals.clearLayers();
-    // Double antique gilded scroll-mounting border around active plane canvas
-    L.rectangle(fullBounds, { color: "#4a331d", weight: 5, opacity: 0.72, fill: false, interactive: false }).addTo(layerRealmPortals);
-    L.rectangle(fullBounds, { color: "#d6b064", weight: 1.6, opacity: 0.90, fill: false, interactive: false }).addTo(layerRealmPortals);
+    // 乾坤仪轨仙金画框：multi-layered antique bronze, gilded gold & jade astrolabe border
+    L.svgOverlay(buildAstrolabeFrameSvg(), fullBounds, {
+      interactive: false,
+      className: "map-astrolabe-frame",
+      zIndex: 390,
+    }).addTo(layerRealmPortals);
 
-    // WoW Argus-Invasion style corner-breaching celestial rifts
+    // Three corner/edge integrated celestial portals
     const SLOTS = {
       heaven: [-60, -20],             // 左上角侵蚀切入：九重天
       cosmos: [W + 60, -20],          // 右上角侵蚀切入：诸天星海
@@ -510,30 +789,15 @@
       ? [{ plane: "heaven", pos: SLOTS.heaven }, { plane: "cosmos", pos: SLOTS.cosmos }, { plane: "underworld", pos: SLOTS.underworld }]
       : Object.keys(SLOTS).map((pk) => ({ plane: pk === currentPlane ? "real" : pk, pos: SLOTS[pk] }));
     const orbSz = Math.round(Math.max(96, Math.min(168, 126 * Math.pow(1.14, map.getZoom() - 2.1))));
-    const astroSvg = (stroke) => `<svg class="portal-astrolabe" viewBox="0 0 200 200" aria-hidden="true">
-      <g class="astro-outer" fill="none" stroke="${stroke}">
-        <circle cx="100" cy="100" r="92" stroke-width="1.4" stroke-dasharray="10 6 3 6" opacity="0.88"/>
-        <circle cx="100" cy="100" r="85" stroke-width="0.9" opacity="0.55"/>
-        <polygon points="100,4 104,15 96,15" fill="${stroke}" opacity="0.92"/>
-        <polygon points="100,196 104,185 96,185" fill="${stroke}" opacity="0.92"/>
-        <polygon points="4,100 15,104 15,96" fill="${stroke}" opacity="0.92"/>
-        <polygon points="196,100 185,104 185,96" fill="${stroke}" opacity="0.92"/>
-      </g>
-      <g class="astro-inner" fill="none" stroke="${stroke}">
-        <circle cx="100" cy="100" r="76" stroke-width="1.2" stroke-dasharray="4 7" opacity="0.78"/>
-        <rect x="48" y="48" width="104" height="104" transform="rotate(45 100 100)" stroke-width="0.8" opacity="0.34"/>
-      </g>
-    </svg>`;
     items.forEach(({ plane: pk, pos: [ox, oy] }) => {
       const meta = REALM_PORTAL_META[pk];
-      const stroke = pk === "cosmos" ? "#8ac4ff" : pk === "underworld" ? "#e85c4a" : "#f0cb78";
       const m = L.marker(pxToLL(ox, oy), {
         icon: L.divIcon({
           className: "zone-title-wrap",
-          html: `<div class="wow-portal ${meta.cls}" style="width:${orbSz + 36}px;height:${orbSz + 36}px;">
+          html: `<div class="wow-portal ${meta.cls}" style="width:${orbSz + 46}px;height:${orbSz + 46}px;">
             <span class="portal-rift-breach"></span>
             <span class="portal-vortex"></span>
-            ${astroSvg(stroke)}
+            ${buildPortalBezelSvg(pk)}
             <div class="portal-frame" style="width:${orbSz}px;height:${orbSz}px;">
               <img src="${meta.img}" alt="${meta.name}" draggable="false"/>
             </div>
@@ -550,8 +814,9 @@
   function spriteSize(scale, z) {
     if (viewMode === "L2") return Math.round(Math.max(48, Math.min(128, 76 * (scale || 1) * Math.pow(1.18, z - 2))));
     if (viewMode === "SW") return Math.round(Math.max(42, Math.min(116, 66 * (scale || 1) * Math.pow(1.18, z - 2))));
-    if (z <= 2.0) return Math.round(Math.max(26, 36 * (scale || 1)));
-    if (z <= 3.5) return Math.round(Math.max(38, 56 * (scale || 1)));
+    if (z <= 2.0) return Math.round(Math.max(28, 36 * (scale || 1)));
+    if (z <= 2.65) return Math.round(Math.max(34, 44 * (scale || 1)));
+    if (z <= 3.5) return Math.round(Math.max(42, 56 * (scale || 1)));
     return Math.round(Math.max(50, 76 * (scale || 1)));
   }
 
@@ -567,7 +832,8 @@
     const l2Expanded = isSubView && (l2PinMode === "full" || map.getZoom() >= l2BaseZoom + 0.5);
     document.body.className = `plane-${currentPlane}`
       + (document.getElementById("chkLayerLabels").checked ? "" : " hide-labels")
-      + (isSubView ? (l2Expanded ? " l2-expanded" : " l2-compact") : "");
+      + (isSubView ? (l2Expanded ? " l2-expanded" : " l2-compact") : "")
+      + (viewMode === "PLANE" && currentPlane === "real" && map.getZoom() <= 2.65 ? " zoom-overview" : "");
     const l2ModeBtn = document.getElementById("btnL2Mode");
     if (l2ModeBtn) {
       l2ModeBtn.classList.toggle("hidden", !isSubView);
@@ -611,6 +877,7 @@
   function updateZoomStyles() {
     const z = map.getZoom();
     const isRealPlane = viewMode === "PLANE" && currentPlane === "real";
+    document.body.classList.toggle("zoom-overview", isRealPlane && z <= 2.65);
     document.querySelectorAll(".bldg-node").forEach((node) => {
       const sc = parseFloat(node.dataset.scale || "1") || 1;
       const tier = Number(node.dataset.tier || 2);
@@ -621,6 +888,28 @@
       node.classList.toggle("lod-hidden", isRealPlane && z <= 2.0 && tier !== 1);
       node.classList.toggle("label-hover-only", isRealPlane && z < 3.0 && !isHub && tier !== 1);
     });
+  }
+
+  function resolveNearestSpritePoiId(fallbackId, origEvent) {
+    if (origEvent && origEvent.target && origEvent.target.closest && origEvent.target.closest(".bldg-label")) {
+      return fallbackId;
+    }
+    if (!origEvent || typeof origEvent.clientX !== "number") return fallbackId;
+    const cx = origEvent.clientX, cy = origEvent.clientY;
+    let bestId = fallbackId, bestDist = Infinity;
+    document.querySelectorAll(".bldg-node:not(.lod-hidden)").forEach((node) => {
+      const sprite = node.querySelector(".bldg-sprite");
+      if (!sprite) return;
+      const r = sprite.getBoundingClientRect();
+      if (r.width === 0 || r.height === 0) return;
+      const d = Math.hypot(cx - (r.left + r.width / 2), cy - (r.top + r.height / 2));
+      const limit = Math.max(48, r.width * 0.72);
+      if (d <= limit && d < bestDist) {
+        bestDist = d;
+        bestId = node.dataset.poiId || fallbackId;
+      }
+    });
+    return bestId;
   }
 
   function addPoiSprite(group, p, szScale = 1.0, customOnClick = null) {
@@ -646,6 +935,8 @@
     const fallbackSrc = escapeHtml(p.sprite || "");
     const m = L.marker(pxToLL(p.x, p.y), {
       draggable: editorMode,
+      riseOnHover: true,
+      riseOffset: 1600,
       icon: L.divIcon({
         className: "bldg-icon-wrap",
         html: `<div class="bldg-node${stCls}${intCls}${lodHiddenCls}${hoverOnlyCls}${hlCls}" data-poi-id="${escapeHtml(p.id)}" data-scale="${effScale.toFixed(3)}" data-tier="${p.tier || 2}" data-hub="${p.has_interior ? 1 : 0}"><img class="bldg-sprite" loading="lazy" decoding="async" src="${escapeHtml(url)}" onerror="this.onerror=null;this.src='${fallbackSrc}'" style="width:${sz}px;height:${sz}px;" draggable="false"/><span class="bldg-label">${hubBadge}${escapeHtml(pLabel)}${stTag}</span></div>`,
@@ -657,9 +948,18 @@
     m.bindTooltip(`<strong>${escapeHtml(pLabel)}</strong>${stTag}<br/><span style="color:#c8b694;font-size:10px;">${escapeHtml(tipMeta)}${p.has_interior ? " · 双击入内图" : ""}</span>${getLoreQuoteHtml(p.id, true)}`, {
       direction: "top", offset: [0, -Math.round(sz * 0.45)], className: "atlas-tooltip",
     });
-    m.on("click", (e) => { L.DomEvent.stopPropagation(e); customOnClick ? customOnClick() : showPoiDetail(p.id); });
+    m.on("click", (e) => {
+      L.DomEvent.stopPropagation(e);
+      if (customOnClick) customOnClick();
+      else showPoiDetail(resolveNearestSpritePoiId(p.id, e.originalEvent));
+    });
     m.on("mouseover", () => { if (p.has_interior && DATA.interior_maps[p.id]) prefetchImg(`${DATA.interior_maps[p.id].image}?v=${ASSET_VER}`); });
-    m.on("dblclick", (e) => { L.DomEvent.stopPropagation(e); if (p.has_interior) enterL2(p.id); });
+    m.on("dblclick", (e) => {
+      L.DomEvent.stopPropagation(e);
+      const tid = resolveNearestSpritePoiId(p.id, e.originalEvent);
+      const tp = poiMap.get(tid);
+      if (tp && tp.has_interior) enterL2(tp.id);
+    });
     m.on("dragend", (e) => {
       const np = llToPx(e.target.getLatLng());
       p.x = Math.round(np.x); p.y = Math.round(np.y);
@@ -838,6 +1138,8 @@
         const layerCls = `layer-${p.building_layer || "city"}`;
         const keyCls = idx < 2 ? " l2-key" : "";
         const m = L.marker(pxToLL((p.local_x || 0.5) * cw, (p.local_y || 0.5) * ch), {
+          riseOnHover: true,
+          riseOffset: 1200,
           icon: L.divIcon({
             className: "l2-pin-wrap",
             html: `<div class="l2-pin ${layerCls}${keyCls}${isSel ? " is-selected" : ""}" data-node-id="${safeId}">
@@ -902,6 +1204,8 @@
       const layerCls = `layer-${bd.layer || "city"}`;
       const keyCls = idx < 2 ? " l2-key" : "";
       const m = L.marker(pxToLL(bd.u * SUB_W, bd.v * SUB_H), {
+        riseOnHover: true,
+        riseOffset: 1200,
         icon: L.divIcon({
           className: "l2-pin-wrap",
           html: `<div class="l2-pin ${layerCls}${keyCls}${isSel ? " is-selected" : ""}" data-node-id="${escapeHtml(safeId)}">
