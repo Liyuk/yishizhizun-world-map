@@ -958,7 +958,7 @@
       }
       if (window.GameTaiko?.tryGrantCombatCurio) window.GameTaiko.tryGrantCombatCurio(missionContext);
       if (missionContext && missionContext.type === "small_world_boss" && window.GameMissions?.completeSmallWorld) {
-        window.GameMissions.completeSmallWorld(missionContext.missionId, loot);
+        window.GameMissions.completeSmallWorld(missionContext.missionId, loot, { runId: missionContext.runId, difficultyId: missionContext.difficultyId });
         return;
       }
       const targetQuestId = missionContext && missionContext.type === "quest_boss"

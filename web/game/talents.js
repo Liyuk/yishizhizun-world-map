@@ -355,9 +355,13 @@ var EMBEDDED_TALENTS_DATA = {"version":2,"maxActiveTalents":6,"creationRoll":{"t
     if (!slotPool.length) slotPool = (DATA.affixTemplates || []).slice(0, 6);
 
     var tierWeights = spec.tierWeights || {};
+    var minTierIdx = opts.minTier ? getTier(opts.minTier).index : 0;
+    var effectiveMaxTierIdx = Math.max(maxTierIdx, minTierIdx);
     var allowedTiers = (DATA.tiers || []).filter(function (t, idx) {
-      return idx <= maxTierIdx && (tierWeights[t.id] || 0) > 0;
+      return idx >= minTierIdx && idx <= effectiveMaxTierIdx && ((tierWeights[t.id] || 0) > 0 || idx === minTierIdx || idx === minTierIdx + 1);
     });
+    if (!allowedTiers.length) allowedTiers = [getTier(opts.minTier || "fan")];
+    var prefStats = Array.isArray(opts.preferredStats) && opts.preferredStats.length ? opts.preferredStats : null;
 
     var usedStats = {};
     var affixes = [];
@@ -376,6 +380,15 @@ var EMBEDDED_TALENTS_DATA = {"version":2,"maxActiveTalents":6,"creationRoll":{"t
         if (tpl.minTier && getTier(tpl.minTier).index > tierIdx) return false;
         return true;
       });
+      if (prefStats) {
+        var prefCandidates = candidates.filter(function (tpl) { return prefStats.indexOf(tpl.stat) >= 0; });
+        if (!prefCandidates.length) {
+          prefCandidates = (DATA.affixTemplates || []).filter(function (tpl) {
+            return !usedStats[tpl.stat] && prefStats.indexOf(tpl.stat) >= 0 && (!tpl.minTier || getTier(tpl.minTier).index <= tierIdx);
+          });
+        }
+        if (prefCandidates.length) candidates = prefCandidates;
+      }
       if (!candidates.length) {
         candidates = slotPool.filter(function (tpl) { return !usedStats[tpl.stat]; });
       }

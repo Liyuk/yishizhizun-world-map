@@ -89,7 +89,7 @@ function makeSandbox() {
 
   for (let i = 0; i < 20; i++) {
     modalStack.length = 0;
-    gm.openSmallWorld("sw_snow_temple");
+    gm.openSmallWorld("sw_snow_temple", { difficultyId: "normal" });
     const m = modalStack[modalStack.length - 1];
     assert.ok(m && Array.isArray(m.choices), "openSmallWorld 应弹出探查窗口");
     const lootChoice = m.choices.find(c => c.label.includes("供桌") || c.label.includes("银两"));

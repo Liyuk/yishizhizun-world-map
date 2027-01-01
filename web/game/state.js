@@ -129,6 +129,10 @@
     drawnMissionId: null,
     samsaraClaimedNodes: {},
     samsaraReturnContext: null,
+    samsaraActiveRun: null,
+    samsaraCooldowns: {},
+    samsaraSettledRuns: {},
+    storyConsequences: {},
     guideProgress: { dismissed: {}, seen: {} },
     storyFlags: {},
     sectContrib: 0,
@@ -566,6 +570,10 @@
     if (!state.tradeCargo || typeof state.tradeCargo !== "object" || Array.isArray(state.tradeCargo)) state.tradeCargo = {};
     if (!state.samsaraClaimedNodes || typeof state.samsaraClaimedNodes !== "object" || Array.isArray(state.samsaraClaimedNodes)) state.samsaraClaimedNodes = {};
     if (state.samsaraReturnContext && typeof state.samsaraReturnContext !== "object") state.samsaraReturnContext = null;
+    if (state.samsaraActiveRun && typeof state.samsaraActiveRun !== "object") state.samsaraActiveRun = null;
+    if (!state.samsaraCooldowns || typeof state.samsaraCooldowns !== "object" || Array.isArray(state.samsaraCooldowns)) state.samsaraCooldowns = {};
+    if (!state.samsaraSettledRuns || typeof state.samsaraSettledRuns !== "object" || Array.isArray(state.samsaraSettledRuns)) state.samsaraSettledRuns = {};
+    if (!state.storyConsequences || typeof state.storyConsequences !== "object" || Array.isArray(state.storyConsequences)) state.storyConsequences = {};
     if (!state.guideProgress || typeof state.guideProgress !== "object" || Array.isArray(state.guideProgress)) state.guideProgress = { dismissed: {}, seen: {} };
     else { state.guideProgress.dismissed = state.guideProgress.dismissed || {}; state.guideProgress.seen = state.guideProgress.seen || {}; }
     if (!state.tradeMarket || typeof state.tradeMarket !== "object") state.tradeMarket = { lastDecayDay: 1, saturation: {}, stockUsed: {}, swVisit: {} };
