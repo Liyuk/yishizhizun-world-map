@@ -377,7 +377,14 @@
       innerPower: (stats?.innerAtk ?? 129) / 129,
       attackPower: 86 * rank * poolScale * campBoost,
       reflect: Number(equipment.reflect) || 0,
-      qiRate: 3.4 + (stats?.qiRate ?? 25) * 0.08
+      qiRate: 3.4 + (stats?.qiRate ?? 25) * 0.08,
+      critBonus: Number(cfg.talentMods?.critChance ?? stats?.talentMods?.combat?.critChance) || 0,
+      critDmgBonus: Number(cfg.talentMods?.critDmgPct ?? stats?.talentMods?.combat?.critDmgPct) || 0,
+      skillPowerBonus: Number(cfg.talentMods?.skillPowerPct ?? stats?.talentMods?.combat?.skillPowerPct) || 0,
+      guardIgnore: Number(cfg.talentMods?.guardIgnorePct ?? stats?.talentMods?.combat?.guardIgnorePct) || 0,
+      reflectBonus: Number(cfg.talentMods?.reflectPct ?? stats?.talentMods?.combat?.reflectPct) || 0,
+      dmgReduce: Number(cfg.talentMods?.dmgReducePct ?? stats?.talentMods?.combat?.dmgReducePct) || 0,
+      healBonus: Number(cfg.talentMods?.healMul ?? stats?.talentMods?.combat?.healMul) || 0
     };
   }
 
@@ -633,15 +640,18 @@
         `${attacker.name} 的「${name}」${reach ? "被化解" : "落空，身距已变"}。`);
       return;
     }
-    const crit = rand() < 0.08 + (match.field?.id === "shenghuo" ? 0.08 : 0);
+    const crit = rand() < clamp(0.08 + (match.field?.id === "shenghuo" ? 0.08 : 0) + (attacker.critBonus || 0), 0.02, 0.38);
     const form = skill || weapon;
     const bonus = skill?.bonusPart === part.id;
-    const raw = attacker.attackPower * (skill ? 2.55 * skill.powerMultiplier : 1) * (counterOpening ? 1.26 : 1) * (bonus ? 1.15 : 1) * (crit ? 1.44 : 1) *
+    const critMul = 1.44 + clamp(attacker.critDmgBonus || 0, -0.15, 0.36);
+    const skillMul = skill ? 2.55 * skill.powerMultiplier * (1 + clamp(attacker.skillPowerBonus || 0, -0.15, 0.25)) : 1;
+    const raw = attacker.attackPower * skillMul * (counterOpening ? 1.26 : 1) * (bonus ? 1.15 : 1) * (crit ? critMul : 1) *
       (skill && match.field?.id === "tianting" ? 1.10 : 1) * (0.91 + rand() * 0.18);
     const perfectGuard = defender.guardBuffMs > 3500;
     const guard = defender.guardBuffMs > 0 ?
       1 + (perfectGuard ? 0.58 : 0.34) * defender.guardPower + (defender.guardPart === part.id ? 0.12 : 0) : 1;
-    const shield = guard * partPenalty(defender, "chest", 0.25);
+    const guardIgnoreMul = 1 - clamp(attacker.guardIgnore || 0, 0, 0.20);
+    const shield = guard * partPenalty(defender, "chest", 0.25) * guardIgnoreMul;
     const pierceOuter = (attacker.pierceOuter + (Number(weapon.atkBonus) || 0)) * (skill ? 1.22 : 1) * (bonus ? 1.12 : 1);
     const pierceInner = attacker.pierceInner * (skill ? 1.27 : 1) * (bonus ? 1.12 : 1);
     const outerDefense = defender.guardOuter * shield / Math.max(1, pierceOuter);
@@ -650,7 +660,8 @@
     defender.guard -= guardLoss;
     const realmGap = (defender.realmIdx || 0) - (attacker.realmIdx || 0);
     const realmPressure = realmGap <= 0 ? 1 : (realmGap === 1 ? (skill ? 0.88 : 0.78) : Math.max(0.16, 0.38 / realmGap));
-    const power = (raw - guardLoss * 0.53) * realmPressure;
+    const dmgMit = 1 - clamp(defender.dmgReduce || 0, -0.12, 0.15);
+    const power = (raw - guardLoss * 0.53) * realmPressure * dmgMit;
     const outer = power * form.outerRatio * attacker.outerPower * partPenalty(attacker, "hand", 0.29);
     const inner = power * form.innerRatio * attacker.innerPower * part.innerMul;
     const rebounds = ratio => ratio >= 1.65 || (defender.guardBuffMs > 0 && ratio > 1);
@@ -688,7 +699,7 @@
           defender.stanceOrbs.push(defWep.stances[0]);
         }
       }
-      const reflected = (perfectGuard ? 0.21 : 0.11) + clamp(defender.reflect * 0.01, 0, 0.15);
+      const reflected = (perfectGuard ? 0.21 : 0.11) + clamp(defender.reflect * 0.01 + (defender.reflectBonus || 0), 0, 0.24);
       const recoil = hurt(attacker, "chest", outerRebound ? outer * reflected : 0, innerRebound ? inner * reflected : 0);
       emit(match, events, "rebound", defender, attacker, { partId: "chest", ...recoil },
         `${defender.name} 护体反震，${attacker.name} 受震伤 ${recoil.damage}。`);
@@ -715,7 +726,7 @@
       f.footworkPart = skill.bonusPart;
     } else {
       f.healCdMs = skill.cooldownMs;
-      const potency = skill.powerMultiplier * (match.field?.id === "sunv" ? 1.18 : 1);
+      const potency = skill.powerMultiplier * (match.field?.id === "sunv" ? 1.18 : 1) * (1 + clamp(f.healBonus || 0, -0.25, 0.45));
       Object.assign(details, heal(f, 10 * potency, 13 * potency, 8 * potency, skill.bonusPart));
       recover(f, 25 * potency, 21 * potency);
     }

@@ -779,6 +779,12 @@
 
   function resolveId(id) {
     if (!id) return "";
+    var strId = String(id);
+    var hashIdx = strId.indexOf("#");
+    if (hashIdx > 0) {
+      var baseResolved = resolveId(strId.slice(0, hashIdx));
+      return baseResolved + strId.slice(hashIdx);
+    }
     if (ALIASES[id]) return ALIASES[id];
     if (CATALOG[id]) return id;
     ensure();
@@ -793,10 +799,50 @@
     return id;
   }
 
+  function hydrateAffixedItem(fullId, base) {
+    if (!base) return null;
+    var affixData = typeof window !== "undefined" && window.GameState && window.GameState.getItemAffixData
+      ? window.GameState.getItemAffixData(fullId) : null;
+    if (!affixData || !Array.isArray(affixData.affixes) || !affixData.affixes.length) {
+      return fullId === base.id ? base : Object.assign({}, base, { id: fullId, baseId: base.id });
+    }
+    var mergedStats = Object.assign({}, base.stats || {});
+    affixData.affixes.forEach(function (af) {
+      if (af.kind === "flat" && af.stat && typeof af.value === "number") {
+        mergedStats[af.stat] = (Number(mergedStats[af.stat]) || 0) + af.value;
+      }
+    });
+    return Object.assign({}, base, {
+      id: fullId,
+      baseId: base.id,
+      stats: mergedStats,
+      affixData: affixData,
+      affixes: affixData.affixes,
+      highestAffixTier: affixData.highestTier || "fan"
+    });
+  }
+
   function getItem(id) {
     ensure();
     var resolved = resolveId(id);
-    return CATALOG[resolved] || CATALOG[id] || null;
+    var strId = String(resolved || id || "");
+    var hashIdx = strId.indexOf("#");
+    var baseKey = hashIdx > 0 ? strId.slice(0, hashIdx) : strId;
+    var base = CATALOG[baseKey] || CATALOG[resolved] || CATALOG[id] || null;
+    return hydrateAffixedItem(strId || (base && base.id), base);
+  }
+
+  function rollEquipmentInstance(baseId, opts) {
+    ensure();
+    var base = getItem(String(baseId || "").split("#")[0]);
+    if (!base || !window.GameTalents || !window.GameTalents.rollItemAffixes) return null;
+    var affixData = window.GameTalents.rollItemAffixes(base, opts);
+    var randTag = Math.random().toString(36).slice(2, 7);
+    var instId = base.id + "#af_" + randTag;
+    if (window.GameState && window.GameState.setItemAffixData) {
+      window.GameState.setItemAffixData(instId, affixData);
+    }
+    return { id: instId, baseId: base.id, affixData: affixData, item: getItem(instId) };
   }
 
   function listByCategory(cat) {
@@ -909,6 +955,7 @@
     resolveId: resolveId,
     originalBadge: originalBadge,
     bodyBonusPractice: 50,
-    emptyEquipment: emptyEquipment
+    emptyEquipment: emptyEquipment,
+    rollEquipmentInstance: rollEquipmentInstance
   };
 })();
