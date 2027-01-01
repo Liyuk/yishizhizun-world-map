@@ -877,7 +877,7 @@
     var flags = s.storyFlags || {};
     var dismissed = (s.guideProgress && s.guideProgress.dismissed) || {};
     var storyStage = Number(s.storyStage) || 0;
-    var leftShaolin = !!(hist.m_shaolin_06 || flags["vol1:completed"] || storyStage >= 1 || (s.currentPoiId && s.currentPoiId !== "poi_shaolin"));
+    var leftShaolin = !!(hist.m_shaolin_05 || hist.m_shaolin_06 || flags["vol1:completed"] || storyStage >= 2 || (s.currentPoiId && s.currentPoiId !== "poi_shaolin"));
     var silver = Number(s.silver) || 0;
     var wins = Number(s.battleStats && s.battleStats.wins) || 0;
     var realmOrder = ["蓄气", "开窍", "外景", "法身", "传说", "造化", "彼岸"];

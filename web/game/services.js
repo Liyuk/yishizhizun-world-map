@@ -1579,7 +1579,8 @@
           realm: boss.realm || "开窍",
           weaponKind: boss.weaponKind || "blade",
           boss: true,
-          sparScale: Number(boss.sparScale) || 0.82
+          sparScale: Number(boss.sparScale) || 0.82,
+          bossMechanics: Array.isArray(boss.mechanics) ? boss.mechanics.slice() : []
         },
         missionContext: {
           type: "quest_boss",

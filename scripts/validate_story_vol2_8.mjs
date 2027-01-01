@@ -202,19 +202,59 @@ const VOLUME_BOSS_IDS = [
 
 const TRIALS = Number(process.env.TRIALS) || 80;
 
-function runCasualTrial(playerRealm, bossSpec) {
+const BUILDS = [
+  {
+    id: "blade",
+    label: "刀法",
+    weapon: "刀",
+    attrsOffset: { bili: 6, gengu: 0, shenfa: 2, zhenqi: 0, wuxing: 0, dingli: 0 },
+    equipment: { weaponShort: "orig_river_blade", weaponMid: "orig_tide_sword", armor: "orig_cotton_robe" },
+    techniques: { cuipo1: "燃木刀法", cuipo2: "阿难破戒刀法", huti: "铁布衫", qingling: "如影随形腿", tiaoxi: "吐纳诀" },
+    practice: { "燃木刀法": 60, "阿难破戒刀法": 45, "铁布衫": 35, "吐纳诀": 35 },
+    traits: ["tr_iron_arm", "tr_reckless_chop"]
+  },
+  {
+    id: "fist",
+    label: "拳腿",
+    weapon: "拳",
+    attrsOffset: { bili: 2, gengu: 2, shenfa: 6, zhenqi: 4, wuxing: 2, dingli: 2 },
+    equipment: { weaponShort: "orig_river_blade", weaponMid: "orig_tide_sword", armor: "orig_cotton_robe" },
+    techniques: { cuipo1: "罗汉拳", cuipo2: "大力金刚掌", huti: "金钟罩", qingling: "如影随形腿", tiaoxi: "吐纳诀" },
+    practice: { "罗汉拳": 60, "大力金刚掌": 50, "金钟罩": 40, "如影随形腿": 45, "吐纳诀": 40 },
+    traits: ["tr_swift_step", "tr_lucky_star"]
+  },
+  {
+    id: "tank",
+    label: "硬抗",
+    weapon: "棍",
+    attrsOffset: { bili: 4, gengu: 8, shenfa: 1, zhenqi: 6, wuxing: 1, dingli: 8 },
+    equipment: { weaponShort: "orig_river_blade", weaponMid: "orig_tide_sword", armor: "orig_cotton_robe" },
+    techniques: { cuipo1: "韦陀棍法", cuipo2: "伏魔杖法", huti: "金钟罩", qingling: "如影随形腿", tiaoxi: "易筋经" },
+    practice: { "韦陀棍法": 55, "伏魔杖法": 45, "金钟罩": 65, "易筋经": 50 },
+    traits: ["tr_iron_arm", "tr_stone_skin"]
+  }
+];
+
+function runBuildTrial(playerRealm, bossSpec, build) {
   const realmIdx = ce.realmIndexOf(playerRealm);
   const bossRealmIdx = ce.realmIndexOf(bossSpec.realm || playerRealm);
-  gs.initNewGame({ name: "试剑客", destinyTrait: "江湖散修", weapon: "刀", spawnPoiId: "poi_shaolin" });
+  gs.initNewGame({ name: "试剑客", destinyTrait: "江湖散修", weapon: build.weapon, spawnPoiId: "poi_shaolin" });
   const state = gs.get();
-  const attrBase = 60 + realmIdx * 8;
+  const attrBase = 58 + realmIdx * 8;
   state.realm = playerRealm;
-  state.attrs = { gengu: attrBase, bili: attrBase, shenfa: attrBase, zhenqi: attrBase, wuxing: attrBase, dingli: attrBase };
-  state.equipment = { ...state.equipment, weaponShort: "orig_river_blade", weaponMid: "orig_tide_sword", armor: "orig_cotton_robe" };
-  state.equippedTechniques = { cuipo1: "燃木刀法", cuipo2: "阿难破戒刀法", huti: "铁布衫", qingling: "如影随形腿", tiaoxi: "吐纳诀" };
-  state.techniquePractice = { "燃木刀法": 60, "阿难破戒刀法": 45, "铁布衫": 35, "吐纳诀": 35 };
+  state.attrs = {
+    gengu: attrBase + (build.attrsOffset.gengu || 0),
+    bili: attrBase + (build.attrsOffset.bili || 0),
+    shenfa: attrBase + (build.attrsOffset.shenfa || 0),
+    zhenqi: attrBase + (build.attrsOffset.zhenqi || 0),
+    wuxing: attrBase + (build.attrsOffset.wuxing || 0),
+    dingli: attrBase + (build.attrsOffset.dingli || 0)
+  };
+  state.equipment = { ...state.equipment, ...build.equipment };
+  state.equippedTechniques = { ...build.techniques };
+  state.techniquePractice = { ...build.practice };
   state.inventory = [{ id: "orig_med_bruise", qty: 2 }, { id: "orig_med_qi", qty: 2 }];
-  state.innateTraits = ["tr_iron_arm", "tr_lucky_star", "tr_reckless_chop", "tr_empty_purse"];
+  state.innateTraits = build.traits.slice();
 
   const left = ce.cfgFromGameState("left");
   left.realmIdx = realmIdx;
@@ -229,7 +269,8 @@ function runCasualTrial(playerRealm, bossSpec) {
     realmIdx: bossRealmIdx,
     weaponKind: bossSpec.weaponKind || "blade",
     boss: true,
-    sparScale: Number(bossSpec.sparScale) || 0.82
+    sparScale: Number(bossSpec.sparScale) || 1.35,
+    bossMechanics: Array.isArray(bossSpec.mechanics) ? bossSpec.mechanics.slice() : []
   };
   const match = ce.createMatch({
     fieldId: bossSpec.fieldId || "default",
@@ -243,14 +284,20 @@ function runCasualTrial(playerRealm, bossSpec) {
   });
   match.paused = false;
   let steps = 0;
+  let mechTriggered = 0;
   while (!match.ended && steps < 2400) {
-    ce.step(match, 60);
+    const res = ce.step(match, 60);
+    if (res && Array.isArray(res.events)) {
+      for (const ev of res.events) {
+        if (ev.type === "boss_mechanic") mechTriggered++;
+      }
+    }
     steps++;
   }
-  return match.winner === "left";
+  return { won: match.winner === "left", mechTriggered };
 }
 
-console.log("=== Vol 2-8 Boss Win-Rate Simulation (Casual Player, " + TRIALS + " trials/boss) ===");
+console.log("=== Vol 2-8 Boss Win-Rate Simulation (3 Builds: 刀法/拳腿/硬抗, " + TRIALS + " trials/build/boss) ===");
 const simResults = [];
 for (const entry of VOLUME_BOSS_IDS) {
   const q = qMap.get(entry.questId);
@@ -258,23 +305,42 @@ for (const entry of VOLUME_BOSS_IDS) {
     errors.push("MISSING_VOLUME_BOSS: " + entry.questId);
     continue;
   }
-  let wins = 0;
-  for (let t = 0; t < TRIALS; t++) {
-    if (runCasualTrial(entry.playerRealm, q.boss)) wins++;
+  const perBuild = {};
+  let totalWins = 0;
+  let totalRuns = 0;
+  let totalMechs = 0;
+  for (const b of BUILDS) {
+    let wins = 0;
+    for (let i = 0; i < TRIALS; i++) {
+      const r = runBuildTrial(entry.playerRealm, q.boss, b);
+      if (r.won) wins++;
+      totalMechs += r.mechTriggered;
+    }
+    const rate = Math.round((wins / TRIALS) * 1000) / 10;
+    perBuild[b.id] = { label: b.label, wins, trials: TRIALS, rate };
+    totalWins += wins;
+    totalRuns += TRIALS;
+    if (rate < 60) {
+      errors.push("BOSS_WINRATE_TOO_LOW: Vol " + entry.vol + " " + q.boss.name + " [" + b.label + "] = " + rate + "% (< 60%)");
+    }
   }
-  const rate = Math.round((wins / TRIALS) * 1000) / 10;
-  simResults.push({ vol: entry.vol, questId: entry.questId, boss: q.boss.name, realm: q.boss.realm, sparScale: q.boss.sparScale, wins, trials: TRIALS, winRate: rate });
-  console.log(`Vol ${entry.vol} | ${entry.questId} | ${q.boss.name} (${q.boss.realm}, scale=${q.boss.sparScale}) -> ${wins}/${TRIALS} (${rate}%)`);
-  if (rate < 60) {
-    errors.push(`WINRATE_BELOW_60: Vol ${entry.vol} ${entry.questId} (${q.boss.name}) = ${rate}% < 60%`);
+  const avgRate = Math.round((totalWins / totalRuns) * 1000) / 10;
+  if (avgRate > 90) {
+    errors.push("BOSS_WINRATE_TOO_HIGH: Vol " + entry.vol + " " + q.boss.name + " avg=" + avgRate + "% (> 90%)");
   }
+  if (!Array.isArray(q.boss.mechanics) || !q.boss.mechanics.length || totalMechs === 0) {
+    errors.push("BOSS_NO_MECHANICS_TRIGGERED: Vol " + entry.vol + " " + q.boss.name);
+  }
+  simResults.push({ vol: entry.vol, name: q.boss.name, realm: q.boss.realm, sparScale: q.boss.sparScale, mechanics: q.boss.mechanics, perBuild, avgRate });
+  console.log(
+    "  Vol " + entry.vol + " | " + q.boss.name + " (" + q.boss.realm + ", scale=" + q.boss.sparScale + ", mech=" + (q.boss.mechanics || []).join("+") + ")" +
+    " -> 刀法 " + perBuild.blade.rate + "% | 拳腿 " + perBuild.fist.rate + "% | 硬抗 " + perBuild.tank.rate + "% | 均 " + avgRate + "%"
+  );
 }
 
-console.log("\n=== Summary ===");
-console.log("Total quests:", storyData.quests.length, "| Main chain:", chain.length, "| Side:", storyData.quests.length - mainQuests.length);
-console.log("Errors:", errors.length, "| Warnings:", warnings.length);
 if (errors.length) {
-  console.error("FAILURES:\n" + errors.join("\n"));
+  console.error("\n=== VOL 2-8 STORY VALIDATION FAILED (" + errors.length + " errors) ===");
+  for (const e of errors) console.error("  [FAIL]", e);
   process.exit(1);
 }
-console.log("ALL STORY VOL2-8 VALIDATIONS & BOSS WIN-RATE CHECKS PASSED!");
+console.log("\n=== VOL 2-8 STORY VALIDATION PASSED (0 errors) ===");

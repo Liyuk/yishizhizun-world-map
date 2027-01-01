@@ -572,9 +572,12 @@
         "name": "黑沙教护法 · 沙罗陀",
         "realm": "开窍",
         "weaponKind": "blade",
-        "sparScale": 1,
+        "sparScale": 1.11,
         "fieldId": "hanhai",
-        "isOriginal": true
+        "isOriginal": true,
+        "mechanics": [
+          "guard_break"
+        ]
       },
       "scenarioVariants": {
         "reincarnator": {
@@ -1079,9 +1082,13 @@
         "name": "雪山魔宗护法 · 巴图尔",
         "realm": "外景",
         "weaponKind": "blade",
-        "sparScale": 1.01,
+        "sparScale": 1.38,
         "fieldId": "hanhai",
-        "isOriginal": true
+        "isOriginal": true,
+        "mechanics": [
+          "guard_break",
+          "qi_burn"
+        ]
       },
       "scenarioVariants": {
         "reincarnator": {
@@ -1570,9 +1577,12 @@
         "name": "神话黑衣宗师",
         "realm": "外景",
         "weaponKind": "sword",
-        "sparScale": 1.01,
+        "sparScale": 1.33,
         "fieldId": "default",
-        "isOriginal": true
+        "isOriginal": true,
+        "mechanics": [
+          "qi_surge"
+        ]
       },
       "scenarioVariants": {
         "reincarnator": {
@@ -2058,9 +2068,13 @@
         "name": "魔佛阿难 · 因果投影",
         "realm": "法身",
         "weaponKind": "blade",
-        "sparScale": 1.01,
+        "sparScale": 1.65,
         "fieldId": "default",
-        "isOriginal": false
+        "isOriginal": false,
+        "mechanics": [
+          "qi_surge",
+          "qi_burn"
+        ]
       },
       "scenarioVariants": {
         "reincarnator": {
@@ -2476,9 +2490,13 @@
         "name": "妖圣魔尊联手化身",
         "realm": "传说",
         "weaponKind": "blade",
-        "sparScale": 1.02,
+        "sparScale": 1.72,
         "fieldId": "default",
-        "isOriginal": false
+        "isOriginal": false,
+        "mechanics": [
+          "guard_break",
+          "qi_surge"
+        ]
       },
       "scenarioVariants": {
         "reincarnator": {
@@ -2811,9 +2829,13 @@
         "name": "太古天庭劫煞",
         "realm": "造化",
         "weaponKind": "sword",
-        "sparScale": 1.01,
+        "sparScale": 1.94,
         "fieldId": "default",
-        "isOriginal": false
+        "isOriginal": false,
+        "mechanics": [
+          "guard_break",
+          "qi_burn"
+        ]
       },
       "scenarioVariants": {
         "reincarnator": {
@@ -3082,9 +3104,14 @@
         "name": "魔佛阿难 · 终局法身",
         "realm": "彼岸",
         "weaponKind": "blade",
-        "sparScale": 1.02,
+        "sparScale": 2.15,
         "fieldId": "default",
-        "isOriginal": false
+        "isOriginal": false,
+        "mechanics": [
+          "guard_break",
+          "qi_surge",
+          "qi_burn"
+        ]
       },
       "scenarioVariants": {
         "reincarnator": {
