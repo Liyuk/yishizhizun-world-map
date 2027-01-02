@@ -12,7 +12,7 @@
 
   // 部署 Cloudflare Worker 后，把 Worker 地址填在这里（例如 "https://yszz-feedback-worker.<子域>.workers.dev"）。
   // 留空时前端直接走 GitHub Issue 预填兜底。也可在页面里先设置 window.YSZZ_FEEDBACK_API 覆盖。
-  var DEFAULT_WORKER_URL = "";
+  var DEFAULT_WORKER_URL = "https://yszz-feedback-worker.try7loving.workers.dev";
 
   var ISSUE_REPO_URL = "https://github.com/Liyuk/yishizhizun-world-map/issues/new";
   var MAX_ERRORS = 25;
