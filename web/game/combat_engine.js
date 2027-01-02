@@ -20,6 +20,7 @@
   const BATTLEFIELDS = [
     { id: "shaolin", name: "莲台山 · 少林演武场", img: "../assets/regions/sw_shaohuashan.jpg", bonusCamp: "佛门圣地", note: "佛门攻防+6%" },
     { id: "imperial", name: "中州 · 皇城演武台", img: "../assets/regions/sw_jianhuang.jpg", bonusCamp: "大晋大周", note: "晋周攻防+6%" },
+    { id: "shaohuashan", name: "少华山 · 山门校场", img: "../assets/regions/sw_shaohuashan.jpg", bonusCamp: "", note: "山门地势+6%" },
     { id: "xijiange", name: "华洲 · 洗剑阁寒潭", img: "../assets/regions/zone_huanzhou_longxi.jpg", bonusCamp: "世家江湖", note: "剑修精妙+8%" },
     { id: "guangling", name: "江东 · 广陵烟水畔", img: "../assets/regions/zone_jiangdong.jpg", bonusCamp: "玉虚主角团", note: "主角团迅疾+8%" },
     { id: "hanhai", name: "西域 · 死亡瀚海沙场", img: "../assets/regions/zone_hanhai.jpg", bonusCamp: "", note: "双方力道+6%" },

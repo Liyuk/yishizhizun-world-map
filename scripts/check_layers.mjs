@@ -63,6 +63,7 @@ export const LAYER_MAP = {
   "web/game/weather.js": "capability",
   "web/game/rankings.js": "capability",
   "web/game/arc_segments.js": "capability",
+  "web/game/feature_unlocks.js": "capability",
   "web/game/world_roam.js": "capability",
 
   // ── 3. 游戏表现层（UI / 渲染 / 特效 / 音频 / 路由壳）──

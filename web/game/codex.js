@@ -91,6 +91,27 @@
     if (window.GameHUD && window.GameHUD.toast) window.GameHUD.toast(msg);
   }
 
+  function tabLock(key) {
+    const api = window.GameFeatureUnlocks;
+    if (!api || !api.getTabLock) return { gated: false, unlocked: true };
+    return api.getTabLock(key);
+  }
+
+  function announceLockedTab(key) {
+    const lock = tabLock(key);
+    if (lock.gated && !lock.unlocked) toast("「" + lock.label + "」" + lock.lockText);
+  }
+
+  function renderLockedTab(lock) {
+    const box = node("div", "feature-lock-panel");
+    box.dataset.featureLock = lock.id;
+    const mark = node("div", "feature-lock-mark");
+    mark.innerHTML = icon("lock");
+    mark.setAttribute("aria-hidden", "true");
+    box.append(mark, node("h3", "feature-lock-title", "「" + lock.label + "」尚未解锁"), node("p", "feature-lock-text", lock.lockText + "。"));
+    content.append(box);
+  }
+
   function appendOriginal(element, item) {
     element.insertAdjacentHTML("beforeend", window.GameItems.originalBadge(item));
   }
@@ -1260,6 +1281,7 @@
     const s = window.GameState.get();
     if (btn.dataset.tab) {
       tab = btn.dataset.tab;
+      announceLockedTab(tab);
       content.scrollTop = 0;
       return true;
     }
@@ -1398,6 +1420,12 @@
     content.classList.toggle("is-inventory", tab === "inventory");
     hoveredItemId = null;
     preview = null;
+    const activeLock = tabLock(tab);
+    if (activeLock.gated && !activeLock.unlocked) {
+      renderLockedTab(activeLock);
+      syncLockedTabs();
+      return;
+    }
     if (tab === "inventory") {
       showStats();
       showInventory(s);
@@ -1610,6 +1638,7 @@
         if (!btn) return;
         window.GameFX.play("page");
         tab = btn.dataset.tab;
+        announceLockedTab(tab);
         content.scrollTop = 0;
         render();
       });
@@ -1703,7 +1732,26 @@
     syncTabVisibility();
   }
 
+  function syncLockedTabs() {
+    document.querySelectorAll("#gameScroll [data-tab]").forEach(btn => {
+      const lock = tabLock(btn.dataset.tab);
+      const locked = !!(lock.gated && !lock.unlocked);
+      btn.classList.toggle("is-feature-locked", locked);
+      if (lock.gated) btn.title = locked ? ("「" + lock.label + "」" + lock.lockText) : lock.label;
+      let mark = btn.querySelector(".tab-lock-mark");
+      if (locked && !mark) {
+        mark = node("span", "tab-lock-mark");
+        mark.innerHTML = icon("lock");
+        mark.setAttribute("aria-hidden", "true");
+        btn.append(mark);
+      } else if (!locked && mark) {
+        mark.remove();
+      }
+    });
+  }
+
   function syncTabVisibility() {
+    syncLockedTabs();
     const guide = window.GameStoryDirector && window.GameStoryDirector.getProgressiveGuide
       ? window.GameStoryDirector.getProgressiveGuide(window.GameState?.get())
       : null;
@@ -1712,7 +1760,8 @@
     const containers = [root?.querySelector(".panel-tabs"), document.querySelector("#gameScroll .scroll-top-tabs")].filter(Boolean);
     containers.forEach(box => {
       box.querySelectorAll("button[data-tab]").forEach(btn => {
-        const hidden = !showAllTabs && collapsed.includes(btn.dataset.tab);
+        const lock = tabLock(btn.dataset.tab);
+        const hidden = !showAllTabs && collapsed.includes(btn.dataset.tab) && !(lock.gated && !lock.unlocked);
         btn.style.display = hidden ? "none" : "";
       });
       const toggle = box.querySelector("[data-toggle-more-tabs]");
@@ -1724,7 +1773,10 @@
   }
 
   function onEnter(opts = {}) {
-    if (Object.hasOwn(tabs, opts.tab)) tab = opts.tab;
+    if (Object.hasOwn(tabs, opts.tab)) {
+      tab = opts.tab;
+      announceLockedTab(tab);
+    }
     if (opts.memberId && window.GameState?.get().partyIds?.includes(opts.memberId)) {
       memberId = opts.memberId;
     }

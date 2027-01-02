@@ -1274,8 +1274,10 @@
     const el = document.getElementById("mapBreadcrumb");
     if (!el) return;
     if (viewMode !== "L2") {
-      el.hidden = true;
-      el.innerHTML = "";
+      // 真实界视图：左下路径条始终显示当前所在据点（跳时抵达新起点后立即刷新，不留空）
+      const here = poiById(state().currentPoiId);
+      el.hidden = false;
+      el.innerHTML = '<span>真实界</span><span>/</span><span>' + esc((here && here.name) || "江湖") + '</span>';
       return;
     }
     const poi = poiById(selectedPoiId);
