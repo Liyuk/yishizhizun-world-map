@@ -18,6 +18,7 @@ WEB_FILES = [
     "wiki.html",
     "app.js",
     "wiki.js",
+    "atlas_bgm.js",
     "style.css",
     "wiki.css",
     "data.js",

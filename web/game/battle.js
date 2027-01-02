@@ -171,8 +171,8 @@
     ["posture", "架势", "stance"]
   ];
   const skillSlots = [
-    ["cuipo1", "battle", "催破一"],
-    ["cuipo2", "spark", "催破二"],
+    ["cuipo1", "battle", "摧破一"],
+    ["cuipo2", "spark", "摧破二"],
     ["huti", "shield", "护体"],
     ["qingling", "footwork", "轻灵"],
     ["tiaoxi", "meditate", "调息"]

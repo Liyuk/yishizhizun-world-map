@@ -373,6 +373,9 @@
           onClick() {
             if (gs().get().currentPoiId !== poi.id) return;
             const result = choice.customRun ? choice.customRun() : engine.runChoice(choice, { poi, reason: service.label });
+            if (["rest", "inn", "post"].includes(id) && /调息|歇脚/.test(choice.label || "") && !(result && result.ok === false)) {
+              window.GameSave?.requestCloudCheckpoint?.("rest");
+            }
             if (result && !result.ok && !choice.customRun) hud().toast(result.message);
             else if (choice.item && id !== "library") hud().toast("已取得「" + choice.item.name + "」");
             if (!result.samsaraTrigger && id !== "spar") openService(poi, id);
@@ -790,6 +793,7 @@
             if (restCost > 0 && !gs().spendSilver(restCost, anchor.name + "歇息")) return hud().toast("银两不足");
             gs().applyHeal({ healOuter: 9999, healInner: 9999, restoreBreath: 100, healPart: 99 });
             gs().advanceTime(1, anchor.name + "歇息");
+            window.GameSave?.requestCloudCheckpoint?.("rest");
             hud().toast("于" + anchor.name + "安歇一时辰，气血、内息、护体俱已回满");
             openCustomAnchor(poi, anchor);
           }
@@ -804,6 +808,7 @@
               healPart: isFriendlySect ? 99 : 1
             });
             gs().advanceTime(2, anchor.name + "静坐");
+            window.GameSave?.requestCloudCheckpoint?.("rest");
             hud().toast("静坐两时辰，心神澄明，真气圆融");
             openCustomAnchor(poi, anchor);
           }

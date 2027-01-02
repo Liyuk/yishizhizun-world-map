@@ -659,3 +659,17 @@
 
 .fighter-position.is-defeated .fighter-art, .fighter-motion.is-defeated .fighter-art { animation: fighterCollapse 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards !important; filter: saturate(0.28) brightness(0.76); opacity: 0.84; }
 .fighter-position[data-side='right'].is-defeated .fighter-art { animation: fighterCollapseRight 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards !important; }
+
+
+/* 战斗场景在 .scene-host（fixed，无 z-index）内，主界面 HUD 为 fixed 且 z-index>=48，会叠在战斗之上。
+   战斗激活时隐藏主界面 HUD / 引导条 / 印章 / 底部导航，退出战斗自动恢复。 */
+body:has(#scene-battle.is-active) #gameTopbar,
+body:has(#scene-battle.is-active) #gameGuideBanner,
+body:has(#scene-battle.is-active) .hud-seals,
+body:has(#scene-battle.is-active) .hud-strip,
+body:has(#scene-battle.is-active) #partyDrawer,
+body:has(#scene-battle.is-active) #drawerBackdrop,
+body:has(#scene-battle.is-active) .weather-atmosphere {
+  display: none !important;
+}
+body:has(#scene-battle.is-active) .scene-host { z-index: 65; }

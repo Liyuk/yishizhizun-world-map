@@ -41,8 +41,8 @@
   ];
   const TECH_SLOTS = [
     { id: "neigong", label: "主修内功" },
-    { id: "cuipo1", label: "催破①" },
-    { id: "cuipo2", label: "催破②" },
+    { id: "cuipo1", label: "摧破①" },
+    { id: "cuipo2", label: "摧破②" },
     { id: "huti", label: "护体" },
     { id: "qingling", label: "轻灵" },
     { id: "tiaoxi", label: "调息" }
