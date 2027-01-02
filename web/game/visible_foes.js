@@ -410,7 +410,7 @@
         icon: window.L.divIcon({
           className: "vf-marker-wrap",
           html:
-            '<div class="' + cls + '" data-vf-id="' + esc(ent.id) + '" data-vf-scope="' + esc(ent.scope) + '">' +
+            '<div class="' + cls + '" data-vf-id="' + esc(ent.id) + '" data-vf-scope="' + esc(ent.scope) + '" data-vf-poi="' + esc(ent.poiId || '') + '">' +
               '<div class="vf-pin-badge">' +
                 '<span class="vf-pin-seal">' + esc(sealText) + '</span>' +
                 '<span class="vf-pin-name">' + esc(ent.name) + '</span>' +

@@ -522,9 +522,12 @@
         if (gs.advanceTime) gs.advanceTime(12, "天道调试·过一日");
         toast("天道调试：已推进 1 游戏日");
       } else if (act === "clear_fog") {
-        if (gs.revealAllRegions) gs.revealAllRegions();
+        const cleared = !(gs.isFogDevCleared && gs.isFogDevCleared());
+        if (gs.setFogDevCleared) gs.setFogDevCleared(cleared);
         if (window.GameMap && window.GameMap.refreshFog) window.GameMap.refreshFog();
-        toast("天道调试：真实界诸大区青烟云雾已尽数散开");
+        btn.textContent = cleared ? "恢复迷雾" : "散尽云雾";
+        btn.classList.toggle("is-on", cleared);
+        toast(cleared ? "天道调试：真实界足迹云雾已尽数散开" : "天道调试：真实界足迹云雾已恢复");
       }
       render();
     });

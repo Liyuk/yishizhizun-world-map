@@ -136,6 +136,7 @@
     guideProgress: { dismissed: {}, seen: {} },
     storyFlags: {},
     revealedRegions: ["zone_zhongzhou"],
+    exploredPois: ["poi_shaolin"],
     sectContrib: 0,
     sectId: "fac_shaolin",
     sectRank: 0,
@@ -619,6 +620,90 @@
     return next;
   }
 
+  /* 真实界足迹迷雾：exploredPois 为已踏足据点（含沿途经过站），旧存档自动从 currentPoiId / visitedPois 迁移 */
+  var fogDevCleared = false;
+
+  function realPoiIndex() {
+    var idx = {};
+    if (!window.WORLD_DATA || !Array.isArray(window.WORLD_DATA.pois)) return idx;
+    window.WORLD_DATA.pois.forEach(function (p) {
+      if (p && p.id && (!p.plane || p.plane === "real")) idx[p.id] = p;
+    });
+    return idx;
+  }
+
+  function routeNodePath(fromId, toId) {
+    if (!fromId || !toId || fromId === toId || !window.WORLD_DATA) return [];
+    var idx = realPoiIndex();
+    if (!idx[fromId] || !idx[toId]) return [];
+    var adj = {};
+    (window.WORLD_DATA.routes || []).forEach(function (rt) {
+      if (!rt || !idx[rt.from] || !idx[rt.to]) return;
+      (adj[rt.from] = adj[rt.from] || []).push(rt.to);
+      if (rt.bidirectional !== false) (adj[rt.to] = adj[rt.to] || []).push(rt.from);
+    });
+    var prev = {};
+    var seen = {};
+    seen[fromId] = true;
+    var queue = [fromId];
+    while (queue.length) {
+      var cur = queue.shift();
+      if (cur === toId) break;
+      (adj[cur] || []).forEach(function (n) {
+        if (!seen[n]) { seen[n] = true; prev[n] = cur; queue.push(n); }
+      });
+    }
+    if (!seen[toId]) return [];
+    var path = [];
+    var node = toId;
+    while (node !== fromId) { path.unshift(node); node = prev[node]; }
+    path.unshift(fromId);
+    return path;
+  }
+
+  function syncExploredPoisOnState(target, previousPoiId) {
+    if (!target || typeof target !== "object") return [];
+    var idx = realPoiIndex();
+    var hasIndex = Object.keys(idx).length > 0;
+    var out = [];
+    var seen = {};
+    function add(id) {
+      if (typeof id !== "string" || !id || seen[id]) return;
+      if (hasIndex && !idx[id]) return;
+      seen[id] = true;
+      out.push(id);
+    }
+    if (Array.isArray(target.exploredPois)) target.exploredPois.forEach(add);
+    if (Array.isArray(target.visitedPois)) target.visitedPois.forEach(add);
+    var ach = target.achievements;
+    if (ach && typeof ach === "object") {
+      if (ach.stats && Array.isArray(ach.stats.visitedPois)) ach.stats.visitedPois.forEach(add);
+      Object.keys(ach).forEach(function (k) {
+        var b = ach[k];
+        if (b && typeof b === "object" && b.stats && Array.isArray(b.stats.visitedPois)) b.stats.visitedPois.forEach(add);
+      });
+    }
+    var cur = target.currentPoiId || "poi_shaolin";
+    if (previousPoiId && previousPoiId !== cur) {
+      routeNodePath(previousPoiId, cur).forEach(add);
+      add(previousPoiId);
+    }
+    add(cur);
+    if (!out.length) add("poi_shaolin");
+    target.exploredPois = out;
+    return out;
+  }
+
+  function getExploredPois(s) {
+    return syncExploredPoisOnState(s || state).slice();
+  }
+
+  function setFogDevCleared(flag) {
+    fogDevCleared = !!flag;
+    emit("fog", { devCleared: fogDevCleared });
+    return fogDevCleared;
+  }
+
   function ensurePackFields() {
     if (state.silver == null || !isFinite(Number(state.silver))) state.silver = 120;
     if (!Array.isArray(state.inventory)) state.inventory = [];
@@ -663,6 +748,7 @@
     else { state.guideProgress.dismissed = state.guideProgress.dismissed || {}; state.guideProgress.seen = state.guideProgress.seen || {}; }
     if (!state.tradeMarket || typeof state.tradeMarket !== "object") state.tradeMarket = { lastDecayDay: 1, saturation: {}, stockUsed: {}, swVisit: {} };
     syncRevealedRegionsOnState(state);
+    syncExploredPoisOnState(state);
     if (!state.questStats || typeof state.questStats !== "object") {
       state.questStats = { completed: 0, failed: 0 };
     } else {
@@ -893,9 +979,13 @@
     if (!patch || typeof patch !== "object") return state;
     if (looksLikeFullState(patch)) return restore(patch);
     var previous = state.calendar;
+    var previousPoiId = state.currentPoiId;
     Object.assign(state, patch);
     if (patch.currentPoiId || patch.storyStage != null || patch.storyFlags || patch.missionHistory || patch.revealedRegions) {
       syncRevealedRegionsOnState(state);
+    }
+    if (patch.currentPoiId || patch.exploredPois || patch.visitedPois) {
+      syncExploredPoisOnState(state, patch.currentPoiId ? previousPoiId : null);
     }
     if (patch.calendar) {
       syncCalendar(patch.calendar);
@@ -1938,6 +2028,10 @@
     getRevealedRegions: getRevealedRegions,
     revealRegion: revealRegion,
     revealAllRegions: revealAllRegions,
+    getExploredPois: getExploredPois,
+    isFogDevCleared: function () { return fogDevCleared; },
+    setFogDevCleared: setFogDevCleared,
+    getRouteNodePath: routeNodePath,
     realmOrder: REALM_ORDER.slice(),
     breakthroughCost: function (realm) {
       var idx = realmIndex(realm || state.realm);

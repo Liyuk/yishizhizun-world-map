@@ -1637,3 +1637,74 @@
 .leaflet-marker-icon.is-fogged .game-poi-label {
   opacity: 0.62;
 }
+
+/* 足迹迷雾三态：雾边未探虚影、深雾隐藏、远方主线引路标（哑光克制，0 荧光） */
+.leaflet-marker-icon.is-frontier {
+  opacity: 0.92;
+}
+.game-poi-marker.is-frontier {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+}
+.game-poi-frontier-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(214, 222, 214, 0.72);
+  background: radial-gradient(circle, rgba(196, 208, 200, 0.42), rgba(120, 136, 128, 0.12) 70%, transparent 100%);
+  box-shadow: 0 0 10px rgba(180, 196, 188, 0.22);
+}
+.game-poi-label.is-frontier-label {
+  margin-top: 3px;
+  color: rgba(226, 230, 222, 0.78);
+  opacity: 0.8;
+  text-shadow: 0 1px 3px rgba(10, 16, 14, 0.85);
+  font-size: 12px;
+}
+.game-poi-unexplored-tag {
+  margin-left: 4px;
+  padding: 0 4px;
+  border: 1px solid rgba(206, 214, 206, 0.45);
+  border-radius: 3px;
+  font-size: 10px;
+  color: rgba(214, 220, 212, 0.8);
+}
+.leaflet-marker-icon.is-fog-hint .game-poi-frontier-dot {
+  border-color: rgba(214, 190, 132, 0.95);
+  box-shadow: 0 0 0 4px rgba(196, 168, 108, 0.22), 0 0 14px rgba(196, 168, 108, 0.35);
+}
+.game-fog-beacon {
+  position: relative;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+}
+.game-fog-beacon-ring {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(206, 184, 128, 0.8);
+  background: radial-gradient(circle, rgba(206, 184, 128, 0.35), transparent 70%);
+}
+.game-fog-beacon-label {
+  margin-top: 3px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: rgba(226, 214, 180, 0.86);
+  text-shadow: 0 1px 3px rgba(8, 12, 10, 0.9);
+  white-space: nowrap;
+}
+.fog-frontier-tag {
+  font-size: 11px;
+  vertical-align: middle;
+}
+
+.leaflet-marker-icon.is-fog-hidden {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
