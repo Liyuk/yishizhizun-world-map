@@ -728,6 +728,7 @@
   }
 
   function handleDayPass(payload) {
+    if (window.GameArc) return;
     var api = gs();
     if (!api) return;
     var s = api.get();
