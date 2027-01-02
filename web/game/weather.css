@@ -82,12 +82,14 @@
   position: absolute;
   top: calc(100% + 8px);
   right: 0;
-  width: 264px;
-  padding: 10px 12px;
+  box-sizing: border-box;
+  width: min(332px, calc(100vw - 20px));
+  padding: 12px 14px;
+  overflow-y: auto;
   border-radius: 4px;
-  background: #131716;
+  background: #18201d;
   border: 1px solid rgba(168, 182, 174, 0.28);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.58);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48);
   color: var(--paper, #ede3cf);
   font-size: 12px;
   line-height: 1.5;
@@ -99,13 +101,80 @@
   transform: translateY(-2px);
   transition: opacity 0.16s ease, transform 0.16s ease;
   z-index: 90;
+  cursor: default;
 }
 
-.hud-weather-pill:hover .hud-weather-tip,
-.hud-weather-pill:focus-within .hud-weather-tip {
+.hud-weather-pill.is-open .hud-weather-tip {
   opacity: 1;
   visibility: visible;
+  pointer-events: auto;
   transform: translateY(0);
+}
+
+#gameRoot .hud-weather-pill {
+  cursor: pointer;
+  border-radius: 12px;
+  touch-action: manipulation;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+#gameRoot .hud-weather-pill:hover,
+#gameRoot .hud-weather-pill.is-open {
+  background: #2b3933;
+  border-color: rgba(190, 198, 169, 0.58);
+}
+#gameRoot .hud-weather-pill:focus-visible {
+  outline: 1px solid #c5b68e;
+  outline-offset: 2px;
+}
+@media (max-width: 900px) {
+  #gameRoot #gameTopbar .hud-calendar .hud-weather-pill {
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: center;
+    gap: 4px;
+    width: auto !important;
+    white-space: nowrap;
+  }
+}
+
+.hud-weather-section {
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(168, 182, 174, 0.16);
+}
+#gameRoot .hud-weather-tip .hud-weather-section-title,
+.hud-weather-tip .hud-weather-section-title {
+  margin-bottom: 4px;
+  color: #d8c49c;
+  font-family: var(--font-serif);
+  font-size: 12px;
+  font-weight: 600;
+}
+.hud-weather-note {
+  margin: 5px 0 0;
+  color: #b9b7a5;
+  font-size: 11.5px;
+}
+.hud-weather-note.is-harsh { color: #dca99a; }
+.hud-weather-effects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+#gameRoot .hud-weather-tip .hud-weather-effects span {
+  display: inline-block;
+  padding: 1px 6px;
+  border: 1px solid rgba(134, 166, 147, 0.25);
+  border-radius: 3px;
+  background: rgba(113, 145, 126, 0.12);
+  color: #bdd0bd;
+  font-size: 11.5px;
+}
+#gameRoot .hud-weather-tip .hud-weather-effects span.is-down {
+  border-color: rgba(181, 122, 103, 0.28);
+  background: rgba(151, 91, 74, 0.12);
+  color: #d9b3a3;
 }
 
 .hud-weather-tip-head {
@@ -226,13 +295,22 @@
   font-size: 11px;
 }
 
-/* 大地图轻量氛围层 */
+/* 大地图轻量氛围层：位于地图之上、据点抽屉与路径面板之下 */
 .weather-atmosphere {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  z-index: 420;
+  z-index: 10;
   overflow: hidden;
+}
+
+#gameMap .leaflet-map-pane > #weatherAtmosphere.is-map-layer {
+  inset: auto;
+  left: 0;
+  top: 0;
+  z-index: 550;
+  transform-origin: 0 0;
+  transition: none !important;
 }
 
 .weather-atmosphere canvas {
@@ -241,38 +319,10 @@
   height: 100%;
 }
 
-.weather-atmosphere.is-fog::after,
-.weather-atmosphere.is-sea_fog::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 50% 45%, rgba(206, 218, 214, 0.08), rgba(168, 186, 182, 0.22));
-}
-
-.weather-atmosphere.is-sandstorm::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(125deg, rgba(164, 130, 82, 0.16), rgba(128, 96, 54, 0.08) 55%, rgba(164, 130, 82, 0.18));
-}
-
-.weather-atmosphere.is-miasma::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 50% 60%, rgba(112, 86, 132, 0.08), rgba(74, 58, 92, 0.2));
-}
-
-.weather-atmosphere.is-scorching::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 50% 15%, rgba(214, 166, 92, 0.11), transparent 65%);
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .weather-atmosphere canvas {
-    display: none;
+  .hud-weather-tip,
+  #gameRoot .hud-weather-pill {
+    transition: none;
   }
 }
 

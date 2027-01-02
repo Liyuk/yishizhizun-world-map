@@ -94,6 +94,7 @@
   }
 
   function getDef(weatherOrId) {
+    if (weatherOrId === "cloudy") weatherOrId = "overcast";
     var id = typeof weatherOrId === "string" ? weatherOrId : (weatherOrId && weatherOrId.id);
     return (config.weathers && config.weathers[id]) || config.weathers.clear;
   }
@@ -391,6 +392,26 @@
     return out;
   }
 
+  var SCENIC_DESCS = {
+    clear: "晴光铺展山河，暖尘随微风缓缓游弋。",
+    overcast: "阴云连亘，淡墨云影缓缓掠过群山。",
+    rain: "细雨斜织，远山含烟，石上偶起微澜。",
+    storm: "浓云压野，骤雨如注，云间偶有雷光明灭。",
+    fog: "白雾漫过谷口，远近层峦若隐若现。",
+    sea_fog: "潮气随风登陆，青白雾霭缓缓流过海岸。",
+    snow: "素雪随微风斜飘，远近山色渐染寒白。",
+    blizzard: "朔风卷着大雪横扫原野，天地一片苍茫。",
+    sandstorm: "黄沙乘风而起，长风吹出一道道沙痕。",
+    miasma: "林间紫岚低浮，幽暗湿气缓缓游走。",
+    scorching: "赤日悬空，山石间暑气蒸腾。",
+    samsara_jade: "白玉广场清辉恒照，无风雨寒暑之扰。"
+  };
+
+  function travelRate(mul) {
+    var delta = fmtPct(mul);
+    return "×" + Number(mul.toFixed(2)) + (delta ? "（" + delta + "）" : "（如常）");
+  }
+
   function renderHudBadge(weatherState, regionId) {
     var w = weatherState && config.weathers[weatherState.id] ? weatherState : getCurrent();
     var def = getDef(w);
@@ -400,15 +421,55 @@
     var regLabel = (reg && reg.label) || "真实界";
     var remText = w.locked ? "已锁定" : ("约余 " + Math.max(1, Number(w.remainingShichen) || 1) + " 时辰");
 
+    function row(label, value, cls) {
+      return '<div class="hud-weather-tip-row' + (cls ? " " + cls : "") + '"><b>' + esc(label) + '</b><span>' + esc(value) + '</span></div>';
+    }
+    function chips(entries) {
+      return '<div class="hud-weather-effects">' + entries.map(function (e) {
+        return '<span class="' + (e[1] > 1 ? "is-up" : "is-down") + '">' + esc(e[0]) + " " + esc(fmtPct(e[1])) + '</span>';
+      }).join("") + '</div>';
+    }
+    var general = [], elements = [];
+    [["moveSpeedMul", "移动"], ["hitMul", "命中"], ["evadeMul", "闪避"], ["qiRateMul", "提气"], ["rangedHitMul", "长兵/远程命中"], ["shortHitMul", "短兵命中"]].forEach(function (entry) {
+      var value = combat[entry[0]];
+      if (value && value !== 1) general.push([entry[1], value]);
+    });
+    Object.keys(combat.elements || {}).forEach(function (key) {
+      var value = combat.elements[key];
+      if (value && value !== 1) elements.push([ELEMENT_LABELS[key] || key, value]);
+    });
+
+    var extraRoute = "";
+    if (def.id === "storm" || def.id === "sea_fog" || def.id === "fog") extraRoute = "自选水路或海路时，耗时另 ×1.25、干粮另 ×1.15。";
+    else if (def.id === "desert_shortcut") extraRoute = "";
+    else if (def.id === "sandstorm" || def.id === "scorching") extraRoute = "自选沙漠捷径时，耗时另 ×1.25、干粮另 ×1.15。";
+    else if (def.id === "snow" || def.id === "blizzard" || def.id === "rain") extraRoute = "自选山径近道时，耗时另 ×1.15、干粮另 ×1.15。";
+
+    var hazard = travel.hazardous
+      ? (w.locked ? "恶劣天色；当前天气已锁定，等候不会改变天气。" : "恶劣天色，可在行程面板点「候天色转缓」，静候 4 时辰。")
+      : "非恶劣天色，无需等候即可赶路。";
+    var encounter = travel.encounterDelta > 0 ? "途中遇匪盗的机会增加" : travel.encounterDelta < 0 ? "途中遇匪盗的机会减少" : "途中奇遇如常";
+
     return '<span class="hud-weather-sep" aria-hidden="true"></span>' +
-      '<div class="hud-weather-pill tone-' + esc(def.tone || "ink") + '" tabindex="0" data-weather-id="' + esc(def.id) + '" aria-label="当前天气：' + esc(def.name) + '（' + esc(travel.summary) + '）">' +
+      '<div class="hud-weather-pill tone-' + esc(def.tone || "ink") + '" role="button" tabindex="0" aria-expanded="false" aria-controls="hudWeatherDetails" data-weather-id="' + esc(def.id) + '" aria-label="当前天气：' + esc(def.name) + '（' + esc(travel.summary) + '），查看气候影响">' +
         svg(def.icon) +
         '<span class="hud-weather-name">' + esc(def.name) + '</span>' +
-        '<div class="hud-weather-tip" role="tooltip">' +
+        '<div class="hud-weather-tip" id="hudWeatherDetails" role="tooltip">' +
           '<div class="hud-weather-tip-head"><strong>' + esc(def.name) + '</strong><span>' + esc(regLabel) + ' · ' + esc(remText) + '</span></div>' +
-          '<p class="hud-weather-tip-desc">' + esc(def.desc) + '</p>' +
-          '<div class="hud-weather-tip-row"><b>行进</b><span>' + esc(travel.summary) + '</span></div>' +
-          '<div class="hud-weather-tip-row"><b>交锋</b><span>' + esc(combat.summary) + '</span></div>' +
+          '<p class="hud-weather-tip-desc">' + esc(SCENIC_DESCS[def.id] || def.desc) + '</p>' +
+          '<div class="hud-weather-section"><div class="hud-weather-section-title">赶路影响</div>' +
+            row("时辰", travelRate(travel.timeMul)) +
+            row("干粮", travelRate(travel.rationMul)) +
+            row("沿途", encounter) +
+            (extraRoute ? '<p class="hud-weather-note">' + esc(extraRoute) + '</p>' : '') +
+            '<p class="hud-weather-note' + (travel.hazardous ? " is-harsh" : "") + '">' + esc(hazard) + '</p>' +
+          '</div>' +
+          '<div class="hud-weather-section"><div class="hud-weather-section-title">交锋影响</div>' +
+            (general.length ? '<div class="hud-weather-tip-row"><b>身手</b>' + chips(general) + '</div>' : '') +
+            (elements.length ? '<div class="hud-weather-tip-row"><b>伤害</b>' + chips(elements) + '</div>' : '') +
+            (!general.length && !elements.length ? '<p class="hud-weather-note">招式与身手均无额外修正。</p>' : '') +
+            (elements.length > 1 ? '<p class="hud-weather-note">同一招式匹配多种属性时，取影响最大的一项。</p>' : '') +
+          '</div>' +
         '</div>' +
       '</div>';
   }
@@ -424,6 +485,7 @@
   }
 
   function setWeather(weatherId, opts) {
+    if (weatherId === "cloudy") weatherId = "overcast";
     if (!config.weathers[weatherId]) return null;
     opts = opts || {};
     var gs = typeof window !== "undefined" ? window.GameState : null;
