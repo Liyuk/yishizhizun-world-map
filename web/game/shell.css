@@ -1545,11 +1545,13 @@
   width: min(100vw, 1600px);
   transform: translateX(-50%);
 }
+/* 与右上资源栏共用居中 HUD 容器，宽屏边距由父容器统一处理 */
 .game-topbar .hud-strip {
   position: fixed;
-  left: 50% !important;
-  right: auto !important;
-  transform: translateX(-50%);
+  left: auto;
+  right: var(--hud-inset) !important;
+  bottom: var(--hud-inset);
+  transform: none;
 }
 .map-poi-drawer { right: max(var(--hud-inset), calc((100vw - 1600px) / 2 + var(--hud-inset))); }
 .map-breadcrumb { left: max(var(--hud-inset), calc((100vw - 1600px) / 2 + var(--hud-inset))); }

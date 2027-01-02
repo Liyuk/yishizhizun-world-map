@@ -3254,13 +3254,13 @@ dialog#saveLoadDialog :is(button, .save-slot),
  * ========================================================= */
 .hud-strip {
   position: fixed;
-  left: 50%;
-  right: auto;
-  bottom: 16px;
-  transform: translateX(-50%);
+  left: auto;
+  right: var(--hud-inset);
+  bottom: var(--hud-inset);
+  transform: none;
   width: max-content;
   max-width: calc(100vw - 32px);
-  justify-content: center;
+  justify-content: flex-end;
   z-index: 48;
   display: inline-flex;
   align-items: center;
