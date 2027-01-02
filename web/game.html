@@ -7,33 +7,13 @@
   <title>一世之尊 · 大晋江湖志</title>
   <meta name="description" content="踏足大晋江湖，游历真实界，结伴闯荡六道轮回。" />
   <meta name="theme-color" content="#0f1215" />
-  <link rel="stylesheet" href="vendor/leaflet.css" media="print" onload="this.media='all';this.onload=null" data-pre-title-css="1" />
-  <link rel="stylesheet" href="game/tokens.css?v=8" media="print" onload="this.media='all';this.onload=null" data-pre-title-css="1" />
-  <link rel="stylesheet" href="game/shell.css?v=8" media="print" onload="this.media='all';this.onload=null" data-pre-title-css="1" />
-  <link rel="stylesheet" href="game/battle.css?v=13" media="print" onload="this.media='all';this.onload=null" data-pre-title-css="1" />
-  <link rel="stylesheet" href="game/xianxia.css?v=13" media="print" onload="this.media='all';this.onload=null" data-pre-title-css="1" />
-  <link rel="stylesheet" href="game/title.css?v=13" media="print" onload="this.media='all';this.onload=null" data-pre-title-css="1" />
-  <link rel="stylesheet" href="game/talents.css?v=1" media="print" onload="this.media='all';this.onload=null" data-pre-title-css="1" />
-  <link rel="stylesheet" href="game/weather.css?v=1" media="print" onload="this.media='all';this.onload=null" data-pre-title-css="1" />
-  <link rel="stylesheet" href="game/trade.css?v=2" media="print" onload="this.media='all';this.onload=null" data-pre-title-css="1" />
-  <link rel="stylesheet" href="game/taiko_systems.css?v=1" media="print" onload="this.media='all';this.onload=null" data-pre-title-css="1" />
-  <link rel="stylesheet" href="game/doudizhu.css?v=1" media="print" onload="this.media='all';this.onload=null" data-pre-title-css="1" />
-  <link rel="stylesheet" href="game/ui_controls.css?v=1" media="print" onload="this.media='all';this.onload=null" data-pre-title-css="1" />
-  <link rel="stylesheet" href="game/achievements.css?v=1" media="print" onload="this.media='all';this.onload=null" data-pre-title-css="1" />
-  <link rel="stylesheet" href="game/visible_foes.css?v=1" media="print" onload="this.media='all';this.onload=null" data-pre-title-css="1" />
-  <link rel="stylesheet" href="game/relations.css?v=1" media="print" onload="this.media='all';this.onload=null" data-pre-title-css="1" />
-  <link rel="stylesheet" href="game/rankings.css?v=1" media="print" onload="this.media='all';this.onload=null" data-pre-title-css="1" />
-  <link rel="stylesheet" href="game/arc.css?v=1" media="print" onload="this.media='all';this.onload=null" data-pre-title-css="1" />
-  <link rel="stylesheet" href="game/timeline.css?v=1" media="print" onload="this.media='all';this.onload=null" data-pre-title-css="1" />
-  <link rel="stylesheet" href="game/travel_events.css?v=1" media="print" onload="this.media='all';this.onload=null" data-pre-title-css="1" />
-  <link rel="stylesheet" href="game/town.css?v=1" media="print" onload="this.media='all';this.onload=null" data-pre-title-css="1" />
-  <link rel="stylesheet" href="game/town_view.css?v=1" media="print" onload="this.media='all';this.onload=null" data-pre-title-css="1" />
-  <link rel="stylesheet" href="game/style1_bronze.css?v=5" media="print" onload="this.media='all';this.onload=null" data-pre-title-css="1" />
-  <link rel="stylesheet" href="game/loading.css?v=1" media="print" onload="this.media='all';this.onload=null" data-pre-title-css="1" />
-  <script src="feedback.js?v=2"></script>
+  <link rel="preload" as="image" href="../assets/regions/real_world_unified_v2.jpg" fetchpriority="high" />
+  <link rel="stylesheet" href="game/tokens.css?v=8" />
+  <link rel="stylesheet" href="game/title.css?v=13" />
+  <link rel="stylesheet" href="game/loading.css?v=1" />
 </head>
 <body>
-  <!-- 主标题前首屏读条：HTML 解析即显示，标题底图 / 字体 / 核心脚本就绪后自动淡出 -->
+  <!-- 主标题前轻量首屏读条：只等标题底图与主标题按钮就绪，无人工延时与轮询，其余引擎与大数据在主标题就绪后后台并行载入 -->
   <style>
     html.pre-title-loading, html.pre-title-loading body { background: #0d1513; }
     #preTitleLoading {
@@ -41,8 +21,8 @@
       display: flex; align-items: center; justify-content: center;
       color: #d8d2bf;
       background: radial-gradient(ellipse at 50% 42%, #263b35 0%, #172722 43%, #0d1513 100%);
-      opacity: 1; transition: opacity 380ms ease; pointer-events: auto;
-      font-family: "LXGWWenKaiLite", "Songti SC", serif;
+      opacity: 1; transition: opacity 100ms ease; pointer-events: auto;
+      font-family: "Songti SC", "STSong", serif;
     }
     #preTitleLoading::before {
       content: ""; position: absolute; inset: 22px;
@@ -58,7 +38,7 @@
       display: flex; align-items: center; justify-content: center;
       border: 1px solid rgba(181, 166, 126, .48);
       outline: 1px solid rgba(181, 166, 126, .16); outline-offset: 6px;
-      color: #c9bea0; font-family: "MaShanZhengLocal", "Kaiti SC", serif;
+      color: #c9bea0; font-family: "Kaiti SC", "STKaiti", serif;
       font-size: 40px; line-height: 1; background: rgba(12, 24, 21, .35);
     }
     #preTitleLoading .ptl-track {
@@ -67,7 +47,7 @@
     }
     #preTitleLoading .ptl-fill {
       width: 100%; height: 100%; background: linear-gradient(90deg, #526f60, #8c9a7c);
-      transform: scaleX(0); transform-origin: left center; transition: transform 160ms ease-out;
+      transform: scaleX(0); transform-origin: left center; transition: transform 120ms ease-out;
     }
     #preTitleLoading .ptl-meta {
       width: 100%; margin-top: 14px; display: flex; justify-content: space-between; gap: 16px;
@@ -96,12 +76,8 @@
     var hintEl = el.querySelector(".ptl-hint");
     var track = el.querySelector(".ptl-track");
     var failed = window.failedResources = window.failedResources || [];
-    var PER_ITEM_MS = 5000;
-    var TOTAL_MS = 8000;
-    var startedAt = Date.now();
     var finished = false;
     var shown = 0;
-    var tasks = [];
 
     function render(value, text) {
       shown = Math.max(shown, Math.min(100, Math.floor(value)));
@@ -111,145 +87,205 @@
       if (text) hintEl.textContent = text;
     }
 
-    function withTimeout(promise, ms, label) {
-      return new Promise(function (resolve) {
-        var done = false;
-        var timer = setTimeout(function () {
-          if (done) return;
-          done = true;
-          failed.push({ url: label, reason: "timeout" });
-          resolve(false);
-        }, ms);
-        promise.then(function (ok) {
-          if (done) return;
-          done = true;
-          clearTimeout(timer);
-          if (ok === false) failed.push({ url: label, reason: "error" });
-          resolve(ok !== false);
-        }, function () {
-          if (done) return;
-          done = true;
-          clearTimeout(timer);
-          failed.push({ url: label, reason: "error" });
-          resolve(false);
-        });
-      });
-    }
+    var bgDone = false;
+    var titleDone = false;
 
-    function loadImage(url) {
-      return new Promise(function (resolve) {
-        var img = new Image();
-        img.onload = function () {
-          if (img.decode) img.decode().then(function () { resolve(true); }, function () { resolve(true); });
-          else resolve(true);
-        };
-        img.onerror = function () { resolve(false); };
-        img.src = url;
-      });
-    }
-
-    function loadFont(spec, url) {
-      if (window.FontFace && url) {
-        try {
-          var face = new FontFace(spec.family, "url(" + url + ")");
-          return face.load().then(function (f) { document.fonts.add(f); return true; });
-        } catch (e) {}
-      }
-      if (document.fonts && document.fonts.load) return document.fonts.load(spec.css).then(function () { return true; });
-      return Promise.resolve(true);
-    }
-
-    function domReady() {
-      if (document.readyState !== "loading") return Promise.resolve(true);
-      return new Promise(function (resolve) {
-        document.addEventListener("DOMContentLoaded", function () { resolve(true); }, { once: true });
-      });
-    }
-
-    function titleReady() {
-      return domReady().then(function () {
-        return new Promise(function (resolve) {
-          var tries = 0;
-          (function poll() {
-            var t = document.getElementById("titleScreen");
-            if (t && t.childElementCount > 0 && window.GameTitle && document.querySelector('.title-btn')) return resolve(true);
-            if (tries > 1500) return resolve(false);
-            tries += 1;
-            setTimeout(poll, 40);
-          })();
-        });
-      });
-    }
-
-    var hints = ["展卷启墨…", "铺陈山河…", "研墨待客…"];
-    function add(label, promise, ms) {
-      var item = { label: label, done: false };
-      tasks.push(item);
-      withTimeout(promise, ms || PER_ITEM_MS, label).then(function () {
-        item.done = true;
-        var n = tasks.filter(function (t) { return t.done; }).length;
-        render(Math.min(96, (n / tasks.length) * 96), hints[Math.min(hints.length - 1, Math.floor(n / tasks.length * hints.length))]);
-      });
-    }
-
-    render(4);
-    add("../assets/regions/real_world_unified_v2.jpg", loadImage("../assets/regions/real_world_unified_v2.jpg"));
-    add("vendor/fonts/LXGWWenKaiLite-Regular.woff2", loadFont({ family: "LXGWWenKaiLite", css: "16px LXGWWenKaiLite" }, "vendor/fonts/LXGWWenKaiLite-Regular.woff2"));
-    add("../assets/fonts/MaShanZheng-Subset.woff2", loadFont({ family: "MaShanZhengLocal", css: "40px MaShanZhengLocal" }, "../assets/fonts/MaShanZheng-Subset.woff2"));
-    add("document.fonts.ready", domReady().then(function () {
-      return document.fonts && document.fonts.ready ? document.fonts.ready.then(function () { return true; }) : true;
-    }));
-    add("core-scripts", titleReady());
-
-    function titleShown() {
-      var t = document.getElementById("titleScreen");
-      return !!(t && t.childElementCount > 0 && document.querySelector(".title-btn"));
-    }
-    function cssSettled() {
-      var links = document.querySelectorAll("link[data-pre-title-css]");
-      for (var i = 0; i < links.length; i++) {
-        try { if (!links[i].sheet) return false; } catch (e) {}
-      }
-      return true;
-    }
-    function finish(reason) {
-      if (finished) return;
-      // 主标题尚未渲染完成时不撤遮罩，避免露出空白或未着样式的标题；全部资源加载结束由 window load 兜底放行
-      // 引擎核心就绪最多再等 3 秒，主标题在其后才渲染；load 之后最多再等 15 秒兜底
-      var loadGraceOver = window.__preTitleLoadEvent && (Date.now() - window.__preTitleLoadEvent > 15000);
-      if (!titleShown() && !loadGraceOver) {
-        render(96, "铺陈山河…");
-        setTimeout(function () { finish(reason); }, 120);
-        return;
-      }
+    function tryRevealTitle() {
+      if (finished || !bgDone || !titleDone) return;
       finished = true;
-      if (reason === "deadline") {
-        tasks.forEach(function (t) { if (!t.done) failed.push({ url: t.label, reason: "deadline" }); });
-      }
-      var elapsed = Date.now() - startedAt;
-      var minShow = Math.max(0, 450 - elapsed);
-      setTimeout(function () {
-        render(100, "卷轴已展");
-        setTimeout(function () {
-          el.classList.add("is-leaving");
-          root.classList.remove("pre-title-loading");
-          setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 420);
-          window.preTitleLoadingDone = true;
-        }, 160);
-      }, minShow);
+      render(100, "卷轴已展");
+      el.classList.add("is-leaving");
+      root.classList.remove("pre-title-loading");
+      window.preTitleLoadingDone = true;
+      setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 110);
+      // 主标题首帧画完后立即启动后台并行预热完整游戏运行时与大数据
+      requestAnimationFrame(function () {
+        setTimeout(function () { window.GameBoot.startBackgroundLoad(); }, 0);
+      });
     }
 
-    (function watch() {
-      if (finished) return;
-      if (tasks.length && tasks.every(function (t) { return t.done; }) && cssSettled()) return finish("ready");
-      if (Date.now() - startedAt >= TOTAL_MS) return finish("deadline");
-      setTimeout(watch, 60);
-    })();
-    setTimeout(function () { finish("deadline"); }, TOTAL_MS + 200);
-    window.addEventListener("load", function () {
-      window.__preTitleLoadEvent = Date.now();
-      setTimeout(function () { if (!finished) finish("load"); }, 300);
-    });
+    render(15, "铺陈山河…");
+    var bgImg = new Image();
+    bgImg.fetchPriority = "high";
+    function onBgReady(ok) {
+      if (bgDone) return;
+      bgDone = true;
+      if (!ok) failed.push({ url: "../assets/regions/real_world_unified_v2.jpg", reason: "error" });
+      render(titleDone ? 96 : 75, "研墨待客…");
+      tryRevealTitle();
+    }
+    bgImg.onload = function () {
+      if (bgImg.decode) bgImg.decode().then(function () { onBgReady(true); }, function () { onBgReady(true); });
+      else onBgReady(true);
+    };
+    bgImg.onerror = function () { onBgReady(false); };
+    bgImg.src = "../assets/regions/real_world_unified_v2.jpg";
+
+    var RUNTIME_STYLES = [
+      "game/fonts.css?v=1",
+      "vendor/leaflet.css",
+      "game/shell.css?v=8",
+      "game/battle.css?v=13",
+      "game/xianxia.css?v=13",
+      "game/talents.css?v=1",
+      "game/weather.css?v=1",
+      "game/trade.css?v=2",
+      "game/taiko_systems.css?v=1",
+      "game/doudizhu.css?v=1",
+      "game/ui_controls.css?v=1",
+      "game/achievements.css?v=1",
+      "game/visible_foes.css?v=1",
+      "game/relations.css?v=1",
+      "game/rankings.css?v=1",
+      "game/arc.css?v=1",
+      "game/timeline.css?v=1",
+      "game/travel_events.css?v=1",
+      "game/town.css?v=1",
+      "game/town_view.css?v=1",
+      "game/style1_bronze.css?v=5"
+    ];
+
+    var RUNTIME_SCRIPTS = [
+      "feedback.js?v=2",
+      "vendor/leaflet.js",
+      "vendor/howler.min.js",
+      "vendor/gsap.min.js",
+      "vendor/pixi.min.js",
+      "data.js",
+      "wiki_data.js",
+      "codex_data.js",
+      "game/game_interiors.js?v=1",
+      { src: "../engine/index.js?v=1", module: true },
+      "game/ui_controls.js?v=1",
+      "game/calendar.js?v=8",
+      "game/weather.js?v=1",
+      "game/audio.js?v=9",
+      "game/fx.js?v=8",
+      "game/talents.js?v=1",
+      "game/items.js?v=8",
+      "game/story_director.js?v=1",
+      "game/state.js?v=15",
+      "game/world_roam.js?v=1",
+      "game/timeline.js?v=1",
+      "game/trade.js?v=2",
+      "game/achievements.js?v=1",
+      "game/rankings.js?v=1",
+      "game/arc_segments.js?v=1",
+      "game/feature_unlocks.js?v=1",
+      "game/visible_foes.js?v=1",
+      "game/taiko_systems.js?v=1",
+      "game/towns.js?v=1",
+      "game/save.js?v=8",
+      "game/event_engine.js?v=9",
+      "game/story_vol2_8.js?v=1",
+      "game/missions.js?v=14",
+      "game/services.js?v=13",
+      "game/hud.js?v=13",
+      "game/hub.js?v=13",
+      "game/town_view.js?v=1",
+      "game/map.js?v=14",
+      "game/combat_engine.js?v=13",
+      "game/events.js?v=9",
+      "game/travel_events.js?v=1",
+      "game/battle.js?v=15",
+      "game/doudizhu_rules.js?v=1",
+      "game/doudizhu.js?v=1",
+      "game/battle_modes.js?v=1",
+      "game/codex.js?v=14",
+      "game/hd_assets.js?v=1",
+      "game/loading.js?v=1",
+      "game/main.js?v=12",
+      "game/relations.js?v=1",
+      "game/town.js?v=1",
+      "game/dispatch.js?v=1",
+      "game/rankings_ui.js?v=1",
+      "game/arc_ui.js?v=1"
+    ];
+
+    var runtimePromise = null;
+    var runtimeReady = false;
+    var mainReadyResolve = null;
+    var mainReadyPromise = new Promise(function (resolve) { mainReadyResolve = resolve; });
+    var totalUnits = RUNTIME_STYLES.length + RUNTIME_SCRIPTS.length;
+    var doneUnits = 0;
+    var progressListeners = [];
+
+    function bumpProgress() {
+      doneUnits += 1;
+      var pct = Math.min(99, Math.floor((doneUnits / totalUnits) * 100));
+      for (var i = 0; i < progressListeners.length; i++) {
+        try { progressListeners[i](pct); } catch (_) {}
+      }
+    }
+
+    function loadStyle(href) {
+      return new Promise(function (resolve) {
+        var link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = href;
+        link.onload = function () { bumpProgress(); resolve(true); };
+        link.onerror = function () { failed.push({ url: href, reason: "css-error" }); bumpProgress(); resolve(false); };
+        document.head.appendChild(link);
+      });
+    }
+
+    function loadScript(entry) {
+      var spec = typeof entry === "string" ? { src: entry, module: false } : entry;
+      return new Promise(function (resolve) {
+        var s = document.createElement("script");
+        if (spec.module) {
+          s.type = "module";
+        } else {
+          // async=false 保证并行下载、严格按插入顺序执行
+          s.async = false;
+        }
+        s.src = spec.src;
+        s.onload = function () { bumpProgress(); resolve(true); };
+        s.onerror = function () { failed.push({ url: spec.src, reason: "script-error" }); bumpProgress(); resolve(false); };
+        document.body.appendChild(s);
+      });
+    }
+
+    function startBackgroundLoad() {
+      if (runtimePromise) return runtimePromise;
+      var cssPromises = RUNTIME_STYLES.map(loadStyle);
+      var jsPromises = RUNTIME_SCRIPTS.map(loadScript);
+      runtimePromise = Promise.all([
+        Promise.all(cssPromises),
+        Promise.all(jsPromises),
+        mainReadyPromise
+      ]).then(function () {
+        runtimeReady = true;
+        for (var i = 0; i < progressListeners.length; i++) {
+          try { progressListeners[i](100); } catch (_) {}
+        }
+        progressListeners.length = 0;
+        return true;
+      });
+      return runtimePromise;
+    }
+
+    window.GameBoot = {
+      notifyTitleRendered: function () {
+        if (titleDone) return;
+        titleDone = true;
+        render(bgDone ? 96 : 65, "研墨待客…");
+        tryRevealTitle();
+      },
+      startBackgroundLoad: startBackgroundLoad,
+      ensureRuntime: function () { return startBackgroundLoad(); },
+      isRuntimeReady: function () { return runtimeReady; },
+      onProgress: function (fn) {
+        if (runtimeReady) { try { fn(100); } catch (_) {} return; }
+        progressListeners.push(fn);
+      },
+      _markMainReady: function () {
+        if (mainReadyResolve) {
+          mainReadyResolve(true);
+          mainReadyResolve = null;
+        }
+      }
+    };
   })();
   </script>
   <div id="gameRoot" class="game-root">
@@ -302,69 +338,9 @@
     <div id="titleScreen" class="title-screen is-open"></div>
   </div>
 
-  <!-- Local Vendor Libraries (Zero CDN runtime dependency) -->
-  <script src="vendor/leaflet.js"></script>
-  <script src="vendor/howler.min.js"></script>
-  <script src="vendor/gsap.min.js"></script>
-  <script src="vendor/pixi.min.js"></script>
-
-  <!-- Shared Static Canon Datasets -->
-  <script src="data.js"></script>
-  <script src="wiki_data.js"></script>
-  <script src="codex_data.js"></script>
-  <!-- 游戏版专属 L2 内城扩展（只读叠加，不改舆图数据） -->
-  <script src="game/game_interiors.js?v=1"></script>
-
-  <!-- Zero-Build Generic Engine Core (M1) -->
-  <script type="module" src="../engine/index.js?v=1"></script>
-
-  <!-- Hybrid Game Shell Modules -->
+  <!-- Critical Path Only: Title Shell + Feedback (all remaining engine/data/gameplay scripts load in background via GameBoot) -->
   <script defer src="game/icons.js?v=8"></script>
-  <script defer src="game/ui_controls.js?v=1"></script>
-  <script defer src="game/calendar.js?v=8"></script>
-  <script defer src="game/weather.js?v=1"></script>
-  <script defer src="game/audio.js?v=9"></script>
-  <script defer src="game/fx.js?v=8"></script>
-  <script defer src="game/talents.js?v=1"></script>
-  <script defer src="game/items.js?v=8"></script>
-  <script defer src="game/story_director.js?v=1"></script>
-  <script defer src="game/state.js?v=15"></script>
-  <script defer src="game/world_roam.js?v=1"></script>
-  <script defer src="game/timeline.js?v=1"></script>
-  <script defer src="game/trade.js?v=2"></script>
-  <script defer src="game/achievements.js?v=1"></script>
-  <script defer src="game/rankings.js?v=1"></script>
-  <script defer src="game/arc_segments.js?v=1"></script>
-  <script defer src="game/feature_unlocks.js?v=1"></script>
-  <script defer src="game/visible_foes.js?v=1"></script>
-  <script defer src="game/taiko_systems.js?v=1"></script>
-  <script defer src="game/towns.js?v=1"></script>
-  <script defer src="game/save.js?v=8"></script>
-  <script defer src="game/event_engine.js?v=9"></script>
-  <script defer src="game/story_vol2_8.js?v=1"></script>
-  <script defer src="game/missions.js?v=14"></script>
-  <script defer src="game/services.js?v=13"></script>
-  <script defer src="game/hud.js?v=13"></script>
-  <script defer src="game/hub.js?v=13"></script>
-  <script defer src="game/town_view.js?v=1"></script>
-  <script defer src="game/map.js?v=14"></script>
-  <script defer src="game/combat_engine.js?v=13"></script>
-  <script defer src="game/events.js?v=9"></script>
-  <script defer src="game/travel_events.js?v=1"></script>
-  <script defer src="game/battle.js?v=15"></script>
-  <script defer src="game/doudizhu_rules.js?v=1"></script>
-  <script defer src="game/doudizhu.js?v=1"></script>
-  <script defer src="game/battle_modes.js?v=1"></script>
-  <script defer src="game/codex.js?v=14"></script>
   <script defer src="game/title-ambience.js?v=8"></script>
-  <script defer src="game/hd_assets.js?v=1"></script>
-  <script defer src="game/loading.js?v=1"></script>
   <script defer src="game/title.js?v=10"></script>
-  <script defer src="game/main.js?v=12"></script>
-  <script defer src="game/relations.js?v=1"></script>
-  <script defer src="game/town.js?v=1"></script>
-  <script defer src="game/dispatch.js?v=1"></script>
-  <script defer src="game/rankings_ui.js?v=1"></script>
-  <script defer src="game/arc_ui.js?v=1"></script>
 </body>
 </html>

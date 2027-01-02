@@ -40,8 +40,16 @@
     window.GameAudio.play("scroll");
   }
 
+  let mapInited = false;
+  function ensureMapInited() {
+    if (mapInited || !window.Game || !window.Game.map) return;
+    mapInited = true;
+    window.Game.map.init();
+  }
+
   function enter(sceneName, opts) {
     const game = window.Game;
+    if (sceneName === "map") ensureMapInited();
     if (sceneName !== "battle") game.battle.onLeave();
     for (const name of fields) {
       document.getElementById(`scene-${name}`).classList.toggle("is-active", name === sceneName);
@@ -131,15 +139,24 @@
     if (window.GameSave && window.GameSave.armAutoSave) window.GameSave.armAutoSave(false);
     game.audio.init();
     game.hud.init();
-    for (const name of scenes) game[name].init();
+    for (const name of scenes) {
+      if (name === "map") continue;
+      game[name].init();
+    }
     const scroll = document.getElementById("gameScroll");
     scroll.querySelector("[data-close-scroll]").addEventListener("click", closeScroll);
     scroll.addEventListener("cancel", (event) => {
       event.preventDefault();
       closeScroll();
     });
-    enter("map", {});
-    if (window.GameTitle && window.GameTitle.init) window.GameTitle.init();
+    if (window.GameUI && window.GameUI.boot) window.GameUI.boot();
+    if (window.GameTimeline && window.GameTimeline.registerPlugin) window.GameTimeline.registerPlugin();
+    if (window.GameTitle && window.GameTitle.onRuntimeReady) window.GameTitle.onRuntimeReady();
+    else if (window.GameTitle && window.GameTitle.init) window.GameTitle.init();
+    if (!document.getElementById("titleScreen")?.classList.contains("is-open")) {
+      enter("map", {});
+    }
+    window.GameBoot?._markMainReady?.();
 
     window.addEventListener("resize", () => game.fx.resize());
   }

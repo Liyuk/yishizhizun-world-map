@@ -513,51 +513,82 @@
     if (!map || !root || viewMode !== "real") return;
     const host = root.querySelector("#gameMap");
     if (!host) return;
-    const markers = Array.from(host.querySelectorAll(".leaflet-marker-icon[data-label-tier]"));
-    if (!markers.length) return;
+    const markers = host.querySelectorAll(".leaflet-marker-icon[data-label-tier]");
+    const markerCount = markers.length;
+    if (!markerCount) return;
     const fit = typeof map.__fitZoom === "number" ? map.__fitZoom : map.getMinZoom();
     const rel = map.getZoom() - fit;
     // 方案 A 局部视野下 LOD 区间：远景 Tier 0/1，中景加 Tier 2，近景全开，同时做 3px 碰撞避让；未揭开云雾区隐藏次要地名
     const maxTier = rel < 0.30 ? 1 : rel < 0.70 ? 2 : 3;
-    host.dataset.labelBand = maxTier === 1 ? "far" : maxTier === 2 ? "mid" : "near";
+    const nextBand = maxTier === 1 ? "far" : maxTier === 2 ? "mid" : "near";
+
+    // Pass 1 (Pure READ): 一次性读取所有几何，零写入，彻底杜绝循环内强制同步回流（Layout Thrashing）
     const view = host.getBoundingClientRect();
     const items = [];
-    markers.forEach((el, idx) => {
-      el.classList.remove("is-label-culled", "is-label-lod");
-      const tier = Number(el.dataset.labelTier || 3);
-      const label = el.querySelector(".game-poi-label");
-      if (!label) return;
-      items.push({ el, label, tier, idx });
-    });
-    items.sort((a, b) => (a.tier - b.tier) ||
-      (Number(isKnownFogState(a.el.dataset.fogState)) - Number(isKnownFogState(b.el.dataset.fogState))) || (a.idx - b.idx));
-    const placed = [];
     const knownDots = [];
-    markers.forEach((el) => {
+    for (let idx = 0; idx < markerCount; idx++) {
+      const el = markers[idx];
       const dot = el.querySelector(".game-poi-known-dot");
       if (dot) knownDots.push({ el, rect: dot.getBoundingClientRect() });
-    });
+      const label = el.querySelector(".game-poi-label");
+      if (!label) continue;
+      const fogState = el.dataset.fogState || "";
+      const tier = Number(el.dataset.labelTier || 3);
+      const raw = label.getBoundingClientRect();
+      const ox = label.__ox || 0;
+      const oy = label.__oy || 0;
+      items.push({
+        el, label, tier, idx,
+        fogState,
+        fogged: el.dataset.fogged === "1",
+        knownOrder: Number(isKnownFogState(fogState)),
+        ox, oy,
+        rect: {
+          left: raw.left - ox,
+          right: raw.right - ox,
+          top: raw.top - oy,
+          bottom: raw.bottom - oy,
+          width: raw.width,
+          height: raw.height
+        }
+      });
+    }
+
+    // Pass 2 (Pure JS Math): 零 DOM 读写，纯内存计算 LOD、视口剔除与碰撞偏移
+    items.sort((a, b) => (a.tier - b.tier) || (a.knownOrder - b.knownOrder) || (a.idx - b.idx));
+    const placed = [];
+    const decisions = new Array(items.length);
     let shown = 0;
-    items.forEach((it) => {
-      const knownLabel = it.el.dataset.fogState === "landmark" || it.el.dataset.fogState === "charted" || it.el.dataset.fogState === "frontier";
-      if (!knownLabel && it.el.dataset.fogged === "1" && it.tier >= 2) {
-        it.el.classList.add("is-label-lod");
-        return;
+    for (let i = 0; i < items.length; i++) {
+      const it = items[i];
+      const knownLabel = it.fogState === "landmark" || it.fogState === "charted" || it.fogState === "frontier";
+      if ((!knownLabel && it.fogged && it.tier >= 2) || (!knownLabel && it.tier > maxTier && it.tier !== 0)) {
+        decisions[i] = { el: it.el, label: it.label, lod: true, culled: false, dx: 0, dy: 0, ox: it.ox, oy: it.oy };
+        continue;
       }
-      if (!knownLabel && it.tier > maxTier && it.tier !== 0) {
-        it.el.classList.add("is-label-lod");
-        return;
-      }
-      if (it.label.style.transform) it.label.style.removeProperty("transform");
-      let r = it.label.getBoundingClientRect();
+      let r = it.rect;
       const inView = r.right > view.left && r.left < view.right && r.bottom > view.top && r.top < view.bottom;
-      if (!inView) return;
-      let hit = placed.some((q) => rectsOverlap(r, q, 3));
-      const obstacles = knownLabel ? placed.concat(knownDots.filter((d) => d.el !== it.el).map((d) => d.rect)) : placed;
-      if (knownLabel) {
-        // 雾中已知城镇的地名贴近自身地标，避开其他地名与地标
-        hit = obstacles.some((q) => rectsOverlap(r, q, 2));
+      if (!inView) {
+        decisions[i] = { el: it.el, label: it.label, lod: false, culled: false, dx: 0, dy: 0, ox: it.ox, oy: it.oy };
+        continue;
       }
+      let hit = false;
+      let obstacles = placed;
+      if (knownLabel) {
+        obstacles = placed.slice();
+        for (let k = 0; k < knownDots.length; k++) {
+          if (knownDots[k].el !== it.el) obstacles.push(knownDots[k].rect);
+        }
+        for (let k = 0; k < obstacles.length; k++) {
+          if (rectsOverlap(r, obstacles[k], 2)) { hit = true; break; }
+        }
+      } else {
+        for (let k = 0; k < placed.length; k++) {
+          if (rectsOverlap(r, placed[k], 3)) { hit = true; break; }
+        }
+      }
+      let dxOut = 0;
+      let dyOut = 0;
       if (hit) {
         const h = r.height + 3;
         const side = r.width / 2 + 16;
@@ -567,33 +598,59 @@
           [r.width * 0.3, -(h + 24)], [-r.width * 0.3, -(h + 24)],
           [0, -(2 * h + 22)], [0, 2 * h - 2]];
         let best = null;
-        for (const [dx, dy] of offsets) {
+        for (let o = 0; o < offsets.length; o++) {
+          const dx = offsets[o][0];
+          const dy = offsets[o][1];
           const c = { left: r.left + dx, right: r.right + dx, top: r.top + dy, bottom: r.bottom + dy };
           if (c.left < view.left || c.right > view.right || c.top < view.top || c.bottom > view.bottom) continue;
           let overlap = 0;
-          obstacles.forEach((q) => {
+          for (let k = 0; k < obstacles.length; k++) {
+            const q = obstacles[k];
             const w = Math.min(c.right, q.right) - Math.max(c.left, q.left);
             const hh = Math.min(c.bottom, q.bottom) - Math.max(c.top, q.top);
             if (w > 0 && hh > 0) overlap += w * hh;
-          });
+          }
           if (!best || overlap < best.overlap) best = { dx, dy, c, overlap };
-          if (overlap === 0 && !obstacles.some((q) => rectsOverlap(c, q, 2))) { best.overlap = 0; break; }
+          if (overlap === 0) {
+            let nearHit = false;
+            for (let k = 0; k < obstacles.length; k++) {
+              if (rectsOverlap(c, obstacles[k], 2)) { nearHit = true; break; }
+            }
+            if (!nearHit) { best.overlap = 0; break; }
+          }
         }
         if (best) {
-          it.label.style.setProperty("transform", "translate(" + Math.round(best.dx) + "px," + Math.round(best.dy) + "px)", "important");
+          dxOut = Math.round(best.dx);
+          dyOut = Math.round(best.dy);
           r = best.c;
         }
-        // 偏移后仍重叠：次要地名照旧隐藏，主要地名与天下名城保留
         hit = !knownLabel && it.tier !== 0 && best !== null && best.overlap > 0;
       }
       if (hit) {
-        it.el.classList.add("is-label-culled");
-        return;
+        decisions[i] = { el: it.el, label: it.label, lod: false, culled: true, dx: 0, dy: 0, ox: it.ox, oy: it.oy };
+        continue;
       }
       placed.push(r);
       shown += 1;
-    });
-    host.dataset.visibleLabels = String(shown);
+      decisions[i] = { el: it.el, label: it.label, lod: false, culled: false, dx: dxOut, dy: dyOut, ox: it.ox, oy: it.oy };
+    }
+
+    // Pass 3 (Pure Diff-Only WRITE): 只写真正发生变化的属性，最大限度减少 RecalcStyle
+    if (host.dataset.labelBand !== nextBand) host.dataset.labelBand = nextBand;
+    const shownStr = String(shown);
+    if (host.dataset.visibleLabels !== shownStr) host.dataset.visibleLabels = shownStr;
+    for (let i = 0; i < decisions.length; i++) {
+      const d = decisions[i];
+      const cl = d.el.classList;
+      if (cl.contains("is-label-lod") !== d.lod) cl.toggle("is-label-lod", d.lod);
+      if (cl.contains("is-label-culled") !== d.culled) cl.toggle("is-label-culled", d.culled);
+      if (d.dx !== d.ox || d.dy !== d.oy) {
+        if (d.dx === 0 && d.dy === 0) d.label.style.removeProperty("transform");
+        else d.label.style.setProperty("transform", "translate(" + d.dx + "px," + d.dy + "px)", "important");
+        d.label.__ox = d.dx;
+        d.label.__oy = d.dy;
+      }
+    }
   }
 
   function ensureMap() {
@@ -1867,11 +1924,7 @@
     const holes = mk("g", { class: "footprint-holes" });
     mask.appendChild(holes);
     defs.appendChild(mask);
-    // 纸纹与云气：低对比湍流，哑光不荧光
-    const paper = mk("filter", { id: "footprintPaper", x: "0%", y: "0%", width: "100%", height: "100%" });
-    paper.appendChild(mk("feTurbulence", { type: "fractalNoise", baseFrequency: "0.006 0.009", numOctaves: 3, seed: 7, result: "n" }));
-    paper.appendChild(mk("feColorMatrix", { in: "n", type: "matrix", values: "0 0 0 0 0.62  0 0 0 0 0.70  0 0 0 0 0.66  0 0 0 0.55 0" }));
-    defs.appendChild(paper);
+
     const mist = mk("radialGradient", { id: "footprintMist", cx: "50%", cy: "50%", r: "50%" });
     mist.appendChild(mk("stop", { offset: "0%", "stop-color": "#c9d6cf", "stop-opacity": 0.16 }));
     mist.appendChild(mk("stop", { offset: "100%", "stop-color": "#c9d6cf", "stop-opacity": 0 }));
@@ -1892,7 +1945,7 @@
         fill: "url(#footprintMist)",
       }));
     }
-    veil.appendChild(mk("rect", { x: 0, y: 0, width: W, height: H, filter: "url(#footprintPaper)", opacity: 0.22 }));
+
     svg.appendChild(veil);
     return svg;
   }
