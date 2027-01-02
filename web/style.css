@@ -1381,11 +1381,7 @@ body.hide-labels .bldg-label { opacity: 0; pointer-events: none; }
    字阶五档：辅助 13 / 正文 16 / 小节·人名 20 / 面板标题 28 / 页首主标题 32
    间距六档：4 / 8 / 12 / 16 / 24 / 32
    ========================================================================== */
-@font-face {
-  font-family: "LXGWWenKaiLite";
-  src: url("vendor/fonts/LXGWWenKaiLite-Regular.woff2") format("woff2");
-  font-weight: 400; font-style: normal; font-display: swap;
-}
+/* LXGWWenKaiLite @font-face deferred to atlas_fonts.css */
 :root {
   --atlas-font-display: "Ma Shan Zheng", "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", serif;
   --atlas-font-body: "LXGWWenKaiLite", "Kaiti SC", "STKaiti", "Songti SC", "Noto Serif SC", serif;
@@ -1492,3 +1488,6 @@ svg text[font-size] { font-size: 13px; }
 small { font-size: var(--atlas-fs-aux); }
 
 button { font-family: var(--atlas-font-ui); }
+
+/* Perf: isolate high-frequency cursor coordinate updates from map layout */
+.cursor-readout { contain: layout style; }

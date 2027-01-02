@@ -1,0 +1,8 @@
+/* Deferred WebFont for Atlas & Wiki (loaded asynchronously after first interactive paint) */
+@font-face {
+  font-family: "LXGWWenKaiLite";
+  src: url("vendor/fonts/LXGWWenKaiLite-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

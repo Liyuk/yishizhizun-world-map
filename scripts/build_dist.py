@@ -24,8 +24,11 @@ WEB_FILES = [
     "style.css",
     "wiki.css",
     "data.js",
+    "atlas_index.js",
     "codex_data.js",
     "wiki_data.js",
+    "wiki_index.js",
+    "atlas_fonts.css",
     "features_data.js",
     "arena.js",
     "asset_manifest.json",
@@ -128,6 +131,8 @@ def main() -> int:
         "v4/variants/damaged",
         "v4/variants/sealed",
         "v6_bespoke/portraits",
+        "v6_bespoke/sprites_webp",
+        "v6_bespoke/portals_webp",
         "v6_bespoke/codex",
     ]
     for sub in extra_dirs:
