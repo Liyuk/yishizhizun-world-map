@@ -1708,3 +1708,71 @@
   visibility: hidden !important;
   pointer-events: none !important;
 }
+
+/* 雾中可知：天下名城与已购舆图标出的城镇，仍是淡墨虚影 */
+.game-poi-known-dot {
+  width: 18px;
+  height: 18px;
+  box-sizing: border-box;
+  transform: rotate(45deg);
+  border: 1.5px solid rgba(222, 211, 181, 0.82);
+  background: rgba(67, 83, 77, 0.62);
+  border-radius: 2px;
+  position: relative;
+  margin: 2px;
+}
+.game-poi-known-dot::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px dashed rgba(222, 211, 181, 0.75);
+}
+.game-poi-marker.is-charted .game-poi-known-dot {
+  width: 12px;
+  height: 12px;
+  transform: none;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(211, 222, 215, 0.85);
+  background: rgba(61, 77, 72, 0.62);
+}
+.game-poi-marker.is-charted .game-poi-known-dot::after { content: none; }
+.game-poi-marker.is-known { padding: 2px; }
+.game-poi-label.is-frontier-label.is-known-label {
+  background: rgba(44, 57, 52, 0.78);
+  border: 1px dashed rgba(207, 215, 202, 0.48);
+  color: rgba(235, 235, 222, 0.96);
+  opacity: 0.96;
+  pointer-events: auto;
+  cursor: pointer;
+  text-align: center;
+  line-height: 1.25;
+}
+.game-poi-label.is-known-label .game-poi-known-tag {
+  display: block;
+  font-size: 9.5px;
+  letter-spacing: 0.04em;
+  color: rgba(218, 207, 177, 0.92);
+}
+.fog-known-heading {
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: rgba(222, 211, 181, 0.95);
+}
+#mapPoiDrawer .panel-head:has(+ .fog-known-body) {
+  gap: 10px;
+}
+#mapPoiDrawer .panel-head:has(+ .fog-known-body) h3 {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.35;
+}
+#mapPoiDrawer .panel-head:has(+ .fog-known-body) [data-act="close-drawer"] {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  min-width: max-content;
+  writing-mode: horizontal-tb;
+  word-break: keep-all;
+}

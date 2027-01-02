@@ -221,6 +221,65 @@
     return true;
   }
 
+  function canSellRegionMaps(poi) {
+    return Boolean(poi && (!poi.plane || poi.plane === "real") && gs().get().currentPoiId === poi.id);
+  }
+
+  function openRegionMapShop(poi, back) {
+    if (!canSellRegionMaps(poi)) {
+      hud().toast("须亲至真实界客栈或驿站方可购图");
+      return false;
+    }
+    const s = gs().get();
+    const esc = hud().escapeHtml;
+    const maps = gs().listRegionMaps();
+    maps.sort((a, b) => Number(b.id === poi.region_id) - Number(a.id === poi.region_id));
+    const choices = maps.map(item => {
+      const affordable = (Number(s.silver) || 0) >= item.price;
+      return {
+        label: item.name + "舆图" + (item.id === poi.region_id ? "（本州）" : ""),
+        icon: "map",
+        tag: item.owned ? "已购" : item.price + " 两" + (affordable ? "" : " · 银两不足"),
+        disabled: item.owned || !affordable,
+        onClick() {
+          const res = gs().buyRegionMap(item.id, poi.id);
+          if (res.ok) {
+            if (window.GameSave && window.GameSave.isArmed && window.GameSave.isArmed()) window.GameSave.saveAuto(true);
+            hud().toast("已购「" + item.name + "」舆图，花费 " + res.price + " 两。图中城镇已标出，迷雾仍需亲临驱散");
+          } else {
+            hud().toast(res.message);
+          }
+          openRegionMapShop(poi, back);
+        }
+      };
+    });
+    choices.push({
+      label: back ? "返回" : "收起", icon: "back",
+      onClick() { if (typeof back === "function") back(); }
+    });
+    hud().openEventModal({
+      variant: "services",
+      badge: "州郡舆图 · 同人原创",
+      title: "购置州郡舆图",
+      body: "<p>南来北往的行旅在此留下各州舆图抄本。购下一州舆图，雾中便会标出该州城镇位置与地名，可直接寻路；须亲身踏足，方能驱散当地迷雾。</p>" +
+        '<p class="party-card-sub">' + esc(poi.name) + " · 现存银两 <strong>" + (Number(s.silver) || 0) + "</strong> 两 · 已购 " +
+        maps.filter(m => m.owned).length + " / " + maps.length + "</p>",
+      choices
+    });
+    return true;
+  }
+
+  function regionMapChoice(poi, back, travel = false) {
+    if (!canSellRegionMaps(poi)) return [];
+    const owned = Array.isArray(gs().get().ownedRegionMaps) ? gs().get().ownedRegionMaps.length : 0;
+    return [{
+      label: travel ? "驿站 · 购置州郡舆图" : "客栈 · 打听与购图（购置州郡舆图）",
+      icon: "map",
+      tag: owned ? "已购 " + owned + " 州" : "40–60 两",
+      onClick: () => openRegionMapShop(poi, back)
+    }];
+  }
+
   function openService(poi, id) {
     if (window.GameRelations && window.GameRelations.withBuildingContext) {
       return window.GameRelations.withBuildingContext(poi, null, id, () => openService(poi, id), () => _openServiceCore(poi, id));
@@ -381,7 +440,9 @@
             if (!result.samsaraTrigger && id !== "spar") openService(poi, id);
           }
         };
-      }).concat(id === "steward" && poi.id === "poi_shaolin" ? [{
+      }).concat(["inn", "post", "rest", "horse", "ferry"].includes(id)
+        ? regionMapChoice(poi, () => openService(poi, id), id === "post" || id === "horse" || id === "ferry")
+        : [], id === "steward" && poi.id === "poi_shaolin" ? [{
         label: "邀请真慧同行", icon: "party", disabled: Boolean(gs().shaolinInviteStatus()),
         onClick() {
           if (gs().inviteShaolinCompanion()) hud().toast("真慧加入队伍");
@@ -837,6 +898,7 @@
             hud().toast("【风闻】" + pick);
           }
         },
+        ...regionMapChoice(poi, () => openCustomAnchor(poi, anchor), false),
         { label: returnLabel, icon: "back", onClick: () => window.GameHUD.closeEventModal() }
       ];
       if (isShaolin && window.GameStoryDirector?.getShaolinStoryActions) {
@@ -889,6 +951,7 @@
             if (shiAnchor) openCustomAnchor(poi, shiAnchor);
           }
         },
+        ...regionMapChoice(poi, () => openCustomAnchor(poi, anchor), true),
         { label: "留在" + (poi.name || "此地"), icon: "back", onClick: () => window.GameHUD.closeEventModal() }
       ];
       hud().openEventModal({
@@ -2115,6 +2178,9 @@
     if (window.GameTaiko && window.GameTaiko.isBoardEligiblePoi(poi)) {
       choices.push({ label: "查看城镇委托板（接取 / 交差）", icon: "scroll", tag: "城镇委托", onClick: () => window.GameTaiko.openCommissionBoard(poi.id, () => openUniversalL2Building(poi, building)) });
     }
+    if (/客栈|驿站|驿馆|驿道|客院|禅房|宿园/.test(building.name || "")) {
+      choices.push(...regionMapChoice(poi, () => openUniversalL2Building(poi, building), /驿/.test(building.name || "")));
+    }
     choices.push(returnChoice);
     hud().openEventModal({
       variant: "services",
@@ -2161,7 +2227,7 @@
 
   window.GameServices = {
     getServicesForPoi, openPoiServices, getShopStock, openService, serviceForBuilding,
-    L2_CUSTOM_ANCHORS, getCustomAnchors, openCustomAnchor,
+    L2_CUSTOM_ANCHORS, getCustomAnchors, openCustomAnchor, regionMapChoice, openRegionMapShop,
     hasBuildingInteraction, buildingHint, openBuildingInteraction, classifyL2Building
   };
 

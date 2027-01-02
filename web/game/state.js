@@ -137,6 +137,7 @@
     storyFlags: {},
     revealedRegions: ["zone_zhongzhou"],
     exploredPois: ["poi_shaolin"],
+    ownedRegionMaps: [],
     sectContrib: 0,
     sectId: "fac_shaolin",
     sectRank: 0,
@@ -661,6 +662,57 @@
     return path;
   }
 
+  /* 州郡舆图：只标出城镇位置，不驱散迷雾 */
+  function normalizeRegionMaps(value) {
+    var out = [];
+    if (Array.isArray(value)) value.forEach(function (id) {
+      if (typeof id === "string" && id && out.indexOf(id) < 0) out.push(id);
+    });
+    return out;
+  }
+
+  function listRegionMaps() {
+    var wd = window.WORLD_DATA || {};
+    var owned = normalizeRegionMaps(state.ownedRegionMaps);
+    var counts = {};
+    (wd.pois || []).forEach(function (p) {
+      if (p && p.plane === "real" && p.region_id && !p.isPlayerTown) counts[p.region_id] = (counts[p.region_id] || 0) + 1;
+    });
+    return (wd.regions || []).filter(function (r) {
+      return r && r.plane === "real" && counts[r.id] > 0;
+    }).map(function (r) {
+      var n = counts[r.id];
+      return {
+        id: r.id,
+        name: r.name || r.short_name || r.id,
+        count: n,
+        price: n <= 6 ? 40 : n <= 11 ? 50 : 60,
+        owned: owned.indexOf(r.id) >= 0
+      };
+    });
+  }
+
+  function buyRegionMap(regionId, poiId) {
+    var idx = realPoiIndex();
+    var here = state.currentPoiId;
+    if (!idx[here] || (poiId && poiId !== here)) return { ok: false, message: "须亲至真实界客栈或驿站方可购图" };
+    var item = listRegionMaps().find(function (r) { return r.id === regionId; });
+    if (!item) return { ok: false, message: "此处没有这一州的舆图" };
+    if (item.owned) return { ok: false, owned: true, message: "已购此州舆图，无需重复购置" };
+    var silver = Number(state.silver) || 0;
+    if (silver < item.price) return { ok: false, message: "银两不足，此图需 " + item.price + " 两" };
+    return transaction(function () {
+      var next = normalizeRegionMaps(state.ownedRegionMaps);
+      next.push(item.id);
+      set({ silver: silver - item.price, ownedRegionMaps: next });
+      emit("silver", { delta: -item.price, reason: "购置州郡舆图 · " + item.name, silver: state.silver });
+      emit("fog", { ownedRegionMaps: next.slice(), regionId: item.id });
+      return { ok: true, price: item.price, name: item.name };
+    });
+  }
+
+  var pendingTravelPath = null;
+
   function syncExploredPoisOnState(target, previousPoiId) {
     if (!target || typeof target !== "object") return [];
     var idx = realPoiIndex();
@@ -685,13 +737,28 @@
     }
     var cur = target.currentPoiId || "poi_shaolin";
     if (previousPoiId && previousPoiId !== cur) {
-      routeNodePath(previousPoiId, cur).forEach(add);
+      var planned = pendingTravelPath;
+      if (planned && planned[0] === previousPoiId && planned[planned.length - 1] === cur) {
+        planned.forEach(add);
+      } else {
+        routeNodePath(previousPoiId, cur).forEach(add);
+      }
       add(previousPoiId);
     }
     add(cur);
     if (!out.length) add("poi_shaolin");
     target.exploredPois = out;
     return out;
+  }
+
+  // 按地图实际规划的行程推进时间，沿途点亮的据点与地图计价路线一致
+  function advanceTravelTime(shichenDelta, fromId, toId, path) {
+    pendingTravelPath = Array.isArray(path) && path.length > 1 && path[0] === fromId && path[path.length - 1] === toId ? path.slice() : null;
+    try {
+      return advanceTime(shichenDelta, "travel", { currentPoiId: toId });
+    } finally {
+      pendingTravelPath = null;
+    }
   }
 
   function getExploredPois(s) {
@@ -749,6 +816,7 @@
     if (!state.tradeMarket || typeof state.tradeMarket !== "object") state.tradeMarket = { lastDecayDay: 1, saturation: {}, stockUsed: {}, swVisit: {} };
     syncRevealedRegionsOnState(state);
     syncExploredPoisOnState(state);
+    state.ownedRegionMaps = normalizeRegionMaps(state.ownedRegionMaps);
     if (!state.questStats || typeof state.questStats !== "object") {
       state.questStats = { completed: 0, failed: 0 };
     } else {
@@ -2032,6 +2100,9 @@
     isFogDevCleared: function () { return fogDevCleared; },
     setFogDevCleared: setFogDevCleared,
     getRouteNodePath: routeNodePath,
+    advanceTravelTime: advanceTravelTime,
+    listRegionMaps: listRegionMaps,
+    buyRegionMap: buyRegionMap,
     realmOrder: REALM_ORDER.slice(),
     breakthroughCost: function (realm) {
       var idx = realmIndex(realm || state.realm);
