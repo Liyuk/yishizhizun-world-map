@@ -510,6 +510,7 @@
         <button type="button" data-dev="ohko">一刀秒杀: 关</button>
         <button type="button" data-dev="town_ready">置业就绪</button>
         <button type="button" data-dev="next_day">过 1 日</button>
+        <button type="button" data-dev="clear_fog">散尽云雾</button>
       </div>`;
     drawer.addEventListener("click", (e) => {
       if (e.target.closest("[data-dev-toggle]")) {
@@ -561,6 +562,10 @@
       } else if (act === "next_day") {
         if (gs.advanceTime) gs.advanceTime(12, "天道调试·过一日");
         toast("天道调试：已推进 1 游戏日");
+      } else if (act === "clear_fog") {
+        if (gs.revealAllRegions) gs.revealAllRegions();
+        if (window.GameMap && window.GameMap.refreshFog) window.GameMap.refreshFog();
+        toast("天道调试：真实界诸大区青烟云雾已尽数散开");
       }
       render();
     });
