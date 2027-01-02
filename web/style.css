@@ -1355,3 +1355,23 @@ body.hide-labels .bldg-label { opacity: 0; pointer-events: none; }
   color: rgba(235, 220, 186, 0.72); letter-spacing: 0.02em;
   max-width: 340px; cursor: help;
 }
+
+/* 舆图与百科：顶栏背景音乐开关 */
+.atlas-bgm-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  flex: 0 0 auto; white-space: nowrap; cursor: pointer;
+}
+.atlas-bgm-btn svg { width: 15px; height: 15px; flex: 0 0 auto; }
+.atlas-bgm-btn.is-muted { color: var(--ivory-muted); }
+.atlas-topbar .atlas-bgm-btn { width: 30px; padding-left: 0; padding-right: 0; }
+.atlas-bgm-btn > span { display: none; }
+@media (min-width: 1760px) {
+  .atlas-topbar .atlas-bgm-btn { width: 58px; padding-left: 6px; padding-right: 6px; }
+  .atlas-bgm-btn > span { display: inline; }
+}
+@media (min-width: 1421px) and (max-width: 1759px) {
+  .atlas-topbar .search-wrap { width: 165px; }
+}
+@media (min-width: 901px) and (max-width: 1420px) {
+  .atlas-topbar .search-wrap { width: 120px; }
+}
