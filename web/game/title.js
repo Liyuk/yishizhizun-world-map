@@ -506,19 +506,52 @@
     toast("已导出 JSON 存档");
   }
 
+  function hasLocalSaveFast() {
+    try {
+      var raw = window.localStorage.getItem("ys_saves_v2");
+      if (raw) {
+        var obj = JSON.parse(raw);
+        if (obj && obj.slots && Object.keys(obj.slots).some(function (k) { return !!obj.slots[k]; })) return true;
+      }
+      if (window.localStorage.getItem("ys_save_v1")) return true;
+    } catch (_) {}
+    return false;
+  }
+
   function renderAudio() {
     const audio = window.GameAudio;
-    const muted = audio.isMuted();
-    const button = root.querySelector('[data-act="title-mute"]');
-    button.innerHTML = icon(muted ? "soundOff" : "soundOn");
-    button.setAttribute("aria-pressed", String(muted));
-    button.title = muted ? "取消静音" : "静音";
-    root.querySelector("[data-title-volume]").value = audio.getVolume();
+    const muted = audio ? audio.isMuted() : false;
+    const button = root && root.querySelector('[data-act="title-mute"]');
+    if (button) {
+      button.innerHTML = icon(muted ? "soundOff" : "soundOn");
+      button.setAttribute("aria-pressed", String(muted));
+      button.title = muted ? "取消静音" : "静音";
+    }
+    const vol = root && root.querySelector("[data-title-volume]");
+    if (vol) vol.value = audio ? audio.getVolume() : 0.5;
   }
 
   function saveAudio() {
     const audio = window.GameAudio;
+    if (!audio || !window.GameState) return;
     window.GameState.set({ audio: { muted: audio.isMuted(), volume: audio.getVolume() } });
+  }
+
+  function runWithRuntime(label, fn) {
+    if (!window.GameBoot || window.GameBoot.isRuntimeReady()) {
+      fn();
+      return;
+    }
+    openModal(scrollShell(label || "展卷载入",
+      '<p class="title-step" data-runtime-wait>正在载入江湖卷宗与武学典籍，请稍候…</p>', ""));
+    window.GameBoot.onProgress(function (pct) {
+      var el = modal && modal.querySelector("[data-runtime-wait]");
+      if (el) el.textContent = "正在载入江湖卷宗与武学典籍（" + pct + "%）…";
+    });
+    window.GameBoot.ensureRuntime().then(function () {
+      closeModal(false);
+      fn();
+    });
   }
 
   function onRootClick(ev) {
@@ -532,16 +565,18 @@
     if (!actEl) return;
     var act = actEl.getAttribute("data-act");
     if (act === "title-mute") {
-      window.GameAudio.toggleMute();
-      renderAudio();
-      saveAudio();
+      if (window.GameAudio) {
+        window.GameAudio.toggleMute();
+        renderAudio();
+        saveAudio();
+      }
       return;
     }
     playUi();
-    if (act === "continue" || act === "load") saveApi().openSaveLoadModal("load");
-    else if (act === "new") renderCreate();
-    else if (act === "cloud") renderCloud();
-    else if (act === "arena") { close(); window.GameBattle.openArena(); }
+    if (act === "continue" || act === "load") runWithRuntime("读取存档", function () { saveApi().openSaveLoadModal("load"); });
+    else if (act === "new") runWithRuntime("新的游戏", function () { renderCreate(); });
+    else if (act === "cloud") runWithRuntime("云档同步", function () { renderCloud(); });
+    else if (act === "arena") runWithRuntime("诸天竞技场", function () { close(); window.GameBattle.openArena(); });
     else if (act === "atlas") window.open("index.html", "_blank", "noopener");
     else if (act === "credits") renderCredits();
     else if (act === "exit") renderExit();
@@ -614,7 +649,7 @@
     if (!root) return;
     var save = saveApi();
     var load = root.querySelector("[data-act=load]");
-    if (load) load.disabled = !save?.hasSave();
+    if (load) load.disabled = save ? !save.hasSave() : !hasLocalSaveFast();
     var status = root.querySelector("[data-cloud-status]");
     if (status) {
       var state = save?.getCloudStatus() || "idle";
@@ -625,7 +660,8 @@
 
   function setGameInert(inert) {
     ["gameTopbar", "sceneHost", "partyDrawer"].forEach(function (id) {
-      $(id).inert = inert;
+      var el = $(id);
+      if (el) el.inert = inert;
     });
   }
 
@@ -637,19 +673,20 @@
     if (saveApi()?.isArmed()) {
       saveApi().saveLocal(false);
       saveApi().armAutoSave(false);
-      window.GameBattle.onLeave();
+      window.GameBattle?.onLeave?.();
     }
-    window.GameRouter.closeScroll();
-    window.GameHUD.closeEventModal();
-    window.GameHUD.togglePartyDrawer(false);
+    window.GameRouter?.closeScroll?.();
+    window.GameHUD?.closeEventModal?.();
+    window.GameHUD?.togglePartyDrawer?.(false);
     refresh();
     root.classList.add("is-open");
     root.setAttribute("aria-hidden", "false");
     setGameInert(true);
     renderAudio();
-    window.GameAudio.playBgm("title");
-    if (!backdrop) backdrop = window.GameTitleAmbience.mount(root);
-    root.querySelector("[data-act=new]").focus();
+    window.GameAudio?.playBgm?.("title");
+    if (!backdrop && window.GameTitleAmbience) backdrop = window.GameTitleAmbience.mount(root);
+    root.querySelector("[data-act=new]")?.focus();
+    window.GameBoot?.notifyTitleRendered?.();
   }
 
   function close() {
@@ -662,6 +699,22 @@
     backdrop = null;
   }
 
+  var runtimeBound = false;
+  function onRuntimeReady() {
+    if (runtimeBound) return;
+    runtimeBound = true;
+    if (!inited) init();
+    if (saveApi() && saveApi().onStatus) saveApi().onStatus(function () { refresh(); });
+    if (saveApi() && saveApi().ensureCloudUid) {
+      saveApi().ensureCloudUid().then(function () { refresh(); });
+    }
+    refresh();
+    renderAudio();
+    if (root && root.classList.contains("is-open")) {
+      window.GameAudio?.playBgm?.("title");
+    }
+  }
+
   function init() {
     if (inited) {
       refresh();
@@ -672,15 +725,16 @@
     renderMenu();
     root.addEventListener("click", onRootClick);
     root.addEventListener("input", function (ev) {
-      if (ev.target.matches("[data-title-volume]")) window.GameAudio.setVolume(ev.target.value);
+      if (ev.target.matches("[data-title-volume]") && window.GameAudio) window.GameAudio.setVolume(ev.target.value);
     });
     root.addEventListener("change", function (ev) {
       if (ev.target.matches("[data-title-volume]")) saveAudio();
     });
     document.addEventListener("keydown", onKey, true);
-    if (saveApi() && saveApi().onStatus) saveApi().onStatus(function () { refresh(); });
-    if (saveApi() && saveApi().ensureCloudUid) {
-      saveApi().ensureCloudUid().then(function () { refresh(); });
+    if (saveApi() && saveApi().onStatus) {
+      runtimeBound = true;
+      saveApi().onStatus(function () { refresh(); });
+      if (saveApi().ensureCloudUid) saveApi().ensureCloudUid().then(function () { refresh(); });
     }
     open();
   }
@@ -690,6 +744,13 @@
     open: open,
     close: close,
     refresh: refresh,
-    enterGame: enterGame
+    enterGame: enterGame,
+    onRuntimeReady: onRuntimeReady
   };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init, { once: true });
+  } else {
+    init();
+  }
 })();

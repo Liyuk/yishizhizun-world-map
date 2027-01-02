@@ -1149,12 +1149,20 @@
     mo.observe(document.body, { childList: true, subtree: true });
   }
 
-  // ui_controls 先于 achievements 等模块加载；defer 脚本执行时 readyState 已是 interactive，
-  // 必须等到 DOMContentLoaded（全部 defer 脚本执行完毕）再注册成就录渲染器，否则成就录空白。
-  if (document.readyState === "complete") boot();
-  else document.addEventListener("DOMContentLoaded", boot, { once: true });
+  let _uiBooted = false;
+  function bootOnce() {
+    if (_uiBooted) return;
+    _uiBooted = true;
+    boot();
+  }
+  // 静态 defer 模式下等待 DOMContentLoaded；动态延迟加载模式下由 main.js 在全部模块就绪后调用 GameUI.boot()
+  if (!window.GameBoot) {
+    if (document.readyState === "complete") bootOnce();
+    else document.addEventListener("DOMContentLoaded", bootOnce, { once: true });
+  }
 
   window.GameUI = {
+    boot: bootOnce,
     enhanceSelect,
     enhanceAll,
     syncRangeTrack,

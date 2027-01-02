@@ -1,19 +1,4 @@
-@font-face {
-  font-family: 'LXGWWenKaiLite';
-  src: url('../vendor/fonts/LXGWWenKaiLite-Regular.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-/* 《一世之尊》游戏化界面 · 宋画卷轴暗金玄墨 Design Tokens */
-@font-face {
-  font-family: 'MaShanZhengLocal';
-  src: url('../../assets/fonts/MaShanZheng-Subset.woff2') format('woff2'),
-       url('../assets/fonts/MaShanZheng-Subset.woff2') format('woff2');
-  font-display: swap;
-}
-
+/* 《一世之尊》游戏化界面 · 宋画卷轴暗金玄墨 Design Tokens (web fonts loaded via fonts.css after title paint) */
 :root {
   --ink-bg: #0e1211;
   --ink-deep: #090c0b;
