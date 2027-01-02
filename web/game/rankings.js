@@ -130,10 +130,14 @@
     }
     var cycle = loadDb().cycleDays || 30;
     var guard = 0;
+    var beforePending = pendingNotices.length;
     while (day - r.lastPublishDay >= cycle && guard < 200) {
       publishNext(s, r, r.lastPublishDay + cycle);
       guard++;
       changed = true;
+    }
+    if (guard > 1 && pendingNotices.length > beforePending + 1) {
+      pendingNotices.splice(beforePending, pendingNotices.length - beforePending, "光阴流转，六扇门《天地人榜》已更新至第 " + r.edition + " 期，可赴衙署或客栈阅榜。");
     }
     if (changed) gs().set({ rankings: r });
     return r;

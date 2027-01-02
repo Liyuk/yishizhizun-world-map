@@ -1,0 +1,1389 @@
+{
+  "version": 1,
+  "scope": "volumes_1_to_5",
+  "maxCarryWuxingPerSegment": 2,
+  "maxCarryWuxingTotal": 8,
+  "segments": [
+    {
+      "id": "arc_1_1",
+      "index": 0,
+      "volume": 1,
+      "volumeLabel": "卷一 · 少年侠气",
+      "code": "1-1",
+      "title": "少林结队",
+      "chapterRange": "卷一 1–48 章",
+      "startPoiId": "poi_shaolin",
+      "startPoiName": "莲台山·少林寺",
+      "durationDays": 20,
+      "targetRealm": "蓄气",
+      "minRealmIdx": 0,
+      "sealText": "卷一",
+      "brief": "初入莲台山少林杂役院，结识真慧，随孟奇、江芷微、齐正言、张远山踏入隐皇堡与少华山轮回试炼。二十日期限极紧，必须权衡轻重分支，备齐「刚猛刀路」或「禅门稳守」迎战朵儿察。",
+      "nodes": [
+        {
+          "id": "n_1_1_shaolin",
+          "kind": "story",
+          "title": "莲台杂役 · 初识真慧",
+          "poiId": "poi_shaolin",
+          "dayCost": 3,
+          "summary": "在少林杂役院打水习桩，结识同辈真慧与孟奇，择定第一条蓄气练功方向。",
+          "dialog": "晨钟初歇，杂役院石阶尚带露气。你与真慧、孟奇同挑山泉，趁隙择定初阶练法。",
+          "choices": [
+            {
+              "id": "blade_drill",
+              "label": "后山劈柴练刀势",
+              "tag": "刚猛刀路",
+              "dayCost": 4,
+              "summary": "多耗 1 日打磨臂力与刀路，得渡川短刀与折芦刀法。",
+              "dialog": "你借劈柴练反腕斩，虽双臂酸麻，刀锋却已初具沉猛之势。孟奇在旁观摩，笑道此路颇合实战。",
+              "rewards": {
+                "silver": 25,
+                "merit": 45,
+                "reputation": 4,
+                "manualId": "orig_tech_reed_blade",
+                "manualName": "折芦刀法",
+                "itemIds": [
+                  {
+                    "id": "orig_river_blade",
+                    "qty": 1
+                  },
+                  {
+                    "id": "orig_tech_reed_blade",
+                    "qty": 1
+                  }
+                ],
+                "attrBonus": {
+                  "bili": 3
+                }
+              }
+            },
+            {
+              "id": "zen_stance",
+              "label": "禅院站桩修罗汉",
+              "tag": "禅门稳守",
+              "dayCost": 3,
+              "summary": "省时稳打根骨，得罗汉拳与夹棉僧衣，气血充沛。",
+              "dialog": "你随真慧在禅院石坪站桩吐纳，一招一式沉稳扎实，罗汉拳架与夹棉僧衣让你底盘稳固。",
+              "rewards": {
+                "silver": 30,
+                "merit": 40,
+                "reputation": 4,
+                "manualId": "mn_luohan_quan",
+                "manualName": "罗汉拳",
+                "itemIds": [
+                  {
+                    "id": "mn_luohan_quan",
+                    "qty": 1
+                  },
+                  {
+                    "id": "orig_cotton_robe",
+                    "qty": 1
+                  }
+                ],
+                "attrBonus": {
+                  "gengu": 3
+                },
+                "healFull": true
+              }
+            }
+          ],
+          "anchorBuildingId": "sl_zayi",
+          "anchorLabel": "少林 · 杂役院"
+        },
+        {
+          "id": "n_1_1_yinhuangbao",
+          "kind": "small_world",
+          "title": "隐皇堡 · 初入轮回",
+          "smallWorldName": "隐皇堡",
+          "poiId": "poi_shaolin",
+          "dayCost": 5,
+          "summary": "六道光柱降临，与江芷微、齐正言、张远山初结同队，连闯隐皇堡秘道、破机关并夺回古玉。",
+          "dialog": "光柱散尽，古堡风声凄厉。江芷微剑意清冽，齐正言沉稳断后，张远山布阵引路。",
+          "choices": [
+            {
+              "id": "frontal_blade",
+              "label": "正面强攻夺残刀谱",
+              "tag": "高耗高回报",
+              "dayCost": 6,
+              "summary": "负轻伤并多耗 2 日，硬夺阿难破戒刀法，段末开局真气 +14。",
+              "dialog": "你硬顶堡内傀儡合击，抢在暗门闭合前夺下《阿难破戒刀法》残卷，虽肩头挂彩，刀意却大进。",
+              "rewards": {
+                "silver": 80,
+                "merit": 110,
+                "reputation": 8,
+                "manualId": "mn_pojie_daofa",
+                "manualName": "阿难破戒刀法",
+                "itemIds": [
+                  {
+                    "id": "mn_pojie_daofa",
+                    "qty": 1
+                  },
+                  {
+                    "id": "orig_med_bruise",
+                    "qty": 2
+                  }
+                ],
+                "hpDelta": -12,
+                "deedTitle": "隐皇堡强攻夺刀谱",
+                "gateMod": {
+                  "openingQi": 14,
+                  "note": "隐皇堡磨刀势（开局真气 +14）"
+                }
+              }
+            },
+            {
+              "id": "flank_sword",
+              "label": "借江芷微剑势绕后破阵",
+              "tag": "省时保气血",
+              "dayCost": 4,
+              "summary": "仅耗 4 日无损脱身，得过桥步与石苓伤药×2，身法 +3。",
+              "dialog": "你依张远山阵眼指点，配合江芷微剑光从侧廊切入，无伤拆解机关，还顺手收走几瓶伤药。",
+              "rewards": {
+                "silver": 55,
+                "merit": 85,
+                "reputation": 6,
+                "manualId": "orig_tech_bridge_step",
+                "manualName": "过桥步",
+                "itemIds": [
+                  {
+                    "id": "orig_tech_bridge_step",
+                    "qty": 1
+                  },
+                  {
+                    "id": "orig_med_bruise",
+                    "qty": 2
+                  }
+                ],
+                "attrBonus": {
+                  "shenfa": 3
+                },
+                "deedTitle": "隐皇堡巧破秘阵"
+              }
+            }
+          ],
+          "anchorBuildingId": "sl_pagoda",
+          "anchorLabel": "少林 · 七层琉璃舍利塔"
+        },
+        {
+          "id": "n_1_1_shaohua_inn",
+          "kind": "small_world",
+          "title": "少华山 · 客栈暗潮",
+          "smallWorldName": "少华山少林",
+          "poiId": "poi_shaolin",
+          "dayCost": 5,
+          "summary": "再赴少华山轮回小世界，山脚客栈风雪将至，番僧眼线与受困商队同时生变。",
+          "dialog": "少华山脚风雪将至，客栈灯火摇曳。你与队友暗中换讯，必须抉择先救人还是先抢密信。",
+          "choices": [
+            {
+              "id": "save_caravan",
+              "label": "先救受困商队",
+              "tag": "银两与护甲",
+              "dayCost": 4,
+              "summary": "耗 4 日救下商旅，得织藤软甲、银两 +95 与声望 +10。",
+              "dialog": "你与齐正言杀退劫道番僧，护住山脚商队。商主感念大恩，赠你一件织藤软甲与厚银。",
+              "rewards": {
+                "silver": 95,
+                "merit": 75,
+                "reputation": 10,
+                "itemIds": [
+                  {
+                    "id": "orig_reed_armor",
+                    "qty": 1
+                  }
+                ],
+                "deedTitle": "少华山义救商队"
+              }
+            },
+            {
+              "id": "intercept_letter",
+              "label": "夜探后山抢密信残页",
+              "tag": "破敌护体",
+              "dayCost": 6,
+              "summary": "耗 6 日截获番僧刀路密信，得金钟罩并令朵儿察硬关战力下降。",
+              "dialog": "你冒雪潜入后山破庙，截下朵儿察合围密信，识破其连环劈刀破绽，并拾得《金钟罩》练气残页。",
+              "rewards": {
+                "silver": 45,
+                "merit": 105,
+                "reputation": 6,
+                "manualId": "mn_jinzhongzhao",
+                "manualName": "金钟罩",
+                "itemIds": [
+                  {
+                    "id": "mn_jinzhongzhao",
+                    "qty": 1
+                  }
+                ],
+                "deedTitle": "少华山夜截番僧密信",
+                "gateMod": {
+                  "bossScaleDelta": -0.09,
+                  "note": "识破朵儿察刀路（敌势削弱）"
+                }
+              }
+            }
+          ],
+          "anchorBuildingId": "sl_burenlou",
+          "anchorLabel": "少林 · 山下不仁楼"
+        },
+        {
+          "id": "n_1_1_shaohua_hall",
+          "kind": "small_world",
+          "title": "少华山 · 护寺布阵",
+          "smallWorldName": "少华山少林",
+          "poiId": "poi_shaolin",
+          "dayCost": 4,
+          "summary": "赶赴大雄宝殿外围协助守寺僧众稳住阵脚，敲定决战朵儿察的临阵方案。",
+          "dialog": "钟鼓急响，山门石阶杀气骤聚。众人依地形设伏，只待主敌朵儿察现身一战。",
+          "choices": [
+            {
+              "id": "blade_ambush",
+              "label": "借刀阵伏击番僧前锋",
+              "tag": "进攻压制",
+              "dayCost": 4,
+              "summary": "耗 4 日先声夺人，得松露回气丸×2，段末开局真气 +10 且削弱敌势。",
+              "dialog": "你带队在石阶转角反冲，一举打乱番僧前锋阵脚，朵儿察被迫仓促应战。",
+              "rewards": {
+                "silver": 50,
+                "merit": 85,
+                "reputation": 8,
+                "itemIds": [
+                  {
+                    "id": "orig_med_qi",
+                    "qty": 2
+                  }
+                ],
+                "deedTitle": "少华山伏击番僧前锋",
+                "gateMod": {
+                  "openingQi": 10,
+                  "bossScaleDelta": -0.06,
+                  "note": "石阶伏击先手（真气 +10 · 敌势再削）"
+                }
+              }
+            },
+            {
+              "id": "copper_array",
+              "label": "稳守罗汉铜人阵",
+              "tag": "守势回满",
+              "dayCost": 3,
+              "summary": "耗 3 日气血内息全满，得铁布衫，段末护体上限 +24。",
+              "dialog": "你协助寺僧扎稳罗汉阵脚，战前调息至气血圆满，又得长老指点铁布衫护体法门。",
+              "rewards": {
+                "silver": 45,
+                "merit": 80,
+                "reputation": 8,
+                "manualId": "mn_tiebushan",
+                "manualName": "铁布衫",
+                "itemIds": [
+                  {
+                    "id": "mn_tiebushan",
+                    "qty": 1
+                  }
+                ],
+                "healFull": true,
+                "deedTitle": "少华山稳守大雄宝殿",
+                "gateMod": {
+                  "guardBonus": 24,
+                  "note": "罗汉阵护持（护体 +24）"
+                }
+              }
+            }
+          ],
+          "anchorBuildingId": "sl_daxiong",
+          "anchorLabel": "少林 · 大雄宝殿"
+        }
+      ],
+      "gateBoss": {
+        "name": "朵儿察",
+        "title": "少华山击退朵儿察",
+        "realm": "蓄气",
+        "realmIdx": 0,
+        "weaponKind": "blade",
+        "baseScale": 2.35,
+        "prepDropPerNode": 0.38,
+        "minScale": 0.78,
+        "minNodesRequired": 3,
+        "minPowerHint": "未完成 3 项筹备强冲必陷死局；二十日期限紧促，请先取舍分支并整备构筑再战。",
+        "tacticHint": "朵儿察刀势刚猛、破防极高。刀路可借开局真气抢先催破压制；禅门稳守可叠金钟罩/铁布衫与软甲耗尽其锐气，残血及时服石苓伤药。",
+        "summary": "番僧悍将朵儿察强攻少华山大雄宝殿，须正面击退方能护住山门、完成本段大考。",
+        "victoryText": "刀锋震响山门，朵儿察见势不妙退走。初次并肩大捷，你在同队与少林众僧间站稳了脚跟。",
+        "defeatText": "朵儿察攻势刚猛，你力竭落败，山门防线失守。重整旗鼓、调整日程与武学搭配再历本段吧。",
+        "rewards": {
+          "silver": 120,
+          "merit": 180,
+          "reputation": 12,
+          "manualId": "mn_tiebushan",
+          "manualName": "铁布衫·铜身诀",
+          "rankDeed": "少华山击退番僧朵儿察"
+        },
+        "battleFieldId": "xijiange",
+        "preppedMaxOuter": 1120,
+        "preppedMaxInner": 1080
+      },
+      "timeSkipToNext": {
+        "skipDays": 150,
+        "durationLabel": "五月后 · 秋初",
+        "sealText": "一卷上毕",
+        "title": "秋深叶落 · 寺中生变",
+        "subtitle": "距离少林风波尚余二十六日",
+        "narrative": "少华山归来后你在莲台山苦修三月，内息日渐圆融。秋风渐紧，寺中却暗流涌动，真常师兄失踪与天定城异变将至。",
+        "nextStartPoiId": "poi_shaolin",
+        "nextStartPoiName": "莲台山·少林寺",
+        "countdownNotice": "二十六日内查明真常之死、闯过天定城，并于少林风波中安然脱险。"
+      }
+    },
+    {
+      "id": "arc_1_2",
+      "index": 1,
+      "volume": 1,
+      "volumeLabel": "卷一 · 少年侠气",
+      "code": "1-2",
+      "title": "少林风波",
+      "chapterRange": "卷一 49–83 章",
+      "startPoiId": "poi_shaolin",
+      "startPoiName": "莲台山·少林寺",
+      "durationDays": 26,
+      "targetRealm": "蓄气",
+      "minRealmIdx": 0,
+      "sealText": "卷一",
+      "brief": "真常师兄遇害引出寺内暗线，再闯天定城十二相神小世界、结识符真真。二十六日内无法兼顾全部重耗分支，须果断取舍并于少林风波脱险战杀出重围、破境开窍。",
+      "nodes": [
+        {
+          "id": "n_1_2_zhenchang",
+          "kind": "story",
+          "title": "真常之死 · 暗查旧案",
+          "poiId": "poi_shaolin",
+          "dayCost": 6,
+          "summary": "追查真常遇害线索，察觉寺外魔门暗子渗透，抉择潜查暗记还是拷问眼线。",
+          "dialog": "后山石径血迹未干，你与孟奇顺藤摸瓜，发觉少林寺外已布满觊觎秘辛的眼线。",
+          "choices": [
+            {
+              "id": "scripture_clue",
+              "label": "夜查藏经阁外墙暗记",
+              "tag": "省时增悟性",
+              "dayCost": 5,
+              "summary": "耗 5 日悟性 +3，得守灯吐纳（调息），战中回气更稳。",
+              "dialog": "你借月色辨出暗记来路，顺势参悟藏经阁外的调息口诀，真气流转愈发圆融。",
+              "rewards": {
+                "silver": 70,
+                "merit": 115,
+                "reputation": 8,
+                "manualId": "orig_tech_lantern_breath",
+                "manualName": "守灯吐纳",
+                "itemIds": [
+                  {
+                    "id": "orig_tech_lantern_breath",
+                    "qty": 1
+                  }
+                ],
+                "attrBonus": {
+                  "wuxing": 3
+                }
+              }
+            },
+            {
+              "id": "interrogate_spy",
+              "label": "联手孟奇拷问山门眼线",
+              "tag": "破伏削敌",
+              "dayCost": 7,
+              "summary": "耗 7 日得石苓伤药×2 与银两 +90，并提前识破山道伏兵布局。",
+              "dialog": "你与孟奇在山门外截住暗子，逼问出离寺山道的埋伏点，先机尽在掌握。",
+              "rewards": {
+                "silver": 90,
+                "merit": 130,
+                "reputation": 10,
+                "itemIds": [
+                  {
+                    "id": "orig_med_bruise",
+                    "qty": 2
+                  }
+                ],
+                "deedTitle": "少林山门拔除暗子",
+                "gateMod": {
+                  "bossScaleDelta": -0.08,
+                  "note": "识破山道伏兵（敌势削弱）"
+                }
+              }
+            }
+          ],
+          "anchorBuildingId": "sl_cangjing",
+          "anchorLabel": "少林 · 藏经阁"
+        },
+        {
+          "id": "n_1_2_tianding_gate",
+          "kind": "small_world",
+          "title": "天定城 · 水门夜探",
+          "smallWorldName": "天定城·十二相神",
+          "poiId": "poi_shaolin",
+          "dayCost": 7,
+          "summary": "潜入天定城水门，查探十二相神教踪迹，并与新晋轮回者符真真会合。",
+          "dialog": "夜雨笼罩天定城水门，符真真虽初入轮回却反应机敏，静待你定夺夜探方略。",
+          "choices": [
+            {
+              "id": "stealth_gate",
+              "label": "与符真真合力断水门暗哨",
+              "tag": "轻灵身法",
+              "dayCost": 6,
+              "summary": "耗 6 日无损潜入，得幻魔身法与身法 +3。",
+              "dialog": "你与符真真一明一暗悄然拔哨，从水门守将身上搜出《幻魔身法》残册。",
+              "rewards": {
+                "silver": 90,
+                "merit": 135,
+                "reputation": 10,
+                "manualId": "mn_huanmo_shenfa",
+                "manualName": "幻魔身法",
+                "itemIds": [
+                  {
+                    "id": "mn_huanmo_shenfa",
+                    "qty": 1
+                  }
+                ],
+                "attrBonus": {
+                  "shenfa": 3
+                },
+                "deedTitle": "天定城水门巧破暗哨"
+              }
+            },
+            {
+              "id": "raid_depot",
+              "label": "强闯粮仓劫备战资粮",
+              "tag": "宝兵厚银",
+              "dayCost": 8,
+              "summary": "耗 8 日轻伤(-10)，夺宝兵镇钟棍、竹露养息丹×2 与银两 +160。",
+              "dialog": "你趁夜雨突袭教众武库，夺下裹铜宝兵「镇钟棍」与大批资粮，虽受皮肉伤却收获极丰。",
+              "rewards": {
+                "silver": 160,
+                "merit": 120,
+                "reputation": 8,
+                "itemIds": [
+                  {
+                    "id": "orig_bell_staff",
+                    "qty": 1
+                  },
+                  {
+                    "id": "orig_med_inner",
+                    "qty": 2
+                  }
+                ],
+                "hpDelta": -10,
+                "deedTitle": "天定城夜劫相神武库"
+              }
+            }
+          ],
+          "anchorBuildingId": "sl_cave",
+          "anchorLabel": "少林 · 后山禁地"
+        },
+        {
+          "id": "n_1_2_tianding_hall",
+          "kind": "small_world",
+          "title": "天定城 · 破十二相神阵",
+          "smallWorldName": "天定城·十二相神",
+          "poiId": "poi_shaolin",
+          "dayCost": 7,
+          "summary": "突袭城主府秘坛，击溃十二相神残党并保全队友撤离，符真真正式并肩同行。",
+          "dialog": "秘坛铜灯摇曳，十二相神合击之阵已启。是稳拆阵眼，还是孤身硬撼主坛？",
+          "choices": [
+            {
+              "id": "coop_array",
+              "label": "配合符真真引阵眼破合击",
+              "tag": "禅门护体",
+              "dayCost": 6,
+              "summary": "耗 6 日稳破相神阵，得金刚不坏神功，段末护体 +26。",
+              "dialog": "符真真牵制左右护法，你直击阵眼，铜灯尽碎间竟悟透《金刚不坏神功》护体真意。",
+              "rewards": {
+                "silver": 110,
+                "merit": 165,
+                "reputation": 12,
+                "manualId": "mn_jinzhang_quan",
+                "manualName": "金刚不坏神功",
+                "itemIds": [
+                  {
+                    "id": "mn_jinzhang_quan",
+                    "qty": 1
+                  }
+                ],
+                "deedTitle": "天定城巧破十二相神",
+                "gateMod": {
+                  "guardBonus": 26,
+                  "note": "金刚不坏护体（护体 +26）"
+                }
+              }
+            },
+            {
+              "id": "solo_break",
+              "label": "孤身硬撼相神主坛",
+              "tag": "刚猛破敌",
+              "dayCost": 8,
+              "summary": "耗 8 日臂力 +4、善功 +190，段末开局真气 +18。",
+              "dialog": "你一往无前硬撼主坛祭司，刀拳交错间打穿合击，凶悍战意直贯丹田。",
+              "rewards": {
+                "silver": 130,
+                "merit": 190,
+                "reputation": 12,
+                "attrBonus": {
+                  "bili": 4
+                },
+                "deedTitle": "天定城孤身破相神坛",
+                "gateMod": {
+                  "openingQi": 18,
+                  "note": "孤身破坛战意（开局真气 +18）"
+                }
+              }
+            }
+          ],
+          "anchorBuildingId": "sl_luohan",
+          "anchorLabel": "少林 · 罗汉堂"
+        },
+        {
+          "id": "n_1_2_expel",
+          "kind": "story",
+          "title": "戒律院风波 · 辞别莲台",
+          "poiId": "poi_shaolin",
+          "dayCost": 5,
+          "summary": "孟奇因机缘与规矩被逐出少林，山道杀机已合围，做最后一次战前整备。",
+          "dialog": "山门外松涛阵阵，孟奇褪去僧衣回望古刹。暗处伏兵已动，你决定如何迎接离寺一战。",
+          "choices": [
+            {
+              "id": "sharpen_blade",
+              "label": "临别磨刀演练绝杀",
+              "tag": "破围先机",
+              "dayCost": 5,
+              "summary": "耗 5 日得松露回气丸×2，摸清剑手退路令伏击首领战力再降。",
+              "dialog": "你与孟奇彻夜拆招，将刀路收放推演至纯熟，专克山道伏兵的快剑合围。",
+              "rewards": {
+                "silver": 80,
+                "merit": 125,
+                "reputation": 10,
+                "itemIds": [
+                  {
+                    "id": "orig_med_qi",
+                    "qty": 2
+                  }
+                ],
+                "gateMod": {
+                  "bossScaleDelta": -0.07,
+                  "note": "拆招演练克剑（敌势再削）"
+                }
+              }
+            },
+            {
+              "id": "zen_meditate",
+              "label": "后山禅房静坐调息",
+              "tag": "气血圆满",
+              "dayCost": 4,
+              "summary": "耗 4 日气血内息全满，得推石掌与开局真气 +10。",
+              "dialog": "你在禅房静坐一夜，吐纳归元，将此前所伤尽数抚平，只待天明突围下山。",
+              "rewards": {
+                "silver": 75,
+                "merit": 115,
+                "reputation": 10,
+                "manualId": "orig_tech_stone_palm",
+                "manualName": "推石掌",
+                "itemIds": [
+                  {
+                    "id": "orig_tech_stone_palm",
+                    "qty": 1
+                  }
+                ],
+                "healFull": true,
+                "gateMod": {
+                  "openingQi": 10,
+                  "note": "禅房调息归元（开局真气 +10）"
+                }
+              }
+            }
+          ],
+          "anchorBuildingId": "sl_gate",
+          "anchorLabel": "少林 · 山门石阶"
+        }
+      ],
+      "gateBoss": {
+        "name": "黑风伏击首领",
+        "title": "少林风波脱险战",
+        "realm": "蓄气",
+        "realmIdx": 0,
+        "weaponKind": "sword",
+        "isOriginal": true,
+        "baseScale": 2.45,
+        "prepDropPerNode": 0.4,
+        "minScale": 0.74,
+        "minNodesRequired": 3,
+        "minPowerHint": "【同人原创硬关】二十六日内不可贪全重耗路线；备齐功法并整备构筑后再战，胜后破境「开窍」。",
+        "tacticHint": "黑风伏击首领快剑连绵、身法灵动。刀路宜趁其收招硬吃破防；禅门稳守可凭镇钟棍+金刚不坏+幻魔身法稳扎稳打。",
+        "summary": "【同人原创】离寺下山之际，觊觎少林秘辛的江湖暗桩在山道设伏，须击退首领方能安然踏入大江湖。",
+        "victoryText": "剑光散尽，山道暗桩尽数退散。你与孟奇并肩走下莲台山，顺势破境开窍，少年侠气自此远赴西域。",
+        "defeatText": "山道伏兵环伺，快剑连环压得你难以喘息。重历本段、重排日程与构筑再来破局。",
+        "rewards": {
+          "silver": 160,
+          "merit": 240,
+          "reputation": 16,
+          "realmPromote": "开窍",
+          "manualId": "m_kaiqiao_primer",
+          "manualName": "开窍导引秘录",
+          "rankDeed": "少林风波突围脱险"
+        },
+        "battleFieldId": "imperial",
+        "preppedMaxOuter": 1180,
+        "preppedMaxInner": 1140
+      },
+      "timeSkipToNext": {
+        "skipDays": 195,
+        "durationLabel": "半年后 · 次年阳春",
+        "sealText": "卷一完",
+        "title": "平沙万里 · 西出玉门",
+        "subtitle": "距离邪岭决战尚余四十五日",
+        "narrative": "秋末离寺至次年阳春，半年风尘让你稳固开窍初境。如今你已行至西域流沙集，狂刀苏孟之名渐起，鱼海与邪岭风云正盛。",
+        "nextStartPoiId": "poi_liushaji",
+        "nextStartPoiName": "流沙集",
+        "countdownNotice": "四十五日内历练西域、闯过圣火山魔坟，并于邪岭决战扬名登人榜。"
+      }
+    },
+    {
+      "id": "arc_2_1",
+      "index": 2,
+      "volume": 2,
+      "volumeLabel": "卷二 · 平沙茫茫黄入天",
+      "code": "2-1",
+      "title": "狂刀苏孟",
+      "chapterRange": "卷二 1–65 章",
+      "startPoiId": "poi_liushaji",
+      "startPoiName": "流沙集",
+      "durationDays": 45,
+      "targetRealm": "开窍",
+      "minRealmIdx": 1,
+      "sealText": "卷二",
+      "brief": "西域流沙集、鱼海与邪岭暗潮汹涌，结识顾小桑与顾长青，深入圣火山魔坟，四十五日内于邪岭决战一举登临人榜。",
+      "nodes": [
+        {
+          "id": "n_2_1_liusha",
+          "kind": "story",
+          "title": "流沙集 · 狂刀初显名",
+          "poiId": "poi_liushaji",
+          "dayCost": 6,
+          "summary": "在流沙集酒肆打探西域群雄动向，与化名苏孟的孟奇联手震慑沙盗。",
+          "dialog": "大漠孤烟直，流沙集酒旗猎猎。苏孟狂刀出鞘，几招便令挑衅沙盗退避三舍，西域江湖初闻二人之名。",
+          "rewards": {
+            "silver": 120,
+            "merit": 150,
+            "reputation": 12
+          }
+        },
+        {
+          "id": "n_2_1_yuhai",
+          "kind": "story",
+          "title": "鱼海夜遇 · 顾小桑与顾长青",
+          "poiId": "poi_yuhai",
+          "dayCost": 7,
+          "summary": "行至小江东鱼海，结识心思莫测的顾小桑与剑客顾长青，探得邪岭密谋。",
+          "dialog": "鱼海月色如水，顾小桑笑语盈盈却字字藏机，顾长青剑意凌厉。交谈间，圣火山与邪岭的暗线逐渐拼合。",
+          "rewards": {
+            "silver": 140,
+            "merit": 180,
+            "reputation": 14,
+            "manualId": "m_kuangdao_vol2",
+            "manualName": "紫雷刀法·初阶残卷"
+          }
+        },
+        {
+          "id": "n_2_1_mofen",
+          "kind": "small_world",
+          "title": "圣火山 · 探魔坟遗迹",
+          "smallWorldName": "圣火山·魔坟",
+          "poiId": "poi_liushaji",
+          "dayCost": 8,
+          "summary": "踏入圣火山魔坟试炼，破除血月禁制、抵御魔气侵蚀并夺得上古兵器残图。",
+          "dialog": "魔坟深处赤焰翻涌，步步杀机。你稳守心神，借开窍真气破开外围禁制，于坍塌前夺得秘宝脱身。",
+          "rewards": {
+            "silver": 180,
+            "merit": 240,
+            "reputation": 16,
+            "manualId": "m_bazhen_jue",
+            "manualName": "八九玄功·锻体微意",
+            "deedTitle": "圣火山魔坟夺宝归来"
+          }
+        }
+      ],
+      "gateBoss": {
+        "name": "邪岭魔道首领",
+        "title": "邪岭决战 · 初登人榜",
+        "realm": "开窍",
+        "realmIdx": 1,
+        "weaponKind": "blade",
+        "minNodesRequired": 2,
+        "minPowerHint": "建议踏入开窍境并完成鱼海与魔坟节点后再赴邪岭决战。",
+        "summary": "邪岭群魔合围，唯有正面斩破敌首，方能震动西域、令六扇门记入人榜。",
+        "victoryText": "邪岭一战定鼎，狂刀与你的名号随商队传遍中原。六扇门密档飞鸽传书，人榜之上已刻下你的名字！",
+        "defeatText": "邪岭魔焰滔天，此番未能克敌，须重历本段再蓄开窍锋芒。",
+        "rewards": {
+          "silver": 240,
+          "merit": 320,
+          "reputation": 24,
+          "rankDeed": "邪岭决战克敌·初登人榜"
+        }
+      },
+      "timeSkipToNext": {
+        "skipDays": 21,
+        "durationLabel": "三周后",
+        "sealText": "卷二完",
+        "title": "江南飞帖 · 死劫将临",
+        "subtitle": "距离灵山峰顶死劫尚余六十日",
+        "narrative": "邪岭战罢未及久歇，江东阮氏拜帖与六道血色预警接踵而至。你星夜兼程抵达茂陵，与阮玉书、赵恒汇合。",
+        "nextStartPoiId": "poi_maoling",
+        "nextStartPoiName": "茂陵（东阳别府）",
+        "countdownNotice": "六十日内赴江东、历大安朝护送，并于西游灵山净土破万佛大阵。"
+      }
+    },
+    {
+      "id": "arc_3_1",
+      "index": 3,
+      "volume": 3,
+      "volumeLabel": "卷三 · 满堂花醉三千客",
+      "code": "3-1",
+      "title": "江东死劫",
+      "chapterRange": "卷三 1–130 章",
+      "startPoiId": "poi_maoling",
+      "startPoiName": "茂陵（东阳别府）",
+      "durationDays": 60,
+      "targetRealm": "开窍",
+      "minRealmIdx": 1,
+      "sealText": "卷三",
+      "brief": "江东茂陵结识阮玉书与赵恒，护送大安朝陆观，直面六道首次死亡任务「西游·灵山净土」，六十日内破万佛大阵。",
+      "nodes": [
+        {
+          "id": "n_3_1_jiangdong",
+          "kind": "story",
+          "title": "茂陵别府 · 琴剑相逢",
+          "poiId": "poi_maoling",
+          "dayCost": 8,
+          "summary": "拜会江东世家，与阮玉书、赵恒互通声气，备妥应对死亡任务的丹药与底牌。",
+          "dialog": "茂陵桂影婆娑，阮玉书琴音清冷，赵恒气度沉雄。众人核对六道血帖，定下互保之约。",
+          "rewards": {
+            "silver": 180,
+            "merit": 220,
+            "reputation": 15
+          }
+        },
+        {
+          "id": "n_3_1_daan",
+          "kind": "small_world",
+          "title": "大安朝 · 护送陆观",
+          "smallWorldName": "大安朝·护送陆观",
+          "poiId": "poi_maoling",
+          "dayCost": 10,
+          "summary": "受托护送陆观穿越暗流涌动的官道，连破三波刺客与朝堂暗算。",
+          "dialog": "长亭细雨，杀机四伏。你与同队交替断后，稳护陆观抵达安全地界，换得珍贵功法心得。",
+          "rewards": {
+            "silver": 220,
+            "merit": 280,
+            "reputation": 18,
+            "manualId": "m_taiji_jian",
+            "manualName": "太极剑意·中阶抄本",
+            "deedTitle": "大安朝千里护送陆观"
+          }
+        },
+        {
+          "id": "n_3_1_lingshan_prep",
+          "kind": "small_world",
+          "title": "灵山净土 · 血色死劫前哨",
+          "smallWorldName": "西游·灵山净土",
+          "poiId": "poi_maoling",
+          "dayCost": 12,
+          "summary": "降临残破西游灵山净土，避开大妖残威，寻得佛阵破绽与诸佛遗韵。",
+          "dialog": "断壁金光尚存，空气中弥漫着令人窒息的禅威。你步步为营，终于在古碑下看破万佛大阵的阵眼流转。",
+          "rewards": {
+            "silver": 240,
+            "merit": 340,
+            "reputation": 20,
+            "manualId": "m_rulai_palm_1",
+            "manualName": "如来神掌·第一式残意"
+          }
+        }
+      ],
+      "gateBoss": {
+        "name": "万佛阵灵化影",
+        "title": "灵山峰顶破万佛大阵",
+        "realm": "开窍",
+        "realmIdx": 1,
+        "weaponKind": "staff",
+        "minNodesRequired": 2,
+        "minPowerHint": "完成大安朝护送与灵山前哨可大幅稳固战力，开窍中期可战。",
+        "summary": "灵山峰顶佛光倾压，万佛大阵杀机骤启，唯有击碎阵灵化影方能生还回归。",
+        "victoryText": "阵眼崩裂，金光化作点点流萤。你自首次死亡任务中全身而退，声威大振！",
+        "defeatText": "万佛大阵威压难挡，你重伤退败。重历本段再寻破阵良机。",
+        "rewards": {
+          "silver": 320,
+          "merit": 450,
+          "reputation": 26,
+          "rankDeed": "西游灵山净土破万佛大阵生还"
+        }
+      },
+      "timeSkipToNext": {
+        "skipDays": 120,
+        "durationLabel": "四月后",
+        "sealText": "三卷上毕",
+        "title": "蜀道剑鸣 · 疑冢现世",
+        "subtitle": "距离九龙铜棺之战尚余六十日",
+        "narrative": "江东死劫后你闭关消化所得四月有余，如今行至郢城与浣花剑派一带，九乡真武疑冢异象已现。",
+        "nextStartPoiId": "poi_yingcheng",
+        "nextStartPoiName": "郢城（慈安寺）",
+        "countdownNotice": "六十日内历练郢城、浣花与真武疑冢，决战九龙铜棺。"
+      }
+    },
+    {
+      "id": "arc_3_2",
+      "index": 4,
+      "volume": 3,
+      "volumeLabel": "卷三 · 满堂花醉三千客",
+      "code": "3-2",
+      "title": "真武仙迹",
+      "chapterRange": "卷三 131–240 章",
+      "startPoiId": "poi_yingcheng",
+      "startPoiName": "郢城（慈安寺）",
+      "durationDays": 60,
+      "targetRealm": "开窍",
+      "minRealmIdx": 1,
+      "sealText": "卷三",
+      "brief": "辗转郢城、浣花剑派与少林故地，踏入九乡真武疑冢（适配开窍巅峰），六十日内于九龙铜棺之战夺得仙迹机缘。",
+      "nodes": [
+        {
+          "id": "n_3_2_yingcheng",
+          "kind": "story",
+          "title": "郢城慈安 · 探访旧脉",
+          "poiId": "poi_yingcheng",
+          "dayCost": 8,
+          "summary": "在郢城慈安寺与浣花剑派之间奔走，梳理江湖正邪势力暗流，打磨开窍巅峰修为。",
+          "dialog": "慈安寺檀香袅袅，浣花剑派剑影如霜。几番切磋印证后，你距离半步外景仅余一层薄纸。",
+          "rewards": {
+            "silver": 220,
+            "merit": 260,
+            "reputation": 18
+          }
+        },
+        {
+          "id": "n_3_2_zhenwu_outer",
+          "kind": "small_world",
+          "title": "九乡疑冢 · 闯真武外殿",
+          "smallWorldName": "九乡·真武疑冢",
+          "poiId": "poi_yingcheng",
+          "dayCost": 11,
+          "summary": "踏入九乡真武疑冢外殿，破水火八卦阵，收服沿途机关傀儡（开窍巅峰可通行）。",
+          "dialog": "地宫星图倒悬，龟蛇石像镇守四方。你依八卦生克踏步而过，顺利抵达铜棺主殿外围。",
+          "rewards": {
+            "silver": 260,
+            "merit": 340,
+            "reputation": 22,
+            "manualId": "m_zhenwu_jian",
+            "manualName": "真武七截剑·残意",
+            "deedTitle": "闯入九乡真武疑冢"
+          }
+        },
+        {
+          "id": "n_3_2_shaolin_return",
+          "kind": "story",
+          "title": "重返少林 · 印证禅武",
+          "poiId": "poi_shaolin",
+          "dayCost": 9,
+          "summary": "携疑冢秘闻短暂回望少林故旧，化解昔日心结，为铜棺之战凝练心境。",
+          "dialog": "再见莲台山色，心境已与昔日杂役截然不同。一番禅武印证，内息圆转无碍。",
+          "rewards": {
+            "silver": 200,
+            "merit": 300,
+            "reputation": 20
+          }
+        }
+      ],
+      "gateBoss": {
+        "name": "铜棺守陵古尸",
+        "title": "九龙铜棺之战",
+        "realm": "开窍",
+        "realmIdx": 1,
+        "weaponKind": "spear",
+        "minNodesRequired": 2,
+        "minPowerHint": "开窍巅峰状态即可挑战，战胜后将获真武遗宝助力冲关外景。",
+        "summary": "九龙铜棺轰然开启，沉眠古尸携真武残威扑来，须全力斩破方能夺宝出冢。",
+        "victoryText": "九龙铜棺合拢，古尸化作尘埃。你携真武传承走出疑冢，天地灵气隐隐呼应！",
+        "defeatText": "铜棺古尸威势惊人，你暂避锋芒退出疑冢。重历本段后再试。",
+        "rewards": {
+          "silver": 380,
+          "merit": 520,
+          "reputation": 30,
+          "manualId": "m_jiuyin_hint",
+          "manualName": "玄武镇岳法·纲要",
+          "rankDeed": "真武疑冢九龙铜棺决战扬名"
+        }
+      },
+      "timeSkipToNext": {
+        "skipDays": 120,
+        "durationLabel": "四月后",
+        "sealText": "三卷中毕",
+        "title": "风云汇神都 · 琼华启宴",
+        "subtitle": "距离琼华宴与玉林苑之变尚余七十五日",
+        "narrative": "疑冢归来四月，北周草原与大晋神都暗流汇作一处。你应邀北上入神都，琼华宴在即，破入外景的契机就在眼前。",
+        "nextStartPoiId": "poi_shendu",
+        "nextStartPoiName": "神都（大晋皇城）",
+        "countdownNotice": "七十五日内周旋北周与神都、完成六道委托，并于琼华宴之变破入外景。"
+      }
+    },
+    {
+      "id": "arc_3_3",
+      "index": 5,
+      "volume": 3,
+      "volumeLabel": "卷三 · 满堂花醉三千客",
+      "code": "3-3",
+      "title": "神都琼华宴",
+      "chapterRange": "卷三 241–352 章",
+      "startPoiId": "poi_shendu",
+      "startPoiName": "神都（大晋皇城）",
+      "durationDays": 75,
+      "targetRealm": "外景",
+      "minRealmIdx": 2,
+      "sealText": "卷三",
+      "brief": "往来北周草原与神都，与孟奇、高览周旋群雄，完成一桩六道委托，七十五日内历经琼华宴与玉林苑之变、破境入外景。",
+      "nodes": [
+        {
+          "id": "n_3_3_beizhou",
+          "kind": "story",
+          "title": "北周草原 · 结交高览",
+          "poiId": "poi_shendu",
+          "dayCost": 12,
+          "summary": "北上草原与孟奇、高览共商局势，见识外景强者的天人交感之威。",
+          "dialog": "长风卷草，高览言谈间自有王霸气象。你观摩诸强交锋气韵，对天人合一之境豁然开朗。",
+          "rewards": {
+            "silver": 280,
+            "merit": 340,
+            "reputation": 24
+          }
+        },
+        {
+          "id": "n_3_3_samsara_comm",
+          "kind": "small_world",
+          "title": "六道委托 · 异界夺丹",
+          "smallWorldName": "六道秘境·太虚试炼",
+          "poiId": "poi_shendu",
+          "dayCost": 14,
+          "isOriginal": true,
+          "summary": "【同人原创】承接六道临时委托，入残界夺取外景破关灵丹与天地元气引子。",
+          "dialog": "残界星河低垂，你以开窍巅峰战力力压群敌，夺得破境灵丹，彻底补齐冲关底蕴。",
+          "rewards": {
+            "silver": 340,
+            "merit": 440,
+            "reputation": 26,
+            "manualId": "m_tianren_gan",
+            "manualName": "天人交感诀",
+            "deedTitle": "六道秘境夺破境灵丹"
+          }
+        },
+        {
+          "id": "n_3_3_qionghua_eve",
+          "kind": "story",
+          "title": "神都花满楼 · 琼华前夜",
+          "poiId": "poi_shendu",
+          "dayCost": 10,
+          "summary": "神都群英云集，查清玉林苑刺杀暗线，静待琼华宴风云突变。",
+          "dialog": "神都夜色灯火如昼，满堂花醉三千客。你暗察席间杀机，悄然调息至巅峰。",
+          "rewards": {
+            "silver": 260,
+            "merit": 360,
+            "reputation": 24
+          }
+        }
+      ],
+      "gateBoss": {
+        "name": "玉林苑魔门外景",
+        "title": "琼华宴与玉林苑之变",
+        "realm": "外景",
+        "realmIdx": 2,
+        "weaponKind": "sword",
+        "minNodesRequired": 2,
+        "minPowerHint": "此战为卷三终局里程碑，胜后正式踏破外景境！",
+        "summary": "琼华宴突变，玉林苑杀机四起，外景强敌截杀群雄。唯有破釜沉舟临阵破境，方能镇压全局。",
+        "victoryText": "天地灵气倒灌周身，外景法相初成！玉林苑一战定鼎，你正式跻身江湖外景宗师之列，卷三圆满落幕。",
+        "defeatText": "外景威压如山崩海啸，你功亏一篑。重历本段再蓄天人交感之势。",
+        "rewards": {
+          "silver": 520,
+          "merit": 680,
+          "reputation": 40,
+          "realmPromote": "外景",
+          "manualId": "m_waijing_faxiang",
+          "manualName": "外景法相总纲",
+          "rankDeed": "神都琼华宴破境入外景"
+        }
+      },
+      "timeSkipToNext": {
+        "skipDays": 7,
+        "durationLabel": "七日后",
+        "sealText": "卷三完",
+        "title": "东海仙迹 · 封神召唤",
+        "subtitle": "距离仙迹封神之战尚余六十日",
+        "narrative": "神都琼华宴仅过七日，仙迹令牌便传来急讯。你乘风破浪东赴东海剑庄，一场牵涉封神残界的大机缘已然展开。",
+        "nextStartPoiId": "poi_donghai_jianzhuang",
+        "nextStartPoiName": "东海剑庄（何家）",
+        "countdownNotice": "六十日内探访东海仙迹、深入封神演义残界，迎战外景强敌。"
+      }
+    },
+    {
+      "id": "arc_4_1",
+      "index": 6,
+      "volume": 4,
+      "volumeLabel": "卷四 · 二十年纵横间",
+      "code": "4-1",
+      "title": "仙迹封神",
+      "chapterRange": "卷四上",
+      "startPoiId": "poi_donghai_jianzhuang",
+      "startPoiName": "东海剑庄（何家）",
+      "durationDays": 60,
+      "targetRealm": "外景",
+      "minRealmIdx": 2,
+      "sealText": "卷四",
+      "brief": "踏入外景后接下仙迹重任，经东海深入封神演义残界，六十日内与外景强敌一决生死。",
+      "nodes": [
+        {
+          "id": "n_4_1_xianji",
+          "kind": "story",
+          "title": "东海剑庄 · 仙迹聚首",
+          "poiId": "poi_donghai_jianzhuang",
+          "dayCost": 10,
+          "summary": "在东海与仙迹同道暗中接头，换取高阶外景情报与封神残界坐标。",
+          "dialog": "涛声拍岸，仙迹成员各掩真容。三言两语间，封神残界昆仑玉虚宫的秘闻尽落耳中。",
+          "rewards": {
+            "silver": 380,
+            "merit": 480,
+            "reputation": 28
+          }
+        },
+        {
+          "id": "n_4_1_fengshen_yuxu",
+          "kind": "small_world",
+          "title": "封神残界 · 玉虚问剑",
+          "smallWorldName": "封神演义残界",
+          "poiId": "poi_donghai_jianzhuang",
+          "dayCost": 14,
+          "summary": "步入封神演义残界，在昆仑玉虚遗迹参悟上古剑意与元始法印。",
+          "dialog": "云海茫茫，玉虚宫残柱仍存先天道韵。你以神识摹画半枚法印，外景修为大进。",
+          "rewards": {
+            "silver": 460,
+            "merit": 600,
+            "reputation": 32,
+            "manualId": "m_sanbao_ruyi",
+            "manualName": "玉虚剑诀·外景篇",
+            "deedTitle": "封神残界玉虚悟道"
+          }
+        },
+        {
+          "id": "n_4_1_haiyan",
+          "kind": "story",
+          "title": "东海海眼 · 截杀暗流",
+          "poiId": "poi_haiyan",
+          "dayCost": 10,
+          "summary": "查探东海海眼妖族异动，提前瓦解敌对势力的埋伏。",
+          "dialog": "海眼漩涡深不见底，你御风掠海，斩断暗桩传讯，占得决战先机。",
+          "rewards": {
+            "silver": 420,
+            "merit": 520,
+            "reputation": 30
+          }
+        }
+      ],
+      "gateBoss": {
+        "name": "残界金仙遗影",
+        "title": "封神残界外景对决",
+        "realm": "外景",
+        "realmIdx": 2,
+        "weaponKind": "sword",
+        "minNodesRequired": 2,
+        "minPowerHint": "稳固外景法相并完成玉虚问剑后即可应战。",
+        "summary": "封神残界法则震荡，一尊外景巅峰强敌横剑当关，须凭真本事破之。",
+        "victoryText": "剑意贯空，残界强敌轰然消散。你携仙迹重宝归返东海，外景之境再进一重！",
+        "defeatText": "残界大道压制甚烈，你暂且退却，重历本段再破此关。",
+        "rewards": {
+          "silver": 600,
+          "merit": 780,
+          "reputation": 38,
+          "rankDeed": "封神残界力克外景强敌"
+        }
+      },
+      "timeSkipToNext": {
+        "skipDays": 720,
+        "durationLabel": "二年后",
+        "sealText": "四卷上毕",
+        "title": "南荒怒江 · 五指山倾",
+        "subtitle": "距离妖魔大圣投影之战尚余六十日",
+        "narrative": "东海归来后你闭关苦修两载，外景已近高重。南荒怒江烽烟骤起，五指山神魔残界现世，你御空南下赴约。",
+        "nextStartPoiId": "poi_nujiang",
+        "nextStartPoiName": "怒江",
+        "countdownNotice": "六十日内平定南荒怒江风云、闯过五指山残界，力抗妖魔大圣投影。"
+      }
+    },
+    {
+      "id": "arc_4_2",
+      "index": 7,
+      "volume": 4,
+      "volumeLabel": "卷四 · 二十年纵横间",
+      "code": "4-2",
+      "title": "南荒五指",
+      "chapterRange": "卷四中",
+      "startPoiId": "poi_nujiang",
+      "startPoiName": "怒江",
+      "durationDays": 60,
+      "targetRealm": "外景",
+      "minRealmIdx": 2,
+      "sealText": "卷四",
+      "brief": "南荒怒江正邪交锋，五指山神魔残界洞开，六十日内历经怒江决战并直面妖魔大圣投影。",
+      "nodes": [
+        {
+          "id": "n_4_2_nujiang",
+          "kind": "small_world",
+          "title": "怒江风云 · 破邪魔营",
+          "smallWorldName": "神魔残界·怒江",
+          "poiId": "poi_nujiang",
+          "dayCost": 12,
+          "summary": "驰援怒江南岸义军，夜袭北岸朝廷邪魔营垒，扭转战场局势。",
+          "dialog": "江水奔腾如雷，你踏波突入北岸大营，连破数座邪阵，令南荒群雄士气大振。",
+          "rewards": {
+            "silver": 520,
+            "merit": 660,
+            "reputation": 34,
+            "deedTitle": "怒江夜破邪魔营"
+          }
+        },
+        {
+          "id": "n_4_2_five_finger",
+          "kind": "small_world",
+          "title": "五指山 · 侧峰探秘",
+          "smallWorldName": "五指山·神魔残界",
+          "poiId": "poi_nujiang",
+          "dayCost": 14,
+          "summary": "登临五指山侧峰，破开上古妖圣禁制，感悟地煞七十二变与妖圣战意。",
+          "dialog": "五峰如掌擎天，古符斑驳。你抵御山巅狂风，自石壁裂痕中参得一缕不屈战意。",
+          "rewards": {
+            "silver": 580,
+            "merit": 740,
+            "reputation": 38,
+            "manualId": "m_qishier_bian",
+            "manualName": "八九玄功·外景高重篇"
+          }
+        },
+        {
+          "id": "n_4_2_yongsheng",
+          "kind": "story",
+          "title": "南荒永生谷 · 凝练半步之机",
+          "poiId": "poi_nujiang",
+          "dayCost": 10,
+          "summary": "在南荒秘谷调和真元与神魂，触摸半步法身门槛。",
+          "dialog": "谷中灵雾缭绕，你内视己身，只觉精气神三宝隐隐归一，已有冲击半步法身之象。",
+          "rewards": {
+            "silver": 480,
+            "merit": 620,
+            "reputation": 34
+          }
+        }
+      ],
+      "gateBoss": {
+        "name": "妖魔大圣投影",
+        "title": "五指山战妖魔大圣投影",
+        "realm": "外景",
+        "realmIdx": 2,
+        "weaponKind": "staff",
+        "minNodesRequired": 2,
+        "minPowerHint": "外景高重战力，完成怒江与五指山试炼后即可挑战。",
+        "summary": "五指山残印震动，一尊盖世妖魔大圣的法则投影降临，唯有正面接下这通天一棍方能过关。",
+        "victoryText": "金光与棍影轰然对撞，大圣投影大笑散去。你经此磨砺，半步法身根基已成！",
+        "defeatText": "大圣投影棍势无匹，你难敌锋芒。重历本段后再战五指山。",
+        "rewards": {
+          "silver": 750,
+          "merit": 950,
+          "reputation": 45,
+          "rankDeed": "五指山力抗妖魔大圣投影"
+        }
+      },
+      "timeSkipToNext": {
+        "skipDays": 1080,
+        "durationLabel": "三年后",
+        "sealText": "四卷中毕",
+        "title": "兰若夜雨 · 九幽魔潮",
+        "subtitle": "距离九幽魔潮守关战尚余六十日",
+        "narrative": "南荒一战后转瞬三载，你纵横中原已臻半步法身。北周与中原交界阴气冲霄，兰若寺异变、九幽魔潮将至，孟奇亦将隐世潜修。",
+        "nextStartPoiId": "poi_shendu",
+        "nextStartPoiName": "神都（大晋皇城）",
+        "countdownNotice": "六十日内闯兰若寺、备战九幽魔潮，在孟奇隐世前守住人间关隘。"
+      }
+    },
+    {
+      "id": "arc_4_3",
+      "index": 8,
+      "volume": 4,
+      "volumeLabel": "卷四 · 二十年纵横间",
+      "code": "4-3",
+      "title": "兰若魔潮",
+      "chapterRange": "卷四下",
+      "startPoiId": "poi_shendu",
+      "startPoiName": "神都（大晋皇城）",
+      "durationDays": 60,
+      "targetRealm": "外景",
+      "minRealmIdx": 2,
+      "sealText": "卷四",
+      "brief": "踏入兰若寺破黑山老妖余威，直面席卷中原的九幽魔潮，六十日内守住人间关隘，送别孟奇远隐。",
+      "nodes": [
+        {
+          "id": "n_4_3_lanruo",
+          "kind": "small_world",
+          "title": "兰若寺 · 破乱葬鬼域",
+          "smallWorldName": "兰若寺",
+          "poiId": "poi_shendu",
+          "dayCost": 14,
+          "summary": "夜入兰若寺与乱葬岗，净化千年鬼域，斩断九幽通往真实界的一处暗桩。",
+          "dialog": "古刹残灯如豆，鬼影重重。你法相普照，一举震散兰若阴云，寻获镇魔古经。",
+          "rewards": {
+            "silver": 650,
+            "merit": 860,
+            "reputation": 40,
+            "manualId": "m_zhendao_jing",
+            "manualName": "太上斩魔诀",
+            "deedTitle": "兰若寺涤荡鬼域"
+          }
+        },
+        {
+          "id": "n_4_3_farewell",
+          "kind": "story",
+          "title": "中原夜话 · 孟奇将隐",
+          "poiId": "poi_shendu",
+          "dayCost": 10,
+          "summary": "与孟奇、江芷微等故友夜话，约定十年后再会灵山与真实界。",
+          "dialog": "残月映酒杯，孟奇望向天际暗云，言此去或需潜修数载乃至十年。众人击掌为约，各自守望。",
+          "rewards": {
+            "silver": 560,
+            "merit": 740,
+            "reputation": 38
+          }
+        },
+        {
+          "id": "n_4_3_jiuyou_front",
+          "kind": "story",
+          "title": "关隘布防 · 迎九幽前锋",
+          "poiId": "poi_shendu",
+          "dayCost": 12,
+          "summary": "联合中原各派与六扇门布下镇魔防线，截杀九幽魔潮先头部队。",
+          "dialog": "黑雾压城，群魔嘶吼。你亲守中军阵眼，连斩魔将数尊，稳住防线待终战。",
+          "rewards": {
+            "silver": 620,
+            "merit": 820,
+            "reputation": 42
+          }
+        }
+      ],
+      "gateBoss": {
+        "name": "九幽魔主化身",
+        "title": "九幽魔潮守关战",
+        "realm": "外景",
+        "realmIdx": 2,
+        "weaponKind": "blade",
+        "minNodesRequired": 2,
+        "minPowerHint": "半步法身之战，完成兰若寺与防线节点后可正面应敌。",
+        "summary": "九幽裂缝洞开，魔主化身携滔天魔潮压境，唯有死守关隘将其斩灭，方能护佑人间十年喘息。",
+        "victoryText": "魔主化身崩碎，九幽裂缝缓缓闭合。人间重见曙光，而你也即将迎来漫长的十年潜修岁月。",
+        "defeatText": "九幽魔潮冲破防线，关隘告急。重历本段再铸镇魔铁壁。",
+        "rewards": {
+          "silver": 900,
+          "merit": 1200,
+          "reputation": 55,
+          "rankDeed": "九幽魔潮守关斩魔主化身"
+        }
+      },
+      "timeSkipToNext": {
+        "skipDays": 3600,
+        "durationLabel": "十年后",
+        "sealText": "卷四完",
+        "title": "十年一梦 · 灵山钟响",
+        "subtitle": "距离灵山最终决战仅余二十一日",
+        "narrative": "一晃十载光阴流逝，沧海桑田，天下格局已非昔比。草原破庙故人重聚，少林古钟再鸣，终章灵山决战与法身大道就在二十一日之后！",
+        "nextStartPoiId": "poi_shaolin",
+        "nextStartPoiName": "莲台山·少林寺",
+        "countdownNotice": "二十一日终章倒计时：故人重聚、再登少林，于灵山决战证得法身！"
+      }
+    },
+    {
+      "id": "arc_5_1",
+      "index": 9,
+      "volume": 5,
+      "volumeLabel": "卷五 · 人有病，天知否？",
+      "code": "5-1",
+      "title": "灵山证道",
+      "chapterRange": "卷五 1–25 章",
+      "startPoiId": "poi_shaolin",
+      "startPoiName": "莲台山·少林寺",
+      "durationDays": 21,
+      "targetRealm": "法身",
+      "minRealmIdx": 3,
+      "sealText": "终章",
+      "brief": "十年重聚，重返少林与故友并肩，二十一日内踏上灵山决战之巅，破天劫、证法身，成就一世之尊终局。",
+      "nodes": [
+        {
+          "id": "n_5_1_reunion",
+          "kind": "story",
+          "title": "十年重聚 · 故人犹在",
+          "poiId": "poi_shaolin",
+          "dayCost": 4,
+          "summary": "与阔别十年的孟奇、江芷微、阮玉书、齐正言重逢，各自已成天下巨擘。",
+          "dialog": "破庙风雪歇，故人眉宇间虽添沧桑，剑意刀光却愈发通透。一句别来无恙，胜过千言万语。",
+          "rewards": {
+            "silver": 800,
+            "merit": 1000,
+            "reputation": 50
+          }
+        },
+        {
+          "id": "n_5_1_shaolin_vow",
+          "kind": "story",
+          "title": "重返少林 · 禅刀明心",
+          "poiId": "poi_shaolin",
+          "dayCost": 5,
+          "summary": "再登莲台山少林寺，回首当年杂役初心，彻悟自身大道，法身劫云已聚。",
+          "dialog": "古柏依旧，晨钟如初。从当年蓄气小修到今日俯瞰红尘，你心念通明，法身之门轰然洞开。",
+          "rewards": {
+            "silver": 900,
+            "merit": 1200,
+            "reputation": 60,
+            "manualId": "m_yishi_fashen",
+            "manualName": "一世之尊·法身大道篇",
+            "deedTitle": "重返少林彻悟法身大道"
+          }
+        },
+        {
+          "id": "n_5_1_lingshan_ascent",
+          "kind": "small_world",
+          "title": "灵山登顶 · 破诸天阻截",
+          "smallWorldName": "西极·灵山终战",
+          "poiId": "poi_shaolin",
+          "dayCost": 5,
+          "summary": "踏上灵山古道，与主角团联手扫清沿途劫难，直抵法身终战之巅。",
+          "dialog": "金莲遍地，雷霆滚滚。昔日同队今朝并肩登顶，前路唯有最后一战，证我法身！",
+          "rewards": {
+            "silver": 1000,
+            "merit": 1500,
+            "reputation": 70
+          }
+        }
+      ],
+      "gateBoss": {
+        "name": "灵山劫主法身",
+        "title": "灵山最终决战 · 证道法身",
+        "realm": "法身",
+        "realmIdx": 3,
+        "weaponKind": "blade",
+        "minNodesRequired": 2,
+        "minPowerHint": "一世之尊卷五终战，胜后证得法身、迎来完整通关结局。",
+        "summary": "灵山之巅风云变色，劫主法身威压诸天。倾尽一生所学与故友羁绊，斩破此劫，证得无上法身！",
+        "victoryText": "劫云尽散，天地同鸣！你于灵山之巅证得法身，名列天下绝顶，自少林杂役至一世之尊的传奇画上圆满句点。",
+        "defeatText": "法身天劫凛冽无比，你功败垂成。重历终章二十一日，再登灵山证道！",
+        "rewards": {
+          "silver": 2000,
+          "merit": 3000,
+          "reputation": 100,
+          "realmPromote": "法身",
+          "manualId": "m_fashen_crown",
+          "manualName": "法身法相·元始印",
+          "rankDeed": "灵山最终决战证得法身"
+        }
+      },
+      "timeSkipToNext": null
+    }
+  ]
+}

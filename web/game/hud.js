@@ -141,7 +141,7 @@
           <button type="button" id="btnFeedback" class="hud-round" data-feedback-open aria-haspopup="dialog" title="在线反馈" aria-label="在线反馈">${icon("feedback")}<span>反馈</span></button>
           <input type="range" min="0" max="1" step="0.01" value="${vol}" data-act="volume" aria-label="音量" />
         </div>
-        ${window.GameTimeline ? `<div class="hud-tracker" aria-label="行程期限">${window.GameTimeline.renderHudStrip(s)}</div>` : ""}
+        ${window.GameArcUI ? `<div class="hud-tracker" aria-label="本段期限">${window.GameArcUI.renderHudStrip(s)}</div>` : (window.GameTimeline ? `<div class="hud-tracker" aria-label="行程期限">${window.GameTimeline.renderHudStrip(s)}</div>` : "")}
       </div>
       <nav class="hud-cluster hud-strip" aria-label="江湖行止">
         <button type="button" class="hud-strip-btn" data-act="inventory" title="卷册（行囊 · 功法 · 典籍 · 势力 · 任务志）">${icon("codex")}<span>卷册</span></button>
@@ -288,12 +288,18 @@
     </div>`;
   }
 
+  function clearToasts() {
+    const host = $("gameToastHost");
+    if (host) host.innerHTML = "";
+  }
+
   function toast(msg) {
     const host = $("gameToastHost");
     if (!host || !msg) return;
     const el = document.createElement("div");
     el.className = "game-toast";
     el.textContent = String(msg);
+    while (host.children.length >= 3) host.firstElementChild.remove();
     host.appendChild(el);
     const id = ++toastSeq;
     el.dataset.toastId = String(id);
@@ -324,6 +330,7 @@
       if (action === "title") return window.GameTitle.open();
       if (action === "location") return window.GameMap.openCurrent();
       if (action === "track") return window.GameRouter.go("codex", { tab: "quests" });
+      if (action === "arc-dossier") return window.GameArcUI && window.GameArcUI.openDossier();
       if (action === "timeline") return window.GameTimeline && window.GameTimeline.openOverviewModal();
       if (action === "companion") {
         const cid = ev.target.closest("button[data-act]")?.dataset.memberId;
@@ -543,5 +550,6 @@
     closeEventModal,
     escapeHtml: esc,
     toast,
+    clearToasts,
   };
 })();

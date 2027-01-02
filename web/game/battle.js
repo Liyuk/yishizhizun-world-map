@@ -544,7 +544,7 @@
             ? `回息 ${(st.cooldownMs / 1000).toFixed(1)}s`
             : `气${skill.qiCost}/势${skill.stanceCost}`;
         btn.querySelector("strong").innerHTML =
-          icon(skillSlots.find(s => s[0] === slot)?.[1] || "battle") + window.GameHUD.escapeHtml(skill.name) + badge;
+          icon(skillSlots.find(s => s[0] === slot)?.[1] || "battle") + window.GameHUD.escapeHtml(skill.name);
         btn.querySelector("small").textContent = st.cooldownMs > 0
           ? `回息 ${(st.cooldownMs / 1000).toFixed(1)}s`
           : meta;
@@ -572,7 +572,8 @@
         const qty = id ? state().getItemQty(id) : 0;
         const okPill = item && engine().isRecoveryPill(item);
         btn.classList.toggle("is-empty", !item);
-        btn.querySelector("strong").innerHTML = item ? (item.name + window.GameItems.originalBadge(item)) : "空位";
+        btn.querySelector("strong").textContent = item ? item.name : "空位";
+        if (item && window.GameItems.originalBadge(item)) btn.title = (btn.title ? btn.title + " · " : "") + "同人原创";
         btn.querySelector("small").textContent = !item ? ""
           : !okPill ? "非恢复药"
           : left.pillCdMs > 0 ? `余 ${qty} · 化药 ${(left.pillCdMs / 1000).toFixed(1)}s`
@@ -687,13 +688,14 @@
     if (window.GameHUD?.render) window.GameHUD.render();
   }
 
-  function campaignField(poiId) {
+  function campaignField(poiId, fieldId) {
+    if (fieldId) { const explicit = engine().BATTLEFIELDS.find(f => f.id === fieldId); if (explicit) return explicit; }
     const poi = window.WORLD_DATA?.pois?.find(p => p.id === poiId);
     const key = [poiId, poi?.region_id, poi?.category].join(" ");
     const places = [
       ["shaolin", /shaolin|jingangsi|lankesi|lingshan/],
       ["xijiange", /xijiange|huanzhou/], ["guangling", /guangling|jiangdong/],
-      ["hanhai", /hanhai|xiyu|xirong/], ["biyou", /biyou|donghai/], ["kunlun", /kunlun|yuxu/],
+      ["hanhai", /hanhai|xiyu|xirong|liushaji/], ["biyou", /biyou|donghai/], ["kunlun", /kunlun|yuxu/],
       ["tianting", /tianting|jiuchongtian/], ["jiuyou", /jiuyou|mo/], ["imperial", /shendu|luoyang|dajin|dazhou/]
     ];
     const hit = places.find(([, re]) => re.test(key));
@@ -892,7 +894,7 @@
     }
     const openingQiBonus = (opts.left && opts.left.qi != null) ? Math.max(0, Number(opts.left.qi) - baseQi) : 0;
     if (mode === "free") Object.assign(left, { outer: 100, inner: 100, parts: undefined });
-    const field = campaignField(opts.poiId || s.currentPoiId);
+    const field = campaignField(opts.poiId || s.currentPoiId, opts.fieldId);
     if (opts.sparIntensity) sparIntensity = opts.sparIntensity;
     const foe = resolveCampaignFoe(opts, s);
     lastCampaignOpts = { ...opts, keepFoeId: foe.id, sparIntensity };

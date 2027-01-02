@@ -350,35 +350,41 @@
     chosenPortrait = "";
     choosePortrait();
     var body =
-      renderScenarioCards() +
-      '<div class="title-field"><label for="titlePlayerName">姓名</label>' +
-        '<input id="titlePlayerName" type="text" maxlength="16" placeholder="无名客" autocomplete="off"></div>' +
-      '<section class="title-roll" aria-labelledby="titlePortraitHeading">' +
-        '<div class="title-roll-head"><h3 id="titlePortraitHeading">相貌立绘</h3></div>' +
-        '<div class="portrait-picker"><img id="titlePortraitPreview" alt="">' +
-        '<button type="button" class="btn-ink" data-act="random-portrait"' + (portraits.length < 2 ? ' disabled' : '') +
-        '>随机换一张</button></div>' +
-        (portraits.length ? '<details class="portrait-gallery"><summary>自选画廊</summary>' +
-          '<div class="portrait-grid">' + portraits.map(function (ch, i) {
-            return '<button type="button" data-act="pick-portrait" data-portrait="' + i + '" aria-label="立绘 · ' +
-              esc(ch.name) + '"><img src="' + esc(ch.portrait) + '" loading="lazy" alt=""></button>';
-          }).join("") + '</div></details>' : '') + '</section>' +
-      '<section class="title-roll" aria-labelledby="titleFateHeading">' +
-        '<div class="title-roll-head"><h3 id="titleFateHeading">先天命格</h3>' +
-        '<span id="titleRerollCount" class="title-reroll-count">剩余重掷 5/5</span>' +
-        '<button type="button" class="btn-ink" data-act="reroll">重掷命格</button></div>' +
-        '<div id="titleFate" aria-live="polite" aria-atomic="true"></div></section>' +
-      '<div class="title-field"><label for="titleSpawn">启程地点</label>' +
-        '<select id="titleSpawn" aria-describedby="titleSpawnNote">' + spawnOptions() + '</select>' +
-        '<small id="titleSpawnNote">莲台山·少林寺 · 推荐</small></div>' +
-      '<div class="title-field"><label for="titleTimeline">入世时序</label>' +
-        '<select id="titleTimeline">' +
-          '<option value="main_shaolin">主线初启（大晋天元元年 · 随孟奇少林出山前）</option>' +
-          '<option value="free_wanderer">江湖散修切入（自由游历，不绑主线）</option>' +
-        '</select></div>' +
+      '<div class="title-create-grid">' +
+        '<div class="title-create-col">' +
+          renderScenarioCards() +
+          '<div class="title-field"><label for="titlePlayerName">姓名</label>' +
+            '<input id="titlePlayerName" type="text" maxlength="16" placeholder="无名客" autocomplete="off"></div>' +
+          '<div class="title-field"><label for="titleSpawn">启程地点</label>' +
+            '<select id="titleSpawn" aria-describedby="titleSpawnNote">' + spawnOptions() + '</select>' +
+            '<small id="titleSpawnNote">莲台山·少林寺 · 推荐</small></div>' +
+          '<div class="title-field"><label for="titleTimeline">入世时序</label>' +
+            '<select id="titleTimeline">' +
+              '<option value="main_shaolin">主线初启（大晋天元元年 · 随孟奇少林出山前）</option>' +
+              '<option value="free_wanderer">江湖散修切入（自由游历，不绑主线）</option>' +
+            '</select></div>' +
+        '</div>' +
+        '<div class="title-create-col">' +
+          '<section class="title-roll" aria-labelledby="titlePortraitHeading">' +
+            '<div class="title-roll-head"><h3 id="titlePortraitHeading">相貌立绘</h3></div>' +
+            '<div class="portrait-picker"><img id="titlePortraitPreview" alt="">' +
+            '<button type="button" class="btn-ink" data-act="random-portrait"' + (portraits.length < 2 ? ' disabled' : '') +
+            '>随机换一张</button></div>' +
+            (portraits.length ? '<details class="portrait-gallery"><summary>自选画廊</summary>' +
+              '<div class="portrait-grid">' + portraits.map(function (ch, i) {
+                return '<button type="button" data-act="pick-portrait" data-portrait="' + i + '" aria-label="立绘 · ' +
+                  esc(ch.name) + '"><img src="' + esc(ch.portrait) + '" loading="lazy" alt=""></button>';
+              }).join("") + '</div></details>' : '') + '</section>' +
+          '<section class="title-roll" aria-labelledby="titleFateHeading">' +
+            '<div class="title-roll-head"><h3 id="titleFateHeading">先天命格</h3>' +
+            '<span id="titleRerollCount" class="title-reroll-count">剩余重掷 5/5</span>' +
+            '<button type="button" class="btn-ink" data-act="reroll">重掷命格</button></div>' +
+            '<div id="titleFate" aria-live="polite" aria-atomic="true"></div></section>' +
+        '</div>' +
+      '</div>' +
       (saveApi()?.hasSave() ? '<p class="title-save-warning">开局将更新自动存档。已有进度可先存入手动存档。</p>' : '');
     openModal(scrollShell("新的游戏", body,
-      '<button type="button" class="btn-gold" data-act="create-confirm">确认开局</button>'));
+      '<button type="button" class="btn-gold" data-act="create-confirm">确认开局</button>').replace('class="title-scroll"', 'class="title-scroll is-create"'));
     renderFate();
     renderPortrait();
     applyScenarioUi();

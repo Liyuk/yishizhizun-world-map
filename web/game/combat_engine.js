@@ -685,7 +685,8 @@
     const form = skill || weapon;
     const bonus = skill?.bonusPart === part.id;
     const critMul = 1.44 + clamp(attacker.critDmgBonus || 0, -0.15, 0.36);
-    const skillMul = skill ? 2.55 * skill.powerMultiplier * (1 + clamp(attacker.skillPowerBonus || 0, -0.15, 0.25)) : 1;
+    const starterInnerCap = (skill && skill.name === "玄阴指" && (attacker.realmIdx || 0) === 0) ? 0.68 : 1;
+    const skillMul = skill ? 2.55 * skill.powerMultiplier * starterInnerCap * (1 + clamp(attacker.skillPowerBonus || 0, -0.15, 0.25)) : 1;
     const raw = attacker.attackPower * skillMul * (counterOpening ? 1.26 : 1) * (bonus ? 1.15 : 1) * (crit ? critMul : 1) *
       (skill && match.field?.id === "tianting" ? 1.10 : 1) * (wxMod ? wxMod.damageMul : 1) * (0.91 + rand() * 0.18);
     const perfectGuard = defender.guardBuffMs > 3500;
