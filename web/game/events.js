@@ -520,6 +520,8 @@
         }
       ].concat(window.GameServices && window.GameServices.regionMapChoice
         ? window.GameServices.regionMapChoice(poi, function () { innModal(poi, bldg); }, false)
+        : []).concat(window.GameRankingsUI && window.GameRankingsUI.gazetteChoice
+        ? window.GameRankingsUI.gazetteChoice(function () { innModal(poi, bldg); })
         : [])
     });
   }

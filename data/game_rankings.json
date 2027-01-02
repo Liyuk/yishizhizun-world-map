@@ -1,0 +1,375 @@
+{
+  "meta": {
+    "version": 1,
+    "scope": "游戏专属：六扇门《天地人榜》定期刊发与玩家战绩录档",
+    "note": "榜上人物姓名、门派与江湖称谓据 data/character_wiki.json 考据；榜单分期境界取该人物在榜时期的定位，简评为本作原创短评，非原著正文。",
+    "source": "data/character_wiki.json"
+  },
+  "cycleDays": 30,
+  "gazettePrice": 5,
+  "maxDeeds": 30,
+  "boards": [
+    {
+      "id": "ren",
+      "name": "人榜",
+      "realms": [
+        "蓄气",
+        "开窍"
+      ],
+      "desc": "蓄气、开窍期年轻翘楚"
+    },
+    {
+      "id": "di",
+      "name": "地榜",
+      "realms": [
+        "外景"
+      ],
+      "desc": "外景宗师"
+    },
+    {
+      "id": "tian",
+      "name": "天榜",
+      "realms": [
+        "法身",
+        "传说",
+        "造化",
+        "彼岸"
+      ],
+      "desc": "法身大能，仅作江湖传说评录"
+    }
+  ],
+  "entries": {
+    "ren": [
+      {
+        "name": "江芷微",
+        "faction": "洗剑阁",
+        "realm": "开窍",
+        "title": "洗剑阁天骄",
+        "score": 96,
+        "comment": "剑心纯粹，同辈之中锋芒最盛。"
+      },
+      {
+        "name": "顾小桑",
+        "faction": "罗教 / 真空家乡",
+        "realm": "开窍",
+        "title": "罗教圣女",
+        "score": 94,
+        "comment": "行踪诡谲，笑语之间已定胜负。"
+      },
+      {
+        "name": "阮玉书",
+        "faction": "琅琊阮氏",
+        "realm": "开窍",
+        "title": "琅琊阮氏千金",
+        "score": 90,
+        "comment": "琴音一起，敌手心神先乱。"
+      },
+      {
+        "name": "齐正言",
+        "faction": "浣花剑派 / 魔道",
+        "realm": "开窍",
+        "title": "浣花剑派弟子",
+        "score": 87,
+        "comment": "剑走偏锋，愈战愈沉。"
+      },
+      {
+        "name": "流苏",
+        "faction": "浣花剑派",
+        "realm": "开窍",
+        "title": "青莲公子",
+        "score": 84,
+        "comment": "成名较早，剑术风流名传江东。"
+      },
+      {
+        "name": "张远山",
+        "faction": "真武派",
+        "realm": "开窍",
+        "title": "真武派弟子",
+        "score": 81,
+        "comment": "真武根基扎实，临阵不乱。"
+      },
+      {
+        "name": "崔辙",
+        "faction": "江湖",
+        "realm": "开窍",
+        "title": "紫极剑",
+        "score": 78,
+        "comment": "紫极剑光迅捷，后辈难撄其锋。"
+      },
+      {
+        "name": "戚夏",
+        "faction": "洗剑阁",
+        "realm": "开窍",
+        "title": "洗剑阁传人",
+        "score": 75,
+        "comment": "剑势凌厉，出手从不留情。"
+      },
+      {
+        "name": "楚云羽",
+        "faction": "江湖",
+        "realm": "开窍",
+        "title": "挪星移月",
+        "score": 72,
+        "comment": "身法诡变，曾与强手战成平局。"
+      },
+      {
+        "name": "真慧",
+        "faction": "少林寺",
+        "realm": "蓄气",
+        "title": "少林弟子",
+        "score": 68,
+        "comment": "少林小辈，憨直之下颇有根骨。"
+      },
+      {
+        "name": "玄真",
+        "faction": "佛门",
+        "realm": "开窍",
+        "title": "佛心掌",
+        "score": 65,
+        "comment": "掌力沉厚，佛门功夫不凡。"
+      },
+      {
+        "name": "黄允",
+        "faction": "江湖",
+        "realm": "开窍",
+        "title": "飞云剑",
+        "score": 62,
+        "comment": "剑如飞云，来去无踪。"
+      },
+      {
+        "name": "郭全心",
+        "faction": "江湖",
+        "realm": "开窍",
+        "title": "裂地掌",
+        "score": 59,
+        "comment": "掌劲开碑裂地，硬碰硬不落下风。"
+      },
+      {
+        "name": "樊长苗",
+        "faction": "江湖",
+        "realm": "开窍",
+        "title": "人榜新锐",
+        "score": 56,
+        "comment": "人榜有名的年轻高手，一度升至前列。"
+      },
+      {
+        "name": "清景",
+        "faction": "玄天宗",
+        "realm": "开窍",
+        "title": "玄天宗弟子",
+        "score": 53,
+        "comment": "玄天门下，道法初成，尚待磨砺。"
+      }
+    ],
+    "di": [
+      {
+        "name": "玄悲",
+        "faction": "少林寺",
+        "realm": "外景",
+        "title": "七绝手",
+        "score": 96,
+        "comment": "少林菩提院高僧，七绝手名震江湖。"
+      },
+      {
+        "name": "王载",
+        "faction": "周郡王氏",
+        "realm": "外景",
+        "title": "守正剑",
+        "score": 92,
+        "comment": "世家剑法堂堂正正，气魄压人。"
+      },
+      {
+        "name": "何九",
+        "faction": "东海剑庄",
+        "realm": "外景",
+        "title": "东海剑庄少庄主",
+        "score": 88,
+        "comment": "东海剑庄少主，剑法精湛。"
+      },
+      {
+        "name": "清余",
+        "faction": "玄天宗",
+        "realm": "外景",
+        "title": "五方帝刀",
+        "score": 84,
+        "comment": "五方帝刀在手，刀势堂皇。"
+      },
+      {
+        "name": "高览",
+        "faction": "北周皇室",
+        "realm": "外景",
+        "title": "北周皇室高手",
+        "score": 80,
+        "comment": "气吞万里，锋芒已非外景常人所及。"
+      },
+      {
+        "name": "玄元子",
+        "faction": "真武派",
+        "realm": "外景",
+        "title": "真武派庶务首座",
+        "score": 76,
+        "comment": "真武庶务首座，地榜有名。"
+      },
+      {
+        "name": "何休",
+        "faction": "江湖",
+        "realm": "外景",
+        "title": "冷面索魂使",
+        "score": 72,
+        "comment": "冷面无情，出手便是杀招。"
+      },
+      {
+        "name": "方白",
+        "faction": "江湖",
+        "realm": "外景",
+        "title": "摩云龙",
+        "score": 68,
+        "comment": "身法如龙摩云，难测难防。"
+      },
+      {
+        "name": "叶韬光",
+        "faction": "江湖",
+        "realm": "外景",
+        "title": "铁面无私",
+        "score": 64,
+        "comment": "铁面无私，行事只论公道。"
+      },
+      {
+        "name": "王行空",
+        "faction": "江湖",
+        "realm": "外景",
+        "title": "霸枪",
+        "score": 60,
+        "comment": "霸枪一出，横扫千军。"
+      },
+      {
+        "name": "玄心",
+        "faction": "少林寺",
+        "realm": "外景",
+        "title": "少林玄字辈高僧",
+        "score": 56,
+        "comment": "少林玄字辈高僧，沉稳持重。"
+      },
+      {
+        "name": "杜怀伤",
+        "faction": "江湖散修",
+        "realm": "外景",
+        "title": "江湖散修",
+        "score": 52,
+        "comment": "快意恩仇，豪爽不羁。"
+      }
+    ],
+    "tian": [
+      {
+        "name": "陆大先生",
+        "faction": "画眉山庄",
+        "realm": "法身",
+        "title": "一心剑",
+        "score": 98,
+        "comment": "天下第一剑之誉，江湖传说评录。"
+      },
+      {
+        "name": "冲和",
+        "faction": "纯阳宗",
+        "realm": "法身",
+        "title": "初阳真仙",
+        "score": 95,
+        "comment": "纯阳掌教，早期天榜第二，传说评录。"
+      },
+      {
+        "name": "空闻",
+        "faction": "少林寺",
+        "realm": "法身",
+        "title": "降龙罗汉",
+        "score": 92,
+        "comment": "少林方丈，早期天榜第三，传说评录。"
+      },
+      {
+        "name": "苏无名",
+        "faction": "洗剑阁",
+        "realm": "法身",
+        "title": "天外神剑",
+        "score": 89,
+        "comment": "证太上道体后晋入天榜，传说评录。"
+      },
+      {
+        "name": "韩广",
+        "faction": "灭天门",
+        "realm": "法身",
+        "title": "魔师",
+        "score": 86,
+        "comment": "魔门枭雄，惊才绝艳，传说评录。"
+      },
+      {
+        "name": "任平生",
+        "faction": "江湖",
+        "realm": "法身",
+        "title": "世外奇翁",
+        "score": 82,
+        "comment": "世外奇人，神龙见首不见尾。"
+      },
+      {
+        "name": "李思浓",
+        "faction": "江湖",
+        "realm": "法身",
+        "title": "不见桃花",
+        "score": 78,
+        "comment": "不见桃花，一见已是绝顶。"
+      },
+      {
+        "name": "云鹤真人",
+        "faction": "万象门",
+        "realm": "法身",
+        "title": "万象门符篆宗师",
+        "score": 74,
+        "comment": "万象门法身符篆修士，天榜有名。"
+      },
+      {
+        "name": "严冲",
+        "faction": "江湖",
+        "realm": "法身",
+        "title": "刀气长河",
+        "score": 70,
+        "comment": "刀气如长河，绵绵不绝。"
+      }
+    ]
+  },
+  "scoring": {
+    "realmBase": {
+      "蓄气": 30,
+      "开窍": 46,
+      "外景": 48,
+      "法身": 64,
+      "传说": 74,
+      "造化": 82,
+      "彼岸": 90
+    },
+    "deedCap": 40,
+    "deedDecay": 0.92,
+    "liushanmenRepDiv": 4,
+    "liushanmenRepCap": 8,
+    "storyStageWeight": 2,
+    "storyStageCap": 10,
+    "questWeight": 1,
+    "questCap": 8,
+    "deedPoints": {
+      "victoryBase": 3,
+      "perFoeRealm": 2,
+      "bossBonus": 6,
+      "sparBonus": -1,
+      "breakthrough": 10,
+      "quest": 6,
+      "smallWorld": 8,
+      "min": 1
+    }
+  },
+  "comments": {
+    "unlisted": "六扇门尚未将此人列入榜册，江湖行迹仍待录档。距{board}末席尚差 {gap} 分，再立几桩像样的战绩便可入评。",
+    "debut": "新近录入{board}，名列第{rank}位。{deed}",
+    "rise": "较上期擢升 {delta} 位，现列{board}第{rank}。{deed}",
+    "fall": "较上期退落 {delta} 位，现列{board}第{rank}。江湖后浪汹涌，宜再立新功。",
+    "hold": "稳居{board}第{rank}位，较上期持平。{deed}",
+    "noDeed": "近来未见足以惊动六扇门的出手。",
+    "deedLead": "录档所见：{deed}。"
+  }
+}

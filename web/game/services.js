@@ -269,6 +269,11 @@
     return true;
   }
 
+  function gazetteChoice(poi, back) {
+    if (!canSellRegionMaps(poi) || !window.GameRankingsUI) return [];
+    return window.GameRankingsUI.gazetteChoice(back);
+  }
+
   function regionMapChoice(poi, back, travel = false) {
     if (!canSellRegionMaps(poi)) return [];
     const owned = Array.isArray(gs().get().ownedRegionMaps) ? gs().get().ownedRegionMaps.length : 0;
@@ -441,7 +446,7 @@
           }
         };
       }).concat(["inn", "post", "rest", "horse", "ferry"].includes(id)
-        ? regionMapChoice(poi, () => openService(poi, id), id === "post" || id === "horse" || id === "ferry")
+        ? regionMapChoice(poi, () => openService(poi, id), id === "post" || id === "horse" || id === "ferry").concat(["inn", "post", "rest"].includes(id) ? gazetteChoice(poi, () => openService(poi, id)) : [])
         : [], id === "steward" && poi.id === "poi_shaolin" ? [{
         label: "邀请真慧同行", icon: "party", disabled: Boolean(gs().shaolinInviteStatus()),
         onClick() {
@@ -899,6 +904,7 @@
           }
         },
         ...regionMapChoice(poi, () => openCustomAnchor(poi, anchor), false),
+        ...gazetteChoice(poi, () => openCustomAnchor(poi, anchor)),
         { label: returnLabel, icon: "back", onClick: () => window.GameHUD.closeEventModal() }
       ];
       if (isShaolin && window.GameStoryDirector?.getShaolinStoryActions) {
@@ -952,6 +958,7 @@
           }
         },
         ...regionMapChoice(poi, () => openCustomAnchor(poi, anchor), true),
+        ...gazetteChoice(poi, () => openCustomAnchor(poi, anchor)),
         { label: "留在" + (poi.name || "此地"), icon: "back", onClick: () => window.GameHUD.closeEventModal() }
       ];
       hud().openEventModal({
@@ -1760,14 +1767,18 @@
           openUniversalL2Building(poi, building);
         }
       });
-      choices.push({
-        label: "查阅天地人三榜与地方卷宗", icon: "codex", tag: "声望 +4 · 江湖情报",
-        onClick() {
-          gs().addFactionRep?.(facId, 4, building.name + "阅卷");
-          hud().toast("翻阅公门卷宗，对近来江湖风云与各方动向了然于胸");
-          openUniversalL2Building(poi, building);
-        }
-      });
+      if (/六扇门|朱衣楼/.test(building.name || "") && window.GameRankingsUI) {
+        choices.push(...window.GameRankingsUI.sixDoorsChoice(() => openUniversalL2Building(poi, building)));
+      } else {
+        choices.push({
+          label: "查阅地方卷宗", icon: "codex", tag: "声望 +4 · 江湖情报",
+          onClick() {
+            gs().addFactionRep?.(facId, 4, building.name + "阅卷");
+            hud().toast("翻阅公门卷宗，对近来江湖风云与各方动向了然于胸");
+            openUniversalL2Building(poi, building);
+          }
+        });
+      }
     } else if (arch === "sacred_hall") {
       const isBuddha = getPoiTone(poi) === "buddhist" || /佛|大雄|法王|宝殿/.test(building.name || "");
       npcTitle = isBuddha ? (building.name + "知客僧") : (building.name + "值殿道长");
@@ -2180,6 +2191,7 @@
     }
     if (/客栈|驿站|驿馆|驿道|客院|禅房|宿园/.test(building.name || "")) {
       choices.push(...regionMapChoice(poi, () => openUniversalL2Building(poi, building), /驿/.test(building.name || "")));
+      choices.push(...gazetteChoice(poi, () => openUniversalL2Building(poi, building)));
     }
     choices.push(returnChoice);
     hud().openEventModal({

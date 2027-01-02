@@ -59,6 +59,7 @@ export const LAYER_MAP = {
   "web/game/trade.js": "capability",
   "web/game/visible_foes.js": "capability",
   "web/game/weather.js": "capability",
+  "web/game/rankings.js": "capability",
   "web/game/world_roam.js": "capability",
 
   // ── 3. 游戏表现层（UI / 渲染 / 特效 / 音频 / 路由壳）──
@@ -66,6 +67,7 @@ export const LAYER_MAP = {
   "web/game/battle.js": "presentation",
   "web/game/codex.js": "presentation",
   "web/game/dispatch.js": "presentation",
+  "web/game/rankings_ui.js": "presentation",
   "web/game/doudizhu.js": "presentation",
   "web/game/fx.js": "presentation",
   "web/game/hub.js": "presentation",
