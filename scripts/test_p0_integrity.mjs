@@ -134,11 +134,13 @@ function makeSandbox() {
     missionProgress: { id: sampleQuest.id, status: "accepted" },
     samsaraReturnContext: null,
   });
-  gm.openSmallWorld("sw_snow_temple");
+  gm.openSmallWorld("sw_snow_temple", { difficultyId: "normal" });
   assert.equal(gs.get().samsaraReturnContext.returnPoiId, "poi_shendu", "进入小世界应记录原据点 poi_shendu");
   assert.equal(gs.get().samsaraReturnContext.returnPinnedQuestId, sampleQuest.id, "进入小世界应记录原追踪任务");
 
-  gm.completeSmallWorld("sw_snow_temple", { merit: 10, silver: 5 });
+  const activeRunId = gs.get().samsaraActiveRun?.runId;
+  assert.ok(activeRunId, "进入小世界应生成有效 runId");
+  gm.completeSmallWorld("sw_snow_temple", { merit: 10, silver: 5 }, { runId: activeRunId, difficultyId: "normal" });
   assert.equal(gs.get().currentPoiId, "poi_shendu", "小世界完成后必须回到 poi_shendu 而非少林");
   assert.equal(gs.get().activeL2Id, "poi_shendu", "小世界完成后应恢复原 L2 状态");
   assert.equal(gs.get().activeQuest?.id, sampleQuest.id, "小世界完成后应恢复进入前的追踪任务");

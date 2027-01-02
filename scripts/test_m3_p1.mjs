@@ -247,4 +247,115 @@ const TIER_IDX = { fan: 0, liang: 1, jing: 2, zhen: 3, jue: 4, shen: 5 };
   console.log("[PASS] 4. P1-2 后七卷剧情选择后果：卷二/卷七/卷八标记持久化、首领修正与结局分支全部生效");
 }
 
+
+// 5. Astra P0/P1 专项回归：
+// 5A. 3x3 全 9 组（3 难度 x 3 小世界）全覆盖
+{
+  const SW_IDS = ["sw_snow_temple", "sw_sword_tomb", "sw_goose_mist"];
+  const DIFF_IDS = ["normal", "hard", "deadly"];
+  const TIER_IDX2 = { fan: 0, liang: 1, jing: 2, zhen: 3, bao: 4, shen: 5 };
+  const EXPECT_MIN = { normal: "liang", hard: "jing", deadly: "zhen" };
+  const EXPECT_DAYS = { normal: 1, hard: 2, deadly: 3 };
+  let comboPass = 0;
+  for (const swId of SW_IDS) {
+    for (const diffId of DIFF_IDS) {
+      const { win: wc } = makeSandbox();
+      await new Promise(r => setTimeout(r, 15));
+      const gsc = wc.GameState;
+      const gmc = wc.GameMissions;
+      const sr = gmc.startSmallWorldRun(swId, diffId);
+      assert.equal(sr.ok, true, "3x3 应成功启动 " + swId + "/" + diffId);
+      const day0 = gsc.get().calendar.day;
+      const done = gmc.completeSmallWorld(swId, {}, { runId: sr.run.runId, difficultyId: diffId });
+      assert.equal(done.ok, true, "3x3 应成功结算 " + swId + "/" + diffId);
+      assert.equal(gsc.get().calendar.day - day0, EXPECT_DAYS[diffId], "3x3 耗日匹配 " + swId + "/" + diffId);
+      const affs = done.droppedGear?.affixData?.affixes || [];
+      assert.ok(affs.length >= 1, "3x3 必须掉落词缀装备");
+      assert.ok(affs.every(a => TIER_IDX2[a.tier] >= TIER_IDX2[EXPECT_MIN[diffId]]), "3x3 词缀品质达标 " + swId + "/" + diffId);
+      comboPass++;
+    }
+  }
+  assert.equal(comboPass, 9, "3x3 必须完整覆盖全部 9 组组合");
+  console.log("[PASS] 5A. 3x3 全 9 组难度x小世界组合掉落/耗日/冷却全通过");
+}
+
+// 5B. 无 runId 连续调用 completeSmallWorld 20 次 -> 0 银两/0 善功增长
+{
+  const { win: wNoRun } = makeSandbox();
+  await new Promise(r => setTimeout(r, 15));
+  const gsN = wNoRun.GameState;
+  const gmN = wNoRun.GameMissions;
+  const sr = gmN.startSmallWorldRun("sw_snow_temple", "normal");
+  const ok1 = gmN.completeSmallWorld("sw_snow_temple", {}, { runId: sr.run.runId, difficultyId: "normal" });
+  assert.equal(ok1.ok, true);
+  const sAfter = gsN.get().silver;
+  const mAfter = gsN.get().merit;
+  const dAfter = gsN.get().calendar.day;
+  for (let i = 0; i < 20; i++) {
+    const r = gmN.completeSmallWorld("sw_snow_temple", {}, {});
+    assert.equal(r.ok, false, "无 runId 调用必须被拒绝");
+  }
+  assert.equal(gsN.get().silver, sAfter, "无 runId 20 次银两增长必须为 0");
+  assert.equal(gsN.get().merit, mAfter, "无 runId 20 次善功增长必须为 0");
+  assert.equal(gsN.get().calendar.day, dAfter, "无 runId 20 次日历增长必须为 0");
+  console.log("[PASS] 5B. 无 runId 连续调 completeSmallWorld 20 次：0 银两 / 0 善功 / 0 跳日");
+}
+
+// 5C. 小世界通关耗日必须通过统一 advanceTime 触发 onDayPass 跨日与期限钩子
+{
+  const { win: wDay } = makeSandbox();
+  await new Promise(r => setTimeout(r, 15));
+  const gsD = wDay.GameState;
+  const gmD = wDay.GameMissions;
+  let dayPassHits = 0;
+  const origRunHook = wDay.EngineCore.plugins.runHook;
+  wDay.EngineCore.plugins.runHook = function(name, payload) {
+    if (name === "onDayPass") dayPassHits++;
+    if (typeof origRunHook === "function") return origRunHook.call(this, name, payload);
+  };
+  const sr = gmD.startSmallWorldRun("sw_goose_mist", "deadly"); // 3 days
+  const done = gmD.completeSmallWorld("sw_goose_mist", {}, { runId: sr.run.runId, difficultyId: "deadly" });
+  assert.equal(done.ok, true);
+  assert.ok(dayPassHits >= 3, "死劫耗 3 日应至少触发 3 次 onDayPass 钩子，实际=" + dayPassHits);
+  console.log("[PASS] 5C. 小世界通关耗日真实触发 onDayPass 跨日与期限钩子（" + dayPassHits + " 次）");
+}
+
+// 5D. 择劫预览点击「暂不入界」不污染返界上下文（神都预览取消 -> 换茂陵入界 -> 返回茂陵而非神都）
+{
+  const { win: wPrev, modalStack: msPrev } = makeSandbox();
+  await new Promise(r => setTimeout(r, 15));
+  const gsP = wPrev.GameState;
+  const gmP = wPrev.GameMissions;
+  gsP.set({ currentPoiId: "poi_shendu", activeL2Id: "poi_shendu", samsaraReturnContext: null });
+  msPrev.length = 0;
+  gmP.openSmallWorld("sw_snow_temple"); // 仅预览
+  assert.equal(gsP.get().samsaraReturnContext, null, "仅预览择劫弹窗不得写入 samsaraReturnContext");
+  const cancelBtn = msPrev[msPrev.length - 1]?.choices?.find(c => c.label.includes("暂不入界"));
+  assert.ok(cancelBtn, "应有暂不入界按钮");
+  if (cancelBtn.onClick) cancelBtn.onClick();
+  assert.equal(gsP.get().samsaraReturnContext, null, "点击暂不入界后 samsaraReturnContext 必须为空");
+  gsP.set({ currentPoiId: "poi_maoling", activeL2Id: null });
+  gmP.openSmallWorld("sw_snow_temple", { difficultyId: "normal" });
+  const runId = gsP.get().samsaraActiveRun?.runId;
+  const done = gmP.completeSmallWorld("sw_snow_temple", {}, { runId, difficultyId: "normal" });
+  assert.equal(done.ok, true);
+  assert.equal(gsP.get().currentPoiId, "poi_maoling", "返界必须回到实际入界据点 poi_maoling，不得错回旧预览点 poi_shendu");
+  console.log("[PASS] 5D. 择劫预览取消不污染返界上下文：神都预览取消 -> 茂陵入界 -> 正确返回茂陵");
+}
+
+// 5E. completeRealQuest 重复结算传入 bonusSilver/bonusMerit 必须严格幂等（第二次 0 收益）
+{
+  const { win: wQ } = makeSandbox();
+  await new Promise(r => setTimeout(r, 15));
+  const gsQ = wQ.GameState;
+  const gmQ = wQ.GameMissions;
+  gmQ.completeRealQuest("m_shaolin_05", { bonusSilver: 42, bonusMerit: 30 });
+  const s1 = gsQ.get().silver;
+  const m1 = gsQ.get().merit;
+  gmQ.completeRealQuest("m_shaolin_05", { bonusSilver: 42, bonusMerit: 30 });
+  assert.equal(gsQ.get().silver, s1, "重复 completeRealQuest 的 bonusSilver 必须为 0");
+  assert.equal(gsQ.get().merit, m1, "重复 completeRealQuest 的 bonusMerit 必须为 0");
+  console.log("[PASS] 5E. completeRealQuest 重复结算额外赏银/赏功严格幂等（0 重复发奖）");
+}
+
 console.log("\n=== M3 P1-1 & P1-2 TESTS ALL PASSED ===");

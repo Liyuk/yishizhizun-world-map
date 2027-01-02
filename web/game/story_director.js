@@ -884,12 +884,20 @@
     var realmIdx = Math.max(0, realmOrder.indexOf(s.realm || "蓄气"));
     var ownsTown = !!(s.town && s.town.owned);
     var tlState = s.timeline || {};
-    var curDay = Number(s.day) || 1;
-    var samsaraNear = typeof tlState.nextSamsaraDay === "number" && (tlState.nextSamsaraDay - curDay) <= 10;
+    var curDay = Number((s.calendar && s.calendar.day) || s.day) || 1;
+    var tlStatus = (window.GameTimeline && window.GameTimeline.getStatus) ? window.GameTimeline.getStatus(s) : null;
+    var nextSamDays = (tlStatus && typeof tlStatus.nextSamsaraDays === "number")
+      ? tlStatus.nextSamsaraDays
+      : (typeof tlState.nextNormalEventDay === "number" ? Math.max(0, tlState.nextNormalEventDay - curDay) : null);
+    var samsaraNear = typeof nextSamDays === "number" && nextSamDays <= 10;
+    var acupointCount = Number(s.acupointCount) || (Array.isArray(s.acupoints) ? s.acupoints.length : Object.keys(s.acupoints || {}).length);
+    var townElig = (window.GameTown && window.GameTown.checkUnlockEligibility) ? window.GameTown.checkUnlockEligibility() : null;
+    var vol1Done = !!(hist.m_shaolin_05 || hist.m_hanhai_01 || flags["vol1:completed"] || storyStage >= 2);
+    var estateReady = ownsTown || (townElig ? !!townElig.ok : (vol1Done && (realmIdx >= 1 || acupointCount >= 10) && silver >= 280));
 
     var primaryTabs = ["quests", "techniques", "inventory", "guide"];
     if (leftShaolin) primaryTabs.push("factions", "arsenal");
-    if (leftShaolin && (silver >= 800 || realmIdx >= 1 || storyStage >= 2 || ownsTown)) primaryTabs.push("town");
+    if (leftShaolin && estateReady) primaryTabs.push("town");
     var allTabs = ["inventory", "techniques", "arsenal", "identity", "curios", "factions", "quests", "town", "achievements", "guide"];
     var collapsedTabs = allTabs.filter(function (k) { return primaryTabs.indexOf(k) < 0; });
 
@@ -924,7 +932,7 @@
           actionLabel: "功法突破", action: { scene: "codex", tab: "techniques" }
         });
       }
-      if (silver >= 800 || realmIdx >= 1 || storyStage >= 2 || ownsTown) {
+      if (estateReady) {
         steps.push({
           id: "g_step4_estate", stage: 4, badge: "出少林指引 4/5",
           title: "基业初成 · 买镇子置业",

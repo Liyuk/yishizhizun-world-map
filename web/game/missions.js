@@ -810,13 +810,14 @@
     const isFirstShaolinTrial = mission.id === "sw_snow_temple" && !(s.missionHistory && (s.missionHistory.m_shaolin_04 || s.missionHistory.sw_snow_temple));
     const cd = isFirstShaolinTrial ? 0 : getSmallWorldCooldownRemaining(mission.id);
     if (cd > 0) return { ok: false, cooldownRemaining: cd, message: "「" + mission.worldName + "」尚在轮回冷却中，还需 " + cd + " 日方可再入" };
-    recordSmallWorldReturn();
     const existing = s.samsaraActiveRun;
     const curDay = Math.max(1, Number((s.calendar && s.calendar.day) || s.day) || 1);
     let run;
     if (existing && !existing.settled && existing.missionId === mission.id) {
+      recordSmallWorldReturn(false);
       run = { ...existing, difficultyId: diff.id };
     } else {
+      recordSmallWorldReturn(true);
       run = {
         runId: mission.id + ":" + diff.id + ":" + curDay + ":" + Math.floor(_rngNext() * 1e6).toString(36),
         missionId: mission.id,
@@ -845,25 +846,32 @@
 
   function advanceSmallWorldDays(days) {
     const d = Math.max(1, Math.round(Number(days) || 1));
+    if (typeof gs().advanceTime === "function") {
+      for (let i = 0; i < d; i++) {
+        gs().advanceTime(12, "small_world_complete");
+      }
+      return;
+    }
     const s = gs().get();
     if (window.GameCalendar && typeof window.GameCalendar.advance === "function") {
       gs().set({ calendar: window.GameCalendar.advance(s.calendar, d * 12) });
-    } else if (typeof gs().spendShichen === "function") {
-      gs().spendShichen(d * 12);
     } else {
       const nextDay = (Number(s.day) || 1) + d;
       gs().set({ day: nextDay, calendar: { ...(s.calendar || {}), day: nextDay } });
     }
   }
 
-  function recordSmallWorldReturn() {
+  function recordSmallWorldReturn(force) {
     const s = gs().get();
-    if (s.samsaraReturnContext && s.samsaraReturnContext.returnPoiId) return s.samsaraReturnContext;
+    if (!force && s.samsaraActiveRun && !s.samsaraActiveRun.settled && s.samsaraReturnContext && s.samsaraReturnContext.returnPoiId) {
+      return s.samsaraReturnContext;
+    }
     const pinned = (s.activeQuest && !s.activeQuest.isSmallWorld) ? s.activeQuest.id : null;
     const ctx = {
       returnPoiId: s.currentPoiId || "poi_shaolin",
       returnL2Id: s.activeL2Id || null,
-      returnPinnedQuestId: pinned
+      returnPinnedQuestId: pinned,
+      returnMissionProgress: (pinned && s.missionProgress && typeof s.missionProgress === "object") ? { ...s.missionProgress } : null
     };
     gs().set({ samsaraReturnContext: ctx });
     return ctx;
@@ -892,10 +900,10 @@
     };
     gs().set({ samsaraClaimedNodes: nextClaimed });
     if (bonusSilver > 0) gs().addSilver(bonusSilver, "小世界搜获");
-    if (window.GameCalendar && typeof window.GameCalendar.advance === "function") {
+    if (typeof gs().advanceTime === "function") {
+      gs().advanceTime(1, "small_world_explore");
+    } else if (window.GameCalendar && typeof window.GameCalendar.advance === "function") {
       gs().set({ calendar: window.GameCalendar.advance(gs().get().calendar, 1) });
-    } else if (typeof gs().spendShichen === "function") {
-      gs().spendShichen(1);
     }
     return { ok: true, alreadyClaimed: false, bonusSilver, bonusQi: Number(ch.bonusQi) || 0, choice: ch };
   }
@@ -993,8 +1001,8 @@
     const alreadyDone = Object.hasOwn(hist, quest.id);
     const merit = alreadyDone ? 0 : (Number(quest.meritReward) || 0);
     const silver = alreadyDone ? 0 : (Number(quest.silverReward) || 0);
-    const extraMerit = Number(extra?.bonusMerit) || 0;
-    const extraSilver = Number(extra?.bonusSilver) || 0;
+    const extraMerit = alreadyDone ? 0 : (Number(extra?.bonusMerit) || 0);
+    const extraSilver = alreadyDone ? 0 : (Number(extra?.bonusSilver) || 0);
     if (merit + extraMerit) gs().addMerit(merit + extraMerit, "任务结算 · " + quest.title);
     if (silver + extraSilver) gs().addSilver(silver + extraSilver, "任务赏银 · " + quest.title);
     const items = alreadyDone ? [] : (quest.itemRewards || []).slice();
@@ -1112,8 +1120,7 @@
     }
     const selectedDiffId = opts && opts.difficultyId;
     if (!selectedDiffId) {
-      recordSmallWorldReturn();
-      const tlSnap = window.GameTimeline && window.GameTimeline.getSnapshot ? window.GameTimeline.getSnapshot(gs().get()) : null;
+      const tlSnap = window.GameTimeline && window.GameTimeline.getStatus ? window.GameTimeline.getStatus(gs().get()) : null;
       const deadlineHint = tlSnap && Number.isFinite(tlSnap.mainDaysLeft)
         ? ("当前主线节点剩余 " + Math.max(0, tlSnap.mainDaysLeft) + " 日 · 刷宝耗时会计入真实界日历")
         : "每次通关将消耗真实界 1–3 日并进入轮回冷却，请权衡主线期限";
@@ -1138,7 +1145,16 @@
           label: d.label + "（" + d.tierTag + " · 耗 " + d.daysCost + " 日 · 保底" + (d.minTier === "zhen" ? "珍" : d.minTier === "jing" ? "精" : "良") + "）",
           icon: "samsara",
           onClick() { openSmallWorld(mission.id, { difficultyId: d.id }); }
-        })).concat([{ label: "暂不入界", icon: "map" }])
+        })).concat([{
+          label: "暂不入界",
+          icon: "map",
+          onClick() {
+            const cur = gs().get();
+            if (!cur.samsaraActiveRun || cur.samsaraActiveRun.settled) {
+              gs().set({ samsaraReturnContext: null });
+            }
+          }
+        }])
       });
       return;
     }
@@ -1248,17 +1264,20 @@
     if (!mission) return { ok: false, message: "未找到对应小世界敕令" };
     const activeRun = s.samsaraActiveRun;
     const settledMap = (s.samsaraSettledRuns && typeof s.samsaraSettledRuns === "object") ? s.samsaraSettledRuns : {};
-    const runId = (opts && opts.runId) || (combatLoot && combatLoot.runId) || (activeRun && activeRun.missionId === mission.id ? activeRun.runId : null);
-    if (runId && settledMap[runId]) {
+    const runId = (opts && opts.runId) || (combatLoot && combatLoot.runId) || null;
+    if (!runId || typeof runId !== "string") {
+      return { ok: false, invalidRun: true, message: "缺少有效的六道挑战编号，拒绝重复或越权结算" };
+    }
+    if (settledMap[runId]) {
       return { ok: false, duplicate: true, runId, message: "此次六道结算已领取，不可重复领赏" };
     }
-    if (!runId && activeRun && activeRun.settled) {
-      return { ok: false, duplicate: true, message: "此次六道结算已领取，不可重复领赏" };
+    if (!activeRun || activeRun.settled || activeRun.missionId !== mission.id || activeRun.runId !== runId) {
+      return { ok: false, invalidRun: true, runId, message: "当前并无匹配的有效六道挑战，不可结算" };
     }
-    const diffId = (opts && opts.difficultyId) || (activeRun && activeRun.difficultyId) || "normal";
+    const diffId = (opts && opts.difficultyId) || activeRun.difficultyId || "normal";
     const diff = getDifficultyConfig(diffId);
     const profile = getSmallWorldLootProfile(mission.id);
-    const finalRunId = runId || (mission.id + ":" + diff.id + ":direct:" + Math.floor(_rngNext() * 1e6).toString(36));
+    const finalRunId = runId;
     const merit = Math.round((Number(mission.meritReward) || 0) * diff.rewardMul);
     const silver = Math.round((Number(mission.silverReward) || 0) * diff.rewardMul);
     if (merit) gs().addMerit(merit, "六道小世界结算 · " + mission.title + "（" + diff.label + "）");
@@ -1302,7 +1321,11 @@
     const targetPoiName = targetPoiObj ? targetPoiObj.name : (targetPoi === "poi_shaolin" ? "少林" : "真实界");
     gs().set({
       activeQuest: restoredQuest,
-      missionProgress: restoredQuest ? { id: restoredQuest.id, status: targetPoi === restoredQuest.poiId ? "arrived" : "accepted" } : null,
+      missionProgress: restoredQuest
+        ? ((retCtx.returnMissionProgress && retCtx.returnMissionProgress.id === restoredQuest.id)
+            ? { ...retCtx.returnMissionProgress }
+            : { id: restoredQuest.id, status: targetPoi === restoredQuest.poiId ? "arrived" : "accepted" })
+        : null,
       currentPoiId: targetPoi,
       activeL2Id: targetL2,
       samsaraReturnContext: null,
