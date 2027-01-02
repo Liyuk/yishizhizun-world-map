@@ -402,8 +402,9 @@ body:has(#titleScreen.is-open) #gameGuideBanner { display: none !important; }
 .portrait-picker img {
   width: 84px;
   aspect-ratio: 1;
-  object-fit: cover;
-  object-position: top;
+  object-fit: contain;
+  object-position: center;
+  background: #16120e;
   border: 1px solid var(--gold);
   border-radius: var(--radius-sm);
 }

@@ -11,7 +11,7 @@
       "id": "reincarnator",
       "title": "轮回者 · 自由入世",
       "badge": "默认剧本",
-      "subtitle": "自定名姓 · 抽取四枚先天命格 · 与孟奇小队共闯江湖",
+      "subtitle": "自定名姓 · 抽取四枚先天命格 · 初入少林后可结伴共闯江湖",
       "desc": "以六道同队轮回者身份落足真实界，可自由择定名姓、立绘、启程据点与四枚先天命格，随主线推进结识孟奇、江芷微、阮玉书、齐正言等人并肩历练。",
       "locked": false,
       "defaultSpawnPoiId": "poi_shaolin",
@@ -506,10 +506,22 @@
       fetch("../data/game_scenarios.json").then(function (r) {
         return r && r.ok ? r.json() : null;
       }).then(function (parsed) {
-        if (parsed && Array.isArray(parsed.scenarios)) DATA = parsed;
+        if (parsed && Array.isArray(parsed.scenarios)) {
+          DATA = parsed;
+          normalizeScenarioCopy();
+        }
       }).catch(function () {});
     } catch (_e) {}
   }
+
+  function normalizeScenarioCopy() {
+    (DATA.scenarios || []).forEach(function (sc) {
+      if (sc && typeof sc.subtitle === "string" && sc.subtitle.indexOf("与孟奇小队共闯江湖") !== -1) {
+        sc.subtitle = sc.subtitle.replace("与孟奇小队共闯江湖", "初入少林后可结伴共闯江湖");
+      }
+    });
+  }
+  normalizeScenarioCopy();
 
   function getScenarios() {
     return (DATA.scenarios || []).map(function (sc) { return Object.assign({}, sc); });

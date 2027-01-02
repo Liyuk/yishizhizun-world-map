@@ -38,7 +38,10 @@ var EMBEDDED_TALENTS_DATA = {"version":2,"maxActiveTalents":6,"creationRoll":{"t
     critChance: "暴击率", critDmgPct: "暴击伤害", skillPowerPct: "招式威力",
     guardIgnorePct: "无视护体", reflectPct: "护体反震", dmgReducePct: "受击减伤",
     healMul: "调息疗伤", meritMul: "善功获取", practiceMul: "功法研习",
-    shopDiscountDelta: "商铺价格", rationMulDelta: "赶路耗粮", startSilver: "初始银两"
+    shopDiscountDelta: "商铺价格", rationMulDelta: "赶路耗粮", startSilver: "初始银两",
+    guardBreakBonus: "破防加成", openingStanceOrbs: "开局架势", atkSpeedBonus: "出手速度",
+    openingQiBonus: "开局真气", skillCdReducePct: "招式冷却缩减", skillSealBonus: "封穴加成",
+    critExtraOrbChance: "暴击额外架势"
   };
 
   var ATTR_KEYS = ["bili", "gengu", "shenfa", "zhenqi", "wuxing", "dingli"];

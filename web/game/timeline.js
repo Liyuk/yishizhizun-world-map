@@ -250,7 +250,7 @@
         "<span>" + esc(deathLine) + "</span>" +
       "</div>" +
       '<div class="tl-codex-bar"><div class="tl-codex-bar-fill' + (st.mainDaysLeft <= 15 && !st.isMet ? " is-urgent" : "") + '" style="width:' + st.timePct + '%"></div></div>' +
-      '<p class="tl-codex-desc">' + esc(ch.targetDesc) + "（期限前未达标将以「勉强应对」推进，不会卡死。）</p>";
+      '<p class="tl-codex-desc">' + esc(plainDesc(ch.targetDesc)) + "（期限前未达标将以「勉强应对」推进，不会卡死。）</p>";
     return card;
   }
 
@@ -258,6 +258,10 @@
     var old = document.getElementById("tl-modal-overlay");
     if (old && old.parentNode) old.parentNode.removeChild(old);
     modalOpen = false;
+  }
+
+  function plainDesc(text) {
+    return String(text == null ? "" : text).replace(/[（(]\s*m_[a-z0-9_]+\s*[)）]/g, "");
   }
 
   function showWarningBanner(tag, text) {
@@ -336,7 +340,7 @@
         '<div class="tl-schedule-box"><h5>普通六道降临</h5><p>余 ' + st.normalDaysLeft + " 日（可接可拒，拒则扣 " + (DATA.normalDeclineMeritPenalty || 30) + " 善功）</p></div>" +
         '<div class="tl-schedule-box"><h5>六道死亡任务</h5><p>' + esc(nextDeathText) + "</p></div>" +
       "</div>" +
-      '<p class="tl-narrative">' + esc(ch.targetDesc) + "</p>";
+      '<p class="tl-narrative">' + esc(plainDesc(ch.targetDesc)) + "</p>";
     openModal({
       kicker: ch.volumeLabel + " · 光阴日程",
       title: ch.nodeTitle,

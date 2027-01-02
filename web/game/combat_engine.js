@@ -25,7 +25,7 @@
     { id: "hanhai", name: "西域 · 死亡瀚海沙场", img: "../assets/regions/zone_hanhai.jpg", bonusCamp: "", note: "双方力道+6%" },
     { id: "biyou", name: "东海 · 碧游仙岛", img: "../assets/regions/sw_biyougong.jpg", bonusCamp: "世家江湖", note: "提气回复+18%" },
     { id: "kunlun", name: "昆仑 · 玉虚雪峰", img: "../assets/regions/zone_kunlun_snow.jpg", bonusCamp: "道门昆仑", note: "道门攻防+6%" },
-    { id: "tianting", name: "九重天 · 南天门残骸", img: "../assets/regions/sw_xiyou_tianting.jpg", bonusCamp: "太古彼岸", note: "催破威力+10%" },
+    { id: "tianting", name: "九重天 · 南天门残骸", img: "../assets/regions/sw_xiyou_tianting.jpg", bonusCamp: "太古彼岸", note: "摧破威力+10%" },
     { id: "jiuyou", name: "九幽 · 魔潮古岸", img: "../assets/regions/sw_jiuyou_mochao.jpg", bonusCamp: "魔门九幽", note: "魔门攻防+6%" },
     { id: "shenghuo", name: "诸天 · 圣火山烈焰台", img: "../assets/regions/sw_shenghuoshan.jpg", bonusCamp: "", note: "破绽概率+8%" },
     { id: "fusang", name: "诸天 · 扶桑古树金焰", img: "../assets/regions/sw_fusang_yaojie.jpg", bonusCamp: "", note: "架势回复+18%" },
@@ -283,7 +283,7 @@
       const name = typeof entry === "object" ? entry.name || entry.id : entry;
       const manual = manuals.find(item => item.id === (entry?.id || name) || item.name === name);
       const art = entry && typeof entry === "object" ? entry : {};
-      const title = art.name || manual?.name || name || { cuipo: "催破", huti: "护体", qingling: "轻灵", tiaoxi: "调息" }[base.kind];
+      const title = art.name || manual?.name || name || { cuipo: "摧破", huti: "护体", qingling: "轻灵", tiaoxi: "调息" }[base.kind];
       const targetKind = /指|点穴|剑|针/.test(title) ? "sword" : /腿|杖|棍/.test(title) ? "staff" : kind;
       const ratios = /金刚|刀|拳/.test(title) ? [0.78, 0.22] : /真气|望气|金章|琴/.test(title) ? [0.22, 0.78] : [0.55, 0.45];
       if (slot === "cuipo2") ratios[0] = Math.max(0.12, ratios[0] - 0.22);
@@ -945,7 +945,7 @@
       };
       f.bossMechCdMs = 7200;
       emit(match, events, "boss_mechanic", f, enemy, { mechanic: "qi_surge" },
-        `【真气蓄势】${f.name} 气机贯通百会，正在酝酿绝学！（速以催破招式打断！）`);
+        `【真气蓄势】${f.name} 气机贯通百会，正在酝酿绝学！（速以摧破招式打断！）`);
     } else if (mech === "qi_burn") {
       enemy.qi = Math.max(0, enemy.qi - 14);
       enemy.guard = Math.max(0, enemy.guard - enemy.maxGuard * 0.16);

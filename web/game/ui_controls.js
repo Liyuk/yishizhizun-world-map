@@ -620,8 +620,10 @@
     mo.observe(document.body, { childList: true, subtree: true });
   }
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
-  else boot();
+  // ui_controls 先于 achievements 等模块加载；defer 脚本执行时 readyState 已是 interactive，
+  // 必须等到 DOMContentLoaded（全部 defer 脚本执行完毕）再注册成就录渲染器，否则成就录空白。
+  if (document.readyState === "complete") boot();
+  else document.addEventListener("DOMContentLoaded", boot, { once: true });
 
   window.GameUI = {
     enhanceSelect,

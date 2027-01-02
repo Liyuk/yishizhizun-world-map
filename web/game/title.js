@@ -206,6 +206,7 @@
 
   var rerollsLeft = 5;
   var chosenScenario = "reincarnator";
+  var reincarnatorDraft = null;
 
   function buildScenarioFate(scenarioId) {
     var sd = window.GameStoryDirector;
@@ -271,13 +272,21 @@
       var img = $("titlePortraitPreview");
       if (img) { img.src = chosenPortrait; img.alt = "相貌立绘 · " + (sc.name || "真定"); }
     } else {
-      if (nameInput) { if (nameInput.disabled) nameInput.value = ""; nameInput.disabled = false; }
+      if (reincarnatorDraft) {
+        fate = reincarnatorDraft.fate;
+        rerollsLeft = reincarnatorDraft.rerollsLeft;
+        if (reincarnatorDraft.portrait) chosenPortrait = reincarnatorDraft.portrait;
+      }
+      if (nameInput) {
+        if (nameInput.disabled) nameInput.value = reincarnatorDraft ? reincarnatorDraft.name : "";
+        nameInput.disabled = false;
+      }
       if (spawnSel) spawnSel.disabled = false;
       if (timeSel) timeSel.disabled = false;
       if (randPortraitBtn) randPortraitBtn.disabled = portraits.length < 2;
       if (gallery) gallery.style.display = "";
-      if (!chosenPortrait || chosenPortrait.indexOf("char_001") !== -1) choosePortrait();
-      fate = rollFate();
+      if (!chosenPortrait || (!reincarnatorDraft && chosenPortrait.indexOf("char_001") !== -1)) choosePortrait();
+      if (!reincarnatorDraft) fate = rollFate();
       renderPortrait();
     }
     renderFate();
@@ -331,6 +340,7 @@
 
   function renderCreate() {
     rerollsLeft = 5;
+    reincarnatorDraft = null;
     chosenScenario = (window.GameStoryDirector && window.GameStoryDirector.DEFAULT_SCENARIO_ID) || "reincarnator";
     fate = rollFate();
     portraits = window.GameState.getCreationPortraits();
@@ -532,7 +542,18 @@
     }
     else if (act === "copy-uid") copyUid();
     else if (act === "close-modal") closeModal();
-    else if (act === "pick-scenario") { chosenScenario = actEl.dataset.scenario || "reincarnator"; applyScenarioUi(); }
+    else if (act === "pick-scenario") {
+      var nextScenario = actEl.dataset.scenario || "reincarnator";
+      if (nextScenario === chosenScenario) return;
+      var curSc = window.GameStoryDirector && window.GameStoryDirector.getScenario ? window.GameStoryDirector.getScenario(chosenScenario) : null;
+      var curLocked = curSc ? !!curSc.locked : chosenScenario === "mengqi";
+      if (!curLocked) {
+        var nameEl = $("titlePlayerName");
+        reincarnatorDraft = { fate: fate, rerollsLeft: rerollsLeft, portrait: chosenPortrait, name: nameEl ? nameEl.value : "" };
+      }
+      chosenScenario = nextScenario;
+      applyScenarioUi();
+    }
     else if (act === "reroll") { if (chosenScenario !== "mengqi" && rerollsLeft > 0) { rerollsLeft -= 1; fate = rollFate(); renderFate(); } }
     else if (act === "random-portrait") { choosePortrait(); renderPortrait(); }
     else if (act === "pick-portrait") { chosenPortrait = portraits[actEl.dataset.portrait].portrait; renderPortrait(); }

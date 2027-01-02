@@ -212,6 +212,29 @@
     return cloudEnabled !== false;
   }
 
+  // 云存档后端：仅在页面显式配置 window.GAME_CLOUD_SAVE_URL（如 Cloudflare Worker 地址）时启用。
+  // 未配置时（GitHub Pages 等纯静态宿主、本地静态服务）一律纯本地 localStorage，不发任何 /api 请求。
+  var CLOUD_MIN_INTERVAL_MS = 60000;
+  var cloudTripped = false;
+  var lastCloudSyncAt = 0;
+
+  function cloudBase() {
+    var base = (typeof window !== "undefined" && window.GAME_CLOUD_SAVE_URL) || CLOUD_BASE || "";
+    return typeof base === "string" ? base.replace(/\/+$/, "") : "";
+  }
+
+  function cloudConfigured() {
+    return !!cloudBase();
+  }
+
+  function cloudReachable() {
+    return cloudConfigured() && !cloudTripped;
+  }
+
+  function tripCloud(status) {
+    if (status === 404 || status === 405 || status === 501 || status === 0) cloudTripped = true;
+  }
+
   function setCloudEnabled(on) {
     cloudEnabled = !!on;
     try { window.localStorage.setItem(KEY_CLOUD, cloudEnabled ? "1" : "0"); } catch (err) {}
@@ -225,7 +248,7 @@
 
   function request(path, opts) {
     opts = opts || {};
-    return fetch(CLOUD_BASE + path, {
+    return fetch(cloudBase() + path, {
       method: opts.method || "GET",
       headers: opts.body ? { "Content-Type": "application/json" } : undefined,
       body: opts.body ? JSON.stringify(opts.body) : undefined
@@ -237,20 +260,11 @@
   }
 
   function ensureCloudUid() {
+    // UID 一律本地生成，不再向服务端 POST /api/uid。
     if (uid && isValidUid(uid)) return Promise.resolve(uid);
     if (uidRequest) return uidRequest;
-    uidRequest = request("/api/uid", { method: "POST" }).then(function (res) {
-      if (uid) return uid;
-      if (res.ok && res.data && isValidUid(res.data.uid)) {
-        setUid(res.data.uid);
-        return uid;
-      }
-      setUid(generateLocalUid());
-      return uid;
-    }).catch(function () {
-      if (uid) return uid;
-      setUid(generateLocalUid());
-      setStatus("offline");
+    uidRequest = Promise.resolve().then(function () {
+      if (!uid) setUid(generateLocalUid());
       return uid;
     }).finally(function () { uidRequest = null; });
     return uidRequest;
@@ -314,12 +328,19 @@
   }
 
   function scheduleCloudSync() {
-    if (!cloudOn() || pendingRemote) return;
-    if (cloudTimer) window.clearTimeout(cloudTimer);
-    cloudTimer = window.setTimeout(function () {
-      cloudTimer = 0;
-      syncNow(false);
-    }, CLOUD_DEBOUNCE_MS);
+    // 低频节点触发：状态变更不再自动推云端，仅保留兼容入口为空操作。
+    return;
+  }
+
+  function requestCloudCheckpoint(reason, force) {
+    if (!cloudOn() || !cloudReachable() || pendingRemote) return Promise.resolve({ ok: false, skipped: true });
+    if (!getRecord()) return Promise.resolve({ ok: false, skipped: true });
+    var now = Date.now();
+    if (!force && lastCloudSyncAt && now - lastCloudSyncAt < CLOUD_MIN_INTERVAL_MS) {
+      return Promise.resolve({ ok: false, skipped: true, throttled: true });
+    }
+    lastCloudSyncAt = now;
+    return syncNow(false);
   }
 
   function commitSlots(slots, activeSlot, skipCloud) {
@@ -348,7 +369,9 @@
 
   function saveToSlot(slotId, label) {
     if (!SLOT_IDS.includes(slotId) || slotId === "autosave") return false;
-    return !!writeSlot(slotId, label, false, true);
+    var ok = !!writeSlot(slotId, label, true, true);
+    if (ok) requestCloudCheckpoint("manual");
+    return ok;
   }
 
   function saveAuto(skipCloud) {
@@ -410,7 +433,9 @@
   }
 
   function syncNow(force) {
+    if (!cloudReachable()) return Promise.resolve({ ok: false, skipped: true, localOnly: true });
     if (!cloudOn() && !force) return Promise.resolve({ ok: false, skipped: true });
+    lastCloudSyncAt = Date.now();
     if (syncing) return Promise.resolve({ ok: false, busy: true });
     var rec = getRecord();
     if (!rec) return Promise.resolve({ ok: false, error: "no_save" });
@@ -443,6 +468,11 @@
         }
         return { ok: false, superseded: true };
       }
+      if (res.status === 404 || res.status === 405 || res.status === 501) {
+        tripCloud(res.status);
+        setStatus("idle");
+        return { ok: false, status: res.status, skipped: true };
+      }
       if (res.status === 409 || (res.data && res.data.conflict)) {
         openConflictModal(res.data && res.data.remote);
         return { ok: false, conflict: true, remote: res.data && res.data.remote };
@@ -470,10 +500,15 @@
   function pullCloud(targetUid) {
     var id = String(targetUid || uid || "").trim();
     if (!isValidUid(id)) return Promise.resolve(null);
+    if (!cloudReachable()) {
+      setStatus("idle");
+      return Promise.resolve(null);
+    }
     setStatus("syncing");
     return request("/api/save/" + encodeURIComponent(id), { method: "GET" }).then(function (res) {
+      if (res.status === 405 || res.status === 501) tripCloud(res.status);
       if (!res.ok || !res.data || !res.data.save) {
-        setStatus(res.status === 404 ? "idle" : "offline");
+        setStatus(res.status === 404 || res.status === 405 || res.status === 501 ? "idle" : "offline");
         return null;
       }
       var save = res.data.save;
@@ -693,6 +728,8 @@
     loadLocal: loadLocal,
     saveLocal: saveAuto,
     syncNow: syncNow,
+    requestCloudCheckpoint: requestCloudCheckpoint,
+    isCloudConfigured: cloudConfigured,
     pullCloud: pullCloud,
     switchUid: switchUid,
     exportJson: exportJson,
