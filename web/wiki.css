@@ -966,19 +966,20 @@ html, body {
 }
 
 /* 舆图与百科：顶栏背景音乐开关 */
-.atlas-bgm-btn {
+.atlas-bgm-btn, .wt-tool-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 4px;
   flex: 0 0 auto; white-space: nowrap; cursor: pointer;
 }
-.atlas-bgm-btn svg { width: 15px; height: 15px; flex: 0 0 auto; }
+.atlas-bgm-btn svg, .wt-tool-btn svg { width: 15px; height: 15px; flex: 0 0 auto; }
 .atlas-bgm-btn > span { display: none; }
-.wiki-topbar .atlas-bgm-btn {
-  width: 30px; height: 30px; padding: 0; border-radius: 6px;
+.wiki-topbar .atlas-bgm-btn, .wiki-topbar .wt-tool-btn {
+  height: 30px; padding: 0 9px; border-radius: 6px;
   background: rgba(28,20,14,0.90); border: 1px solid var(--border-gold);
   color: var(--ivory); font-family: var(--font-sans); font-size: 12px;
 }
+.wiki-topbar .atlas-bgm-btn { width: 30px; padding: 0; }
 .wiki-topbar .atlas-bgm-btn.is-muted { color: var(--ivory-muted); }
-.wiki-topbar .atlas-bgm-btn:hover { border-color: var(--gold-bright); color: var(--gold-bright); }
+.wiki-topbar .atlas-bgm-btn:hover, .wiki-topbar .wt-tool-btn:hover { border-color: var(--gold-bright); color: var(--gold-bright); }
 @media (min-width: 1760px) {
   .wiki-topbar .atlas-bgm-btn { width: 64px; padding: 0 8px; }
   .atlas-bgm-btn > span { display: inline; }

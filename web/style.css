@@ -1357,11 +1357,11 @@ body.hide-labels .bldg-label { opacity: 0; pointer-events: none; }
 }
 
 /* 舆图与百科：顶栏背景音乐开关 */
-.atlas-bgm-btn {
+.atlas-bgm-btn, .atlas-topbar .yszz-fb-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 4px;
   flex: 0 0 auto; white-space: nowrap; cursor: pointer;
 }
-.atlas-bgm-btn svg { width: 15px; height: 15px; flex: 0 0 auto; }
+.atlas-bgm-btn svg, .atlas-topbar .yszz-fb-btn svg { width: 15px; height: 15px; flex: 0 0 auto; }
 .atlas-bgm-btn.is-muted { color: var(--ivory-muted); }
 .atlas-topbar .atlas-bgm-btn { width: 30px; padding-left: 0; padding-right: 0; }
 .atlas-bgm-btn > span { display: none; }

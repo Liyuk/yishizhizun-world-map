@@ -222,6 +222,8 @@ def main() -> int:
                     updated = existing.sub(lambda _: meta, updated, count=1)
                 else:
                     updated = re.sub(r"(<head[^>]*>)", lambda m: m.group(1) + "\n  " + meta, updated, count=1)
+            if f == DIST_DIR / "game.html":
+                updated = re.sub(r"(feedback\.js)" + CACHE_BUST_RE.pattern, lambda m: m.group(1) + f"?v={build_ver}", updated)
             if f.name in CACHE_BUST_FILES:
                 updated = CACHE_BUST_RE.sub(f"?v={build_ver}", updated)
                 updated = JS_VER_CONST_RE.sub(rf'const \1 = "{build_ver}";', updated)
