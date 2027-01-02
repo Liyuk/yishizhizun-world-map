@@ -3873,48 +3873,19 @@ dialog#saveLoadDialog :is(button, .save-slot),
   box-shadow: 0 0 0 7px rgba(212, 175, 103, 0.24), 0 24px 64px rgba(0, 0, 0, 0.78);
   border-radius: 2px;
 }
-/* 衣食住行统一圆形工笔水墨锚点 */
-.living-orb-marker .l2-orb {
-  border: 2px solid rgba(212, 175, 103, 0.82) !important;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55) !important;
-  background: #1a1f1d;
+/* 衣食住行：圆框、角标、名牌与提示均复用原著建筑锚点样式 */
+#scene-map.is-l2-mode img.leaflet-image-layer.l2-ground {
+  filter: none;
+  image-rendering: auto;
 }
-.living-orb-marker .l2-orb-wrap::after {
-  border-top-color: rgba(212, 175, 103, 0.88) !important;
+.interior-marker.living-orb-marker .l2-orb-badge {
+  box-sizing: border-box;
+  font: 600 10px/1 var(--font-serif);
 }
-.living-orb-tag {
-  position: absolute;
-  right: -4px;
-  top: -4px;
-  width: 18px;
-  height: 18px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  font-style: normal;
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 1;
-  background: #141a18;
-  color: var(--gold-bright, #f2d590);
-  border: 1px solid rgba(212, 175, 103, 0.75);
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.55);
-}
-.living-orb-marker.is-zhu .living-orb-tag { background: #26332e; color: #f2d590; }
-.living-orb-marker.is-shi .living-orb-tag { background: #30281d; color: #f2d590; }
-.living-orb-marker.is-yi .living-orb-tag { background: #1e2c2a; color: #7dd1b5; }
-.living-orb-marker.is-xing .living-orb-tag { background: #361e1b; color: #f6d5c8; }
-.living-orb-marker .living-hint {
-  margin-top: 2px;
-  padding: 1px 6px;
-  border-radius: 2px;
-  background: rgba(14, 18, 17, 0.82);
-  border: 1px solid rgba(212, 175, 103, 0.24);
-  color: var(--paper-soft, #cfc2a8);
-  font-size: 10.5px;
-  white-space: nowrap;
-  opacity: 0.92;
-}
+.interior-marker.living-orb-marker.is-yi .l2-orb-badge,
+.interior-marker.living-orb-marker.is-xing .l2-orb-badge { background: #402720; }
+.interior-marker.living-orb-marker.is-shi .l2-orb-badge,
+.interior-marker.living-orb-marker.is-zhu .l2-orb-badge { background: #1e332e; }
 
 /* Story guide, long-term goal & original-content matte tags */
 .quest-origin-tag {

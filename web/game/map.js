@@ -329,15 +329,76 @@
     if (!map) return;
     if (viewMode === "L2") {
       const b = l2Bounds();
-      const fitZoom = map.getBoundsZoom(b, false, [28, 28]);
-      const minBadgeZoom = Math.log2(640 / (SUB_W * proj().SCALE_FACTOR));
-      map.setView(b.getCenter(), Math.max(fitZoom, minBadgeZoom), { animate: true });
+      map.setView(b.getCenter(), l2ZoomRange().initial, { animate: true });
     } else {
       const s = state();
       const cur = poiById(s.currentPoiId) || poiById("poi_shaolin") || realPois()[0];
       const z = Math.min(map.getMaxZoom(), map.getMinZoom() + 0.15);
       if (cur) map.setView(proj().pxToLL(cur.x, cur.y), z, { animate: true });
       else map.setView(fullBounds().getCenter(), z, { animate: true });
+    }
+  }
+
+  const REAL_MAX_ZOOM = 5.4;
+  const L2_DEFAULT_NATIVE = { w: 1152, h: 864 };
+  const l2NativeSizes = new Map();
+  const L2_LIVING_SPRITES = {
+    yi: "../assets/v6_bespoke/sprites/bespoke_l2_gl_market.png",
+    shi: "../assets/v6_bespoke/sprites/bespoke_l2_yd_tavern.png",
+    zhu: "../assets/v6_bespoke/sprites/bespoke_poi_sw_shaohuashan_inn.png",
+    xing: "../assets/v3/sprites/prop_road_teahouse.png"
+  };
+
+  function l2NativeSize() {
+    const im = interiorOf(selectedPoiId);
+    return (im && l2NativeSizes.get(im.image)) || L2_DEFAULT_NATIVE;
+  }
+
+  // Calculate independently: Leaflet's getBoundsZoom clamps to the previous view's limits.
+  function l2ZoomRange() {
+    const size = map.getSize();
+    const { SCALE_FACTOR } = proj();
+    const snap = map.options.zoomSnap || 0.05;
+    const clean = z => Number(z.toFixed(4));
+    const floor = z => clean(Math.floor(z / snap + 1e-9) * snap);
+    const ceil = z => clean(Math.ceil(z / snap - 1e-9) * snap);
+    const native = l2NativeSize();
+    const baseW = SUB_W * SCALE_FACTOR;
+    const baseH = SUB_H * SCALE_FACTOR;
+    const nativeZoom = Math.min(Math.log2(native.w / baseW), Math.log2(native.h / baseH));
+    const fit = floor(Math.min(
+      Math.log2(Math.max(120, size.x - 56) / baseW),
+      Math.log2(Math.max(120, size.y - 56) / baseH)
+    ));
+    const badge = ceil(Math.log2(640 / baseW));
+    const max = Math.min(REAL_MAX_ZOOM, floor(nativeZoom + Math.log2(1.35)));
+    const initial = Math.min(max, Math.max(badge, Math.min(fit, floor(nativeZoom))));
+    // A small step farther out retains full-city context without crowding the badges.
+    const min = Math.max(Math.min(initial, badge), clean(initial - 0.1));
+    return { min, initial, max, fit };
+  }
+
+  function stopMapTransition() {
+    // Finish pending Leaflet animations before changing view limits; map.stop() starts a new animated zoom.
+    if (map._animatingZoom && typeof map._onZoomTransitionEnd === "function") map._onZoomTransitionEnd();
+    if (typeof map._stop === "function") map._stop();
+  }
+
+  function applyZoomLimits(min, max) {
+    if (map.getMinZoom() === min && map.getMaxZoom() === max) return;
+    // Apply limit changes immediately so deferred animations cannot overwrite the new view.
+    const animated = map._zoomAnimated;
+    map._zoomAnimated = false;
+    try {
+      if (min <= map.getMinZoom()) {
+        if (map.getMinZoom() !== min) map.setMinZoom(min);
+        if (map.getMaxZoom() !== max) map.setMaxZoom(max);
+      } else {
+        if (map.getMaxZoom() !== max) map.setMaxZoom(max);
+        if (map.getMinZoom() !== min) map.setMinZoom(min);
+      }
+    } finally {
+      map._zoomAnimated = animated;
     }
   }
 
@@ -352,12 +413,28 @@
     let coverFit = null;
     if (viewMode === "L2") {
       bounds = l2Bounds();
-      const fitZoom = map.getBoundsZoom(bounds, false, [28, 28]);
-      const minBadgeZoom = Math.log2(640 / (SUB_W * proj().SCALE_FACTOR));
-      fit = Math.max(fitZoom, minBadgeZoom);
-      fullFit = fit;
+      const range = l2ZoomRange();
+      const wasOverview = map.__l2InitialZoom != null && Math.abs(map.getZoom() - map.__l2InitialZoom) < 1e-6;
+      applyZoomLimits(range.min, range.max);
+      map.setMaxBounds(bounds.pad(0.04));
+      if (wasOverview && map.__l2InitialZoom !== range.initial) {
+        map.setView(bounds.getCenter(), range.initial, { animate: false });
+      } else if (map.getZoom() < range.min - 1e-6) {
+        map.setZoom(range.min, { animate: false });
+      } else if (map.getZoom() > range.max + 1e-6) {
+        map.setZoom(range.max, { animate: false });
+      }
+      map.__l2InitialZoom = range.initial;
+      map.__fitZoom = range.min;
+      map.__fullFitZoom = Math.round(range.fit * 1000) / 1000;
+      return;
     } else {
       bounds = fullBounds();
+      map.__l2InitialZoom = null;
+      if (map.getMaxZoom() !== REAL_MAX_ZOOM) {
+        applyZoomLimits(Math.min(map.getMinZoom(), REAL_MAX_ZOOM), REAL_MAX_ZOOM);
+        map.__restoringRealZoom = true;
+      }
       const { W, H } = meta();
       const { SCALE_FACTOR } = proj();
       const availW = Math.max(120, size.x - 36);
@@ -373,7 +450,12 @@
     fit = Math.round(fit / snap) * snap;
     // 覆盖级别向上取整到 zoomSnap，避免四舍五入向下后重新露出白边
     if (coverFit != null && fit < coverFit - 1e-9) fit = Math.ceil(coverFit / snap - 1e-9) * snap;
-    map.setMinZoom(fit);
+    if (map.__restoringRealZoom) {
+      map.__restoringRealZoom = false;
+      applyZoomLimits(fit, REAL_MAX_ZOOM);
+    } else {
+      map.setMinZoom(fit);
+    }
     // 真实界边界不外扩：原先 pad(0.04) 允许拖到边缘时露出界外空白（竖屏最小缩放下尤为明显）
     map.setMaxBounds(viewMode === "L2" ? bounds.pad(0.04) : bounds);
     if (map.getZoom() < fit - 1e-6) map.setZoom(fit, { animate: false });
@@ -714,6 +796,7 @@
 
   function drawRealWorld() {
     if (!map) return;
+    if (viewMode === "L2") stopMapTransition();
     viewMode = "real";
     if (root) root.classList.remove("is-l2-mode");
     window.GameTownView?.close?.();
@@ -869,19 +952,30 @@
     viewMode = "L2";
     if (root) root.classList.add("is-l2-mode");
     selectedPoiId = poiId;
+    stopMapTransition();
     clearPlayLayers();
     const bounds = l2Bounds();
     const { pxToLL } = proj();
-    L.imageOverlay(im.image, bounds, { zIndex: 1 }).addTo(overlayLayer);
+    const terrain = L.imageOverlay(im.image, bounds, { zIndex: 1, className: "l2-ground" });
+    terrain.on("load", () => {
+      if (viewMode !== "L2" || !overlayLayer.hasLayer(terrain)) return;
+      const el = terrain.getElement();
+      if (!el || !el.naturalWidth || !el.naturalHeight) return;
+      const previous = l2NativeSize();
+      l2NativeSizes.set(im.image, { w: el.naturalWidth, h: el.naturalHeight });
+      if (previous.w !== el.naturalWidth || previous.h !== el.naturalHeight) {
+        syncZoomLimits();
+        syncZoomDataset();
+      }
+    });
+    terrain.addTo(overlayLayer);
     drawInteriorPins(poi, im);
     if (window.GameVisibleFoes && foeLayer) {
       window.GameVisibleFoes.renderLayer(map, foeLayer, { viewMode: "L2", poiId, pxToLL, subW: SUB_W, subH: SUB_H, selectPoi });
     }
-    const fitZoom = map.getBoundsZoom(bounds, false, [28, 28]);
-    // Give densely placed hall badges enough room on narrow screens.
-    const minBadgeZoom = Math.log2(640 / (SUB_W * proj().SCALE_FACTOR));
-    map.setView(bounds.getCenter(), Math.max(fitZoom, minBadgeZoom), { animate: false });
+    map.__l2InitialZoom = null;
     syncZoomLimits();
+    map.setView(bounds.getCenter(), l2ZoomRange().initial, { animate: false });
     syncZoomDataset();
     if (state().activeL2Id !== poiId) window.GameState.set({ activeL2Id: poiId });
     renderChrome();
@@ -942,9 +1036,10 @@
       }
     }
 
-    // Custom Living Anchors (衣 / 食 / 住 / 行) — matte smoked-ink octagonal badges
+    // Custom Living Anchors (衣 / 食 / 住 / 行) — same painted medallions as interior buildings
     const customAnchors = window.GameServices.getCustomAnchors?.(poi.id) || [];
     for (const anchor of customAnchors) {
+      const livingSprite = L2_LIVING_SPRITES[anchor.kind] || L2_LIVING_SPRITES.zhu;
       const marker = L.marker(pxToLL(anchor.u * SUB_W, anchor.v * SUB_H), {
         interactive: true, keyboard: true, riseOnHover: true,
         title: anchor.tag + " · " + anchor.name + " · " + anchor.hint,
@@ -952,9 +1047,10 @@
         icon: L.divIcon({
           className: "interior-icon is-living-anchor",
           html: '<div class="interior-marker living-orb-marker is-' + esc(anchor.kind) + '" data-living-id="' + esc(anchor.id) + '">' +
-            '<span class="l2-orb-wrap"><img class="l2-orb living-orb-img" src="../assets/game_ui/anchor_' + esc(anchor.kind) + '.png" alt="' + esc(anchor.name) + '" /><i class="living-orb-tag">' + esc(anchor.tag) + '</i></span>' +
-            '<span class="l2-label living-orb-name">' + esc(anchor.name) + '</span>' +
-            '<span class="living-hint" aria-hidden="true">' + esc(anchor.hint) + '</span></div>',
+            '<div class="l2-orb-wrap"><div class="l2-orb"><img loading="lazy" decoding="async" src="' + esc(livingSprite) + '" alt="' + esc(anchor.name) + '" draggable="false" /></div>' +
+            '<span class="l2-orb-badge living-orb-tag" aria-hidden="true">' + esc(anchor.tag) + '</span></div>' +
+            '<span class="interior-name">' + esc(anchor.name) + '</span>' +
+            (anchor.hint ? '<span class="interior-hint" aria-hidden="true">' + esc(anchor.hint) + '</span>' : '') + '</div>',
           iconSize: [0, 0], iconAnchor: [0, 0]
         })
       }).addTo(l2Layer);
@@ -1108,7 +1204,9 @@
     const p = poiById(poiId);
     if (!p || !map || viewMode !== "real") return;
     const { pxToLL } = proj();
-    map.flyTo(pxToLL(p.x, p.y), Math.max(2.6, Math.min(3.3, map.getZoom() || 2.6)), { duration: 0.7 });
+    const target = Math.max(2.6, Math.min(3.3, map.getZoom() || 2.6));
+    const zoom = Math.max(map.getMinZoom(), Math.min(map.getMaxZoom(), target));
+    map.flyTo(pxToLL(p.x, p.y), zoom, { duration: 0.7 });
   }
 
   function flyToPoi(poiId, openDrawer) {
@@ -1221,6 +1319,7 @@
 
   function exitL2(poiId = selectedPoiId || state().currentPoiId, openDrawer = true) {
     if (!map) return;
+    if (viewMode === "L2") stopMapTransition();
     viewMode = "real";
     if (window.GameState) window.GameState.set({ activeL2Id: null });
     drawRealWorld();
