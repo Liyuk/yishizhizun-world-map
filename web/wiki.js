@@ -108,8 +108,6 @@
   let rankingVol = wikiVolume;
   let rankingBoard = "all";
   let factionCamp = "all";
-  let arenaOpts = {};
-  let arenaRendered = false;
 
   function setView(v, pushHash = true) {
     activeView = v;
@@ -123,8 +121,6 @@
     document.getElementById("viewFactions").classList.toggle("active", v === "factions");
     const vk = document.getElementById("viewKarma");
     if (vk) vk.classList.toggle("active", v === "karma");
-    const va = document.getElementById("viewArena");
-    if (va) va.classList.toggle("active", v === "arena");
     if (v === "graph") initGraphOnce();
     if (v === "outline") renderOutline(outlineVol);
     if (v === "arsenal") renderArsenal();
@@ -132,14 +128,6 @@
     if (v === "chronicle") renderChronicle();
     if (v === "factions") renderFactions();
     if (v === "karma") renderKarma();
-    if (v !== "arena" && window.YSZZ_ARENA && window.YSZZ_ARENA.destroy) {
-      window.YSZZ_ARENA.destroy();
-    }
-    if (v === "arena" && window.YSZZ_ARENA && (!arenaRendered || Object.keys(arenaOpts).length)) {
-      window.YSZZ_ARENA.render(document.getElementById("arenaBody"), arenaOpts);
-      arenaRendered = true;
-      arenaOpts = {};
-    }
     if (pushHash) {
       if (v === "wiki" && activeCharId) {
         const c = charById.get(activeCharId);
@@ -150,7 +138,7 @@
     }
   }
 
-  document.querySelectorAll(".wt-tab").forEach((b) => {
+  document.querySelectorAll(".wt-tab[data-view]").forEach((b) => {
     b.onclick = () => setView(b.dataset.view);
   });
 
@@ -176,21 +164,6 @@
       setView("chronicle", false);
     } else if (h.startsWith("#/karma")) {
       setView("karma", false);
-    } else if (h.startsWith("#/arena")) {
-      const qi = h.indexOf("?");
-      arenaOpts = {};
-      if (qi >= 0) {
-        const sp = new URLSearchParams(h.slice(qi + 1));
-        if (sp.get("a")) arenaOpts.a = sp.get("a");
-        if (sp.get("b")) arenaOpts.b = sp.get("b");
-        if (sp.get("mode")) arenaOpts.mode = sp.get("mode");
-        if (sp.get("field")) arenaOpts.field = sp.get("field");
-        if (sp.get("fairRealm") !== null) arenaOpts.fairRealm = sp.get("fairRealm");
-        if (sp.get("realmA") !== null) arenaOpts.realmA = sp.get("realmA");
-        if (sp.get("realmB") !== null) arenaOpts.realmB = sp.get("realmB");
-      }
-      arenaRendered = false;
-      setView("arena", false);
     } else if (h.startsWith("#/factions")) {
       setView("factions", false);
     } else if (h.startsWith("#/char/")) {
@@ -467,7 +440,6 @@
               ${c.secret_org ? `<span class="p-badge secret-org">隐秘组织 · ${escapeHtml(c.secret_org)}</span>` : ""}
               <span class="p-badge realm">${escapeHtml(c.realm)}</span>
               <span class="p-badge stat">全书 ${c.mentions} 次提及 · ${c.chapter_count} 章登场</span>
-              <a class="p-badge arena-jump-btn" href="#/arena?a=${encodeURIComponent(c.name)}" title="将 ${escapeHtml(c.name)} 带入诸天竞技场切磋">⚔ 带入竞技场</a>
             </div>
           </div>
           <div class="profile-seal">${tierLabel}</div>
@@ -495,7 +467,7 @@
               : "";
           }
           const catLabels = { cuipo: ["催破", "atk"], huti: ["护体", "def"], qingling: ["轻灵", "mov"], tiaoxi: ["调息", "heal"] };
-          return `<div class="tbr-wrap"><h3>分境界本命功法（已同步竞技场卡境界限制）</h3><div class="tbr-grid">` + stageDefs.map((sd) => {
+          return `<div class="tbr-wrap"><h3>分境界本命功法</h3><div class="tbr-grid">` + stageDefs.map((sd) => {
             if (wikiVolume < sd.minVol) {
               return `<div class="tbr-card is-locked"><div class="tbr-head">${sd.label}</div><div class="tbr-lock">天机未显（卷${sd.minVol}启封）</div></div>`;
             }
