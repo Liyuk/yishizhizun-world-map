@@ -1093,13 +1093,15 @@
         building.id === quest.buildingId || (!boss?.buildingId && !quest.buildingId &&
           window.GameEvents.classifyService(poi, building) === "quest_boss"));
       const bossGate = building.id === "sl_cave";
+      const arcNode = window.GameArc?.getActiveNodeForBuilding?.(poi.id, building.id) || null;
+      const arcTracked = Boolean(arcNode && window.GameArc?.getStatus?.()?.arc?.trackedNodeId === arcNode.id);
       const customBuilding = window.GameServices.hasBuildingInteraction?.(poi, building);
       const service = services.find(item => item.id === window.GameServices.serviceForBuilding(poi, building));
-      const interactive = target || bossGate || Boolean(customBuilding) || Boolean(service);
-      const tier = target || bossGate ? "quest" : (customBuilding || service) ? "service" : "scenery";
+      const interactive = target || Boolean(arcNode) || bossGate || Boolean(customBuilding) || Boolean(service);
+      const tier = target || arcNode || bossGate ? "quest" : (customBuilding || service) ? "service" : "scenery";
       const glyph = tier === "quest" ? "sword" : (service?.icon || (customBuilding ? "scroll" : ""));
       const customHint = window.GameServices.buildingHint?.(poi, building);
-      const hint = target ? "查看敕令" : (customHint || (bossGate ? "探查禁地" : service?.hint));
+      const hint = arcNode ? ("主线 · " + arcNode.title) : (target ? "查看敕令" : (customHint || (bossGate ? "探查禁地" : service?.hint)));
       const layerCls = "layer-" + esc(building.layer || "sect");
       const thumbHtml = building.sprite
         ? '<img loading="lazy" decoding="async" src="' + esc(building.sprite) + '" alt="' + esc(building.name) + '" draggable="false" />'
@@ -1110,7 +1112,7 @@
         zIndexOffset: tier === "quest" ? 700 : (customBuilding || service) ? 300 : 120,
         icon: L.divIcon({
           className: "interior-icon" + (interactive ? "" : " is-scenery"),
-          html: '<div class="interior-marker ' + layerCls + ' is-' + tier + '" data-bldg-id="' + esc(building.id) + '">' +
+          html: '<div class="interior-marker ' + layerCls + ' is-' + tier + (arcNode ? ' is-arc-node' : '') + (arcTracked ? ' is-arc-tracked' : '') + '" data-bldg-id="' + esc(building.id) + '">' + (arcNode ? '<span class="l2-arc-pill">主线</span>' : '') +
             '<div class="l2-orb-wrap"><div class="l2-orb">' + thumbHtml + '</div>' +
             (glyph ? '<span class="l2-orb-badge" aria-hidden="true">' + svg(glyph) + '</span>' : '') + '</div>' +
             '<span class="interior-name">' + esc(building.name) + '</span>' +
@@ -1123,7 +1125,8 @@
         marker.getElement().dataset.bldgId = building.id;
         marker.on("click", () => {
           window.GameAudio.play("click");
-          if (target) window.GameEvents.openServiceModal("quest_boss", poi, building);
+          if (arcNode && window.GameArcUI?.openNodeEventModal) window.GameArcUI.openNodeEventModal(arcNode.id);
+          else if (target) window.GameEvents.openServiceModal("quest_boss", poi, building);
           else if (window.GameServices.openBuildingInteraction?.(poi, building)) return;
           else if (service && !bossGate) window.GameServices.openService(poi, service.id);
           else openBuildingEvent(interior, building, poi);
@@ -1452,6 +1455,28 @@
     window.GameAudio.playWorld();
   }
 
+
+  function focusL2Building(poiId, buildingId) {
+    if (!map) return false;
+    const pid = poiId || state().currentPoiId;
+    if (!interiorOf(pid)) {
+      flyToPoi(pid, true);
+      return false;
+    }
+    if (viewMode !== "L2" || selectedPoiId !== pid) {
+      enterL2(pid);
+    } else {
+      drawL2(pid);
+    }
+    const interior = interiorOf(pid);
+    const bd = (interior && interior.buildings || []).find(b => b.id === buildingId);
+    if (bd && Number.isFinite(bd.u) && Number.isFinite(bd.v)) {
+      const ll = proj().pxToLL(bd.u * SUB_W, bd.v * SUB_H);
+      if (ll && Number.isFinite(ll.lat) && Number.isFinite(ll.lng)) map.panTo(ll, { animate: false });
+    }
+    return true;
+  }
+
   function exitL2(poiId = selectedPoiId || state().currentPoiId, openDrawer = true) {
     if (!map) return;
     if (viewMode === "L2") stopMapTransition();
@@ -1460,7 +1485,7 @@
     drawRealWorld();
     window.GameAudio.playWorld();
     map.invalidateSize();
-    if (poiId) flyToPoi(poiId, openDrawer);
+    if (poiId && poiById(poiId)) { selectedPoiId = poiId; drawerOpen = !!openDrawer; focusCurrentPoi(false); renderChrome(); }
     else map.fitBounds(fullBounds(), { padding: [18, 18], animate: false });
   }
 
@@ -1997,6 +2022,7 @@
     trackQuest,
     enterL2,
     exitL2,
+    focusL2Building,
     cleanDescription,
     resolveCanonResidents
   };

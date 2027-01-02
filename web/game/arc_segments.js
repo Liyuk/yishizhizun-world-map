@@ -225,7 +225,7 @@
       var drop = Number(boss.prepDropPerNode) || 0.16;
       var raw = Number(boss.baseScale) - st.completedCount * drop + (Number(mods.bossScaleDelta) || 0);
       var minS = Number(boss.minScale) || 0.84;
-      bossScale = Math.round(Math.max(minS, Math.min(1.75, raw)) * 100) / 100;
+      bossScale = Math.round(Math.max(minS, Math.min(2.6, raw)) * 100) / 100;
     }
     var readiness = "ready";
     var readinessLabel = "筹备初成 · 可战硬关";
@@ -496,6 +496,30 @@
     return { weapon: wep, armor: armor, techniques: tNames };
   }
 
+
+  function getActiveNodeForBuilding(poiId, buildingId) {
+    var st = getStatus();
+    if (!st || !st.segment || st.arc.status !== "active") return null;
+    var nodes = st.segment.nodes || [];
+    for (var i = 0; i < nodes.length; i++) {
+      var n = nodes[i];
+      if (!n || st.arc.completedNodeIds.indexOf(n.id) >= 0) continue;
+      if (n.anchorBuildingId === buildingId && (!n.poiId || n.poiId === poiId)) {
+        return n;
+      }
+    }
+    return null;
+  }
+
+  function setTrackedNode(nodeId) {
+    var gs = window.GameState;
+    if (!gs) return;
+    var arc = clone(ensure());
+    if (!arc) return;
+    arc.trackedNodeId = nodeId || null;
+    gs.set({ arc: arc });
+  }
+
   function prepareGateBattleOpts() {
     var st = getStatus();
     if (!st || !st.segment || !st.segment.gateBoss) return null;
@@ -515,13 +539,16 @@
       mode: "campaign",
       boss: true,
       poiId: seg.startPoiId,
+      fieldId: boss.battleFieldId || undefined,
       foeName: boss.name,
       right: {
         name: boss.name,
         realm: boss.realm || seg.targetRealm || "蓄气",
         boss: true,
         weaponKind: boss.weaponKind || "blade",
-        sparScale: prep ? prep.bossScale : 0.92
+        sparScale: prep ? prep.bossScale : 0.92,
+        maxOuter: (prep && prep.readiness !== "danger" && boss.preppedMaxOuter) ? boss.preppedMaxOuter : undefined,
+        maxInner: (prep && prep.readiness !== "danger" && boss.preppedMaxInner) ? boss.preppedMaxInner : undefined
       },
       missionContext: {
         type: "arc_gate",
@@ -727,9 +754,9 @@
     var skipDays = Math.max(1, Number(tr.skipDays) || 1);
     var nextPoi = tr.nextStartPoiId || nextSeg.startPoiId || "poi_shaolin";
     if (gs.advanceTime) {
-      gs.advanceTime(skipDays * 12, "arc_timeskip:" + nextSeg.id, { currentPoiId: nextPoi });
+      gs.advanceTime(skipDays * 12, "arc_timeskip:" + nextSeg.id, { currentPoiId: nextPoi, activeL2Id: null });
     } else {
-      gs.set({ currentPoiId: nextPoi });
+      gs.set({ currentPoiId: nextPoi, activeL2Id: null });
     }
 
     var afterS = gs.get();
@@ -809,6 +836,8 @@
     advanceNode: advanceNode,
     applyBuildPreset: applyBuildPreset,
     getBuildSummary: getBuildSummary,
+    getActiveNodeForBuilding: getActiveNodeForBuilding,
+    setTrackedNode: setTrackedNode,
     prepareGateBattleOpts: prepareGateBattleOpts,
     resolveGateResult: resolveGateResult,
     retryCurrentSegment: retryCurrentSegment,

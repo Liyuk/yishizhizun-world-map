@@ -14,11 +14,11 @@
       "chapterRange": "卷一 1–48 章",
       "startPoiId": "poi_shaolin",
       "startPoiName": "莲台山·少林寺",
-      "durationDays": 30,
+      "durationDays": 20,
       "targetRealm": "蓄气",
       "minRealmIdx": 0,
       "sealText": "卷一",
-      "brief": "初入莲台山少林杂役院，结识真慧，随孟奇、江芷微、齐正言、张远山踏入隐皇堡与少华山轮回试炼。三十日内每一次取舍都会消耗光阴，决定你是以「刚猛刀路」还是「禅门稳守」迎战朵儿察。",
+      "brief": "初入莲台山少林杂役院，结识真慧，随孟奇、江芷微、齐正言、张远山踏入隐皇堡与少华山轮回试炼。二十日期限极紧，必须权衡轻重分支，备齐「刚猛刀路」或「禅门稳守」迎战朵儿察。",
       "nodes": [
         {
           "id": "n_1_1_shaolin",
@@ -86,7 +86,9 @@
                 "healFull": true
               }
             }
-          ]
+          ],
+          "anchorBuildingId": "sl_zayi",
+          "anchorLabel": "少林 · 杂役院"
         },
         {
           "id": "n_1_1_yinhuangbao",
@@ -115,6 +117,10 @@
                   {
                     "id": "mn_pojie_daofa",
                     "qty": 1
+                  },
+                  {
+                    "id": "orig_med_bruise",
+                    "qty": 2
                   }
                 ],
                 "hpDelta": -12,
@@ -154,7 +160,9 @@
                 "deedTitle": "隐皇堡巧破秘阵"
               }
             }
-          ]
+          ],
+          "anchorBuildingId": "sl_pagoda",
+          "anchorLabel": "少林 · 七层琉璃舍利塔"
         },
         {
           "id": "n_1_1_shaohua_inn",
@@ -212,7 +220,9 @@
                 }
               }
             }
-          ]
+          ],
+          "anchorBuildingId": "sl_burenlou",
+          "anchorLabel": "少林 · 山下不仁楼"
         },
         {
           "id": "n_1_1_shaohua_hall",
@@ -276,7 +286,9 @@
                 }
               }
             }
-          ]
+          ],
+          "anchorBuildingId": "sl_daxiong",
+          "anchorLabel": "少林 · 大雄宝殿"
         }
       ],
       "gateBoss": {
@@ -285,11 +297,11 @@
         "realm": "蓄气",
         "realmIdx": 0,
         "weaponKind": "blade",
-        "baseScale": 1.56,
-        "prepDropPerNode": 0.17,
-        "minScale": 0.84,
+        "baseScale": 2.35,
+        "prepDropPerNode": 0.38,
+        "minScale": 0.78,
         "minNodesRequired": 3,
-        "minPowerHint": "未完成 3 项筹备强冲极易翻车；建议先拿齐刀法或罗汉护体，并在下方一键整备构筑再战。",
+        "minPowerHint": "未完成 3 项筹备强冲必陷死局；二十日期限紧促，请先取舍分支并整备构筑再战。",
         "tacticHint": "朵儿察刀势刚猛、破防极高。刀路可借开局真气抢先催破压制；禅门稳守可叠金钟罩/铁布衫与软甲耗尽其锐气，残血及时服石苓伤药。",
         "summary": "番僧悍将朵儿察强攻少华山大雄宝殿，须正面击退方能护住山门、完成本段大考。",
         "victoryText": "刀锋震响山门，朵儿察见势不妙退走。初次并肩大捷，你在同队与少林众僧间站稳了脚跟。",
@@ -301,18 +313,21 @@
           "manualId": "mn_tiebushan",
           "manualName": "铁布衫·铜身诀",
           "rankDeed": "少华山击退番僧朵儿察"
-        }
+        },
+        "battleFieldId": "xijiange",
+        "preppedMaxOuter": 1120,
+        "preppedMaxInner": 1080
       },
       "timeSkipToNext": {
-        "skipDays": 90,
-        "durationLabel": "三月后",
+        "skipDays": 150,
+        "durationLabel": "五月后 · 秋初",
         "sealText": "一卷上毕",
         "title": "秋深叶落 · 寺中生变",
-        "subtitle": "距离少林风波尚余四十五日",
+        "subtitle": "距离少林风波尚余二十六日",
         "narrative": "少华山归来后你在莲台山苦修三月，内息日渐圆融。秋风渐紧，寺中却暗流涌动，真常师兄失踪与天定城异变将至。",
         "nextStartPoiId": "poi_shaolin",
         "nextStartPoiName": "莲台山·少林寺",
-        "countdownNotice": "四十五日内查明真常之死、闯过天定城，并于少林风波中安然脱险。"
+        "countdownNotice": "二十六日内查明真常之死、闯过天定城，并于少林风波中安然脱险。"
       }
     },
     {
@@ -325,11 +340,11 @@
       "chapterRange": "卷一 49–83 章",
       "startPoiId": "poi_shaolin",
       "startPoiName": "莲台山·少林寺",
-      "durationDays": 45,
+      "durationDays": 26,
       "targetRealm": "蓄气",
       "minRealmIdx": 0,
       "sealText": "卷一",
-      "brief": "真常师兄遇害引出寺内暗线，再闯天定城十二相神小世界、结识符真真。四十五日内须查清暗桩并备齐武学，于少林风波脱险战杀出重围、破境开窍。",
+      "brief": "真常师兄遇害引出寺内暗线，再闯天定城十二相神小世界、结识符真真。二十六日内无法兼顾全部重耗分支，须果断取舍并于少林风波脱险战杀出重围、破境开窍。",
       "nodes": [
         {
           "id": "n_1_2_zhenchang",
@@ -388,7 +403,9 @@
                 }
               }
             }
-          ]
+          ],
+          "anchorBuildingId": "sl_cangjing",
+          "anchorLabel": "少林 · 藏经阁"
         },
         {
           "id": "n_1_2_tianding_gate",
@@ -450,7 +467,9 @@
                 "deedTitle": "天定城夜劫相神武库"
               }
             }
-          ]
+          ],
+          "anchorBuildingId": "sl_cave",
+          "anchorLabel": "少林 · 后山禁地"
         },
         {
           "id": "n_1_2_tianding_hall",
@@ -509,7 +528,9 @@
                 }
               }
             }
-          ]
+          ],
+          "anchorBuildingId": "sl_luohan",
+          "anchorLabel": "少林 · 罗汉堂"
         },
         {
           "id": "n_1_2_expel",
@@ -569,7 +590,9 @@
                 }
               }
             }
-          ]
+          ],
+          "anchorBuildingId": "sl_gate",
+          "anchorLabel": "少林 · 山门石阶"
         }
       ],
       "gateBoss": {
@@ -579,11 +602,11 @@
         "realmIdx": 0,
         "weaponKind": "sword",
         "isOriginal": true,
-        "baseScale": 1.62,
-        "prepDropPerNode": 0.175,
-        "minScale": 0.86,
+        "baseScale": 2.45,
+        "prepDropPerNode": 0.4,
+        "minScale": 0.74,
         "minNodesRequired": 3,
-        "minPowerHint": "【同人原创硬关】未完成 3 项筹备强行突围极易败北；备齐功法并整备构筑后再战，胜后顺势突破「开窍」。",
+        "minPowerHint": "【同人原创硬关】二十六日内不可贪全重耗路线；备齐功法并整备构筑后再战，胜后破境「开窍」。",
         "tacticHint": "黑风伏击首领快剑连绵、身法灵动。刀路宜趁其收招硬吃破防；禅门稳守可凭镇钟棍+金刚不坏+幻魔身法稳扎稳打。",
         "summary": "【同人原创】离寺下山之际，觊觎少林秘辛的江湖暗桩在山道设伏，须击退首领方能安然踏入大江湖。",
         "victoryText": "剑光散尽，山道暗桩尽数退散。你与孟奇并肩走下莲台山，顺势破境开窍，少年侠气自此远赴西域。",
@@ -596,11 +619,14 @@
           "manualId": "m_kaiqiao_primer",
           "manualName": "开窍导引秘录",
           "rankDeed": "少林风波突围脱险"
-        }
+        },
+        "battleFieldId": "imperial",
+        "preppedMaxOuter": 1180,
+        "preppedMaxInner": 1140
       },
       "timeSkipToNext": {
-        "skipDays": 180,
-        "durationLabel": "半年后",
+        "skipDays": 195,
+        "durationLabel": "半年后 · 次年阳春",
         "sealText": "卷一完",
         "title": "平沙万里 · 西出玉门",
         "subtitle": "距离邪岭决战尚余四十五日",

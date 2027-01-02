@@ -134,6 +134,8 @@
         var seen = arc.seenDialogIds.indexOf(n.id) >= 0;
         var kindTag = n.kind === "small_world" ? ("六道小世界 · " + (n.smallWorldName || "")) : "真实界主线";
         var origTag = n.isOriginal ? '<span class="arc-node-tag is-original">同人原创</span>' : "";
+        var anchorTag = n.anchorLabel ? '<span class="arc-node-tag is-anchor">' + esc(n.anchorLabel) + '</span>' : "";
+        var gotoBtn = (!done && n.anchorBuildingId) ? '<button type="button" class="arc-goto-btn" data-arc-goto="' + esc(n.id) + '">前往此处</button>' : "";
         var seenTag = (!done && seen) ? '<span class="arc-node-tag is-seen">已读可快进</span>' : "";
         var hasChoices = Array.isArray(n.choices) && n.choices.length > 0;
         if (hasChoices) {
@@ -142,7 +144,7 @@
               '<div class="arc-node-head">' +
                 '<span class="arc-node-name">' + esc(n.title) + '</span>' +
                 '<span class="arc-node-tag">' + esc(kindTag) + '</span>' +
-                origTag + seenTag +
+                anchorTag + origTag + seenTag + gotoBtn +
               '</div>' +
               '<p class="arc-node-desc">' + esc(n.summary) + '</p>' +
               renderChoiceRow(n, arc, done) +
@@ -242,15 +244,15 @@
           '<button type="button" class="arc-tab' + (activeTab === "overview" ? ' is-active' : '') + '" data-arc-tab="overview">一至五卷总览</button>' +
         '</nav>' +
         '<div class="arc-panel-body">' + bodyHtml + '</div>' +
-        '<footer class="arc-gate-footer">' +
+        (activeTab === "overview" ? "" : ('<footer class="arc-gate-footer">' +
           '<div class="arc-gate-hint">' +
             '<strong>段末大考：' + esc(bossFoot.title || "") + '（' + esc(bossFoot.name || "") + '）</strong><br>' +
-            esc(bossFoot.minPowerHint || "完成本段前置节点后即可应战，胜后进入段间跳时。") +
+            esc(st.canChallengeGate ? "筹备已足，可随时整备构筑后拔刃应战，胜后进入段间跳时。" : (bossFoot.minPowerHint || "完成本段前置节点后即可应战，胜后进入段间跳时。")) +
           '</div>' +
           '<div class="arc-gate-actions">' +
             '<button type="button" class="' + gateBtnCls + '" data-arc-act="' + gateAct + '">' + esc(gateBtnText) + '</button>' +
           '</div>' +
-        '</footer>' +
+        '</footer>')) +
       '</div>';
     host.hidden = false;
   }
@@ -375,10 +377,41 @@
     host.hidden = false;
   }
 
+
+  function openNodeEventModal(nodeId) {
+    if (!window.GameArc) return;
+    var st = window.GameArc.getStatus();
+    if (!st || !st.segment) return;
+    var node = (st.segment.nodes || []).find(function (n) { return n.id === nodeId; });
+    if (!node) return openDossier("current");
+    var done = st.arc.completedNodeIds.indexOf(node.id) >= 0;
+    currentView = "node_event";
+    var host = ensureOverlay();
+    var choicesHtml = Array.isArray(node.choices) && node.choices.length
+      ? renderChoiceRow(node, st.arc, done)
+      : ('<div class="arc-ceremony-actions"><button type="button" class="arc-btn-primary" data-arc-node="' + esc(node.id) + '">推进此节（耗 ' + esc(node.dayCost) + ' 日）</button></div>');
+    host.innerHTML =
+      '<div class="arc-panel arc-node-modal" data-arc-card="node_event">' +
+        '<header class="arc-panel-head">' +
+          '<div>' +
+            '<div class="arc-panel-eyebrow">' + esc(st.segment.code + " " + st.segment.title) + (node.anchorLabel ? (" · " + esc(node.anchorLabel)) : "") + ' · 余 ' + esc(st.remainingDays) + ' 日</div>' +
+            '<h2 class="arc-panel-title">' + esc(node.title) + '</h2>' +
+          '</div>' +
+          '<button type="button" class="arc-close-btn" data-arc-act="close">暂退</button>' +
+        '</header>' +
+        '<div class="arc-panel-body">' +
+          '<p class="arc-narrative">' + esc(node.dialog || node.summary) + '</p>' +
+          choicesHtml +
+        '</div>' +
+      '</div>';
+    host.hidden = false;
+  }
+
   function launchGateBattle() {
     if (!window.GameArc || !window.GameRouter) return;
     var opts = window.GameArc.prepareGateBattleOpts();
     if (!opts) return;
+    if (window.GameHUD && window.GameHUD.clearToasts) window.GameHUD.clearToasts();
     closeOverlay();
     window.GameRouter.go("battle", opts);
   }
@@ -390,6 +423,19 @@
       renderDossier();
       return;
     }
+    var gotoBtn = e.target.closest("[data-arc-goto]");
+    if (gotoBtn) {
+      var stG = window.GameArc.getStatus();
+      var ndG = stG && stG.segment && (stG.segment.nodes || []).find(function (x) { return x.id === gotoBtn.dataset.arcGoto; });
+      if (ndG && ndG.anchorBuildingId) {
+        if (window.GameArc.setTrackedNode) window.GameArc.setTrackedNode(ndG.id);
+        closeOverlay();
+        if (window.GameRouter && window.GameRouter.go) window.GameRouter.go("map");
+        if (window.GameMap && window.GameMap.focusL2Building) window.GameMap.focusL2Building(ndG.poiId || stG.segment.startPoiId, ndG.anchorBuildingId);
+        toast("已定位至「" + (ndG.anchorLabel || ndG.title) + "」，点击主线建筑即可推进");
+      }
+      return;
+    }
     var buildBtn = e.target.closest("[data-arc-build]");
     if (buildBtn) {
       var br = window.GameArc.applyBuildPreset(buildBtn.dataset.arcBuild);
@@ -397,6 +443,7 @@
         toast("已整备「" + br.label + "」" + (br.equippedNames.length ? ("：" + br.equippedNames.join(" / ")) : "（当前行囊暂无更多匹配武学）"));
         refreshShell();
         if (currentView === "dossier") renderDossier();
+        else if (currentView === "node_event") closeOverlay();
       }
       return;
     }
@@ -410,6 +457,7 @@
         toast("完成「" + res.node.title + "」" + (res.rewardInfo && res.rewardInfo.summary ? (" · " + res.rewardInfo.summary) : ""));
         refreshShell();
         if (currentView === "dossier") renderDossier();
+        else if (currentView === "node_event") closeOverlay();
       }
       return;
     }
@@ -423,6 +471,7 @@
     } else if (act === "deadline-fail") {
       window.GameArc.resolveGateResult(false, "deadline");
     } else if (act === "retry-segment") {
+      if (window.GameHUD && window.GameHUD.clearToasts) window.GameHUD.clearToasts();
       var r = window.GameArc.retryCurrentSegment();
       closeOverlay();
       lastDialogNote = "";
@@ -432,10 +481,12 @@
         toast("已重历 " + r.segment.code + " · 已读与武学图谱完整保留" + (r.wuxingGain ? "，悟性 +1" : ""));
       }
     } else if (act === "confirm-transition") {
+      if (window.GameHUD && window.GameHUD.clearToasts) window.GameHUD.clearToasts();
       var trRes = window.GameArc.confirmTransition();
       closeOverlay();
       lastDialogNote = "";
       if (window.GameRouter && window.GameRouter.go) window.GameRouter.go("map");
+      if (window.GameMap && window.GameMap.exitL2 && trRes && trRes.segment) window.GameMap.exitL2(trRes.segment.startPoiId, false);
       refreshShell();
       if (trRes && trRes.ok) {
         toast("已启程至 " + trRes.segment.startPoiName + " · 开启 " + trRes.segment.code + " " + trRes.segment.title);
@@ -474,6 +525,7 @@
   window.GameArcUI = {
     renderHudStrip: renderHudStrip,
     openDossier: openDossier,
+    openNodeEventModal: openNodeEventModal,
     openTransitionCard: openTransitionCard,
     openFailureCard: openFailureCard,
     openEndingCard: openEndingCard,

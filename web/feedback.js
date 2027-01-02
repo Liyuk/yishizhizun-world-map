@@ -533,7 +533,23 @@
     return b;
   }
 
+  var delegatedBound = false;
+  function bindDelegatedTrigger() {
+    if (delegatedBound) return;
+    delegatedBound = true;
+    document.addEventListener("click", function (e) {
+      var el = e.target;
+      if (el && el.nodeType !== 1) el = el.parentElement;
+      var trigger = el && el.closest ? el.closest("[data-feedback-open]") : null;
+      if (!trigger) return;
+      e.preventDefault();
+      e.stopPropagation();
+      openDialog();
+    });
+  }
+
   function mountEntry() {
+    bindDelegatedTrigger();
     if (document.getElementById("btnFeedback")) return;
     if (page === "atlas") {
       var right = document.querySelector(".atlas-topbar .topbar-right");
@@ -547,16 +563,8 @@
       if (back && back.parentNode === wr) wr.insertBefore(wb, back);
       else wr.appendChild(wb);
     } else {
-      // 游戏内与标题页入口由 hud.js、title.js 直接渲染在正常文档流中。
-      document.addEventListener("click", function (e) {
-        var el = e.target;
-        if (el && el.nodeType !== 1) el = el.parentElement;
-        var trigger = el && el.closest ? el.closest("[data-feedback-open]") : null;
-        if (!trigger) return;
-        e.preventDefault();
-        e.stopPropagation();
-        openDialog();
-      });
+      // 游戏内与标题页入口由 hud.js、title.js 直接渲染在正常文档流中，事件已由 bindDelegatedTrigger 统一代理。
+      bindDelegatedTrigger();
     }
   }
 

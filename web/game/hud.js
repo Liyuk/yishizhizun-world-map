@@ -288,12 +288,18 @@
     </div>`;
   }
 
+  function clearToasts() {
+    const host = $("gameToastHost");
+    if (host) host.innerHTML = "";
+  }
+
   function toast(msg) {
     const host = $("gameToastHost");
     if (!host || !msg) return;
     const el = document.createElement("div");
     el.className = "game-toast";
     el.textContent = String(msg);
+    while (host.children.length >= 3) host.firstElementChild.remove();
     host.appendChild(el);
     const id = ++toastSeq;
     el.dataset.toastId = String(id);
@@ -544,5 +550,6 @@
     closeEventModal,
     escapeHtml: esc,
     toast,
+    clearToasts,
   };
 })();

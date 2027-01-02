@@ -603,3 +603,27 @@
 .arc-prep-notes {
   color: var(--jade-bright, #7dd1b5);
 }
+
+.arc-node-tag.is-anchor {
+  border-color: rgba(125, 209, 181, 0.45);
+  color: var(--jade-bright, #7dd1b5);
+}
+.arc-goto-btn {
+  margin-left: auto;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--line-gold, rgba(212, 175, 103, 0.45));
+  border-radius: var(--radius-sm, 4px);
+  background: rgba(34, 28, 20, 0.85);
+  color: var(--gold-bright, #f2d590);
+  font-family: var(--font-ui, sans-serif);
+  font-size: var(--fs-xs, 13px);
+  cursor: pointer;
+}
+.arc-goto-btn:hover {
+  border-color: var(--gold, #d4af67);
+  background: rgba(48, 38, 24, 0.96);
+}
+.arc-panel.arc-node-modal {
+  width: min(740px, 100%);
+}

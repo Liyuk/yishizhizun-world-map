@@ -1788,3 +1788,23 @@
   writing-mode: horizontal-tb;
   word-break: keep-all;
 }
+
+.interior-marker.is-arc-node .l2-orb {
+  border-color: #f2d590;
+  box-shadow: 0 0 0 2px rgba(212, 175, 103, 0.45);
+}
+.interior-marker.is-arc-tracked .l2-orb {
+  border-color: #7dd1b5;
+  box-shadow: 0 0 0 3px rgba(125, 209, 181, 0.55);
+}
+.l2-arc-pill {
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: rgba(112, 34, 24, 0.94);
+  border: 1px solid rgba(242, 213, 144, 0.72);
+  color: #fff2d6;
+  font-family: var(--font-ui, sans-serif);
+  font-size: var(--fs-xs, 13px);
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+}
