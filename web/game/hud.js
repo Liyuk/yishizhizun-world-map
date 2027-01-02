@@ -138,6 +138,7 @@
           ${action("save", "存/读档", "save", "hud-round")}
           ${action("mute", muted ? "开启音效" : "静音", muted ? "soundOff" : "soundOn", "hud-round")}
           ${action("title", "回主菜单", "exit", "hud-round")}
+          <button type="button" id="btnFeedback" class="hud-round" data-feedback-open aria-haspopup="dialog" title="在线反馈" aria-label="在线反馈">${icon("feedback")}<span>反馈</span></button>
           <input type="range" min="0" max="1" step="0.01" value="${vol}" data-act="volume" aria-label="音量" />
         </div>
         ${window.GameTimeline ? `<div class="hud-tracker" aria-label="行程期限">${window.GameTimeline.renderHudStrip(s)}</div>` : ""}

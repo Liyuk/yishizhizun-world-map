@@ -28,6 +28,12 @@
 | 角色 Wiki | `515` 位人物 · `100%` 含功法/履历/分卷阶段档案 |
 | 美术资产 | `473` 套在用 RGBA 精灵 · `32` 张在用地形底图 · `22` 张在用小世界画作 |
 
+## 在线反馈
+
+- 舆图和百科通过顶栏「反馈」提交；游戏内点击右上角工具栏的「在线反馈」图标，标题页底部版权说明旁也有「反馈」入口。
+- 提交后会公开创建 GitHub Issue，可附带页面状态、近期操作与报错摘要；Cloudflare Worker 未配置或不可用时，自动降级为预填的 GitHub Issue 链接。
+- Worker 部署步骤见 [workers/feedback/README.md](workers/feedback/README.md)。
+
 ## 本地运行与构建
 
 ```bash
