@@ -6,12 +6,45 @@
 
   var SOURCE = "../data/game_arc_segments.json";
   var REALM_ORDER = ["蓄气", "开窍", "外景", "法身", "传说", "造化", "彼岸"];
+  var ATTR_LABELS = {
+    gengu: "根骨", bili: "臂力", shenfa: "身法",
+    zhenqi: "真气", wuxing: "悟性", dingli: "定力"
+  };
+
+  var BUILD_PRESETS = {
+    blade: {
+      key: "blade",
+      label: "刚猛刀路",
+      desc: "高臂力外功压制，以刀法催破抢攻",
+      weapons: ["orig_river_blade"],
+      armors: ["orig_reed_armor", "orig_cotton_robe"],
+      cuipo1: ["mn_pojie_daofa", "orig_tech_reed_blade"],
+      huti: ["mn_jinzhongzhao", "mn_tiebushan", "orig_tech_pine_guard"],
+      qingling: ["mn_huanmo_shenfa", "orig_tech_bridge_step"],
+      tiaoxi: ["orig_tech_lantern_breath"]
+    },
+    zen: {
+      key: "zen",
+      label: "禅门稳守",
+      desc: "厚护体高根骨，借拳棍与身法稳步磨胜",
+      weapons: ["orig_bell_staff", "orig_wood_staff", "orig_river_blade"],
+      armors: ["orig_reed_armor", "orig_cotton_robe"],
+      cuipo1: ["mn_luohan_quan", "orig_tech_stone_palm", "orig_tech_courtyard_staff"],
+      huti: ["mn_jinzhang_quan", "mn_jinzhongzhao", "mn_tiebushan", "orig_tech_pine_guard"],
+      qingling: ["mn_huanmo_shenfa", "orig_tech_bridge_step"],
+      tiaoxi: ["orig_tech_lantern_breath"]
+    }
+  };
 
   var db = null;
   var pluginRegistered = false;
 
   function clone(v) {
     return JSON.parse(JSON.stringify(v == null ? null : v));
+  }
+
+  function emptyGateMods() {
+    return { bossScaleDelta: 0, openingQi: 0, guardBonus: 0, notes: [] };
   }
 
   function loadDb() {
@@ -84,6 +117,8 @@
       merit: Number(state.merit) || 0,
       reputation: Number(state.reputation) || 0,
       inventory: clone(state.inventory || []),
+      equipment: clone(state.equipment || {}),
+      equippedTechniques: clone(state.equippedTechniques || {}),
       exploredPois: clone(state.exploredPois || ["poi_shaolin"]),
       attrs: clone(state.attrs || {})
     };
@@ -94,12 +129,14 @@
     var day = currentDayOf(state);
     var dur = seg ? Number(seg.durationDays) || 30 : 30;
     return {
-      version: 1,
+      version: 2,
       currentSegmentId: seg ? seg.id : "arc_1_1",
       currentIndex: seg ? seg.index : 0,
       startDay: day,
       deadlineDay: day + dur,
       completedNodeIds: [],
+      nodeChoices: {},
+      segmentGateMods: emptyGateMods(),
       completedSegments: [],
       claimedOnceIds: [],
       seenDialogIds: [],
@@ -126,25 +163,20 @@
       var patched = false;
       var next = clone(arc);
       if (!Array.isArray(next.completedNodeIds)) { next.completedNodeIds = []; patched = true; }
+      if (!next.nodeChoices || typeof next.nodeChoices !== "object") { next.nodeChoices = {}; patched = true; }
+      if (!next.segmentGateMods || typeof next.segmentGateMods !== "object") { next.segmentGateMods = emptyGateMods(); patched = true; }
+      if (!Array.isArray(next.segmentGateMods.notes)) { next.segmentGateMods.notes = []; patched = true; }
       if (!Array.isArray(next.completedSegments)) { next.completedSegments = []; patched = true; }
       if (!Array.isArray(next.claimedOnceIds)) { next.claimedOnceIds = []; patched = true; }
       if (!Array.isArray(next.seenDialogIds)) { next.seenDialogIds = []; patched = true; }
       if (!Array.isArray(next.unlockedManualCodex)) { next.unlockedManualCodex = []; patched = true; }
       if (!next.segmentRetries || typeof next.segmentRetries !== "object") { next.segmentRetries = {}; patched = true; }
-      if (!next.checkpoint) {
-        next.checkpoint = captureCheckpoint(s, getSegmentById(next.currentSegmentId));
-        patched = true;
-      }
-      if (patched && !stateOverride && gs && gs.set) {
-        gs.set({ arc: next });
-        return next;
-      }
-      return patched ? next : arc;
+      if (!next.checkpoint) { next.checkpoint = captureCheckpoint(s, getSegmentById(next.currentSegmentId)); patched = true; }
+      if (patched && !stateOverride && gs && gs.set) gs.set({ arc: next });
+      return next;
     }
     var fresh = buildInitialArc(s, 0);
-    if (!stateOverride && gs && gs.set) {
-      gs.set({ arc: fresh });
-    }
+    if (!stateOverride && gs && gs.set) gs.set({ arc: fresh });
     return fresh;
   }
 
@@ -152,58 +184,153 @@
     var gs = window.GameState;
     var s = stateOverride || (gs && gs.get ? gs.get() : null);
     if (!s) return null;
-    var arc = ensure(s);
-    var seg = getSegmentById(arc && arc.currentSegmentId);
-    if (!arc || !seg) return null;
-    var curDay = currentDayOf(s);
-    var remainingDays = Math.max(0, Number(arc.deadlineDay) - curDay);
-    var totalDays = Math.max(1, Number(seg.durationDays) || 30);
-    var elapsedDays = Math.max(0, totalDays - remainingDays);
-    var minNodes = (seg.gateBoss && Number(seg.gateBoss.minNodesRequired)) || 2;
-    var completedCount = (arc.completedNodeIds || []).length;
-    var canChallengeGate = arc.status === "active" && completedCount >= minNodes;
-    var isExpired = arc.status === "active" && remainingDays <= 0;
+    var arc = ensure(stateOverride ? s : null);
+    if (!arc) return null;
+    var seg = getSegmentById(arc.currentSegmentId);
+    if (!seg) return null;
+    var today = currentDayOf(s);
+    var totalDays = Number(seg.durationDays) || 30;
+    var remaining = Math.max(0, (Number(arc.deadlineDay) || (today + totalDays)) - today);
+    var elapsed = Math.max(0, today - (Number(arc.startDay) || today));
+    var completedCount = 0;
+    (seg.nodes || []).forEach(function (n) {
+      if (arc.completedNodeIds.indexOf(n.id) >= 0) completedCount += 1;
+    });
+    var minReq = seg.gateBoss ? (Number(seg.gateBoss.minNodesRequired) || 1) : 1;
     return {
       arc: arc,
       segment: seg,
       totalSegments: segments().length,
-      currentDay: curDay,
-      remainingDays: remainingDays,
+      today: today,
       totalDays: totalDays,
-      elapsedDays: elapsedDays,
+      elapsedDays: elapsed,
+      remainingDays: remaining,
+      isExpired: arc.status === "active" && remaining <= 0,
       completedCount: completedCount,
       totalNodes: (seg.nodes || []).length,
-      minNodesRequired: minNodes,
-      canChallengeGate: canChallengeGate,
-      isExpired: isExpired,
+      minNodesRequired: minReq,
+      canChallengeGate: arc.status === "active" && completedCount >= minReq,
+      canRushGate: arc.status === "active",
       isCompleted: arc.status === "completed"
     };
   }
 
-  function applyRewards(state, arc, rewardKey, rewards, segTitle) {
-    var gs = window.GameState;
-    if (!rewards || !gs) return { granted: false, summary: "" };
-    if (arc.claimedOnceIds.indexOf(rewardKey) >= 0) {
-      return { granted: false, summary: "一次性机缘已领（重历不重复发放）" };
+  function getGatePrepInfo(stateOverride) {
+    var st = getStatus(stateOverride);
+    if (!st || !st.segment || !st.segment.gateBoss) return null;
+    var boss = st.segment.gateBoss;
+    var mods = (st.arc && st.arc.segmentGateMods) || emptyGateMods();
+    var bossScale = 0.92;
+    if (boss.baseScale != null) {
+      var drop = Number(boss.prepDropPerNode) || 0.16;
+      var raw = Number(boss.baseScale) - st.completedCount * drop + (Number(mods.bossScaleDelta) || 0);
+      var minS = Number(boss.minScale) || 0.84;
+      bossScale = Math.round(Math.max(minS, Math.min(1.75, raw)) * 100) / 100;
     }
-    arc.claimedOnceIds = uniquePush(arc.claimedOnceIds, rewardKey);
+    var readiness = "ready";
+    var readinessLabel = "筹备初成 · 可战硬关";
+    if (st.completedCount < st.minNodesRequired) {
+      readiness = "danger";
+      readinessLabel = "筹备不足 · 强冲极易翻车";
+    } else if (st.completedCount >= st.totalNodes || bossScale <= 0.92) {
+      readiness = "optimal";
+      readinessLabel = "筹备万全 · 胜算稳固";
+    }
+    return {
+      bossScale: bossScale,
+      completedCount: st.completedCount,
+      minNodesRequired: st.minNodesRequired,
+      totalNodes: st.totalNodes,
+      readiness: readiness,
+      readinessLabel: readinessLabel,
+      openingQi: Math.max(0, Number(mods.openingQi) || 0),
+      guardBonus: Math.max(0, Number(mods.guardBonus) || 0),
+      bossScaleDelta: Number(mods.bossScaleDelta) || 0,
+      notes: Array.isArray(mods.notes) ? mods.notes.slice() : []
+    };
+  }
+
+  function applyRewards(state, arc, claimKey, rewards, reason) {
+    if (!rewards) return { granted: false, summary: "" };
+    var gs = window.GameState;
+    var itemsApi = window.GameItems;
     var parts = [];
-    if (rewards.silver > 0 && gs.addSilver) {
-      gs.addSilver(rewards.silver, segTitle || "主线段落机缘");
+    var alreadyClaimed = arc.claimedOnceIds.indexOf(claimKey) >= 0;
+
+    // Tactical modifiers and HP changes always apply to the current run
+    if (rewards.gateMod) {
+      var gm = arc.segmentGateMods || emptyGateMods();
+      if (rewards.gateMod.bossScaleDelta) gm.bossScaleDelta = Math.round(((Number(gm.bossScaleDelta) || 0) + Number(rewards.gateMod.bossScaleDelta)) * 100) / 100;
+      if (rewards.gateMod.openingQi) gm.openingQi = (Number(gm.openingQi) || 0) + Number(rewards.gateMod.openingQi);
+      if (rewards.gateMod.guardBonus) gm.guardBonus = (Number(gm.guardBonus) || 0) + Number(rewards.gateMod.guardBonus);
+      if (rewards.gateMod.note) gm.notes = uniquePush(gm.notes, rewards.gateMod.note);
+      arc.segmentGateMods = gm;
+      if (rewards.gateMod.note) parts.push(rewards.gateMod.note);
+    }
+    if (rewards.healFull) {
+      var curH = gs.get();
+      gs.set({ outerHp: curH.outerMax || 100, innerHp: curH.innerMax || 100 });
+      parts.push("气血内息全满");
+    } else if (rewards.hpDelta) {
+      var curD = gs.get();
+      var nextHp = Math.max(15, Math.min(curD.outerMax || 100, (Number(curD.outerHp) || 100) + Number(rewards.hpDelta)));
+      gs.set({ outerHp: nextHp });
+      parts.push("气血 " + (rewards.hpDelta > 0 ? "+" : "") + rewards.hpDelta);
+    }
+
+    // Items / manuals: grant if not already claimed for this choice (prevents double-farming same choice, allows trying other build on retry)
+    if (Array.isArray(rewards.itemIds) && rewards.itemIds.length && gs.addItem) {
+      rewards.itemIds.forEach(function (entry) {
+        if (!entry || !entry.id) return;
+        var itemClaimKey = "item:" + claimKey + ":" + entry.id;
+        if (arc.claimedOnceIds.indexOf(itemClaimKey) >= 0) return;
+        var meta = itemsApi && itemsApi.getItem ? itemsApi.getItem(entry.id) : null;
+        if (!meta) return;
+        arc.claimedOnceIds = uniquePush(arc.claimedOnceIds, itemClaimKey);
+        gs.addItem(entry.id, Number(entry.qty) || 1, reason || "主线机缘");
+        parts.push("获得「" + meta.name + "」" + ((Number(entry.qty) || 1) > 1 ? ("×" + entry.qty) : ""));
+        if (meta.category === "manual") {
+          arc.unlockedManualCodex = uniquePush(arc.unlockedManualCodex, meta.name);
+        }
+      });
+    }
+
+    if (rewards.manualName) {
+      arc.unlockedManualCodex = uniquePush(arc.unlockedManualCodex, rewards.manualName);
+      if (parts.join(" ").indexOf(rewards.manualName) < 0) {
+        parts.push("收录图谱「" + rewards.manualName + "」");
+      }
+    }
+
+    if (alreadyClaimed) {
+      return { granted: false, summary: parts.length ? ("已领过基础机缘 · " + parts.join(" · ")) : "已领过一次性机缘（保留图谱与进度）" };
+    }
+
+    arc.claimedOnceIds = uniquePush(arc.claimedOnceIds, claimKey);
+
+    if (rewards.silver && gs.addSilver) {
+      gs.addSilver(rewards.silver, reason || "主线段落机缘");
       parts.push("银两 +" + rewards.silver);
     }
-    if (rewards.merit > 0 && gs.addMerit) {
-      gs.addMerit(rewards.merit, segTitle || "主线段落机缘");
+    if (rewards.merit && gs.addMerit) {
+      gs.addMerit(rewards.merit, reason || "主线段落机缘");
       parts.push("善功 +" + rewards.merit);
     }
-    if (rewards.reputation > 0) {
+    if (rewards.reputation) {
       var curS = gs.get();
       gs.set({ reputation: (Number(curS.reputation) || 0) + Number(rewards.reputation) });
       parts.push("声望 +" + rewards.reputation);
     }
-    if (rewards.manualName) {
-      arc.unlockedManualCodex = uniquePush(arc.unlockedManualCodex, rewards.manualName);
-      parts.push("收录图谱「" + rewards.manualName + "」");
+    if (rewards.attrBonus && typeof rewards.attrBonus === "object") {
+      var curA = gs.get();
+      var nextAttrs = clone(curA.attrs || {});
+      Object.keys(rewards.attrBonus).forEach(function (k) {
+        var delta = Number(rewards.attrBonus[k]) || 0;
+        if (!delta) return;
+        nextAttrs[k] = (Number(nextAttrs[k]) || 50) + delta;
+        parts.push((ATTR_LABELS[k] || k) + " +" + delta);
+      });
+      gs.set({ attrs: nextAttrs });
     }
     if (rewards.realmPromote) {
       var nowS = gs.get();
@@ -232,7 +359,7 @@
     return { granted: true, summary: parts.join(" · ") };
   }
 
-  function advanceNode(nodeId) {
+  function advanceNode(nodeId, choiceId) {
     var gs = window.GameState;
     if (!gs) return { ok: false, reason: "no_state" };
     var s = gs.get();
@@ -247,23 +374,126 @@
     if (!node) return { ok: false, reason: "node_not_found" };
     if (arc.completedNodeIds.indexOf(nodeId) >= 0) return { ok: false, reason: "already_completed" };
 
-    var wasSeen = arc.seenDialogIds.indexOf(nodeId) >= 0;
+    var choice = null;
+    if (Array.isArray(node.choices) && node.choices.length) {
+      for (var c = 0; c < node.choices.length; c++) {
+        if (node.choices[c].id === choiceId) { choice = node.choices[c]; break; }
+      }
+      if (!choice) choice = node.choices[0];
+      arc.nodeChoices[nodeId] = choice.id;
+    }
+
+    var dialogKey = choice ? (nodeId + ":" + choice.id) : nodeId;
+    var wasSeen = arc.seenDialogIds.indexOf(dialogKey) >= 0 || arc.seenDialogIds.indexOf(nodeId) >= 0;
     arc.seenDialogIds = uniquePush(arc.seenDialogIds, nodeId);
+    if (choice) arc.seenDialogIds = uniquePush(arc.seenDialogIds, dialogKey);
     arc.completedNodeIds = uniquePush(arc.completedNodeIds, nodeId);
 
-    var rewardInfo = applyRewards(s, arc, "node:" + nodeId, node.rewards, seg.title + "·" + node.title);
+    var rewards = (choice && choice.rewards) || node.rewards || null;
+    var rewardInfo = applyRewards(s, arc, "node:" + nodeId, rewards, seg.title + "·" + node.title);
     gs.set({ arc: arc });
 
-    var dayCost = Math.max(1, Number(node.dayCost) || 1);
+    var dayCost = Math.max(1, Number((choice && choice.dayCost) || node.dayCost) || 1);
     if (gs.advanceTime) {
       gs.advanceTime(dayCost * 12, "arc_node:" + nodeId);
     }
 
     var afterStatus = getStatus();
     if (gs.emit) {
-      gs.emit("arc:node_completed", { segment: seg, node: node, wasSeen: wasSeen, rewardInfo: rewardInfo, status: afterStatus });
+      gs.emit("arc:node_completed", { segment: seg, node: node, choice: choice, wasSeen: wasSeen, rewardInfo: rewardInfo, status: afterStatus });
     }
-    return { ok: true, node: node, wasSeen: wasSeen, rewardInfo: rewardInfo, status: afterStatus };
+    return {
+      ok: true,
+      node: node,
+      choice: choice,
+      dialog: (choice && choice.dialog) || node.dialog || node.summary,
+      wasSeen: wasSeen,
+      rewardInfo: rewardInfo,
+      status: afterStatus
+    };
+  }
+
+  function hasOwnedItem(state, itemId) {
+    if (!state || !itemId) return false;
+    var inv = state.inventory || [];
+    for (var i = 0; i < inv.length; i++) {
+      if (inv[i] && (inv[i].id === itemId || String(inv[i].id).split("#")[0] === itemId) && (Number(inv[i].qty) || 0) > 0) {
+        return inv[i].id;
+      }
+    }
+    var eq = state.equipment || {};
+    var eqVals = Object.values(eq);
+    for (var j = 0; j < eqVals.length; j++) {
+      if (eqVals[j] && (eqVals[j] === itemId || String(eqVals[j]).split("#")[0] === itemId)) return eqVals[j];
+    }
+    return null;
+  }
+
+  function applyBuildPreset(presetKey) {
+    var gs = window.GameState;
+    var itemsApi = window.GameItems;
+    var preset = BUILD_PRESETS[presetKey];
+    if (!gs || !preset) return { ok: false, reason: "invalid_preset" };
+    var s = gs.get();
+    var equippedNames = [];
+
+    function pickOwned(list) {
+      for (var i = 0; i < (list || []).length; i++) {
+        var found = hasOwnedItem(s, list[i]);
+        if (found) return found;
+      }
+      return null;
+    }
+
+    var wepId = pickOwned(preset.weapons);
+    if (wepId && gs.equipItem) {
+      var wepMeta = itemsApi && itemsApi.getItem ? itemsApi.getItem(wepId) : null;
+      var wepSlot = (wepMeta && wepMeta.slot) || "weaponMid";
+      gs.equipItem(wepSlot, wepId);
+      equippedNames.push((wepMeta && wepMeta.name) || wepId);
+    }
+
+    var armId = pickOwned(preset.armors);
+    if (armId && gs.equipItem) {
+      var armMeta = itemsApi && itemsApi.getItem ? itemsApi.getItem(armId) : null;
+      gs.equipItem("armor", armId);
+      equippedNames.push((armMeta && armMeta.name) || armId);
+    }
+
+    ["cuipo1", "huti", "qingling", "tiaoxi"].forEach(function (slot) {
+      var tid = pickOwned(preset[slot]);
+      if (tid && gs.equipTechnique) {
+        gs.equipTechnique(slot, tid);
+        var tMeta = itemsApi && itemsApi.getItem ? itemsApi.getItem(tid) : null;
+        equippedNames.push((tMeta && tMeta.name) || tid);
+      }
+    });
+
+    if (gs.emit) gs.emit("arc:build_applied", { preset: presetKey, equippedNames: equippedNames });
+    return {
+      ok: true,
+      preset: presetKey,
+      label: preset.label,
+      equippedNames: equippedNames
+    };
+  }
+
+  function getBuildSummary(stateOverride) {
+    var gs = window.GameState;
+    var itemsApi = window.GameItems;
+    var s = stateOverride || (gs && gs.get ? gs.get() : null);
+    if (!s) return { weapon: "徒手", armor: "布衣", techniques: [] };
+    function labelOf(id) {
+      if (!id) return "";
+      var meta = itemsApi && itemsApi.getItem ? itemsApi.getItem(id) : null;
+      return (meta && meta.name) || String(id).replace(/^(manual:|orig_tech_|orig_)/, "");
+    }
+    var eq = s.equipment || {};
+    var wep = labelOf(eq.weaponShort || eq.weaponMid || eq.weaponLong) || "徒手";
+    var armor = labelOf(eq.armor) || "僧袍";
+    var tech = s.equippedTechniques || {};
+    var tNames = ["cuipo1", "huti", "qingling", "tiaoxi"].map(function (k) { return labelOf(tech[k]); }).filter(Boolean);
+    return { weapon: wep, armor: armor, techniques: tNames };
   }
 
   function prepareGateBattleOpts() {
@@ -271,7 +501,17 @@
     if (!st || !st.segment || !st.segment.gateBoss) return null;
     var seg = st.segment;
     var boss = seg.gateBoss;
-    return {
+    var prep = getGatePrepInfo();
+    var leftOpt = null;
+    if (prep && (prep.openingQi > 0 || prep.guardBonus > 0)) {
+      leftOpt = {};
+      if (prep.openingQi > 0) leftOpt.qi = 48 + prep.openingQi;
+      if (prep.guardBonus > 0 && window.GameState && window.GameState.getComputedStats) {
+        var cs = window.GameState.getComputedStats();
+        leftOpt.maxGuard = Math.round(((cs && cs.maxGuard) || 220) * 1.4 + prep.guardBonus);
+      }
+    }
+    var opts = {
       mode: "campaign",
       boss: true,
       poiId: seg.startPoiId,
@@ -281,7 +521,7 @@
         realm: boss.realm || seg.targetRealm || "蓄气",
         boss: true,
         weaponKind: boss.weaponKind || "blade",
-        sparScale: 0.92
+        sparScale: prep ? prep.bossScale : 0.92
       },
       missionContext: {
         type: "arc_gate",
@@ -291,6 +531,8 @@
         title: boss.title
       }
     };
+    if (leftOpt) opts.left = leftOpt;
+    return opts;
   }
 
   function buildRankSnapshot() {
@@ -338,7 +580,6 @@
       return { won: false, arc: arc, failure: arc.pendingFailure };
     }
 
-    // 胜利过关
     var boss = seg.gateBoss || {};
     var rewardInfo = applyRewards(s, arc, "gate:" + seg.id, boss.rewards, seg.title + "·" + (boss.title || "段末硬关"));
     arc.completedSegments = uniquePush(arc.completedSegments, seg.id);
@@ -429,12 +670,13 @@
     arc.startDay = startDay;
     arc.deadlineDay = startDay + dur;
     arc.completedNodeIds = [];
+    arc.nodeChoices = {};
+    arc.segmentGateMods = emptyGateMods();
     arc.status = "active";
     arc.pendingFailure = null;
     arc.pendingTransition = null;
-    // 严格保留：seenDialogIds、unlockedManualCodex、claimedOnceIds、completedSegments、retryCount、wuxingCarryBonus
 
-    gs.set({
+    var restorePatch = {
       calendar: clone(cp.calendar),
       currentPoiId: cp.currentPoiId || seg.startPoiId,
       realm: cp.realm || s.realm,
@@ -449,7 +691,11 @@
       exploredPois: clone(cp.exploredPois || [seg.startPoiId]),
       attrs: restoredAttrs,
       arc: arc
-    });
+    };
+    if (cp.equipment) restorePatch.equipment = clone(cp.equipment);
+    if (cp.equippedTechniques) restorePatch.equippedTechniques = clone(cp.equippedTechniques);
+
+    gs.set(restorePatch);
 
     if (gs.emit) {
       gs.emit("arc:retried", {
@@ -478,7 +724,6 @@
     var nextSeg = getSegmentById(tr.toSegmentId);
     if (!nextSeg) return { ok: false };
 
-    // 推进跳时天数并传送到下一段起点（state.set 自动把 currentPoiId 加入 exploredPois 点亮起点）
     var skipDays = Math.max(1, Number(tr.skipDays) || 1);
     var nextPoi = tr.nextStartPoiId || nextSeg.startPoiId || "poi_shaolin";
     if (gs.advanceTime) {
@@ -495,23 +740,24 @@
     arc.startDay = startDay;
     arc.deadlineDay = startDay + dur;
     arc.completedNodeIds = [];
+    arc.nodeChoices = {};
+    arc.segmentGateMods = emptyGateMods();
     arc.status = "active";
     arc.pendingTransition = null;
     arc.pendingFailure = null;
     arc.checkpoint = captureCheckpoint(afterS, nextSeg);
 
     gs.set({ arc: arc });
-    if (window.GameSave && typeof window.GameSave.saveNow === "function") {
-      try { window.GameSave.saveNow(); } catch (e) {}
+    if (gs.emit) {
+      gs.emit("arc:segment_started", { segment: nextSeg, arc: arc, skippedDays: skipDays });
     }
-    if (gs.emit) gs.emit("arc:segment_started", { segment: nextSeg, arc: arc, poiId: nextPoi });
-    return { ok: true, segment: nextSeg, arc: arc, poiId: nextPoi };
+    return { ok: true, segment: nextSeg, arc: arc };
   }
 
   function continueFreeRoam() {
     var gs = window.GameState;
     if (!gs) return;
-    var arc = clone(ensure(gs.get()));
+    var arc = clone(ensure());
     if (!arc) return;
     arc.freeRoamAfterEnding = true;
     gs.set({ arc: arc });
@@ -532,8 +778,9 @@
   function registerPlugin() {
     if (pluginRegistered) return true;
     if (!window.EngineCore || !window.EngineCore.plugins || !window.EngineCore.plugins.register) return false;
-    window.EngineCore.plugins.register({
+    if (!window.EngineCore.plugins.has("arc_segments")) window.EngineCore.plugins.register({
       id: "arc_segments",
+      hooks: {
       onDayPass: function () {
         var st = getStatus();
         if (st && st.arc && st.arc.status === "active" && st.isExpired) {
@@ -544,6 +791,7 @@
         if (!evt || !evt.missionContext || evt.missionContext.type !== "arc_gate") return;
         var won = evt.winner === "left" && evt.endReason !== "retreat";
         resolveGateResult(won, evt.endReason === "retreat" ? "retreat" : (won ? "victory" : "defeat"));
+      }
       }
     });
     pluginRegistered = true;
@@ -557,7 +805,10 @@
     getSegmentByIndex: getSegmentByIndex,
     ensure: ensure,
     getStatus: getStatus,
+    getGatePrepInfo: getGatePrepInfo,
     advanceNode: advanceNode,
+    applyBuildPreset: applyBuildPreset,
+    getBuildSummary: getBuildSummary,
     prepareGateBattleOpts: prepareGateBattleOpts,
     resolveGateResult: resolveGateResult,
     retryCurrentSegment: retryCurrentSegment,

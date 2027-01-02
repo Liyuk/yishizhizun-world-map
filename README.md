@@ -1,22 +1,37 @@
-# 《一世之尊》诸天万界交互式舆图志 & 角色 Wiki
+# 《一世之尊》诸天万界交互式舆图志、角色 Wiki & Web RPG
 
-> 爱潜水的乌贼所著《一世之尊》**非营利同人交互式世界观地图与典籍百科站**。
-> 零构建、纯原生 HTML/CSS/JS + Leaflet `L.CRS.Simple` + WebP 瓦片金字塔 + Canvas 力导向关系图谱。
+> 爱潜水的乌贼所著《一世之尊》**非营利同人交互式世界观地图、典籍百科站与零构建 Web RPG**。
+> 纯原生 HTML/CSS/JS + Leaflet `L.CRS.Simple` + WebP 瓦片金字塔 + Canvas 战斗/关系图谱，零打包构建依赖。
 
-- **在线体验（世界地图）**：<https://liyuk.github.io/yishizhizun-world-map/>
+- **在线体验（Web RPG 游戏）**：<https://liyuk.github.io/yishizhizun-world-map/game.html>
+- **在线体验（世界舆图志）**：<https://liyuk.github.io/yishizhizun-world-map/>
 - **在线体验（角色 Wiki / 关系图谱 / 全书大纲）**：<https://liyuk.github.io/yishizhizun-world-map/wiki.html>
+- **游戏世界舆图蓝本**：[docs/GAME_BLUEPRINT.md](docs/GAME_BLUEPRINT.md)
 - **项目复盘与可复用工作流**：[docs/POSTMORTEM_AND_WORKFLOW.md](docs/POSTMORTEM_AND_WORKFLOW.md)
 
 ---
 
 ## 核心特性
 
-- **四重界域联动**：真实界（6144×3456 WebP 瓦片金字塔）+ 九重天 + 九幽地府 + 诸天星海（三大星域 `18` 个小世界独立画卷（全量 `1152×864` 4:3 满幅宋画，零拉伸））。
+### 1. Web RPG 游戏（`game.html`）
+- **一至五卷 · 10 段限时大考主线循环**：统一单轨「固定天数倒计时 → 日程分支取舍与构筑整备 → 段末硬关大考 → 段间跳时过场」。覆盖《少林结队》至《灵山证道》（蓄气 → 开窍 → 外景 → 法身），支持失败后仅回滚本段检查点重历（保留已读快进、武学图谱与历练悟性补贴）。
+- **多构筑与双战斗模式**：支持太吾式实时可暂停 1v1 演武对决（刚猛刀路、禅门稳守等自由武学搭配，含宗师代打）与可选斗地主轮椅模式。
+- **按路网点亮迷雾与州郡舆图**：开局及行旅中按当前据点自动点亮相连官道与直达城镇；可在驿站/客栈购置州郡舆图大范围揭雾。
+- **六扇门《天地人榜》**：每 30 个游戏日出刊新榜；神都六扇门与朱衣楼免费翻阅正册，各地客栈/驿站可花 5 两银子购邸报，自动收录战绩、突破与六扇门评语。
+- **地域气候与节气**：晴阴云影与雨雪粒子视觉表现，附带气候详情卡与行旅/战斗修正。
+- **分级读条与 761 份高清资产**：进游戏先加载核心包读条自动入场，入场后后台低并发静默补齐并无闪替换超分高清内城底图、人物立绘与小世界插画。
+- **严格隔离红线**：舆图与百科保持 100% 原著考据，游戏专属数据与同人原创内容（标有「同人原创」）完全隔离在游戏目录中，绝不回写舆图百科。
+
+### 2. 舆图志与角色 Wiki（`index.html` / `wiki.html`）
+- **三页统一 Design System**：游戏、舆图、百科统一采用「青烟墨玉」哑光视觉、5 档字阶（13 / 16 / 20 / 28 / 40px）与三套字体分工（书法标题、本地霞鹜文楷正文、无衬线等宽数字 HUD）。
+- **四重界域联动**：真实界（6144×3456 WebP 瓦片金字塔）+ 九重天 + 九幽地府 + 诸天星海（三大星域 `18` 个小世界独立画卷，全量 `1152×864` 4:3 满幅宋画）。
 - **完整空间拓扑**：`38` 域界 · `228` 地标 POI · `297` 条官道/山径/江河水路/东海航线/界门路线（通过连通性、海路合法性与环路冗余度自动化校验，`0 errors, 0 warnings`）。
-- **28 座精绘 L2 城池/宗门内图（`250` 栋建筑）**：统一宋刻圆框徽章钉（`.l2-pin`），**默认全显**，并支持顶栏一键切换「`标注：全显 / 精简`」（精简态收缩为 `14px` 宋刻色点，悬停 / 选中 / 放大自动展开），**小世界同样适用**。
+- **28 座精绘 L2 城池/宗门内图（`250` 栋建筑）**：统一宋刻圆框徽章钉（`.l2-pin`），支持「`标注：全显 / 精简`」切换。
 - **8 卷防剧透进度条**：按阅读进度动态显隐地标、裁剪路线、过滤搜索与编年史。
-- **角色 Wiki & 关系图谱**：`515` 位零噪声角色档案（代表功法/神兵、履历概述、分卷阶段档案）、脏标记优化的 Canvas 力导向关系图谱、全书逆向大纲，并与地图双向深链跳转（`#/poi/` · `#/l2/` · `#/sw/` · `#/char/` · `#/graph` · `#/outline`）。
-- **零原著正文**：全部地点事件、人物履历与分卷大纲均为结构化元数据与原创梗概，绝不包含小说原文段落。
+- **角色 Wiki & 关系图谱**：`515` 位零噪声角色档案（代表功法/神兵、履历概述、分卷阶段档案）、Canvas 力导向关系图谱与全书逆向大纲，并与地图双向深链跳转。
+- **零原著正文**：全部地点事件、人物履历、任务与分卷大纲均为结构化元数据与原创梗概，绝不包含小说原文段落。
+
+---
 
 ## 数据规模总览
 
@@ -26,7 +41,8 @@
 | L2 城池/宗门内图 | `28` 张精绘宋画底图 · `250` 栋建筑 |
 | 诸天星海小世界 | `18` 个独立小世界（等比原画渲染） |
 | 角色 Wiki | `515` 位人物 · `100%` 含功法/履历/分卷阶段档案 |
-| 美术资产 | `473` 套在用 RGBA 精灵 · `32` 张在用地形底图 · `22` 张在用小世界画作 |
+| 游戏主线段落 | 一至五卷 `10` 个限时段落（含检查点重历与跳时过场） |
+| 美术与高清资产 | `473` 套 RGBA 精灵 · `32` 张地形底图 · `22` 张小世界画作 · `761` 份超分高清资产 |
 
 ## 在线反馈
 
@@ -34,14 +50,21 @@
 - 提交后会公开创建 GitHub Issue，可附带页面状态、近期操作与报错摘要；Cloudflare Worker 未配置或不可用时，自动降级为预填的 GitHub Issue 链接。
 - Worker 部署步骤见 [workers/feedback/README.md](workers/feedback/README.md)。
 
-## 本地运行与构建
+## 本地运行、校验与构建
 
 ```bash
-# 1. 启动本地静态预览（支持 localhost 自动开启“编辑 / 资产库”开发按钮，公网可加 ?dev=1）
+# 1. 启动本地静态预览
 python3 -m http.server 8788
-# 打开 http://localhost:8788/web/index.html
+# 游戏：http://localhost:8788/web/game.html
+# 舆图：http://localhost:8788/web/index.html
+# 百科：http://localhost:8788/web/wiki.html
 
-# 2. 构建用于 GitHub Pages 的纯净静态目录 dist/（仅含 Python 标准库依赖）
+# 2. 运行架构边界、三层依赖与图谱校验
+node scripts/check_boundaries.mjs
+node scripts/check_layers.mjs
+python3 scripts/validate_game_graph.py
+
+# 3. 构建用于 GitHub Pages 的纯净静态目录 dist/（仅含 Python 标准库依赖）
 python3 scripts/build_dist.py
 ```
 
@@ -49,25 +72,16 @@ python3 scripts/build_dist.py
 
 ```text
 yishizhizun-world-map/
-├── web/                              # 前端源码与编译后的数据包（data.js / wiki_data.js）
+├── web/                              # 前端源码与编译后的数据包
 │   ├── index.html                    # 主舆图志入口
 │   ├── wiki.html                     # 角色 Wiki / 关系图谱 / 全书大纲入口
-│   ├── app.js / style.css            # 地图引擎与宋刻暗金 UI
-│   ├── wiki.js / wiki.css            # 角色 Wiki 与力导向图谱
-│   └── vendor/                       # Leaflet 本地依赖
-├── assets/                           # 运行时引用的手绘底图、精灵、小世界画作与 WebP 瓦片
-│   └── og_cover.jpg                  # Open Graph 社交分享封面图（1200×630）
-├── data/                             # 结构化考据 JSON（不包含任何小说原文）
-├── scripts/
-│   └── build_dist.py                 # GitHub Pages 精简静态打包脚本（重写 ../assets/ -> ./assets/）
-├── docs/
-│   ├── POSTMORTEM_AND_WORKFLOW.md    # 复盘报告、6 阶段可复用工作流与上线指南
-│   └── WORLD_BIBLE.md                # 世界观总纲
-└── .github/workflows/deploy-pages.yml # GitHub Actions 自动部署 GitHub Pages
+│   ├── game.html                     # Web RPG 游戏入口
+│   ├── game/                         # 游戏三层架构源码（能力层 / 表现层 / 统一 tokens.css）
+│   ├── engine/                       # 无 IP 底层引擎封装（状态 / 路由 / 插件 / 图形）
+│   └── vendor/                       # Leaflet 等本地静态依赖
+├── data/                             # 结构化世界观与游戏专属数据（game_*.json）
+├── assets/                           # 手绘底图、精灵、小世界画作、WebP 瓦片与高清超分资产
+├── scripts/                          # 图谱校验、三层检查、高清管线与 dist/ 打包脚本
+├── workers/feedback/                 # 在线反馈 Cloudflare Worker
+└── docs/                             # 世界观设定、游戏蓝本与复盘文档
 ```
-
-## 免责声明
-
-- 本项目为 **非营利开源同人学习作品**，仅用于交流世界观可视化、交互式地图与前端工程实践。
-- 《一世之尊》原著著作权归作者 **爱潜水的乌贼** 及相关版权方所有。
-- 本仓库与部署站点 **不包含任何小说原文内容**（本地索引源目录 `data/novel/` 已通过 `.gitignore` 严格隔离）。

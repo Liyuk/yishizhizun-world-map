@@ -18,7 +18,7 @@
       "targetRealm": "蓄气",
       "minRealmIdx": 0,
       "sealText": "卷一",
-      "brief": "初入莲台山少林杂役院，结识真慧，随孟奇、江芷微、齐正言、张远山踏入隐皇堡与少华山轮回试炼，三十日内须击退朵儿察。",
+      "brief": "初入莲台山少林杂役院，结识真慧，随孟奇、江芷微、齐正言、张远山踏入隐皇堡与少华山轮回试炼。三十日内每一次取舍都会消耗光阴，决定你是以「刚猛刀路」还是「禅门稳守」迎战朵儿察。",
       "nodes": [
         {
           "id": "n_1_1_shaolin",
@@ -26,15 +26,67 @@
           "title": "莲台杂役 · 初识真慧",
           "poiId": "poi_shaolin",
           "dayCost": 3,
-          "summary": "在少林杂役院打水习桩，结识同辈真慧与孟奇，摸清蓄气搬运法门。",
-          "dialog": "晨钟初歇，杂役院石阶尚带露气。你与真慧、孟奇同挑山泉，闲谈间初闻六道轮回与江湖奇闻，彼此约定互相照应。",
-          "rewards": {
-            "silver": 30,
-            "merit": 40,
-            "reputation": 4,
-            "manualId": "m_shaolin_jiben",
-            "manualName": "少林基本桩功"
-          }
+          "summary": "在少林杂役院打水习桩，结识同辈真慧与孟奇，择定第一条蓄气练功方向。",
+          "dialog": "晨钟初歇，杂役院石阶尚带露气。你与真慧、孟奇同挑山泉，趁隙择定初阶练法。",
+          "choices": [
+            {
+              "id": "blade_drill",
+              "label": "后山劈柴练刀势",
+              "tag": "刚猛刀路",
+              "dayCost": 4,
+              "summary": "多耗 1 日打磨臂力与刀路，得渡川短刀与折芦刀法。",
+              "dialog": "你借劈柴练反腕斩，虽双臂酸麻，刀锋却已初具沉猛之势。孟奇在旁观摩，笑道此路颇合实战。",
+              "rewards": {
+                "silver": 25,
+                "merit": 45,
+                "reputation": 4,
+                "manualId": "orig_tech_reed_blade",
+                "manualName": "折芦刀法",
+                "itemIds": [
+                  {
+                    "id": "orig_river_blade",
+                    "qty": 1
+                  },
+                  {
+                    "id": "orig_tech_reed_blade",
+                    "qty": 1
+                  }
+                ],
+                "attrBonus": {
+                  "bili": 3
+                }
+              }
+            },
+            {
+              "id": "zen_stance",
+              "label": "禅院站桩修罗汉",
+              "tag": "禅门稳守",
+              "dayCost": 3,
+              "summary": "省时稳打根骨，得罗汉拳与夹棉僧衣，气血充沛。",
+              "dialog": "你随真慧在禅院石坪站桩吐纳，一招一式沉稳扎实，罗汉拳架与夹棉僧衣让你底盘稳固。",
+              "rewards": {
+                "silver": 30,
+                "merit": 40,
+                "reputation": 4,
+                "manualId": "mn_luohan_quan",
+                "manualName": "罗汉拳",
+                "itemIds": [
+                  {
+                    "id": "mn_luohan_quan",
+                    "qty": 1
+                  },
+                  {
+                    "id": "orig_cotton_robe",
+                    "qty": 1
+                  }
+                ],
+                "attrBonus": {
+                  "gengu": 3
+                },
+                "healFull": true
+              }
+            }
+          ]
         },
         {
           "id": "n_1_1_yinhuangbao",
@@ -44,15 +96,65 @@
           "poiId": "poi_shaolin",
           "dayCost": 5,
           "summary": "六道光柱降临，与江芷微、齐正言、张远山初结同队，连闯隐皇堡秘道、破机关并夺回古玉。",
-          "dialog": "光柱散尽，古堡风声凄厉。江芷微剑意清冽，齐正言沉稳断后，张远山布阵引路。众人三番破局，终自堡底密室脱身。",
-          "rewards": {
-            "silver": 60,
-            "merit": 90,
-            "reputation": 6,
-            "manualId": "m_jiedao_base",
-            "manualName": "阿难破戒刀·残篇",
-            "deedTitle": "隐皇堡初试脱身"
-          }
+          "dialog": "光柱散尽，古堡风声凄厉。江芷微剑意清冽，齐正言沉稳断后，张远山布阵引路。",
+          "choices": [
+            {
+              "id": "frontal_blade",
+              "label": "正面强攻夺残刀谱",
+              "tag": "高耗高回报",
+              "dayCost": 6,
+              "summary": "负轻伤并多耗 2 日，硬夺阿难破戒刀法，段末开局真气 +14。",
+              "dialog": "你硬顶堡内傀儡合击，抢在暗门闭合前夺下《阿难破戒刀法》残卷，虽肩头挂彩，刀意却大进。",
+              "rewards": {
+                "silver": 80,
+                "merit": 110,
+                "reputation": 8,
+                "manualId": "mn_pojie_daofa",
+                "manualName": "阿难破戒刀法",
+                "itemIds": [
+                  {
+                    "id": "mn_pojie_daofa",
+                    "qty": 1
+                  }
+                ],
+                "hpDelta": -12,
+                "deedTitle": "隐皇堡强攻夺刀谱",
+                "gateMod": {
+                  "openingQi": 14,
+                  "note": "隐皇堡磨刀势（开局真气 +14）"
+                }
+              }
+            },
+            {
+              "id": "flank_sword",
+              "label": "借江芷微剑势绕后破阵",
+              "tag": "省时保气血",
+              "dayCost": 4,
+              "summary": "仅耗 4 日无损脱身，得过桥步与石苓伤药×2，身法 +3。",
+              "dialog": "你依张远山阵眼指点，配合江芷微剑光从侧廊切入，无伤拆解机关，还顺手收走几瓶伤药。",
+              "rewards": {
+                "silver": 55,
+                "merit": 85,
+                "reputation": 6,
+                "manualId": "orig_tech_bridge_step",
+                "manualName": "过桥步",
+                "itemIds": [
+                  {
+                    "id": "orig_tech_bridge_step",
+                    "qty": 1
+                  },
+                  {
+                    "id": "orig_med_bruise",
+                    "qty": 2
+                  }
+                ],
+                "attrBonus": {
+                  "shenfa": 3
+                },
+                "deedTitle": "隐皇堡巧破秘阵"
+              }
+            }
+          ]
         },
         {
           "id": "n_1_1_shaohua_inn",
@@ -61,15 +163,56 @@
           "smallWorldName": "少华山少林",
           "poiId": "poi_shaolin",
           "dayCost": 5,
-          "summary": "再赴少华山轮回小世界，夜探山脚客栈识破番僧眼线，暗查大雄宝殿异变。",
-          "dialog": "少华山脚风雪将至，客栈灯火摇曳。你与队友暗中换讯，截下番僧密信，查明朵儿察已带人合围山门。",
-          "rewards": {
-            "silver": 55,
-            "merit": 85,
-            "reputation": 6,
-            "manualId": "m_jingang_bu",
-            "manualName": "金刚不坏神功·引气篇"
-          }
+          "summary": "再赴少华山轮回小世界，山脚客栈风雪将至，番僧眼线与受困商队同时生变。",
+          "dialog": "少华山脚风雪将至，客栈灯火摇曳。你与队友暗中换讯，必须抉择先救人还是先抢密信。",
+          "choices": [
+            {
+              "id": "save_caravan",
+              "label": "先救受困商队",
+              "tag": "银两与护甲",
+              "dayCost": 4,
+              "summary": "耗 4 日救下商旅，得织藤软甲、银两 +95 与声望 +10。",
+              "dialog": "你与齐正言杀退劫道番僧，护住山脚商队。商主感念大恩，赠你一件织藤软甲与厚银。",
+              "rewards": {
+                "silver": 95,
+                "merit": 75,
+                "reputation": 10,
+                "itemIds": [
+                  {
+                    "id": "orig_reed_armor",
+                    "qty": 1
+                  }
+                ],
+                "deedTitle": "少华山义救商队"
+              }
+            },
+            {
+              "id": "intercept_letter",
+              "label": "夜探后山抢密信残页",
+              "tag": "破敌护体",
+              "dayCost": 6,
+              "summary": "耗 6 日截获番僧刀路密信，得金钟罩并令朵儿察硬关战力下降。",
+              "dialog": "你冒雪潜入后山破庙，截下朵儿察合围密信，识破其连环劈刀破绽，并拾得《金钟罩》练气残页。",
+              "rewards": {
+                "silver": 45,
+                "merit": 105,
+                "reputation": 6,
+                "manualId": "mn_jinzhongzhao",
+                "manualName": "金钟罩",
+                "itemIds": [
+                  {
+                    "id": "mn_jinzhongzhao",
+                    "qty": 1
+                  }
+                ],
+                "deedTitle": "少华山夜截番僧密信",
+                "gateMod": {
+                  "bossScaleDelta": -0.09,
+                  "note": "识破朵儿察刀路（敌势削弱）"
+                }
+              }
+            }
+          ]
         },
         {
           "id": "n_1_1_shaohua_hall",
@@ -78,14 +221,62 @@
           "smallWorldName": "少华山少林",
           "poiId": "poi_shaolin",
           "dayCost": 4,
-          "summary": "赶赴大雄宝殿外围协助守寺僧众稳住阵脚，筹备决战朵儿察。",
-          "dialog": "钟鼓急响，山门石阶杀气骤聚。众人依地形设伏，削弱番僧前锋，只待主敌朵儿察现身一战。",
-          "rewards": {
-            "silver": 50,
-            "merit": 80,
-            "reputation": 8,
-            "deedTitle": "少华山协防山门"
-          }
+          "summary": "赶赴大雄宝殿外围协助守寺僧众稳住阵脚，敲定决战朵儿察的临阵方案。",
+          "dialog": "钟鼓急响，山门石阶杀气骤聚。众人依地形设伏，只待主敌朵儿察现身一战。",
+          "choices": [
+            {
+              "id": "blade_ambush",
+              "label": "借刀阵伏击番僧前锋",
+              "tag": "进攻压制",
+              "dayCost": 4,
+              "summary": "耗 4 日先声夺人，得松露回气丸×2，段末开局真气 +10 且削弱敌势。",
+              "dialog": "你带队在石阶转角反冲，一举打乱番僧前锋阵脚，朵儿察被迫仓促应战。",
+              "rewards": {
+                "silver": 50,
+                "merit": 85,
+                "reputation": 8,
+                "itemIds": [
+                  {
+                    "id": "orig_med_qi",
+                    "qty": 2
+                  }
+                ],
+                "deedTitle": "少华山伏击番僧前锋",
+                "gateMod": {
+                  "openingQi": 10,
+                  "bossScaleDelta": -0.06,
+                  "note": "石阶伏击先手（真气 +10 · 敌势再削）"
+                }
+              }
+            },
+            {
+              "id": "copper_array",
+              "label": "稳守罗汉铜人阵",
+              "tag": "守势回满",
+              "dayCost": 3,
+              "summary": "耗 3 日气血内息全满，得铁布衫，段末护体上限 +24。",
+              "dialog": "你协助寺僧扎稳罗汉阵脚，战前调息至气血圆满，又得长老指点铁布衫护体法门。",
+              "rewards": {
+                "silver": 45,
+                "merit": 80,
+                "reputation": 8,
+                "manualId": "mn_tiebushan",
+                "manualName": "铁布衫",
+                "itemIds": [
+                  {
+                    "id": "mn_tiebushan",
+                    "qty": 1
+                  }
+                ],
+                "healFull": true,
+                "deedTitle": "少华山稳守大雄宝殿",
+                "gateMod": {
+                  "guardBonus": 24,
+                  "note": "罗汉阵护持（护体 +24）"
+                }
+              }
+            }
+          ]
         }
       ],
       "gateBoss": {
@@ -94,16 +285,20 @@
         "realm": "蓄气",
         "realmIdx": 0,
         "weaponKind": "blade",
+        "baseScale": 1.56,
+        "prepDropPerNode": 0.17,
+        "minScale": 0.84,
         "minNodesRequired": 3,
-        "minPowerHint": "建议完成隐皇堡与少华山前置试炼，保持气血充沛。",
+        "minPowerHint": "未完成 3 项筹备强冲极易翻车；建议先拿齐刀法或罗汉护体，并在下方一键整备构筑再战。",
+        "tacticHint": "朵儿察刀势刚猛、破防极高。刀路可借开局真气抢先催破压制；禅门稳守可叠金钟罩/铁布衫与软甲耗尽其锐气，残血及时服石苓伤药。",
         "summary": "番僧悍将朵儿察强攻少华山大雄宝殿，须正面击退方能护住山门、完成本段大考。",
         "victoryText": "刀锋震响山门，朵儿察见势不妙退走。初次并肩大捷，你在同队与少林众僧间站稳了脚跟。",
-        "defeatText": "朵儿察攻势刚猛，你力竭落败，山门防线失守。重整旗鼓再历本段吧。",
+        "defeatText": "朵儿察攻势刚猛，你力竭落败，山门防线失守。重整旗鼓、调整日程与武学搭配再历本段吧。",
         "rewards": {
           "silver": 120,
           "merit": 180,
           "reputation": 12,
-          "manualId": "m_xuedao_hint",
+          "manualId": "mn_tiebushan",
           "manualName": "铁布衫·铜身诀",
           "rankDeed": "少华山击退番僧朵儿察"
         }
@@ -134,7 +329,7 @@
       "targetRealm": "蓄气",
       "minRealmIdx": 0,
       "sealText": "卷一",
-      "brief": "真常师兄遇害引出寺内暗线，再闯天定城十二相神小世界、结识符真真；四十五日内须在少林风波脱险战中杀出重围。",
+      "brief": "真常师兄遇害引出寺内暗线，再闯天定城十二相神小世界、结识符真真。四十五日内须查清暗桩并备齐武学，于少林风波脱险战杀出重围、破境开窍。",
       "nodes": [
         {
           "id": "n_1_2_zhenchang",
@@ -142,13 +337,58 @@
           "title": "真常之死 · 暗查旧案",
           "poiId": "poi_shaolin",
           "dayCost": 6,
-          "summary": "追查真常遇害线索，察觉寺外魔门暗子渗透，蓄气功力渐趋大成。",
-          "dialog": "后山石径血迹未干，你与孟奇顺藤摸瓜，发觉此事牵连甚广，少林寺内已非绝对安稳之地。",
-          "rewards": {
-            "silver": 70,
-            "merit": 110,
-            "reputation": 8
-          }
+          "summary": "追查真常遇害线索，察觉寺外魔门暗子渗透，抉择潜查暗记还是拷问眼线。",
+          "dialog": "后山石径血迹未干，你与孟奇顺藤摸瓜，发觉少林寺外已布满觊觎秘辛的眼线。",
+          "choices": [
+            {
+              "id": "scripture_clue",
+              "label": "夜查藏经阁外墙暗记",
+              "tag": "省时增悟性",
+              "dayCost": 5,
+              "summary": "耗 5 日悟性 +3，得守灯吐纳（调息），战中回气更稳。",
+              "dialog": "你借月色辨出暗记来路，顺势参悟藏经阁外的调息口诀，真气流转愈发圆融。",
+              "rewards": {
+                "silver": 70,
+                "merit": 115,
+                "reputation": 8,
+                "manualId": "orig_tech_lantern_breath",
+                "manualName": "守灯吐纳",
+                "itemIds": [
+                  {
+                    "id": "orig_tech_lantern_breath",
+                    "qty": 1
+                  }
+                ],
+                "attrBonus": {
+                  "wuxing": 3
+                }
+              }
+            },
+            {
+              "id": "interrogate_spy",
+              "label": "联手孟奇拷问山门眼线",
+              "tag": "破伏削敌",
+              "dayCost": 7,
+              "summary": "耗 7 日得石苓伤药×2 与银两 +90，并提前识破山道伏兵布局。",
+              "dialog": "你与孟奇在山门外截住暗子，逼问出离寺山道的埋伏点，先机尽在掌握。",
+              "rewards": {
+                "silver": 90,
+                "merit": 130,
+                "reputation": 10,
+                "itemIds": [
+                  {
+                    "id": "orig_med_bruise",
+                    "qty": 2
+                  }
+                ],
+                "deedTitle": "少林山门拔除暗子",
+                "gateMod": {
+                  "bossScaleDelta": -0.08,
+                  "note": "识破山道伏兵（敌势削弱）"
+                }
+              }
+            }
+          ]
         },
         {
           "id": "n_1_2_tianding_gate",
@@ -158,14 +398,59 @@
           "poiId": "poi_shaolin",
           "dayCost": 7,
           "summary": "潜入天定城水门，查探十二相神教踪迹，并与新晋轮回者符真真会合。",
-          "dialog": "夜雨笼罩天定城水门，符真真虽初入轮回却反应机敏，与你配合破开暗哨，摸清城主府布防。",
-          "rewards": {
-            "silver": 90,
-            "merit": 130,
-            "reputation": 8,
-            "manualId": "m_xiang_shen",
-            "manualName": "幻形身法·残卷"
-          }
+          "dialog": "夜雨笼罩天定城水门，符真真虽初入轮回却反应机敏，静待你定夺夜探方略。",
+          "choices": [
+            {
+              "id": "stealth_gate",
+              "label": "与符真真合力断水门暗哨",
+              "tag": "轻灵身法",
+              "dayCost": 6,
+              "summary": "耗 6 日无损潜入，得幻魔身法与身法 +3。",
+              "dialog": "你与符真真一明一暗悄然拔哨，从水门守将身上搜出《幻魔身法》残册。",
+              "rewards": {
+                "silver": 90,
+                "merit": 135,
+                "reputation": 10,
+                "manualId": "mn_huanmo_shenfa",
+                "manualName": "幻魔身法",
+                "itemIds": [
+                  {
+                    "id": "mn_huanmo_shenfa",
+                    "qty": 1
+                  }
+                ],
+                "attrBonus": {
+                  "shenfa": 3
+                },
+                "deedTitle": "天定城水门巧破暗哨"
+              }
+            },
+            {
+              "id": "raid_depot",
+              "label": "强闯粮仓劫备战资粮",
+              "tag": "宝兵厚银",
+              "dayCost": 8,
+              "summary": "耗 8 日轻伤(-10)，夺宝兵镇钟棍、竹露养息丹×2 与银两 +160。",
+              "dialog": "你趁夜雨突袭教众武库，夺下裹铜宝兵「镇钟棍」与大批资粮，虽受皮肉伤却收获极丰。",
+              "rewards": {
+                "silver": 160,
+                "merit": 120,
+                "reputation": 8,
+                "itemIds": [
+                  {
+                    "id": "orig_bell_staff",
+                    "qty": 1
+                  },
+                  {
+                    "id": "orig_med_inner",
+                    "qty": 2
+                  }
+                ],
+                "hpDelta": -10,
+                "deedTitle": "天定城夜劫相神武库"
+              }
+            }
+          ]
         },
         {
           "id": "n_1_2_tianding_hall",
@@ -175,13 +460,56 @@
           "poiId": "poi_shaolin",
           "dayCost": 7,
           "summary": "突袭城主府秘坛，击溃十二相神残党并保全队友撤离，符真真正式并肩同行。",
-          "dialog": "秘坛铜灯尽碎，众人合力拆解相神合击之阵，带着关键秘闻与善功满载归返真实界。",
-          "rewards": {
-            "silver": 110,
-            "merit": 160,
-            "reputation": 10,
-            "deedTitle": "天定城破十二相神"
-          }
+          "dialog": "秘坛铜灯摇曳，十二相神合击之阵已启。是稳拆阵眼，还是孤身硬撼主坛？",
+          "choices": [
+            {
+              "id": "coop_array",
+              "label": "配合符真真引阵眼破合击",
+              "tag": "禅门护体",
+              "dayCost": 6,
+              "summary": "耗 6 日稳破相神阵，得金刚不坏神功，段末护体 +26。",
+              "dialog": "符真真牵制左右护法，你直击阵眼，铜灯尽碎间竟悟透《金刚不坏神功》护体真意。",
+              "rewards": {
+                "silver": 110,
+                "merit": 165,
+                "reputation": 12,
+                "manualId": "mn_jinzhang_quan",
+                "manualName": "金刚不坏神功",
+                "itemIds": [
+                  {
+                    "id": "mn_jinzhang_quan",
+                    "qty": 1
+                  }
+                ],
+                "deedTitle": "天定城巧破十二相神",
+                "gateMod": {
+                  "guardBonus": 26,
+                  "note": "金刚不坏护体（护体 +26）"
+                }
+              }
+            },
+            {
+              "id": "solo_break",
+              "label": "孤身硬撼相神主坛",
+              "tag": "刚猛破敌",
+              "dayCost": 8,
+              "summary": "耗 8 日臂力 +4、善功 +190，段末开局真气 +18。",
+              "dialog": "你一往无前硬撼主坛祭司，刀拳交错间打穿合击，凶悍战意直贯丹田。",
+              "rewards": {
+                "silver": 130,
+                "merit": 190,
+                "reputation": 12,
+                "attrBonus": {
+                  "bili": 4
+                },
+                "deedTitle": "天定城孤身破相神坛",
+                "gateMod": {
+                  "openingQi": 18,
+                  "note": "孤身破坛战意（开局真气 +18）"
+                }
+              }
+            }
+          ]
         },
         {
           "id": "n_1_2_expel",
@@ -189,15 +517,59 @@
           "title": "戒律院风波 · 辞别莲台",
           "poiId": "poi_shaolin",
           "dayCost": 5,
-          "summary": "孟奇因机缘与规矩被逐出少林，你暗中备齐盘缠干粮，准备共赴脱险一战。",
-          "dialog": "山门外松涛阵阵，孟奇褪去僧衣回望古刹。暗处杀机已悄然合围，须借这一战杀出莲台山。",
-          "rewards": {
-            "silver": 80,
-            "merit": 120,
-            "reputation": 10,
-            "manualId": "m_luohan_quan",
-            "manualName": "大罗汉拳·蓄气圆满篇"
-          }
+          "summary": "孟奇因机缘与规矩被逐出少林，山道杀机已合围，做最后一次战前整备。",
+          "dialog": "山门外松涛阵阵，孟奇褪去僧衣回望古刹。暗处伏兵已动，你决定如何迎接离寺一战。",
+          "choices": [
+            {
+              "id": "sharpen_blade",
+              "label": "临别磨刀演练绝杀",
+              "tag": "破围先机",
+              "dayCost": 5,
+              "summary": "耗 5 日得松露回气丸×2，摸清剑手退路令伏击首领战力再降。",
+              "dialog": "你与孟奇彻夜拆招，将刀路收放推演至纯熟，专克山道伏兵的快剑合围。",
+              "rewards": {
+                "silver": 80,
+                "merit": 125,
+                "reputation": 10,
+                "itemIds": [
+                  {
+                    "id": "orig_med_qi",
+                    "qty": 2
+                  }
+                ],
+                "gateMod": {
+                  "bossScaleDelta": -0.07,
+                  "note": "拆招演练克剑（敌势再削）"
+                }
+              }
+            },
+            {
+              "id": "zen_meditate",
+              "label": "后山禅房静坐调息",
+              "tag": "气血圆满",
+              "dayCost": 4,
+              "summary": "耗 4 日气血内息全满，得推石掌与开局真气 +10。",
+              "dialog": "你在禅房静坐一夜，吐纳归元，将此前所伤尽数抚平，只待天明突围下山。",
+              "rewards": {
+                "silver": 75,
+                "merit": 115,
+                "reputation": 10,
+                "manualId": "orig_tech_stone_palm",
+                "manualName": "推石掌",
+                "itemIds": [
+                  {
+                    "id": "orig_tech_stone_palm",
+                    "qty": 1
+                  }
+                ],
+                "healFull": true,
+                "gateMod": {
+                  "openingQi": 10,
+                  "note": "禅房调息归元（开局真气 +10）"
+                }
+              }
+            }
+          ]
         }
       ],
       "gateBoss": {
@@ -207,11 +579,15 @@
         "realmIdx": 0,
         "weaponKind": "sword",
         "isOriginal": true,
+        "baseScale": 1.62,
+        "prepDropPerNode": 0.175,
+        "minScale": 0.86,
         "minNodesRequired": 3,
-        "minPowerHint": "蓄气大成后即可应战，此关为同人原创脱险硬关。",
+        "minPowerHint": "【同人原创硬关】未完成 3 项筹备强行突围极易败北；备齐功法并整备构筑后再战，胜后顺势突破「开窍」。",
+        "tacticHint": "黑风伏击首领快剑连绵、身法灵动。刀路宜趁其收招硬吃破防；禅门稳守可凭镇钟棍+金刚不坏+幻魔身法稳扎稳打。",
         "summary": "【同人原创】离寺下山之际，觊觎少林秘辛的江湖暗桩在山道设伏，须击退首领方能安然踏入大江湖。",
-        "victoryText": "剑光散尽，山道暗桩尽数退散。你与孟奇并肩走下莲台山，少年侠气自此远赴西域。",
-        "defeatText": "山道伏兵环伺，你未能冲破合围，只得重历本段另谋破局之策。",
+        "victoryText": "剑光散尽，山道暗桩尽数退散。你与孟奇并肩走下莲台山，顺势破境开窍，少年侠气自此远赴西域。",
+        "defeatText": "山道伏兵环伺，快剑连环压得你难以喘息。重历本段、重排日程与构筑再来破局。",
         "rewards": {
           "silver": 160,
           "merit": 240,

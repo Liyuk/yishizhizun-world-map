@@ -5,7 +5,7 @@
   "use strict";
 
   var overlayEl = null;
-  var currentView = null; // "dossier" | "transition" | "failure" | "ending" | "deadline"
+  var currentView = null;
   var activeTab = "current";
   var lastDialogNote = "";
   var bound = false;
@@ -89,11 +89,30 @@
     renderDossier();
   }
 
+  function renderChoiceRow(n, arc, done) {
+    var pickedId = arc.nodeChoices && arc.nodeChoices[n.id];
+    return '<div class="arc-choice-grid">' + n.choices.map(function (ch) {
+      var isPicked = done && pickedId === ch.id;
+      var seenChoice = arc.seenDialogIds.indexOf(n.id + ":" + ch.id) >= 0;
+      var disabledAttr = done ? " disabled" : "";
+      var cls = "arc-choice-btn" + (isPicked ? " is-picked" : "") + (done && !isPicked ? " is-dim" : "");
+      return '<button type="button" class="' + cls + '" data-arc-node="' + esc(n.id) + '" data-arc-choice="' + esc(ch.id) + '"' + disabledAttr + '>' +
+        '<div class="arc-choice-head">' +
+          '<span class="arc-choice-label">' + esc(ch.label) + '</span>' +
+          '<span class="arc-choice-meta">' + esc(ch.tag || "") + ' · 耗 ' + esc(ch.dayCost) + ' 日' + (isPicked ? ' · 已选' : (!done && seenChoice ? ' · 已读' : '')) + '</span>' +
+        '</div>' +
+        '<div class="arc-choice-desc">' + esc(ch.summary) + '</div>' +
+      '</button>';
+    }).join("") + '</div>';
+  }
+
   function renderDossier() {
     var st = window.GameArc.getStatus();
     if (!st) return;
     var seg = st.segment;
     var arc = st.arc;
+    var prep = window.GameArc.getGatePrepInfo ? window.GameArc.getGatePrepInfo() : null;
+    var buildSum = window.GameArc.getBuildSummary ? window.GameArc.getBuildSummary() : null;
     var host = ensureOverlay();
 
     var bodyHtml = "";
@@ -116,6 +135,20 @@
         var kindTag = n.kind === "small_world" ? ("六道小世界 · " + (n.smallWorldName || "")) : "真实界主线";
         var origTag = n.isOriginal ? '<span class="arc-node-tag is-original">同人原创</span>' : "";
         var seenTag = (!done && seen) ? '<span class="arc-node-tag is-seen">已读可快进</span>' : "";
+        var hasChoices = Array.isArray(n.choices) && n.choices.length > 0;
+        if (hasChoices) {
+          return '<div class="arc-node-row is-branching">' +
+            '<div class="arc-node-info">' +
+              '<div class="arc-node-head">' +
+                '<span class="arc-node-name">' + esc(n.title) + '</span>' +
+                '<span class="arc-node-tag">' + esc(kindTag) + '</span>' +
+                origTag + seenTag +
+              '</div>' +
+              '<p class="arc-node-desc">' + esc(n.summary) + '</p>' +
+              renderChoiceRow(n, arc, done) +
+            '</div>' +
+          '</div>';
+        }
         var rParts = [];
         if (n.rewards) {
           if (n.rewards.silver) rParts.push("银两 +" + n.rewards.silver);
@@ -139,6 +172,36 @@
         '</div>';
       }).join("");
 
+      var buildBarHtml = "";
+      if (seg.volume === 1 && buildSum) {
+        buildBarHtml =
+          '<div class="arc-build-bar">' +
+            '<div class="arc-build-info">' +
+              '<span class="arc-build-title">战前构筑整备</span>' +
+              '<span class="arc-build-current">兵刃：' + esc(buildSum.weapon) + ' · 防具：' + esc(buildSum.armor) + ' · 运功：' + esc(buildSum.techniques.length ? buildSum.techniques.join(" / ") : "基础桩功") + '</span>' +
+            '</div>' +
+            '<div class="arc-build-actions">' +
+              '<button type="button" class="arc-btn" data-arc-build="blade">装配 · 刚猛刀路</button>' +
+              '<button type="button" class="arc-btn" data-arc-build="zen">装配 · 禅门稳守</button>' +
+            '</div>' +
+          '</div>';
+      }
+
+      var boss = seg.gateBoss || {};
+      var prepHtml = "";
+      if (prep && !st.isCompleted) {
+        var modNotes = prep.notes.length ? ('<div class="arc-prep-notes">已获战前优势：' + esc(prep.notes.join(" · ")) + '</div>') : "";
+        prepHtml =
+          '<div class="arc-prep-box is-' + esc(prep.readiness) + '">' +
+            '<div class="arc-prep-head">' +
+              '<span>段末硬关 · <strong>' + esc(boss.title || boss.name) + '</strong></span>' +
+              '<span class="arc-prep-badge is-' + esc(prep.readiness) + '">' + esc(prep.readinessLabel) + '</span>' +
+            '</div>' +
+            (boss.tacticHint ? '<p class="arc-prep-hint">破局提示：' + esc(boss.tacticHint) + '</p>' : '') +
+            modNotes +
+          '</div>';
+      }
+
       bodyHtml =
         '<div class="arc-meta-row">' +
           '<span>剩余期限 <strong>' + esc(st.remainingDays) + ' / ' + esc(st.totalDays) + ' 日</strong></span>' +
@@ -149,15 +212,20 @@
         '</div>' +
         '<p class="arc-brief">' + esc(seg.brief) + '</p>' +
         (lastDialogNote ? '<div class="arc-dialog-box">' + esc(lastDialogNote) + '</div>' : '') +
+        buildBarHtml +
         '<div>' +
-          '<h3 class="arc-section-title">本段目标清单（完成 ' + esc(st.completedCount) + ' / ' + esc(st.totalNodes) + '，满 ' + esc(st.minNodesRequired) + ' 项可提前应战硬关）</h3>' +
+          '<h3 class="arc-section-title">本段目标清单（完成 ' + esc(st.completedCount) + ' / ' + esc(st.totalNodes) + '，建议满 ' + esc(st.minNodesRequired) + ' 项再战硬关）</h3>' +
           '<div class="arc-node-list">' + nodesHtml + '</div>' +
-        '</div>';
+        '</div>' +
+        prepHtml;
     }
 
-    var boss = seg.gateBoss || {};
-    var gateBtnText = st.isCompleted ? "查看终章结算" : ("提前应战 · " + (boss.title || "段末硬关"));
-    var gateDisabled = !st.isCompleted && !st.canChallengeGate ? " disabled" : "";
+    var bossFoot = seg.gateBoss || {};
+    var isRiskyRush = !st.isCompleted && !st.canChallengeGate;
+    var gateBtnText = st.isCompleted
+      ? "查看终章结算"
+      : (isRiskyRush ? ("强冲硬关（极险）· " + (bossFoot.name || "强敌")) : ("应战硬关 · " + (bossFoot.title || "段末硬关")));
+    var gateBtnCls = isRiskyRush ? "arc-btn-danger" : "arc-btn-primary";
     var gateAct = st.isCompleted ? "show-ending" : "challenge-gate";
 
     host.innerHTML =
@@ -169,14 +237,19 @@
           '</div>' +
           '<button type="button" class="arc-close-btn" data-arc-act="close">收卷</button>' +
         '</header>' +
-        '<nav class="arc-tabs" aria-label="卷宗页签">' +
-          '<button type="button" class="arc-tab ' + (activeTab === "current" ? "is-active" : "") + '" data-arc-tab="current">本段大考</button>' +
-          '<button type="button" class="arc-tab ' + (activeTab === "overview" ? "is-active" : "") + '" data-arc-tab="overview">一至五卷总览（10 段）</button>' +
+        '<nav class="arc-tabs">' +
+          '<button type="button" class="arc-tab' + (activeTab === "current" ? ' is-active' : '') + '" data-arc-tab="current">本段卷宗</button>' +
+          '<button type="button" class="arc-tab' + (activeTab === "overview" ? ' is-active' : '') + '" data-arc-tab="overview">一至五卷总览</button>' +
         '</nav>' +
         '<div class="arc-panel-body">' + bodyHtml + '</div>' +
-        '<footer class="arc-panel-foot">' +
-          '<div class="arc-gate-note">段末硬关：' + esc(boss.name || "") + '（' + esc(boss.realm || seg.targetRealm) + '）' + (boss.isOriginal ? " · 同人原创" : "") + ' — ' + esc(boss.minPowerHint || "") + '</div>' +
-          '<button type="button" class="arc-btn-primary" data-arc-act="' + gateAct + '"' + gateDisabled + '>' + esc(gateBtnText) + '</button>' +
+        '<footer class="arc-gate-footer">' +
+          '<div class="arc-gate-hint">' +
+            '<strong>段末大考：' + esc(bossFoot.title || "") + '（' + esc(bossFoot.name || "") + '）</strong><br>' +
+            esc(bossFoot.minPowerHint || "完成本段前置节点后即可应战，胜后进入段间跳时。") +
+          '</div>' +
+          '<div class="arc-gate-actions">' +
+            '<button type="button" class="' + gateBtnCls + '" data-arc-act="' + gateAct + '">' + esc(gateBtnText) + '</button>' +
+          '</div>' +
         '</footer>' +
       '</div>';
     host.hidden = false;
@@ -191,22 +264,23 @@
         '<div class="arc-ceremony-top">' +
           '<div class="arc-vertical-vol">' + esc(tr.toVolumeLabel || "光阴流转") + '</div>' +
           '<div class="arc-ceremony-heading">' +
-            '<div class="arc-duration-label">' + esc(tr.durationLabel) + ' · 跳时 ' + esc(tr.skipDays) + ' 日</div>' +
+            '<div class="arc-duration-label">' + esc(tr.fromCode) + ' ' + esc(tr.fromTitle) + ' 大捷 · ' + esc(tr.durationLabel) + '</div>' +
             '<h2 class="arc-hero-title">' + esc(tr.title) + '</h2>' +
             '<p class="arc-hero-sub">' + esc(tr.subtitle) + '</p>' +
           '</div>' +
           '<span class="arc-seal">' + esc(tr.sealText || "段毕") + '</span>' +
         '</div>' +
-        (tr.victoryText ? '<p class="arc-narrative">' + esc(tr.victoryText) + '</p>' : '') +
+        '<p class="arc-narrative">' + esc(tr.victoryText) + '</p>' +
         '<p class="arc-narrative">' + esc(tr.narrative) + '</p>' +
         '<div class="arc-brief-grid">' +
           '<div class="arc-stat-cell"><span class="arc-stat-label">当前境界</span><span class="arc-stat-val">' + esc(tr.realm) + '</span></div>' +
           '<div class="arc-stat-cell"><span class="arc-stat-label">天地人榜</span><span class="arc-stat-val">' + esc(tr.rankText) + '</span></div>' +
           '<div class="arc-stat-cell"><span class="arc-stat-label">下一段起点</span><span class="arc-stat-val">' + esc(tr.nextStartPoiName) + '</span></div>' +
         '</div>' +
-        (tr.countdownNotice ? '<p class="arc-narrative">下段预告：' + esc(tr.countdownNotice) + '</p>' : '') +
+        (tr.rewardSummary ? '<p class="arc-node-reward">过关结算：' + esc(tr.rewardSummary) + '</p>' : '') +
+        (tr.countdownNotice ? '<p class="arc-dialog-box">下段预告：' + esc(tr.countdownNotice) + '</p>' : '') +
         '<div class="arc-ceremony-actions">' +
-          '<button type="button" class="arc-btn-primary" data-arc-act="confirm-transition">启程赴约 · 进入 ' + esc(tr.toCode) + ' ' + esc(tr.toTitle) + '</button>' +
+          '<button type="button" class="arc-btn-primary" data-arc-act="confirm-transition">启程前往 ' + esc(tr.nextStartPoiName) + ' · 开启 ' + esc(tr.toCode) + '</button>' +
         '</div>' +
       '</div>';
     host.hidden = false;
@@ -227,7 +301,7 @@
             '<h2 class="arc-hero-title">此局未竟 · 重历本段</h2>' +
             '<p class="arc-hero-sub">仅回滚本段开段检查点，绝不牵连前卷进度</p>' +
           '</div>' +
-          '<span class="arc-seal">重历</span>' +
+          '<span class="arc-seal">败走</span>' +
         '</div>' +
         '<p class="arc-narrative">' + esc(failure.message) + '</p>' +
         '<div class="arc-brief-grid">' +
@@ -235,7 +309,7 @@
           '<div class="arc-stat-cell"><span class="arc-stat-label">保留武学图谱</span><span class="arc-stat-val">' + esc(arc ? arc.unlockedManualCodex.length : 0) + ' 卷</span></div>' +
           '<div class="arc-stat-cell"><span class="arc-stat-label">历练悟性补贴</span><span class="arc-stat-val">重历 +1（上限 +8）</span></div>' +
         '</div>' +
-        '<p class="arc-narrative">提示：重历后天数与角色状态恢复至本段起点，已领过的一次性机缘不重复发放，但已见图谱与已读跳过均完整保留。</p>' +
+        '<p class="arc-narrative">提示：重历后天数与角色状态恢复至本段起点，可改走另一条分支与构筑路线；已见图谱与已读跳过均完整保留。</p>' +
         '<div class="arc-ceremony-actions">' +
           '<button type="button" class="arc-btn-danger" data-arc-act="retry-segment">重历本段（' + esc(failure.code) + '）</button>' +
         '</div>' +
@@ -316,11 +390,22 @@
       renderDossier();
       return;
     }
+    var buildBtn = e.target.closest("[data-arc-build]");
+    if (buildBtn) {
+      var br = window.GameArc.applyBuildPreset(buildBtn.dataset.arcBuild);
+      if (br && br.ok) {
+        toast("已整备「" + br.label + "」" + (br.equippedNames.length ? ("：" + br.equippedNames.join(" / ")) : "（当前行囊暂无更多匹配武学）"));
+        refreshShell();
+        if (currentView === "dossier") renderDossier();
+      }
+      return;
+    }
     var nodeBtn = e.target.closest("[data-arc-node]");
     if (nodeBtn) {
-      var res = window.GameArc.advanceNode(nodeBtn.dataset.arcNode);
+      var res = window.GameArc.advanceNode(nodeBtn.dataset.arcNode, nodeBtn.dataset.arcChoice || undefined);
       if (res && res.ok) {
-        lastDialogNote = (res.wasSeen ? "【已读快进】" : "") + (res.node.dialog || res.node.summary) +
+        var prefix = (res.wasSeen ? "【已读快进】" : "") + (res.choice ? ("【" + res.choice.label + "】") : "");
+        lastDialogNote = prefix + (res.dialog || res.node.summary) +
           (res.rewardInfo && res.rewardInfo.summary ? ("（" + res.rewardInfo.summary + "）") : "");
         toast("完成「" + res.node.title + "」" + (res.rewardInfo && res.rewardInfo.summary ? (" · " + res.rewardInfo.summary) : ""));
         refreshShell();
@@ -341,6 +426,7 @@
       var r = window.GameArc.retryCurrentSegment();
       closeOverlay();
       lastDialogNote = "";
+      if (window.GameRouter && window.GameRouter.go) window.GameRouter.go("map");
       refreshShell();
       if (r && r.ok) {
         toast("已重历 " + r.segment.code + " · 已读与武学图谱完整保留" + (r.wuxingGain ? "，悟性 +1" : ""));
@@ -349,6 +435,7 @@
       var trRes = window.GameArc.confirmTransition();
       closeOverlay();
       lastDialogNote = "";
+      if (window.GameRouter && window.GameRouter.go) window.GameRouter.go("map");
       refreshShell();
       if (trRes && trRes.ok) {
         toast("已启程至 " + trRes.segment.startPoiName + " · 开启 " + trRes.segment.code + " " + trRes.segment.title);
