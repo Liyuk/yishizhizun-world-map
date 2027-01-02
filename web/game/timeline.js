@@ -129,16 +129,18 @@
   function isChapterMet(s, ch) {
     if (!s || !ch) return false;
     var hist = s.missionHistory || {};
-    if (ch.requiredQuestId && hist[ch.requiredQuestId]) return true;
-    var rIdx = realmIndexOf(s.realm);
-    if (ch.index === 0) {
-      if (rIdx >= 1) return true;
-      var acuCount = Array.isArray(s.acupoints) ? s.acupoints.length : 0;
-      var shaolinDone = ["m_shaolin_00", "m_shaolin_01", "m_shaolin_02", "m_shaolin_03", "m_shaolin_04"].filter(function (id) {
-        return !!hist[id];
-      }).length;
-      return (acuCount >= 6 && shaolinDone >= 3) || shaolinDone >= 4;
+    if (ch.requiredQuestId) {
+      if (hist[ch.requiredQuestId]) return true;
+      if (ch.index === 0) {
+        var acuCount = Array.isArray(s.acupoints) ? s.acupoints.length : 0;
+        var shaolinDone = ["m_shaolin_00", "m_shaolin_01", "m_shaolin_02", "m_shaolin_03", "m_shaolin_04"].filter(function (id) {
+          return !!hist[id];
+        }).length;
+        return (acuCount >= 6 && shaolinDone >= 4);
+      }
+      return false;
     }
+    var rIdx = realmIndexOf(s.realm);
     return rIdx >= (ch.recommendedRealmIdx || 1);
   }
 
@@ -394,6 +396,20 @@
     });
 
     var nextStage = Math.max(Number(s.storyStage) || 0, Number(nextCh.stage) || 1);
+    var curChObj = getChapter(tl.chapterIndex); var prevRes = curChObj && tl.chapterResults && tl.chapterResults[curChObj.id];
+    var wasDegraded = prevRes && prevRes.outcome === "degraded";
+    var maxHpVal = Number(s.maxHp) || 100;
+    var maxQiVal = Number(s.maxQi) || 100;
+    var capRatioHp = wasDegraded ? 0.72 : 0.85;
+    var capRatioQi = wasDegraded ? 0.70 : 0.85;
+    var restedHp = wasDegraded
+      ? Math.min(Math.round(maxHpVal * capRatioHp), Math.max(Number(s.hp) || 1, Math.round(maxHpVal * 0.65)))
+      : Math.max(Number(s.hp) || 1, Math.round(maxHpVal * capRatioHp));
+    var restedQi = wasDegraded
+      ? Math.min(Math.round(maxQiVal * capRatioQi), Math.max(Number(s.qi) || 1, Math.round(maxQiVal * 0.65)))
+      : Math.max(Number(s.qi) || 1, Math.round(maxQiVal * capRatioQi));
+    var restedOuter = wasDegraded ? Math.min(72, Math.max(Number(s.outerHp) || 65, 65)) : Math.max(Number(s.outerHp) || 85, 85);
+    var restedInner = wasDegraded ? Math.min(70, Math.max(Number(s.innerHp) || 65, 65)) : Math.max(Number(s.innerHp) || 85, 85);
     api.set({
       calendar: nextCal,
       weather: nextWeather,
@@ -401,8 +417,10 @@
       karma: nextKarma,
       bounty: nextBounty,
       companions: nextCompanions,
-      hp: Number(s.maxHp) || s.hp,
-      qi: Number(s.maxQi) || s.qi,
+      hp: restedHp,
+      qi: restedQi,
+      outerHp: restedOuter,
+      innerHp: restedInner,
       timeline: nextTl
     });
 
@@ -465,16 +483,32 @@
     var outcome = met ? "met" : "degraded";
     var cfg = met ? ch.onMet : ch.onDegraded;
 
-    var nextMerit = Math.max(0, (Number(s.merit) || 0) + (Number(cfg.merit) || 0));
-    var nextSilver = Math.max(0, (Number(s.silver) || 0) + (Number(cfg.silver) || 0));
+    var meritGrant = met ? (Number(cfg.merit) || 0) : 0;
+    var silverGrant = met ? (Number(cfg.silver) || 0) : 0;
+    var repLoss = met ? 0 : Math.max(0, Number(cfg.reputationLoss) || 10);
+    var nextMerit = Math.max(0, (Number(s.merit) || 0) + meritGrant);
+    var nextSilver = Math.max(0, (Number(s.silver) || 0) + silverGrant);
+    var nextRep = Math.max(-100, (Number(s.reputation) || 0) - repLoss);
+    var nextFactionRep = Object.assign({}, s.factionRep || {});
     var nextHp = Number(s.hp) || 100;
+    var nextOuterHp = Number(s.outerHp) || 100;
+    var nextInnerHp = Number(s.innerHp) || 100;
     var nextCompanions = Object.assign({}, s.companions || {});
     var nextFlags = Object.assign({}, s.storyFlags || {});
     var nextStage = Number(s.storyStage) || 1;
+    var ratio = Number(cfg.hpRatio) || 0.7;
 
     if (!met) {
-      var ratio = Number(cfg.hpRatio) || 0.7;
       nextHp = Math.max(1, Math.round((Number(s.maxHp) || nextHp) * ratio));
+      nextOuterHp = Math.max(25, Math.round(100 * ratio));
+      nextInnerHp = Math.max(25, Math.round(100 * Math.max(0.55, ratio - 0.04)));
+      if (repLoss > 0) {
+        var sectKey = s.sectId || "fac_shaolin";
+        nextFactionRep[sectKey] = (Number(nextFactionRep[sectKey]) || 0) - repLoss;
+        if (nextFactionRep.fac_dajin != null && sectKey !== "fac_dajin") {
+          nextFactionRep.fac_dajin = (Number(nextFactionRep.fac_dajin) || 0) - Math.ceil(repLoss * 0.5);
+        }
+      }
       (s.partyIds || []).forEach(function (cid) {
         if (nextCompanions[cid]) {
           var c = Object.assign({}, nextCompanions[cid]);
@@ -498,14 +532,21 @@
     nextResults[ch.id] = {
       outcome: outcome,
       resolvedDay: curDay,
-      realmIdx: realmIndexOf(s.realm)
+      realmIdx: realmIndexOf(s.realm),
+      meritGranted: meritGrant,
+      silverGranted: silverGrant,
+      reputationLoss: repLoss
     };
     var nextTl = Object.assign({}, tl, { chapterResults: nextResults, lastCheckedDay: curDay });
 
     api.set({
       merit: nextMerit,
       silver: nextSilver,
+      reputation: nextRep,
+      factionRep: nextFactionRep,
       hp: nextHp,
+      outerHp: nextOuterHp,
+      innerHp: nextInnerHp,
       companions: nextCompanions,
       storyFlags: nextFlags,
       storyStage: nextStage,
@@ -519,7 +560,9 @@
     var karmaEst = skipCfg ? Math.min(Number(s.karma) || 0, Math.floor(skipCfg.skipDays / 90) * (Number(DATA.karmaDecayPer90Days) || 5)) : 0;
 
     var summaryLines = [
-      (met ? "圆满入局奖励：善功 +" : "勉强应对结算：善功 +") + cfg.merit + "，银两 +" + cfg.silver + (met ? "" : "（气血与声望略有折损，主线照常推进）")
+      met
+        ? ("圆满入局奖励：善功 +" + meritGrant + "，银两 +" + silverGrant)
+        : ("大限未竟 · 勉强应劫：取消圆满赏格（善功 +0，银两 +0），江湖声望 -" + repLoss + "，气血折损至 " + Math.round(ratio * 100) + "% 并留有应劫内伤")
     ];
     if (skipCfg) {
       summaryLines.push("江湖游历：原著群侠修为按新阶段上限同步推进");
@@ -817,6 +860,7 @@
     handleDayPass: handleDayPass,
     handleQuestEvent: handleQuestEvent,
     triggerChapterResolution: triggerChapterResolution,
+    applyTimeSkip: applyTimeSkip,
     applyTimeSkip: applyTimeSkip,
     resolveDeathMissionFailure: resolveDeathMissionFailure,
     registerPlugin: registerPlugin

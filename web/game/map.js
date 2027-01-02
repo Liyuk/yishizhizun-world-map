@@ -22,6 +22,7 @@
   let overlayLayer = null;
   let routeLayer = null;
   let poiLayer = null;
+  let fogLayer = null;
   let l2Layer = null;
   let foeLayer = null;
   let inited = false;
@@ -281,33 +282,254 @@
     return L.latLngBounds(pxToLL(0, SUB_H), pxToLL(SUB_W, 0));
   }
 
+
+  /* =========================================================
+   * Map zoom limits, zoom bar, and place-name LOD + overlap culling
+   * ========================================================= */
+  const MapZoomBar = L.Control.extend({
+    options: { position: "bottomleft" },
+    onAdd: function () {
+      const box = L.DomUtil.create("div", "map-zoom-bar");
+      box.setAttribute("role", "group");
+      box.setAttribute("aria-label", "地图缩放");
+      box.innerHTML =
+        '<button type="button" class="map-zoom-btn" data-zoom="in" title="放大（滚轮向上 / 双击 / +）" aria-label="放大">+</button>' +
+        '<button type="button" class="map-zoom-btn" data-zoom="out" title="缩小（滚轮向下 / −）" aria-label="缩小">−</button>' +
+        '<button type="button" class="map-zoom-btn map-zoom-home" data-zoom="home" title="居中：回到当前所在据点" aria-label="居中">◎</button>';
+      L.DomEvent.disableClickPropagation(box);
+      L.DomEvent.disableScrollPropagation(box);
+      L.DomEvent.on(box, "dblclick", L.DomEvent.stopPropagation);
+      box.addEventListener("click", (ev) => {
+        const btn = ev.target.closest("button[data-zoom]");
+        if (!btn || !map) return;
+        const act = btn.dataset.zoom;
+        if (act === "in") map.zoomIn(0.5);
+        else if (act === "out") map.zoomOut(0.5);
+        else recenterMap();
+      });
+      return box;
+    },
+  });
+
+  const LOCAL_ZOOM_BOOST = 1.15;
+
+  function focusCurrentPoi(animate) {
+    if (!map || viewMode !== "real") return;
+    const s = state();
+    const cur = poiById(s.currentPoiId) || poiById("poi_shaolin") || realPois()[0];
+    const targetZoom = Math.min(map.getMaxZoom(), Math.max(map.getMinZoom() + 0.15, map.getZoom()));
+    if (cur) {
+      map.setView(proj().pxToLL(cur.x, cur.y), targetZoom, { animate: Boolean(animate) });
+    } else {
+      map.setView(fullBounds().getCenter(), map.getMinZoom() + 0.15, { animate: Boolean(animate) });
+    }
+  }
+
+  function recenterMap() {
+    if (!map) return;
+    if (viewMode === "L2") {
+      const b = l2Bounds();
+      const fitZoom = map.getBoundsZoom(b, false, [28, 28]);
+      const minBadgeZoom = Math.log2(640 / (SUB_W * proj().SCALE_FACTOR));
+      map.setView(b.getCenter(), Math.max(fitZoom, minBadgeZoom), { animate: true });
+    } else {
+      const s = state();
+      const cur = poiById(s.currentPoiId) || poiById("poi_shaolin") || realPois()[0];
+      const z = Math.min(map.getMaxZoom(), map.getMinZoom() + 0.15);
+      if (cur) map.setView(proj().pxToLL(cur.x, cur.y), z, { animate: true });
+      else map.setView(fullBounds().getCenter(), z, { animate: true });
+    }
+  }
+
+  /* 方案 A：抬高真实界常规 minZoom（全图铺满基准 + 1.15 档），保持最多同时见 1-2 个大区的庞大尺度感，绝不缩成全景海报。 */
+  function syncZoomLimits() {
+    if (!map) return;
+    const size = map.getSize();
+    if (!size.x || !size.y) return;
+    let bounds;
+    let fit;
+    let fullFit;
+    let coverFit = null;
+    if (viewMode === "L2") {
+      bounds = l2Bounds();
+      const fitZoom = map.getBoundsZoom(bounds, false, [28, 28]);
+      const minBadgeZoom = Math.log2(640 / (SUB_W * proj().SCALE_FACTOR));
+      fit = Math.max(fitZoom, minBadgeZoom);
+      fullFit = fit;
+    } else {
+      bounds = fullBounds();
+      const { W, H } = meta();
+      const { SCALE_FACTOR } = proj();
+      const availW = Math.max(120, size.x - 36);
+      const availH = Math.max(120, size.y - 36);
+      const fitW = Math.log2(availW / (W * SCALE_FACTOR));
+      const fitH = Math.log2(availH / (H * SCALE_FACTOR));
+      fullFit = Math.min(fitW, fitH);
+      // 覆盖约束：竖屏等窄高视口下，最小缩放不得低于「铺满整个视口高度/宽度」所需级别，防止上下露白边
+      coverFit = Math.max(Math.log2(size.x / (W * SCALE_FACTOR)), Math.log2(size.y / (H * SCALE_FACTOR)));
+      fit = Math.min(map.getMaxZoom() - 0.65, Math.max(fullFit + LOCAL_ZOOM_BOOST, coverFit));
+    }
+    const snap = map.options.zoomSnap || 1;
+    fit = Math.round(fit / snap) * snap;
+    // 覆盖级别向上取整到 zoomSnap，避免四舍五入向下后重新露出白边
+    if (coverFit != null && fit < coverFit - 1e-9) fit = Math.ceil(coverFit / snap - 1e-9) * snap;
+    map.setMinZoom(fit);
+    // 真实界边界不外扩：原先 pad(0.04) 允许拖到边缘时露出界外空白（竖屏最小缩放下尤为明显）
+    map.setMaxBounds(viewMode === "L2" ? bounds.pad(0.04) : bounds);
+    if (map.getZoom() < fit - 1e-6) map.setZoom(fit, { animate: false });
+    map.__fitZoom = fit;
+    map.__fullFitZoom = Math.round(fullFit * 1000) / 1000;
+  }
+
+  function syncZoomDataset() {
+    if (!map || !root) return;
+    const host = root.querySelector("#gameMap");
+    if (!host) return;
+    host.dataset.zoom = String(Math.round(map.getZoom() * 1000) / 1000);
+    host.dataset.minZoom = String(Math.round(map.getMinZoom() * 1000) / 1000);
+    host.dataset.fullFitZoom = String(map.__fullFitZoom != null ? map.__fullFitZoom : "");
+    host.dataset.maxZoom = String(map.getMaxZoom());
+  }
+
+  function labelTierOf(p, questPoi) {
+    const s = state();
+    if (p.id === s.currentPoiId || p.id === questPoi || p.isPlayerTown) return 0;
+    const hasL2 = !!(p.has_interior && interiorOf(p.id));
+    if (hasL2 || (p.tier || 2) === 1) return 1;
+    let townTier = null;
+    try {
+      const gt = window.GameTowns;
+      const info = gt && gt.getTown ? gt.getTown(p.id, s) : null;
+      townTier = info && info.tier;
+    } catch (_) { townTier = null; }
+    if (townTier === "wild_menu") return 3;
+    if (townTier === "town_page" || townTier === "l2") return 2;
+    if (["city", "imperial_city", "sect", "clan", "port", "pass"].includes(p.category)) return 2;
+    return 3;
+  }
+
+  let labelRaf = 0;
+  function scheduleLabelLayout() {
+    if (labelRaf) return;
+    labelRaf = window.requestAnimationFrame(() => {
+      labelRaf = 0;
+      layoutPoiLabels();
+    });
+  }
+
+  function rectsOverlap(a, b, pad) {
+    return !(a.right + pad <= b.left || b.right + pad <= a.left || a.bottom + pad <= b.top || b.bottom + pad <= a.top);
+  }
+
+  function layoutPoiLabels() {
+    if (!map || !root || viewMode !== "real") return;
+    const host = root.querySelector("#gameMap");
+    if (!host) return;
+    const markers = Array.from(host.querySelectorAll(".leaflet-marker-icon[data-label-tier]"));
+    if (!markers.length) return;
+    const fit = typeof map.__fitZoom === "number" ? map.__fitZoom : map.getMinZoom();
+    const rel = map.getZoom() - fit;
+    // 方案 A 局部视野下 LOD 区间：远景 Tier 0/1，中景加 Tier 2，近景全开，同时做 3px 碰撞避让；未揭开云雾区隐藏次要地名
+    const maxTier = rel < 0.30 ? 1 : rel < 0.70 ? 2 : 3;
+    host.dataset.labelBand = maxTier === 1 ? "far" : maxTier === 2 ? "mid" : "near";
+    const view = host.getBoundingClientRect();
+    const items = [];
+    markers.forEach((el, idx) => {
+      el.classList.remove("is-label-culled", "is-label-lod");
+      const tier = Number(el.dataset.labelTier || 3);
+      const label = el.querySelector(".game-poi-label");
+      if (!label) return;
+      items.push({ el, label, tier, idx });
+    });
+    items.sort((a, b) => (a.tier - b.tier) || (a.idx - b.idx));
+    const placed = [];
+    let shown = 0;
+    items.forEach((it) => {
+      if (it.el.dataset.fogged === "1" && it.tier >= 2) {
+        it.el.classList.add("is-label-lod");
+        return;
+      }
+      if (it.tier > maxTier && it.tier !== 0) {
+        it.el.classList.add("is-label-lod");
+        return;
+      }
+      const r = it.label.getBoundingClientRect();
+      const inView = r.right > view.left && r.left < view.right && r.bottom > view.top && r.top < view.bottom;
+      if (!inView) return;
+      const hit = it.tier !== 0 && placed.some((q) => rectsOverlap(r, q, 3));
+      if (hit) {
+        it.el.classList.add("is-label-culled");
+        return;
+      }
+      placed.push(r);
+      shown += 1;
+    });
+    host.dataset.visibleLabels = String(shown);
+  }
+
   function ensureMap() {
     if (map || typeof L === "undefined") return;
     map = L.map("gameMap", {
       crs: L.CRS.Simple,
       minZoom: 0,
-      maxZoom: 4.6,
+      maxZoom: 5.4,
       zoomSnap: 0.05,
       zoomDelta: 0.35,
+      wheelPxPerZoomLevel: 90,
       attributionControl: false,
       zoomControl: false,
-      doubleClickZoom: false,
+      scrollWheelZoom: true,
+      doubleClickZoom: true,
+      keyboard: true,
+      touchZoom: true,
+      maxBoundsViscosity: 1.0,
     });
-    L.control.zoom({ position: "bottomleft" }).addTo(map);
+    new MapZoomBar().addTo(map);
+    // 键盘 +/-：Leaflet 只在地图容器获得焦点时响应；点过缩放钮或 HUD 后焦点不在地图上，这里在大地图场景激活时统一接管
+    document.addEventListener("keydown", (ev) => {
+      if (!map || !root || !root.classList.contains("is-active")) return;
+      if (ev.ctrlKey || ev.metaKey || ev.altKey || ev.defaultPrevented) return;
+      const t = ev.target;
+      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
+      if (t === map.getContainer()) return;
+      if (document.querySelector("dialog[open]") || document.querySelector(".title-screen.is-open")) return;
+      const modal = document.getElementById("eventModal");
+      if (modal && modal.getAttribute("aria-hidden") === "false") return;
+      if (ev.key === "+" || ev.key === "=") { ev.preventDefault(); map.zoomIn(); }
+      else if (ev.key === "-" || ev.key === "_") { ev.preventDefault(); map.zoomOut(); }
+    });
+    map.on("zoomend moveend viewreset resize", scheduleLabelLayout);
+    map.on("zoomend", syncZoomDataset);
+    window.addEventListener("resize", () => {
+      if (!map) return;
+      window.setTimeout(() => {
+        map.invalidateSize();
+        syncZoomLimits();
+        scheduleLabelLayout();
+      }, 60);
+    });
     overlayLayer = L.layerGroup().addTo(map);
     routeLayer = L.layerGroup().addTo(map);
     poiLayer = L.layerGroup().addTo(map);
+    fogLayer = L.layerGroup().addTo(map);
     l2Layer = L.layerGroup().addTo(map);
     foeLayer = L.layerGroup().addTo(map);
-    map.fitBounds(fullBounds(), { padding: [18, 18], animate: false });
     fittedReal = true;
+    syncZoomLimits();
+    const initPoi = poiById(state().currentPoiId) || poiById("poi_shaolin") || realPois()[0];
+    const initZoom = Math.min(map.getMaxZoom(), map.getMinZoom() + 0.15);
+    map.setView(initPoi ? proj().pxToLL(initPoi.x, initPoi.y) : fullBounds().getCenter(), initZoom, { animate: false });
     drawRealWorld();
+    syncZoomDataset();
+    scheduleLabelLayout();
   }
 
-  function clearPlayLayers() {
+  function clearPlayLayers(opts) {
     if (overlayLayer) overlayLayer.clearLayers();
     if (routeLayer) routeLayer.clearLayers();
     if (poiLayer) poiLayer.clearLayers();
+    // 真实界重绘时保留已挂载的云雾 SVG，避免销毁重建打断 0.9s 渐隐过渡
+    if (fogLayer && !(opts && opts.keepFog)) fogLayer.clearLayers();
     if (l2Layer) l2Layer.clearLayers();
     if (foeLayer) foeLayer.clearLayers();
   }
@@ -334,7 +556,7 @@
       requiredRealmIdx: 1,
       requiredRealmName: "开窍",
       lore: "诸天万界散落于无垠星海，唯凭六道轮回光柱敕令或「开窍」以上大修破界而入。可通过右下「六道轮回」光柱接取诸天小世界任务。",
-      pos: (W, H) => [W * 0.94, H * 0.08]
+      pos: (W, H) => [W * 0.85, H * 0.21]
     },
     {
       id: "underworld",
@@ -347,6 +569,49 @@
       pos: (W, H) => [W * 0.50, H * 0.95]
     }
   ];
+
+
+  /* 诸天星海入口：复刻舆图原版「浑天仪轨·星海透镜」古铜齿轮 + 刻度星环边框（只读参照 web/app.js，不改舆图） */
+  function buildCosmosBezelSvg() {
+    const gearTeeth = [];
+    for (let i = 0; i < 40; i++) {
+      const deg = i * 9;
+      gearTeeth.push('<rect x="117.6" y="4" width="4.8" height="' + (i % 5 === 0 ? 11 : 7) + '" rx="0.8" transform="rotate(' + deg + ' 120 120)" fill="' + (i % 5 === 0 ? "#e6be72" : "#9c7440") + '" stroke="#2c1d10" stroke-width="0.6"/>');
+    }
+    const ticks = [];
+    for (let i = 0; i < 72; i++) {
+      const deg = i * 5;
+      const major = i % 6 === 0;
+      ticks.push('<line x1="120" y1="' + (major ? 22 : 25) + '" x2="120" y2="30" transform="rotate(' + deg + ' 120 120)" stroke="' + (major ? "#9fd0ff" : "#d8b068") + '" stroke-width="' + (major ? 1.8 : 0.9) + '" opacity="' + (major ? 0.95 : 0.65) + '"/>');
+    }
+    return '<svg class="game-portal-bezel bezel-cosmos" viewBox="0 0 240 240" aria-hidden="true">' +
+      '<defs><linearGradient id="gameBcBronze" x1="0%" y1="0%" x2="100%" y2="100%">' +
+      '<stop offset="0%" stop-color="#f0cb82"/><stop offset="40%" stop-color="#9b6e35"/><stop offset="78%" stop-color="#5b3e1d"/><stop offset="100%" stop-color="#d2a458"/>' +
+      '</linearGradient></defs>' +
+      '<g class="astro-outer">' + gearTeeth.join("") +
+      '<circle cx="120" cy="120" r="103" fill="none" stroke="url(#gameBcBronze)" stroke-width="8"/>' +
+      '<circle cx="120" cy="120" r="107" fill="none" stroke="#f5dc9f" stroke-width="1.2" opacity="0.85"/>' +
+      '<circle cx="120" cy="120" r="99" fill="none" stroke="#2d1f12" stroke-width="1.6"/></g>' +
+      '<g class="astro-mid">' +
+      '<circle cx="120" cy="120" r="94" fill="none" stroke="#182238" stroke-opacity="0.78" stroke-width="10"/>' +
+      '<circle cx="120" cy="120" r="98" fill="none" stroke="url(#gameBcBronze)" stroke-width="1.5"/>' +
+      '<circle cx="120" cy="120" r="89" fill="none" stroke="#85c1ff" stroke-width="1.2" stroke-dasharray="6 4 2 4" opacity="0.85"/>' +
+      ticks.join("") + '</g>' +
+      '<g class="astro-inner" fill="none">' +
+      '<ellipse cx="120" cy="120" rx="82" ry="30" transform="rotate(28 120 120)" stroke="#8ec8ff" stroke-width="1" stroke-dasharray="5 5" opacity="0.62"/>' +
+      '<ellipse cx="120" cy="120" rx="82" ry="30" transform="rotate(-34 120 120)" stroke="#d9b468" stroke-width="1" opacity="0.52"/>' +
+      '<circle cx="120" cy="120" r="81" stroke="url(#gameBcBronze)" stroke-width="2" stroke-dasharray="16 8"/></g>' +
+      '<g class="astro-static">' +
+      '<polygon points="120,0 126,18 120,14 114,18" fill="#9fd0ff" stroke="#1b2b4a" stroke-width="1"/>' +
+      '<polygon points="120,240 126,222 120,226 114,222" fill="#9fd0ff" stroke="#1b2b4a" stroke-width="1"/>' +
+      '<polygon points="0,120 18,126 14,120 18,114" fill="#9fd0ff" stroke="#1b2b4a" stroke-width="1"/>' +
+      '<polygon points="240,120 222,126 226,120 222,114" fill="#9fd0ff" stroke="#1b2b4a" stroke-width="1"/>' +
+      '<circle cx="48" cy="48" r="4" fill="#a8d4ff" stroke="#2c1d10" stroke-width="1.2"/>' +
+      '<circle cx="192" cy="48" r="4" fill="#a8d4ff" stroke="#2c1d10" stroke-width="1.2"/>' +
+      '<circle cx="48" cy="192" r="4" fill="#a8d4ff" stroke="#2c1d10" stroke-width="1.2"/>' +
+      '<circle cx="192" cy="192" r="4" fill="#a8d4ff" stroke="#2c1d10" stroke-width="1.2"/></g>' +
+      '</svg>';
+  }
 
   function buildGameAstrolabeFrameSvg(W, H) {
     const ns = "http://www.w3.org/2000/svg";
@@ -452,7 +717,7 @@
     viewMode = "real";
     if (root) root.classList.remove("is-l2-mode");
     window.GameTownView?.close?.();
-    clearPlayLayers();
+    clearPlayLayers({ keepFog: true });
     const bounds = fullBounds();
     const { MAX_ZOOM } = meta();
     L.imageOverlay("../assets/v3/terrain/real_world_terrain_v3.jpg?v=703", bounds, { zIndex: 1 }).addTo(overlayLayer);
@@ -460,7 +725,7 @@
       tileSize: 256,
       minZoom: 0,
       maxNativeZoom: MAX_ZOOM,
-      maxZoom: 4.6,
+      maxZoom: 5.4,
       noWrap: true,
       bounds: bounds,
       keepBuffer: 6,
@@ -507,7 +772,10 @@
         icon: L.divIcon({
           className: "game-portal-wrap",
           html: '<div class="game-portal-medallion is-' + portal.id + '" data-portal-id="' + portal.id + '">' +
-            '<img class="game-portal-img" src="' + esc(portal.medallion) + '" alt="' + esc(portal.name) + '" draggable="false" />' +
+            (portal.id === "cosmos" ? buildCosmosBezelSvg() : "") +
+            (portal.id === "cosmos"
+              ? '<div class="game-portal-lens"><img class="game-portal-img" src="' + esc(portal.medallion) + '" alt="' + esc(portal.name) + '" draggable="false" /></div>'
+              : '<img class="game-portal-img" src="' + esc(portal.medallion) + '" alt="' + esc(portal.name) + '" draggable="false" />') +
             '<div class="game-portal-ribbon"><strong>' + esc(portal.name) + '</strong><small>' + esc(portal.sub) + '</small></div>' +
             '</div>',
           iconSize: [0, 0],
@@ -533,8 +801,17 @@
       }).addTo(routeLayer);
     });
 
+    const revealedList = (window.GameState && window.GameState.getRevealedRegions)
+      ? window.GameState.getRevealedRegions(state())
+      : ["zone_zhongzhou"];
+    const revealedSet = new Set(revealedList);
+    renderInkFogLayer(W, H, bounds, revealedSet);
+    const subAlias = { zone_qinzhou: "zone_zhongzhou", zone_ganzhou: "zone_zhongzhou", zone_ningzhou: "zone_jiangdong" };
+
     const questPoi = state().activeQuest && state().activeQuest.poiId;
     realPois().forEach((p) => {
+      const canonReg = subAlias[p.region_id] || p.region_id || "zone_zhongzhou";
+      const isFogged = !revealedSet.has(canonReg);
       const hasL2 = !!(p.has_interior && interiorOf(p.id));
       const isQuest = questPoi === p.id;
       const isHere = p.id === state().currentPoiId;
@@ -565,7 +842,19 @@
         window.GameAudio.play("click");
         selectPoi(p.id, true);
       });
+      const mel = marker.getElement();
+      if (mel) {
+        mel.dataset.poiId = p.id;
+        mel.dataset.regionId = canonReg;
+        mel.dataset.fogged = isFogged ? "1" : "0";
+        mel.classList.toggle("is-fogged", isFogged);
+        mel.dataset.labelTier = String(labelTierOf(p, questPoi));
+        if (!mel.getAttribute("title")) mel.setAttribute("title", p.name);
+      }
     });
+    syncZoomLimits();
+    syncZoomDataset();
+    scheduleLabelLayout();
 
     if (window.GameVisibleFoes && foeLayer) {
       window.GameVisibleFoes.renderLayer(map, foeLayer, { viewMode: "real", pxToLL, selectPoi });
@@ -592,6 +881,8 @@
     // Give densely placed hall badges enough room on narrow screens.
     const minBadgeZoom = Math.log2(640 / (SUB_W * proj().SCALE_FACTOR));
     map.setView(bounds.getCenter(), Math.max(fitZoom, minBadgeZoom), { animate: false });
+    syncZoomLimits();
+    syncZoomDataset();
     if (state().activeL2Id !== poiId) window.GameState.set({ activeL2Id: poiId });
     renderChrome();
   }
@@ -1082,12 +1373,135 @@
     }
   }
 
+  function buildInkFogSvg(W, H, revealedSet) {
+    const svgNS = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(svgNS, "svg");
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    svg.setAttribute("preserveAspectRatio", "none");
+    svg.setAttribute("aria-hidden", "true");
+    const defs = document.createElementNS(svgNS, "defs");
+    defs.innerHTML =
+      '<filter id="inkFogBlur" x="-15%" y="-15%" width="130%" height="130%">' +
+        '<feGaussianBlur stdDeviation="44"/>' +
+      '</filter>' +
+      '<radialGradient id="inkCloudCore" cx="50%" cy="50%" r="55%">' +
+        '<stop offset="0%" stop-color="#17201e" stop-opacity="0.78"/>' +
+        '<stop offset="52%" stop-color="#1e2a27" stop-opacity="0.62"/>' +
+        '<stop offset="82%" stop-color="#273430" stop-opacity="0.30"/>' +
+        '<stop offset="100%" stop-color="#273430" stop-opacity="0"/>' +
+      '</radialGradient>' +
+      '<radialGradient id="inkCloudMist" cx="46%" cy="48%" r="56%">' +
+        '<stop offset="0%" stop-color="#2a3833" stop-opacity="0.54"/>' +
+        '<stop offset="60%" stop-color="#1d2724" stop-opacity="0.34"/>' +
+        '<stop offset="100%" stop-color="#1a2220" stop-opacity="0"/>' +
+      '</radialGradient>';
+    svg.appendChild(defs);
+
+    const macroRegions = (DATA().regions || []).filter(r =>
+      r.plane === "real" && Array.isArray(r.zone_polygon) && r.zone_polygon.length >= 3 &&
+      !["zone_qinzhou", "zone_ganzhou", "zone_ningzhou"].includes(r.id)
+    );
+    macroRegions.forEach((r, rIdx) => {
+      const g = document.createElementNS(svgNS, "g");
+      g.setAttribute("class", "ink-fog-region" + (revealedSet.has(r.id) ? " is-revealed" : ""));
+      g.setAttribute("data-fog-region", r.id);
+      const pts = r.zone_polygon.map(([u, v]) => [W * u, H * v]);
+      let minX = W, maxX = 0, minY = H, maxY = 0;
+      pts.forEach(([x, y]) => {
+        if (x < minX) minX = x; if (x > maxX) maxX = x;
+        if (y < minY) minY = y; if (y > maxY) maxY = y;
+      });
+      const cx = (minX + maxX) / 2;
+      const cy = (minY + maxY) / 2;
+      const rw = Math.max(260, (maxX - minX) * 0.62);
+      const rh = Math.max(220, (maxY - minY) * 0.62);
+
+      // Matte polygon veil (keeps mountain/river silhouettes dimly readable underneath)
+      const poly = document.createElementNS(svgNS, "polygon");
+      poly.setAttribute("points", pts.map(([x, y]) => x.toFixed(1) + "," + y.toFixed(1)).join(" "));
+      poly.setAttribute("fill", "#1a2321");
+      poly.setAttribute("fill-opacity", "0.46");
+      poly.setAttribute("filter", "url(#inkFogBlur)");
+      g.appendChild(poly);
+
+      // Layered billowing celadon-ink cloud puffs (deterministic per region)
+      const offsets = [
+        [0, 0, 1.05, 0.95, "url(#inkCloudCore)"],
+        [-0.32, -0.22, 0.72, 0.68, "url(#inkCloudMist)"],
+        [0.34, -0.18, 0.70, 0.64, "url(#inkCloudMist)"],
+        [-0.26, 0.28, 0.74, 0.66, "url(#inkCloudMist)"],
+        [0.28, 0.24, 0.68, 0.70, "url(#inkCloudCore)"]
+      ];
+      offsets.forEach(([ox, oy, sx, sy, fill], i) => {
+        const jitter = ((rIdx * 17 + i * 31) % 11 - 5) * 0.015;
+        const el = document.createElementNS(svgNS, "ellipse");
+        el.setAttribute("cx", (cx + rw * (ox + jitter)).toFixed(1));
+        el.setAttribute("cy", (cy + rh * (oy - jitter)).toFixed(1));
+        el.setAttribute("rx", (rw * sx).toFixed(1));
+        el.setAttribute("ry", (rh * sy).toFixed(1));
+        el.setAttribute("fill", fill);
+        g.appendChild(el);
+      });
+      svg.appendChild(g);
+    });
+    return svg;
+  }
+
+  function renderInkFogLayer(W, H, bounds, revealedSet) {
+    if (!fogLayer || !map) return;
+    const mounted = fogLayer.getLayers()[0];
+    const mountedSvg = mounted && typeof mounted.getElement === "function" ? mounted.getElement() : null;
+    if (mountedSvg && mountedSvg.isConnected !== false && mountedSvg.querySelector(".ink-fog-region")) {
+      // 复用已挂载节点，原地切换 is-revealed，保留 CSS 过渡
+      mountedSvg.querySelectorAll(".ink-fog-region[data-fog-region]").forEach((g) => {
+        g.classList.toggle("is-revealed", revealedSet.has(g.dataset.fogRegion));
+      });
+    } else {
+      fogLayer.clearLayers();
+      const svgEl = buildInkFogSvg(W, H, revealedSet);
+    L.svgOverlay(svgEl, bounds, {
+      interactive: false,
+      className: "game-ink-fog-overlay",
+      zIndex: 210
+      }).addTo(fogLayer);
+    }
+    const host = root && root.querySelector("#gameMap");
+    if (host) {
+      host.dataset.revealedRegions = Array.from(revealedSet).sort().join(",");
+      host.dataset.revealedCount = String(revealedSet.size);
+    }
+  }
+
+  function refreshFog() {
+    if (!map || !root || viewMode !== "real") return;
+    const revealedList = (window.GameState && window.GameState.getRevealedRegions)
+      ? window.GameState.getRevealedRegions(state())
+      : ["zone_zhongzhou"];
+    const revealedSet = new Set(revealedList);
+    const host = root.querySelector("#gameMap");
+    if (host) {
+      host.dataset.revealedRegions = Array.from(revealedSet).sort().join(",");
+      host.dataset.revealedCount = String(revealedSet.size);
+      host.querySelectorAll(".ink-fog-region[data-fog-region]").forEach((g) => {
+        g.classList.toggle("is-revealed", revealedSet.has(g.dataset.fogRegion));
+      });
+      host.querySelectorAll(".leaflet-marker-icon[data-region-id]").forEach((el) => {
+        const isFogged = !revealedSet.has(el.dataset.regionId);
+        el.dataset.fogged = isFogged ? "1" : "0";
+        el.classList.toggle("is-fogged", isFogged);
+      });
+    }
+    scheduleLabelLayout();
+  }
+
   function refresh() { if (!map) return; if (viewMode === "real") drawRealWorld(); else if (selectedPoiId && interiorOf(selectedPoiId)) drawL2(selectedPoiId); }
 
   window.GameMap = {
     init,
     onEnter,
     refresh,
+    refreshFog,
+    focusCurrentPoi,
     selectPoi,
     flyToPoi,
     openCurrent,

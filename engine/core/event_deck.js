@@ -191,8 +191,8 @@ export function matchesConditions(cond, ctx) {
   if (typeof cond.minSwornCount === "number" && (Number(c.swornCount) || 0) < cond.minSwornCount) return false;
 
   if (typeof cond.hasMaster === "boolean" && Boolean(c.hasMaster) !== cond.hasMaster) return false;
-  if (typeof cond.hasCompanion === "boolean" && ((Number(c.partySize) || 1) > 1) !== cond.hasCompanion) return false;
-  if (typeof cond.hasCargo === "boolean" && ((Number(c.cargoQty) || 0) > 0) !== cond.hasCargo) return false;
+  if (typeof cond.hasCompanion === "boolean" && (((Number(c.partySize) || 1) > 1) || Boolean(c.hasCompanion)) !== cond.hasCompanion) return false;
+  if (typeof cond.hasCargo === "boolean" && (((Number(c.cargoQty) || 0) > 0) || Boolean(c.hasCargo)) !== cond.hasCargo) return false;
   if (typeof cond.isWanted === "boolean" && ((Number(c.bounty) || 0) > 0 || (Number(c.karma) || 0) >= 60) !== cond.isWanted) return false;
   if (typeof cond.isNight === "boolean" && Boolean(c.isNight) !== cond.isNight) return false;
   if (typeof cond.isHazardousWeather === "boolean" && Boolean(c.isHazardousWeather) !== cond.isHazardousWeather) return false;

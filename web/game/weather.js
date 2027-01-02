@@ -439,193 +439,32 @@
       locked: Boolean(opts.locked)
     };
     if (gs && gs.set) gs.set({ weather: next });
-    if (typeof window !== "undefined" && window.GameHUD && window.GameHUD.renderTopbar) {
-      window.GameHUD.renderTopbar();
-    }
+    if (gs && typeof gs.emit === "function") gs.emit("weatherChanged", next);
     syncAtmosphere();
     return next;
   }
 
-  // Lightweight Canvas Atmosphere Layer
-  var atmosState = { raf: 0, particles: [], mode: "none", lastTs: 0, canvas: null, host: null };
-
-  function reducedMotion() {
-    return typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var _atmosphereHook = null;
+  function registerAtmosphereHook(fn) {
+    _atmosphereHook = typeof fn === "function" ? fn : null;
   }
-
-  function initParticles(mode, w, h) {
-    var count = mode === "storm" ? 56 : mode === "rain" ? 36 : mode === "blizzard" ? 52 : mode === "snow" ? 32 : mode === "sandstorm" ? 48 : mode === "miasma" ? 22 : 0;
-    var arr = [];
-    for (var i = 0; i < count; i++) {
-      arr.push({
-        x: _rngNext() * w,
-        y: _rngNext() * h,
-        len: mode === "storm" ? 14 + _rngNext() * 10 : 8 + _rngNext() * 7,
-        r: mode === "miasma" ? 2.2 + _rngNext() * 3.5 : 1 + _rngNext() * 1.6,
-        vx: mode === "sandstorm" ? 4.2 + _rngNext() * 2.8 : mode === "blizzard" ? 2.4 + _rngNext() * 1.8 : mode === "storm" ? -1.4 : mode === "rain" ? -0.7 : (_rngNext() - 0.5) * 0.5,
-        vy: mode === "storm" ? 7.5 + _rngNext() * 3 : mode === "rain" ? 4.8 + _rngNext() * 2 : mode === "blizzard" ? 2.5 + _rngNext() * 1.6 : mode === "snow" ? 0.9 + _rngNext() * 0.8 : mode === "sandstorm" ? 0.9 + _rngNext() * 0.7 : -0.35 - _rngNext() * 0.35,
-        a: mode === "miasma" ? 0.14 + _rngNext() * 0.14 : 0.22 + _rngNext() * 0.28
-      });
-    }
-    return arr;
-  }
-
-  function tickAtmosphere(ts) {
-    atmosState.raf = 0;
-    var host = atmosState.host;
-    var canvas = atmosState.canvas;
-    if (!host || !canvas || atmosState.mode === "none" || reducedMotion()) return;
-    var scene = document.getElementById("scene-map");
-    if (scene && !scene.classList.contains("is-active")) return;
-
-    if (ts - atmosState.lastTs >= 40) {
-      atmosState.lastTs = ts;
-      var rect = host.getBoundingClientRect();
-      var w = Math.max(1, Math.floor(rect.width));
-      var h = Math.max(1, Math.floor(rect.height));
-      if (canvas.width !== w || canvas.height !== h) {
-        canvas.width = w;
-        canvas.height = h;
-        atmosState.particles = initParticles(atmosState.mode, w, h);
-      }
-      var ctx = canvas.getContext("2d");
-      if (ctx) {
-        ctx.clearRect(0, 0, w, h);
-        var mode = atmosState.mode;
-        var list = atmosState.particles;
-        for (var i = 0; i < list.length; i++) {
-          var p = list[i];
-          p.x += p.vx;
-          p.y += p.vy;
-          if (p.x > w + 12) p.x = -8;
-          if (p.x < -12) p.x = w + 8;
-          if (p.y > h + 12) p.y = -8;
-          if (p.y < -12) p.y = h + 8;
-
-          if (mode === "rain" || mode === "storm") {
-            ctx.strokeStyle = mode === "storm" ? "rgba(176, 198, 212, " + p.a + ")" : "rgba(164, 188, 200, " + (p.a * 0.85) + ")";
-            ctx.lineWidth = mode === "storm" ? 1.25 : 0.9;
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(p.x + p.vx * 1.6, p.y + p.len);
-            ctx.stroke();
-          } else if (mode === "sandstorm") {
-            ctx.strokeStyle = "rgba(198, 168, 118, " + (p.a * 0.9) + ")";
-            ctx.lineWidth = 1.1;
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(p.x + p.len * 0.9, p.y + 1.5);
-            ctx.stroke();
-          } else if (mode === "snow" || mode === "blizzard") {
-            ctx.fillStyle = "rgba(226, 234, 236, " + p.a + ")";
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-            ctx.fill();
-          } else if (mode === "miasma") {
-            ctx.fillStyle = "rgba(154, 126, 178, " + p.a + ")";
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-            ctx.fill();
-          }
-        }
-      }
-    }
-    atmosState.raf = requestAnimationFrame(tickAtmosphere);
-  }
-
   function syncAtmosphere(hostEl, weatherId) {
-    if (typeof document === "undefined") return;
-    var host = hostEl || document.getElementById("weatherAtmosphere");
-    if (!host) return;
-    var w = weatherId ? getDef(weatherId) : getDef(getCurrent());
-    var mode = w.particle || "none";
-    host.className = "weather-atmosphere is-" + w.id;
-    atmosState.host = host;
-
-    var canvas = host.querySelector("canvas");
-    if (!canvas) {
-      canvas = document.createElement("canvas");
-      canvas.setAttribute("aria-hidden", "true");
-      host.appendChild(canvas);
-    }
-    atmosState.canvas = canvas;
-
-    if (mode === "none" || mode === "fog" || mode === "heat" || reducedMotion()) {
-      atmosState.mode = "none";
-      if (atmosState.raf) {
-        cancelAnimationFrame(atmosState.raf);
-        atmosState.raf = 0;
-      }
-      var ctx = canvas.getContext("2d");
-      if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
-      return;
-    }
-
-    if (atmosState.mode !== mode) {
-      atmosState.mode = mode;
-      var rect = host.getBoundingClientRect();
-      atmosState.particles = initParticles(mode, Math.max(300, rect.width || 1200), Math.max(200, rect.height || 800));
-    }
-    if (!atmosState.raf) {
-      atmosState.raf = requestAnimationFrame(tickAtmosphere);
-    }
-  }
-
-  function mountDevBar() {
-    if (typeof window === "undefined" || typeof document === "undefined") return;
-    var params = new URLSearchParams(window.location.search || "");
-    if (params.get("dev") !== "1") return;
-    if (document.getElementById("weatherDevBar")) return;
-
-    var bar = document.createElement("div");
-    bar.id = "weatherDevBar";
-    bar.className = "weather-dev-bar";
-    var optsHtml = Object.values(config.weathers).map(function (w) {
-      return '<option value="' + esc(w.id) + '">' + esc(w.name) + '</option>';
-    }).join("");
-    bar.innerHTML =
-      '<span>天色调试</span>' +
-      '<select id="weatherDevSelect" aria-label="选择天气">' + optsHtml + '</select>' +
-      '<button type="button" id="weatherDevApply">锁定</button>' +
-      '<button type="button" id="weatherDevStep">+4时辰</button>';
-    document.body.appendChild(bar);
-
-    var sel = document.getElementById("weatherDevSelect");
-    var cur = getCurrent();
-    if (sel && cur) sel.value = cur.id;
-    document.getElementById("weatherDevApply").addEventListener("click", function () {
-      if (sel) setWeather(sel.value, { locked: true, remainingShichen: 8 });
-    });
-    document.getElementById("weatherDevStep").addEventListener("click", function () {
-      if (window.GameState && window.GameState.advanceTime) {
-        var curW = getCurrent();
-        if (curW && curW.locked) window.GameState.set({ weather: Object.assign({}, curW, { locked: false }) });
-        window.GameState.advanceTime(4, "dev_weather");
-        if (window.GameHUD && window.GameHUD.renderTopbar) window.GameHUD.renderTopbar();
-        syncAtmosphere();
-      }
-    });
+    if (_atmosphereHook) _atmosphereHook(hostEl, weatherId);
   }
 
   if (typeof window !== "undefined") {
-    // Load external JSON if reachable to keep data/game_weather.json as runtime source of truth
     if (typeof fetch === "function" && window.location && /^https?:/.test(window.location.protocol)) {
       fetch("../data/game_weather.json").then(function (r) {
         return r.ok ? r.json() : null;
       }).then(function (json) {
         if (json && json.weathers && json.regions) {
           loadConfig(json);
-          if (window.GameHUD && window.GameHUD.renderTopbar) window.GameHUD.renderTopbar();
+          if (window.GameState && typeof window.GameState.emit === "function") {
+            window.GameState.emit("weatherChanged", getCurrent());
+          }
           syncAtmosphere();
         }
       }).catch(function () {});
-    }
-    if (typeof document !== "undefined") {
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", mountDevBar);
-      } else {
-        mountDevBar();
-      }
     }
   }
 
@@ -651,6 +490,7 @@
     getCombatModifiers: getCombatModifiers,
     renderHudBadge: renderHudBadge,
     renderBattleBadge: renderBattleBadge,
+    registerAtmosphereHook: registerAtmosphereHook,
     syncAtmosphere: syncAtmosphere
   };
 

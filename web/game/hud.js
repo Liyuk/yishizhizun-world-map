@@ -127,7 +127,6 @@
         ${icon(period.icon)}
         <div><time>${esc(date)}</time><strong>${esc(location)}</strong></div>
         ${window.GameWeather ? window.GameWeather.renderHudBadge(s.weather, window.GameWeather.regionOfPoi(s.currentPoiId)) : ""}
-        ${window.GameTimeline ? window.GameTimeline.renderHudStrip(s) : ""}
       </div>
       <div class="hud-cluster hud-purse">
         <div class="tb-resources">
@@ -141,6 +140,7 @@
           ${action("title", "回主菜单", "exit", "hud-round")}
           <input type="range" min="0" max="1" step="0.01" value="${vol}" data-act="volume" aria-label="音量" />
         </div>
+        ${window.GameTimeline ? `<div class="hud-tracker" aria-label="行程期限">${window.GameTimeline.renderHudStrip(s)}</div>` : ""}
       </div>
       <nav class="hud-cluster hud-strip" aria-label="江湖行止">
         <button type="button" class="hud-strip-btn" data-act="inventory" title="卷册（行囊 · 功法 · 典籍 · 势力 · 任务志）">${icon("codex")}<span>卷册</span></button>
@@ -190,9 +190,58 @@
     `;
   }
 
+  function renderGuideBanner() {
+    const s = st();
+    const topbar = $("gameTopbar");
+    if (!topbar || !s) return;
+    let banner = $("gameGuideBanner");
+    const guide = (window.GameStoryDirector && window.GameStoryDirector.getProgressiveGuide)
+      ? window.GameStoryDirector.getProgressiveGuide(s)
+      : null;
+    const step = guide && guide.activeStep;
+    const inMapOrHub = s.scene === "map" || s.scene === "hub" || !s.scene;
+    if (!step || !inMapOrHub) {
+      if (banner) banner.hidden = true;
+      return;
+    }
+    if (!banner) {
+      banner = document.createElement("div");
+      banner.id = "gameGuideBanner";
+      banner.className = "guide-banner";
+      banner.setAttribute("role", "status");
+      topbar.insertAdjacentElement("afterend", banner);
+      banner.addEventListener("click", (ev) => {
+        const dismissBtn = ev.target.closest("[data-guide-dismiss]");
+        if (dismissBtn) {
+          playUi();
+          window.GameStoryDirector?.dismissGuideStep?.(dismissBtn.dataset.guideDismiss);
+          renderGuideBanner();
+          return;
+        }
+        const goBtn = ev.target.closest("[data-guide-go]");
+        if (goBtn) {
+          playUi();
+          const scene = goBtn.dataset.guideGo;
+          const tab = goBtn.dataset.guideTab || undefined;
+          const stepId = goBtn.dataset.guideStep;
+          if (stepId) window.GameStoryDirector?.dismissGuideStep?.(stepId);
+          if (scene && window.GameRouter) window.GameRouter.go(scene, tab ? { tab } : {});
+          renderGuideBanner();
+        }
+      });
+    }
+    banner.hidden = false;
+    const actionBtn = step.action ? '<button type="button" class="btn-ink btn-xs" data-guide-go="' + esc(step.action.scene) + '" data-guide-tab="' + esc(step.action.tab || "") + '" data-guide-step="' + esc(step.id) + '">' + esc(step.actionLabel || "前往") + '</button>' : "";
+    banner.innerHTML = '<span class="seal-tag gold">' + esc(step.badge) + '</span>' +
+      '<strong class="guide-banner-title">' + esc(step.title) + '</strong>' +
+      '<span class="guide-banner-body">' + esc(step.body) + '</span>' +
+      '<span class="guide-banner-actions">' + actionBtn + '<button type="button" class="btn-ghost btn-xs" data-guide-dismiss="' + esc(step.id) + '">已知晓</button></span>';
+  }
+
   function render() {
     renderTopbar();
     renderPartyDrawer();
+    renderGuideBanner();
   }
 
   function togglePartyDrawer(open) {
@@ -433,6 +482,8 @@
           toast("破境成功 · 踏入" + payload.to);
         }
       });
+      window.GameState.on("toast", (msg) => { if (msg) toast(String(msg)); });
+      window.GameState.on("audio", (sfx) => { if (sfx && window.GameAudio && window.GameAudio.play) window.GameAudio.play(sfx); });
     }
     initDevDrawer();
     render();
@@ -459,6 +510,7 @@
         <button type="button" data-dev="ohko">一刀秒杀: 关</button>
         <button type="button" data-dev="town_ready">置业就绪</button>
         <button type="button" data-dev="next_day">过 1 日</button>
+        <button type="button" data-dev="clear_fog">散尽云雾</button>
       </div>`;
     drawer.addEventListener("click", (e) => {
       if (e.target.closest("[data-dev-toggle]")) {
@@ -510,6 +562,10 @@
       } else if (act === "next_day") {
         if (gs.advanceTime) gs.advanceTime(12, "天道调试·过一日");
         toast("天道调试：已推进 1 游戏日");
+      } else if (act === "clear_fog") {
+        if (gs.revealAllRegions) gs.revealAllRegions();
+        if (window.GameMap && window.GameMap.refreshFog) window.GameMap.refreshFog();
+        toast("天道调试：真实界诸大区青烟云雾已尽数散开");
       }
       render();
     });

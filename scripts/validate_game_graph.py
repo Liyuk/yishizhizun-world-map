@@ -48,7 +48,17 @@ def main():
     rmap = {r["id"]: r for r in regions}
     pois = graph["pois"]
     pmap = {p["id"]: p for p in pois}
-    routes = graph["routes"]
+    routes = list(graph["routes"])
+    interiors_path = ROOT / "data" / "game_interiors.json"
+    if interiors_path.exists():
+        interiors_data = json.loads(interiors_path.read_text(encoding="utf-8"))
+        seen_route_ids = {r["id"] for r in routes}
+        for grt in interiors_data.get("game_routes", []):
+            if grt.get("id") in seen_route_ids:
+                continue
+            if grt.get("from") in pmap and grt.get("to") in pmap:
+                routes.append(grt)
+                seen_route_ids.add(grt["id"])
 
     errors = []
     warnings = []

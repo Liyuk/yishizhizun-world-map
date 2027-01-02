@@ -220,6 +220,13 @@ def main() -> int:
             if "../assets/" in updated:
                 leftover.append(str(f.relative_to(DIST_DIR)))
 
+    # 4b. Ship license & third-party notices alongside the static build
+    for notice_name in ("NOTICE", "LICENSE"):
+        notice_src = ROOT / notice_name
+        if notice_src.is_file():
+            total_bytes += copy_file(notice_src, DIST_DIR / notice_name)
+            file_count += 1
+
     # 5. Disable Jekyll on GitHub Pages
     (DIST_DIR / ".nojekyll").write_text("", encoding="utf-8")
     file_count += 1

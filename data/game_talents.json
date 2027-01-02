@@ -322,7 +322,7 @@
       "desc": "双臂修长有力，出招舒展，外功发力多出几分后劲。",
       "effects": {
         "bili": 1,
-        "outerAtk": 2,
+        "outerAtk": 4,
         "piercePct": 0.014
       },
       "acquireHint": "先天命格"
@@ -391,8 +391,9 @@
       "desc": "历经风霜打磨，扛击打能力远胜寻常江湖客。",
       "effects": {
         "gengu": 1,
-        "maxHp": 8,
-        "dmgReducePct": 0.01
+        "maxHp": 14,
+        "dmgReducePct": 0.01,
+        "outerAtk": 2
       },
       "acquireHint": "先天或历经十场恶战"
     },
@@ -443,8 +444,8 @@
       "desc": "足下轻灵飘忽，腾挪闪避间常令对手劈空。",
       "effects": {
         "shenfa": 2,
-        "speedPct": 0.028,
-        "dodgePct": 0.025
+        "speedPct": 0.02,
+        "dodgePct": 0.018
       },
       "acquireHint": "先天或轻功圆满领悟"
     },
@@ -514,7 +515,7 @@
       "desc": "丹田较常人宽广数分，真气浑厚绵长，护体不易枯竭。",
       "effects": {
         "zhenqi": 2,
-        "maxGuardPct": 0.049,
+        "maxGuardPct": 0.032,
         "qiRatePct": 0.035
       },
       "acquireHint": "先天命格"
@@ -583,9 +584,9 @@
       "legacyName": "玲珑心窍",
       "desc": "七窍玲珑，观人出招即知破绽，学艺事半功倍。",
       "effects": {
-        "wuxing": 2,
+        "wuxing": 1,
         "resistSealPct": 0.042,
-        "piercePct": 0.028,
+        "piercePct": 0.018,
         "meritMul": 0.08
       },
       "acquireHint": "先天命格"
@@ -725,7 +726,7 @@
         "weaponKinds": [
           "blade"
         ],
-        "weaponAtkPct": 0.049,
+        "weaponAtkPct": 0.037,
         "practiceMul": 0.12
       },
       "acquireHint": "先天命格"
@@ -853,13 +854,13 @@
       "removable": false,
       "desc": "赤手空拳亦能打出雷霆暗劲，近身缠斗极占便宜。",
       "effects": {
-        "bili": 1,
+        "bili": 0,
         "shenfa": 1,
         "weaponKinds": [
           "fist",
           "dagger"
         ],
-        "weaponAtkPct": 0.042
+        "weaponAtkPct": 0.012
       },
       "acquireHint": "先天或拳掌功法圆满"
     },
@@ -874,7 +875,7 @@
       "removable": false,
       "desc": "双掌久经沙石熬炼，外攻与护体皆有精进。",
       "effects": {
-        "outerAtk": 3,
+        "outerAtk": 5,
         "maxGuard": 6,
         "pierce": 1
       },
@@ -913,7 +914,7 @@
           "spear",
           "polearm"
         ],
-        "weaponAtkPct": 0.046,
+        "weaponAtkPct": 0.026,
         "maxGuardPct": 0.021
       },
       "acquireHint": "先天或少林棍法圆满"
@@ -1037,9 +1038,9 @@
       "desc": "护体真气凝如钟鼎，受击时反震之力令强敌生畏。",
       "effects": {
         "gengu": 2,
-        "maxGuardPct": 0.042,
-        "reflectPct": 0.021,
-        "dmgReducePct": 0.017
+        "maxGuardPct": 0.022,
+        "reflectPct": 0.014,
+        "dmgReducePct": 0.011
       },
       "acquireHint": "先天或金钟罩圆满"
     },
@@ -1341,8 +1342,8 @@
       "removable": false,
       "desc": "出手如电，抢占先机，暴击与身法速率俱佳。",
       "effects": {
-        "speedPct": 0.032,
-        "critChance": 0.017
+        "speedPct": 0.025,
+        "critChance": 0.012
       },
       "acquireHint": "先天或速胜五场领悟"
     },
@@ -1712,8 +1713,8 @@
       },
       "desc": "近身寸劲爆发，破防与外攻小幅增强。",
       "effects": {
-        "pierce": 2,
-        "outerAtk": 2,
+        "pierce": 1,
+        "outerAtk": 1,
         "bili": 1
       }
     },
@@ -1775,7 +1776,7 @@
           "polearm"
         ],
         "weaponAtkPct": 0.021,
-        "maxGuard": 6
+        "maxGuard": 3
       }
     },
     {
@@ -1829,8 +1830,8 @@
       },
       "desc": "步法轻快，提升闪避与身法速率。",
       "effects": {
-        "dodge": 2,
-        "speed": 3,
+        "dodge": 1,
+        "speed": 2,
         "shenfa": 1
       }
     },
@@ -1884,8 +1885,8 @@
       },
       "desc": "筋膜坚韧，气血与护体上限提升。",
       "effects": {
-        "maxHp": 9,
-        "maxGuard": 8,
+        "maxHp": 7,
+        "maxGuard": 6,
         "gengu": 1
       }
     },

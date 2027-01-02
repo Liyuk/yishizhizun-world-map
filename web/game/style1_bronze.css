@@ -1,0 +1,1020 @@
+/* ==========================================================================
+   《一世之尊》 Style 1 · 玄漆古铜 · 影墨孤绝
+   Inspired by Black Myth: Wukong & Phantom Blade Zero
+   Pure raster-asset + CSS skin layer loaded last in web/game.html.
+   Combat stage (#scene-battle) is intentionally left untouched.
+   ========================================================================== */
+
+:root {
+  --s1-lacquer: #0d0f0e;
+  --s1-lacquer-deep: rgba(11, 13, 12, 0.94);
+  --s1-lacquer-card: rgba(18, 20, 19, 0.88);
+  --s1-lacquer-hover: rgba(26, 27, 24, 0.94);
+  --s1-bronze: #a48652;
+  --s1-bronze-bright: #d9bb7c;
+  --s1-bronze-dim: rgba(164, 134, 82, 0.34);
+  --s1-cinnabar: #a63226;
+  --s1-cinnabar-hi: #c84234;
+  --s1-jade: #4d8a78;
+  --s1-jade-bright: #7cbda9;
+  --s1-text: #efe6d4;
+  --s1-text-2: #b4aa97;
+  --s1-text-dim: #7f786b;
+  --s1-tex: url('../../assets/ui/style1/tex_obsidian_lacquer.webp');
+  --s1-frame: url('../../assets/ui/style1/bronze_frame_9slice.webp');
+  --s1-card: url('../../assets/ui/style1/bronze_card_9slice.webp');
+  --s1-plaque: url('../../assets/ui/style1/bronze_plaque_header.webp');
+  --s1-ring: url('../../assets/ui/style1/bronze_portrait_ring.webp');
+  --s1-tally: url('../../assets/ui/style1/bronze_tally_btn.webp');
+  --s1-crimson: url('../../assets/ui/style1/bronze_tally_crimson.webp');
+  --s1-brush: url('../../assets/ui/style1/ink_brush_bar_mask.webp');
+
+  /* Harmonize shared tokens */
+  --a-ink-bg: rgba(13, 15, 14, 0.90);
+  --a-ink-deep: rgba(10, 12, 11, 0.95);
+  --a-ink-card: rgba(19, 20, 18, 0.86);
+  --a-ink-card-hover: rgba(28, 28, 24, 0.94);
+  --a-gold-line: rgba(196, 162, 102, 0.42);
+  --a-gold-strong: rgba(217, 187, 124, 0.72);
+  --a-gold-bright: #e6ca8d;
+  --a-text: #efe6d4;
+  --a-text-2: #b4aa97;
+  --a-text-dim: #847c6e;
+  --a-cinnabar: #9e2e23;
+  --a-cinnabar-hi: #c23d2f;
+}
+
+/* ---------- 0. AAA Tactile Keyframes ---------- */
+@keyframes s1BronzeSheen {
+  0% { background-position: -140% 0; }
+  100% { background-position: 240% 0; }
+}
+
+@keyframes s1CinnabarPulse {
+  0%, 100% { box-shadow: 0 0 0 1px rgba(204, 156, 92, 0.25), 0 0 10px rgba(182, 52, 38, 0.22); }
+  50% { box-shadow: 0 0 0 1px rgba(232, 194, 124, 0.55), 0 0 18px rgba(198, 60, 44, 0.42); }
+}
+
+/* ---------- 1. Viewport Corner Ornaments ---------- */
+.frame-ornament .corner {
+  width: 34px !important;
+  height: 34px !important;
+  border-color: rgba(204, 168, 102, 0.58) !important;
+  opacity: 0.85 !important;
+  filter: drop-shadow(0 0 6px rgba(0, 0, 0, 0.75));
+}
+
+/* ---------- 2. World Map Top-Left Hero HUD ---------- */
+.hud-hero {
+  background: linear-gradient(180deg, rgba(16, 17, 16, 0.92), rgba(10, 11, 10, 0.95)), var(--s1-tex) center/256px repeat !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  backdrop-filter: blur(10px) !important;
+  border: 2px solid transparent !important;
+  border-image: var(--s1-frame) 108 / 22px stretch !important;
+  border-radius: 0 !important;
+  padding: 11px 20px 12px 14px !important;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(230, 202, 141, 0.14) !important;
+}
+
+.hud-hero .hud-avatar-ring {
+  width: 64px !important;
+  height: 64px !important;
+}
+
+.hud-avatar-ring .hud-portrait {
+  inset: 7px !important;
+  width: 50px !important;
+  height: 50px !important;
+  border-radius: 50% !important;
+}
+
+.hud-avatar-ring .hud-ring-overlay {
+  inset: 0 !important;
+  border: none !important;
+  border-radius: 50% !important;
+  background: var(--s1-ring) center / contain no-repeat !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.68) !important;
+  filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.65)) !important;
+}
+
+.hud-hero .tb-identity:hover .hud-ring-overlay {
+  border: none !important;
+  filter: brightness(1.16) drop-shadow(0 0 8px rgba(217, 187, 124, 0.42)) !important;
+}
+
+.hud-hero .tb-pname {
+  color: var(--s1-text) !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85) !important;
+}
+
+.hud-hero .tb-pname small {
+  background: var(--s1-crimson) center / 100% 100% no-repeat !important;
+  border: none !important;
+  padding: 2px 9px !important;
+  color: #f8ecd6 !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.12em !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Flying-white ink-brush vital bars on HUD */
+.hud-hero .mini-bar {
+  height: 8px !important;
+  background: rgba(0, 0, 0, 0.48) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  overflow: visible !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.72) !important;
+}
+
+.hud-hero .mini-bar i {
+  display: block !important;
+  height: 100% !important;
+  border-radius: 0 !important;
+  -webkit-mask-image: var(--s1-brush);
+  mask-image: var(--s1-brush);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  filter: drop-shadow(0 0 4px rgba(226, 188, 120, 0.25));
+}
+
+.hud-hero .mini-bar.hp i {
+  background: linear-gradient(90deg, #6e1c16, #b8372b 76%, #e06a4a) !important;
+}
+.hud-hero .mini-bar.qi i {
+  background: linear-gradient(90deg, #274f45, #4f9482 76%, #8ed1be) !important;
+}
+.hud-hero .mini-bar.guard i {
+  background: linear-gradient(90deg, #69502b, #b69051 76%, #efd59a) !important;
+}
+
+/* ---------- 3. World Map Top-Center Bronze Hanging Plaque ---------- */
+.hud-calendar {
+  position: relative;
+  background: linear-gradient(180deg, rgba(16, 17, 15, 0.94), rgba(10, 11, 10, 0.96)), var(--s1-tex) center/256px repeat !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  backdrop-filter: blur(8px) !important;
+  border: 2px solid transparent !important;
+  border-image: var(--s1-frame) 108 / 30px stretch !important;
+  border-radius: 0 !important;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.72), inset 0 0 24px rgba(0, 0, 0, 0.55) !important;
+  padding: 18px 34px 16px !important;
+  min-width: 312px !important;
+  filter: none !important;
+}
+
+.hud-calendar::before,
+.hud-calendar::after {
+  display: none !important;
+}
+
+.hud-calendar time {
+  color: #cab992 !important;
+  letter-spacing: 0.14em !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85) !important;
+}
+
+.hud-calendar strong {
+  color: #f3e4c3 !important;
+  font-family: var(--font-brush) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.12em !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9), 0 0 12px rgba(217, 187, 124, 0.22) !important;
+}
+
+.hud-calendar .hud-tl-chip {
+  background: rgba(12, 13, 12, 0.78) !important;
+  border: 1px solid rgba(186, 152, 92, 0.42) !important;
+  border-radius: 2px !important;
+  color: #e1d3b5 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 228, 170, 0.08) !important;
+}
+
+/* ---------- 4. Top-Right Purse & Controls ---------- */
+.hud-purse .tb-resources {
+  background: linear-gradient(90deg, transparent, rgba(13, 14, 13, 0.86) 14%, rgba(13, 14, 13, 0.86) 92%, transparent) !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(192, 156, 94, 0.34) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.hud-purse .tb-stat strong {
+  color: var(--s1-bronze-bright) !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+}
+
+.hud-purse .hud-round {
+  background: radial-gradient(circle at 35% 30%, #2b2720, #121210 75%) !important;
+  border: 1.5px solid rgba(196, 160, 98, 0.62) !important;
+  color: #e6ca8d !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 232, 176, 0.16) !important;
+  transition: transform 160ms ease, filter 160ms ease, border-color 160ms ease !important;
+}
+
+.hud-purse .hud-round:hover {
+  transform: translateY(-1px) scale(1.04) !important;
+  border-color: #f0d494 !important;
+  filter: brightness(1.16) !important;
+}
+
+/* ---------- 5. Bottom-Right Obsidian & Bronze Tally Strip ---------- */
+.hud-strip {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  gap: 8px !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+.hud-strip-sep {
+  display: none !important;
+}
+
+.hud-strip-btn {
+  background: var(--s1-tally) center / 100% 100% no-repeat !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 9px 22px !important;
+  color: #efe5cf !important;
+  font-family: var(--font-serif) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.14em !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9) !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.65) !important;
+  transition: transform 160ms ease, filter 160ms ease, box-shadow 160ms ease !important;
+}
+
+.hud-strip-btn .gi {
+  color: var(--s1-bronze-bright) !important;
+}
+
+.hud-strip-btn:hover,
+.hud-strip-btn:focus-visible {
+  transform: translateY(-2px) !important;
+  filter: brightness(1.18) drop-shadow(0 0 8px rgba(217, 187, 124, 0.34)) !important;
+}
+
+.hud-strip-btn.is-crimson {
+  background: var(--s1-crimson) center / 100% 100% no-repeat !important;
+  color: #fdf2de !important;
+  animation: s1CinnabarPulse 3.6s ease-in-out infinite;
+}
+
+.hud-strip-btn.is-crimson .gi {
+  color: #f8e4bc !important;
+}
+
+.hud-strip-btn.is-crimson:hover,
+.hud-strip-btn.is-crimson:focus-visible {
+  filter: brightness(1.2) drop-shadow(0 0 12px rgba(212, 74, 56, 0.45)) !important;
+}
+
+/* ---------- 6. Character Scroll & All 11 Top Horizontal Tabs ---------- */
+#gameScroll .game-scroll-paper {
+  box-sizing: border-box !important;
+  background: linear-gradient(180deg, rgba(14, 16, 15, 0.96), rgba(9, 10, 10, 0.98)), var(--s1-tex) center/512px repeat !important;
+  border: none !important;
+  border-image: none !important;
+  border-radius: 0 !important;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.85), inset 0 0 80px rgba(0, 0, 0, 0.62) !important;
+}
+
+#eventModal .modal-scroll,
+#saveLoadDialog.save-scroll {
+  box-sizing: border-box !important;
+  background: linear-gradient(180deg, rgba(16, 18, 17, 0.94), rgba(10, 11, 11, 0.97)), var(--s1-tex) center/512px repeat !important;
+  border: 3px solid transparent !important;
+  border-image: var(--s1-frame) 108 / 30px stretch !important;
+  border-radius: 0 !important;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.82), inset 0 0 60px rgba(0, 0, 0, 0.55) !important;
+}
+
+#gameScroll .game-scroll-paper::before,
+#gameScroll .game-scroll-paper::after,
+#eventModal .modal-scroll::before,
+#eventModal .modal-scroll::after {
+  display: none !important;
+}
+
+#gameScroll .game-scroll-head,
+#eventModal .modal-head {
+  background: linear-gradient(180deg, rgba(22, 22, 19, 0.82), rgba(14, 15, 14, 0.45)) !important;
+  border-bottom: 1px solid rgba(196, 160, 98, 0.34) !important;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.38) !important;
+}
+
+#gameScroll .game-scroll-head h2 {
+  font-family: var(--font-brush) !important;
+  color: #f0dfb9 !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9) !important;
+}
+
+/* Top horizontal tabs: gold calligraphic brush underline + cinnabar seal dot */
+#gameScroll .game-scroll-head .scroll-top-tabs button {
+  color: #b4a993 !important;
+  letter-spacing: 0.10em !important;
+  transition: color 160ms ease, text-shadow 160ms ease !important;
+}
+
+#gameScroll .game-scroll-head .scroll-top-tabs button:hover {
+  color: #efe2c4 !important;
+  text-shadow: 0 0 8px rgba(217, 187, 124, 0.28) !important;
+}
+
+#gameScroll .game-scroll-head .scroll-top-tabs button.is-active {
+  color: #f5e6c4 !important;
+  text-shadow: 0 0 10px rgba(217, 187, 124, 0.35) !important;
+}
+
+#gameScroll .game-scroll-head .scroll-top-tabs button.is-active::after {
+  height: 3px !important;
+  background: linear-gradient(90deg, transparent, #c84234 15%, #e5c682 55%, #d9bb7c 88%, transparent) !important;
+  -webkit-mask-image: var(--s1-brush);
+  mask-image: var(--s1-brush);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  box-shadow: 0 0 8px rgba(217, 187, 124, 0.45) !important;
+}
+
+/* Scroll main columns: heavy sculpted antique-bronze taotie frame matching Style 1 concept */
+#gameScroll .codex-layout > .scroll-panel,
+#scene-hub .scroll-panel {
+  background: linear-gradient(180deg, rgba(18, 19, 17, 0.86), rgba(11, 12, 11, 0.92)), var(--s1-tex) center/384px repeat !important;
+  border: 4px solid transparent !important;
+  border-image: var(--s1-frame) 108 / 32px stretch !important;
+  border-radius: 0 !important;
+  padding: 20px 22px !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.58), inset 0 0 32px rgba(0, 0, 0, 0.42) !important;
+}
+
+/* Inner containers inside the heavy bronze column stay clean (no nested double-frame) */
+#gameScroll .paper-doll,
+#gameScroll .bag-panel,
+#gameScroll .break-panel {
+  background: transparent !important;
+  border: none !important;
+  border-image: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+#gameScroll .quick-bar,
+#gameScroll .practice-panel,
+#gameScroll .acupoint-panel {
+  background: linear-gradient(180deg, rgba(20, 21, 19, 0.72), rgba(13, 14, 13, 0.78)) !important;
+  border: 1px solid transparent !important;
+  border-image: var(--s1-card) 48 / 14px stretch !important;
+  border-radius: 0 !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.36) !important;
+}
+
+#scene-codex .codex-portrait-box {
+  border: 2px solid transparent !important;
+  border-image: var(--s1-frame) 108 / 22px stretch !important;
+  border-radius: 0 !important;
+  padding: 6px !important;
+  background: #0d0e0d !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.72) !important;
+}
+
+/* Flying-white ink-brush bars inside Character Scroll (vitals + attributes + bag capacity) */
+#gameScroll :is(.doll-vital-track, .meter-bar, .vital-bar, .attr-bar, .mini-bar, .bag-cap-bar) i,
+#gameScroll :is(.doll-vital-track, .meter-bar, .vital-bar, .attr-bar, .mini-bar, .bag-cap-bar) > span,
+#scene-codex .attr-cell .bar > i,
+#scene-codex .stat-bar > i,
+#scene-codex .vital-track > i {
+  -webkit-mask-image: var(--s1-brush);
+  mask-image: var(--s1-brush);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  border-radius: 0 !important;
+}
+#gameScroll .doll-vital-track {
+  height: 7px !important;
+  background: rgba(0, 0, 0, 0.45) !important;
+  border: none !important;
+  border-radius: 0 !important;
+}
+
+/* Sub-tabs & filter chips inside scroll */
+#gameScroll :is([role="tab"], .tab-chip),
+#eventModal .tab-chip {
+  background: rgba(16, 17, 15, 0.85) !important;
+  border: 1px solid rgba(164, 134, 82, 0.34) !important;
+  border-radius: 2px !important;
+  color: #b9ae98 !important;
+  transition: border-color 150ms ease, color 150ms ease, background 150ms ease !important;
+}
+
+#gameScroll :is([role="tab"], .tab-chip):hover,
+#eventModal .tab-chip:hover {
+  border-color: rgba(217, 187, 124, 0.68) !important;
+  color: #f4e6c7 !important;
+}
+
+#gameScroll :is([role="tab"][aria-selected="true"], .tab-chip.is-active, .tab-chip[aria-pressed="true"]),
+#eventModal .tab-chip.is-active {
+  background: linear-gradient(180deg, rgba(162, 52, 38, 0.28), rgba(40, 26, 18, 0.62)) !important;
+  border-color: rgba(217, 187, 124, 0.82) !important;
+  color: #f7ebd1 !important;
+  box-shadow: inset 0 -2px 0 #c84234 !important;
+}
+
+/* Inventory cards & shop/practice/mission cards */
+#gameScroll :is(.shop-item, .party-card, .mission-slip, .practice-card, .bag-card) {
+  background: linear-gradient(180deg, rgba(22, 23, 20, 0.86), rgba(14, 15, 14, 0.92)) !important;
+  border: 2px solid transparent !important;
+  border-image: var(--s1-card) 48 / 16px stretch !important;
+  border-radius: 0 !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.42) !important;
+  transition: transform 160ms ease, filter 160ms ease, box-shadow 160ms ease !important;
+}
+
+#gameScroll :is(.shop-item, .party-card, .mission-slip, .practice-card, .bag-card):hover,
+#gameScroll .bag-card.is-selected {
+  transform: translateY(-1px) !important;
+  filter: brightness(1.08) !important;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.56), 0 0 12px rgba(217, 187, 124, 0.14) !important;
+}
+
+/* ---------- 7. Bronze Tally & Cinnabar Wax-Seal Buttons (Global, excl. Battle) ---------- */
+#gameScroll .btn-ink,
+#eventModal .btn-ink,
+#saveLoadDialog .btn-ink {
+  background: var(--s1-tally) center / 100% 100% no-repeat !important;
+  border: none !important;
+  border-radius: 0 !important;
+  color: #efe3cb !important;
+  padding: 6px 16px !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85) !important;
+  transition: transform 140ms ease, filter 140ms ease !important;
+}
+
+#gameScroll .btn-ink:hover,
+#eventModal .btn-ink:hover,
+#saveLoadDialog .btn-ink:hover {
+  transform: translateY(-1px) !important;
+  filter: brightness(1.18) drop-shadow(0 0 6px rgba(217, 187, 124, 0.30)) !important;
+}
+
+#gameScroll :is(.btn-crimson, .btn-primary, .btn-danger, .btn-accent, .btn-ink.is-primary, .btn-ink.is-crimson),
+#eventModal :is(.btn-crimson, .btn-primary, .btn-ink.is-primary),
+#saveLoadDialog :is(.btn-crimson, .btn-primary, .btn-ink.is-primary) {
+  background: var(--s1-crimson) center / 100% 100% no-repeat !important;
+  border: none !important;
+  border-radius: 0 !important;
+  color: #fcf1dd !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45) !important;
+}
+
+#gameScroll :is(.btn-crimson, .btn-primary, .btn-danger, .btn-accent, .btn-ink.is-primary, .btn-ink.is-crimson):hover {
+  filter: brightness(1.18) drop-shadow(0 0 8px rgba(210, 68, 50, 0.42)) !important;
+}
+
+/* ---------- 8. Title Screen Modals (Original Title Menu Preserved Untouched) ---------- */
+.title-scroll,
+.talent-roll-panel {
+  border: 3px solid transparent !important;
+  border-image: var(--s1-frame) 108 / 28px stretch !important;
+  background: linear-gradient(180deg, rgba(16, 17, 16, 0.95), rgba(10, 11, 10, 0.98)), var(--s1-tex) center/512px repeat !important;
+}
+
+/* ---------- 9. Map City Labels (Crisp Ink Slip + Bronze Edge) ---------- */
+.map-poi-label,
+.leaflet-tooltip.map-label,
+.poi-name-chip {
+  background: rgba(14, 15, 14, 0.88) !important;
+  border: 1px solid rgba(186, 152, 92, 0.48) !important;
+  border-radius: 2px !important;
+  color: #efe5cf !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.58) !important;
+}
+
+/* ---------- 10. Toast Notifications ---------- */
+#gameToastHost .game-toast {
+  background: linear-gradient(180deg, rgba(18, 19, 17, 0.94), rgba(11, 12, 11, 0.96)) !important;
+  border: 1px solid transparent !important;
+  border-image: var(--s1-card) 48 / 10px stretch !important;
+  border-radius: 0 !important;
+  color: #f0e6d2 !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65) !important;
+}
+
+/* ---------- 11. Subtle Ink-Wash Scrollbars Inside Scroll ---------- */
+#gameScroll ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+#gameScroll ::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.25);
+}
+#gameScroll ::-webkit-scrollbar-thumb {
+  background: rgba(164, 134, 82, 0.45);
+  border-radius: 0;
+}
+#gameScroll ::-webkit-scrollbar-thumb:hover {
+  background: rgba(217, 187, 124, 0.72);
+}
+
+/* ==========================================================================
+   FULL-GAME COVERAGE: Drawers, Town, Trade, Timeline, Travel Events,
+   Factions/Taiko, Relations, Achievements, Save/Confirm, Weather,
+   Combat Arena (#scene-battle), and Doudizhu Tabletop
+   ========================================================================== */
+
+/* ---------- 12. Map Drawers (#mapPoiDrawer, #partyDrawer) ---------- */
+#mapPoiDrawer,
+#partyDrawer {
+  background: linear-gradient(180deg, rgba(16, 17, 16, 0.95), rgba(10, 11, 10, 0.97)), var(--s1-tex) center/384px repeat !important;
+  border: 2px solid transparent !important;
+  border-image: var(--s1-frame) 108 / 26px stretch !important;
+  border-radius: 0 !important;
+  box-shadow: -16px 0 48px rgba(0, 0, 0, 0.72), inset 0 0 36px rgba(0, 0, 0, 0.45) !important;
+}
+
+#mapPoiDrawer .btn-ink,
+#partyDrawer .btn-ink {
+  background: var(--s1-tally) center / 100% 100% no-repeat !important;
+  border: none !important;
+  border-radius: 0 !important;
+  color: #efe3cb !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85) !important;
+}
+
+#mapPoiDrawer :is(.btn-crimson, .btn-primary, .btn-ink.is-primary),
+#partyDrawer :is(.btn-crimson, .btn-primary, .btn-ink.is-primary) {
+  background: var(--s1-crimson) center / 100% 100% no-repeat !important;
+  border: none !important;
+  color: #fdf2de !important;
+}
+
+/* ---------- 13. Town View, Ownership & Dispatch (town.css / town_view.css) ---------- */
+.town-banner,
+.town-canvas-frame {
+  background: linear-gradient(180deg, rgba(18, 19, 17, 0.92), rgba(11, 12, 11, 0.95)), var(--s1-tex) center/384px repeat !important;
+  border: 2px solid transparent !important;
+  border-image: var(--s1-frame) 108 / 24px stretch !important;
+  border-radius: 0 !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.52) !important;
+}
+
+.town-card,
+.town-vault-card,
+.disp-queue-item,
+.town-sect-preview,
+.town-check-item {
+  background: linear-gradient(180deg, rgba(21, 22, 19, 0.88), rgba(13, 14, 13, 0.92)) !important;
+  border: 2px solid transparent !important;
+  border-image: var(--s1-card) 48 / 15px stretch !important;
+  border-radius: 0 !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.38) !important;
+}
+
+.town-card.is-selected {
+  filter: brightness(1.1) drop-shadow(0 0 8px rgba(217, 187, 124, 0.25)) !important;
+}
+
+.town-pill-btn,
+.town-event-btn {
+  background: var(--s1-tally) center / 100% 100% no-repeat !important;
+  border: none !important;
+  border-radius: 0 !important;
+  color: #efe3cb !important;
+  padding: 6px 16px !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85) !important;
+  transition: transform 140ms ease, filter 140ms ease !important;
+}
+
+.town-pill-btn:is(.is-primary, .is-active),
+.town-event-btn.is-primary {
+  background: var(--s1-crimson) center / 100% 100% no-repeat !important;
+  color: #fdf2de !important;
+}
+
+.town-pill-btn:hover:not(:disabled),
+.town-event-btn:hover:not(:disabled) {
+  transform: translateY(-1px) !important;
+  filter: brightness(1.16) !important;
+}
+
+/* ---------- 14. Trade & Merchant Ledger (trade.css) ---------- */
+.trade-card,
+.trade-row,
+.trade-event-strip,
+.trade-evt-pill {
+  background: linear-gradient(180deg, rgba(21, 22, 19, 0.88), rgba(13, 14, 13, 0.92)) !important;
+  border: 1px solid transparent !important;
+  border-image: var(--s1-card) 48 / 14px stretch !important;
+  border-radius: 0 !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.36) !important;
+}
+
+.trade-btn {
+  background: var(--s1-tally) center / 100% 100% no-repeat !important;
+  border: none !important;
+  border-radius: 0 !important;
+  color: #efe3cb !important;
+  padding: 5px 14px !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85) !important;
+}
+
+.trade-btn:is(.is-primary, .is-buy, .is-active) {
+  background: var(--s1-crimson) center / 100% 100% no-repeat !important;
+  color: #fdf2de !important;
+}
+
+.trade-cap-fill,
+.bag-capacity-bar i {
+  -webkit-mask-image: var(--s1-brush);
+  mask-image: var(--s1-brush);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  border-radius: 0 !important;
+}
+
+/* ---------- 15. 8-Volume Timeline & Death Alerts (timeline.css) ---------- */
+.tl-card,
+.tl-warn-banner {
+  background: linear-gradient(180deg, rgba(18, 19, 17, 0.92), rgba(11, 12, 11, 0.95)), var(--s1-tex) center/384px repeat !important;
+  border: 2px solid transparent !important;
+  border-image: var(--s1-frame) 108 / 26px stretch !important;
+  border-radius: 0 !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.56) !important;
+}
+
+.tl-card.is-death,
+.tl-warn-banner {
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.62), inset 0 0 28px rgba(178, 48, 36, 0.24) !important;
+}
+
+.tl-codex-card,
+.tl-schedule-box {
+  background: linear-gradient(180deg, rgba(21, 22, 19, 0.86), rgba(13, 14, 13, 0.92)) !important;
+  border: 1px solid transparent !important;
+  border-image: var(--s1-card) 48 / 14px stretch !important;
+  border-radius: 0 !important;
+}
+
+.tl-btn {
+  background: var(--s1-tally) center / 100% 100% no-repeat !important;
+  border: none !important;
+  border-radius: 0 !important;
+  color: #efe3cb !important;
+  padding: 6px 16px !important;
+}
+
+.tl-btn:is(.is-primary, .is-death) {
+  background: var(--s1-crimson) center / 100% 100% no-repeat !important;
+  color: #fdf2de !important;
+}
+
+.tl-codex-bar-fill {
+  -webkit-mask-image: var(--s1-brush);
+  mask-image: var(--s1-brush);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  border-radius: 0 !important;
+}
+
+/* ---------- 16. Travel Events (travel_events.css) ---------- */
+.te-card {
+  background: linear-gradient(180deg, rgba(16, 17, 16, 0.95), rgba(10, 11, 10, 0.97)), var(--s1-tex) center/384px repeat !important;
+  border: 3px solid transparent !important;
+  border-image: var(--s1-frame) 108 / 28px stretch !important;
+  border-radius: 0 !important;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.78) !important;
+}
+
+.te-choice {
+  background: linear-gradient(180deg, rgba(22, 23, 20, 0.88), rgba(14, 15, 14, 0.92)) !important;
+  border: 1px solid transparent !important;
+  border-image: var(--s1-card) 48 / 14px stretch !important;
+  border-radius: 0 !important;
+  transition: transform 140ms ease, filter 140ms ease !important;
+}
+
+.te-choice:hover {
+  transform: translateX(3px) !important;
+  filter: brightness(1.12) !important;
+}
+
+.te-btn {
+  background: var(--s1-crimson) center / 100% 100% no-repeat !important;
+  border: none !important;
+  border-radius: 0 !important;
+  color: #fdf2de !important;
+}
+
+/* ---------- 17. Factions, Professions & Bounties (taiko_systems.css) ---------- */
+.taiko-card,
+.taiko-comm-row {
+  background: linear-gradient(180deg, rgba(21, 22, 19, 0.88), rgba(13, 14, 13, 0.92)) !important;
+  border: 2px solid transparent !important;
+  border-image: var(--s1-card) 48 / 15px stretch !important;
+  border-radius: 0 !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.38) !important;
+}
+
+.taiko-btn {
+  background: var(--s1-tally) center / 100% 100% no-repeat !important;
+  border: none !important;
+  border-radius: 0 !important;
+  color: #efe3cb !important;
+  padding: 5px 14px !important;
+}
+
+.taiko-btn:is(.is-primary, .is-active) {
+  background: var(--s1-crimson) center / 100% 100% no-repeat !important;
+  color: #fdf2de !important;
+}
+
+.taiko-bar i,
+.taiko-bar > span {
+  -webkit-mask-image: var(--s1-brush);
+  mask-image: var(--s1-brush);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  border-radius: 0 !important;
+}
+
+/* ---------- 18. Relations, Bonds & Inner Demons (relations.css) ---------- */
+.rel-card,
+.rel-demon,
+.rel-bounty {
+  background: linear-gradient(180deg, rgba(21, 22, 19, 0.88), rgba(13, 14, 13, 0.92)) !important;
+  border: 2px solid transparent !important;
+  border-image: var(--s1-card) 48 / 15px stretch !important;
+  border-radius: 0 !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.38) !important;
+}
+
+.rel-card-portrait {
+  border: 1px solid transparent !important;
+  border-image: var(--s1-card) 48 / 12px stretch !important;
+  border-radius: 0 !important;
+}
+
+.rel-bar i,
+.rel-bar > span {
+  -webkit-mask-image: var(--s1-brush);
+  mask-image: var(--s1-brush);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  border-radius: 0 !important;
+}
+
+/* ---------- 19. Achievements & Unlock Banner (achievements.css) ---------- */
+.ach-banner {
+  background: linear-gradient(180deg, rgba(16, 17, 16, 0.96), rgba(10, 11, 10, 0.98)), var(--s1-tex) center/384px repeat !important;
+  border: 2px solid transparent !important;
+  border-image: var(--s1-frame) 108 / 24px stretch !important;
+  border-radius: 0 !important;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.78), 0 0 24px rgba(217, 187, 124, 0.18) !important;
+}
+
+.ach-card {
+  background: linear-gradient(180deg, rgba(21, 22, 19, 0.88), rgba(13, 14, 13, 0.92)) !important;
+  border: 2px solid transparent !important;
+  border-image: var(--s1-card) 48 / 15px stretch !important;
+  border-radius: 0 !important;
+}
+
+/* ---------- 20. Save Slots, Confirm Dialog & Weather Tooltip ---------- */
+.save-slot {
+  background: linear-gradient(180deg, rgba(21, 22, 19, 0.88), rgba(13, 14, 13, 0.94)) !important;
+  border: 2px solid transparent !important;
+  border-image: var(--s1-card) 48 / 15px stretch !important;
+  border-radius: 0 !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.42) !important;
+}
+
+.ui-confirm-box {
+  background: linear-gradient(180deg, rgba(16, 17, 16, 0.96), rgba(10, 11, 10, 0.98)), var(--s1-tex) center/384px repeat !important;
+  border: 3px solid transparent !important;
+  border-image: var(--s1-frame) 108 / 26px stretch !important;
+  border-radius: 0 !important;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85) !important;
+}
+
+.ui-confirm-btn {
+  background: var(--s1-tally) center / 100% 100% no-repeat !important;
+  border: none !important;
+  border-radius: 0 !important;
+  color: #efe3cb !important;
+}
+
+.ui-confirm-btn:is(.is-primary, .is-danger, [data-confirm="ok"]) {
+  background: var(--s1-crimson) center / 100% 100% no-repeat !important;
+  color: #fdf2de !important;
+}
+
+.hud-weather-tip {
+  background: linear-gradient(180deg, rgba(16, 17, 16, 0.95), rgba(10, 11, 10, 0.97)), var(--s1-tex) center/256px repeat !important;
+  border: 2px solid transparent !important;
+  border-image: var(--s1-card) 48 / 16px stretch !important;
+  border-radius: 0 !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72) !important;
+}
+
+/* ---------- 21. Combat Arena (#scene-battle) — Style 1 Skin (Layout Preserved) ---------- */
+#scene-battle .battle-stage-head {
+  background: linear-gradient(180deg, rgba(16, 17, 16, 0.90), rgba(10, 11, 10, 0.92)), var(--s1-tex) center/256px repeat !important;
+  border: 1px solid transparent !important;
+  border-image: var(--s1-card) 48 / 14px stretch !important;
+  border-radius: 0 !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.58) !important;
+}
+
+#scene-battle .fighter-card {
+  background: linear-gradient(180deg, rgba(17, 18, 16, 0.90), rgba(10, 11, 10, 0.94)), var(--s1-tex) center/256px repeat !important;
+  border: 2px solid transparent !important;
+  border-image: var(--s1-frame) 108 / 22px stretch !important;
+  border-radius: 0 !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.66) !important;
+}
+
+#scene-battle .fighter-portrait {
+  border: 1px solid transparent !important;
+  border-image: var(--s1-card) 48 / 12px stretch !important;
+  border-radius: 0 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6) !important;
+}
+
+#scene-battle .bar-track {
+  background: rgba(0, 0, 0, 0.55) !important;
+  border: none !important;
+  border-radius: 0 !important;
+}
+
+#scene-battle .bar-track .bar-fill,
+#scene-battle .bar-track .bar-trail {
+  -webkit-mask-image: var(--s1-brush);
+  mask-image: var(--s1-brush);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  border-radius: 0 !important;
+}
+
+#scene-battle .battle-controls,
+#scene-battle .combat-log,
+#scene-battle .battle-bottom {
+  background: linear-gradient(180deg, rgba(16, 17, 16, 0.92), rgba(10, 11, 10, 0.95)), var(--s1-tex) center/384px repeat !important;
+  border: 1px solid transparent !important;
+  border-image: var(--s1-card) 48 / 15px stretch !important;
+  border-radius: 0 !important;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.58) !important;
+}
+
+#scene-battle .battle-verdict-banner {
+  background: linear-gradient(180deg, rgba(16, 17, 16, 0.95), rgba(10, 11, 10, 0.98)), var(--s1-tex) center/384px repeat !important;
+  border: 3px solid transparent !important;
+  border-image: var(--s1-frame) 108 / 26px stretch !important;
+  border-radius: 0 !important;
+}
+
+#scene-battle :is(.move-bar button, .battle-controls button, .arena-buttons button, .battle-selectors button) {
+  background: var(--s1-tally) center / 100% 100% no-repeat !important;
+  border: none !important;
+  border-radius: 0 !important;
+  color: #efe3cb !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85) !important;
+  transition: transform 130ms ease, filter 130ms ease !important;
+}
+
+#scene-battle :is(.move-bar button, .battle-controls button, .arena-buttons button):hover:not(:disabled) {
+  transform: translateY(-1px) !important;
+  filter: brightness(1.16) !important;
+}
+
+#scene-battle :is(.move-bar button.is-primary, .move-bar button.is-ult, .battle-controls button.is-primary, .battle-controls button.btn-crimson, .arena-buttons button.is-primary) {
+  background: var(--s1-crimson) center / 100% 100% no-repeat !important;
+  color: #fdf2de !important;
+}
+
+#scene-battle .battle-weather-badge {
+  background: rgba(14, 15, 14, 0.88) !important;
+  border: 1px solid rgba(186, 152, 92, 0.48) !important;
+  border-radius: 2px !important;
+}
+
+/* ---------- 22. Doudizhu Tabletop (doudizhu.css) ---------- */
+.ddz-choice-panel {
+  background: linear-gradient(180deg, rgba(16, 17, 16, 0.96), rgba(10, 11, 10, 0.98)), var(--s1-tex) center/384px repeat !important;
+  border: 3px solid transparent !important;
+  border-image: var(--s1-frame) 108 / 26px stretch !important;
+  border-radius: 0 !important;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.82) !important;
+}
+
+.ddz-choice-opt,
+.ddz-top,
+.ddz-seat,
+.ddz-mine {
+  background: linear-gradient(180deg, rgba(18, 19, 17, 0.90), rgba(11, 12, 11, 0.94)), var(--s1-tex) center/256px repeat !important;
+  border: 1px solid transparent !important;
+  border-image: var(--s1-card) 48 / 14px stretch !important;
+  border-radius: 0 !important;
+}
+
+.ddz-portrait-box {
+  border: 1px solid transparent !important;
+  border-image: var(--s1-card) 48 / 12px stretch !important;
+  border-radius: 0 !important;
+}
+
+.ddz-hp i {
+  -webkit-mask-image: var(--s1-brush);
+  mask-image: var(--s1-brush);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  border-radius: 0 !important;
+}
+
+.ddz-actions button {
+  background: var(--s1-tally) center / 100% 100% no-repeat !important;
+  border: none !important;
+  border-radius: 0 !important;
+  color: #efe3cb !important;
+}
+
+.ddz-actions button:is(.is-primary, .btn-crimson, .btn-primary) {
+  background: var(--s1-crimson) center / 100% 100% no-repeat !important;
+  color: #fdf2de !important;
+}
+
+/* ---------- 23. Global Ghost Buttons & Onboarding Guide Banner ---------- */
+.btn-ghost {
+  background: rgba(18, 19, 17, 0.86) !important;
+  color: #e2d5bc !important;
+  border: 1px solid rgba(186, 152, 92, 0.52) !important;
+  border-radius: 2px !important;
+  padding: 4px 12px !important;
+  cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease, color 140ms ease !important;
+}
+
+.btn-ghost:hover,
+.btn-ghost:focus-visible {
+  background: rgba(34, 32, 26, 0.94) !important;
+  border-color: #e6ca8d !important;
+  color: #fbf0da !important;
+}
+
+.guide-banner {
+  background: linear-gradient(180deg, rgba(16, 17, 16, 0.95), rgba(10, 11, 10, 0.97)), var(--s1-tex) center/256px repeat !important;
+  border: 2px solid transparent !important;
+  border-image: var(--s1-card) 48 / 14px stretch !important;
+  border-radius: 0 !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.72) !important;
+}
+
+.guide-banner-actions .btn-ink {
+  background: var(--s1-crimson) center / 100% 100% no-repeat !important;
+  border: none !important;
+  border-radius: 0 !important;
+  color: #fdf2de !important;
+  padding: 5px 14px !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85) !important;
+}
+
+.guide-banner-actions .btn-ghost {
+  background: var(--s1-tally) center / 100% 100% no-repeat !important;
+  border: none !important;
+  border-radius: 0 !important;
+  color: #e8dcc4 !important;
+  padding: 5px 14px !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85) !important;
+}
+
+.guide-banner-actions :is(.btn-ink, .btn-ghost):hover {
+  filter: brightness(1.16) !important;
+}
+
+/* ---------- M3 UI 收口：古铜缩放条与右上角期限胶囊 ---------- */
+.map-zoom-btn {
+  border: 1px solid rgba(196, 160, 98, 0.66) !important;
+  background: radial-gradient(circle at 35% 30%, #2b2720, #121210 75%) !important;
+  color: #e6ca8d !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.62) !important;
+}
+.map-zoom-btn:hover,
+.map-zoom-btn:focus-visible {
+  border-color: #e6ca8d !important;
+  color: #f6e6bd !important;
+}
+.hud-tracker .hud-tl-chip {
+  background: rgba(12, 13, 12, 0.82) !important;
+  border: 1px solid rgba(186, 152, 92, 0.46) !important;
+  color: #e1d3b5 !important;
+  box-shadow: none !important;
+}

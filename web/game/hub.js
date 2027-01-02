@@ -136,19 +136,40 @@
     return heroHtml + team + empty;
   }
 
+  function samsaraFarmHtml() {
+    const gm = window.GameMissions;
+    if (!gm || !gm.SAMSARA_LOOT_PROFILES) return "";
+    const ids = ["sw_snow_temple", "sw_sword_tomb", "sw_goose_mist"];
+    const cards = ids.map((id) => {
+      const prof = gm.SAMSARA_LOOT_PROFILES[id];
+      const m = (gm.list ? gm.list() : []).find((x) => x.id === id);
+      if (!prof || !m) return "";
+      const cd = gm.getSmallWorldCooldownRemaining ? gm.getSmallWorldCooldownRemaining(id) : 0;
+      return '<article class="mission-slip">' +
+        '<div class="mission-title">' + esc(m.worldName) + ' <span class="seal-tag gold">' + esc(prof.directionLabel) + '</span></div>' +
+        '<p class="mission-desc">常劫 / 险劫 / 死劫三档择难 · 定向掉落词缀装备（耗 1–3 日）</p>' +
+        '<div class="mission-foot"><span>' + (cd > 0 ? ("冷却剩余 " + cd + " 日") : "可入界挑战") + '</span>' +
+        '<button type="button" class="btn-gold" data-act="enter-sw" data-sw-id="' + esc(id) + '"' + (cd > 0 ? " disabled" : "") + '>择劫入界</button></div>' +
+      '</article>';
+    }).join("");
+    return '<div class="samsara-farm-list"><h4 class="mission-title" style="margin:12px 0 6px">诸天刷宝敕令 · 三界三劫</h4>' + cards + '</div>';
+  }
+
   function missionHtml(s) {
     const quest = s.activeQuest;
-    if (!quest) return '<p class="mission-desc">向六道光柱抽取任务卡。</p>';
     const ready = s.missionProgress?.status === "ready";
-    return `<article class="mission-slip is-active">
-      <div class="mission-title">${esc(quest.title)}</div>
-      <p class="mission-desc">${esc(quest.desc)}</p>
-      <p>${esc(window.GameMissions.statusLabel(s))}</p>
-      <div class="mission-foot">
-        <span>${esc(quest.poiName || quest.poiId)}</span>
-        <button type="button" class="btn-gold" data-act="${ready ? "claim" : "track"}">${ready ? "领取赏格" : quest.isSmallWorld ? "踏入小世界" : "追踪敕令"}</button>
-      </div>
-    </article>`;
+    const activeBlock = !quest
+      ? '<p class="mission-desc">向六道光柱抽取任务卡，或直接择劫踏入下方三处诸天小世界刷取定向词缀装备。</p>'
+      : ('<article class="mission-slip is-active">' +
+        '<div class="mission-title">' + esc(quest.title) + '</div>' +
+        '<p class="mission-desc">' + esc(quest.desc) + '</p>' +
+        '<p>' + esc(window.GameMissions.statusLabel(s)) + '</p>' +
+        '<div class="mission-foot">' +
+          '<span>' + esc(quest.poiName || quest.poiId) + '</span>' +
+          '<button type="button" class="btn-gold" data-act="' + (ready ? "claim" : "track") + '">' + (ready ? "领取赏格" : quest.isSmallWorld ? "踏入小世界" : "追踪敕令") + '</button>' +
+        '</div>' +
+      '</article>');
+    return activeBlock + samsaraFarmHtml();
   }
 
   function ownedQty(id) {
@@ -312,6 +333,11 @@
     }
     const action = ev.target.closest("[data-act]")?.dataset.act;
     if (action === "draw") return window.GameMissions.openCard();
+    if (action === "enter-sw") {
+      const swId = ev.target.closest("[data-sw-id]")?.dataset.swId;
+      if (swId && window.GameMissions?.openSmallWorld) window.GameMissions.openSmallWorld(swId);
+      return;
+    }
     if (action === "claim") return window.GameMissions.claim();
     if (action === "track") {
       const s = window.GameState.get();

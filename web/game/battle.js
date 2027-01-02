@@ -640,6 +640,9 @@
         fx()?.play(ev.slot === "qingling" ? "ink_dash" : "guard", {
           ...opts, text: ev.skillName || "运功成势", targetEl: from?.motion
         });
+      } else if (ev.type === "boss_mechanic") {
+        const mechLabel = ev.mechanic === "guard_break" ? "破防蓄力!" : ev.mechanic === "qi_surge" ? "真气蓄势!" : "煞气内耗!";
+        fx()?.play("seal", { ...opts, text: mechLabel, offset: -12, targetEl: to?.motion || from?.motion });
       }
     }
   }
@@ -751,8 +754,20 @@
     });
     const bg = root.querySelector(".battle-background");
     if (field?.img) bg.src = field.img;
+    const MECH_NAMES = { guard_break: "破防蓄力", qi_surge: "真气蓄势", qi_burn: "煞气内耗" };
+    const bossMechs = (match.right && Array.isArray(match.right.bossMechanics) && match.right.bossMechanics.length)
+      ? match.right.bossMechanics.map(k => MECH_NAMES[k] || k) : [];
+    if (bossMechs.length) {
+      match.log.push(`【首领机制】${match.right.name} 携「${bossMechs.join(" · ")}」压阵！`);
+    }
+    if (extra.openingQiBonus > 0) {
+      match.log.push(`【战前筹谋】先手蓄势生效，战初真气提至 ${Math.round(match.left.qi)}（+${Math.round(extra.openingQiBonus)}）！`);
+    }
     stage.querySelector("[data-field-name]").textContent = field?.name || "演武场";
-    stage.querySelector("[data-field-bonus]").textContent = field?.note || "";
+    const fieldNotes = [field?.note || ""];
+    if (bossMechs.length) fieldNotes.push("首领机制：" + bossMechs.join(" / "));
+    if (extra.openingQiBonus > 0) fieldNotes.push("战初提气 +" + Math.round(extra.openingQiBonus));
+    stage.querySelector("[data-field-bonus]").textContent = fieldNotes.filter(Boolean).join(" · ");
     const wxHost = stage.querySelector("[data-battle-weather-host]");
     if (wxHost) wxHost.innerHTML = window.GameWeather ? window.GameWeather.renderBattleBadge(match.weather) : "";
     syncBattleState();
@@ -829,13 +844,24 @@
       if (candidate && foeAllowed(candidate, s.protagonistId) && !opts.foeName) chosen = candidate;
     }
     const rOpt = opts.right || {};
+    const bossMechs = Array.isArray(rOpt.bossMechanics) && rOpt.bossMechanics.length
+      ? rOpt.bossMechanics.slice()
+      : (Array.isArray(opts.bossMechanics) && opts.bossMechanics.length ? opts.bossMechanics.slice() : null);
     const cfg = {
       realmIdx: rOpt.realm != null ? engine().realmIndexOf(rOpt.realm) : realmIdx,
       boss: Boolean(rOpt.boss || opts.boss) && !spar,
       ...(rOpt.weaponKind ? { weaponKind: rOpt.weaponKind } : {}),
+      ...(rOpt.weaponName ? { weaponName: rOpt.weaponName } : {}),
       ...(rOpt.maxOuter != null ? { maxOuter: rOpt.maxOuter } : {}),
       ...(rOpt.maxInner != null ? { maxInner: rOpt.maxInner } : {}),
-      ...(rOpt.sparScale != null ? { sparScale: rOpt.sparScale } : {})
+      ...(rOpt.maxGuard != null ? { maxGuard: rOpt.maxGuard } : {}),
+      ...(rOpt.qi != null ? { qi: rOpt.qi } : {}),
+      ...(rOpt.stance != null ? { stance: rOpt.stance } : {}),
+      ...(rOpt.sparScale != null ? { sparScale: rOpt.sparScale } : {}),
+      ...(rOpt.skills ? { skills: rOpt.skills } : {}),
+      ...(rOpt.techniques ? { techniques: rOpt.techniques } : {}),
+      ...(rOpt.computedStats ? { computedStats: rOpt.computedStats } : {}),
+      ...(bossMechs && !spar ? { bossMechanics: bossMechs } : {})
     };
     if (chosen) {
       cfg.id = chosen.id;
@@ -856,12 +882,25 @@
     const realmIdx = engine().realmIndexOf(s.realm);
     const leftId = s.protagonistId;
     const left = engine().cfgFromGameState("left");
+    const baseQi = Number(left.qi ?? left.breath ?? 48);
+    if (opts.left && typeof opts.left === "object") {
+      ["qi", "breath", "stance", "outer", "inner", "maxOuter", "maxInner", "maxGuard", "sparScale", "parts", "hungry", "orbs"].forEach((k) => {
+        if (opts.left[k] !== undefined) left[k] = opts.left[k];
+      });
+    }
+    const openingQiBonus = (opts.left && opts.left.qi != null) ? Math.max(0, Number(opts.left.qi) - baseQi) : 0;
     if (mode === "free") Object.assign(left, { outer: 100, inner: 100, parts: undefined });
     const field = campaignField(opts.poiId || s.currentPoiId);
     if (opts.sparIntensity) sparIntensity = opts.sparIntensity;
     const foe = resolveCampaignFoe(opts, s);
     lastCampaignOpts = { ...opts, keepFoeId: foe.id, sparIntensity };
-    setMatch(Object.assign(left, { realmIdx }), foe, field, { weather: window.GameWeather?.getCurrent?.() || null });
+    const leftRealmIdx = (opts.left && opts.left.realmIdx != null)
+      ? opts.left.realmIdx
+      : (opts.left && opts.left.realm != null ? engine().realmIndexOf(opts.left.realm) : realmIdx);
+    setMatch(Object.assign(left, { realmIdx: leftRealmIdx }), foe, field, {
+      weather: window.GameWeather?.getCurrent?.() || null,
+      openingQiBonus
+    });
     if (window.EngineCore && window.EngineCore.plugins) {
       window.EngineCore.plugins.runHook("onBattleStart", { left: match ? match.left : left, right: match ? match.right : foe, field: field, mode: mode, missionContext: missionContext, opts: opts });
     }
@@ -948,6 +987,17 @@
         } else toast("演武得胜 · 点到为止，气血已复");
         return;
       }
+      if (missionContext && missionContext.type === "small_world_boss" && window.GameMissions?.completeSmallWorld) {
+        const curState = state().get();
+        const runId = missionContext.runId;
+        const activeRun = curState.samsaraActiveRun;
+        const settledRuns = curState.samsaraSettledRuns || {};
+        const validSwRun = Boolean(runId && !settledRuns[runId] && activeRun && !activeRun.settled && activeRun.runId === runId && activeRun.missionId === missionContext.missionId);
+        if (!validSwRun) return;
+        const swLoot = grantVictoryLoot();
+        window.GameMissions.completeSmallWorld(missionContext.missionId, swLoot, { runId, difficultyId: missionContext.difficultyId });
+        return;
+      }
       const loot = grantVictoryLoot();
       const quest = state().get().activeQuest;
       if (missionContext && missionContext.type === "taiko_commission_hunt" && window.GameTaiko?.onHuntBattleVictory) {
@@ -957,14 +1007,18 @@
         window.GameTaiko.onPursuitBattleVictory(missionContext);
       }
       if (window.GameTaiko?.tryGrantCombatCurio) window.GameTaiko.tryGrantCombatCurio(missionContext);
-      if (missionContext && missionContext.type === "small_world_boss" && window.GameMissions?.completeSmallWorld) {
-        window.GameMissions.completeSmallWorld(missionContext.missionId, loot);
-        return;
-      }
       const targetQuestId = missionContext && missionContext.type === "quest_boss"
         ? (missionContext.questId || (quest && quest.id))
         : null;
       if (targetQuestId && window.GameMissions?.completeRealQuest) {
+        if (missionContext.consequenceBonusMerit > 0) {
+          state().addMerit(missionContext.consequenceBonusMerit, "前因后果额外赏功");
+          loot.merit += missionContext.consequenceBonusMerit;
+        }
+        if (missionContext.consequenceBonusSilver > 0) {
+          state().addSilver(missionContext.consequenceBonusSilver, "前因后果额外赏银");
+          loot.silver += missionContext.consequenceBonusSilver;
+        }
         window.GameMissions.completeRealQuest(targetQuestId, {
           combatLoot: loot,
           summary: missionContext.victorySummary || ("强敌「" + (missionContext.bossName || "目标首领") + "」伏诛，此战已定！"),
@@ -1277,7 +1331,7 @@
     } else startCampaign(opts);
     fx()?.resize();
     if (window.GameBattleModes) {
-      window.GameBattleModes.afterEnter({ arena: arenaMode, resumed: canResume(opts.resume), doudizhuState: opts.resume?.doudizhu || null });
+      window.GameBattleModes.afterEnter({ bridge: window.GameBattle && window.GameBattle.modeBridge, arena: arenaMode, resumed: canResume(opts.resume), doudizhuState: opts.resume?.doudizhu || null });
     }
   }
 
@@ -1343,5 +1397,5 @@
     window.GameRouter.go("battle", { arenaMode: true });
   }
 
-  window.GameBattle = { modeBridge, captureSave, canResume, init, onEnter, onLeave, render, setFighters, openArena };
+  window.GameBattle = { modeBridge, captureSave, canResume, init, onEnter, onLeave, render, setFighters, openArena, getActiveMatch: () => match };
 })();

@@ -127,7 +127,15 @@
     missionProgress: null,
     missionHistory: {},
     drawnMissionId: null,
+    samsaraClaimedNodes: {},
+    samsaraReturnContext: null,
+    samsaraActiveRun: null,
+    samsaraCooldowns: {},
+    samsaraSettledRuns: {},
+    storyConsequences: {},
+    guideProgress: { dismissed: {}, seen: {} },
     storyFlags: {},
+    revealedRegions: ["zone_zhongzhou"],
     sectContrib: 0,
     sectId: "fac_shaolin",
     sectRank: 0,
@@ -527,6 +535,90 @@
     state.inventory = inv;
   }
 
+  var ALL_REAL_REGIONS = [
+    "zone_zhongzhou", "zone_hanhai", "zone_gezhou_hexi", "zone_beizhou",
+    "zone_jiangdong", "zone_steppe", "zone_huanzhou_longxi", "zone_kunlun_snow",
+    "zone_east_sea", "zone_south_wildlands", "zone_lingshan"
+  ];
+  var STAGE_REVEAL_REGIONS = {
+    1: ["zone_zhongzhou"],
+    2: ["zone_hanhai", "zone_gezhou_hexi"],
+    3: ["zone_beizhou", "zone_jiangdong"],
+    4: ["zone_steppe", "zone_huanzhou_longxi"],
+    5: ["zone_kunlun_snow"],
+    6: ["zone_east_sea", "zone_south_wildlands"],
+    7: ["zone_lingshan"],
+    8: ["zone_lingshan"]
+  };
+  var SUB_REGION_ALIAS = {
+    zone_qinzhou: "zone_zhongzhou",
+    zone_ganzhou: "zone_zhongzhou",
+    zone_ningzhou: "zone_jiangdong"
+  };
+
+  function inferEffectiveStage(s) {
+    var st = Math.max(1, Number(s && s.storyStage) || 1);
+    var hist = (s && s.missionHistory) || {};
+    var flags = (s && s.storyFlags) || {};
+    if (flags["vol1:completed"] || hist.m_shaolin_05) st = Math.max(st, 2);
+    if (flags["hanhai:completed"] || hist.m_hanhai_04) st = Math.max(st, 3);
+    if (flags["vol3:completed"] || hist.m_vol3_04) st = Math.max(st, 4);
+    if (flags["vol4:completed"] || hist.m_vol4_04) st = Math.max(st, 5);
+    if (flags["vol5:completed"] || hist.m_vol5_04) st = Math.max(st, 6);
+    if (flags["vol6:completed"] || hist.m_vol6_03) st = Math.max(st, 7);
+    if (flags["vol7:completed"] || hist.m_vol7_03) st = Math.max(st, 8);
+    return st;
+  }
+
+  function regionOfPoiId(poiId) {
+    if (!poiId || !window.WORLD_DATA || !Array.isArray(window.WORLD_DATA.pois)) return null;
+    var p = window.WORLD_DATA.pois.find(function (x) { return x && x.id === poiId; });
+    if (!p || !p.region_id) return null;
+    return SUB_REGION_ALIAS[p.region_id] || p.region_id;
+  }
+
+  function syncRevealedRegionsOnState(target) {
+    if (!target || typeof target !== "object") return [];
+    var setObj = {};
+    var existing = Array.isArray(target.revealedRegions) ? target.revealedRegions : [];
+    existing.forEach(function (r) {
+      if (typeof r === "string" && r) setObj[SUB_REGION_ALIAS[r] || r] = true;
+    });
+    setObj["zone_zhongzhou"] = true;
+    var effStage = inferEffectiveStage(target);
+    for (var st = 1; st <= effStage; st++) {
+      var list = STAGE_REVEAL_REGIONS[st];
+      if (list) list.forEach(function (r) { setObj[r] = true; });
+    }
+    var curReg = regionOfPoiId(target.currentPoiId);
+    if (curReg) setObj[curReg] = true;
+    var arr = Object.keys(setObj);
+    target.revealedRegions = arr;
+    return arr;
+  }
+
+  function getRevealedRegions(s) {
+    return syncRevealedRegionsOnState(s || state).slice();
+  }
+
+  function revealRegion(regionId) {
+    if (!regionId || typeof regionId !== "string") return false;
+    var canon = SUB_REGION_ALIAS[regionId] || regionId;
+    var cur = getRevealedRegions(state);
+    if (cur.indexOf(canon) >= 0) return false;
+    var next = cur.concat([canon]);
+    set({ revealedRegions: next });
+    emit("fog", { revealedRegions: next, added: canon });
+    return true;
+  }
+
+  function revealAllRegions() {
+    var next = ALL_REAL_REGIONS.slice();
+    set({ revealedRegions: next });
+    emit("fog", { revealedRegions: next, all: true });
+    return next;
+  }
+
   function ensurePackFields() {
     if (state.silver == null || !isFinite(Number(state.silver))) state.silver = 120;
     if (!Array.isArray(state.inventory)) state.inventory = [];
@@ -561,7 +653,16 @@
     if (!state.npcRoam || typeof state.npcRoam !== "object" || Array.isArray(state.npcRoam)) state.npcRoam = {};
     delete state.bagTier;
     if (!state.tradeCargo || typeof state.tradeCargo !== "object" || Array.isArray(state.tradeCargo)) state.tradeCargo = {};
+    if (!state.samsaraClaimedNodes || typeof state.samsaraClaimedNodes !== "object" || Array.isArray(state.samsaraClaimedNodes)) state.samsaraClaimedNodes = {};
+    if (state.samsaraReturnContext && typeof state.samsaraReturnContext !== "object") state.samsaraReturnContext = null;
+    if (state.samsaraActiveRun && typeof state.samsaraActiveRun !== "object") state.samsaraActiveRun = null;
+    if (!state.samsaraCooldowns || typeof state.samsaraCooldowns !== "object" || Array.isArray(state.samsaraCooldowns)) state.samsaraCooldowns = {};
+    if (!state.samsaraSettledRuns || typeof state.samsaraSettledRuns !== "object" || Array.isArray(state.samsaraSettledRuns)) state.samsaraSettledRuns = {};
+    if (!state.storyConsequences || typeof state.storyConsequences !== "object" || Array.isArray(state.storyConsequences)) state.storyConsequences = {};
+    if (!state.guideProgress || typeof state.guideProgress !== "object" || Array.isArray(state.guideProgress)) state.guideProgress = { dismissed: {}, seen: {} };
+    else { state.guideProgress.dismissed = state.guideProgress.dismissed || {}; state.guideProgress.seen = state.guideProgress.seen || {}; }
     if (!state.tradeMarket || typeof state.tradeMarket !== "object") state.tradeMarket = { lastDecayDay: 1, saturation: {}, stockUsed: {}, swVisit: {} };
+    syncRevealedRegionsOnState(state);
     if (!state.questStats || typeof state.questStats !== "object") {
       state.questStats = { completed: 0, failed: 0 };
     } else {
@@ -793,6 +894,9 @@
     if (looksLikeFullState(patch)) return restore(patch);
     var previous = state.calendar;
     Object.assign(state, patch);
+    if (patch.currentPoiId || patch.storyStage != null || patch.storyFlags || patch.missionHistory || patch.revealedRegions) {
+      syncRevealedRegionsOnState(state);
+    }
     if (patch.calendar) {
       syncCalendar(patch.calendar);
     } else if (patch.day != null || patch.shichen != null) {
@@ -1172,7 +1276,7 @@
     set(patch);
     if (Number(effect.healOuter) > 0 || Number(effect.healInner) > 0 ||
         Number(effect.healPart) > 0 || breath > 0 || effect.detox) {
-      window.GameAudio?.play("heal");
+      emit("audio", "heal");
     }
   }
 
@@ -1220,7 +1324,7 @@
     if (techName && (!memberId || memberId === state.protagonistId) && window.GameTaiko && window.GameTaiko.checkExternalManualLimit) {
       var capRes = window.GameTaiko.checkExternalManualLimit(techName, state);
       if (capRes && !capRes.allowed) {
-        if (window.GameHUD && window.GameHUD.toast) window.GameHUD.toast(capRes.reason);
+        emit("toast", capRes.reason);
         return false;
       }
     }
@@ -1830,6 +1934,10 @@
     addKarma: function (delta, reason) { var next = Math.max(0, (Number(state.karma) || 0) + Math.round(Number(delta) || 0)); set({ karma: next }); emit("karma", { delta: delta, total: next, reason: reason || "" }); return next; },
     setWanted: function (flag, reason) { set({ wanted: !!flag }); emit("wanted", { wanted: !!flag, reason: reason || "" }); return !!flag; },
     claimDailyRations: claimDailyRations,
+    ALL_REAL_REGIONS: ALL_REAL_REGIONS.slice(),
+    getRevealedRegions: getRevealedRegions,
+    revealRegion: revealRegion,
+    revealAllRegions: revealAllRegions,
     realmOrder: REALM_ORDER.slice(),
     breakthroughCost: function (realm) {
       var idx = realmIndex(realm || state.realm);

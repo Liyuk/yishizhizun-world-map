@@ -1,9 +1,9 @@
 # Third-Party Notices
 
-This project includes the following vendored third-party software:
+This project includes the following vendored third-party software and open-source assets:
 
 ## Leaflet (`web/vendor/leaflet.js`, `web/vendor/leaflet.css`)
-- **Project**: Leaflet — JavaScript library for mobile-friendly interactive maps
+- **Project**: Leaflet 1.9.4 — JavaScript library for mobile-friendly interactive maps
 - **Website**: https://leafletjs.com/
 - **License**: BSD 2-Clause License
 
@@ -24,3 +24,95 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
 ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
 WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
 DISCLAIMED.
+
+---
+
+## howler.js (`web/vendor/howler.min.js`)
+- **Project**: howler.js v2.2.4 — Audio library for the modern web
+- **Website**: https://howlerjs.com/
+- **License**: MIT License
+
+Copyright (c) 2013–2020, James Simpson of GoldFire Studios
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+
+---
+
+## PixiJS (`web/vendor/pixi.min.js`)
+- **Project**: PixiJS v7.4.2 — The HTML5 Creation Engine
+- **Website**: https://pixijs.com/
+- **License**: MIT License
+
+Copyright (c) 2013–2024, Mathew Groves & Goodboy Digital
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+
+---
+
+## GSAP (`web/vendor/gsap.min.js`)
+- **Project**: GSAP (GreenSock Animation Platform) v3.12.5
+- **Website**: https://gsap.com/
+- **License**: GreenSock Standard "No Charge" License (https://gsap.com/standard-license)
+
+Copyright (c) 2024, GreenSock (Jack Doyle). All rights reserved.
+Subject to the terms at https://gsap.com/standard-license.
+
+---
+
+## LXGW WenKai Lite (`web/vendor/fonts/LXGWWenKaiLite-Regular.woff2`)
+- **Project**: LXGW WenKai Lite (霞鹜文楷轻便版)
+- **Repository**: https://github.com/lxgw/LxgwWenKai-Lite
+- **License**: SIL Open Font License 1.1 (OFL-1.1)
+
+Copyright (c) 2021–2024, LXGW (落霞孤鹜). Licensed under the SIL Open Font
+License, Version 1.1 (https://scripts.sil.org/OFL).
+
+---
+
+## Ma Shan Zheng (`assets/fonts/MaShanZheng-Subset.woff2`)
+- **Project**: Ma Shan Zheng (马善政毛笔楷书) — brush regular typeface by Ma Shan Zheng
+- **Website**: https://fonts.google.com/specimen/Ma+Shan+Zheng
+- **License**: Apache License 2.0 (http://www.apache.org/licenses/LICENSE-2.0)
+
+Copyright 2018 The Ma Shan Zheng Project Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License"); you may not use
+this file except in compliance with the License. You may obtain a copy of the
+License at http://www.apache.org/licenses/LICENSE-2.0. Unless required by
+applicable law or agreed to in writing, software distributed under the License
+is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+KIND, either express or implied. The bundled webfont is a subset of the
+original font.
+
+---
+
+## Project-Original Visual & Audio Assets
+- All map terrain illustrations, interior scenes, bespoke POI sprites, character
+  portraits, UI chrome (`assets/`), and synthesized/bespoke audio cues included
+  in this repository are project-original fan-work assets created for this
+  non-commercial interactive atlas & web game. No copyrighted novel prose is
+  included in the repository.

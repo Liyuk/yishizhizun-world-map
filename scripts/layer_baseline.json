@@ -3,20 +3,12 @@
   "updatedAt": "2027-01-01",
   "totals": {
     "engine": 0,
-    "capability": 190,
+    "capability": 117,
     "presentation": 8
   },
   "violations": {
-    "web/game/achievements.js": {
-      "cap:no-dom": 13,
-      "cap:no-presentation-global": 2
-    },
     "web/game/battle.js": {
       "pres:vendor-outside-adapter": 4
-    },
-    "web/game/battle_modes.js": {
-      "cap:no-presentation-global": 3,
-      "cap:no-dom": 15
     },
     "web/game/combat_engine.js": {
       "cap:no-presentation-global": 1
@@ -27,9 +19,6 @@
     "web/game/events.js": {
       "cap:no-presentation-global": 9
     },
-    "web/game/game_interiors.js": {
-      "cap:no-dom": 2
-    },
     "web/game/hud.js": {
       "pres:vendor-outside-adapter": 2
     },
@@ -37,11 +26,10 @@
       "pres:vendor-outside-adapter": 1
     },
     "web/game/missions.js": {
-      "cap:no-presentation-global": 15
+      "cap:no-presentation-global": 14
     },
     "web/game/relations.js": {
-      "cap:no-presentation-global": 2,
-      "cap:no-dom": 14
+      "cap:no-presentation-global": 2
     },
     "web/game/save.js": {
       "cap:no-presentation-global": 15,
@@ -49,9 +37,6 @@
     },
     "web/game/services.js": {
       "cap:no-presentation-global": 30
-    },
-    "web/game/state.js": {
-      "cap:no-presentation-global": 2
     },
     "web/game/story_director.js": {
       "cap:no-presentation-global": 1
@@ -70,13 +55,6 @@
     "web/game/visible_foes.js": {
       "cap:no-presentation-global": 7,
       "cap:no-vendor": 2
-    },
-    "web/game/weather.js": {
-      "cap:no-presentation-global": 4,
-      "cap:no-dom": 16
-    },
-    "web/game/world_roam.js": {
-      "cap:no-dom": 1
     }
   }
 }

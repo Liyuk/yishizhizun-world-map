@@ -194,58 +194,10 @@
     return parts.join(" · ");
   }
 
-  function ensureBannerHost() {
-    var scroll = document.getElementById("gameScroll");
-    var parent = (scroll && scroll.open) ? scroll : document.body;
-    var host = document.getElementById("achBannerHost");
-    if (!host) {
-      host = document.createElement("div");
-      host.id = "achBannerHost";
-      host.className = "ach-banner-host";
-      host.setAttribute("aria-live", "polite");
-    }
-    if (host.parentNode !== parent) parent.appendChild(host);
-    return host;
-  }
-
-  function pumpBannerQueue() {
-    while (bannerQueue.length) {
-      var host = ensureBannerHost();
-      if (host.children.length >= 3) break;
-      var ach = bannerQueue.shift();
-      var el = document.createElement("div");
-      el.className = "ach-banner";
-      el.setAttribute("role", "status");
-      el.dataset.achId = ach.id;
-      var rew = formatRewardText(ach);
-      el.innerHTML =
-        '<div class="ach-banner-seal" aria-hidden="true">成就</div>' +
-        '<div class="ach-banner-body">' +
-          '<div class="ach-banner-kicker">江湖留名 · 成就达成</div>' +
-          '<div class="ach-banner-title">' + esc(ach.name) + '</div>' +
-          '<div class="ach-banner-sub">' + esc(rew || ach.desc) + '</div>' +
-        '</div>';
-      host.appendChild(el);
-      (function (node) {
-        requestAnimationFrame(function () { node.classList.add("is-show"); });
-        setTimeout(function () {
-          node.classList.remove("is-show");
-          node.classList.add("is-leaving");
-          setTimeout(function () {
-            node.remove();
-            pumpBannerQueue();
-          }, 260);
-        }, 2500);
-      })(el);
-      if (window.GameAudio && window.GameAudio.play) {
-        try { window.GameAudio.play("quest"); } catch (_) {}
-      }
-    }
-  }
-
   function enqueueBanner(ach) {
-    bannerQueue.push(ach);
-    pumpBannerQueue();
+    if (gs() && typeof gs().emit === "function") {
+      gs().emit("achievementUnlocked", { ach: ach, rewardText: formatRewardText(ach) });
+    }
   }
 
   function checkAll(opts) {
@@ -378,13 +330,15 @@
     };
   }
 
-  function renderPanel(container) {
-    if (!container) return;
-    if (!DATA) {
-      container.innerHTML = '<div class="ach-empty">成就卷宗载入中……</div>';
-      loadData().then(function () { renderPanel(container); });
-      return;
-    }
+  var _panelRenderer = null;
+  function setPanelRenderer(fn) {
+    _panelRenderer = typeof fn === "function" ? fn : null;
+  }
+
+  function buildPanelHtml(catOverride, statusOverride) {
+    if (catOverride) activeCategory = catOverride;
+    if (statusOverride) activeStatus = statusOverride;
+    if (!DATA) return { loading: true, html: '<div class="ach-empty">成就卷宗载入中……</div>' };
     var st = gs() ? gs().get() : null;
     var summary = getProgressSummary();
     var bucket = summary.bucket;
@@ -440,7 +394,7 @@
       );
     }).join("") : '<div class="ach-empty">当前筛选条件下暂无成就记录。</div>';
 
-    container.innerHTML =
+    var html =
       '<div class="ach-panel">' +
         '<section class="ach-summary-card">' +
           '<div class="ach-summary-main">' +
@@ -455,19 +409,11 @@
         '</div>' +
         '<div class="ach-grid">' + cardsHtml + '</div>' +
       '</div>';
+    return { loading: false, html: html };
+  }
 
-    container.querySelectorAll("[data-ach-cat]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        activeCategory = btn.dataset.achCat || "all";
-        renderPanel(container);
-      });
-    });
-    container.querySelectorAll("[data-ach-status]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        activeStatus = btn.dataset.achStatus || "all";
-        renderPanel(container);
-      });
-    });
+  function renderPanel(container) {
+    if (_panelRenderer) _panelRenderer(container);
   }
 
   function init() {
@@ -492,6 +438,9 @@
     recordTrade: recordTrade,
     recordCurseCured: recordCurseCured,
     getProgressSummary: getProgressSummary,
+    buildPanelHtml: buildPanelHtml,
+    setPanelRenderer: setPanelRenderer,
+    loadData: loadData,
     renderPanel: renderPanel,
     ensureBucket: ensureBucket
   };

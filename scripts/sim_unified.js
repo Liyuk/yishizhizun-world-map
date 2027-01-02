@@ -10,7 +10,7 @@ const vm = require("vm");
 const ROOT = path.resolve(__dirname, "..");
 const TRIALS = Number(process.env.TRIALS) || 160;
 
-let seed = 20270101;
+let seed = 20270102;
 const ctx = {
   console, Math, Date, Object, Array, Number, String, Boolean, Set, Map, JSON, RegExp, Error, parseInt, parseFloat, isNaN, isFinite,
   localStorage: { _d: {}, getItem(k){ return this._d[k] ?? null; }, setItem(k,v){ this._d[k] = String(v); }, removeItem(k){ delete this._d[k]; } },
@@ -27,6 +27,9 @@ ctx.Math.random = () => {
   return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
 };
 ctx.window = ctx;
+// 确定性随机源：战斗引擎优先读取 EngineCore.rng，这里显式绑定到本脚本的固定种子序列，
+// 避免引擎回退到基于 Date.now() 的种子导致每次运行结果漂移。
+ctx.EngineCore = { rng: { next: () => ctx.Math.random() } };
 ctx.globalThis = ctx;
 vm.createContext(ctx);
 
@@ -118,7 +121,7 @@ const WEATHERS = [
 ];
 
 function runFight(build, mode, matchupKey, profile, weatherId, seedOffset) {
-  seed = 20270101 + seedOffset;
+  seed = 20270102 + seedOffset;
   let wins = 0;
   for (let i = 0; i < TRIALS; i++) {
     gs.initNewGame({ name: "试剑客", destinyTrait: build.destiny, weapon: build.weapon, spawnPoiId: "poi_shaolin" });

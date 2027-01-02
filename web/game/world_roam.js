@@ -175,9 +175,9 @@
     ceilingForState: ceilingForState
   };
 
-  if (!registerPlugin()) {
-    document.addEventListener("DOMContentLoaded", function () {
-      if (!registerPlugin()) setTimeout(registerPlugin, 0);
+  if (!registerPlugin() && typeof window !== "undefined" && typeof window.addEventListener === "function") {
+    window.addEventListener("engine-core-ready", function () {
+      registerPlugin();
     }, { once: true });
   }
 })();

@@ -364,6 +364,10 @@
       qi: clamp((cfg.qi ?? cfg.breath ?? 48) + (Number(cfg.talentMods?.openingQiBonus ?? stats?.talentMods?.combat?.openingQiBonus) || 0) - (cfg.hungry ? 15 : 0), 0, 100), stance: clamp(cfg.stance ?? 48, 0, 100),
       stanceOrbs: (cfg.stanceOrbs || ORBS.slice(0, clamp((cfg.orbs ?? 0) + Math.round(Number(cfg.talentMods?.openingStanceOrbs ?? stats?.talentMods?.combat?.openingStanceOrbs) || 0), 0, 6))).filter(orb => ORBS.includes(orb)).slice(-6),
       casting: null, ...Object.fromEntries(TIMERS.map(key => [key, 0])), aiThinkMs: 0,
+      isBoss: Boolean(cfg.boss),
+      bossMechanics: Array.isArray(cfg.bossMechanics) ? cfg.bossMechanics.slice() : [],
+      bossMechCdMs: 4200,
+      bossMechIdx: 0,
       maxOuter, maxInner, maxGuard, guard: maxGuard,
       outerDamage: Math.round(clamp(cfg.outerDamage ?? maxOuter * (1 - clamp(cfg.outer ?? 100, 0, 100) / 100), 0, maxOuter)),
       innerDamage: Math.round(clamp(cfg.innerDamage ?? maxInner * (1 - clamp(cfg.inner ?? 100, 0, 100) / 100), 0, maxInner)),
@@ -693,12 +697,22 @@
     const pierceInner = attacker.pierceInner * (skill ? 1.27 : 1) * (bonus ? 1.12 : 1);
     const outerDefense = defender.guardOuter * shield / Math.max(1, pierceOuter);
     const innerDefense = defender.guardInner * shield / Math.max(1, pierceInner);
+    const isGuardBreakMech = skill && skill.bossMech === "guard_break";
+    const isQiSurgeMech = skill && skill.bossMech === "qi_surge";
+    const mechGuardMul = isGuardBreakMech ? (defender.guardBuffMs > 0 ? 0.58 : 1.42) : (isQiSurgeMech ? 1.32 : 1);
+    if (isGuardBreakMech && defender.guardBuffMs <= 0) {
+      defender.guard = Math.max(0, defender.guard - defender.maxGuard * 0.30);
+    } else if (isGuardBreakMech && defender.guardBuffMs > 0) {
+      recover(defender, 12, 8);
+      emit(match, events, "boss_counter", defender, attacker, { mechanic: "guard_break" },
+        `【卸力化解】${defender.name} 以护体真气卸去 ${attacker.name} 破防重斩大半威势，顺势提气回势！`);
+    }
     const guardLoss = Math.min(defender.guard, raw * 0.55 * (1 + clamp(attacker.guardBreakBonus || 0, 0, 0.35)));
     defender.guard -= guardLoss;
     const realmGap = (defender.realmIdx || 0) - (attacker.realmIdx || 0);
     const realmPressure = realmGap <= 0 ? 1 : (realmGap === 1 ? (skill ? 1.0 : 0.94) : Math.max(0.16, 0.38 / realmGap));
     const dmgMit = 1 - clamp(defender.dmgReduce || 0, -0.12, 0.15);
-    const power = (raw - guardLoss * 0.53) * realmPressure * dmgMit;
+    const power = (raw - guardLoss * 0.53) * realmPressure * dmgMit * mechGuardMul;
     const outer = power * form.outerRatio * attacker.outerPower * partPenalty(attacker, "hand", 0.29);
     const inner = power * form.innerRatio * attacker.innerPower * part.innerMul;
     const rebounds = ratio => ratio >= 1.65 || (defender.guardBuffMs > 0 && ratio > 1);
@@ -906,6 +920,43 @@
     if (ready) events.push(...castSkill(match, f.side, ready).events);
   }
 
+  function tickBossMechanics(match, f, enemy, events, dt) {
+    if (!f || !enemy || !f.bossMechanics || !f.bossMechanics.length || defeated(f) || defeated(enemy)) return;
+    f.bossMechCdMs = Math.max(0, (f.bossMechCdMs || 0) - dt);
+    if (f.bossMechCdMs > 0 || f.stunMs > 0 || f.casting) return;
+    const mech = f.bossMechanics[f.bossMechIdx % f.bossMechanics.length];
+    f.bossMechIdx = (f.bossMechIdx || 0) + 1;
+    if (mech === "guard_break") {
+      f.casting = {
+        slot: "cuipo1", kind: "cuipo", name: "破防重斩",
+        durationMs: 1350, progress: 0, interruptible: false,
+        powerMultiplier: 1.42, outerRatio: 0.85, innerRatio: 0.15, bonusPart: "chest",
+        bossMech: "guard_break", cooldownMs: 4200
+      };
+      f.bossMechCdMs = 6400;
+      emit(match, events, "boss_mechanic", f, enemy, { mechanic: "guard_break" },
+        `【破防蓄力】${f.name} 聚势沉肩，即将劈出破防重斩！（运起护体可卸去大半威势）`);
+    } else if (mech === "qi_surge") {
+      f.casting = {
+        slot: "cuipo2", kind: "cuipo", name: "真气蓄势 · 绝学",
+        durationMs: 1550, progress: 0, interruptible: true,
+        powerMultiplier: 1.48, outerRatio: 0.25, innerRatio: 0.75, bonusPart: "belly",
+        bossMech: "qi_surge", cooldownMs: 4800
+      };
+      f.bossMechCdMs = 7200;
+      emit(match, events, "boss_mechanic", f, enemy, { mechanic: "qi_surge" },
+        `【真气蓄势】${f.name} 气机贯通百会，正在酝酿绝学！（速以催破招式打断！）`);
+    } else if (mech === "qi_burn") {
+      enemy.qi = Math.max(0, enemy.qi - 14);
+      enemy.guard = Math.max(0, enemy.guard - enemy.maxGuard * 0.16);
+      const burnDmg = Math.round(enemy.maxInner * 0.042);
+      enemy.innerDamage = Math.min(enemy.maxInner - 1, enemy.innerDamage + burnDmg);
+      f.bossMechCdMs = 5800;
+      emit(match, events, "boss_mechanic", f, enemy, { mechanic: "qi_burn", burnDmg },
+        `【内耗灼烧】${f.name} 煞气透体，灼耗真气 14 点与护体真气，造成内耗 ${burnDmg}！`);
+    }
+  }
+
   function step(match, dtMs) {
     const events = [];
     const dt = Math.min(clamp(dtMs, 0, 100) * match.speedMul, LIMIT_MS - match.elapsedMs);
@@ -920,6 +971,7 @@
       for (const f of fighters) tickFighter(match, f, slice, slice / 1000);
       if (match.aiLeft) decideAI(match, match.left, events, slice, match.aiLeftProfile || "optimal");
       if (match.aiRight) decideAI(match, match.right, events, slice, match.aiRightProfile || "enemy");
+      tickBossMechanics(match, match.right, match.left, events, slice);
       const wxMove = (typeof window !== "undefined" && window.GameWeather && match.weather)
         ? window.GameWeather.getCombatModifiers(match.weather).moveSpeedMul : 1;
       const [leftMove, rightMove] = fighters.map(f => moveFighter(f, slice / 1000, wxMove));
