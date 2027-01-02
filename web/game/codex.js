@@ -68,6 +68,7 @@
   let arsenalOwnedOnly = false;
   let selectedItemId = null;
   let selectedTechSlot = "neigong";
+  let selectedTechName = null;
   let hoveredItemId = null;
   let preview;
 
@@ -449,25 +450,57 @@
     });
     right.append(filters);
 
-    const grid = node("div", "bag-grid");
+    const grid = node("div", "bag-grid bag-list");
+    const split = node("div", "bag-split");
+    const detail = node("aside", "bag-detail");
     const rows = bagRows(s);
     const cargoEntries = (!memberId && window.GameTrade && (bagFilter === "all" || bagFilter === "trade"))
       ? Object.entries(s.tradeCargo || {}).filter(([, v]) => v && v.qty > 0) : [];
     if (!rows.length && !cargoEntries.length) grid.append(node("div", "mission-desc", "此栏暂无物品。"));
+    const detailFor = [];
     cargoEntries.forEach(([gid, hold]) => {
       const g = window.GameTrade.getGood(gid);
       if (!g) return;
-      const card = node("article", "bag-card");
-      const head = node("div", "shop-item-head");
-      const meta = node("span", "bag-item-meta");
-      meta.append(node("span", "bag-item-title", g.name));
-      const tags = node("span", "bag-item-tags");
-      tags.append(node("span", "seal-tag gold", "×" + hold.qty));
-      tags.append(node("span", "seal-tag", "本品 " + window.GameTrade.slotsFor(gid, hold.qty) + " 格 · 每格叠 " + window.GameTrade.getStackLimit(gid) + " 份"));
-      tags.append(node("span", "seal-tag", "行囊已用 " + window.GameTrade.capacityText(s)));
-      if (g.smallWorldOnly) tags.append(node("span", "seal-tag crimson", "小世界奇珍"));
-      meta.append(tags); head.append(meta);
-      card.append(head, node("div", "shop-item-desc", "商货特产 · 均价 " + hold.avgCost + " 两 · " + (g.desc || "")));
+      const key = "cargo:" + gid;
+      const card = node("button", "bag-card bag-row");
+      card.type = "button";
+      card.dataset.itemCard = key;
+      card.dataset.bagSelect = key;
+      const thumb = node("span", "bag-item-icon bag-cargo-glyph");
+      thumb.innerHTML = icon("scroll");
+      card.append(thumb, node("span", "bag-item-title", g.name), node("span", "bag-row-qty", "×" + hold.qty));
+      grid.append(card);
+      detailFor.push({ key, cargo: [gid, hold, g] });
+    });
+    rows.forEach(({ row, item }) => {
+      const card = node("button", "bag-card bag-row" + rarity(item));
+      card.type = "button";
+      card.dataset.itemCard = row.id;
+      card.dataset.bagSelect = row.id;
+      if (canEquip(item)) card.dataset.previewItem = row.id;
+      const thumb = node("img", "bag-item-icon");
+      thumb.src = itemArtUrl(item);
+      thumb.alt = "";
+      thumb.loading = "lazy";
+      const title = node("span", "bag-item-title", item.name);
+      title.title = item.name;
+      card.append(thumb, title, node("span", "bag-row-qty", "×" + row.qty));
+      grid.append(card);
+      detailFor.push({ key: row.id, row, item });
+    });
+    const keys = detailFor.map(d => d.key);
+    if (!selectedItemId || !keys.includes(selectedItemId)) selectedItemId = keys[0] || null;
+    const current = detailFor.find(d => d.key === selectedItemId);
+    if (!current) {
+      detail.append(node("p", "mission-desc", "从左侧选择一件物品查看详情。"));
+    } else if (current.cargo) {
+      const [gid, hold, g] = current.cargo;
+      detail.append(node("h4", "bag-detail-title", g.name));
+      const tags = node("div", "bag-detail-meta");
+      tags.append(node("span", "", "×" + hold.qty));
+      tags.append(node("span", "", "本品 " + window.GameTrade.slotsFor(gid, hold.qty) + " 格 · 每格叠 " + window.GameTrade.getStackLimit(gid) + " 份"));
+      if (g.smallWorldOnly) tags.append(node("span", "", "小世界奇珍"));
+      detail.append(tags, node("p", "shop-item-desc", "商货特产 · 均价 " + hold.avgCost + " 两 · " + (g.desc || "")));
       const actions = node("div", "bag-actions");
       const drop = node("button", "btn-ink", "丢弃 1 份");
       drop.type = "button";
@@ -479,37 +512,28 @@
         window.GameState.set({ tradeCargo: nextCargo });
         toast("已丢弃 1 份「" + g.name + "」 · 行囊已用 " + window.GameTrade.capacityText()); render();
       });
-      actions.append(drop); card.append(actions); grid.append(card);
-    });
-    rows.forEach(({ row, item }) => {
-      const card = node("article", "bag-card" + rarity(item));
-      card.dataset.itemCard = row.id;
-      if (canEquip(item)) card.dataset.previewItem = row.id;
-      const head = node("div", "shop-item-head");
-      const thumb = node("img", "bag-item-icon");
-      thumb.src = itemArtUrl(item);
-      thumb.alt = "";
-      thumb.loading = "lazy";
-      const label = node(canEquip(item) ? "button" : "span", "shop-item-name item-preview");
-      const meta = node("span", "bag-item-meta");
-      const title = node("span", "bag-item-title", item.name);
-      title.title = item.name;
-      const tags = node("span", "bag-item-tags");
-      appendOriginal(tags, item);
-      tags.append(node("span", "seal-tag gold", "×" + row.qty));
+      actions.append(drop);
+      detail.append(actions);
+    } else {
+      const { row, item } = current;
+      const hero = node("div", "bag-detail-hero");
+      const big = node("img", "bag-detail-icon");
+      big.src = itemArtUrl(item);
+      big.alt = "";
+      const headText = node("div", "bag-detail-headtext");
+      const h = node("h4", "bag-detail-title", item.name);
+      appendOriginal(h, item);
+      headText.append(h);
+      const tags = node("div", "bag-detail-meta");
+      tags.append(node("span", "", "×" + row.qty));
       if (window.GameTrade) {
         const stackLimit = window.GameTrade.getStackLimit(row.id);
-        tags.append(node("span", "seal-tag", stackLimit === 0 ? "不占格子" : stackLimit === 1 ? "每件 1 格" : "每格叠 " + stackLimit + " 份"));
+        tags.append(node("span", "", stackLimit === 0 ? "不占格子" : stackLimit === 1 ? "每件 1 格" : "每格叠 " + stackLimit + " 份"));
       }
-      meta.append(title, tags);
-      label.append(thumb, meta);
-      if (canEquip(item)) {
-        label.type = "button";
-        label.dataset.selectItem = row.id;
-        label.title = "选择此物试装";
-      }
-      head.append(label);
-      card.append(head, node("div", "shop-item-desc", item.desc || item.tier || ""));
+      if (item.tier) tags.append(node("span", "", item.tier));
+      headText.append(tags);
+      hero.append(big, headText);
+      detail.append(hero, node("p", "shop-item-desc", item.desc || ""));
       if (Array.isArray(item.affixes) && item.affixes.length && window.GameTalents) {
         const afBox = node("div", "item-affix-list");
         item.affixes.forEach(af => {
@@ -521,7 +545,7 @@
           );
           afBox.append(rowEl);
         });
-        card.append(afBox);
+        detail.append(afBox);
       }
       const actions = node("div", "bag-actions");
       if (canEquip(item)) {
@@ -552,10 +576,10 @@
       drop.type = "button";
       drop.dataset.dropItem = row.id;
       actions.append(drop);
-      card.append(actions);
-      grid.append(card);
-    });
-    right.append(grid);
+      detail.append(actions);
+    }
+    split.append(grid, detail);
+    right.append(split);
 
     if (memberId) {
       content.append(right);
@@ -664,24 +688,48 @@
     });
     content.append(node("div", "mission-title", "功法装配"), slots);
 
-    const candWrap = node("div", "tech-candidates");
+    const candWrap = node("div", "tech-candidates tech-list");
+    const techSplit = node("div", "bag-split tech-split");
+    const techDetail = node("aside", "bag-detail tech-detail");
     const list = techniqueCandidates(s, ch).filter(row => slotAccepts(selectedTechSlot, row.group) || row.group === "neigong");
     if (!list.length) candWrap.append(node("div", "mission-desc", "当前境界尚无对应招式，可先兑换典籍。"));
     list.forEach(row => {
-      const btn = node("button", "tab-chip tech-cand", row.name);
+      const btn = node("button", "bag-card bag-row tech-cand" + (selectedTechName === row.name ? " is-selected" : ""));
       btn.type = "button";
-      btn.dataset.equipTech = row.name;
+      btn.dataset.techSelect = row.name;
+      btn.append(node("span", "bag-item-title", row.name));
       appendOriginal(btn, row.item);
       candWrap.append(btn);
     });
-    content.append(node("div", "shop-item-desc", "先点选装配槽，再点候选功法。候选来自已解锁境界招式与已兑换典籍。"), candWrap);
-
-    if (s.equippedTechniques[selectedTechSlot]) {
-      const clear = node("button", "btn-ink", "卸下所选功法");
-      clear.type = "button";
-      clear.dataset.clearTech = "";
-      candWrap.append(clear);
+    if (!selectedTechName || !list.some(row => row.name === selectedTechName)) selectedTechName = list.length ? list[0].name : null;
+    const picked = list.find(row => row.name === selectedTechName);
+    if (picked) {
+      const h = node("h4", "bag-detail-title", picked.name);
+      appendOriginal(h, picked.item);
+      techDetail.append(h);
+      const art = picked.item || {};
+      const meta = node("div", "bag-detail-meta");
+      if (categories[picked.group]) meta.append(node("span", "", categories[picked.group]));
+      if (art.tier) meta.append(node("span", "", art.tier));
+      techDetail.append(meta);
+      techDetail.append(node("p", "shop-item-desc", art.desc || "此功法暂无详述。"));
+      const eq = node("button", "btn-gold", "装配到所选槽位");
+      eq.type = "button";
+      eq.dataset.equipTech = picked.name;
+      const acts = node("div", "bag-actions");
+      acts.append(eq);
+      if (s.equippedTechniques[selectedTechSlot]) {
+        const clear = node("button", "btn-ink", "卸下所选功法");
+        clear.type = "button";
+        clear.dataset.clearTech = "";
+        acts.append(clear);
+      }
+      techDetail.append(acts);
+    } else {
+      techDetail.append(node("p", "mission-desc", "" + (list.length ? "从左侧选择一门功法查看详情。" : "当前没有可装配的候选功法。") + ""));
     }
+    techSplit.append(candWrap, techDetail);
+    content.append(node("div", "shop-item-desc", "先点选装配槽，再从左侧选功法，在右侧详情中装配。候选来自已解锁境界招式与已兑换典籍。"), techSplit);
     if (memberId) return;
     showPractice();
     showAcupoints(s);
@@ -1618,6 +1666,19 @@
       handleAction(point);
     });
     root.addEventListener("click", event => {
+      const techRow = event.target.closest("[data-tech-select]");
+      if (techRow) {
+        selectedTechName = techRow.dataset.techSelect;
+        render();
+        return;
+      }
+      const bagRow = event.target.closest("[data-bag-select]");
+      if (bagRow) {
+        selectedItemId = bagRow.dataset.bagSelect;
+        render();
+        content.querySelector('[data-bag-select="' + CSS.escape(selectedItemId) + '"]')?.focus({ preventScroll: true });
+        return;
+      }
       const select = event.target.closest("[data-select-item]") ||
         (!event.target.closest("button") && event.target.closest("[data-preview-item]"));
       if (select) {

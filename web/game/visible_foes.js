@@ -329,7 +329,7 @@
         (isL2 ? '<span class="vf-meta-tag is-safe">点到为止 · 不涨杀业</span>' : '<span class="vf-meta-tag">游荡明怪 · 可绕行</span>') +
       '</div>' +
       '<blockquote class="vf-quote">「' + esc(entity.quote) + '」</blockquote>' +
-      '<p style="font-size:12px;color:rgba(237,227,207,0.78);margin:6px 0 0;">胜出所得：' + esc(rewParts.join(" · ")) +
+      '<p style="font-size:var(--fs-xs);color:rgba(237,227,207,0.78);margin:6px 0 0;">胜出所得：' + esc(rewParts.join(" · ")) +
       (isL2 ? "（战后气血全复）" : "（支持太吾式或斗地主模式）") + '</p>';
 
     var choices = [];

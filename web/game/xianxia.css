@@ -62,7 +62,7 @@
   border-left: 2px solid var(--a-jade-bright) !important;
   border-radius: 2px !important;
   color: var(--a-text) !important;
-  font-size: 13px !important;
+  font-size: var(--fs-xs) !important;
   letter-spacing: 0.04em;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45) !important;
   padding: 8px 14px !important;
@@ -153,7 +153,7 @@
   gap: 8px;
   color: var(--a-text) !important;
   font-family: var(--font-brush);
-  font-size: 22px !important;
+  font-size: var(--fs-sub) !important;
   font-weight: 400;
   line-height: 1.05;
   letter-spacing: 0.06em;
@@ -162,7 +162,7 @@
 
 .hud-hero .tb-pname small {
   font-family: var(--font-serif);
-  font-size: 11px !important;
+  font-size: var(--fs-xs) !important;
   letter-spacing: 0.1em;
   padding: 2px 6px !important;
   background: var(--a-cinnabar) !important;
@@ -189,7 +189,7 @@
 }
 
 .hud-hero .tb-vital .gi {
-  font-size: 11px;
+  font-size: var(--fs-xs);
   color: var(--a-text-2);
   opacity: 0.85;
 }
@@ -223,7 +223,7 @@
   border-left: 2px solid var(--a-cinnabar) !important;
   border-radius: 2px !important;
   color: var(--a-text) !important;
-  font-size: 12px !important;
+  font-size: var(--fs-xs) !important;
   padding: 4px 10px !important;
   box-shadow: none !important;
 }
@@ -262,7 +262,7 @@
 
 .hud-calendar .gi {
   color: var(--a-gold-bright) !important;
-  font-size: 14px;
+  font-size: var(--fs-body);
   opacity: 0.82;
 }
 
@@ -274,14 +274,14 @@
 }
 
 .hud-calendar time {
-  font-size: 11px !important;
+  font-size: var(--fs-xs) !important;
   color: var(--a-text-2) !important;
   letter-spacing: 0.14em;
 }
 
 .hud-calendar strong {
   font-family: var(--font-brush) !important;
-  font-size: 22px !important;
+  font-size: var(--fs-sub) !important;
   font-weight: 400 !important;
   color: var(--a-text) !important;
   letter-spacing: 0.12em;
@@ -318,7 +318,7 @@
   padding: 0 11px !important;
   background: transparent !important;
   border: none !important;
-  font-size: 12px;
+  font-size: var(--fs-xs);
 }
 
 .hud-purse .tb-stat + .tb-stat {
@@ -327,12 +327,12 @@
 
 .hud-purse .tb-stat .gi {
   color: var(--a-gold-bright) !important;
-  font-size: 13px;
+  font-size: var(--fs-xs);
 }
 
 .hud-purse .tb-stat span {
   color: var(--a-text-2) !important;
-  font-size: 11px;
+  font-size: var(--fs-xs);
 }
 
 .hud-purse .tb-stat strong {
@@ -454,7 +454,7 @@
 .hud-seals .hud-seal .gi {
   position: relative;
   z-index: 1;
-  font-size: 20px;
+  font-size: var(--fs-sub);
   color: var(--a-gold-bright) !important;
 }
 
@@ -468,7 +468,7 @@
   z-index: 2;
   white-space: nowrap;
   padding: 1px 7px;
-  font-size: 11px;
+  font-size: var(--fs-xs);
   letter-spacing: 0.08em;
   color: var(--a-text) !important;
   background: rgba(13, 18, 18, 0.88) !important;
@@ -561,7 +561,7 @@
   border: 1px solid var(--a-gold-line) !important;
   color: var(--a-gold-bright) !important;
   font-weight: 300 !important;
-  font-size: 17px !important;
+  font-size: var(--fs-body) !important;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.36) !important;
 }
 
@@ -651,7 +651,7 @@
 }
 
 .l2-orb .gi {
-  font-size: 18px;
+  font-size: var(--fs-sub);
   color: #24302d;
 }
 
@@ -677,13 +677,13 @@
 }
 
 .l2-orb-badge .gi {
-  font-size: 10px;
+  font-size: var(--fs-xs);
 }
 
 .interior-marker .interior-name {
   white-space: nowrap;
   padding: 2px 8px;
-  font-size: 11px;
+  font-size: var(--fs-xs);
   letter-spacing: 0.06em;
   color: var(--a-text);
   background: rgba(13, 18, 18, 0.86);
@@ -698,7 +698,7 @@
 }
 
 .interior-marker .interior-hint {
-  font-size: 10px;
+  font-size: var(--fs-xs);
   color: var(--a-jade-bright);
   text-shadow: 0 1px 4px #000;
 }
@@ -808,14 +808,14 @@ dialog#saveLoadDialog h2 {
   margin: 0;
   font-family: var(--font-brush) !important;
   font-weight: 400 !important;
-  font-size: 28px !important;
+  font-size: var(--fs-title) !important;
   letter-spacing: 0.1em;
   color: var(--a-text) !important;
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.48);
 }
 
 #mapPoiDrawer .panel-head h3 {
-  font-size: 24px !important;
+  font-size: var(--fs-title) !important;
 }
 
 /* Global high-contrast typography inside smoked-ink panels */
@@ -912,7 +912,7 @@ dialog#saveLoadDialog :is(.party-card-sub, small, time),
   border-radius: 2px !important;
   color: var(--a-text-2) !important;
   padding: 5px 13px !important;
-  font-size: 13px;
+  font-size: var(--fs-xs);
   letter-spacing: 0.08em;
   box-shadow: none !important;
   transition: all 150ms ease;
@@ -938,7 +938,7 @@ dialog#saveLoadDialog :is(.party-card-sub, small, time),
   border: 1px solid rgba(216, 98, 86, 0.55) !important;
   color: #f6cdc6 !important;
   border-radius: 2px !important;
-  font-size: 11px;
+  font-size: var(--fs-xs);
   padding: 2px 7px;
   letter-spacing: 0.06em;
 }
@@ -964,7 +964,7 @@ dialog#saveLoadDialog :is(.party-card-sub, small, time),
   width: auto !important;
   flex: 0 0 auto !important;
   white-space: nowrap !important;
-  font-size: 10px !important;
+  font-size: var(--fs-xs) !important;
   line-height: 1.2 !important;
   padding: 1px 6px !important;
   margin-left: 6px;
@@ -1074,7 +1074,7 @@ dialog#saveLoadDialog :is(.party-card-sub, small, time),
   width: auto !important;
   height: auto !important;
   color: var(--a-jade-bright) !important;
-  font-size: 11px !important;
+  font-size: var(--fs-xs) !important;
   line-height: 1.15 !important;
   white-space: nowrap !important;
   writing-mode: horizontal-tb !important;
@@ -1123,7 +1123,7 @@ dialog#saveLoadDialog :is(.party-card-sub, small, time),
 
 #gameScroll .attr-label {
   color: var(--a-text) !important;
-  font-size: 13px;
+  font-size: var(--fs-xs);
   letter-spacing: 0.08em;
 }
 
@@ -1159,7 +1159,7 @@ dialog#saveLoadDialog :is(.party-card-sub, small, time),
   color: var(--a-text) !important;
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.62) !important;
   padding: 7px 10px !important;
-  font-size: 12px !important;
+  font-size: var(--fs-xs) !important;
   line-height: 1.5 !important;
   z-index: 60 !important;
 }
@@ -1203,7 +1203,7 @@ dialog#saveLoadDialog :is(.party-card-sub, small, time),
 
 #gameScroll .equip-slot-label {
   color: var(--a-text-2) !important;
-  font-size: 11px;
+  font-size: var(--fs-xs);
 }
 
 #gameScroll .equip-slot-name,
@@ -1245,7 +1245,7 @@ dialog#saveLoadDialog :is(.party-card-sub, small, time),
   box-shadow: none !important;
   color: var(--a-text) !important;
   font-weight: 600 !important;
-  font-size: 14px !important;
+  font-size: var(--fs-body) !important;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -1307,7 +1307,7 @@ dialog#saveLoadDialog :is(.party-card-sub, small, time),
 #scene-codex .quick-tile-name {
   width: 100% !important;
   color: var(--a-text) !important;
-  font-size: 12px;
+  font-size: var(--fs-xs);
   white-space: normal !important;
   overflow: visible !important;
   text-overflow: clip !important;
@@ -1390,7 +1390,7 @@ dialog#saveLoadDialog :is(.party-card-sub, small, time),
 
 #gameScroll .acupoint-node text {
   font-family: var(--font-serif) !important;
-  font-size: 9.5px !important;
+  font-size: var(--fs-xs) !important;
   font-weight: 500 !important;
   fill: var(--a-text) !important;
   stroke: rgba(11, 15, 16, 0.92);
@@ -1427,7 +1427,7 @@ dialog#saveLoadDialog :is(.party-card-sub, small, time),
 
 #gameScroll .arsenal-count {
   color: var(--a-gold-bright) !important;
-  font-size: 13px !important;
+  font-size: var(--fs-xs) !important;
 }
 
 #gameScroll .codex-entry.is-owned {
@@ -1450,7 +1450,7 @@ dialog#saveLoadDialog :is(.party-card-sub, small, time),
 }
 
 #gameScroll .codex-stamp {
-  font-size: 11px;
+  font-size: var(--fs-xs);
   padding: 2px 7px;
   border-radius: 2px;
   letter-spacing: 0.1em;
@@ -1471,7 +1471,7 @@ dialog#saveLoadDialog :is(.party-card-sub, small, time),
 
 #gameScroll .codex-kind {
   color: var(--a-jade-bright) !important;
-  font-size: 12px;
+  font-size: var(--fs-xs);
 }
 
 /* ---------- 8. Right-Side POI Drawer (#mapPoiDrawer) ---------- */
@@ -1579,7 +1579,7 @@ dialog#saveLoadDialog :is(.party-card-sub, small, time),
 }
 
 .npc-hanging-scroll .npc-portrait .gi {
-  font-size: 56px;
+  font-size: var(--fs-hero);
   color: var(--a-gold-bright);
   opacity: 0.7;
 }
@@ -1595,7 +1595,7 @@ dialog#saveLoadDialog :is(.party-card-sub, small, time),
 .npc-plaque span {
   color: #fbf2e1 !important;
   font-family: var(--font-serif);
-  font-size: 14px;
+  font-size: var(--fs-body);
   letter-spacing: 0.1em;
 }
 
@@ -1611,7 +1611,7 @@ dialog#saveLoadDialog :is(.party-card-sub, small, time),
 .npc-stage-col .npc-words p {
   margin: 0;
   color: var(--a-text) !important;
-  font-size: 13px;
+  font-size: var(--fs-xs);
   line-height: 1.65;
 }
 
@@ -1669,12 +1669,12 @@ dialog#saveLoadDialog :is(.party-card-sub, small, time),
 
 #eventModal .choice-icon-slot .gi {
   color: var(--a-gold-bright) !important;
-  font-size: 15px;
+  font-size: var(--fs-body);
 }
 
 #eventModal .choice-text {
   color: var(--a-text) !important;
-  font-size: 14px;
+  font-size: var(--fs-body);
 }
 
 /* ---------- 10. Save / Load Dialog & Hub ---------- */
@@ -1778,7 +1778,7 @@ dialog#saveLoadDialog .save-slot h3 {
   color: var(--a-text) !important;
   font-family: var(--font-brush) !important;
   font-weight: 400 !important;
-  font-size: 20px !important;
+  font-size: var(--fs-sub) !important;
   letter-spacing: 0.06em;
 }
 
@@ -1812,7 +1812,7 @@ dialog#saveLoadDialog .save-slot h3 {
 
 .battle-vs-crest span {
   font-family: var(--font-brush);
-  font-size: 21px;
+  font-size: var(--fs-sub);
   color: #fbf3e4;
 }
 
@@ -1865,7 +1865,7 @@ dialog#saveLoadDialog .save-slot h3 {
 
 .battle-controls .quick-btn strong {
   color: var(--a-text) !important;
-  font-size: 12px !important;
+  font-size: var(--fs-xs) !important;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1873,7 +1873,7 @@ dialog#saveLoadDialog .save-slot h3 {
 
 .battle-controls .quick-btn small {
   color: var(--a-jade-bright) !important;
-  font-size: 11px !important;
+  font-size: var(--fs-xs) !important;
   flex: none;
 }
 
@@ -2129,7 +2129,7 @@ dialog#gameScroll.game-scroll {
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  font-size: 20px !important;
+  font-size: var(--fs-sub) !important;
   line-height: 1 !important;
 }
 
@@ -2138,7 +2138,7 @@ dialog#gameScroll.game-scroll {
   bottom: auto !important;
   z-index: 2 !important;
   font-family: var(--font-serif) !important;
-  font-size: 11px !important;
+  font-size: var(--fs-xs) !important;
   line-height: 1.2 !important;
   letter-spacing: 0.08em !important;
   padding: 2px 7px !important;
@@ -2200,7 +2200,7 @@ dialog#gameScroll.game-scroll {
 }
 
 #gameScroll .game-scroll-head h2 {
-  font-size: 30px !important;
+  font-size: var(--fs-title) !important;
   letter-spacing: 0.14em !important;
 }
 
@@ -2218,7 +2218,7 @@ dialog#gameScroll.game-scroll {
   box-shadow: none !important;
   padding: 8px 6px !important;
   font-family: var(--font-serif) !important;
-  font-size: 16px !important;
+  font-size: var(--fs-body) !important;
   letter-spacing: 0.14em !important;
   color: var(--a-text-2) !important;
   cursor: pointer;
@@ -2329,7 +2329,7 @@ dialog#gameScroll.game-scroll {
 }
 
 #partyDrawer .panel-head h3 {
-  font-size: 24px !important;
+  font-size: var(--fs-title) !important;
 }
 
 #partyDrawer .panel-body {
@@ -2364,7 +2364,7 @@ dialog#gameScroll.game-scroll {
 
 .battle-selectors h2 {
   margin: 0 !important;
-  font-size: 20px !important;
+  font-size: var(--fs-sub) !important;
   letter-spacing: 0.1em !important;
   color: var(--a-text) !important;
 }
@@ -2381,7 +2381,7 @@ dialog#gameScroll.game-scroll {
   flex-direction: column !important;
   gap: 3px !important;
   color: var(--a-text-2) !important;
-  font-size: 11px !important;
+  font-size: var(--fs-xs) !important;
   letter-spacing: 0.06em !important;
   flex: 1 1 0 !important;
   min-width: 120px !important;
@@ -2402,7 +2402,7 @@ dialog#gameScroll.game-scroll {
   border-radius: 2px !important;
   color: var(--a-text) !important;
   font-family: var(--font-serif) !important;
-  font-size: 13px !important;
+  font-size: var(--fs-xs) !important;
   cursor: pointer !important;
   outline: none !important;
   transition: border-color 150ms ease, box-shadow 150ms ease;
@@ -2428,7 +2428,7 @@ dialog#gameScroll.game-scroll {
   border-radius: 2px !important;
   color: var(--a-text) !important;
   font-family: var(--font-serif) !important;
-  font-size: 12px !important;
+  font-size: var(--fs-xs) !important;
   letter-spacing: 0.08em !important;
   cursor: pointer !important;
   box-shadow: none !important;
@@ -2453,7 +2453,7 @@ dialog#gameScroll.game-scroll {
   align-items: center !important;
   gap: 7px !important;
   color: var(--a-text) !important;
-  font-size: 12px !important;
+  font-size: var(--fs-xs) !important;
   letter-spacing: 0.06em !important;
   padding: 4px 10px !important;
   background: rgba(20, 28, 27, 0.72) !important;
@@ -2562,7 +2562,7 @@ dialog#gameScroll.game-scroll {
 }
 
 .hud-hero .tb-pname {
-  font-size: 20px !important;
+  font-size: var(--fs-sub) !important;
   line-height: 1 !important;
 }
 
@@ -2584,7 +2584,7 @@ dialog#gameScroll.game-scroll {
 .hud-hero .tb-vital .gi {
   width: 12px !important;
   flex: 0 0 12px !important;
-  font-size: 11px !important;
+  font-size: var(--fs-xs) !important;
   line-height: 1 !important;
 }
 
@@ -2639,7 +2639,7 @@ dialog#gameScroll.game-scroll {
   grid-template-columns: 34px minmax(0, 1fr) 58px !important;
   align-items: center !important;
   gap: 8px !important;
-  font-size: 12px !important;
+  font-size: var(--fs-xs) !important;
 }
 
 #scene-codex .doll-vital-label {
@@ -2678,7 +2678,7 @@ dialog#gameScroll.game-scroll {
 
 #scene-codex .doll-vital-num {
   color: var(--a-text) !important;
-  font-size: 11px !important;
+  font-size: var(--fs-xs) !important;
   text-align: right !important;
   font-variant-numeric: tabular-nums !important;
 }
@@ -2691,7 +2691,7 @@ dialog#gameScroll.game-scroll {
   padding-top: 5px !important;
   margin-top: 2px !important;
   border-top: 1px solid rgba(218, 204, 174, 0.14) !important;
-  font-size: 11px !important;
+  font-size: var(--fs-xs) !important;
 }
 
 /* Reset shell.css margin: -12px 0 0 58px on .tb-bars so stacked bars sit cleanly inside .hud-hero */
@@ -2764,7 +2764,7 @@ dialog#gameScroll.game-scroll {
   left: 12px !important;
   top: 50% !important;
   transform: translateY(-50%) !important;
-  font-size: 13px !important;
+  font-size: var(--fs-xs) !important;
   color: var(--a-gold-bright) !important;
   opacity: 0.72 !important;
 }
@@ -2782,7 +2782,7 @@ dialog#gameScroll.game-scroll {
 .hud-calendar time {
   display: block !important;
   text-align: center !important;
-  font-size: 11px !important;
+  font-size: var(--fs-xs) !important;
   line-height: 1.2 !important;
   color: var(--a-text-2) !important;
   letter-spacing: 0.14em !important;
@@ -2792,7 +2792,7 @@ dialog#gameScroll.game-scroll {
   display: block !important;
   text-align: center !important;
   font-family: var(--font-brush) !important;
-  font-size: 22px !important;
+  font-size: var(--fs-sub) !important;
   line-height: 1.12 !important;
   color: var(--a-text) !important;
   letter-spacing: 0.12em !important;
@@ -3120,7 +3120,7 @@ dialog#saveLoadDialog :is(button, .save-slot),
   background: #a83228 !important;
   border: 1px solid rgba(218, 204, 174, 0.62) !important;
   color: #f2ede2 !important;
-  font-size: 13px !important;
+  font-size: var(--fs-xs) !important;
   line-height: 1 !important;
 }
 
@@ -3228,7 +3228,7 @@ dialog#saveLoadDialog :is(button, .save-slot),
 }
 #scene-hub .samsara-wheel text {
   font-family: "Kaiti SC", "STKaiti", "KaiTi", var(--font-serif);
-  font-size: 25px;
+  font-size: var(--fs-title);
   font-weight: 500;
 }
 #scene-hub .decree-banner {
@@ -3238,7 +3238,7 @@ dialog#saveLoadDialog :is(button, .save-slot),
 }
 #scene-hub .decree-banner h2 {
   font-family: var(--font-brush);
-  font-size: 26px;
+  font-size: var(--fs-title);
   font-weight: 400;
   color: var(--a-text);
 }
@@ -3275,7 +3275,7 @@ dialog#saveLoadDialog :is(button, .save-slot),
   border: 0;
   background: transparent;
   color: #dfd8c8;
-  font: 500 13px/1 var(--font-display, "Songti SC", serif);
+  font: 500 var(--fs-xs)/1 var(--font-display, "Songti SC", serif);
   letter-spacing: 0.14em;
   cursor: pointer;
   border-radius: 2px;
@@ -3349,7 +3349,7 @@ dialog#saveLoadDialog :is(button, .save-slot),
   border-color: #e6d09c;
 }
 .living-tag {
-  font: 700 18px/1 var(--font-display, "Songti SC", serif);
+  font: 700 var(--fs-sub)/1 var(--font-display, "Songti SC", serif);
   color: #efe5cf;
   letter-spacing: 0;
 }
@@ -3359,11 +3359,11 @@ dialog#saveLoadDialog :is(button, .save-slot),
   border: 1px solid rgba(196, 174, 130, 0.32);
   border-radius: 2px;
   color: #ebe3d2;
-  font: 500 11px/1.2 var(--font-display, "Songti SC", serif);
+  font: 500 var(--fs-xs)/1.2 var(--font-display, "Songti SC", serif);
   white-space: nowrap;
 }
 .living-hint {
-  font-size: 10px;
+  font-size: var(--fs-xs);
   color: #b7a784;
   background: rgba(13, 17, 21, 0.78);
   padding: 1px 5px;
@@ -3414,12 +3414,12 @@ dialog#saveLoadDialog :is(button, .save-slot),
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  font-size: 16px;
+  font-size: var(--fs-body);
   color: #efe7d6;
 }
 .faction-contrib-pill {
   padding: 2px 8px;
-  font-size: 12px;
+  font-size: var(--fs-xs);
   color: #d7c192;
   background: rgba(196, 174, 130, 0.12);
   border: 1px solid rgba(196, 174, 130, 0.28);
@@ -3427,7 +3427,7 @@ dialog#saveLoadDialog :is(button, .save-slot),
 }
 .faction-hero-perk {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--fs-xs);
   color: #b7afa0;
 }
 .faction-rank-progress {
@@ -3436,7 +3436,7 @@ dialog#saveLoadDialog :is(button, .save-slot),
   gap: 4px;
 }
 .faction-rank-note {
-  font-size: 12px;
+  font-size: var(--fs-xs);
   color: #9e9688;
 }
 .faction-rank-bar {
@@ -3458,7 +3458,7 @@ dialog#saveLoadDialog :is(button, .save-slot),
   margin-top: 2px;
 }
 .faction-ladder-step {
-  font-size: 11px;
+  font-size: var(--fs-xs);
   padding: 2px 7px;
   border-radius: 2px;
   background: rgba(255, 255, 255, 0.04);
@@ -3511,18 +3511,18 @@ dialog#saveLoadDialog :is(button, .save-slot),
   flex: 1;
 }
 .faction-card-title strong {
-  font-size: 14px;
+  font-size: var(--fs-body);
   color: #ebe3d2;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .faction-camp-tag {
-  font-size: 11px;
+  font-size: var(--fs-xs);
   color: #9b9384;
 }
 .faction-rep-badge {
-  font-size: 11px;
+  font-size: var(--fs-xs);
   padding: 2px 6px;
   border-radius: 2px;
   white-space: nowrap;
@@ -3535,12 +3535,12 @@ dialog#saveLoadDialog :is(button, .save-slot),
 .faction-rep-badge.is-wary,
 .faction-rep-badge.is-hostile { color: #d97e72; border-color: rgba(217, 126, 114, 0.35); }
 .faction-card-meta {
-  font-size: 11px;
+  font-size: var(--fs-xs);
   color: #b7a784;
 }
 .faction-card-desc {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--fs-xs);
   line-height: 1.5;
   color: #9ba3ab;
   display: -webkit-box;
@@ -3602,7 +3602,7 @@ dialog#saveLoadDialog :is(button, .save-slot),
   display: inline-block;
   margin-left: 4px;
   padding: 1px 5px;
-  font-size: 11px;
+  font-size: var(--fs-xs);
   background: #5a2620;
   border: 1px solid rgba(206, 128, 114, 0.45);
   color: #f0d7cf;
@@ -3615,7 +3615,7 @@ dialog#saveLoadDialog :is(button, .save-slot),
 }
 .quest-section-title {
   margin: 0 0 8px;
-  font: 600 13px/1.4 var(--font-serif);
+  font: 600 var(--fs-xs)/1.4 var(--font-serif);
   color: #cbb588;
   letter-spacing: 0.08em;
   border-bottom: 1px solid rgba(196, 168, 114, 0.22);
@@ -3655,11 +3655,11 @@ dialog#saveLoadDialog :is(button, .save-slot),
 }
 .quest-card-title {
   margin: 0;
-  font: 700 14px/1.3 var(--font-serif);
+  font: 700 var(--fs-body)/1.3 var(--font-serif);
   color: #e8dbc0;
 }
 .quest-cat-tag {
-  font-size: 11px;
+  font-size: var(--fs-xs);
   padding: 1px 6px;
   border: 1px solid rgba(196, 168, 114, 0.32);
   background: #202623;
@@ -3677,7 +3677,7 @@ dialog#saveLoadDialog :is(button, .save-slot),
   color: #b4d2c6;
 }
 .quest-status-pill {
-  font-size: 11px;
+  font-size: var(--fs-xs);
   padding: 2px 7px;
   border: 1px solid rgba(196, 168, 114, 0.3);
   color: #cfc09e;
@@ -3692,7 +3692,7 @@ dialog#saveLoadDialog :is(button, .save-slot),
 .quest-card-meta,
 .quest-card-reward {
   margin: 0;
-  font-size: 12.5px;
+  font-size: var(--fs-xs);
   line-height: 1.55;
   color: #b8b3a6;
 }
@@ -3726,7 +3726,7 @@ dialog#saveLoadDialog :is(button, .save-slot),
 .small-world-diff {
   position: relative;
   z-index: 1;
-  font-size: 12px;
+  font-size: var(--fs-xs);
   font-family: var(--font-serif);
   color: #eadcc0;
 }
@@ -3745,7 +3745,7 @@ dialog#saveLoadDialog :is(button, .save-slot),
   display: inline-block;
   margin-left: 5px;
   padding: 0 5px;
-  font-size: 9px;
+  font-size: var(--fs-xs);
   line-height: 15px;
   letter-spacing: 0.06em;
   color: #d8c08a;
@@ -3774,7 +3774,7 @@ dialog#saveLoadDialog :is(button, .save-slot),
 
 #gameRoot .game-zone-calligraphy {
   font-family: "ZCOOL XiaoWei", "Ma Shan Zheng", "Songti SC", "STSong", serif;
-  font-size: 20px;
+  font-size: var(--fs-sub);
   letter-spacing: 0.34em;
   color: rgba(232, 220, 194, 0.52);
   text-shadow: 0 1px 6px rgba(10, 12, 11, 0.85);
@@ -3826,38 +3826,38 @@ dialog#saveLoadDialog :is(button, .save-slot),
 
 #gameRoot .game-portal-ribbon strong {
   font-family: "ZCOOL XiaoWei", "Songti SC", serif;
-  font-size: 12px;
+  font-size: var(--fs-xs);
   letter-spacing: 0.14em;
   color: #e6d5b2;
   font-weight: 500;
 }
 
 #gameRoot .game-portal-ribbon small {
-  font-size: 9px;
+  font-size: var(--fs-xs);
   letter-spacing: 0.08em;
   color: #9ba89f;
 }
 
 /* 独立七境功法与玩法说明页签 */
 .realm7-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
-.realm7-count { font-size: 12px; color: var(--paper-mute, #968971); }
-.realm7-cap { font-size: 11px; color: var(--jade-bright, #7dd1b5); margin-left: 2px; }
+.realm7-count { font-size: var(--fs-xs); color: var(--paper-mute, #968971); }
+.realm7-cap { font-size: var(--fs-xs); color: var(--jade-bright, #7dd1b5); margin-left: 2px; }
 .realm7-fold { margin-top: 10px; padding: 8px 12px; background: rgba(16, 20, 19, 0.72); border: 1px solid rgba(212, 175, 103, 0.24); border-radius: 4px; }
-.realm7-fold > summary { cursor: pointer; font-size: 13px; color: var(--paper-mute, #968971); list-style: none; }
+.realm7-fold > summary { cursor: pointer; font-size: var(--fs-xs); color: var(--paper-mute, #968971); list-style: none; }
 .realm7-fold > summary::before { content: "▸ "; color: var(--gold, #d4af67); }
 .realm7-fold[open] > summary::before { content: "▾ "; }
 .realm7-fold-body { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-.realm7-pill { padding: 3px 9px; font-size: 12px; color: var(--paper-mute, #968971); background: rgba(12, 15, 14, 0.78); border: 1px solid rgba(212, 175, 103, 0.18); border-radius: 3px; }
+.realm7-pill { padding: 3px 9px; font-size: var(--fs-xs); color: var(--paper-mute, #968971); background: rgba(12, 15, 14, 0.78); border: 1px solid rgba(212, 175, 103, 0.18); border-radius: 3px; }
 .guide-wrap { display: flex; flex-direction: column; gap: 14px; }
 .guide-head { padding: 12px 14px; background: rgba(18, 22, 21, 0.82); border: 1px solid rgba(212, 175, 103, 0.3); border-radius: 4px; }
-.guide-title { margin: 0 0 4px; font-family: var(--font-display); font-size: 20px; color: var(--gold-bright, #f2d590); letter-spacing: 0.06em; }
-.guide-sub { margin: 0; font-size: 13px; color: var(--paper-soft, #cfc2a8); line-height: 1.6; }
+.guide-title { margin: 0 0 4px; font-family: var(--font-display); font-size: var(--fs-sub); color: var(--gold-bright, #f2d590); letter-spacing: 0.06em; }
+.guide-sub { margin: 0; font-size: var(--fs-xs); color: var(--paper-soft, #cfc2a8); line-height: 1.6; }
 .guide-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
 .guide-card { padding: 12px 14px; background: rgba(17, 21, 20, 0.88); border: 1px solid rgba(212, 175, 103, 0.24); border-radius: 4px; display: flex; flex-direction: column; gap: 7px; }
 .guide-card-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.guide-card-title { margin: 0; font-size: 15px; color: var(--gold-bright, #f2d590); font-weight: 600; }
-.guide-card-summary { margin: 0; font-size: 13px; color: var(--paper, #ede3cf); line-height: 1.6; }
-.guide-points { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; color: var(--paper-soft, #cfc2a8); line-height: 1.55; }
+.guide-card-title { margin: 0; font-size: var(--fs-body); color: var(--gold-bright, #f2d590); font-weight: 600; }
+.guide-card-summary { margin: 0; font-size: var(--fs-xs); color: var(--paper, #ede3cf); line-height: 1.6; }
+.guide-points { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: var(--fs-xs); color: var(--paper-soft, #cfc2a8); line-height: 1.55; }
 
 /* L2 内城：统一细金墨古画边框 + 两侧哑光青烟墨纹过渡 */
 #scene-map.is-l2-mode .leaflet-container {
@@ -3880,7 +3880,7 @@ dialog#saveLoadDialog :is(button, .save-slot),
 }
 .interior-marker.living-orb-marker .l2-orb-badge {
   box-sizing: border-box;
-  font: 600 10px/1 var(--font-serif);
+  font: 600 var(--fs-xs)/1 var(--font-serif);
 }
 .interior-marker.living-orb-marker.is-yi .l2-orb-badge,
 .interior-marker.living-orb-marker.is-xing .l2-orb-badge { background: #402720; }
@@ -3892,7 +3892,7 @@ dialog#saveLoadDialog :is(button, .save-slot),
   display: inline-block;
   padding: 1px 6px;
   margin-left: 6px;
-  font-size: 11px;
+  font-size: var(--fs-xs);
   line-height: 1.4;
   color: #cbb893;
   background: rgba(180, 156, 112, 0.12);
@@ -3908,7 +3908,7 @@ dialog#saveLoadDialog :is(button, .save-slot),
 .quest-card-guide {
   margin: 4px 0 0;
   padding: 5px 8px;
-  font-size: 12px;
+  font-size: var(--fs-xs);
   line-height: 1.45;
   color: #d6c8a8;
   background: rgba(24, 30, 34, 0.72);

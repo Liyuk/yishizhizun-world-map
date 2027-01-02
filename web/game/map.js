@@ -548,17 +548,17 @@
         it.el.classList.add("is-label-lod");
         return;
       }
-      if (it.label.style.transform) it.label.style.transform = "";
+      if (it.label.style.transform) it.label.style.removeProperty("transform");
       let r = it.label.getBoundingClientRect();
       const inView = r.right > view.left && r.left < view.right && r.bottom > view.top && r.top < view.bottom;
       if (!inView) return;
-      let hit = it.tier !== 0 && placed.some((q) => rectsOverlap(r, q, 3));
+      let hit = placed.some((q) => rectsOverlap(r, q, 3));
       const obstacles = knownLabel ? placed.concat(knownDots.filter((d) => d.el !== it.el).map((d) => d.rect)) : placed;
       if (knownLabel) {
         // 雾中已知城镇的地名贴近自身地标，避开其他地名与地标
         hit = obstacles.some((q) => rectsOverlap(r, q, 2));
       }
-      if (hit && knownLabel) {
+      if (hit) {
         const h = r.height + 3;
         const side = r.width / 2 + 16;
         const mid = -(r.height / 2 + 13);
@@ -580,11 +580,11 @@
           if (overlap === 0 && !obstacles.some((q) => rectsOverlap(c, q, 2))) { best.overlap = 0; break; }
         }
         if (best) {
-          it.label.style.transform = "translate(" + Math.round(best.dx) + "px," + Math.round(best.dy) + "px)";
+          it.label.style.setProperty("transform", "translate(" + Math.round(best.dx) + "px," + Math.round(best.dy) + "px)", "important");
           r = best.c;
         }
-        // 天下名城与购图后的城镇均保留地名
-        hit = false;
+        // 偏移后仍重叠：次要地名照旧隐藏，主要地名与天下名城保留
+        hit = !knownLabel && it.tier !== 0 && best !== null && best.overlap > 0;
       }
       if (hit) {
         it.el.classList.add("is-label-culled");
@@ -1253,7 +1253,7 @@
           ${hasTownPage ? `<span class="seal-tag jade">${esc(townInfo.archetype.label)} · 城镇页</span>` : ""}
           ${isWildPoi ? `<span class="seal-tag">${esc(townInfo.archetype.label)} · 遭遇 ${(townInfo.events || []).length} 处</span>` : ""}
         </div>
-        <p class="mission-desc">${esc(cleanDescription(poi.canon_note) || "真实界一处可踏足之地。")}</p>
+        <details class="poi-lore"><summary>风物考据</summary><p class="mission-desc">${esc(cleanDescription(poi.canon_note) || "真实界一处可踏足之地。")}</p></details>
         <div class="party-card-sub">服务：${esc(services.map(service => service.label).join(" · ") || "无")}</div>
         ${trip ? tripPreview(trip, s.calendar) : ""}
         <div class="map-poi-figures">${figureChips(resolveCanonResidents(poi))}</div>

@@ -31,7 +31,7 @@
   background: rgba(14, 18, 17, 0.78);
   border: 1px solid rgba(168, 182, 174, 0.24);
   color: var(--paper-soft, #cfc2a8);
-  font-size: 12px;
+  font-size: var(--fs-xs);
   line-height: 1.2;
   cursor: default;
   user-select: none;
@@ -91,7 +91,7 @@
   border: 1px solid rgba(168, 182, 174, 0.28);
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48);
   color: var(--paper, #ede3cf);
-  font-size: 12px;
+  font-size: var(--fs-xs);
   line-height: 1.5;
   text-align: left;
   white-space: normal;
@@ -148,13 +148,13 @@
   margin-bottom: 4px;
   color: #d8c49c;
   font-family: var(--font-serif);
-  font-size: 12px;
+  font-size: var(--fs-xs);
   font-weight: 600;
 }
 .hud-weather-note {
   margin: 5px 0 0;
   color: #b9b7a5;
-  font-size: 11.5px;
+  font-size: var(--fs-xs);
 }
 .hud-weather-note.is-harsh { color: #dca99a; }
 .hud-weather-effects {
@@ -169,7 +169,7 @@
   border-radius: 3px;
   background: rgba(113, 145, 126, 0.12);
   color: #bdd0bd;
-  font-size: 11.5px;
+  font-size: var(--fs-xs);
 }
 #gameRoot .hud-weather-tip .hud-weather-effects span.is-down {
   border-color: rgba(181, 122, 103, 0.28);
@@ -188,27 +188,27 @@
 }
 
 .hud-weather-tip-head strong {
-  font-size: 13px;
+  font-size: var(--fs-xs);
   color: var(--paper, #ede3cf);
   font-family: var(--font-serif);
 }
 
 .hud-weather-tip-head span {
-  font-size: 11px;
+  font-size: var(--fs-xs);
   color: var(--paper-mute, #968971);
 }
 
 .hud-weather-tip-desc {
   margin: 0 0 6px;
   color: var(--paper-soft, #cfc2a8);
-  font-size: 11.5px;
+  font-size: var(--fs-xs);
 }
 
 .hud-weather-tip-row {
   display: flex;
   gap: 6px;
   margin-top: 3px;
-  font-size: 11.5px;
+  font-size: var(--fs-xs);
 }
 
 .hud-weather-tip-row b {
@@ -241,7 +241,7 @@
   background: #171c1b;
   border: 1px solid rgba(168, 182, 174, 0.28);
   color: var(--paper-soft, #cfc2a8);
-  font-size: 12px;
+  font-size: var(--fs-xs);
 }
 .btn-wait-weather:hover {
   background: #1f2624;
@@ -259,7 +259,7 @@
   background: #131716;
   border: 1px solid rgba(168, 182, 174, 0.26);
   color: var(--paper-soft, #cfc2a8);
-  font-size: 12px;
+  font-size: var(--fs-xs);
   max-width: 340px;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -292,7 +292,7 @@
 
 .battle-weather-badge small {
   color: var(--paper-mute, #968971);
-  font-size: 11px;
+  font-size: var(--fs-xs);
 }
 
 /* 大地图轻量氛围层：位于地图之上、据点抽屉与路径面板之下 */
@@ -339,7 +339,7 @@
   border-radius: 4px;
   background: rgba(14, 18, 17, 0.94);
   border: 1px solid rgba(168, 182, 174, 0.3);
-  font-size: 11.5px;
+  font-size: var(--fs-xs);
   color: var(--paper-soft, #cfc2a8);
 }
 
@@ -350,5 +350,5 @@
   border-radius: 3px;
   color: var(--paper, #ede3cf);
   padding: 2px 6px;
-  font-size: 11.5px;
+  font-size: var(--fs-xs);
 }

@@ -29,14 +29,14 @@
 
 .taiko-section-head h4 {
   margin: 0;
-  font-size: 15px;
+  font-size: var(--fs-body);
   letter-spacing: 0.06em;
   color: var(--gold, #d4af67);
 }
 
 .taiko-sub {
   margin: 4px 0 0;
-  font-size: 12px;
+  font-size: var(--fs-xs);
   line-height: 1.55;
   color: var(--muted, #9ca8a4);
 }
@@ -52,7 +52,7 @@
   display: inline-flex;
   align-items: center;
   padding: 2px 8px;
-  font-size: 11px;
+  font-size: var(--fs-xs);
   border-radius: 3px;
   border: 1px solid rgba(212, 175, 103, 0.32);
   background: rgba(34, 42, 45, 0.85);
@@ -101,7 +101,7 @@
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
-  font-size: 16px;
+  font-size: var(--fs-body);
   font-weight: 600;
   color: #f0e6d2;
 }
@@ -124,7 +124,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  font-size: 12px;
+  font-size: var(--fs-xs);
   color: #ecc6c0;
 }
 
@@ -170,14 +170,14 @@
 }
 
 .taiko-card-title {
-  font-size: 14px;
+  font-size: var(--fs-body);
   font-weight: 600;
   color: #efe5d1;
 }
 
 .taiko-card-desc {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--fs-xs);
   line-height: 1.5;
   color: #b7c0bc;
 }
@@ -191,7 +191,7 @@
 .taiko-bar-label {
   display: flex;
   justify-content: space-between;
-  font-size: 11px;
+  font-size: var(--fs-xs);
   color: #9ca8a4;
 }
 
@@ -233,7 +233,7 @@
   background: rgba(34, 42, 44, 0.92);
   color: #efe5d1;
   padding: 5px 11px;
-  font-size: 12px;
+  font-size: var(--fs-xs);
   border-radius: 4px;
   cursor: pointer;
   font-family: inherit;
@@ -301,7 +301,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  font-size: 11px;
+  font-size: var(--fs-xs);
   color: #a6b2ae;
 }
 
@@ -317,7 +317,7 @@
   border-radius: 4px;
   border: 1px solid rgba(156, 168, 164, 0.22);
   background: rgba(18, 23, 25, 0.8);
-  font-size: 11px;
+  font-size: var(--fs-xs);
 }
 
 .taiko-milestone.is-reached {
@@ -327,13 +327,13 @@
 
 .taiko-milestone strong {
   display: block;
-  font-size: 12px;
+  font-size: var(--fs-xs);
   color: #efe5d1;
   margin-bottom: 2px;
 }
 
 .taiko-provenance {
-  font-size: 11px;
+  font-size: var(--fs-xs);
   color: #8f9e99;
   font-style: italic;
 }
@@ -341,7 +341,7 @@
 .taiko-empty {
   padding: 16px;
   text-align: center;
-  font-size: 12px;
+  font-size: var(--fs-xs);
   color: #9ca8a4;
   border: 1px dashed rgba(212, 175, 103, 0.22);
   border-radius: 5px;

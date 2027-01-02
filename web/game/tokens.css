@@ -58,6 +58,32 @@
   --font-menu: var(--font-display);
   --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
 
+
+  /* ===== Design System 字阶 / 行高 / 间距 / 字体分工 ===== */
+  --fs-xs: 13px;
+  --fs-body: 16px;
+  --fs-sub: 20px;
+  --fs-title: 28px;
+  --fs-hero: 40px;
+  --lh-xs: 20px;
+  --lh-body: 26px;
+  --lh-sub: 28px;
+  --lh-title: 36px;
+  --lh-hero: 52px;
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --safe-inset: 24px;
+  --btn-h: 40px;
+  --btn-h-primary: 44px;
+  --font-ui: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --font-narrative: var(--font-body);
+  --line-gold: rgba(212, 175, 103, 0.42);
+  --line-soft: rgba(212, 175, 103, 0.18);
+
   --radius-sm: 4px;
   --radius-md: 8px;
   --radius-lg: 12px;
@@ -108,7 +134,7 @@ a {
   color: #fff3da;
   border: 1px solid rgba(242, 213, 144, 0.55);
   font-family: var(--font-serif);
-  font-size: 12px;
+  font-size: var(--fs-xs);
   font-weight: 700;
   letter-spacing: 0.08em;
   line-height: 1.25;
@@ -178,7 +204,7 @@ a {
   border: 1px solid var(--gold-dim);
   border-radius: var(--radius-sm);
   padding: 7px 14px;
-  font-size: 13px;
+  font-size: var(--fs-xs);
   transition: border-color 0.14s ease, background 0.14s ease;
 }
 
@@ -230,4 +256,61 @@ button:disabled { cursor: not-allowed; }
     animation-duration: .01ms !important;
     transition-duration: .01ms !important;
   }
+}
+
+/* ===== Design System 基础排版 ===== */
+body { font-size: var(--fs-body); line-height: var(--lh-body); }
+button, input, select, textarea { font-size: var(--fs-body); }
+
+/* HUD、战斗数值与辅助信息：系统无衬线 + 等宽数字 */
+#gameTopbar,
+#gameTopbar *,
+#scene-battle,
+#scene-battle *,
+.game-poi-label,
+.map-breadcrumb,
+.toast-host,
+.seal-tag,
+.orig-badge,
+.trait-tier-tag,
+.affix-tier-tag,
+.hud-tl-chip,
+[data-capacity],
+.sheet-value,
+.doll-vital-num,
+.stat-cell strong,
+.attr-cell strong,
+.rk-table,
+.rk-countdown,
+.battle-timer {
+  font-family: var(--font-ui);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 叙事正文：霞鹜文楷 */
+.mission-desc,
+.shop-item-desc,
+.event-text,
+.modal-body p,
+.npc-words,
+.party-card-sub,
+.guide-points,
+.rk-comment,
+.rk-verdict,
+.log-entry {
+  font-family: var(--font-narrative);
+  line-height: var(--lh-body);
+}
+
+/* 面板标题与章回大字：书法体 */
+.game-scroll-head h2,
+.modal-head h2,
+#eventTitle,
+.panel-head h3,
+.scroll-panel h3,
+.rk-title,
+.battle-verdict-banner .verdict-seal,
+.ink-seal {
+  font-family: var(--font-brush);
+  font-weight: 400;
 }

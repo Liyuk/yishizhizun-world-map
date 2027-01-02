@@ -64,7 +64,7 @@
   outline-offset: 6px;
   color: #c9bea0;
   font-family: var(--font-brush, serif);
-  font-size: 38px;
+  font-size: var(--fs-hero);
   line-height: 1;
   background: rgba(12, 24, 21, .35);
 }
@@ -92,7 +92,7 @@
   justify-content: space-between;
   gap: 16px;
   font-family: var(--font-body, serif);
-  font-size: 16px;
+  font-size: var(--fs-body);
   letter-spacing: .08em;
   color: #bdb8a5;
 }

@@ -33,7 +33,7 @@
 }
 .te-title {
   margin: 0;
-  font-size: 1.25rem;
+  font-size: var(--fs-sub);
   font-weight: 600;
   color: #efe7d6;
   letter-spacing: 0.04em;
@@ -44,7 +44,7 @@
   gap: 6px;
 }
 .te-tag {
-  font-size: 0.76rem;
+  font-size: var(--fs-xs);
   padding: 2px 8px;
   border-radius: 2px;
   background: rgba(140, 168, 162, 0.14);
@@ -63,7 +63,7 @@
 }
 .te-sub {
   margin: 0 0 14px;
-  font-size: 0.9rem;
+  font-size: var(--fs-body);
   color: #aeb8b4;
   line-height: 1.6;
 }
@@ -99,12 +99,12 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 1.02rem;
+  font-size: var(--fs-body);
   font-weight: 600;
   color: #f0e8d8;
 }
 .te-risk {
-  font-size: 0.74rem;
+  font-size: var(--fs-xs);
   padding: 1px 6px;
   border-radius: 2px;
   border: 1px solid rgba(188, 174, 146, 0.25);
@@ -116,18 +116,18 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 4px 8px;
-  font-size: 0.84rem;
+  font-size: var(--fs-xs);
   color: #c4ccc8;
 }
 .te-route-hint {
-  font-size: 0.8rem;
+  font-size: var(--fs-xs);
   color: #96a49f;
   line-height: 1.45;
   border-top: 1px dashed rgba(188, 174, 146, 0.16);
   padding-top: 6px;
 }
 .te-body {
-  font-size: 1rem;
+  font-size: var(--fs-body);
   line-height: 1.8;
   color: #e9e2d4;
   margin: 0 0 16px;
@@ -151,7 +151,7 @@
   border: 1px solid rgba(188, 174, 146, 0.26);
   border-radius: 3px;
   color: #ece5d7;
-  font-size: 0.94rem;
+  font-size: var(--fs-body);
   cursor: pointer;
   text-align: left;
   transition: background 0.15s ease, border-color 0.15s ease;
@@ -165,7 +165,7 @@
   cursor: not-allowed;
 }
 .te-choice-meta {
-  font-size: 0.8rem;
+  font-size: var(--fs-xs);
   color: #c4b38c;
   white-space: nowrap;
 }
@@ -187,7 +187,7 @@
   gap: 8px;
 }
 .te-delta {
-  font-size: 0.82rem;
+  font-size: var(--fs-xs);
   padding: 2px 8px;
   border-radius: 2px;
   background: rgba(132, 166, 152, 0.16);
@@ -211,7 +211,7 @@
   border: 1px solid rgba(188, 174, 146, 0.36);
   background: #233034;
   color: #efe7d8;
-  font-size: 0.9rem;
+  font-size: var(--fs-body);
   cursor: pointer;
 }
 .te-btn:hover { background: #2d3d42; border-color: #c8b07e; }

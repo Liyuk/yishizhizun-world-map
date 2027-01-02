@@ -39,7 +39,7 @@
 .battle-selectors h2,
 .battle-stage-head h2 {
   margin: 0;
-  font: 700 17px var(--font-serif);
+  font: 700 var(--fs-body) var(--font-serif);
   color: var(--gold-bright);
 }
 .battle-selectors h2 { align-self: center; }
@@ -48,7 +48,7 @@
   grid-template-columns: minmax(0, 0.8fr) repeat(2, minmax(0, 1fr)) minmax(0, 1.55fr);
   gap: 8px;
 }
-.arena-fields label { min-width: 0; font-size: 11px; color: var(--paper-soft); }
+.arena-fields label { min-width: 0; font-size: var(--fs-xs); color: var(--paper-soft); }
 .arena-fields select {
   display: block;
   width: 100%;
@@ -60,11 +60,11 @@
   border: 1px solid #786445;
   border-radius: 3px;
   font: inherit;
-  font-size: 13px;
+  font-size: var(--fs-xs);
 }
 .arena-buttons { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-.arena-buttons button, .combat-log button { padding: 5px 9px; font-size: 12px; }
-.arena-auto { display: flex; gap: 4px; align-items: center; font-size: 12px; cursor: pointer; }
+.arena-buttons button, .combat-log button { padding: 5px 9px; font-size: var(--fs-xs); }
+.arena-auto { display: flex; gap: 4px; align-items: center; font-size: var(--fs-xs); cursor: pointer; }
 .arena-auto input { accent-color: var(--gold-bright); }
 
 .battle-stage {
@@ -108,7 +108,7 @@
   gap: 8px;
   padding-bottom: 3px;
 }
-.field-bonus, [data-round] { font-size: 11px; color: #ebd7ac; overflow-wrap: anywhere; }
+.field-bonus, [data-round] { font-size: var(--fs-xs); color: #ebd7ac; overflow-wrap: anywhere; }
 .field-bonus .gi { color: var(--gold-bright); }
 [data-round] {
   max-width: min(24vw, 130px);
@@ -142,15 +142,15 @@
 .fighter-portrait { width: 40px; height: 44px; flex: none; object-fit: cover; object-position: top; border: 1px solid #ad905f; }
 .fighter-meta { display: grid; min-width: 0; }
 .fighter-meta > * { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.fighter-name { color: #f6dfaa; font: 700 17px var(--font-serif); }
-.fighter-sub, .fighter-weapon { color: #dfd3b6; font-size: 10px; }
+.fighter-name { color: #f6dfaa; font: 700 var(--fs-body) var(--font-serif); }
+.fighter-sub, .fighter-weapon { color: #dfd3b6; font-size: var(--fs-xs); }
 .fighter-bars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 10px; }
 .bar-row {
   display: grid;
   grid-template-columns: minmax(0, auto) minmax(0, 1fr) minmax(0, auto);
   gap: 5px;
   align-items: center;
-  font-size: 11px;
+  font-size: var(--fs-xs);
   color: #f4e8cc;
   --fill: #d27363;
 }
@@ -160,13 +160,13 @@
 .bar-row.is-posture { --fill: #81acc8; }
 .bar-row > span, .bar-value { white-space: nowrap; }
 .bar-row .gi { color: var(--fill); margin-right: 3px; }
-.bar-value { font-size: 10px; color: #e8ddc9; font-variant-numeric: tabular-nums; }
+.bar-value { font-size: var(--fs-xs); color: #e8ddc9; font-variant-numeric: tabular-nums; }
 .bar-track { position: relative; height: 6px; overflow: hidden; background: #080b0b; border: 1px solid #ebe0ac30; }
 .bar-fill, .bar-trail { position: absolute; inset: 0; transform-origin: left; }
 .bar-fill { background: var(--fill); }
 .bar-trail { background: #f7dca0; }
 .fighter-status { display: flex; align-items: center; justify-content: space-between; gap: 3px; margin-top: 3px; }
-.fighter-condition { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 10px; color: #eedeaa; }
+.fighter-condition { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: var(--fs-xs); color: #eedeaa; }
 .stance-orbs { display: grid; grid-template-columns: repeat(6, 15px); gap: 3px; }
 .orb {
   display: grid;
@@ -176,7 +176,7 @@
   border: 1px solid #c3a2747a;
   background: #151914;
   color: #2a190a;
-  font: 700 10px var(--font-serif);
+  font: 700 var(--fs-xs) var(--font-serif);
 }
 .orb.is-lit { background: #efd390; box-shadow: 0 0 5px #e0a54082; }
 
@@ -218,7 +218,7 @@
   background: #214940;
   color: #fff4d2;
   box-shadow: 0 0 8px #9aefd1aa;
-  font: 700 11px var(--font-serif);
+  font: 700 var(--fs-xs) var(--font-serif);
   cursor: help;
 }
 .is-right .part-node[data-wound="healthy"] { background: #554225; box-shadow: 0 0 8px #ebbf73b0; }
@@ -229,7 +229,7 @@
 @keyframes seal-pulse { from { box-shadow: 0 0 4px #e44ebc; } to { box-shadow: 0 0 13px 3px #f948ab; } }
 
 .battle-ruler { position: relative; z-index: 2; min-width: 0; padding: 4px 12px; background: #101714da; border-top: 1px solid #c6ab6963; }
-.ruler-caption { display: flex; justify-content: space-between; gap: 6px; font: 12px var(--font-serif); color: #f5dda0; }
+.ruler-caption { display: flex; justify-content: space-between; gap: 6px; font: var(--fs-xs) var(--font-serif); color: #f5dda0; }
 .ruler-caption small { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .ruler-track { position: relative; height: 5px; margin: 8px 0 3px; background: #ebcf8a39; }
 .ruler-range {
@@ -250,7 +250,7 @@
   box-shadow: 0 0 6px #fff0c0;
   transition: left 250ms ease-out;
 }
-.ruler-ticks { display: flex; justify-content: space-between; gap: 1px; font-size: 10px; color: #dfd1b5; }
+.ruler-ticks { display: flex; justify-content: space-between; gap: 1px; font-size: var(--fs-xs); color: #dfd1b5; }
 
 .battle-bottom { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.52fr); gap: 10px; min-width: 0; }
 .battle-controls { align-content: start; gap: 6px; }
@@ -266,7 +266,7 @@
   border-radius: 3px;
   background: #30271b;
   color: #fff0c9;
-  font: 12px var(--font-serif);
+  font: var(--fs-xs) var(--font-serif);
   cursor: pointer;
 }
 .battle-controls button strong, .battle-controls button small {
@@ -275,7 +275,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.battle-controls button small { color: #e1d0b0; font-size: 10px; }
+.battle-controls button small { color: #e1d0b0; font-size: var(--fs-xs); }
 .battle-controls button .gi { margin-right: 2px; color: #debd7b; }
 .battle-controls button:hover:not(:disabled) { background: #493822; border-color: #edcf89; }
 .battle-controls button:disabled { opacity: 0.57; cursor: default; }
@@ -308,7 +308,7 @@
   contain: size;
 }
 .combat-log header { display: flex; justify-content: space-between; align-items: center; min-height: 29px; font-family: var(--font-serif); }
-.combat-log [data-entries] { min-width: 0; overflow: hidden auto; scrollbar-gutter: stable; overscroll-behavior: contain; font-size: 12px; }
+.combat-log [data-entries] { min-width: 0; overflow: hidden auto; scrollbar-gutter: stable; overscroll-behavior: contain; font-size: var(--fs-xs); }
 .log-entry { padding: 4px 0; border-top: 1px solid #806a4a50; overflow-wrap: anywhere; }
 
 #battleFxLayer, #battleFloatLayer { z-index: 3; overflow: hidden; contain: strict; }
@@ -332,7 +332,7 @@
 .float-dmg.inner, .float-dmg.seal { color: #f5b9ff; }
 .float-dmg.heal { color: #a4efd1; }
 .float-dmg.miss { color: #f1deb1; }
-.float-dmg.is-critical { font-size: clamp(16px, 2.6vw, 29px); }
+.float-dmg.is-critical { font-size: var(--fs-title); }
 .battle-mote {
   position: absolute;
   width: 3px;
@@ -360,18 +360,18 @@
   .arena-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .battle-stage { min-height: 365px; }
   .battle-stage-head { column-gap: 5px; }
-  .battle-stage-head h2 { font-size: 12px; }
-  .field-bonus, [data-round] { font-size: 9px; }
+  .battle-stage-head h2 { font-size: var(--fs-xs); }
+  .field-bonus, [data-round] { font-size: var(--fs-xs); }
   .fighter-card { padding: 4px; }
   .fighter-head { gap: 4px; }
   .fighter-portrait { width: 30px; height: 36px; }
-  .fighter-name { font-size: 13px; }
+  .fighter-name { font-size: var(--fs-xs); }
   .fighter-bars { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .bar-row .gi { display: none; }
   .stance-orbs { grid-template-columns: repeat(6, 12px); gap: 2px; }
-  .orb { height: 12px; font-size: 9px; }
-  .fighter-condition { font-size: 9px; }
-  .ruler-ticks { font-size: 9px; }
+  .orb { height: 12px; font-size: var(--fs-xs); }
+  .fighter-condition { font-size: var(--fs-xs); }
+  .ruler-ticks { font-size: var(--fs-xs); }
   .battle-controls .weapon-btn, .battle-controls .quick-btn { grid-template-columns: auto minmax(0, 1fr); gap: 1px 3px; }
   .battle-controls .weapon-btn small, .battle-controls .quick-btn small { grid-column: 2; }
   .combat-log { height: 110px; }
@@ -405,7 +405,7 @@
   border-radius: 3px;
   background: #2b2318;
   color: #f7e3b2;
-  font: 700 11px var(--font-serif);
+  font: 700 var(--fs-xs) var(--font-serif);
   cursor: pointer;
   white-space: nowrap;
 }
@@ -419,7 +419,7 @@
   border-radius: 2px;
   background: #181d19;
   color: #dfd1b0;
-  font: 700 10px var(--font-serif);
+  font: 700 var(--fs-xs) var(--font-serif);
   font-variant-numeric: tabular-nums;
   cursor: pointer;
 }
@@ -431,7 +431,7 @@
 .battle-timer {
   min-width: 48px;
   text-align: center;
-  font: 700 11px var(--font-serif);
+  font: 700 var(--fs-xs) var(--font-serif);
   font-variant-numeric: tabular-nums;
   color: #f4dfab;
 }
@@ -447,7 +447,7 @@
   grid-template-columns: minmax(0, auto) minmax(0, 1fr) minmax(0, auto);
   align-items: center;
   gap: 4px;
-  font-size: 10px;
+  font-size: var(--fs-xs);
   color: #e5d8b8;
 }
 .rt-bar > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 92px; }
@@ -470,7 +470,7 @@
 .rt-bar.is-cast.is-active { color: #ffe7a8; }
 .rt-bar.is-cast.is-active .rt-track { border-color: #f2be6b; box-shadow: 0 0 6px #e5934888; }
 .rt-bar.is-cast.is-interrupted .rt-track { border-color: #ff6b5e; background: #4a1515; box-shadow: 0 0 8px #ff4f42aa; }
-.rt-bar small { font-size: 9px; font-variant-numeric: tabular-nums; color: #e8dbb9; white-space: nowrap; }
+.rt-bar small { font-size: var(--fs-xs); font-variant-numeric: tabular-nums; color: #e8dbb9; white-space: nowrap; }
 
 .puppet-motion.is-casting { filter: drop-shadow(0 0 8px #f2be6b88); }
 .puppet-motion.is-interrupted { filter: drop-shadow(0 0 10px #ff5c4d); }
@@ -511,7 +511,7 @@
   border-radius: 2px;
   background: #3d2817;
   color: #f7d996;
-  font-size: 9px;
+  font-size: var(--fs-xs);
   line-height: 1.3;
   vertical-align: middle;
 }
@@ -551,7 +551,7 @@
 .is-right .part-node[data-wound="heavy"] { animation-name: ink-wound-flip; }
 @keyframes ink-wound-flip { 50% { transform: translate(-50%, -50%) scaleX(-1) scale(1.35); } }
 .battle-lane { min-height: clamp(220px, 34vh, 380px); }
-.breakthrough-reqs { margin: 6px 0 0; padding-left: 0; list-style: none; font-size: 12px; }
+.breakthrough-reqs { margin: 6px 0 0; padding-left: 0; list-style: none; font-size: var(--fs-xs); }
 
 .battle-shell { position: relative; isolation: isolate; }
 .is-fighting:not(.is-arena) .battle-shell { padding-top: var(--hud-top-clearance); }
@@ -647,12 +647,12 @@
   background: #7f2a24;
   border: 1px solid rgba(212, 116, 102, 0.55);
   color: #f3dfd3;
-  font-size: 12px;
+  font-size: var(--fs-xs);
   font-weight: 700;
   letter-spacing: 0.14em;
 }
 .battle-verdict-banner .verdict-main {
-  font-size: 14px;
+  font-size: var(--fs-body);
   font-weight: 700;
   color: #e7d5ad;
 }
@@ -673,3 +673,10 @@ body:has(#scene-battle.is-active) .weather-atmosphere {
   display: none !important;
 }
 body:has(#scene-battle.is-active) .scene-host { z-index: 65; }
+
+/* 普通战斗中竞技场设置栏必须隐藏：覆盖 display:flex !important */
+.battle-selectors[hidden] { display: none !important; }
+
+/* 胜负判定：40px 书法大字 */
+.battle-verdict-banner .verdict-seal { font-size: var(--fs-hero) !important; line-height: var(--lh-hero); font-family: var(--font-brush); font-weight: 400; background: #7f2a24; }
+.battle-verdict-banner .verdict-main { font-size: var(--fs-sub) !important; }

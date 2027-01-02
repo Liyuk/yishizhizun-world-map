@@ -4,6 +4,7 @@
   /* 六扇门《天地人榜》表现层：榜单卷轴弹窗、客栈邸报与六扇门查阅入口。 */
 
   var activeTab = null;
+  var activePane = "board";
   var activeBack = null;
   var activeSource = "inn";
 
@@ -62,6 +63,9 @@
   }
 
   function renderBody(view, tab) {
+    var panes = [["board", "榜单"], ["dossier", "个人密档"]].map(function (p) {
+      return '<button type="button" class="rk-tab rk-pane-tab' + (activePane === p[0] ? " is-active" : "") + '" data-rk-pane="' + p[0] + '">' + p[1] + "</button>";
+    }).join("");
     var tabs = [["ren", "人榜"], ["di", "地榜"], ["tian", "天榜"]].map(function (t) {
       var mine = view.player && view.player.board === t[0] ? '<span class="rk-tab-mine">所在</span>' : "";
       return '<button type="button" class="rk-tab' + (tab === t[0] ? " is-active" : "") + '" data-rk-tab="' + t[0] + '">' + t[1] + mine + "</button>";
@@ -75,9 +79,11 @@
         '<div class="rk-sub">' + esc(sourceNote) + " · 每 " + view.cycleDays + " 日重修一次</div></div>" +
         '<div class="rk-countdown">距下期重修尚余 <strong>' + view.daysUntilNext + "</strong> 日</div>" +
       "</div>" +
-      '<div class="rk-tabs" role="tablist">' + tabs + "</div>" +
-      '<div class="rk-board">' + renderRows(view, tab) + "</div>" +
-      renderDossier(view) +
+      '<div class="rk-tabs rk-panes" role="tablist">' + panes + "</div>" +
+      (activePane === "dossier"
+        ? renderDossier(view)
+        : '<div class="rk-tabs" role="tablist">' + tabs + "</div>" +
+          '<div class="rk-board">' + renderRows(view, tab) + "</div>") +
       "</div>";
   }
 
@@ -87,6 +93,12 @@
     modal.querySelectorAll("[data-rk-tab]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         activeTab = btn.getAttribute("data-rk-tab");
+        openRankingsModal(activeSource, activeBack, activeTab);
+      });
+    });
+    modal.querySelectorAll("[data-rk-pane]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        activePane = btn.getAttribute("data-rk-pane");
         openRankingsModal(activeSource, activeBack, activeTab);
       });
     });
@@ -102,8 +114,6 @@
     var choices = [];
     if (typeof activeBack === "function") {
       choices.push({ label: "返回", icon: "back", onClick: function () { activeBack(); } });
-    } else {
-      choices.push({ label: "收卷", icon: "back", onClick: function () { hud().closeEventModal(); } });
     }
     hud().openEventModal({
       variant: "services",

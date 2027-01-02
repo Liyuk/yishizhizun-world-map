@@ -32,7 +32,7 @@
   color: var(--ink-main, #e6e2d8);
   padding: 6px 14px;
   border-radius: 3px;
-  font-size: 13px;
+  font-size: var(--fs-xs);
   letter-spacing: 0.06em;
   cursor: pointer;
   transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
@@ -81,7 +81,7 @@
   border: 1px solid rgba(196, 174, 134, 0.28);
   background: rgba(20, 24, 26, 0.85);
   color: #cfc8b8;
-  font-size: 12px;
+  font-size: var(--fs-xs);
   cursor: pointer;
 }
 
@@ -137,7 +137,7 @@
   align-items: center;
   gap: 10px;
   margin: 0 0 4px 0;
-  font-size: 17px;
+  font-size: var(--fs-body);
   color: #efe4c8;
   font-weight: 600;
 }
@@ -145,7 +145,7 @@
 .town-tag {
   display: inline-block;
   padding: 2px 7px;
-  font-size: 11px;
+  font-size: var(--fs-xs);
   border-radius: 2px;
   border: 1px solid rgba(196, 174, 134, 0.36);
   background: rgba(196, 174, 134, 0.1);
@@ -167,7 +167,7 @@
 
 .town-sub {
   margin: 0;
-  font-size: 12.5px;
+  font-size: var(--fs-xs);
   color: #aba494;
   line-height: 1.5;
 }
@@ -186,18 +186,18 @@
 }
 
 .town-vault-label {
-  font-size: 12px;
+  font-size: var(--fs-xs);
   color: #9e9788;
 }
 
 .town-vault-val {
-  font-size: 16px;
+  font-size: var(--fs-body);
   color: #efe4c8;
   margin-top: 3px;
 }
 
 .town-vault-cap {
-  font-size: 11px;
+  font-size: var(--fs-xs);
   color: #888274;
 }
 
@@ -235,13 +235,13 @@
 
 .town-card-title {
   margin: 0;
-  font-size: 15px;
+  font-size: var(--fs-body);
   color: #efe4c8;
   font-weight: 600;
 }
 
 .town-card-meta {
-  font-size: 12px;
+  font-size: var(--fs-xs);
   color: #a69e8e;
   line-height: 1.5;
 }
@@ -263,7 +263,7 @@
 }
 
 .town-check-item {
-  font-size: 12px;
+  font-size: var(--fs-xs);
   padding: 4px 10px;
   border-radius: 3px;
   border: 1px solid rgba(196, 174, 134, 0.24);
@@ -289,7 +289,7 @@
   border-radius: 3px;
   color: #efe4c8;
   padding: 6px 10px;
-  font-size: 13px;
+  font-size: var(--fs-xs);
   min-width: 180px;
   outline: none;
 }
@@ -309,7 +309,7 @@
 .town-sect-preview h4 {
   margin: 0 0 6px 0;
   color: #c6bda8;
-  font-size: 14px;
+  font-size: var(--fs-body);
 }
 
 /* Dispatch panel */
@@ -326,7 +326,7 @@
   color: #d6cebe;
   padding: 4px 9px;
   border-radius: 3px;
-  font-size: 12px;
+  font-size: var(--fs-xs);
   cursor: pointer;
 }
 
@@ -342,7 +342,7 @@
 }
 
 .disp-rate {
-  font-size: 13px;
+  font-size: var(--fs-xs);
   font-weight: 600;
   color: #d8c69e;
 }
@@ -364,7 +364,7 @@
   background: rgba(18, 22, 24, 0.85);
   border: 1px solid rgba(196, 174, 134, 0.2);
   border-radius: 3px;
-  font-size: 12.5px;
+  font-size: var(--fs-xs);
 }
 
 /* L1 Player Town Map Seal */
@@ -379,7 +379,7 @@
   align-items: center;
   justify-content: center;
   color: #efe2be;
-  font-size: 12px;
+  font-size: var(--fs-xs);
   font-weight: 600;
 }
 
