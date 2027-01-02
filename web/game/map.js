@@ -32,6 +32,9 @@
   let fittedReal = false;
   let enterTimer = 0;
   let interiorQuest;
+  let motionUntil = 0;
+  let travelUntil = 0;
+  let lastMotionNotice = 0;
 
   function DATA() {
     return window.WORLD_DATA || { meta: {}, pois: [], routes: [], interior_maps: {} };
@@ -627,6 +630,16 @@
       else if (ev.key === "-" || ev.key === "_") { ev.preventDefault(); map.zoomOut(); }
     });
     map.on("zoomend moveend viewreset resize", scheduleLabelLayout);
+    map.on("movestart zoomstart move zoom", () => {
+      motionUntil = performance.now() + 250;
+      if (performance.now() - lastMotionNotice > 100) {
+        lastMotionNotice = performance.now();
+        window.GameHDAssets?.pauseInflight();
+      }
+    });
+    map.on("moveend zoomend", () => {
+      motionUntil = Math.min(motionUntil, Math.max(travelUntil, performance.now() + 80));
+    });
     map.on("zoomend", syncZoomDataset);
     window.addEventListener("resize", () => {
       if (!map) return;
@@ -778,13 +791,22 @@
     return svg;
   }
 
+  const PLANE_ART = {
+    heaven: "../assets/v4/planes/plane_heaven.jpg",
+    underworld: "../assets/v4/planes/plane_underworld.jpg",
+    cosmos: "../assets/v4/planes/plane_multiverse_cosmos.jpg"
+  };
+
   function openPlanePortalModal(portal) {
     const s = state();
     const realms = window.GameState?.REALMS || [];
     const curIdx = Number(s.realmIndex || 0);
     const curRealmName = realms[curIdx]?.name || "蓄气";
     const unlocked = curIdx >= portal.requiredRealmIdx;
+    const planeArt = PLANE_ART[portal.id];
+    const planeUrl = planeArt && window.GameHDAssets ? window.GameHDAssets.resolve(planeArt) : planeArt;
     const body =
+      (planeUrl ? '<img class="plane-portal-art" src="' + esc(planeUrl) + '" alt="' + esc(portal.name) + '" />' : "") +
       "<p>" + esc(portal.lore) + "</p>" +
       '<p class="party-card-sub">当前境界：<strong>' + esc(curRealmName) + '</strong> · 破界门槛：<strong>' + esc(portal.requiredRealmName) + '</strong>（' + (unlocked ? "已达门槛" : "尚未圆满") + '）</p>';
     const choices = [];
@@ -1020,19 +1042,33 @@
     clearPlayLayers();
     const bounds = l2Bounds();
     const { pxToLL } = proj();
-    const terrain = L.imageOverlay(im.image, bounds, { zIndex: 1, className: "l2-ground" });
+    const hd = window.GameHDAssets;
+    const terrain = L.imageOverlay(hd ? hd.resolve(im.image) : im.image, bounds, { zIndex: 1, className: "l2-ground" });
     terrain.on("load", () => {
       if (viewMode !== "L2" || !overlayLayer.hasLayer(terrain)) return;
       const el = terrain.getElement();
       if (!el || !el.naturalWidth || !el.naturalHeight) return;
+      const shownSrc = el.getAttribute("src");
+      if (hd && !hd.isHD(shownSrc)) hd.remember(im.image, el.naturalWidth, el.naturalHeight);
+      const size = hd ? hd.logicalSize(hd.isHD(shownSrc) ? shownSrc : im.image, el.naturalWidth, el.naturalHeight)
+        : { w: el.naturalWidth, h: el.naturalHeight };
       const previous = l2NativeSize();
-      l2NativeSizes.set(im.image, { w: el.naturalWidth, h: el.naturalHeight });
-      if (previous.w !== el.naturalWidth || previous.h !== el.naturalHeight) {
+      l2NativeSizes.set(im.image, size);
+      if (previous.w !== size.w || previous.h !== size.h) {
         syncZoomLimits();
         syncZoomDataset();
       }
     });
     terrain.addTo(overlayLayer);
+    terrain.on("error", () => {
+      const el = terrain.getElement();
+      const src = el && el.getAttribute("src");
+      if (hd && src && hd.isHD(src)) {
+        hd.discard(src);
+        terrain.setUrl(im.image);
+      }
+    });
+    window.GameLoading?.bindLayer(terrain, im.image);
     drawInteriorPins(poi, im);
     if (window.GameVisibleFoes && foeLayer) {
       window.GameVisibleFoes.renderLayer(map, foeLayer, { viewMode: "L2", poiId, pxToLL, subW: SUB_W, subH: SUB_H, selectPoi });
@@ -1289,6 +1325,9 @@
     const { pxToLL } = proj();
     const target = Math.max(2.6, Math.min(3.3, map.getZoom() || 2.6));
     const zoom = Math.max(map.getMinZoom(), Math.min(map.getMaxZoom(), target));
+    travelUntil = performance.now() + 800;
+    motionUntil = travelUntil;
+    window.GameHDAssets?.pauseInflight();
     map.flyTo(pxToLL(p.x, p.y), zoom, { duration: 0.7 });
   }
 
@@ -1947,6 +1986,7 @@
   window.GameMap = {
     init,
     onEnter,
+    isMoving: () => performance.now() < Math.max(motionUntil, travelUntil),
     refresh,
     refreshFog,
     focusCurrentPoi,

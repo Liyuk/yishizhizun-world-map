@@ -714,6 +714,7 @@
   }
 
   window.YSZZFeedback = {
+    recordFailedResource: function (url, status) { pushFailure("PRELOAD", url, status); },
     collectDiagnostics: collectDiagnostics,
     buildIssueUrl: buildIssueUrl,
     submitFeedback: submitFeedback,

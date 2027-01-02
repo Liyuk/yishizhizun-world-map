@@ -208,6 +208,27 @@ def main() -> int:
                         copied_rel.add(rel)
                         file_count += 1
 
+        # Verify every HD mapping ships with its high-resolution asset.
+        hd_manifest = ROOT / "data" / "game_hd_assets.json"
+        if hd_manifest.is_file():
+            import json
+            for original, hd_ref in json.loads(hd_manifest.read_text(encoding="utf-8")).items():
+                for ref in (original, hd_ref):
+                    if not isinstance(ref, str) or not ref.startswith("assets/"):
+                        missing.append(str(ref))
+                        continue
+                    rel = ref[len("assets/"):]
+                    hd_src = (ASSETS_DIR / rel).resolve()
+                    if not hd_src.is_relative_to(assets_root):
+                        print(f"[ERROR] HD asset reference escapes assets/: {ref}", file=sys.stderr)
+                        return 1
+                    if not hd_src.is_file():
+                        missing.append(ref)
+                    elif not (DIST_DIR / ref).is_file():
+                        total_bytes += copy_file(hd_src, DIST_DIR / ref)
+                        copied_rel.add(rel)
+                        file_count += 1
+
     # 4. Rewrite ../assets/ -> ./assets/ in all dist text files & unify ?v= cache-buster
     build_ver = get_build_ver()
     leftover = []
