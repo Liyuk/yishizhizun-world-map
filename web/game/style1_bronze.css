@@ -1186,3 +1186,30 @@
 #eventModal .rk-rank { width: 64px !important; white-space: nowrap; }
 #eventModal .rk-move { width: 64px !important; }
 #eventModal .rk-table th { white-space: nowrap; }
+
+/* 中等桌面宽度：右侧资源与操作分行，给居中的时间地名留出空间 */
+@media (min-width: 901px) and (max-width: 1399px) {
+  #gameRoot .hud-purse {
+    display: grid !important;
+    grid-template-columns: auto auto;
+    width: max-content;
+    justify-content: end;
+    justify-items: end;
+    align-items: center !important;
+    gap: 7px !important;
+  }
+  #gameRoot .hud-purse > .tb-resources { grid-column: 1 / -1; grid-row: 1; }
+  #gameRoot .hud-purse > .tb-actions { grid-column: 2; grid-row: 2; }
+  #gameRoot .hud-purse > .hud-tracker { grid-column: 1; grid-row: 2; margin-top: 0; }
+}
+
+/* 右上角与其他 HUD 保持一致的边距 */
+@media (min-width: 901px) {
+  #gameRoot .hud-purse {
+    right: var(--hud-inset) !important;
+  }
+  #gameRoot .map-breadcrumb {
+    width: max-content;
+    white-space: nowrap;
+  }
+}
