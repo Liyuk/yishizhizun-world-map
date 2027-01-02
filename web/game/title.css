@@ -9,6 +9,7 @@
   background: #171e1a url('../../assets/regions/real_world_unified_v2.jpg') 57% 48% / cover no-repeat;
 }
 .title-screen.is-open { display: block; }
+body:has(#titleScreen.is-open) #gameGuideBanner { display: none !important; }
 
 .title-screen::before,
 .title-screen::after {

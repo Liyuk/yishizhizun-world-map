@@ -963,7 +963,7 @@
   function getCreationPortraits() {
     var excluded = /魔佛|元始天尊|阿弥陀佛|天帝|灵宝天尊|道德天尊|阿难|菩提古佛|妖皇|妖圣|陆压|金皇|伏皇|东皇|昊天|彼岸|六道轮回之主/;
     return wikiChars().filter(function (ch) {
-      return /^\.\.\/assets\/[\w/-]+\.(webp|png|jpe?g)$/i.test(ch.portrait || "") && !excluded.test(ch.name);
+      return /^(?:\.\.?\/)?assets\/[\w/-]+\.(webp|png|jpe?g)$/i.test(ch.portrait || "") && !excluded.test(ch.name);
     });
   }
 
