@@ -80,13 +80,12 @@
         </div>
         <button id="btnRoute" class="hud-btn accent" type="button">寻路</button>
         <div class="wiki-menu-wrap" id="playMenuWrap">
-          <button class="hud-btn wiki-trigger" id="btnPlayMenu" type="button" aria-haspopup="menu" aria-expanded="false" title="互动玩法：孟奇足迹、诸天印谱、六道轮回、竞技场">游历玩法 <em id="sealCountBadge" class="seal-cnt-badge">0</em> ▾</button>
+          <button class="hud-btn wiki-trigger" id="btnPlayMenu" type="button" aria-haspopup="menu" aria-expanded="false" title="互动玩法：孟奇足迹、诸天印谱、进入游戏">游历玩法 <em id="sealCountBadge" class="seal-cnt-badge">0</em> ▾</button>
           <div class="wiki-dropdown" role="menu">
             <button id="btnJourney" class="wd-item" type="button" role="menuitem" title="自动回放主角孟奇在真实界与小世界的87站足迹（遵循当前卷次防剧透）"><span>孟奇足迹</span><small id="journeyStateHint">87站漫游</small></button>
             <button id="btnSealBook" class="wd-item" type="button" role="menuitem" title="城池与小世界印玺收集册（自动盖印，支持导出 PNG）"><span>诸天印谱</span><small id="sealMenuCount">0 枚印玺</small></button>
-            <button id="btnSamsara" class="wd-item" type="button" role="menuitem" title="六道轮回空间单人任务卡抽取（支持深链分享与导出 PNG）"><span>六道轮回</span><small>抽任务卡</small></button>
             <div class="wd-sep" role="separator"></div>
-            <a class="wd-item wd-highlight" href="wiki.html?v=833#/arena" data-wiki-link="1" role="menuitem"><span>⚔ 竞技场</span><small>赛博斗蛐蛐</small></a>
+            <a class="wd-item wd-highlight" href="./game.html" role="menuitem"><span>进入游戏</span><small>诸天漫游</small></a>
           </div>
         </div>
         <div class="wiki-menu-wrap" id="wikiMenuWrap">
@@ -202,43 +201,6 @@
           <div class="fm-foot-right">
             <button id="btnExportSealPng" class="p-btn jade" type="button">导出「游历印谱」PNG</button>
             <button id="btnCloseSealBook2" class="p-btn dark" type="button">关闭</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Samsara Mission Card Modal -->
-    <div id="samsaraModal" class="feature-modal hidden" role="dialog" aria-modal="true" aria-labelledby="samsaraTitle">
-      <div class="fm-card fm-mission">
-        <div class="fm-head">
-          <div>
-            <div id="samsaraTitle" class="fm-title">六道轮回空间 · 任务令</div>
-            <div id="samsaraMeta" class="fm-sub">遵循当前阅读卷次防剧透，可分享深链或导出暗金任务卡 PNG</div>
-          </div>
-          <button id="btnCloseSamsara" class="lb-close" type="button" aria-label="关闭轮回任务卡">×</button>
-        </div>
-        <div class="samsara-controls">
-          <select id="samsaraRealmFilter" class="fm-select" aria-label="筛选境界层级">
-            <option value="all">全部已解锁境界</option>
-            <option value="蓄气开窍">蓄气 / 开窍</option>
-            <option value="外景">外景</option>
-            <option value="法身">法身</option>
-            <option value="传说彼岸">传说 / 造化 / 彼岸</option>
-          </select>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button id="btnSamsaraBrowse" class="p-btn dark" type="button">浏览任务库</button>
-            <button id="btnDrawMission" class="p-btn" type="button">✦ 抽取轮回任务</button>
-          </div>
-        </div>
-        <div id="samsaraCardArea" class="fm-body"></div>
-        <div id="samsaraFooter" class="fm-foot hidden">
-          <div class="fm-foot-right">
-            <button id="btnSamsaraBack" class="p-btn dark" type="button">← 返回广场</button>
-            <button id="btnMissionGoto" class="p-btn jade" type="button">前往任务地点</button>
-          </div>
-          <div class="fm-foot-right">
-            <button id="btnMissionCopyLink" class="p-btn dark" type="button">复制深链</button>
-            <button id="btnExportMissionPng" class="p-btn" type="button">导出 PNG</button>
           </div>
         </div>
       </div>
