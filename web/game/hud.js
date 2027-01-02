@@ -417,6 +417,13 @@
       return;
     }
     inited = true;
+    if (window.GameFeatureUnlocks && window.GameFeatureUnlocks.subscribeUnlock) {
+      window.GameFeatureUnlocks.subscribeUnlock(function (infos) {
+        (infos || []).forEach(function (f) {
+          toast("新玩法解锁：「" + f.label + "」已可在卷册中查看");
+        });
+      });
+    }
     const topbar = $("gameTopbar");
     const drawer = $("partyDrawer");
     const backdrop = $("drawerBackdrop");
