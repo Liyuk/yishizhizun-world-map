@@ -161,7 +161,9 @@
       enterL2: state.activeL2Id === state.currentPoiId,
       openDrawer: true
     } : {};
-    window.GameRouter.go(sceneName, { ...opts, restore, resume: restore && sceneName === "battle" ? state.battle.resume : null });
+    var routeOpts = { ...opts, restore, resume: restore && sceneName === "battle" ? state.battle.resume : null };
+    if (window.GameLoading) window.GameLoading.run(function () { window.GameRouter.go(sceneName, routeOpts); });
+    else window.GameRouter.go(sceneName, routeOpts);
   }
 
   function choosePortrait() {

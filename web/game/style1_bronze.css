@@ -1018,3 +1018,171 @@
   color: #e1d3b5 !important;
   box-shadow: none !important;
 }
+
+/* ===== Design System 布局收口（P1 / P2）：按钮高度、据点卡、HUD、地图标签、页签、去套框 ===== */
+#gameRoot button.btn-gold,
+#gameRoot button.btn-crimson,
+#gameRoot button.btn-ink,
+#gameRoot .modal-choice-btn,
+#gameRoot .hud-strip-btn {
+  min-height: var(--btn-h) !important;
+  font-size: var(--fs-body) !important;
+}
+#gameRoot button.btn-gold,
+#gameRoot button.btn-crimson,
+#gameRoot .modal-choice-btn {
+  min-height: var(--btn-h-primary) !important;
+}
+
+/* 据点卡 400px，正文 16px */
+#mapPoiDrawer.map-poi-drawer {
+  width: min(400px, calc(100% - 2 * var(--safe-inset))) !important;
+  padding: var(--sp-5) !important;
+}
+#mapPoiDrawer .panel-body { gap: var(--sp-3); }
+#mapPoiDrawer .mission-desc,
+#mapPoiDrawer .party-card-sub,
+#mapPoiDrawer .map-trip { font-size: var(--fs-body) !important; line-height: var(--lh-body) !important; }
+#mapPoiDrawer .poi-lore { margin: 0; border-top: 1px solid var(--line-soft); padding-top: var(--sp-2); }
+#mapPoiDrawer .poi-lore > summary {
+  cursor: pointer;
+  list-style: none;
+  font-size: var(--fs-body);
+  color: var(--paper-soft);
+  padding: var(--sp-1) 0;
+}
+#mapPoiDrawer .poi-lore > summary::-webkit-details-marker { display: none; }
+#mapPoiDrawer .poi-lore > summary::before { content: "▸ "; color: var(--gold); }
+#mapPoiDrawer .poi-lore[open] > summary::before { content: "▾ "; }
+#mapPoiDrawer .poi-lore .mission-desc { margin: var(--sp-2) 0 0; }
+
+/* HUD：日期与倒计时抬到正文级，快捷栏 44px */
+#gameRoot .hud-calendar time { font-size: var(--fs-body) !important; line-height: var(--lh-xs) !important; letter-spacing: 0.06em !important; }
+#gameRoot .hud-tracker .hud-tl-chip,
+#gameRoot .hud-tl-chip { height: 32px !important; font-size: var(--fs-body) !important; padding: 0 var(--sp-3) !important; }
+#gameRoot .hud-strip { height: 44px !important; align-items: center !important; }
+#gameRoot .hud-strip-btn { height: 44px !important; font-size: var(--fs-body) !important; font-family: var(--font-ui) !important; }
+#gameRoot .hud-hero .tb-pname small,
+#gameRoot .hud-purse .tb-stat,
+#gameRoot .hud-purse .tb-stat span,
+#gameRoot .hud-quest { font-size: var(--fs-body) !important; }
+
+/* 地图标签：默认只显示地名，附注悬停 / 选中 / 所在地再现 */
+#gameRoot .game-poi-label { font-size: var(--fs-xs) !important; }
+#gameRoot .game-poi-label .game-poi-l2-tag,
+#gameRoot .game-poi-label .game-poi-known-tag { display: none !important; }
+#gameRoot .game-poi-marker:hover .game-poi-l2-tag,
+#gameRoot .game-poi-marker:hover .game-poi-known-tag,
+#gameRoot .leaflet-marker-icon:hover .game-poi-l2-tag,
+#gameRoot .leaflet-marker-icon:hover .game-poi-known-tag,
+#gameRoot .game-poi-marker.is-selected .game-poi-l2-tag,
+#gameRoot .game-poi-marker.is-selected .game-poi-known-tag {
+  display: inline-block !important;
+  font-size: var(--fs-xs) !important;
+}
+
+/* P2：大面板单标题 + 细线；页签纯文字 + 下划线 */
+#gameScroll .game-scroll-head { border-bottom: 1px solid var(--line-soft) !important; }
+#gameScroll .game-scroll-head h2,
+#eventModal .modal-head h2,
+#eventModal #eventTitle { font-size: var(--fs-title) !important; line-height: var(--lh-title) !important; font-family: var(--font-brush) !important; }
+#gameRoot .tab-chip,
+#gameRoot .rk-tab,
+#gameRoot .bag-filters .tab-chip {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  border-bottom: 2px solid transparent !important;
+  font-size: var(--fs-body) !important;
+  min-height: var(--btn-h);
+}
+#gameRoot .tab-chip.is-active,
+#gameRoot .rk-tab.is-active { border-bottom-color: var(--gold) !important; color: var(--gold-bright) !important; }
+#gameScroll .game-scroll-head .scroll-top-tabs button:hover,
+#gameScroll .game-scroll-head .scroll-top-tabs button.is-active { text-shadow: none !important; }
+#gameScroll .game-scroll-head .scroll-top-tabs button.is-active::after { box-shadow: none !important; }
+
+/* 去套框：内部卡片与分组改为留白 + 细横线，仅最外层面板保留 1px 暗金线 */
+#gameScroll .scroll-panel,
+#mapPoiDrawer,
+#partyDrawer,
+#eventModal .modal-scroll { border-width: 1px !important; border-style: solid !important; }
+#gameScroll .game-scroll-paper { border: 0 !important; }
+#gameScroll :is(.bag-card, .practice-card, .shop-item, .mission-slip, .party-card, .quest-card, .attr-cell, .stat-cell, .doll-vitals, .trait-chip, .talent-chip) {
+  border: 0 !important;
+  border-bottom: 1px solid var(--line-soft) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background-image: none !important;
+}
+#gameScroll .bag-card.is-selected { background: rgba(212, 175, 103, 0.10) !important; border-bottom-color: var(--gold) !important; }
+
+/* 行囊 / 功法：左列表 + 右固定详情栏 */
+#gameScroll .bag-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+  gap: var(--sp-5);
+  align-items: start;
+  min-height: 0;
+}
+#scene-codex .bag-split .bag-grid.bag-list,
+#gameScroll .tech-candidates.tech-list {
+  display: flex !important;
+  flex-direction: column;
+  gap: 0 !important;
+  grid-template-columns: none !important;
+  max-height: none !important;
+  overflow: visible !important;
+  padding: 0 !important;
+}
+#gameScroll .bag-card.bag-row {
+  display: grid !important;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--sp-3) !important;
+  width: 100%;
+  min-height: 48px;
+  padding: var(--sp-2) var(--sp-3) !important;
+  text-align: left;
+  color: var(--paper);
+  cursor: pointer;
+}
+#gameScroll .tech-candidates .bag-card.bag-row { grid-template-columns: minmax(0, 1fr) auto; }
+#gameScroll .bag-row .bag-item-icon { width: 36px; height: 36px; object-fit: contain; }
+#gameScroll .bag-row .bag-item-title { font-size: var(--fs-body) !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#gameScroll .bag-row .bag-row-qty { font-size: var(--fs-body); color: var(--paper-soft); font-family: var(--font-ui); font-variant-numeric: tabular-nums; }
+#gameScroll .bag-detail {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding: var(--sp-4) 0 var(--sp-4) var(--sp-5);
+  border-left: 1px solid var(--line-soft);
+  min-height: 240px;
+}
+#gameScroll .bag-detail-hero { display: flex; gap: var(--sp-4); align-items: center; }
+#gameScroll .bag-detail-icon { width: 72px; height: 72px; object-fit: contain; }
+#gameScroll .bag-detail-title { margin: 0; font-size: var(--fs-sub); line-height: var(--lh-sub); font-family: var(--font-brush); font-weight: 400; color: var(--gold-bright); }
+#gameScroll .bag-detail-meta { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); font-size: var(--fs-body); color: var(--paper-soft); }
+#gameScroll .bag-detail .shop-item-desc { font-size: var(--fs-body); line-height: var(--lh-body); margin: 0; }
+#gameScroll .bag-detail .bag-actions { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin-top: var(--sp-2); }
+#gameScroll .bag-detail .item-affix-list { border: 0 !important; padding: 0; display: flex; flex-direction: column; gap: var(--sp-1); }
+#gameScroll .bag-capacity-bar { padding: var(--sp-2) 0 var(--sp-3); border-bottom: 1px solid var(--line-soft); }
+
+/* 天地人榜：榜单占满可用高度 */
+#eventModal .modal-choices:empty { display: none !important; }
+#eventModal .rk-scroll { display: flex; flex-direction: column; gap: var(--sp-4); height: min(680px, calc(100dvh - 220px)); }
+#eventModal .rk-head { border: 0 !important; border-bottom: 1px solid var(--line-soft) !important; border-radius: 0 !important; padding: 0 0 var(--sp-3) !important; background: none !important; }
+#eventModal .rk-board { flex: 1 1 auto; max-height: none !important; min-height: 0; border: 0 !important; }
+#eventModal .rk-dossier { flex: 1 1 auto; border: 0 !important; border-top: 1px solid var(--line-soft) !important; border-radius: 0 !important; background: none !important; padding: var(--sp-4) 0 !important; overflow: auto; }
+#eventModal .rk-table { font-size: var(--fs-body) !important; }
+#eventModal .rk-table td, #eventModal .rk-table th { padding: var(--sp-3) var(--sp-2) !important; }
+#eventModal .rk-panes { border-bottom: 1px solid var(--line-soft); }
+
+/* small 元素默认 0.83em 会跌破 13px 下限 */
+#gameRoot small { font-size: var(--fs-xs) !important; }
+#eventModal .rk-rank { width: 64px !important; white-space: nowrap; }
+#eventModal .rk-move { width: 64px !important; }
+#eventModal .rk-table th { white-space: nowrap; }

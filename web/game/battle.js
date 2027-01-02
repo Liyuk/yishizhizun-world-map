@@ -327,7 +327,9 @@
     const weapon = f.weapons[f.wepIdx];
     const img = view.card.querySelector("img");
     const src = state().getPortraitUrl(f.char && f.char.name ? f.char : { name: f.name });
-    if (img.getAttribute("src") !== src) img.src = src;
+    if (window.GameHDAssets) {
+      if (!window.GameHDAssets.same(img.getAttribute("src"), src)) img.src = window.GameHDAssets.resolve(src);
+    } else if (img.getAttribute("src") !== src) img.src = src;
     view.card.querySelector(".fighter-name").textContent = f.name;
     view.card.querySelector(".fighter-sub").textContent = f.realmName + " · " + f.camp;
     view.card.querySelector(".fighter-weapon").innerHTML =

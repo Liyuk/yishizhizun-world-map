@@ -518,7 +518,11 @@
             toast(quest ? "跑堂低声道：敕令目标或在「" + (quest.poiName || quest.poiId) + "」。" : "听得几句江湖闲话，善功 +10");
           }
         }
-      ]
+      ].concat(window.GameServices && window.GameServices.regionMapChoice
+        ? window.GameServices.regionMapChoice(poi, function () { innModal(poi, bldg); }, false)
+        : []).concat(window.GameRankingsUI && window.GameRankingsUI.gazetteChoice
+        ? window.GameRankingsUI.gazetteChoice(function () { innModal(poi, bldg); })
+        : [])
     });
   }
 

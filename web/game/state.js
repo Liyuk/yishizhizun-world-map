@@ -136,6 +136,8 @@
     guideProgress: { dismissed: {}, seen: {} },
     storyFlags: {},
     revealedRegions: ["zone_zhongzhou"],
+    exploredPois: ["poi_shaolin"],
+    ownedRegionMaps: [],
     sectContrib: 0,
     sectId: "fac_shaolin",
     sectRank: 0,
@@ -619,6 +621,156 @@
     return next;
   }
 
+  /* 真实界足迹迷雾：exploredPois 为已踏足据点（含沿途经过站），旧存档自动从 currentPoiId / visitedPois 迁移 */
+  var fogDevCleared = false;
+
+  function realPoiIndex() {
+    var idx = {};
+    if (!window.WORLD_DATA || !Array.isArray(window.WORLD_DATA.pois)) return idx;
+    window.WORLD_DATA.pois.forEach(function (p) {
+      if (p && p.id && (!p.plane || p.plane === "real")) idx[p.id] = p;
+    });
+    return idx;
+  }
+
+  function routeNodePath(fromId, toId) {
+    if (!fromId || !toId || fromId === toId || !window.WORLD_DATA) return [];
+    var idx = realPoiIndex();
+    if (!idx[fromId] || !idx[toId]) return [];
+    var adj = {};
+    (window.WORLD_DATA.routes || []).forEach(function (rt) {
+      if (!rt || !idx[rt.from] || !idx[rt.to]) return;
+      (adj[rt.from] = adj[rt.from] || []).push(rt.to);
+      if (rt.bidirectional !== false) (adj[rt.to] = adj[rt.to] || []).push(rt.from);
+    });
+    var prev = {};
+    var seen = {};
+    seen[fromId] = true;
+    var queue = [fromId];
+    while (queue.length) {
+      var cur = queue.shift();
+      if (cur === toId) break;
+      (adj[cur] || []).forEach(function (n) {
+        if (!seen[n]) { seen[n] = true; prev[n] = cur; queue.push(n); }
+      });
+    }
+    if (!seen[toId]) return [];
+    var path = [];
+    var node = toId;
+    while (node !== fromId) { path.unshift(node); node = prev[node]; }
+    path.unshift(fromId);
+    return path;
+  }
+
+  /* 州郡舆图：只标出城镇位置，不驱散迷雾 */
+  function normalizeRegionMaps(value) {
+    var out = [];
+    if (Array.isArray(value)) value.forEach(function (id) {
+      if (typeof id === "string" && id && out.indexOf(id) < 0) out.push(id);
+    });
+    return out;
+  }
+
+  function listRegionMaps() {
+    var wd = window.WORLD_DATA || {};
+    var owned = normalizeRegionMaps(state.ownedRegionMaps);
+    var counts = {};
+    (wd.pois || []).forEach(function (p) {
+      if (p && p.plane === "real" && p.region_id && !p.isPlayerTown) counts[p.region_id] = (counts[p.region_id] || 0) + 1;
+    });
+    return (wd.regions || []).filter(function (r) {
+      return r && r.plane === "real" && counts[r.id] > 0;
+    }).map(function (r) {
+      var n = counts[r.id];
+      return {
+        id: r.id,
+        name: r.name || r.short_name || r.id,
+        count: n,
+        price: n <= 6 ? 40 : n <= 11 ? 50 : 60,
+        owned: owned.indexOf(r.id) >= 0
+      };
+    });
+  }
+
+  function buyRegionMap(regionId, poiId) {
+    var idx = realPoiIndex();
+    var here = state.currentPoiId;
+    if (!idx[here] || (poiId && poiId !== here)) return { ok: false, message: "须亲至真实界客栈或驿站方可购图" };
+    var item = listRegionMaps().find(function (r) { return r.id === regionId; });
+    if (!item) return { ok: false, message: "此处没有这一州的舆图" };
+    if (item.owned) return { ok: false, owned: true, message: "已购此州舆图，无需重复购置" };
+    var silver = Number(state.silver) || 0;
+    if (silver < item.price) return { ok: false, message: "银两不足，此图需 " + item.price + " 两" };
+    return transaction(function () {
+      var next = normalizeRegionMaps(state.ownedRegionMaps);
+      next.push(item.id);
+      set({ silver: silver - item.price, ownedRegionMaps: next });
+      emit("silver", { delta: -item.price, reason: "购置州郡舆图 · " + item.name, silver: state.silver });
+      emit("fog", { ownedRegionMaps: next.slice(), regionId: item.id });
+      return { ok: true, price: item.price, name: item.name };
+    });
+  }
+
+  var pendingTravelPath = null;
+
+  function syncExploredPoisOnState(target, previousPoiId) {
+    if (!target || typeof target !== "object") return [];
+    var idx = realPoiIndex();
+    var hasIndex = Object.keys(idx).length > 0;
+    var out = [];
+    var seen = {};
+    function add(id) {
+      if (typeof id !== "string" || !id || seen[id]) return;
+      if (hasIndex && !idx[id]) return;
+      seen[id] = true;
+      out.push(id);
+    }
+    if (Array.isArray(target.exploredPois)) target.exploredPois.forEach(add);
+    if (Array.isArray(target.visitedPois)) target.visitedPois.forEach(add);
+    var ach = target.achievements;
+    if (ach && typeof ach === "object") {
+      if (ach.stats && Array.isArray(ach.stats.visitedPois)) ach.stats.visitedPois.forEach(add);
+      Object.keys(ach).forEach(function (k) {
+        var b = ach[k];
+        if (b && typeof b === "object" && b.stats && Array.isArray(b.stats.visitedPois)) b.stats.visitedPois.forEach(add);
+      });
+    }
+    var cur = target.currentPoiId || "poi_shaolin";
+    if (previousPoiId && previousPoiId !== cur) {
+      var planned = pendingTravelPath;
+      if (planned && planned[0] === previousPoiId && planned[planned.length - 1] === cur) {
+        planned.forEach(add);
+      } else {
+        routeNodePath(previousPoiId, cur).forEach(add);
+      }
+      add(previousPoiId);
+    }
+    add(cur);
+    if (!out.length) add("poi_shaolin");
+    target.exploredPois = out;
+    return out;
+  }
+
+  // 按地图实际规划的行程推进时间，沿途点亮的据点与地图计价路线一致
+  function advanceTravelTime(shichenDelta, fromId, toId, path) {
+    pendingTravelPath = Array.isArray(path) && path.length > 1 && path[0] === fromId && path[path.length - 1] === toId ? path.slice() : null;
+    try {
+      return advanceTime(shichenDelta, "travel", { currentPoiId: toId });
+    } finally {
+      pendingTravelPath = null;
+    }
+  }
+
+  function getExploredPois(s) {
+    return syncExploredPoisOnState(s || state).slice();
+  }
+
+  function setFogDevCleared(flag) {
+    fogDevCleared = !!flag;
+    emit("fog", { devCleared: fogDevCleared });
+    return fogDevCleared;
+  }
+
   function ensurePackFields() {
     if (state.silver == null || !isFinite(Number(state.silver))) state.silver = 120;
     if (!Array.isArray(state.inventory)) state.inventory = [];
@@ -663,6 +815,8 @@
     else { state.guideProgress.dismissed = state.guideProgress.dismissed || {}; state.guideProgress.seen = state.guideProgress.seen || {}; }
     if (!state.tradeMarket || typeof state.tradeMarket !== "object") state.tradeMarket = { lastDecayDay: 1, saturation: {}, stockUsed: {}, swVisit: {} };
     syncRevealedRegionsOnState(state);
+    syncExploredPoisOnState(state);
+    state.ownedRegionMaps = normalizeRegionMaps(state.ownedRegionMaps);
     if (!state.questStats || typeof state.questStats !== "object") {
       state.questStats = { completed: 0, failed: 0 };
     } else {
@@ -893,9 +1047,13 @@
     if (!patch || typeof patch !== "object") return state;
     if (looksLikeFullState(patch)) return restore(patch);
     var previous = state.calendar;
+    var previousPoiId = state.currentPoiId;
     Object.assign(state, patch);
     if (patch.currentPoiId || patch.storyStage != null || patch.storyFlags || patch.missionHistory || patch.revealedRegions) {
       syncRevealedRegionsOnState(state);
+    }
+    if (patch.currentPoiId || patch.exploredPois || patch.visitedPois) {
+      syncExploredPoisOnState(state, patch.currentPoiId ? previousPoiId : null);
     }
     if (patch.calendar) {
       syncCalendar(patch.calendar);
@@ -1938,6 +2096,13 @@
     getRevealedRegions: getRevealedRegions,
     revealRegion: revealRegion,
     revealAllRegions: revealAllRegions,
+    getExploredPois: getExploredPois,
+    isFogDevCleared: function () { return fogDevCleared; },
+    setFogDevCleared: setFogDevCleared,
+    getRouteNodePath: routeNodePath,
+    advanceTravelTime: advanceTravelTime,
+    listRegionMaps: listRegionMaps,
+    buyRegionMap: buyRegionMap,
     realmOrder: REALM_ORDER.slice(),
     breakthroughCost: function (realm) {
       var idx = realmIndex(realm || state.realm);

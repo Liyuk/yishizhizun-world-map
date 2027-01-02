@@ -1,0 +1,33 @@
+/* 六扇门《天地人榜》卷轴：青烟墨玉哑光 */
+.rk-scroll { display: flex; flex-direction: column; gap: 12px; color: var(--paper, #ede3cf); font-family: var(--font-body, serif); }
+.rk-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding: 10px 14px; border: 1px solid var(--gold-line, rgba(212,175,103,.42)); border-radius: 8px; background: linear-gradient(180deg, rgba(34,28,21,.72), rgba(19,17,14,.72)); }
+.rk-title { font-family: var(--font-serif, serif); font-size: var(--fs-sub); color: var(--gold-bright, #f2d590); letter-spacing: .04em; }
+.rk-sub { margin-top: 4px; font-size: var(--fs-xs); color: var(--paper-mute, #968971); }
+.rk-countdown { white-space: nowrap; font-size: var(--fs-xs); color: var(--paper-soft, #cfc2a8); }
+.rk-countdown strong { color: var(--jade-bright, #7dd1b5); font-size: var(--fs-body); }
+.rk-tabs { display: flex; gap: 8px; }
+.rk-tab { flex: 1; padding: 7px 10px; border: 1px solid rgba(212,175,103,.28); border-radius: 6px; background: rgba(19,17,14,.6); color: var(--paper-soft, #cfc2a8); font: inherit; font-size: var(--fs-body); cursor: pointer; }
+.rk-tab.is-active { border-color: var(--jade, #5ea38c); color: var(--jade-bright, #7dd1b5); background: rgba(94,163,140,.12); }
+.rk-tab-mine { margin-left: 6px; font-size: var(--fs-xs); color: var(--jade, #5ea38c); }
+.rk-board { max-height: 330px; overflow: auto; border: 1px solid rgba(212,175,103,.2); border-radius: 6px; }
+.rk-table { width: 100%; border-collapse: collapse; font-size: var(--fs-xs); }
+.rk-table th { position: sticky; top: 0; text-align: left; padding: 7px 8px; font-weight: normal; color: var(--paper-mute, #968971); background: #181410; border-bottom: 1px solid rgba(212,175,103,.28); }
+.rk-table td { padding: 6px 8px; border-bottom: 1px solid rgba(212,175,103,.1); vertical-align: top; }
+.rk-rank { width: 44px; color: var(--gold, #d4af67); font-family: var(--font-serif, serif); }
+.rk-move { width: 56px; white-space: nowrap; }
+.rk-move.is-up { color: var(--jade-bright, #7dd1b5); }
+.rk-move.is-down { color: #c98b7a; }
+.rk-move.is-flat { color: var(--paper-mute, #968971); }
+.rk-name strong { display: inline; color: var(--paper, #ede3cf); }
+.rk-name small { display: block; color: var(--paper-mute, #968971); font-size: var(--fs-xs); }
+.rk-comment { color: var(--paper-soft, #cfc2a8); }
+.rk-table tr.rk-self td { background: rgba(94,163,140,.16); box-shadow: inset 2px 0 0 var(--jade, #5ea38c); }
+.rk-self-tag { margin-left: 6px; padding: 0 5px; border: 1px solid var(--jade, #5ea38c); border-radius: 3px; font-size: var(--fs-xs); color: var(--jade-bright, #7dd1b5); }
+.rk-dossier { padding: 10px 14px; border: 1px solid rgba(94,163,140,.35); border-radius: 8px; background: rgba(14,18,17,.55); }
+.rk-dossier h4 { margin: 0 0 6px; font-size: var(--fs-body); font-weight: normal; color: var(--jade-bright, #7dd1b5); letter-spacing: .06em; }
+.rk-status, .rk-verdict { margin: 4px 0; font-size: var(--fs-xs); }
+.rk-parts { margin: 2px 0 6px; font-size: var(--fs-xs); color: var(--paper-mute, #968971); }
+.rk-deeds { margin: 6px 0 0; padding-left: 20px; font-size: var(--fs-xs); }
+.rk-deeds li { display: flex; justify-content: space-between; gap: 12px; padding: 2px 0; }
+.rk-deeds em { font-style: normal; color: var(--gold, #d4af67); }
+.rk-empty { margin: 6px 0 0; font-size: var(--fs-xs); color: var(--paper-mute, #968971); }

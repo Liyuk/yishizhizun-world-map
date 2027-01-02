@@ -34,11 +34,11 @@
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
-  font-size: 14px;
+  font-size: var(--fs-body);
 }
 
 .town-view-title {
-  font-size: 17px;
+  font-size: var(--fs-body);
   font-weight: 600;
   color: #f0e8d6;
   letter-spacing: 0.04em;
@@ -132,14 +132,14 @@
 
 .town-plaque-text h4 {
   margin: 0 0 2px;
-  font-size: 15px;
+  font-size: var(--fs-body);
   color: #f0e8d6;
   font-weight: 600;
 }
 
 .town-plaque-text p {
   margin: 0;
-  font-size: 12.5px;
+  font-size: var(--fs-xs);
   line-height: 1.45;
   color: #c5bdab;
 }
@@ -208,7 +208,7 @@
   border: 1px solid rgba(196, 179, 138, 0.65);
   color: #eadfc5;
   font-style: normal;
-  font-size: 11px;
+  font-size: var(--fs-xs);
   line-height: 18px;
   text-align: center;
 }
@@ -218,13 +218,13 @@
   border-radius: 2px;
   background: rgba(16, 23, 22, 0.9);
   border: 1px solid rgba(182, 166, 128, 0.34);
-  font-size: 12.5px;
+  font-size: var(--fs-xs);
   color: #f0e8d6;
   white-space: nowrap;
 }
 
 .town-living-hint {
-  font-size: 11px;
+  font-size: var(--fs-xs);
   color: #bfb6a2;
   background: rgba(14, 20, 19, 0.82);
   padding: 1px 6px;
@@ -281,7 +281,7 @@
 
 .town-card-head h4 {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--fs-body);
   font-weight: 600;
   color: #e6dac0;
   letter-spacing: 0.04em;
@@ -299,7 +299,7 @@
   align-items: center;
   gap: 5px;
   padding: 2px 8px;
-  font-size: 12px;
+  font-size: var(--fs-xs);
   border-radius: 2px;
   background: #1b2725;
   border: 1px solid rgba(182, 166, 128, 0.26);
@@ -316,7 +316,7 @@
 
 .town-note-text {
   margin: 0;
-  font-size: 12.5px;
+  font-size: var(--fs-xs);
   line-height: 1.55;
   color: #c8c0ae;
 }
@@ -358,7 +358,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 15px;
+  font-size: var(--fs-body);
   font-weight: 600;
   flex-shrink: 0;
 }
@@ -377,18 +377,18 @@
 }
 
 .town-npc-head strong {
-  font-size: 13.5px;
+  font-size: var(--fs-body);
   color: #f0e8d6;
 }
 
 .town-npc-meta {
-  font-size: 11.5px;
+  font-size: var(--fs-xs);
   color: #aca390;
 }
 
 .town-npc-line {
   margin: 0;
-  font-size: 12.5px;
+  font-size: var(--fs-xs);
   line-height: 1.5;
   color: #cfc7b5;
 }
@@ -403,7 +403,7 @@
 }
 
 .town-rumor-list li {
-  font-size: 12.5px;
+  font-size: var(--fs-xs);
   line-height: 1.55;
   color: #d6cebc;
   padding: 6px 8px;
@@ -416,7 +416,7 @@
   display: inline-block;
   margin-right: 6px;
   padding: 0 5px;
-  font-size: 11px;
+  font-size: var(--fs-xs);
   color: #d9c89f;
   background: #23312e;
   border: 1px solid rgba(182, 166, 128, 0.3);
@@ -460,7 +460,7 @@
   background: #16201e;
   border: 1px solid rgba(182, 166, 128, 0.24);
   border-radius: 2px;
-  font-size: 13px;
+  font-size: var(--fs-xs);
   line-height: 1.55;
   color: #d8d0be;
 }

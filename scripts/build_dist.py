@@ -208,6 +208,27 @@ def main() -> int:
                         copied_rel.add(rel)
                         file_count += 1
 
+        # Verify every HD mapping ships with its high-resolution asset.
+        hd_manifest = ROOT / "data" / "game_hd_assets.json"
+        if hd_manifest.is_file():
+            import json
+            for original, hd_ref in json.loads(hd_manifest.read_text(encoding="utf-8")).items():
+                for ref in (original, hd_ref):
+                    if not isinstance(ref, str) or not ref.startswith("assets/"):
+                        missing.append(str(ref))
+                        continue
+                    rel = ref[len("assets/"):]
+                    hd_src = (ASSETS_DIR / rel).resolve()
+                    if not hd_src.is_relative_to(assets_root):
+                        print(f"[ERROR] HD asset reference escapes assets/: {ref}", file=sys.stderr)
+                        return 1
+                    if not hd_src.is_file():
+                        missing.append(ref)
+                    elif not (DIST_DIR / ref).is_file():
+                        total_bytes += copy_file(hd_src, DIST_DIR / ref)
+                        copied_rel.add(rel)
+                        file_count += 1
+
     # 4. Rewrite ../assets/ -> ./assets/ in all dist text files & unify ?v= cache-buster
     build_ver = get_build_ver()
     leftover = []
@@ -222,6 +243,8 @@ def main() -> int:
                     updated = existing.sub(lambda _: meta, updated, count=1)
                 else:
                     updated = re.sub(r"(<head[^>]*>)", lambda m: m.group(1) + "\n  " + meta, updated, count=1)
+            if f == DIST_DIR / "game.html":
+                updated = re.sub(r"(feedback\.js)" + CACHE_BUST_RE.pattern, lambda m: m.group(1) + f"?v={build_ver}", updated)
             if f.name in CACHE_BUST_FILES:
                 updated = CACHE_BUST_RE.sub(f"?v={build_ver}", updated)
                 updated = JS_VER_CONST_RE.sub(rf'const \1 = "{build_ver}";', updated)

@@ -475,11 +475,6 @@
 
   /* ───────────── 4. 入口与弹窗 UI ───────────── */
   var CSS = [
-    ".yszz-fb-btn{display:inline-flex;align-items:center;gap:4px;cursor:pointer;font:inherit;white-space:nowrap;flex:0 0 auto}",
-    ".yszz-fb-btn svg{width:14px;height:14px;flex:0 0 auto}",
-    ".atlas-topbar .yszz-fb-btn{padding-left:8px;padding-right:8px}",
-    ".wt-right .yszz-fb-btn{height:30px;padding:0 9px;border-radius:6px;border:1px solid rgba(196,160,98,.38);background:rgba(32,24,16,.72);color:#e6d3a8;font-size:12px;letter-spacing:.08em}",
-    ".wt-right .yszz-fb-btn:hover{border-color:rgba(214,178,112,.7);color:#f4e6c4}",
     ".title-notice .yszz-fb-title{cursor:pointer}",
     ".yszz-fb-notice{margin:0 0 10px;color:#b9a57e;font-size:12px;line-height:1.6}",
     ".yszz-fb-dialog{padding:0;border:1px solid rgba(196,160,98,.5);border-radius:10px;background:#1d1710;color:#ead9b6;width:min(520px,calc(100vw - 24px));max-height:calc(100vh - 32px);box-shadow:0 18px 48px rgba(0,0,0,.6);font-family:inherit}",
@@ -514,7 +509,7 @@
     ".yszz-fb-status a{color:#f0d79a}",
     ".yszz-fb-status.is-error{color:#e2a08c}",
     ".yszz-fb-fallback{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}",
-    "@media (max-width:720px){.atlas-topbar .yszz-fb-btn span,.wt-right .yszz-fb-btn span{display:none}.atlas-topbar .yszz-fb-btn,.wt-right .yszz-fb-btn{padding-left:6px;padding-right:6px}}",
+    "@media (max-width:720px){.atlas-topbar .yszz-fb-btn span,.wt-right .yszz-fb-btn span{display:none}}",
 "@media (max-width: 900px){\n.atlas-topbar{height:auto;min-height:50px;align-content:flex-start}\n.atlas-topbar .topbar-right{flex:1 1 100%;width:100%;max-width:100%;min-width:0;flex-wrap:wrap;justify-content:flex-start}\n.atlas-topbar .topbar-center{flex:0 0 100%}\n.atlas-topbar .search-wrap{min-width:0;flex:1 1 120px}\n.atlas-topbar .search-wrap input{width:100%;box-sizing:border-box}\n.atlas-topbar #wikiMenuWrap .wiki-dropdown{right:auto;left:0}\n}",
 "@media (max-width: 900px){\n#gameRoot:not(.is-arena) #gameTopbar{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px;box-sizing:border-box}\n#gameRoot #gameTopbar > .hud-hero,#gameRoot #gameTopbar > .hud-purse,#gameRoot #gameTopbar > .hud-calendar{position:relative !important;inset:auto !important;transform:none !important;left:auto !important;right:auto !important;top:auto !important;min-width:0 !important;max-width:100% !important;box-sizing:border-box !important}\n#gameRoot #gameTopbar > .hud-hero{order:1;width:100% !important;padding:3px 6px !important;display:flex;align-items:center;gap:6px;flex-wrap:wrap}\n#gameRoot #gameTopbar .hud-hero .tb-player{grid-template-columns:32px minmax(0,1fr) !important;column-gap:6px !important;row-gap:3px !important;width:100% !important;flex:1 1 140px}\n#gameRoot #gameTopbar .hud-avatar-ring{width:32px !important;height:32px !important}\n#gameRoot #gameTopbar .hud-avatar-ring img{width:100% !important;height:100% !important}\n#gameRoot #gameTopbar .tb-pname{font-size:13px !important}\n#gameRoot #gameTopbar .hud-hero .tb-bars{margin:0 !important;flex-direction:row !important;align-items:center;gap:4px !important}\n#gameRoot #gameTopbar > .hud-purse{order:2;width:100% !important;max-width:100% !important;display:flex !important;flex-wrap:wrap !important;justify-content:space-between !important;align-items:center !important;gap:4px !important}\n#gameRoot #gameTopbar .hud-purse .tb-resources{padding:4px 2px !important}\n#gameRoot #gameTopbar .hud-purse .tb-stat{padding:0 3px !important;gap:2px !important}\n#gameRoot #gameTopbar .hud-purse .tb-actions{margin-left:auto}\n#gameRoot #gameTopbar .hud-purse .tb-actions input[data-act=\"volume\"]{width:28px !important;min-width:28px !important;flex:0 0 28px !important}\n#gameRoot #gameTopbar .hud-tracker{flex:0 0 100% !important;margin:0 !important}\n#gameRoot #gameTopbar .hud-timeline-bar{flex-direction:row !important;flex-wrap:wrap;justify-content:flex-end}\n#gameRoot #gameTopbar > .hud-calendar{order:3;padding:3px 24px !important;width:auto !important}\n#gameRoot #gameTopbar .hud-calendar > div{flex-direction:row !important;flex-wrap:wrap;justify-content:center;gap:6px !important}\n#gameRoot #gameTopbar .hud-calendar strong{font-size:16px !important}\n#gameRoot #gameTopbar .hud-calendar > div{flex-direction:column !important;gap:1px !important}\n#gameRoot #gameTopbar .hud-calendar time{font-size:10px !important;letter-spacing:.02em !important;white-space:nowrap}\n#gameRoot #gameTopbar > .hud-calendar{flex-direction:column !important;flex-wrap:nowrap !important;gap:2px !important;padding:6px 32px !important;width:100% !important;height:auto !important}\n#gameRoot #gameTopbar .hud-calendar > div:first-of-type{width:100% !important;flex:none !important;height:auto !important}\n#gameRoot #gameTopbar .hud-calendar time{white-space:normal !important;line-height:1.4 !important}\n#gameRoot #gameTopbar .hud-calendar .hud-weather-pill{position:static !important;margin:0 !important}\n}",
 ].join("\n");
@@ -547,7 +542,7 @@
     } else if (page === "wiki") {
       var wr = document.querySelector(".wt-right");
       if (!wr) return;
-      var wb = makeButton("");
+      var wb = makeButton("wt-tool-btn");
       var back = document.getElementById("btnBackToMap");
       if (back && back.parentNode === wr) wr.insertBefore(wb, back);
       else wr.appendChild(wb);
@@ -719,6 +714,7 @@
   }
 
   window.YSZZFeedback = {
+    recordFailedResource: function (url, status) { pushFailure("PRELOAD", url, status); },
     collectDiagnostics: collectDiagnostics,
     buildIssueUrl: buildIssueUrl,
     submitFeedback: submitFeedback,

@@ -26,7 +26,7 @@
 .ddz-choice-panel h3 {
   margin: 0 0 14px;
   font-family: var(--font-title, serif);
-  font-size: 22px;
+  font-size: var(--fs-sub);
   color: var(--gold-bright, #f2d590);
 }
 .ddz-choice-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -43,23 +43,23 @@
   border-color: var(--gold, #d4af67);
   background: rgba(34, 42, 38, 0.96);
 }
-.ddz-choice-opt strong { display: flex; align-items: center; gap: 6px; font-size: 16px; margin-bottom: 4px; }
+.ddz-choice-opt strong { display: flex; align-items: center; gap: 6px; font-size: var(--fs-body); margin-bottom: 4px; }
 .ddz-choice-opt strong svg { width: 16px; height: 16px; color: var(--gold, #d4af67); }
-.ddz-choice-opt small { display: block; color: var(--paper-dim, #b8ad95); font-size: 13px; line-height: 1.4; }
+.ddz-choice-opt small { display: block; color: var(--paper-dim, #b8ad95); font-size: var(--fs-xs); line-height: 1.4; }
 .ddz-choice-remember {
   display: flex; align-items: center; gap: 8px;
-  margin-top: 12px; font-size: 14px; color: var(--paper-dim, #b8ad95); cursor: pointer;
+  margin-top: 12px; font-size: var(--fs-body); color: var(--paper-dim, #b8ad95); cursor: pointer;
 }
 .ddz-settings {
   display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
   padding: 8px 12px; margin-bottom: 10px;
   background: rgba(18, 23, 21, 0.85);
   border: 1px solid rgba(212,175,103,.26);
-  border-radius: 6px; font-size: 14px; color: var(--paper, #ede3cf);
+  border-radius: 6px; font-size: var(--fs-body); color: var(--paper, #ede3cf);
 }
 .ddz-settings select {
   background: #141917; color: var(--paper, #ede3cf);
-  border: 1px solid rgba(212,175,103,.36); border-radius: 4px; padding: 3px 8px; font-size: 14px;
+  border: 1px solid rgba(212,175,103,.36); border-radius: 4px; padding: 3px 8px; font-size: var(--fs-body);
 }
 .ddz-settings label { display: flex; align-items: center; gap: 6px; color: var(--paper-dim, #b8ad95); cursor: pointer; }
 
@@ -103,10 +103,10 @@
 }
 .ddz-name {
   display: flex; align-items: center; gap: 6px;
-  font-size: 15px; font-weight: 600; white-space: nowrap;
+  font-size: var(--fs-body); font-weight: 600; white-space: nowrap;
 }
 .ddz-name small {
-  font-size: 12px; font-weight: 400;
+  font-size: var(--fs-xs); font-weight: 400;
   padding: 1px 6px; border-radius: 3px;
   background: rgba(212,175,103,.12);
   border: 1px solid rgba(212,175,103,.28);
@@ -130,12 +130,12 @@
   transition: width .35s ease;
 }
 .ddz-side.is-enemy .ddz-hp i { background: #a8423a; }
-.ddz-hpnum { font-size: 13px; color: var(--paper-dim, #b8ad95); min-width: 38px; text-align: right; }
+.ddz-hpnum { font-size: var(--fs-xs); color: var(--paper-dim, #b8ad95); min-width: 38px; text-align: right; }
 
 .ddz-score { text-align: center; padding: 0 10px; }
-.ddz-score small { display: block; font-size: 12px; color: var(--paper-dim, #b8ad95); }
+.ddz-score small { display: block; font-size: var(--fs-xs); color: var(--paper-dim, #b8ad95); }
 .ddz-score strong {
-  display: block; font-size: 24px; line-height: 1.15;
+  display: block; font-size: var(--fs-title); line-height: 1.15;
   color: var(--gold-bright, #f2d590);
   font-family: var(--font-title, serif);
 }
@@ -180,7 +180,7 @@
   flex: 1;
 }
 .ddz-seat-name {
-  font-size: 15px;
+  font-size: var(--fs-body);
   font-weight: 600;
   color: var(--paper, #ede3cf);
   display: flex;
@@ -189,7 +189,7 @@
 }
 .ddz-seat.is-lord .ddz-seat-name { justify-content: flex-end; }
 .ddz-seat-meta {
-  font-size: 13px;
+  font-size: var(--fs-xs);
   color: var(--paper-dim, #b8ad95);
 }
 .ddz-seat-meta b { color: var(--gold-bright, #f2d590); font-weight: 600; }
@@ -249,7 +249,7 @@
   flex: 0 0 auto;
 }
 .ddz-card-back:first-child { margin-left: 0; }
-.ddz-backs-empty { font-size: 12px; color: var(--paper-dim, #b8ad95); }
+.ddz-backs-empty { font-size: var(--fs-xs); color: var(--paper-dim, #b8ad95); }
 
 /* 中区底牌与状态提示 */
 .ddz-center {
@@ -270,14 +270,14 @@
   gap: 6px;
   flex-wrap: wrap;
 }
-.ddz-bottom small { font-size: 13px; color: var(--paper-dim, #b8ad95); margin-right: 4px; }
+.ddz-bottom small { font-size: var(--fs-xs); color: var(--paper-dim, #b8ad95); margin-right: 4px; }
 .ddz-msg {
   min-height: 24px;
   padding: 6px 12px;
   background: #1a211f;
   border: 1px solid rgba(212,175,103,.26);
   border-radius: 4px;
-  font-size: 14px;
+  font-size: var(--fs-body);
   color: var(--gold-bright, #f2d590);
   text-align: center;
   line-height: 1.4;
@@ -300,7 +300,7 @@
   background: rgba(255,255,255,.04);
   border: 1px solid rgba(212,175,103,.20);
   color: var(--paper-dim, #b8ad95);
-  font-size: 14px;
+  font-size: var(--fs-body);
 }
 
 /* 玩家信息条与出牌区 */
@@ -317,8 +317,8 @@
 .ddz-mine.is-turn { border-color: var(--gold, #d4af67); background: #1a2320; }
 .ddz-mine-head { display: flex; align-items: center; gap: 10px; }
 .ddz-mine-meta { display: flex; flex-direction: column; gap: 3px; }
-.ddz-mine-meta strong { font-size: 15px; color: var(--paper, #ede3cf); }
-.ddz-mine-meta small { font-size: 13px; color: var(--paper-dim, #b8ad95); }
+.ddz-mine-meta strong { font-size: var(--fs-body); color: var(--paper, #ede3cf); }
+.ddz-mine-meta small { font-size: var(--fs-xs); color: var(--paper-dim, #b8ad95); }
 .ddz-mine-meta small b { color: var(--gold-bright, #f2d590); }
 
 /* 玩家手牌区（大号牌面，紧凑排布） */
@@ -353,9 +353,9 @@
 }
 .ddz-card:disabled { cursor: default; }
 .ddz-card.is-red { color: #8c2820; }
-.ddz-card.is-joker .ddz-rank { font-size: 15px; line-height: 1.08; }
-.ddz-rank { font-size: 20px; font-weight: 700; line-height: 1; }
-.ddz-suit { font-size: 18px; line-height: 1; margin-top: 4px; }
+.ddz-card.is-joker .ddz-rank { font-size: var(--fs-body); line-height: 1.08; }
+.ddz-rank { font-size: var(--fs-sub); font-weight: 700; line-height: 1; }
+.ddz-suit { font-size: var(--fs-sub); line-height: 1; margin-top: 4px; }
 
 .ddz-played .ddz-card, .ddz-bottom .ddz-card {
   width: 44px;
@@ -363,9 +363,9 @@
   padding: 4px 5px;
   border-radius: 4px;
 }
-.ddz-played .ddz-rank, .ddz-bottom .ddz-rank { font-size: 15px; }
-.ddz-played .ddz-suit, .ddz-bottom .ddz-suit { font-size: 14px; margin-top: 2px; }
-.ddz-played .ddz-card.is-joker .ddz-rank, .ddz-bottom .ddz-card.is-joker .ddz-rank { font-size: 12px; }
+.ddz-played .ddz-rank, .ddz-bottom .ddz-rank { font-size: var(--fs-body); }
+.ddz-played .ddz-suit, .ddz-bottom .ddz-suit { font-size: var(--fs-body); margin-top: 2px; }
+.ddz-played .ddz-card.is-joker .ddz-rank, .ddz-bottom .ddz-card.is-joker .ddz-rank { font-size: var(--fs-xs); }
 
 .ddz-hand .ddz-card.is-selected {
   transform: translateY(-16px);
@@ -379,7 +379,7 @@
 
 /* 底部操作按钮 */
 .ddz-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding-bottom: 4px; }
-.ddz-actions button { min-height: 42px; padding: 7px 16px; font-size: 15px; }
+.ddz-actions button { min-height: 42px; padding: 7px 16px; font-size: var(--fs-body); }
 .ddz-actions button:disabled { opacity: .45; cursor: default; }
 .ddz-actions button.is-on { border-color: var(--gold, #d4af67); color: var(--gold-bright, #f2d590); }
 .ddz-actions svg { width: 15px; height: 15px; vertical-align: -2px; }
@@ -395,9 +395,9 @@
   }
   .ddz-top { gap: 8px; padding: 8px; }
   .ddz-side { grid-template-columns: 1fr; gap: 4px; }
-  .ddz-name { font-size: 13px; }
-  .ddz-hpnum { text-align: left; font-size: 12px; }
-  .ddz-score strong { font-size: 20px; }
+  .ddz-name { font-size: var(--fs-xs); }
+  .ddz-hpnum { text-align: left; font-size: var(--fs-xs); }
+  .ddz-score strong { font-size: var(--fs-sub); }
   .ddz-table { grid-template-columns: 1fr 1fr; gap: 8px; flex: 0 0 auto; }
   .ddz-center { grid-column: 1 / -1; order: 3; padding: 8px; }
   .ddz-seat { padding: 8px; gap: 6px; }
@@ -409,8 +409,8 @@
   .ddz-played { min-height: 48px; }
   .ddz-played.is-mine { min-height: 48px; }
   .ddz-played .ddz-card, .ddz-bottom .ddz-card { width: 34px; height: 48px; padding: 3px 4px; }
-  .ddz-played .ddz-rank, .ddz-bottom .ddz-rank { font-size: 13px; }
-  .ddz-played .ddz-suit, .ddz-bottom .ddz-suit { font-size: 12px; }
+  .ddz-played .ddz-rank, .ddz-bottom .ddz-rank { font-size: var(--fs-xs); }
+  .ddz-played .ddz-suit, .ddz-bottom .ddz-suit { font-size: var(--fs-xs); }
   .ddz-hand {
     justify-content: flex-start;
     flex-wrap: wrap;
@@ -420,8 +420,8 @@
   }
   .ddz-hand .ddz-card { margin-left: -11px; }
   .ddz-card { width: 46px; height: 66px; padding: 4px 5px; }
-  .ddz-rank { font-size: 16px; }
-  .ddz-suit { font-size: 14px; margin-top: 2px; }
+  .ddz-rank { font-size: var(--fs-body); }
+  .ddz-suit { font-size: var(--fs-body); margin-top: 2px; }
   .ddz-actions { gap: 6px; }
-  .ddz-actions button { min-height: 40px; padding: 6px 10px; font-size: 14px; flex: 1 1 28%; }
+  .ddz-actions button { min-height: 40px; padding: 6px 10px; font-size: var(--fs-body); flex: 1 1 28%; }
 }
