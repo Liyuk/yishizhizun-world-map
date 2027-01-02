@@ -1638,7 +1638,7 @@
   opacity: 0.62;
 }
 
-/* 足迹迷雾三态：雾边未探虚影、深雾隐藏、远方主线引路标（哑光克制，0 荧光） */
+/* 道路迷雾：直达城镇完整显示，雾中名城与舆图城镇保留淡墨标记（哑光克制，0 荧光） */
 .leaflet-marker-icon.is-frontier {
   opacity: 0.92;
 }
@@ -1649,14 +1649,6 @@
   transform: translate(-50%, -50%);
   cursor: pointer;
 }
-.game-poi-frontier-dot {
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  border: 1.5px dashed rgba(214, 222, 214, 0.72);
-  background: radial-gradient(circle, rgba(196, 208, 200, 0.42), rgba(120, 136, 128, 0.12) 70%, transparent 100%);
-  box-shadow: 0 0 10px rgba(180, 196, 188, 0.22);
-}
 .game-poi-label.is-frontier-label {
   margin-top: 3px;
   color: rgba(226, 230, 222, 0.78);
@@ -1664,17 +1656,37 @@
   text-shadow: 0 1px 3px rgba(10, 16, 14, 0.85);
   font-size: 12px;
 }
-.game-poi-unexplored-tag {
-  margin-left: 4px;
-  padding: 0 4px;
-  border: 1px solid rgba(206, 214, 206, 0.45);
-  border-radius: 3px;
-  font-size: 10px;
-  color: rgba(214, 220, 212, 0.8);
+.leaflet-marker-icon.is-fog-hint .game-poi-marker.is-direct .game-poi-label {
+  outline: 1px solid rgba(214, 190, 132, 0.95);
+  outline-offset: 2px;
 }
-.leaflet-marker-icon.is-fog-hint .game-poi-frontier-dot {
-  border-color: rgba(214, 190, 132, 0.95);
-  box-shadow: 0 0 0 4px rgba(196, 168, 108, 0.22), 0 0 14px rgba(196, 168, 108, 0.35);
+.game-ink-fog-overlay .footprint-holes .is-fog-new {
+  animation: game-fog-road-open 0.9s ease-out both;
+}
+@keyframes game-fog-road-open {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .game-ink-fog-overlay .footprint-holes .is-fog-new { animation: none; }
+}
+.fog-direct-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+#mapPoiDrawer .panel-head:has(+ .fog-direct-body) {
+  gap: 10px;
+}
+#mapPoiDrawer .panel-head:has(+ .fog-direct-body) h3 {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.35;
+}
+#mapPoiDrawer .panel-head:has(+ .fog-direct-body) [data-act="close-drawer"] {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  min-width: max-content;
 }
 .game-fog-beacon {
   position: relative;

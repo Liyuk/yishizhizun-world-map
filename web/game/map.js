@@ -536,7 +536,7 @@
     });
     let shown = 0;
     items.forEach((it) => {
-      const knownLabel = it.el.dataset.fogState === "landmark" || it.el.dataset.fogState === "charted";
+      const knownLabel = it.el.dataset.fogState === "landmark" || it.el.dataset.fogState === "charted" || it.el.dataset.fogState === "frontier";
       if (!knownLabel && it.el.dataset.fogged === "1" && it.tier >= 2) {
         it.el.classList.add("is-label-lod");
         return;
@@ -917,20 +917,27 @@
         openPlanePortalModal(portal);
       });
     });
-    (DATA().routes || []).forEach((rt) => {
+    const fog = computeFogStates();
+    const visibleRoadKeys = new Set(fog.roads.map((road) => road.index));
+    (DATA().routes || []).forEach((rt, index) => {
       if (!isRealRoute(rt)) return;
+      if (!fog.cleared && !visibleRoadKeys.has(index)) return;
       const pts = routePoints(rt);
       if (pts.length < 2) return;
       const st = ROUTE_COLORS[rt.type] || ROUTE_COLORS.imperial_road;
-      L.polyline(pts.map(([x, y]) => pxToLL(x, y)), {
+      const line = L.polyline(pts.map(([x, y]) => pxToLL(x, y)), {
         color: st.color,
         weight: st.weight,
         opacity: st.opacity,
         dashArray: st.dash,
       }).addTo(routeLayer);
+      const lineEl = line.getElement && line.getElement();
+      if (lineEl) {
+        lineEl.setAttribute("data-road-from", rt.from);
+        lineEl.setAttribute("data-road-to", rt.to);
+      }
     });
 
-    const fog = computeFogStates();
     renderFootprintFog(W, H, bounds, fog);
     const questPoi = state().activeQuest && state().activeQuest.poiId;
     realPois().forEach((p) => {
@@ -940,7 +947,8 @@
         return;
       }
       const isKnown = isKnownFogState(fogState);
-      const isFrontier = fogState === "frontier" || isKnown;
+      const isDirect = fogState === "frontier";
+      const isFrontier = isKnown;
       const knownTag = fogState === "landmark" ? "天下名城 · 雾中" : fogState === "charted" ? "舆图已知" : "";
       const hasL2 = !!(p.has_interior && interiorOf(p.id));
       const isQuest = questPoi === p.id;
@@ -952,8 +960,6 @@
       if (isKnown) {
         html = '<div class="game-poi-marker is-frontier is-known is-' + fogState + '"><div class="game-poi-known-dot"></div><div class="game-poi-label is-frontier-label is-known-label">' +
           esc(p.name) + (fogState === "landmark" ? '<span class="game-poi-known-tag">' + knownTag + '</span>' : '') + '</div></div>';
-      } else if (isFrontier) {
-        html = "<div class=\"game-poi-marker is-frontier\"><div class=\"game-poi-frontier-dot\"></div><div class=\"game-poi-label is-frontier-label\">" + esc(p.name) + "<span class=\"game-poi-unexplored-tag\">未探</span></div></div>";
       } else {
         const visualHtml = spriteUrl
           ? "<img class=\"game-poi-sprite\" src=\"" + spriteUrl + "\" alt=\"\" style=\"width:" + baseSz + "px;height:" + baseSz + "px\" loading=\"lazy\" />"
@@ -967,7 +973,7 @@
       }
       const marker = L.marker(pxToLL(p.x, p.y), {
         riseOnHover: true,
-        title: isKnown ? p.name + " · " + knownTag : isFrontier ? p.name + " · 雾边未探" : p.name,
+        title: isKnown ? p.name + " · " + knownTag : p.name,
         icon: L.divIcon({
           className: "game-poi-icon",
           html: html,
@@ -987,8 +993,9 @@
         mel.dataset.fogState = fogState;
         mel.dataset.fogged = isFrontier ? "1" : "0";
         mel.classList.toggle("is-frontier", isFrontier);
-        if (isFrontier && fogHintIds.has(p.id)) mel.classList.add("is-fog-hint");
-        mel.dataset.labelTier = String(isKnown ? (fogState === "landmark" ? 1 : 1.5) : isFrontier ? 0 : labelTierOf(p, questPoi));
+        if ((isFrontier || isDirect) && fogHintIds.has(p.id)) mel.classList.add("is-fog-hint");
+        if (isDirect) mel.classList.add("is-direct");
+        mel.dataset.labelTier = String(isKnown ? (fogState === "landmark" ? 1 : 1.5) : isDirect ? (isQuest ? 0 : 0.5) : labelTierOf(p, questPoi));
       }
     });
     syncZoomLimits();
@@ -1562,9 +1569,10 @@
   }
 
   /* =========================================================
-   * 真实界足迹迷雾：全图默认青烟水墨云雾 + 按已踏足据点柔和羽化圆点亮 + 三态据点门禁
+   * 真实界足迹迷雾：全图默认青烟水墨云雾 + 沿已踏足城镇的出城道路开出羽化走廊
    * ========================================================= */
-  const FOG_REVEAL_RATIO = 0.125; // 点亮圆半径约占真实界画幅宽度 12.5%，沿途补圆按比例同步放大
+  const FOG_TOWN_RATIO = 0.035; // 已踏足与直达城镇的小圆半径，约占真实界画幅宽度 3.5%
+  const FOG_ROAD_RATIO = 0.042; // 道路清晰走廊的总宽度（含羽化边缘），约占真实界画幅宽度 4.2%
   // 非一阶但天下闻名的城池：西凉城；南州州城为南荒唯一州城
   const EXTRA_FAMOUS_POIS = new Set(["poi_xiliang", "poi_nanzhou"]);
   function isFamousPoi(p) {
@@ -1603,71 +1611,47 @@
     return adj;
   }
 
-  function fogCircles(exploredIds) {
+  function fogGeometry(exploredIds) {
     const { W } = meta();
-    const R = W * FOG_REVEAL_RATIO;
-    const circles = [];
-    const set = new Set(exploredIds);
-    exploredIds.forEach((id) => {
-      const p = poiById(id);
-      if (p) circles.push({ x: p.x, y: p.y, r: R, key: id });
-    });
-    // 两处已踏足据点之间走过的路线：沿线补小羽化圆，让沿途连贯清晰
-    realRoutes().forEach((rt) => {
-      if (!set.has(rt.from) || !set.has(rt.to)) return;
+    const explored = new Set(exploredIds);
+    const ids = new Set(realPois().map((p) => p.id));
+    const frontier = new Set();
+    const roads = [];
+    (DATA().routes || []).forEach((rt, index) => {
+      if (!isRealRoute(rt) || !ids.has(rt.from) || !ids.has(rt.to)) return;
+      const forward = explored.has(rt.from);
+      const backward = rt.bidirectional !== false && explored.has(rt.to);
+      if (!forward && !backward) return;
+      if (forward && !explored.has(rt.to)) frontier.add(rt.to);
+      if (backward && !explored.has(rt.from)) frontier.add(rt.from);
       const pts = routePoints(rt);
       if (pts.length < 2) return;
-      const seg = [];
-      let total = 0;
-      for (let i = 1; i < pts.length; i++) {
-        const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
-        seg.push(d);
-        total += d;
-      }
-      const step = R * 0.9;
-      if (total <= step * 1.6) return;
-      const n = Math.ceil(total / step);
-      for (let k = 1; k < n; k++) {
-        let target = (total * k) / n;
-        let acc = 0;
-        for (let i = 0; i < seg.length; i++) {
-          if (acc + seg[i] >= target || i === seg.length - 1) {
-            const t = seg[i] ? (target - acc) / seg[i] : 0;
-            circles.push({
-              x: pts[i][0] + (pts[i + 1][0] - pts[i][0]) * t,
-              y: pts[i][1] + (pts[i + 1][1] - pts[i][1]) * t,
-              r: R * 0.62,
-              key: rt.from + ">" + rt.to + "#" + k,
-            });
-            break;
-          }
-          acc += seg[i];
-        }
-      }
+      const d = pts.map((pt, i) => (i ? "L" : "M") + Number(pt[0]).toFixed(1) + " " + Number(pt[1]).toFixed(1)).join(" ");
+      roads.push({ index, key: "road:" + index + ":" + rt.from + ">" + rt.to, d, from: rt.from, to: rt.to });
     });
-    return circles;
+    const circles = [];
+    exploredIds.concat(Array.from(frontier)).forEach((id) => {
+      const p = poiById(id);
+      if (p) circles.push({ x: p.x, y: p.y, r: W * FOG_TOWN_RATIO, key: "town:" + id });
+    });
+    return { circles, roads, frontier };
   }
 
   function computeFogStates() {
     const exploredIds = exploredPoiList();
     const explored = new Set(exploredIds);
     const cleared = fogDevCleared();
-    const circles = fogCircles(exploredIds);
-    const adj = realAdjacency();
-    const frontier = new Set();
-    exploredIds.forEach((id) => (adj[id] || new Set()).forEach((n) => { if (!explored.has(n)) frontier.add(n); }));
+    const { circles, roads, frontier } = fogGeometry(exploredIds);
     const ownedMaps = new Set(Array.isArray(state().ownedRegionMaps) ? state().ownedRegionMaps : []);
     const states = {};
     realPois().forEach((p) => {
-      if (cleared || explored.has(p.id)) { states[p.id] = "revealed"; return; }
-      const lit = circles.some((c) => Math.hypot(p.x - c.x, p.y - c.y) <= c.r * 0.92);
-      if (lit) states[p.id] = "revealed";
+      if (cleared || explored.has(p.id)) states[p.id] = "revealed";
+      else if (frontier.has(p.id)) states[p.id] = "frontier";
       else if (isFamousPoi(p)) states[p.id] = "landmark";
       else if (ownedMaps.has(p.region_id)) states[p.id] = "charted";
-      else if (frontier.has(p.id)) states[p.id] = "frontier";
       else states[p.id] = "deep";
     });
-    return { exploredIds, circles, states, cleared };
+    return { exploredIds, circles, roads, frontier, states, cleared };
   }
 
   function fogStateOf(poiId) {
@@ -1737,19 +1721,33 @@
     void fog;
   }
 
+  const FOG_POI_CATEGORY = {
+    imperial_city: "都城",
+    city: "城邑",
+    sect: "宗门",
+    pass: "关隘",
+    port: "港口",
+    clan: "世家",
+    dungeon: "秘境",
+  };
+
   function renderFrontierDrawer(el, poi, s) {
     const trip = estimateTravel(s.currentPoiId, poi.id);
     const wx = trip.weather;
     const wxName = wx && (wx.name || wx.short) ? (wx.name || wx.short) : (window.GameWeather?.getDef?.(s.weather)?.name || "如常");
+    const kind = poi.isPlayerTown ? "自建城镇" : (FOG_POI_CATEGORY[poi.category] || "据点");
     el.innerHTML = '<div class="panel-head">' +
-      '<h3>' + esc(poi.name) + ' <span class="seal-tag fog-frontier-tag">雾边 · 未探</span></h3>' +
+      '<h3>' + esc(poi.name) + '</h3>' +
       '<button type="button" class="btn-ink" data-act="close-drawer">收起</button>' +
       '</div>' +
-      '<div class="panel-body fog-frontier-body">' +
-      '<p class="mission-desc">前方云雾未散，只隐约辨出一处所在。沿官道走上一遭，方知此地虚实。</p>' +
+      '<div class="panel-body fog-frontier-body fog-direct-body">' +
+      '<div class="fog-direct-tags">' +
+        (poi.faction ? '<span class="seal-tag gold">' + esc(poi.faction) + '</span>' : '') +
+        '<span class="seal-tag jade">' + esc(kind) + '</span>' +
+      '</div>' +
       tripPreview(trip, s.calendar) +
       '<div class="party-card-sub">天色：' + esc(wxName) + '</div>' +
-      '<button type="button" class="btn-gold" data-act="travel">' + window.GameIcons.svg("compass") + ' 启程探路</button>' +
+      '<button type="button" class="btn-gold" data-act="travel">' + window.GameIcons.svg("compass") + ' 启程前往</button>' +
       (trip?.weather?.hazardous ? '<button type="button" class="btn-wait-weather" data-act="wait-weather">' + window.GameWeather.svg(trip.weather.id) + ' 候天色转缓（4时辰）</button>' : '') +
       '</div>';
   }
@@ -1833,36 +1831,51 @@
     return svg;
   }
 
-  function paintFogHoles(svgEl, circles, animateKeys) {
+  function paintFogHoles(svgEl, fog, animate, W) {
     const svgNS = "http://www.w3.org/2000/svg";
     const holes = svgEl.querySelector(".footprint-holes");
     if (!holes) return;
-    const keep = new Set(circles.map((c) => c.key));
-    holes.querySelectorAll("circle[data-hole]").forEach((c) => { if (!keep.has(c.dataset.hole)) c.remove(); });
     const existing = new Map();
-    holes.querySelectorAll("circle[data-hole]").forEach((c) => existing.set(c.dataset.hole, c));
-    circles.forEach((c) => {
-      let el = existing.get(c.key);
-      if (!el) {
-        el = document.createElementNS(svgNS, "circle");
-        el.setAttribute("data-hole", c.key);
-        el.setAttribute("cx", c.x.toFixed(1));
-        el.setAttribute("cy", c.y.toFixed(1));
-        el.setAttribute("fill", "url(#footprintHole)");
-        holes.appendChild(el);
-      }
-      const fresh = animateKeys && animateKeys.has(c.key);
-      if (fresh) {
-        el.setAttribute("r", (c.r * 0.15).toFixed(1));
-        el.style.transition = "none";
-        requestAnimationFrame(() => {
-          el.style.transition = "r 1.1s ease-out";
-          el.setAttribute("r", c.r.toFixed(1));
+    holes.querySelectorAll("[data-hole]").forEach((el) => existing.set(el.getAttribute("data-hole"), el));
+    const items = fog.roads.map((road) => ({ key: road.key, road }))
+      .concat(fog.circles.map((c) => ({ key: c.key, circle: c })));
+    const keep = new Set(items.map((it) => it.key));
+    existing.forEach((el, key) => { if (!keep.has(key)) el.remove(); });
+    const fragment = document.createDocumentFragment();
+    items.forEach((it) => {
+      const old = existing.get(it.key);
+      if (old) return;
+      let el;
+      if (it.road) {
+        el = document.createElementNS(svgNS, "g");
+        el.setAttribute("class", "footprint-road");
+        el.setAttribute("data-road-from", it.road.from);
+        el.setAttribute("data-road-to", it.road.to);
+        // 多层叠加描边形成羽化走廊，不用大面积滤镜，缩放拖动时保持贴合
+        [[1, 0.14], [0.84, 0.28], [0.68, 0.52], [0.52, 1]].forEach(([scale, alpha]) => {
+          const path = document.createElementNS(svgNS, "path");
+          path.setAttribute("d", it.road.d);
+          path.setAttribute("fill", "none");
+          path.setAttribute("stroke", "#000");
+          path.setAttribute("stroke-opacity", String(alpha));
+          path.setAttribute("stroke-width", (W * FOG_ROAD_RATIO * scale).toFixed(1));
+          path.setAttribute("stroke-linecap", "round");
+          path.setAttribute("stroke-linejoin", "round");
+          el.appendChild(path);
         });
       } else {
+        const c = it.circle;
+        el = document.createElementNS(svgNS, "circle");
+        el.setAttribute("cx", c.x.toFixed(1));
+        el.setAttribute("cy", c.y.toFixed(1));
         el.setAttribute("r", c.r.toFixed(1));
+        el.setAttribute("fill", "url(#footprintHole)");
       }
+      el.setAttribute("data-hole", it.key);
+      if (animate) el.classList.add("is-fog-new");
+      fragment.appendChild(el);
     });
+    holes.appendChild(fragment);
   }
 
   function renderFootprintFog(W, H, bounds, fog) {
@@ -1885,15 +1898,16 @@
       L.svgOverlay(svgEl, bounds, { interactive: false, className: "game-ink-fog-overlay", zIndex: 210 }).addTo(fogLayer);
     }
     const sig = fog.exploredIds.slice().sort().join(",");
-    let animateKeys = null;
-    if (fogAnimFrom != null && fogAnimFrom !== sig) {
-      const before = new Set(fogAnimFrom.split(","));
-      animateKeys = new Set(fog.circles.filter((c) => !before.has(c.key.split(">")[0]) || c.key.includes(">")).map((c) => c.key));
+    const shapeSig = sig + "|" + fog.roads.map((r) => r.index).join(",") + "|" + fog.circles.map((c) => c.key).join(",");
+    if (svgEl.__fogShapeSig !== shapeSig) {
+      const animate = fogAnimFrom != null && fogAnimFrom !== sig;
+      paintFogHoles(svgEl, fog, animate, W);
+      svgEl.__fogShapeSig = shapeSig;
     }
     fogAnimFrom = sig;
-    paintFogHoles(svgEl, fog.circles, animateKeys);
     if (host) {
       host.dataset.fogMode = "footprint";
+      host.dataset.fogRoads = String(fog.roads.length);
       host.dataset.exploredPois = fog.exploredIds.join(",");
       host.dataset.exploredCount = String(fog.exploredIds.length);
       const counts = { revealed: 0, frontier: 0, landmark: 0, charted: 0, deep: 0 };
