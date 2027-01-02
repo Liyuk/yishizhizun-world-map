@@ -153,5 +153,18 @@ await test("诊断中的疑似密钥被隐藏", async () => {
   assert.ok(!ghCalls[0].body.body.includes(leak));
 });
 
+await test("操作轨迹与失败资源写入 Issue", async () => {
+  mockGithub();
+  await worker.fetch(post({ ...sample, diagnostics: { ...sample.diagnostics,
+    recentActions: [{ time: "t", action: "游戏顶栏 · 卷册" }],
+    failedResources: [{ time: "t", tag: "FETCH", url: "/api/uid?token=abc", status: 405 }],
+  } }), ENV);
+  const body = ghCalls[0].body.body;
+  assert.match(body, /游戏顶栏 · 卷册/);
+  assert.match(body, /\/api\/uid/);
+  assert.match(body, /405/);
+  assert.ok(!body.includes("token=abc"));
+});
+
 console.log("\n" + passed + " passed, " + failures.length + " failed");
 if (failures.length) process.exit(1);

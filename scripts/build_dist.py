@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import pathlib
+from html import escape as html_escape
 import re
 import shutil
 import subprocess
@@ -214,6 +215,13 @@ def main() -> int:
         if f.is_file() and f.suffix.lower() in TEXT_EXTS:
             txt = f.read_text(encoding="utf-8")
             updated = txt.replace("../assets/", "./assets/").replace("../engine/", "./engine/").replace("../data/", "./data/")
+            if f in (DIST_DIR / "index.html", DIST_DIR / "wiki.html", DIST_DIR / "game.html"):
+                meta = f'<meta name="yszz-version" content="{html_escape(build_ver, quote=True)}" />'
+                existing = re.compile(r'<meta\s+name="yszz-version"[^>]*>')
+                if existing.search(updated):
+                    updated = existing.sub(lambda _: meta, updated, count=1)
+                else:
+                    updated = re.sub(r"(<head[^>]*>)", lambda m: m.group(1) + "\n  " + meta, updated, count=1)
             if f.name in CACHE_BUST_FILES:
                 updated = CACHE_BUST_RE.sub(f"?v={build_ver}", updated)
                 updated = JS_VER_CONST_RE.sub(rf'const \1 = "{build_ver}";', updated)

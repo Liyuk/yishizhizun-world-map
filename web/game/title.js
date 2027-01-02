@@ -84,6 +84,7 @@
           '<small>非官方非营利同人作品 · 原著《一世之尊》版权归爱潜水的乌贼及阅文集团所有</small>' +
           '<button type="button" class="title-uid" data-act="cloud">' + icon("cloud") +
             '<span>云档</span><span data-cloud-status></span></button>' +
+          '<button type="button" id="btnTitleFeedback" class="title-uid yszz-fb-title" data-feedback-open aria-haspopup="dialog" title="在线反馈" aria-label="在线反馈"><span>反馈</span></button>' +
         '</footer>' +
       '</div><div class="title-modal" id="titleModal"></div>';
     modal = $("titleModal");

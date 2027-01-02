@@ -36,6 +36,7 @@
     inn: ["M2 10c5-1 8-4 10-7 2 3 5 6 10 7Zm3 0v11m14-11v11M3 21h18", "M9 21v-7h6v7"],
     shop: ["M3 5h18l1 6H2Zm2 6v10h14V11M5 17h14", "M8 5l-1 6m5-6v6m4-6 1 6"],
     apothecary: ["M4 11h16l-2 7-3 2H9l-3-2Zm9 0 5-7a2 2 0 0 1 3 2l-4 5", "M8 15h8"],
+    feedback: ["M4 5h16v11H9l-5 4V5Z", "M8 9h8M8 12h5"],
     quest: ["M5 3h12l3 3v15H5ZM17 3v4h3", "M8 9h7m-7 4h5m-5 4 2 2 4-4"],
     breakthrough: ["M3 20h18M6 16l6-6 6 6M7 10l5-5 5 5", "M12 2v1m-8 9 2 1m14-1-2 1"],
     save: ["M4 4h13l3 3v13H4Zm4 16v-7h8v7", "M8 4v5h8V4m-2 1v2"],

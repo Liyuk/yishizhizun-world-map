@@ -43,8 +43,45 @@
       if (recentErrors.length > MAX_ERRORS) recentErrors.splice(0, recentErrors.length - MAX_ERRORS);
     } catch (_) {}
   }
+  var MAX_TRACE = 15;
+  var recentActions = [];
+  var failedResources = [];
+  function ring(list, item) {
+    list.push(item);
+    if (list.length > MAX_TRACE) list.splice(0, list.length - MAX_TRACE);
+  }
+  function short(text, max) {
+    return String(text == null ? "" : text).replace(/\s+/g, " ").trim().slice(0, max);
+  }
+  function hidePrivate(text) {
+    return String(text == null ? "" : text)
+      .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, "[已隐藏]")
+      .replace(/\b(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})\b/g, "[已隐藏]");
+  }
+  function resourcePath(url) {
+    try {
+      var u = new URL(String(url), location.href);
+      if (u.protocol === "data:" || u.protocol === "blob:") return u.protocol + "[内联资源]";
+      var p = u.pathname.replace(/(\/api\/(?:save|saves|uid|user|users)\/)[^/]+/g, "$1[已隐藏]");
+      return short(hidePrivate(u.origin === location.origin ? p : u.host + p), 160);
+    } catch (_) { return "[未知资源]"; }
+  }
+  function pushFailure(tag, url, status) {
+    try {
+      ring(failedResources, { time: new Date().toISOString(), tag: tag, url: resourcePath(url), status: status });
+    } catch (_) {}
+  }
+
   window.addEventListener("error", function (event) {
     try {
+      var target = event && event.target;
+      var tag = target && target.tagName ? String(target.tagName).toUpperCase() : "";
+      if (tag === "IMG" || tag === "SCRIPT" || tag === "LINK" || tag === "AUDIO") {
+        var failedUrl = target.currentSrc || target.src || target.href || "";
+        pushFailure(tag, failedUrl, null);
+        pushError("resource", "资源加载失败：" + resourcePath(failedUrl));
+        return;
+      }
       if (event && event.target && event.target !== window && (event.target.src || event.target.href)) {
         pushError("resource", "资源加载失败：" + safeAssetUrl(event.target.src || event.target.href));
         return;
@@ -78,6 +115,81 @@
       return u.origin === location.origin ? u.pathname : u.origin + u.pathname;
     } catch (_) { return clip(url, 120); }
   }
+
+  try {
+    var originalFetch = window.fetch;
+    if (typeof originalFetch === "function") {
+      window.fetch = function (input) {
+        var result = originalFetch.apply(this == null ? window : this, arguments);
+        try {
+          var url = typeof input === "string" ? input : (input && (input.url || input.href)) || String(input || "");
+          if (result && typeof result.then === "function") {
+            result.then(function (res) {
+              try { if (res && res.status >= 400) pushFailure("FETCH", url, res.status); } catch (_) {}
+            }, function (err) {
+              try { if (!err || err.name !== "AbortError") pushFailure("FETCH", url, "network"); } catch (_) {}
+            });
+          }
+        } catch (_) {}
+        return result;
+      };
+    }
+  } catch (_) {}
+
+  // 只读取按钮的可见文字，跳过所有表单控件和可编辑区域，绝不读取输入值。
+  function visibleLabel(el) {
+    var out = "";
+    var visited = 0;
+    function walk(node) {
+      if (!node || out.length >= 80 || visited++ > 60) return;
+      if (node.nodeType === 3) { out += node.nodeValue + " "; return; }
+      if (node.nodeType !== 1) return;
+      var tag = String(node.tagName || "").toUpperCase();
+      if (/^(INPUT|TEXTAREA|SELECT|OPTION|SCRIPT|STYLE|SVG)$/.test(tag)) return;
+      if (node.isContentEditable || node.hasAttribute("contenteditable")) return;
+      for (var c = node.firstChild; c && out.length < 80; c = c.nextSibling) walk(c);
+    }
+    walk(el);
+    return short(out, 80);
+  }
+  var AREAS = [
+    ["#titleScreen", "标题页"], ["#gameTopbar", "游戏顶栏"], ["#gameScroll", "卷册"],
+    ["#partyDrawer", "小队"], ["#eventModal", "事件"], ["#scene-battle", "战斗"],
+    ["#scene-map", "游戏地图"], [".atlas-topbar", "舆图顶栏"], ["#scrollPanel", "舆图侧栏"],
+    ["#layerPopover", "图层"], ["header", "顶栏"], ["#map", "舆图"],
+    [".wiki-main", "百科"]
+  ];
+  window.addEventListener("click", function (event) {
+    try {
+      var el = event.target;
+      if (el && el.nodeType !== 1) el = el.parentElement;
+      if (!el || typeof el.closest !== "function") return;
+      // 反馈弹窗内的操作不覆盖玩家此前的操作轨迹。
+      if (el.closest("#yszzFeedbackDialog")) return;
+      var area = "";
+      for (var i = 0; i < AREAS.length; i++) {
+        if (el.closest(AREAS[i][0])) { area = AREAS[i][1]; break; }
+      }
+      var label = "";
+      var form = el.closest("input, textarea, select, [contenteditable]");
+      if (form || el.isContentEditable) {
+        form = form || el;
+        var type = String(form.getAttribute("type") || "").toLowerCase();
+        label = type === "password" ? "密码框" : (form.getAttribute("aria-label") || "输入控件");
+      } else {
+        var control = el.closest("button, a, summary, label, [role='button'], [role='tab'], [role='menuitem'], [data-act], [data-node-id], [data-cid], .leaflet-marker-icon");
+        if (control) {
+          label = control.getAttribute("aria-label") || control.getAttribute("title") || visibleLabel(control) || control.getAttribute("data-act") || "控件";
+        } else if (String(el.tagName).toUpperCase() === "CANVAS") {
+          label = "画布";
+        } else {
+          label = "空白区域";
+        }
+      }
+      var summary = short(hidePrivate((area ? area + " · " : "") + label), 40);
+      ring(recentActions, { time: new Date().toISOString(), action: summary });
+    } catch (_) {}
+  }, true);
 
   /* ───────────── 2. 只读诊断采集 ───────────── */
   function detectPage() {
@@ -258,7 +370,9 @@
       userAgent: clip(navigator.userAgent, 240),
       language: navigator.language || "",
       timestamp: new Date().toISOString(),
-      recentErrors: recentErrors.slice(-MAX_ERRORS)
+      recentErrors: recentErrors.slice(-MAX_ERRORS),
+      recentActions: recentActions.slice(-MAX_TRACE),
+      failedResources: failedResources.slice(-MAX_TRACE)
     };
     try {
       snap.context = page === "wiki" ? collectWiki() : page === "game" ? collectGame() : collectAtlas();
@@ -293,7 +407,11 @@
       if (form.contact) lines.push("### 联系方式", form.contact, "");
       if (withDiag && diag) {
         var d = JSON.parse(JSON.stringify(diag));
-        if (limit != null) d.recentErrors = (d.recentErrors || []).slice(-limit);
+        if (limit != null) {
+          d.recentErrors = (d.recentErrors || []).slice(-limit);
+          d.recentActions = (d.recentActions || []).slice(-Math.max(limit, 3));
+          d.failedResources = (d.failedResources || []).slice(-Math.max(limit, 2));
+        }
         lines.push("### 诊断信息", "<details><summary>展开诊断快照</summary>", "", "~~~json", JSON.stringify(d, null, 1), "~~~", "</details>", "");
         if (limit != null && (diag.recentErrors || []).length > limit) lines.push("> 完整日志请粘贴玩家复制的诊断信息。");
       } else if (!withDiag) {
@@ -362,8 +480,8 @@
     ".atlas-topbar .yszz-fb-btn{padding-left:8px;padding-right:8px}",
     ".wt-right .yszz-fb-btn{height:30px;padding:0 9px;border-radius:6px;border:1px solid rgba(196,160,98,.38);background:rgba(32,24,16,.72);color:#e6d3a8;font-size:12px;letter-spacing:.08em}",
     ".wt-right .yszz-fb-btn:hover{border-color:rgba(214,178,112,.7);color:#f4e6c4}",
-    ".yszz-fb-game{position:fixed;z-index:93;top:96px;right:max(14px,env(safe-area-inset-right));height:28px;padding:0 10px;border-radius:14px;border:1px solid rgba(196,160,98,.42);background:rgba(24,18,12,.78);color:#dcc79a;font-size:12px;letter-spacing:.1em;opacity:.82}",
-    ".yszz-fb-game:hover,.yszz-fb-game:focus-visible{opacity:1;border-color:rgba(214,178,112,.75);color:#f4e6c4}",
+    ".title-notice .yszz-fb-title{cursor:pointer}",
+    ".yszz-fb-notice{margin:0 0 10px;color:#b9a57e;font-size:12px;line-height:1.6}",
     ".yszz-fb-dialog{padding:0;border:1px solid rgba(196,160,98,.5);border-radius:10px;background:#1d1710;color:#ead9b6;width:min(520px,calc(100vw - 24px));max-height:calc(100vh - 32px);box-shadow:0 18px 48px rgba(0,0,0,.6);font-family:inherit}",
     ".yszz-fb-dialog::backdrop{background:rgba(12,8,5,.62)}",
     ".yszz-fb-dialog *{box-sizing:border-box}",
@@ -396,8 +514,10 @@
     ".yszz-fb-status a{color:#f0d79a}",
     ".yszz-fb-status.is-error{color:#e2a08c}",
     ".yszz-fb-fallback{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}",
-    "@media (max-width:720px){.atlas-topbar .yszz-fb-btn span,.wt-right .yszz-fb-btn span{display:none}.atlas-topbar .yszz-fb-btn,.wt-right .yszz-fb-btn{padding-left:6px;padding-right:6px}.yszz-fb-game{height:26px;padding:0 8px}}"
-  ].join("\n");
+    "@media (max-width:720px){.atlas-topbar .yszz-fb-btn span,.wt-right .yszz-fb-btn span{display:none}.atlas-topbar .yszz-fb-btn,.wt-right .yszz-fb-btn{padding-left:6px;padding-right:6px}}",
+"@media (max-width: 900px){\n.atlas-topbar{height:auto;min-height:50px;align-content:flex-start}\n.atlas-topbar .topbar-right{flex:1 1 100%;width:100%;max-width:100%;min-width:0;flex-wrap:wrap;justify-content:flex-start}\n.atlas-topbar .topbar-center{flex:0 0 100%}\n.atlas-topbar .search-wrap{min-width:0;flex:1 1 120px}\n.atlas-topbar .search-wrap input{width:100%;box-sizing:border-box}\n.atlas-topbar #wikiMenuWrap .wiki-dropdown{right:auto;left:0}\n}",
+"@media (max-width: 900px){\n#gameRoot:not(.is-arena) #gameTopbar{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px;box-sizing:border-box}\n#gameRoot #gameTopbar > .hud-hero,#gameRoot #gameTopbar > .hud-purse,#gameRoot #gameTopbar > .hud-calendar{position:relative !important;inset:auto !important;transform:none !important;left:auto !important;right:auto !important;top:auto !important;min-width:0 !important;max-width:100% !important;box-sizing:border-box !important}\n#gameRoot #gameTopbar > .hud-hero{order:1;width:100% !important;padding:3px 6px !important;display:flex;align-items:center;gap:6px;flex-wrap:wrap}\n#gameRoot #gameTopbar .hud-hero .tb-player{grid-template-columns:32px minmax(0,1fr) !important;column-gap:6px !important;row-gap:3px !important;width:100% !important;flex:1 1 140px}\n#gameRoot #gameTopbar .hud-avatar-ring{width:32px !important;height:32px !important}\n#gameRoot #gameTopbar .hud-avatar-ring img{width:100% !important;height:100% !important}\n#gameRoot #gameTopbar .tb-pname{font-size:13px !important}\n#gameRoot #gameTopbar .hud-hero .tb-bars{margin:0 !important;flex-direction:row !important;align-items:center;gap:4px !important}\n#gameRoot #gameTopbar > .hud-purse{order:2;width:100% !important;max-width:100% !important;display:flex !important;flex-wrap:wrap !important;justify-content:space-between !important;align-items:center !important;gap:4px !important}\n#gameRoot #gameTopbar .hud-purse .tb-resources{padding:4px 2px !important}\n#gameRoot #gameTopbar .hud-purse .tb-stat{padding:0 3px !important;gap:2px !important}\n#gameRoot #gameTopbar .hud-purse .tb-actions{margin-left:auto}\n#gameRoot #gameTopbar .hud-purse .tb-actions input[data-act=\"volume\"]{width:28px !important;min-width:28px !important;flex:0 0 28px !important}\n#gameRoot #gameTopbar .hud-tracker{flex:0 0 100% !important;margin:0 !important}\n#gameRoot #gameTopbar .hud-timeline-bar{flex-direction:row !important;flex-wrap:wrap;justify-content:flex-end}\n#gameRoot #gameTopbar > .hud-calendar{order:3;padding:3px 24px !important;width:auto !important}\n#gameRoot #gameTopbar .hud-calendar > div{flex-direction:row !important;flex-wrap:wrap;justify-content:center;gap:6px !important}\n#gameRoot #gameTopbar .hud-calendar strong{font-size:16px !important}\n#gameRoot #gameTopbar .hud-calendar > div{flex-direction:column !important;gap:1px !important}\n#gameRoot #gameTopbar .hud-calendar time{font-size:10px !important;letter-spacing:.02em !important;white-space:nowrap}\n#gameRoot #gameTopbar > .hud-calendar{flex-direction:column !important;flex-wrap:nowrap !important;gap:2px !important;padding:6px 32px !important;width:100% !important;height:auto !important}\n#gameRoot #gameTopbar .hud-calendar > div:first-of-type{width:100% !important;flex:none !important;height:auto !important}\n#gameRoot #gameTopbar .hud-calendar time{white-space:normal !important;line-height:1.4 !important}\n#gameRoot #gameTopbar .hud-calendar .hud-weather-pill{position:static !important;margin:0 !important}\n}",
+].join("\n");
 
   var ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5z"/><path d="M8 9h8M8 12h5"/></svg>';
 
@@ -410,7 +530,8 @@
     b.type = "button";
     b.id = "btnFeedback";
     b.className = "yszz-fb-btn " + extraClass;
-    b.title = "反馈问题或建议";
+    b.title = "在线反馈";
+    b.setAttribute("aria-label", "在线反馈");
     b.setAttribute("aria-haspopup", "dialog");
     b.innerHTML = ICON + "<span>反馈</span>";
     b.addEventListener("click", function (e) { e.stopPropagation(); openDialog(); });
@@ -422,10 +543,7 @@
     if (page === "atlas") {
       var right = document.querySelector(".atlas-topbar .topbar-right");
       if (!right) return;
-      var btn = makeButton("hud-btn");
-      var bgm = document.getElementById("btnAtlasBgm");
-      if (bgm && bgm.parentNode === right) right.insertBefore(btn, bgm.nextSibling);
-      else right.appendChild(btn);
+      right.appendChild(makeButton("hud-btn"));
     } else if (page === "wiki") {
       var wr = document.querySelector(".wt-right");
       if (!wr) return;
@@ -434,7 +552,16 @@
       if (back && back.parentNode === wr) wr.insertBefore(wb, back);
       else wr.appendChild(wb);
     } else {
-      document.body.appendChild(makeButton("yszz-fb-game"));
+      // 游戏内与标题页入口由 hud.js、title.js 直接渲染在正常文档流中。
+      document.addEventListener("click", function (e) {
+        var el = e.target;
+        if (el && el.nodeType !== 1) el = el.parentElement;
+        var trigger = el && el.closest ? el.closest("[data-feedback-open]") : null;
+        if (!trigger) return;
+        e.preventDefault();
+        e.stopPropagation();
+        openDialog();
+      });
     }
   }
 
@@ -458,6 +585,7 @@
           '<div class="yszz-fb-hp" aria-hidden="true"><label>网站<input type="text" id="yszzFbWebsite" name="website" tabindex="-1" autocomplete="off"></label></div>' +
           '<div class="yszz-fb-field"><label class="yszz-fb-check"><input type="checkbox" id="yszzFbAttach" checked>附带当前页面状态与报错日志</label>' +
             '<details class="yszz-fb-diag" id="yszzFbDiagBox"><summary>查看诊断信息</summary><pre class="yszz-fb-pre" id="yszzFbPreview"></pre><button type="button" class="yszz-fb-mini" id="yszzFbCopy">复制诊断信息</button></details></div>' +
+          '<p class="yszz-fb-notice" id="yszzFbNotice">提交后将公开创建 GitHub Issue；勾选附带诊断仅发送当前页面状态、近期操作与报错摘要，不含个人隐私。</p>' +
           '<div class="yszz-fb-actions"><button type="button" class="yszz-fb-mini" data-fb-close>取消</button><button type="submit" class="yszz-fb-submit" id="yszzFbSubmit">提交反馈</button></div>' +
           '<div class="yszz-fb-status" id="yszzFbStatus" role="status" aria-live="polite"></div>' +
         "</div>" +
@@ -581,26 +709,6 @@
     });
   }
 
-  // 游戏页：把「反馈」贴在右上角声音控件（标题页）或钱袋区（游戏内）下方，避免压住底部「卷册 / 六道 / 据点」条。
-  function placeGameButton() {
-    var btn = document.getElementById("btnFeedback");
-    if (!btn || page !== "game") return;
-    var title = document.getElementById("titleScreen");
-    var onTitle = !!(title && title.classList.contains("is-open"));
-    var anchor = onTitle ? document.querySelector("#titleScreen .title-audio") : document.querySelector("#gameTopbar .hud-purse");
-    var top = 96;
-    var right = 14;
-    if (anchor && visible(anchor)) {
-      var r = anchor.getBoundingClientRect();
-      if (r.height > 0) {
-        top = Math.round(r.bottom + 8);
-        right = Math.max(8, Math.round(window.innerWidth - r.right));
-      }
-    }
-    btn.style.top = top + "px";
-    btn.style.right = right + "px";
-  }
-
   function boot() {
     page = detectPage();
     var style = document.createElement("style");
@@ -608,20 +716,6 @@
     style.textContent = CSS;
     document.head.appendChild(style);
     mountEntry();
-    if (page === "game") {
-      placeGameButton();
-      window.addEventListener("resize", placeGameButton);
-      var pending = false;
-      var schedule = function () {
-        if (pending) return;
-        pending = true;
-        setTimeout(function () { pending = false; placeGameButton(); }, 120);
-      };
-      try {
-        new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
-      } catch (_) {}
-      [300, 1000, 2500].forEach(function (ms) { setTimeout(placeGameButton, ms); });
-    }
   }
 
   window.YSZZFeedback = {

@@ -95,6 +95,7 @@ function cleanDiagnostics(diag) {
   if (diag.context && typeof diag.context === "object") {
     try { out.context = JSON.parse(redact(JSON.stringify(diag.context)).slice(0, 4000) || "{}"); } catch (_) { out.context = { note: "上下文过长或无法解析" }; }
   }
+  cleanTrace(diag, out);
   if (Array.isArray(diag.recentErrors)) {
     out.recentErrors = diag.recentErrors.slice(-25).map((e) => ({
       time: typeof e?.time === "string" ? e.time.slice(0, 40) : "",
@@ -103,6 +104,25 @@ function cleanDiagnostics(diag) {
     }));
   }
   return out;
+}
+
+const DIAG_TRACE_MAX = 15;
+function cleanTrace(diag, out) {
+  const clean = (v, max) => (typeof v === "string" ? redact(v.slice(0, max)) : "");
+  if (Array.isArray(diag.recentActions)) {
+    out.recentActions = diag.recentActions.slice(-DIAG_TRACE_MAX).map((a) => ({
+      time: clean(a?.time, 40),
+      action: clean(a?.action, 40),
+    }));
+  }
+  if (Array.isArray(diag.failedResources)) {
+    out.failedResources = diag.failedResources.slice(-DIAG_TRACE_MAX).map((r) => ({
+      time: clean(r?.time, 40),
+      tag: clean(r?.tag, 12),
+      url: clean(r?.url, 160).split(/[?#]/)[0],
+      status: typeof r?.status === "number" ? r.status : (r?.status === "network" ? "network" : null),
+    }));
+  }
 }
 
 function fence(text) {
