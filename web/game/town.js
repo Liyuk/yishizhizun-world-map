@@ -135,7 +135,13 @@
     if (rIdx < 0) rIdx = 0;
     var acupoints = Number(s.acupointCount) || (Array.isArray(s.acupoints) ? s.acupoints.length : Object.keys(s.acupoints || {}).length);
     var realmReady = rIdx >= 1 || acupoints >= 10 || Boolean(flags["town:realm_ready"]);
-    var site = getSite(siteId) || (cfg.sites && cfg.sites[0]);
+    // 无参调用（如出少林引导）按所有候选地契的最低门槛判定（洛西荒峪镇 280 两），而非默认第一处 420 两
+    var site = getSite(siteId);
+    if (!site && !siteId) {
+      var candidates = (cfg.sites || []).filter(function (x) { return x && isFinite(Number(x.price)); });
+      candidates.forEach(function (x) { if (!site || Number(x.price) < Number(site.price)) site = x; });
+    }
+    if (!site) site = cfg.sites && cfg.sites[0];
     var price = site ? Number(site.price) : (cfg.unlock.minSilver || 280);
     var silverOk = (Number(s.silver) || 0) >= price;
     return {

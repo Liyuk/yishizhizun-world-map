@@ -358,4 +358,60 @@ const TIER_IDX = { fan: 0, liang: 1, jing: 2, zhen: 3, jue: 4, shen: 5 };
   console.log("[PASS] 5E. completeRealQuest 重复结算额外赏银/赏功严格幂等（0 重复发奖）");
 }
 
+// 5F. 结算难度锁死 activeRun.difficultyId：常劫入界 + 结算强传 deadly，必须按 normal 结算
+{
+  const { win: wLock } = makeSandbox();
+  await new Promise(r => setTimeout(r, 15));
+  const gsL = wLock.GameState;
+  const gmL = wLock.GameMissions;
+  const sr = gmL.startSmallWorldRun("sw_snow_temple", "normal");
+  assert.equal(sr.ok, true);
+  assert.equal(gsL.get().samsaraActiveRun.difficultyId, "normal");
+  const dayBefore = gsL.get().calendar.day;
+  const silverBefore = gsL.get().silver;
+  const done = gmL.completeSmallWorld("sw_snow_temple", {}, { runId: sr.run.runId, difficultyId: "deadly" });
+  assert.equal(done.ok, true, "常劫入界应能正常结算");
+  assert.equal(done.difficultyId, "normal", "结算难度必须锁死为入界难度 normal，实际=" + done.difficultyId);
+  assert.equal(done.daysCost, 1, "常劫耗时应为 1 日，不得按死劫 3 日结算");
+  assert.equal(gsL.get().calendar.day - dayBefore, 1, "日历只应推进常劫的 1 日");
+  assert.equal(gsL.get().samsaraSettledRuns[sr.run.runId].difficultyId, "normal", "结算表记录的难度必须为 normal");
+  const gained = gsL.get().silver - silverBefore;
+  assert.equal(gained, done.silver, "银两增量应等于常劫结算银两");
+  console.log("[PASS] 5F. 常劫入界 + 结算强传 deadly：按 normal 结算（耗时 " + done.daysCost + " 日，银两 +" + gained + "）");
+}
+
+// 5G. onQuestEvent 钩子内同步重入 completeSmallWorld：0 重复发奖
+{
+  const { win: wRe } = makeSandbox();
+  await new Promise(r => setTimeout(r, 15));
+  const gsR = wRe.GameState;
+  const gmR = wRe.GameMissions;
+  const sr = gmR.startSmallWorldRun("sw_snow_temple", "normal");
+  assert.equal(sr.ok, true);
+  const runId = sr.run.runId;
+  let reentryCalls = 0;
+  const reentryResults = [];
+  const origRunHook = wRe.EngineCore.plugins.runHook;
+  wRe.EngineCore.plugins.runHook = function(name, payload) {
+    if (name === "onQuestEvent" && payload && payload.isSmallWorld && reentryCalls < 3) {
+      reentryCalls++;
+      reentryResults.push(gmR.completeSmallWorld("sw_snow_temple", {}, { runId, difficultyId: "deadly" }));
+    }
+    if (typeof origRunHook === "function") return origRunHook.call(this, name, payload);
+  };
+  const silverBefore = gsR.get().silver;
+  const meritBefore = gsR.get().merit;
+  const dayBefore = gsR.get().calendar.day;
+  const done = gmR.completeSmallWorld("sw_snow_temple", {}, { runId });
+  assert.equal(done.ok, true);
+  assert.ok(reentryCalls >= 1, "测试前提：结算应触发 onQuestEvent 钩子");
+  reentryResults.forEach((r, i) => assert.equal(r.ok, false, "钩子内第 " + (i + 1) + " 次重入结算必须被拒绝"));
+  assert.equal(gsR.get().silver - silverBefore, done.silver, "重入后银两只能发放一次");
+  assert.equal(gsR.get().merit - meritBefore, done.merit, "重入后善功只能发放一次");
+  assert.equal(gsR.get().calendar.day - dayBefore, 1, "重入后日历只能推进一次");
+  const again = gmR.completeSmallWorld("sw_snow_temple", {}, { runId });
+  assert.equal(again.ok, false, "结算完成后再次调用必须被拒绝");
+  console.log("[PASS] 5G. onQuestEvent 钩子内同步重入 " + reentryCalls + " 次 completeSmallWorld：全部拒绝，0 重复发奖");
+}
+
 console.log("\n=== M3 P1-1 & P1-2 TESTS ALL PASSED ===");

@@ -1274,10 +1274,16 @@
     if (!activeRun || activeRun.settled || activeRun.missionId !== mission.id || activeRun.runId !== runId) {
       return { ok: false, invalidRun: true, runId, message: "当前并无匹配的有效六道挑战，不可结算" };
     }
-    const diffId = (opts && opts.difficultyId) || activeRun.difficultyId || "normal";
+    // 难度锁死为入界时记录的 activeRun.difficultyId，忽略调用方传入的 difficultyId，杜绝「常劫入界、结算传死劫领奖」
+    const diffId = activeRun.difficultyId || "normal";
     const diff = getDifficultyConfig(diffId);
     const profile = getSmallWorldLootProfile(mission.id);
     const finalRunId = runId;
+    // 事务加固：先把该 runId 标记为已结算并封存 activeRun，再发放奖励与触发 onQuestEvent，堵死钩子内同步重入双发
+    gs().set({
+      samsaraSettledRuns: { ...settledMap, [finalRunId]: { missionId: mission.id, difficultyId: diff.id, day: Math.max(1, Number((s.calendar && s.calendar.day) || s.day) || 1), pending: true } },
+      samsaraActiveRun: { ...activeRun, settled: true }
+    });
     const merit = Math.round((Number(mission.meritReward) || 0) * diff.rewardMul);
     const silver = Math.round((Number(mission.silverReward) || 0) * diff.rewardMul);
     if (merit) gs().addMerit(merit, "六道小世界结算 · " + mission.title + "（" + diff.label + "）");

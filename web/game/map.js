@@ -349,6 +349,7 @@
     let bounds;
     let fit;
     let fullFit;
+    let coverFit = null;
     if (viewMode === "L2") {
       bounds = l2Bounds();
       const fitZoom = map.getBoundsZoom(bounds, false, [28, 28]);
@@ -361,13 +362,20 @@
       const { SCALE_FACTOR } = proj();
       const availW = Math.max(120, size.x - 36);
       const availH = Math.max(120, size.y - 36);
-      fullFit = Math.min(Math.log2(availW / (W * SCALE_FACTOR)), Math.log2(availH / (H * SCALE_FACTOR)));
-      fit = Math.min(map.getMaxZoom() - 0.65, fullFit + LOCAL_ZOOM_BOOST);
+      const fitW = Math.log2(availW / (W * SCALE_FACTOR));
+      const fitH = Math.log2(availH / (H * SCALE_FACTOR));
+      fullFit = Math.min(fitW, fitH);
+      // 覆盖约束：竖屏等窄高视口下，最小缩放不得低于「铺满整个视口高度/宽度」所需级别，防止上下露白边
+      coverFit = Math.max(Math.log2(size.x / (W * SCALE_FACTOR)), Math.log2(size.y / (H * SCALE_FACTOR)));
+      fit = Math.min(map.getMaxZoom() - 0.65, Math.max(fullFit + LOCAL_ZOOM_BOOST, coverFit));
     }
     const snap = map.options.zoomSnap || 1;
     fit = Math.round(fit / snap) * snap;
+    // 覆盖级别向上取整到 zoomSnap，避免四舍五入向下后重新露出白边
+    if (coverFit != null && fit < coverFit - 1e-9) fit = Math.ceil(coverFit / snap - 1e-9) * snap;
     map.setMinZoom(fit);
-    map.setMaxBounds(bounds.pad(0.04));
+    // 真实界边界不外扩：原先 pad(0.04) 允许拖到边缘时露出界外空白（竖屏最小缩放下尤为明显）
+    map.setMaxBounds(viewMode === "L2" ? bounds.pad(0.04) : bounds);
     if (map.getZoom() < fit - 1e-6) map.setZoom(fit, { animate: false });
     map.__fitZoom = fit;
     map.__fullFitZoom = Math.round(fullFit * 1000) / 1000;
@@ -516,11 +524,12 @@
     scheduleLabelLayout();
   }
 
-  function clearPlayLayers() {
+  function clearPlayLayers(opts) {
     if (overlayLayer) overlayLayer.clearLayers();
     if (routeLayer) routeLayer.clearLayers();
     if (poiLayer) poiLayer.clearLayers();
-    if (fogLayer) fogLayer.clearLayers();
+    // 真实界重绘时保留已挂载的云雾 SVG，避免销毁重建打断 0.9s 渐隐过渡
+    if (fogLayer && !(opts && opts.keepFog)) fogLayer.clearLayers();
     if (l2Layer) l2Layer.clearLayers();
     if (foeLayer) foeLayer.clearLayers();
   }
@@ -708,7 +717,7 @@
     viewMode = "real";
     if (root) root.classList.remove("is-l2-mode");
     window.GameTownView?.close?.();
-    clearPlayLayers();
+    clearPlayLayers({ keepFog: true });
     const bounds = fullBounds();
     const { MAX_ZOOM } = meta();
     L.imageOverlay("../assets/v3/terrain/real_world_terrain_v3.jpg?v=703", bounds, { zIndex: 1 }).addTo(overlayLayer);
@@ -1440,13 +1449,22 @@
 
   function renderInkFogLayer(W, H, bounds, revealedSet) {
     if (!fogLayer || !map) return;
-    fogLayer.clearLayers();
-    const svgEl = buildInkFogSvg(W, H, revealedSet);
+    const mounted = fogLayer.getLayers()[0];
+    const mountedSvg = mounted && typeof mounted.getElement === "function" ? mounted.getElement() : null;
+    if (mountedSvg && mountedSvg.isConnected !== false && mountedSvg.querySelector(".ink-fog-region")) {
+      // 复用已挂载节点，原地切换 is-revealed，保留 CSS 过渡
+      mountedSvg.querySelectorAll(".ink-fog-region[data-fog-region]").forEach((g) => {
+        g.classList.toggle("is-revealed", revealedSet.has(g.dataset.fogRegion));
+      });
+    } else {
+      fogLayer.clearLayers();
+      const svgEl = buildInkFogSvg(W, H, revealedSet);
     L.svgOverlay(svgEl, bounds, {
       interactive: false,
       className: "game-ink-fog-overlay",
       zIndex: 210
-    }).addTo(fogLayer);
+      }).addTo(fogLayer);
+    }
     const host = root && root.querySelector("#gameMap");
     if (host) {
       host.dataset.revealedRegions = Array.from(revealedSet).sort().join(",");

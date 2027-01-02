@@ -138,7 +138,7 @@ for (const a of achList) {
 }
 
 // 4. Real combat engine win-rate simulation for each volume boss (Vol 2-8)
-let seed = 20270101;
+let seed = 20270102;
 const ctx = {
   console, Math, Date, Object, Array, Number, String, Boolean, Set, Map, JSON, RegExp, Error, parseInt, parseFloat, isNaN, isFinite,
   localStorage: { _d: {}, getItem(k){ return this._d[k] ?? null; }, setItem(k,v){ this._d[k] = String(v); }, removeItem(k){ delete this._d[k]; } },
@@ -155,6 +155,8 @@ ctx.Math.random = () => {
   return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
 };
 ctx.window = ctx;
+// 确定性随机源：战斗引擎优先读取 EngineCore.rng，绑定到本脚本固定种子序列，避免回退到 Date.now() 种子
+ctx.EngineCore = { rng: { next: () => ctx.Math.random() } };
 ctx.globalThis = ctx;
 vm.createContext(ctx);
 
