@@ -7,7 +7,8 @@
 (function () {
   "use strict";
 
-  const DATA = window.WORLD_DATA;
+  let DATA = window.WORLD_DATA || window.ATLAS_INDEX;
+  let worldFullLoaded = Boolean(window.WORLD_DATA && !window.WORLD_DATA._isIndex);
   const W = DATA.meta.canvas_width;   // 6144
   const H = DATA.meta.canvas_height;  // 3456
   const SUB_W = 4608;                 // Unified 4:3 virtual width for SW & L2
@@ -49,21 +50,75 @@
   const straddleBounds = L.latLngBounds(pxToLL(-340, H + 340), pxToLL(W + 340, -280));
 
   const REALM_PORTAL_META = {
-    heaven: { name: "九重天", sub: "天界 · 凌霄玉虚", img: "../assets/v4/planes/plane_heaven.jpg", medallion: "../assets/v6_bespoke/portals/portal_heaven_medallion.png?v=826", cls: "orb-heaven", lineColor: "#e6c36a" },
+    heaven: { name: "九重天", sub: "天界 · 凌霄玉虚", img: "../assets/v4/planes/plane_heaven.jpg", medallion: "../assets/v6_bespoke/portals_webp/portal_heaven_medallion.webp?v=826", cls: "orb-heaven", lineColor: "#e6c36a" },
     real: { name: "真实界", sub: "主大陆 · 归返", img: "../assets/v3/terrain/real_world_terrain_v3.jpg", cls: "orb-real", lineColor: "#c9a35a" },
-    cosmos: { name: "诸天星海", sub: "十八小世界", img: "../assets/v6_bespoke/portals/portal_cosmos_medallion.png?v=826", cls: "orb-cosmos", lineColor: "#7ab4f5" },
-    underworld: { name: "九幽地府", sub: "幽冥 · 生死轮回", img: "../assets/v4/planes/plane_underworld.jpg", medallion: "../assets/v6_bespoke/portals/portal_underworld_medallion.png?v=826", cls: "orb-underworld", lineColor: "#d65b4f" },
+    cosmos: { name: "诸天星海", sub: "十八小世界", img: "../assets/v6_bespoke/portals_webp/portal_cosmos_medallion.webp?v=826", cls: "orb-cosmos", lineColor: "#7ab4f5" },
+    underworld: { name: "九幽地府", sub: "幽冥 · 生死轮回", img: "../assets/v4/planes/plane_underworld.jpg", medallion: "../assets/v6_bespoke/portals_webp/portal_underworld_medallion.webp?v=826", cls: "orb-underworld", lineColor: "#d65b4f" },
   };
 
   // Bidirectional adjacency for Dijkstra
   const adj = new Map();
-  DATA.pois.forEach((p) => adj.set(p.id, []));
-  DATA.routes.forEach((rt) => {
-    if (!adj.has(rt.from) || !adj.has(rt.to)) return;
-    adj.get(rt.from).push({ to: rt.to, rt });
-    adj.get(rt.to).push({ to: rt.from, rt });
-  });
+  function rebuildWorldIndexes() {
+    regionMap.clear();
+    (DATA.regions || []).forEach((r) => regionMap.set(r.id, r));
+    poiMap.clear();
+    (DATA.pois || []).forEach((p) => poiMap.set(p.id, p));
+    adj.clear();
+    (DATA.pois || []).forEach((p) => adj.set(p.id, []));
+    (DATA.routes || []).forEach((rt) => {
+      if (!adj.has(rt.from) || !adj.has(rt.to)) return;
+      adj.get(rt.from).push({ to: rt.to, rt });
+      adj.get(rt.to).push({ to: rt.from, rt });
+    });
+  }
+  rebuildWorldIndexes();
+  let _fullWorldPromise = null;
+  function ensureFullWorldData() {
+    if (worldFullLoaded && window.WORLD_DATA) return Promise.resolve(window.WORLD_DATA);
+    if (_fullWorldPromise) return _fullWorldPromise;
+    _fullWorldPromise = loadAtlasScript("data.js?v=" + ASSET_VER).then(() => {
+      if (window.WORLD_DATA) {
+        DATA = window.WORLD_DATA;
+        worldFullLoaded = true;
+        rebuildWorldIndexes();
+      }
+      return DATA;
+    });
+    return _fullWorldPromise;
+  }
 
+  const TRANSPARENT_PX = "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=";
+  function toMarkerWebpUrl(rawUrl) {
+    if (!rawUrl) return rawUrl;
+    if (rawUrl.includes("/v6_bespoke/sprites/") && rawUrl.endsWith(".png")) {
+      return rawUrl.replace("/v6_bespoke/sprites/", "/v6_bespoke/sprites_webp/").replace(/\.png$/, ".webp");
+    }
+    if (rawUrl.includes("/v6_bespoke/portals/") && rawUrl.endsWith(".png")) {
+      return rawUrl.replace("/v6_bespoke/portals/", "/v6_bespoke/portals_webp/").replace(/\.png$/, ".webp");
+    }
+    return rawUrl;
+  }
+  const _atlasScripts = new Map();
+  function loadAtlasScript(src) {
+    if (_atlasScripts.has(src)) return _atlasScripts.get(src);
+    const pr = new Promise((resolve, reject) => {
+      const sc = document.createElement("script");
+      sc.src = src;
+      sc.async = true;
+      sc.onload = () => resolve();
+      sc.onerror = (e) => reject(e);
+      document.head.appendChild(sc);
+    });
+    _atlasScripts.set(src, pr);
+    return pr;
+  }
+  function loadAtlasCss(href) {
+    if (document.querySelector('link[href="' + href + '"]')) return;
+    const lk = document.createElement("link");
+    lk.rel = "stylesheet";
+    lk.href = href;
+    document.head.appendChild(lk);
+  }
   const ASSET_VER = "833";
   const VOL_STORAGE_KEY = "yszz_vol";
   const SEAL_STORAGE_KEY = "yszz_seals_v1";
@@ -855,28 +910,73 @@
     lbl.textContent = `${steps.find((s) => s >= raw * 0.65) || 3000} 里`;
   }
 
+  let _declutterRaf = 0;
+  function scheduleDeclutter() {
+    if (_declutterRaf) return;
+    _declutterRaf = requestAnimationFrame(() => {
+      _declutterRaf = 0;
+      declutterPlaneLabels();
+    });
+  }
+
   function updateZoomStyles() {
     const z = map.getZoom();
     const isRealPlane = viewMode === "PLANE" && currentPlane === "real";
-    document.body.classList.toggle("zoom-overview", isRealPlane && z <= 2.65);
-    document.querySelectorAll(".bldg-node").forEach((node) => {
+    const wantOverview = isRealPlane && z <= 2.65;
+    if (document.body.classList.contains("zoom-overview") !== wantOverview) {
+      document.body.classList.toggle("zoom-overview", wantOverview);
+    }
+    const nodes = document.querySelectorAll(".bldg-node");
+    for (let i = 0; i < nodes.length; i++) {
+      const node = nodes[i];
       const sc = parseFloat(node.dataset.scale || "1") || 1;
       const tier = Number(node.dataset.tier || 2);
       const isHub = node.dataset.hub === "1";
       const sz = spriteSize(sc, z);
-      const img = node.querySelector(".bldg-sprite");
-      if (img) { img.style.width = `${sz}px`; img.style.height = `${sz}px`; }
-      node.classList.toggle("lod-hidden", isRealPlane && z <= 2.0 && tier !== 1);
-      node.classList.toggle("label-hover-only", isRealPlane && z < 3.0 && !isHub && tier !== 1);
-    });
-    requestAnimationFrame(declutterPlaneLabels);
+      const hideLod = isRealPlane && z <= 2.0 && tier !== 1;
+      const hoverOnly = isRealPlane && z < 3.0 && !isHub && tier !== 1;
+      if (node._lodHidden !== hideLod) {
+        node._lodHidden = hideLod;
+        node.classList.toggle("lod-hidden", hideLod);
+      }
+      if (node._hoverOnly !== hoverOnly) {
+        node._hoverOnly = hoverOnly;
+        node.classList.toggle("label-hover-only", hoverOnly);
+      }
+      const img = node._img || (node._img = node.querySelector(".bldg-sprite"));
+      if (img) {
+        if (!hideLod && img.dataset.src) {
+          img.src = img.dataset.src;
+          delete img.dataset.src;
+        }
+        if (node._sz !== sz) {
+          node._sz = sz;
+          img.style.width = `${sz}px`;
+          img.style.height = `${sz}px`;
+        }
+      }
+    }
+    scheduleDeclutter();
   }
 
   function declutterPlaneLabels() {
     const nodes = Array.from(document.querySelectorAll(".bldg-node"));
-    nodes.forEach((n) => n.classList.remove("label-collided"));
-    if (viewMode !== "PLANE" || map.getZoom() >= 4.2) return;
-    const candidates = nodes.filter((n) => !n.classList.contains("lod-hidden") && !n.classList.contains("label-hover-only"));
+    if (!nodes.length) return;
+    if (viewMode !== "PLANE" || map.getZoom() >= 4.2) {
+      for (let i = 0; i < nodes.length; i++) {
+        if (nodes[i].classList.contains("label-collided")) nodes[i].classList.remove("label-collided");
+      }
+      return;
+    }
+    const candidates = [];
+    for (let i = 0; i < nodes.length; i++) {
+      const n = nodes[i];
+      if (!n.classList.contains("lod-hidden") && !n.classList.contains("label-hover-only")) {
+        candidates.push(n);
+      } else if (n.classList.contains("label-collided")) {
+        n.classList.remove("label-collided");
+      }
+    }
     candidates.sort((a, b) => {
       const aHub = a.dataset.hub === "1" ? 0 : 1;
       const bHub = b.dataset.hub === "1" ? 0 : 1;
@@ -885,26 +985,44 @@
       const bTier = Number(b.dataset.tier || 2) === 1 ? 0 : 1;
       return aTier - bTier;
     });
+    // Pass 1 (pure write): clear collided so all candidate labels are measurable in 1 flush
+    for (let i = 0; i < candidates.length; i++) {
+      if (candidates[i].classList.contains("label-collided")) candidates[i].classList.remove("label-collided");
+    }
+    // Pass 2 (pure read): batch-read viewport rects
+    const vw = window.innerWidth || 1440;
+    const vh = window.innerHeight || 900;
     const pad = 4;
-    const placed = [];
-    for (const node of candidates) {
-      const lbl = node.querySelector(".bldg-label");
+    const rects = new Array(candidates.length);
+    for (let i = 0; i < candidates.length; i++) {
+      const node = candidates[i];
+      const lbl = node._lbl || (node._lbl = node.querySelector(".bldg-label"));
       if (!lbl) continue;
       const r = lbl.getBoundingClientRect();
       if (!r || r.width === 0 || r.height === 0) continue;
-      const box = { l: r.left - pad, r: r.right + pad, t: r.top - pad, b: r.bottom + pad };
+      if (r.right < -40 || r.left > vw + 40 || r.bottom < -40 || r.top > vh + 40) continue;
+      rects[i] = { l: r.left - pad, r: r.right + pad, t: r.top - pad, b: r.bottom + pad };
+    }
+    // In-memory collision solve
+    const placed = [];
+    const wantCollided = new Uint8Array(candidates.length);
+    for (let i = 0; i < candidates.length; i++) {
+      const box = rects[i];
+      if (!box) continue;
       let hit = false;
-      for (const p of placed) {
-        if (!(box.r < p.l || box.l > p.r || box.b < p.t || box.t > p.b)) {
+      for (let j = 0; j < placed.length; j++) {
+        const q = placed[j];
+        if (!(box.r < q.l || box.l > q.r || box.b < q.t || box.t > q.b)) {
           hit = true;
           break;
         }
       }
-      if (hit) {
-        node.classList.add("label-collided");
-      } else {
-        placed.push(box);
-      }
+      if (hit) wantCollided[i] = 1;
+      else placed.push(box);
+    }
+    // Pass 3 (pure write): apply only collided labels
+    for (let i = 0; i < candidates.length; i++) {
+      if (wantCollided[i]) candidates[i].classList.add("label-collided");
     }
   }
 
@@ -932,7 +1050,9 @@
 
   function addPoiSprite(group, p, szScale = 1.0, customOnClick = null) {
     const { url: rawUrl, state } = spriteUrlForEra(p);
-    const url = rawUrl && !rawUrl.includes("?") ? `${rawUrl}?v=${ASSET_VER}` : rawUrl;
+    const origUrl = rawUrl && !rawUrl.includes("?") ? `${rawUrl}?v=${ASSET_VER}` : rawUrl;
+    const webpRaw = toMarkerWebpUrl(rawUrl);
+    const url = webpRaw && !webpRaw.includes("?") ? `${webpRaw}?v=${ASSET_VER}` : webpRaw;
     const pLabel = displayPoiName(p);
     const hubBoost = p.has_interior ? 1.12 : 1.0;
     const effScale = (p.sprite_scale || 1) * szScale * hubBoost;
@@ -957,13 +1077,13 @@
       riseOffset: 1600,
       icon: L.divIcon({
         className: "bldg-icon-wrap",
-        html: `<div class="bldg-node${stCls}${intCls}${lodHiddenCls}${hoverOnlyCls}${hlCls}" data-poi-id="${escapeHtml(p.id)}" data-scale="${effScale.toFixed(3)}" data-tier="${p.tier || 2}" data-hub="${p.has_interior ? 1 : 0}"><img class="bldg-sprite" loading="lazy" decoding="async" src="${escapeHtml(url)}" onerror="this.onerror=null;this.src='${fallbackSrc}'" style="width:${sz}px;height:${sz}px;" draggable="false"/><span class="bldg-label">${hubBadge}${escapeHtml(pLabel)}${stTag}</span></div>`,
+        html: `<div class="bldg-node${stCls}${intCls}${lodHiddenCls}${hoverOnlyCls}${hlCls}" data-poi-id="${escapeHtml(p.id)}" data-scale="${effScale.toFixed(3)}" data-tier="${p.tier || 2}" data-hub="${p.has_interior ? 1 : 0}"><img class="bldg-sprite" loading="lazy" decoding="async" ${lodHiddenCls ? `src="${TRANSPARENT_PX}" data-src="${escapeHtml(url)}"` : `src="${escapeHtml(url)}"`} onerror="if(this.dataset.fb!=='1'&&this.src.includes('.webp')){this.dataset.fb='1';this.src='${escapeHtml(origUrl)}';}else{this.onerror=null;this.src='${fallbackSrc}';}" style="width:${sz}px;height:${sz}px;" draggable="false"/><span class="bldg-label">${hubBadge}${escapeHtml(pLabel)}${stTag}</span></div>`,
         iconSize: null,
       }),
       zIndexOffset: (p.tier === 1 ? 400 : 250) + (p.has_interior ? 120 : 0) + (p.sprite_key === highlightSpriteKey ? 600 : 0),
     });
     const tipMeta = [LAYER_LABELS[p.building_layer] || "地标", p.first_chapter || ""].filter(Boolean).join(" · ");
-    m.bindTooltip(`<strong>${escapeHtml(pLabel)}</strong>${stTag}<br/><span style="color:#c8b694;font-size:10px;">${escapeHtml(tipMeta)}${p.has_interior ? " · 双击入内图" : ""}</span>${getLoreQuoteHtml(p.id, true)}`, {
+    m.bindTooltip(() => `<strong>${escapeHtml(pLabel)}</strong>${stTag}<br/><span style="color:#c8b694;font-size:10px;">${escapeHtml(tipMeta)}${p.has_interior ? " · 双击入内图" : ""}</span>${getLoreQuoteHtml(p.id, true)}`, {
       direction: "top", offset: [0, -Math.round(sz * 0.45)], className: "atlas-tooltip",
     });
     m.on("click", (e) => {
@@ -994,7 +1114,7 @@
       planeOverlay.clearLayers();
       if (currentPlane === "real") {
         // Aligned 1:1 base image prevents blank flashes while 256px WebP tiles decode during zoom!
-        L.imageOverlay("../assets/v3/terrain/real_world_terrain_v3.jpg?v=703", fullBounds, { zIndex: 1 }).addTo(planeOverlay);
+        L.imageOverlay("../assets/tiles_webp/real/0/0/0.webp?v=703", fullBounds, { zIndex: 1 }).addTo(planeOverlay);
         L.tileLayer("../assets/tiles_webp/real/{z}/{x}/{y}.webp?v=703", {
           tileSize: 256, minZoom: 0, maxNativeZoom: MAX_ZOOM, maxZoom: 4.6,
           noWrap: true, bounds: fullBounds, keepBuffer: 6, updateWhenZooming: false, zIndex: 2,
@@ -1108,6 +1228,7 @@
   }
 
   function enterSmallWorld(rid, skipHash = false, skipPanel = false) {
+    if (!worldFullLoaded) { ensureFullWorldData().then(() => enterSmallWorld(rid, skipHash, skipPanel)); return; }
     const r = regionMap.get(rid);
     if (!r) return;
     viewMode = "SW"; activeSwId = rid; activePlaneBgKey = null;
@@ -1199,6 +1320,7 @@
   }
 
   function enterL2(poiId, skipHash = false) {
+    if (!worldFullLoaded) { ensureFullWorldData().then(() => enterL2(poiId, skipHash)); return; }
     const im = DATA.interior_maps[poiId];
     if (!im) return;
     const owner = poiMap.get(poiId);
@@ -1241,6 +1363,7 @@
   }
 
   function switchPlane(plane, skipHash = false, keepJourney = false) {
+    if (!worldFullLoaded && plane !== 'real') { ensureFullWorldData().then(() => switchPlane(plane, skipHash, keepJourney)); return; }
     stopTraveler();
     if (!keepJourney) {
       stopJourney();
@@ -1479,6 +1602,7 @@
   }
 
   function showPoiDetail(pid, skipHash = false, forceFly = false) {
+    if (!worldFullLoaded) { ensureFullWorldData().then(() => showPoiDetail(pid, skipHash, forceFly)); return; }
     const p = poiMap.get(pid); if (!p) return;
     if (!isPoiVisible(p)) {
       const needVol = parsePoiVolume(p.first_chapter);
@@ -2376,15 +2500,29 @@
   }
   window.addEventListener("hashchange", () => applyHash());
 
+  const _cursorEl = document.getElementById("cursorReadout");
+  let _cursorRaf = 0;
+  let _cursorLatLng = null;
+  let _lastCursorText = "";
   map.on("mousemove", (e) => {
-    const px = llToPx(e.latlng);
-    document.getElementById("cursorReadout").textContent = currentPlane === "real" && viewMode === "PLANE"
-      ? `(${Math.round(px.x)}, ${Math.round(px.y)}) ｜ 距神都 ${Math.round(Math.hypot(px.x - shendu.x, px.y - shendu.y) * LI_PER_PX)} 里`
-      : `${PLANE_LABELS[currentPlane]} · 独立界域`;
+    _cursorLatLng = e.latlng;
+    if (_cursorRaf || !_cursorEl) return;
+    _cursorRaf = requestAnimationFrame(() => {
+      _cursorRaf = 0;
+      if (!_cursorLatLng) return;
+      const px = llToPx(_cursorLatLng);
+      const txt = currentPlane === "real" && viewMode === "PLANE"
+        ? `(${Math.round(px.x)}, ${Math.round(px.y)}) ｜ 距神都 ${Math.round(Math.hypot(px.x - shendu.x, px.y - shendu.y) * LI_PER_PX)} 里`
+        : `${PLANE_LABELS[currentPlane]} · 独立界域`;
+      if (txt !== _lastCursorText) {
+        _lastCursorText = txt;
+        _cursorEl.textContent = txt;
+      }
+    });
   });
   map.on("contextmenu", (e) => { L.DomEvent.preventDefault(e); if (viewMode !== "PLANE" || currentPlane !== "real") document.getElementById("btnStepBack").click(); });
   map.on("zoomend", () => { updateScale(); updateHud(); updateZoomStyles(); });
-  map.on("moveend", () => { requestAnimationFrame(declutterPlaneLabels); });
+  map.on("moveend", scheduleDeclutter);
   document.addEventListener("keydown", (e) => {
     if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
     if (e.key === "Escape") {
@@ -2629,4 +2767,15 @@
   map.fitBounds(straddleBounds, { padding: [22, 22], animate: false });
   setVolume(activeVolume, true);
   if (!applyHash()) renderPlane();
+  requestAnimationFrame(() => {
+    setTimeout(() => {
+      loadAtlasCss("atlas_fonts.css?v=" + ASSET_VER);
+      loadAtlasCss("https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap");
+      ensureFullWorldData().catch(() => {});
+      loadAtlasScript("codex_data.js?v=" + ASSET_VER).catch(() => {});
+      loadAtlasScript("features_data.js?v=" + ASSET_VER).catch(() => {});
+      loadAtlasScript("feedback.js?v=" + ASSET_VER).catch(() => {});
+      loadAtlasScript("atlas_bgm.js?v=" + ASSET_VER).catch(() => {});
+    }, 0);
+  });
 })();

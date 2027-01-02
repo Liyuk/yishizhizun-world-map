@@ -1,6 +1,68 @@
 (() => {
-  const DATA = window.WIKI_DATA;
-  if (!DATA) return;
+  let DATA = window.WIKI_DATA || window.WIKI_INDEX;
+  if (!DATA) {
+    document.body.innerHTML = "<div style='padding:40px;color:#f3e7cf;'>未加载到 wiki_index.js / wiki_data.js</div>";
+    return;
+  }
+  const ASSET_VER = "833";
+  let wikiFullLoaded = Boolean(window.WIKI_DATA && !window.WIKI_DATA._isIndex);
+  const _scriptCache = new Map();
+  function loadScriptOnce(src) {
+    if (_scriptCache.has(src)) return _scriptCache.get(src);
+    const pr = new Promise((resolve, reject) => {
+      const sc = document.createElement("script");
+      sc.src = src;
+      sc.async = true;
+      sc.onload = () => resolve();
+      sc.onerror = (e) => reject(e);
+      document.head.appendChild(sc);
+    });
+    _scriptCache.set(src, pr);
+    return pr;
+  }
+  function loadCssOnce(href) {
+    if (document.querySelector('link[href="' + href + '"]')) return;
+    const lk = document.createElement("link");
+    lk.rel = "stylesheet";
+    lk.href = href;
+    document.head.appendChild(lk);
+  }
+  function buildSearchHay(c) {
+    c._searchHay = ((c.name || "") + " " + (c.aliases || []).join(" ") + " " + (c.faction || "") + " " + (c.camp || "") + " " + (c.world_type || "") + " " + (c.world_name || "") + " " + (c.world_camp || "") + " " + (c.secret_org || "")).toLowerCase();
+  }
+  function indexCharacters(chars) {
+    charById.clear();
+    lookupMap.clear();
+    chars.forEach((c) => {
+      buildSearchHay(c);
+      charById.set(c.id, c);
+      lookupMap.set(c.id, c);
+      lookupMap.set(c.name, c);
+      (c.aliases || []).forEach((a) => { if (!lookupMap.has(a)) lookupMap.set(a, c); });
+    });
+  }
+  let _fullWikiPromise = null;
+  function ensureFullWikiData() {
+    if (wikiFullLoaded && window.WIKI_DATA) return Promise.resolve(window.WIKI_DATA);
+    if (_fullWikiPromise) return _fullWikiPromise;
+    _fullWikiPromise = loadScriptOnce("wiki_data.js?v=" + ASSET_VER).then(() => {
+      if (window.WIKI_DATA) {
+        DATA = window.WIKI_DATA;
+        wikiFullLoaded = true;
+        indexCharacters(DATA.characters);
+      }
+      return DATA;
+    });
+    return _fullWikiPromise;
+  }
+  function ensureCodexData() {
+    if (window.CODEX_DATA) return Promise.resolve(window.CODEX_DATA);
+    return loadScriptOnce("codex_data.js?v=" + ASSET_VER).then(() => window.CODEX_DATA || {});
+  }
+  function ensureFeaturesData() {
+    if (window.YSZZ_FEATURES) return Promise.resolve(window.YSZZ_FEATURES);
+    return loadScriptOnce("features_data.js?v=" + ASSET_VER).then(() => window.YSZZ_FEATURES || {});
+  }
 
   const CAMP_COLORS = {
     "玉虚主角团": "#f0c869",
@@ -15,14 +77,7 @@
 
   const charById = new Map();
   const lookupMap = new Map();
-  DATA.characters.forEach((c) => {
-    charById.set(c.id, c);
-    lookupMap.set(c.id, c);
-    lookupMap.set(c.name, c);
-    (c.aliases || []).forEach((al) => {
-      if (!lookupMap.has(al)) lookupMap.set(al, c);
-    });
-  });
+  indexCharacters(DATA.characters);
 
   let activeView = "wiki";
   let activeCharId = DATA.characters[0]?.id || "";
@@ -102,7 +157,7 @@
     `${DATA.meta.total_characters} 位原著人物 · ${DATA.meta.total_chapters} 章 · 9 卷逆向大纲`;
 
   // ---------- Navigation & Hash Routing ----------
-  const CODEX = window.CODEX_DATA || {};
+  const getCodex = () => window.CODEX_DATA || {};
   let arsenalMode = "all";
   let arsenalQuery = "";
   let rankingVol = wikiVolume;
@@ -226,10 +281,20 @@
     if (!e.target.closest(".wt-search-wrap")) gRes.classList.add("hidden");
   });
 
+  function syncSidebarActive() {
+    const listEl = document.getElementById("charList");
+    if (!listEl) return;
+    const prev = listEl.querySelector(".char-item.active");
+    if (prev && prev.dataset.cid !== activeCharId) prev.classList.remove("active");
+    const next = listEl.querySelector('.char-item[data-cid="' + activeCharId + '"]');
+    if (next) next.classList.add("active");
+  }
   function openChar(cid) {
     activeCharId = cid;
     setView("wiki", true);
-    renderSidebarList();
+    const listEl = document.getElementById("charList");
+    if (listEl && listEl.children.length > 0) syncSidebarActive();
+    else renderSidebarList();
     renderProfile(cid);
   }
 
@@ -313,36 +378,41 @@
         if (cc !== sideCamp) return false;
       }
       if (sideTier !== "all" && c.tier !== sideTier) return false;
-      if (sideQuery) {
-        const hay = `${c.name} ${(c.aliases || []).join(" ")} ${c.faction} ${c.camp} ${c.world_type || ""} ${c.world_name || ""} ${c.world_camp || ""} ${c.secret_org || ""}`.toLowerCase();
-        if (!hay.includes(sideQuery)) return false;
-      }
+      if (sideQuery && !(c._searchHay || "").includes(sideQuery)) return false;
       return true;
     });
     document.getElementById("sideCount").textContent = `当前显示 ${filtered.length} / ${DATA.characters.length} 位`;
     const listEl = document.getElementById("charList");
-    listEl.innerHTML = filtered.map((c) => {
+    const buildRowHtml = (c) => {
       const isSw = c.world_type === "小世界";
       const wTag = isSw
         ? `<span class="ci-world-tag small">${escapeHtml(c.world_name || "小世界")}</span>`
         : `<span class="ci-world-tag main">主世界</span>`;
       const dispCamp = escapeHtml(c.world_camp || c.camp);
-      return `
-      <div class="char-item${c.id === activeCharId ? " active" : ""}" data-cid="${c.id}">
-        <div style="display:flex;align-items:center;min-width:0;flex:1;">
-          ${c.portrait ? `<img class="char-list-avatar" src="${escapeHtml(c.portrait)}?v=826" alt="" loading="lazy" decoding="async" />` : ""}
-          <div style="min-width:0;">
-            <div class="ci-name">${escapeHtml(c.name)}</div>
-            <div class="ci-sub">${wTag}${dispCamp} · ${escapeHtml(c.faction)}</div>
-          </div>
-        </div>
-        <div class="ci-hits">${c.mentions} 次</div>
-      </div>
-    `;
-    }).join("");
-    listEl.querySelectorAll("[data-cid]").forEach((el) => {
-      el.onclick = () => openChar(el.dataset.cid);
-    });
+      return `<div class="char-item${c.id === activeCharId ? " active" : ""}" data-cid="${c.id}"><div style="display:flex;align-items:center;min-width:0;flex:1;">${c.portrait ? `<img class="char-list-avatar" src="${escapeHtml(c.portrait)}?v=826" alt="" loading="lazy" decoding="async" />` : ""}<div style="min-width:0;"><div class="ci-name">${escapeHtml(c.name)}</div><div class="ci-sub">${wTag}${dispCamp} · ${escapeHtml(c.faction)}</div></div></div><div class="ci-hits">${c.mentions} 次</div></div>`;
+    };
+    const token = (listEl._renderToken = (listEl._renderToken || 0) + 1);
+    const FIRST_BATCH = 40;
+    listEl.innerHTML = filtered.slice(0, FIRST_BATCH).map(buildRowHtml).join("");
+    if (filtered.length > FIRST_BATCH) {
+      let offset = FIRST_BATCH;
+      const appendChunk = () => {
+        if (listEl._renderToken !== token) return;
+        const slice = filtered.slice(offset, offset + 120);
+        if (!slice.length) return;
+        listEl.insertAdjacentHTML("beforeend", slice.map(buildRowHtml).join(""));
+        offset += 120;
+        if (offset < filtered.length) requestAnimationFrame(appendChunk);
+      };
+      requestAnimationFrame(appendChunk);
+    }
+    if (!listEl._delegated) {
+      listEl._delegated = true;
+      listEl.addEventListener("click", (e) => {
+        const item = e.target.closest("[data-cid]");
+        if (item && listEl.contains(item)) openChar(item.dataset.cid);
+      });
+    }
   }
 
   function buildEgoSvg(c) {
@@ -373,6 +443,11 @@
     const c = charById.get(cid);
     const el = document.getElementById("charProfile");
     if (!c) { el.innerHTML = `<div class="profile-card">未找到该人物档案。</div>`; return; }
+    if (!wikiFullLoaded && !c._full) {
+      el.innerHTML = `<div class="profile-card"><h1 class="profile-name">${escapeHtml(c.name)}</h1><p style="color:#c8b694;margin-top:12px;">正在加载完整传记档案…</p></div>`;
+      ensureFullWikiData().then(() => { if (activeCharId === cid) renderProfile(cid); });
+      return;
+    }
 
     const tierLabel = { core: "核心人物", major: "重要人物", supporting: "原著配角", minor: "全书收录" }[c.tier] || "人物";
     const volRange = c.volumes.length ? `第 ${c.volumes.join("、")} 卷` : "暂未分卷";
@@ -542,6 +617,7 @@
   let requestDrawFn = () => {};
 
   function initGraphOnce() {
+    if (!wikiFullLoaded) { ensureFullWikiData().then(() => { if (activeView === 'graph') initGraphOnce(); }); return; }
     if (graphInitialized) {
       requestDrawFn();
       return;
@@ -853,6 +929,7 @@
 
   // ---------- 3. Reverse-Engineered Full-Book Outline ----------
   function renderOutline(vol) {
+    if (!wikiFullLoaded) { const b = document.getElementById('outlineBody'); if (b) b.innerHTML = '<div class="profile-card">正在加载全书大纲…</div>'; ensureFullWikiData().then(() => { if (activeView === 'outline') renderOutline(vol); }); return; }
     outlineVol = vol;
     const bar = document.getElementById("outlineVolBar");
     bar.innerHTML = DATA.outline.map((o) =>
@@ -1104,8 +1181,9 @@
   }
 
   function renderArsenal() {
+    if (!window.CODEX_DATA) { ensureCodexData().then(() => { if (activeView === 'arsenal') renderArsenal(); }); return; }
     const box = document.getElementById("arsenalBody");
-    const A = CODEX.arsenal || { weapons: [], manuals: [], medicines: [], items: [], foods: [], prices: {} };
+    const A = getCodex().arsenal || { weapons: [], manuals: [], medicines: [], items: [], foods: [], prices: {} };
     const q = arsenalQuery.trim().toLowerCase();
     const match = (str) => !q || String(str || "").toLowerCase().includes(q);
     const show = (k) => arsenalMode === "all" || arsenalMode === k;
@@ -1201,8 +1279,9 @@
   }
 
   function renderRankings() {
+    if (!window.CODEX_DATA) { ensureCodexData().then(() => { if (activeView === 'rankings') renderRankings(); }); return; }
     const box = document.getElementById("rankingsBody");
-    const vols = Array.isArray(CODEX.rankings) ? CODEX.rankings : [];
+    const vols = Array.isArray(getCodex().rankings) ? getCodex().rankings : [];
     if (!vols.length) return;
     const cur = vols.find((v) => v.volume === rankingVol) || vols[0];
     const cnNums = ["", "一", "二", "三", "四", "五", "六", "七", "八"];
@@ -1260,8 +1339,9 @@
   }
 
   function renderChronicle() {
+    if (!window.CODEX_DATA) { ensureCodexData().then(() => { if (activeView === 'chronicle') renderChronicle(); }); return; }
     const box = document.getElementById("chronicleBody");
-    const C = CODEX.chronicle || {};
+    const C = getCodex().chronicle || {};
     box.innerHTML = `
       <div class="codex-head">
         <h1>纪元编年史与彼岸棋局</h1>
@@ -1314,8 +1394,9 @@
   }
 
   function renderFactions() {
+    if (!window.CODEX_DATA) { ensureCodexData().then(() => { if (activeView === 'factions') renderFactions(); }); return; }
     const box = document.getElementById("factionsBody");
-    const F = CODEX.factions || [];
+    const F = getCodex().factions || [];
     const camps = Array.from(new Set(F.map((f) => f.camp)));
     const shown = factionCamp === "all" ? F : F.filter((f) => f.camp === factionCamp);
     box.innerHTML = `
@@ -1353,11 +1434,13 @@
   }
 
   // ---------- Feature 3: Karma Weave (Past / Present / Future / Multiverse) ----------
-  const KARMA = (window.YSZZ_FEATURES && window.YSZZ_FEATURES.karmaWeave) || null;
+  const getKarma = () => (window.YSZZ_FEATURES && window.YSZZ_FEATURES.karmaWeave) || null;
   let karmaChain = "all";
   let karmaSelectedId = "kw_su_transmigrate";
 
   function renderKarma() {
+    if (!window.YSZZ_FEATURES) { ensureFeaturesData().then(() => { if (activeView === 'karma') renderKarma(); }); return; }
+    const KARMA = getKarma();
     const box = document.getElementById("karmaBody");
     if (!box) return;
     if (!KARMA || !(KARMA.nodes || []).length) {
@@ -1568,11 +1651,11 @@
         const als = (c.aliases || []).join(" ");
         items.push({ kind: "人物", label: c.name, sub: `${c.faction || c.camp || ""}${als ? " · " + als : ""}`, run: () => { activeCharId = c.id; setView("wiki", true); } });
       });
-      const A = CODEX.arsenal || {};
+      const A = getCodex().arsenal || {};
       (A.weapons || []).forEach((w) => items.push({ kind: "神兵", label: w.name, sub: w.tier || w.desc || "", run: () => { arsenalMode = "weapons"; arsenalQuery = w.name; setView("arsenal", true); } }));
       (A.manuals || []).forEach((m) => items.push({ kind: "绝学", label: m.name, sub: m.school || m.tier || "", run: () => { arsenalMode = "manuals"; arsenalQuery = m.name; setView("arsenal", true); } }));
-      (CODEX.factions || []).forEach((f) => items.push({ kind: "势力", label: f.name, sub: f.group || "", run: () => { factionCamp = "all"; setView("factions", true); } }));
-      (CODEX.rankings || []).forEach((r) => items.push({ kind: "榜单", label: r.title, sub: `卷${r.volume}天地人榜`, run: () => { rankingVol = r.volume; setView("rankings", true); } }));
+      (getCodex().factions || []).forEach((f) => items.push({ kind: "势力", label: f.name, sub: f.group || "", run: () => { factionCamp = "all"; setView("factions", true); } }));
+      (getCodex().rankings || []).forEach((r) => items.push({ kind: "榜单", label: r.title, sub: `卷${r.volume}天地人榜`, run: () => { rankingVol = r.volume; setView("rankings", true); } }));
       return items;
     };
     const renderList = (ul) => {
@@ -1622,4 +1705,16 @@
 
   // Boot
   resolveHash();
+
+  requestAnimationFrame(() => {
+    setTimeout(() => {
+      loadCssOnce("atlas_fonts.css?v=" + ASSET_VER);
+      loadCssOnce("https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap");
+      ensureFullWikiData().catch(() => {});
+      ensureCodexData().catch(() => {});
+      ensureFeaturesData().catch(() => {});
+      loadScriptOnce("feedback.js?v=" + ASSET_VER).catch(() => {});
+      loadScriptOnce("atlas_bgm.js?v=" + ASSET_VER).catch(() => {});
+    }, 0);
+  });
 })();

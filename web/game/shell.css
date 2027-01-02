@@ -440,7 +440,7 @@
 .map-breadcrumb {
   position: absolute;
   left: var(--hud-inset);
-  bottom: calc(var(--hud-inset) + 85px);
+  bottom: calc(var(--hud-inset) + 3 * var(--map-zoom-size) + 2 * var(--map-zoom-gap) + 12px);
   z-index: 42;
   display: flex;
   align-items: center;
@@ -1483,11 +1483,11 @@
 .map-zoom-bar {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--map-zoom-gap);
 }
 .map-zoom-btn {
-  width: 32px;
-  height: 32px;
+  width: var(--map-zoom-size);
+  height: var(--map-zoom-size);
   padding: 0;
   border-radius: 50%;
   border: 1px solid rgba(200, 168, 107, 0.62);
@@ -1545,7 +1545,14 @@
   width: min(100vw, 1600px);
   transform: translateX(-50%);
 }
-.hud-strip { right: max(18px, calc((100vw - 1600px) / 2 + 18px)) !important; }
+/* 与右上资源栏共用居中 HUD 容器，宽屏边距由父容器统一处理 */
+.game-topbar .hud-strip {
+  position: fixed;
+  left: auto;
+  right: var(--hud-inset) !important;
+  bottom: var(--hud-inset);
+  transform: none;
+}
 .map-poi-drawer { right: max(var(--hud-inset), calc((100vw - 1600px) / 2 + var(--hud-inset))); }
 .map-breadcrumb { left: max(var(--hud-inset), calc((100vw - 1600px) / 2 + var(--hud-inset))); }
 .party-drawer { left: max(0px, calc((100vw - 1600px) / 2)); }
